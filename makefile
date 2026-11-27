@@ -431,6 +431,9 @@ endif
 
 LDFLAGS += $(MACHDEP) -L$(LIBOGC_LIB)
 
+# route malloc/calloc/realloc/free through wiimem2.c (MEM2 for big blocks)
+LDFLAGS += -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free -Wl,-u,__wrap_malloc
+
 #-------------------------------------------------
 # define the standard object directory; other
 # projects can add their object directories to

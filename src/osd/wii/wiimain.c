@@ -12,6 +12,7 @@
 #include <wiiuse/wpad.h>
 #include <fat.h>
 #include <unistd.h>
+#include <stdarg.h>
 #include "wiiaudio.h"
 #include "wiiinput.h"
 #include "wiimisc.h"
@@ -21,6 +22,11 @@
 #include "mame.h"
 #include "emuopts.h"
 #include "options.h"
+
+extern void wii_mem_report(const char *where);
+extern void wii_log_init(const char *filename);
+extern void wii_log(const char *format, ...);
+extern void wii_log_callback(void *param, const char *format, va_list args);
 
 
 //============================================================
@@ -115,6 +121,12 @@ int main(int argc, char *argv[])
 	fatInitDefault();
 	if (chdir("usb:/mame/") == 0 || chdir("sd:/mame/") == 0);
 
+	// log file in the mame folder (also receives MAME's own error/warning/info output)
+	wii_log_init("mame_wii_log.txt");
+	mame_set_output_channel(OUTPUT_CHANNEL_ERROR, wii_log_callback, NULL, NULL, NULL);
+	mame_set_output_channel(OUTPUT_CHANNEL_WARNING, wii_log_callback, NULL, NULL, NULL);
+	mame_set_output_channel(OUTPUT_CHANNEL_INFO, wii_log_callback, NULL, NULL, NULL);
+
 	wii_setup_width(); 
 	wii_setup_video();
 	wii_setup_audio();
@@ -122,7 +134,9 @@ int main(int argc, char *argv[])
 	// cli_execute does the heavy lifting; if we have osd-specific options, we
 	// would pass them as the third parameter here
 	//ret = cli_execute(nargc, (char **) nargv, wii_mame_options);
+	wii_mem_report("before cli_execute");
 	ret = cli_execute(argc, argv, wii_mame_options);
+	wii_mem_report("after cli_execute");
 
 	wii_shutdown_video();
 	
