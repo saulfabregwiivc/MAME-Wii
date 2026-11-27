@@ -13,6 +13,8 @@
 #include <fat.h>
 #include <unistd.h>
 #include <stdarg.h>
+#include <stdio.h>
+#include <sys/stat.h>
 #include "wiiaudio.h"
 #include "wiiinput.h"
 #include "wiimisc.h"
@@ -22,11 +24,14 @@
 #include "mame.h"
 #include "emuopts.h"
 #include "options.h"
+#include "wiidefcfg.h"
 
 extern void wii_mem_report(const char *where);
 extern void wii_log_init(const char *filename);
 extern void wii_log(const char *format, ...);
 extern void wii_log_callback(void *param, const char *format, va_list args);
+extern void wii_log_close(void);
+extern void wii_mem_shutdown(void);
 
 
 //============================================================
@@ -63,7 +68,14 @@ static input_device *keyboard_device;
 static UINT8 keyboard_state[KEY_TOTAL];
 
 static running_machine *current_machine = NULL;
-static BOOL shutting_down = FALSE;
+
+// Requests posted by the power/reset callbacks. Those callbacks run in interrupt /
+// WPAD context, where it is not safe to call into MAME (allocations, options,
+// scheduling), and where the machine may already have been freed. They only set a
+// flag; osd_update() acts on it on the emulation thread, with a valid machine.
+static volatile BOOL shutdown_requested = FALSE;
+static volatile BOOL reset_requested = FALSE;
+static BOOL shutdown_handled = FALSE;
 
 static const options_entry wii_mame_options[] =
 {
@@ -82,21 +94,59 @@ static INT32 keyboard_get_state(void *device_internal, void *item_internal);
 
 static void wii_shutdown()
 {
-	if (current_machine == NULL)
-		return;
-
-	shutting_down = TRUE;
-
-	// mame_schedule_exit only returns to the game select screen if done in
-	// game, so fake being out of agame before doing it
-	options_set_string(mame_options(), OPTION_GAMENAME, "", OPTION_PRIORITY_CMDLINE);
-	mame_schedule_exit(current_machine);
+	shutdown_requested = TRUE;
 }
 
 static void wii_reset()
 {
-	if (current_machine != NULL)
-		mame_schedule_exit(current_machine);
+	reset_requested = TRUE;
+}
+
+static void wii_main_cleanup(running_machine *machine)
+{
+	// runs last when a machine is torn down: forget every pointer into it
+	wii_mem_report("machine exit");
+	our_target = NULL;
+	current_machine = NULL;
+}
+
+//============================================================
+//  wii_ensure_default_cfg
+//
+//  If <mame dir>/cfg/default.cfg is missing (or empty), write
+//  the control mapping embedded in the executable. MAME loads
+//  it through its normal config path (cfg_directory = cfg).
+//============================================================
+
+static void wii_ensure_default_cfg(void)
+{
+	static const char path[] = "cfg/default.cfg";
+	FILE *f;
+	long size = -1;
+
+	f = fopen(path, "rb");
+	if (f != NULL)
+	{
+		if (fseek(f, 0, SEEK_END) == 0)
+			size = ftell(f);
+		fclose(f);
+		if (size > 0)
+			return;
+	}
+
+	mkdir("cfg", 0777);		// fails harmlessly if it already exists
+
+	f = fopen(path, "wb");
+	if (f == NULL)
+	{
+		wii_log("[cfg] could not create %s\n", path);
+		return;
+	}
+	if (fwrite(wii_default_cfg, 1, WII_DEFAULT_CFG_SIZE, f) != WII_DEFAULT_CFG_SIZE)
+		wii_log("[cfg] short write to %s\n", path);
+	else
+		wii_log("[cfg] %s was missing, wrote the built-in default\n", path);
+	fclose(f);
 }
 
 //============================================================
@@ -110,6 +160,8 @@ int main(int argc, char *argv[])
 	};
 	int nargc = 1;
 	int ret;
+	BOOL cwd_ok;
+	BOOL poweroff;
 	L2Enhance();
 	WPAD_Init();
 	PAD_Init();
@@ -119,13 +171,17 @@ int main(int argc, char *argv[])
 	SYS_SetResetCallback(wii_reset);
 
 	fatInitDefault();
-	if (chdir("usb:/mame/") == 0 || chdir("sd:/mame/") == 0);
+	cwd_ok = (chdir("usb:/mame/") == 0 || chdir("sd:/mame/") == 0);
 
 	// log file in the mame folder (also receives MAME's own error/warning/info output)
 	wii_log_init("mame_wii_log.txt");
 	mame_set_output_channel(OUTPUT_CHANNEL_ERROR, wii_log_callback, NULL, NULL, NULL);
 	mame_set_output_channel(OUTPUT_CHANNEL_WARNING, wii_log_callback, NULL, NULL, NULL);
 	mame_set_output_channel(OUTPUT_CHANNEL_INFO, wii_log_callback, NULL, NULL, NULL);
+
+	// first run / deleted config: restore the default control mapping
+	if (cwd_ok)
+		wii_ensure_default_cfg();
 
 	wii_setup_width(); 
 	wii_setup_video();
@@ -138,9 +194,25 @@ int main(int argc, char *argv[])
 	ret = cli_execute(argc, argv, wii_mame_options);
 	wii_mem_report("after cli_execute");
 
+	// MAME is gone: nothing may call back into the emulator any more
+	poweroff = shutdown_requested;
+	WPAD_SetPowerButtonCallback(NULL);
+	SYS_SetPowerCallback(NULL);
+	SYS_SetResetCallback(NULL);
+
+	// stop our threads and the audio DMA, then give the memory back, in this order
+	wii_shutdown_audio();
 	wii_shutdown_video();
-	
-	if (shutting_down)
+	wii_mem_report("before exit");
+	wii_log("[main] cli_execute returned %d\n", ret);
+	wii_mem_shutdown();
+	wii_log_close();
+
+	// flush and release the FAT devices so HBC/the menu get a clean card
+	fatUnmount("sd:");
+	fatUnmount("usb:");
+
+	if (poweroff)
 		SYS_ResetSystem(SYS_POWEROFF, 0, 0);
 
 	return ret;
@@ -154,6 +226,7 @@ int main(int argc, char *argv[])
 void osd_init(running_machine *machine)
 {
 	current_machine = machine;
+	add_exit_callback(machine, wii_main_cleanup);
 	our_target = render_target_alloc(current_machine, NULL, 0);
 
 	if (our_target == NULL)
@@ -184,7 +257,37 @@ void osd_wait_for_debugger(const device_config *device, int firststop)
 
 void osd_update(running_machine *machine, int skip_redraw)
 {
-	const render_primitive_list *primlist = render_target_get_primitives(our_target);
+	const render_primitive_list *primlist;
+
+	// act on power/reset requests here, on the emulation thread
+	if (shutdown_requested && !shutdown_handled)
+	{
+		shutdown_handled = TRUE;
+
+		// mame_schedule_exit only returns to the game select screen if done in
+		// game, so fake being out of a game before doing it
+		options_set_string(mame_options(), OPTION_GAMENAME, "", OPTION_PRIORITY_CMDLINE);
+		mame_schedule_exit(machine);
+	}
+	else if (reset_requested)
+	{
+		reset_requested = FALSE;
+		mame_schedule_exit(machine);
+	}
+
+	if (our_target == NULL)
+		return;
+
+	// an exit, hard reset or game change is pending: the machine's bitmaps are
+	// about to be freed, so make sure the render thread is not using them
+	if (mame_is_scheduled_event_pending(machine))
+	{
+		wii_video_quiesce();
+		wii_poll_input();
+		return;
+	}
+
+	primlist = render_target_get_primitives(our_target);
 
 	if (!skip_redraw)
 	{

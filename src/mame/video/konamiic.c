@@ -3874,7 +3874,7 @@ void K055673_vh_start(running_machine *machine, const char *gfx_memory_region, i
 		size4 = (memory_region_length(machine, gfx_memory_region)/(1024*1024))/5;
 		size4 *= 4*1024*1024;
 		/* set the # of tiles based on the 4bpp section */
-		K055673_rom = auto_alloc_array(machine, UINT16, size4 * 5 / 2);
+		K055673_rom = auto_alloc_array(machine, UINT16, size4 * 5 / 8);
 		d = (UINT8 *)K055673_rom;
 		// now combine the graphics together to form 5bpp
 		s1 = memory_region(machine, gfx_memory_region); // 4bpp area

@@ -44,9 +44,16 @@ static gx_tex *lastTex = NULL;
 static gx_tex *firstScreenTex = NULL;
 static gx_tex *lastScreenTex = NULL;
 
+// currlist is shared between the emulation thread (osd_update) and the render
+// thread. It is only read/written with listmutex held, and the render thread
+// marks itself busy while it uses a list, so wii_video_quiesce() can wait for it
+// to be idle before MAME frees bitmaps/textures at machine exit.
 static const render_primitive_list *currlist = NULL;
 static lwp_t vidthread = LWP_THREAD_NULL;
-static BOOL wii_stopping = FALSE;
+static volatile BOOL wii_stopping = FALSE;
+static volatile BOOL video_paused = FALSE;
+static volatile BOOL video_busy = FALSE;
+static mutex_t listmutex = LWP_MUTEX_NULL;
 
 static unsigned char blanktex[2*16] __attribute__((aligned(32))) = {
 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
@@ -76,6 +83,9 @@ void wii_setup_video()
 	GXColor background = {0, 0, 0, 0xff};
 
 	currfb = 0;
+
+	if (listmutex == LWP_MUTEX_NULL)
+		LWP_MutexInit(&listmutex, false);
 
 	VIDEO_Init();
 	VIDEO_SetBlack(true);
@@ -478,16 +488,24 @@ static void *wii_video_thread()
 	while (!wii_stopping)
 	{
 		render_primitive *prim;
+		const render_primitive_list *list;
 
-		if (currlist == NULL || currlist->lock == 0)
+		// take a private copy of the list pointer and grab its lock while
+		// listmutex is held, so the list can't be released under our feet
+		LWP_MutexLock(listmutex);
+		list = currlist;
+		if (video_paused || list == NULL || list->lock == NULL)
 		{
-			usleep(10);
+			video_busy = FALSE;
+			LWP_MutexUnlock(listmutex);
+			usleep(1000);
 			continue;
 		}
+		video_busy = TRUE;
+		osd_lock_acquire(list->lock);
+		LWP_MutexUnlock(listmutex);
 
-		osd_lock_acquire(currlist->lock);
-
-		for (prim = currlist->head; prim != NULL; prim = prim->next)
+		for (prim = list->head; prim != NULL; prim = prim->next)
 		{
 			u8 r, g, b, a;
 			r = (u8)(255.0f * prim->color.r);
@@ -566,7 +584,7 @@ static void *wii_video_thread()
 			}
 		}
 
-		osd_lock_release(currlist->lock);
+		osd_lock_release(list->lock);
 
 		currfb ^= 1;
 
@@ -577,30 +595,64 @@ static void *wii_video_thread()
 		VIDEO_WaitVSync();
 
 		clearScreenTexs();
+
+		video_busy = FALSE;
 	}
-	
+
+	video_busy = FALSE;
 	return (void *)0;
 }
 
 void wii_video_render(const render_primitive_list *primlist)
 {
+	LWP_MutexLock(listmutex);
 	currlist = primlist;
+	LWP_MutexUnlock(listmutex);
 
 	if (vidthread == LWP_THREAD_NULL)
 		LWP_CreateThread(&vidthread, wii_video_thread, NULL, NULL, 0, 67);
 }
 
+// Stop the render thread from touching MAME's primitive lists/bitmaps and wait
+// (max ~0.5 s) until it has finished the frame it was drawing. Called as soon as
+// an exit/reset is pending and again from the exit callback.
+void wii_video_quiesce(void)
+{
+	int tries;
+
+	if (listmutex == LWP_MUTEX_NULL)
+		return;
+
+	LWP_MutexLock(listmutex);
+	video_paused = TRUE;
+	LWP_MutexUnlock(listmutex);
+
+	for (tries = 0; video_busy && tries < 500; tries++)
+		usleep(1000);
+}
+
 static void wii_video_cleanup(running_machine *machine)
 {
-	const render_primitive_list *primlist = currlist;
-	osd_lock_acquire(primlist->lock);
+	// the machine is going away: nobody may use its lists or textures any more
+	wii_video_quiesce();
+
+	LWP_MutexLock(listmutex);
 	currlist = NULL;
-	osd_lock_release(primlist->lock);
+	LWP_MutexUnlock(listmutex);
+
 	clearTexs();
+	clearScreenTexs();
 }
 
 void wii_init_video(running_machine *machine)
 {
+	// a new machine: let the render thread run again (it idles until the
+	// first osd_update hands it a list)
+	LWP_MutexLock(listmutex);
+	currlist = NULL;
+	video_paused = FALSE;
+	LWP_MutexUnlock(listmutex);
+
 	add_exit_callback(machine, wii_video_cleanup);
 }
 
@@ -608,8 +660,20 @@ void wii_shutdown_video()
 {
 	void *status;
 
+	wii_video_quiesce();
 	wii_stopping = TRUE;
-	LWP_JoinThread(vidthread, &status);
+
+	// the thread only exists if at least one frame was rendered
+	if (vidthread != LWP_THREAD_NULL)
+	{
+		LWP_JoinThread(vidthread, &status);
+		vidthread = LWP_THREAD_NULL;
+	}
+
+	LWP_MutexLock(listmutex);
+	currlist = NULL;
+	LWP_MutexUnlock(listmutex);
+
 	clearTexs();
 	clearScreenTexs();
 
@@ -623,4 +687,7 @@ void wii_shutdown_video()
 	VIDEO_SetBlack(true);
 	VIDEO_Flush();
 	VIDEO_WaitVSync();
+
+	LWP_MutexDestroy(listmutex);
+	listmutex = LWP_MUTEX_NULL;
 }

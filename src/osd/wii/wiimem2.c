@@ -51,6 +51,7 @@ static heap_cntrl m2_heap;
 static int m2_inited = 0;
 static u32 m2_start = 0, m2_end = 0;
 static u32 m2_used = 0, m2_peak = 0;
+static int m2_closed = 0;		// set by wii_mem_shutdown(): the arena was handed back
 
 static void m2_init(void)
 {
@@ -87,7 +88,7 @@ static void *m2_alloc_locked(size_t size)
 
 	if (!m2_inited)
 		m2_init();
-	if (m2_end == 0)
+	if (m2_end == 0 || m2_closed)
 		return NULL;
 
 	raw = (u8 *) __lwp_heap_allocate(&m2_heap, size + 64);
@@ -111,6 +112,8 @@ static void m2_free_locked(void *ptr)
 {
 	m2_header *hdr = (m2_header *) ((u8 *) ptr - sizeof(m2_header));
 
+	if (m2_closed)
+		return;		// arena already handed back; never touch the heap again
 	if (hdr->magic != MEM2_MAGIC)
 		return;		// corrupted or not ours; leak rather than crash
 	hdr->magic = 0;
@@ -172,6 +175,16 @@ void wii_log_callback(void *param, const char *format, va_list args)
 	{
 		write(log_fd, log_buf, len);
 		fsync(log_fd);
+	}
+}
+
+void wii_log_close(void)
+{
+	if (log_fd >= 0)
+	{
+		fsync(log_fd);
+		close(log_fd);
+		log_fd = -1;
 	}
 }
 
@@ -278,4 +291,32 @@ void wii_mem_report(const char *where)
 			(unsigned) (m2_used / 1024),
 			(unsigned) (m2_peak / 1024),
 			(unsigned) ((m2_end - m2_start) / 1024));
+}
+
+//============================================================
+//  wii_mem_shutdown - hand the MEM2 arena back before exiting
+//
+//  Called once, right before main() returns. Logs what was
+//  still allocated (a leak check for game switching), gives
+//  the arena back to libogc and turns the MEM2 heap off:
+//  later free()s of MEM2 blocks are ignored and later
+//  allocations come from MEM1, so nothing can touch memory
+//  that libogc/HBC may reuse.
+//============================================================
+
+void wii_mem_shutdown(void)
+{
+	u32 level;
+
+	if (m2_closed)
+		return;
+
+	wii_log("[mem] shutdown: MEM2 still allocated %u KB (peak %u KB)\n",
+			(unsigned) (m2_used / 1024), (unsigned) (m2_peak / 1024));
+
+	_CPU_ISR_Disable(level);
+	if (m2_end != 0)
+		SYS_SetArena2Lo((void *) m2_start);
+	m2_closed = 1;
+	_CPU_ISR_Restore(level);
 }

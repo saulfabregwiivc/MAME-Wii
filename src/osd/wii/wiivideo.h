@@ -19,5 +19,6 @@ void wii_video_render(const render_primitive_list *primlist);
 int wii_render_width();
 int wii_render_height();
 void wii_shutdown_video();
+void wii_video_quiesce(void);
 
 #endif

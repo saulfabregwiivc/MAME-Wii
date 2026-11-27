@@ -11,6 +11,7 @@
 #include "wiiaudio.h"
 #include <gccore.h>
 #include <ogcsys.h>
+#include <unistd.h>
 #include "mame.h"
 
 #define AUDIO_BUFFER 3840 // (48000 / 50) * 2 * 2 = 3840
@@ -23,7 +24,9 @@ static int audiotimeout = 0;
 static lwpq_t audioqueue;
 static lwp_t audiothread;
 static mutex_t audiomutex;
-static BOOL killaudio = FALSE;
+static volatile BOOL killaudio = FALSE;
+static volatile BOOL audio_thread_done = FALSE;
+static BOOL audio_ready = FALSE;
 
 void osd_update_audio_stream(running_machine *machine, INT16 *buffer, int samples_this_frame)
 {
@@ -60,6 +63,7 @@ void *wii_audio_thread()
 		LWP_ThreadSleep(audioqueue);
 	}
 
+	audio_thread_done = TRUE;
 	return (void *)0;
 }
 
@@ -91,6 +95,7 @@ void wii_setup_audio()
 	LWP_CreateThread(&audiothread, wii_audio_thread, NULL, NULL, 0, 70);
 
 	AUDIO_Init(NULL);
+	audio_ready = TRUE;
 }
 
 void wii_init_audio(running_machine *machine)
@@ -114,11 +119,30 @@ void wii_init_audio(running_machine *machine)
 void wii_shutdown_audio()
 {
 	void *status;
+	int tries;
+
+	if (!audio_ready)
+		return;
+	audio_ready = FALSE;
+
 	AUDIO_StopDMA();
 	AUDIO_RegisterDMACallback(NULL);
+
+	// LWP_ThreadSignal only wakes a thread that is already sleeping on the
+	// queue, so keep signalling until the thread reports that it is done
+	// (a single signal can be lost if it arrives just before the sleep)
 	killaudio = TRUE;
-	LWP_ThreadSignal(audioqueue);
-	LWP_JoinThread(audiothread, &status);
-	LWP_CloseQueue(audioqueue);
-	LWP_MutexDestroy(audiomutex);
+	for (tries = 0; !audio_thread_done && tries < 200; tries++)
+	{
+		LWP_ThreadSignal(audioqueue);
+		usleep(5000);
+	}
+
+	// if the thread never exited, leak its objects instead of freeing them under it
+	if (audio_thread_done)
+	{
+		LWP_JoinThread(audiothread, &status);
+		LWP_CloseQueue(audioqueue);
+		LWP_MutexDestroy(audiomutex);
+	}
 }
