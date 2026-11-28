@@ -32,6 +32,8 @@ extern void wii_log(const char *format, ...);
 extern void wii_log_callback(void *param, const char *format, va_list args);
 extern void wii_log_close(void);
 extern void wii_mem_shutdown(void);
+extern void wii_mem_init_mem1(void);
+extern void wii_mem_machine_start(void);
 
 
 //============================================================
@@ -187,6 +189,9 @@ int main(int argc, char *argv[])
 	wii_setup_video();
 	wii_setup_audio();
 
+	// carve the big-block MEM1 heap now that video/GX/audio have their memory
+	wii_mem_init_mem1();
+
 	// cli_execute does the heavy lifting; if we have osd-specific options, we
 	// would pass them as the third parameter here
 	//ret = cli_execute(nargc, (char **) nargv, wii_mame_options);
@@ -226,6 +231,8 @@ int main(int argc, char *argv[])
 void osd_init(running_machine *machine)
 {
 	current_machine = machine;
+	wii_mem_machine_start();
+	wii_mem_report("machine start");
 	add_exit_callback(machine, wii_main_cleanup);
 	our_target = render_target_alloc(current_machine, NULL, 0);
 

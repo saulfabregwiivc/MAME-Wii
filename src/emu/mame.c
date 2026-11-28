@@ -180,6 +180,9 @@ static core_options *mame_opts;
 /* started empty? */
 static UINT8 started_empty;
 
+/* set when a game picked from the game select menu failed to start (e.g. out of memory) */
+static char startup_failed_msg[128];
+
 /* output channels */
 static output_callback_func output_cb[OUTPUT_CHANNEL_COUNT];
 static void *output_cb_param[OUTPUT_CHANNEL_COUNT];
@@ -333,6 +336,13 @@ int mame_execute(core_options *options)
 			ui_display_startup_screens(machine, firstrun, !settingsloaded);
 			firstrun = FALSE;
 
+			/* tell the user why we are back at the game select menu */
+			if (startup_failed_msg[0] != 0)
+			{
+				ui_popup_time(8, "%s", startup_failed_msg);
+				startup_failed_msg[0] = 0;
+			}
+
 			/* start resource tracking; note that soft_reset assumes it can */
 			/* call end_resource_tracking followed by begin_resource_tracking */
 			/* to clear out resources allocated between resets */
@@ -399,6 +409,17 @@ int mame_execute(core_options *options)
 			firstrun = TRUE;
 		}
 		exit_pending = mame->exit_pending;
+
+		/* a game chosen from the game select menu failed to start (typically not */
+		/* enough memory on the Wii): don't quit the whole program, go back to the menu */
+		if (error != MAMERR_NONE && !exit_pending && started_empty && driver != &GAME_NAME(empty))
+		{
+			mame_printf_error("%s failed to start (error %d), returning to the game select menu\n", driver->name, error);
+			sprintf(startup_failed_msg, "%s failed to start (error %d, not enough memory?). See mame_wii_log.txt", driver->name, error);
+			options_set_string(mame_options(), OPTION_GAMENAME, "", OPTION_PRIORITY_CMDLINE);
+			error = MAMERR_NONE;
+			firstrun = TRUE;
+		}
 
 		/* destroy the machine */
 		destroy_machine(machine);

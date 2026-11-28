@@ -48,6 +48,8 @@ static gx_tex *lastScreenTex = NULL;
 // thread. It is only read/written with listmutex held, and the render thread
 // marks itself busy while it uses a list, so wii_video_quiesce() can wait for it
 // to be idle before MAME frees bitmaps/textures at machine exit.
+extern void *wii_malloc_aligned32(size_t size);
+
 static const render_primitive_list *currlist = NULL;
 static lwp_t vidthread = LWP_THREAD_NULL;
 static volatile BOOL wii_stopping = FALSE;
@@ -277,7 +279,7 @@ static gx_tex *create_texture(render_primitive *prim)
 	case TEXFORMAT_RGB32:
 		newTex->format = GX_TF_RGBA8;
 		bpp = 4;
-		fixed = (newTex->data) ? newTex->data : memalign(32, height * width * bpp);
+		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -310,7 +312,7 @@ static gx_tex *create_texture(render_primitive *prim)
 	case TEXFORMAT_PALETTEA16:
 		newTex->format = GX_TF_RGB5A3;
 		bpp = 2;
-		fixed = (newTex->data) ? newTex->data : memalign(32, height * width * bpp);
+		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -334,7 +336,7 @@ static gx_tex *create_texture(render_primitive *prim)
 	case TEXFORMAT_RGB15:
 		newTex->format = GX_TF_RGB5A3;
 		bpp = 2;
-		fixed = (newTex->data) ? newTex->data : memalign(32, height * width * bpp);
+		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -358,7 +360,7 @@ static gx_tex *create_texture(render_primitive *prim)
 	case TEXFORMAT_YUY16:
 		newTex->format = GX_TF_RGBA8;
 		bpp = 4;
-		fixed = (newTex->data) ? newTex->data : memalign(32, height * width * bpp);
+		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
