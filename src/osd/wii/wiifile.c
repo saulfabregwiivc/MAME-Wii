@@ -7,7 +7,41 @@
 //
 //============================================================
 
+#include <string.h>
+#include <sys/stat.h>
 #include "osdcore.h"
+
+
+//============================================================
+//  create_parent_dirs
+//
+//  MAME asks for OPEN_FLAG_CREATE_PATHS when it writes nvram,
+//  diffs, snapshots, etc. into a folder that may not exist yet.
+//  fopen() will not create folders, so do it here.
+//============================================================
+
+static void create_parent_dirs(const char *path)
+{
+	char buf[512];
+	size_t i, len = strlen(path);
+
+	if (len == 0 || len >= sizeof(buf))
+		return;
+	strcpy(buf, path);
+
+	for (i = 1; i < len; i++)
+	{
+		if (buf[i] == '/' || buf[i] == '\\')
+		{
+			char sep = buf[i];
+			if (buf[i - 1] == ':' || buf[i - 1] == '/' || buf[i - 1] == '\\')
+				continue;			// device prefix ("sd:/") or doubled separator
+			buf[i] = 0;
+			mkdir(buf, 0777);		// fails harmlessly if it exists
+			buf[i] = sep;
+		}
+	}
+}
 
 
 //============================================================
@@ -34,6 +68,11 @@ file_error osd_open(const char *path, UINT32 openflags, osd_file **file, UINT64 
 
 	// open the file
 	fileptr = fopen(path, mode);
+	if (fileptr == NULL && (openflags & OPEN_FLAG_WRITE) && (openflags & OPEN_FLAG_CREATE_PATHS))
+	{
+		create_parent_dirs(path);
+		fileptr = fopen(path, mode);
+	}
 	if (fileptr == NULL)
 		return FILERR_NOT_FOUND;
 
