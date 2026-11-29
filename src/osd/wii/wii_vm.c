@@ -7,7 +7,8 @@
  * the MAME heaps, lazily grown pagefile, a small bump allocator for the
  * virtual window (VM_Alloc), safer init/deinit so it can be repeated for
  * every machine, paging statistics, and (with -DWII_VM_SELECT) a choice of
- * pagefile device: NAND (default), SD or USB.
+ * pagefile device: NAND (default), SD or USB. On SD/USB the pagefile is
+ * extended and fsync'ed when a block is allocated, not while paging.
  */
 
 #ifdef WII_VM
@@ -303,6 +304,21 @@ static int pf_write(u32 off, const void* buf, u32 len)
 	return 0;
 }
 
+#ifdef WII_VM_SELECT
+// FAT devices only: extend the file to 'upto' bytes now and commit the new size and
+// cluster chain to the disk with fsync. Called from VM_Alloc (normal context), so that
+// while the machine runs the page faults only overwrite clusters that already exist and
+// never change the FAT or the directory entry.
+static int pf_reserve(u32 upto)
+{
+	if (pagefile_len >= upto)
+		return 0;
+	if (pf_fill_to(upto) != 0)
+		return -1;
+	return fsync(pagefile_fd) == 0 ? 0 : -1;
+}
+#endif
+
 // creates an empty pagefile; returns 0 on success
 static int pf_open(void)
 {
@@ -525,6 +541,16 @@ void* VM_Alloc(size_t size)
 	}
 	p = vm_next;
 	vm_next += size;
+#ifdef WII_VM_SELECT
+	// SD/USB: reserve the disk space for the block now (see pf_reserve); if the disk
+	// is full the allocation fails and MAME reports the lack of memory as usual
+	if (pf_backend != VM_BACKEND_NAND && pf_reserve(vm_next - (u32)VM_Base) != 0)
+	{
+		vm_next = p;
+		LWP_MutexUnlock(vm_mutex);
+		return NULL;
+	}
+#endif
 	LWP_MutexUnlock(vm_mutex);
 	return (void*)p;
 }

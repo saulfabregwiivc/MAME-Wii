@@ -79,33 +79,28 @@ OSDOBJS = \
 #-------------------------------------------------
 # virtual memory rescue mode (pagefile paging)
 #
-# Off by default. To build it in, do ONE of:
-#   - run make with WII_VM=1 (for example: make WII_VM=1 SUBTARGET=tiny_mystwarr)
-#   - or add this line to the main makefile, before the "include" lines:
-#         DEFS += -DWII_VM
+# Both switches are ON by default:
+#   WII_VM        builds the virtual memory code (-DWII_VM): wii_vm.c, dsihandler.S
+#                 and the hooks in mame.c, konamiic.c, wiimem2.c and wiifile.c
+#   WII_VM_SELECT adds the choice of pagefile device (-DWII_VM_SELECT): vm.cfg in
+#                 the mame folder selects nand (default), sd or usb. Without it
+#                 the pagefile always lives in the NAND.
 #
-# The pagefile lives in the NAND unless the choice of device is also enabled:
-#   - make WII_VM=1 WII_VM_SELECT=1
-#   - or add: DEFS += -DWII_VM_SELECT
-# which makes MAME Wii read vm.cfg (in the mame folder) and use the NAND (default),
-# the SD card or the USB drive. WII_VM_SELECT has no effect without WII_VM.
+# To turn them off, set the make variable to 0:
+#   make WII_VM_SELECT=0      virtual memory on, NAND only
+#   make WII_VM=0             no virtual memory at all (WII_VM_SELECT is ignored)
+# (or change the defaults below). Do not add -DWII_VM / -DWII_VM_SELECT to DEFS by
+# hand; use these variables. After changing them do a "make clean".
 #-------------------------------------------------
 
-ifneq ($(filter -DWII_VM,$(DEFS)),)
-WII_VM = 1
-endif
-ifneq ($(filter -DWII_VM_SELECT,$(DEFS)),)
-WII_VM_SELECT = 1
-endif
+WII_VM ?= 1
+WII_VM_SELECT ?= 1
 
-ifdef WII_VM
-ifeq ($(filter -DWII_VM,$(DEFS)),)
+# a switch is on unless it is empty, 0, no or false
+ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM))),)
 DEFS += -DWII_VM
-endif
-ifdef WII_VM_SELECT
-ifeq ($(filter -DWII_VM_SELECT,$(DEFS)),)
+ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM_SELECT))),)
 DEFS += -DWII_VM_SELECT
-endif
 endif
 OSDOBJS += \
 	$(WIIOBJ)/wii_vm.o \

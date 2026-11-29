@@ -11,30 +11,34 @@ Que hace
     - Al terminar esa maquina todo se libera y el archivo se borra.
   Los juegos que ya caben en memoria NO usan memoria virtual.
 
-Como compilarlo (por defecto NO se compila nada de esto)
-  Todo el codigo de memoria virtual (wii_vm.c, dsihandler.S y las partes de
-  wiimem2.c, mame.c, konamiic.c y wiifile.c) solo existe si se define WII_VM.
+Como compilarlo
+  La memoria virtual y la eleccion de dispositivo estan ACTIVADAS por defecto
+  en src/osd/wii/wii.mak (WII_VM ?= 1 y WII_VM_SELECT ?= 1), asi que basta:
+      make
 
-  Paginacion en la NAND (comportamiento por defecto de la VM):
-      make WII_VM=1 SUBTARGET=tiny_mystwarr
-    o bien anadir a src/../makefile (raiz), ANTES de las lineas "include":
-      DEFS += -DWII_VM
+  Para desactivarlas, con variables de make:
+      make WII_VM_SELECT=0 ...   memoria virtual solo en la NAND
+      make WII_VM=0 ...          sin memoria virtual (WII_VM_SELECT se ignora)
+  (o cambiar los valores por defecto en wii.mak). No anadas -DWII_VM ni
+  -DWII_VM_SELECT a DEFS a mano. Tras cambiar estas variables haz "make clean"
+  (o borra los .o de obj/).
 
-  Con eleccion de dispositivo (NAND, SD o USB):
-      make WII_VM=1 WII_VM_SELECT=1 SUBTARGET=tiny_mystwarr
-    o bien anadir al makefile de la raiz:
-      DEFS += -DWII_VM
-      DEFS += -DWII_VM_SELECT
-  WII_VM_SELECT sin WII_VM no hace nada.
-  Despues de cambiar estos flags haz "make clean" (o borra los .o de obj/).
+  Con WII_VM activo se compila wii_vm.c, dsihandler.S y las partes de wiimem2.c,
+  mame.c, konamiic.c y wiifile.c que usan la memoria virtual; con WII_VM=0 nada
+  de ese codigo existe en el ejecutable.
 
-Eleccion del dispositivo (solo con WII_VM_SELECT)
+Eleccion del dispositivo (solo con WII_VM_SELECT activo, que es el valor por defecto)
   El archivo vm.cfg en la carpeta mame se lee cada vez que se activa la memoria
   virtual (se crea con "pagefile = nand" si falta):
       pagefile = nand   (por defecto) /tmp/pagefile.sys en la NAND
       pagefile = sd     sd:/mame/pagefile.sys
       pagefile = usb    usb:/mame/pagefile.sys
   Si el dispositivo elegido no se puede usar, se usa la NAND.
+  En SD/USB el archivo se amplia y se confirma a disco (fsync) cuando MAME
+  reserva cada bloque de la ventana virtual (VM_Alloc), no mientras se pagina:
+  durante el juego los fallos de pagina solo sobrescriben clusters ya
+  asignados, sin tocar la FAT ni el directorio. Si el disco se llena, la
+  reserva falla y el juego informa de falta de memoria como siempre.
   Con SD/USB, wiifile.c lee/escribe a traves de un buffer intermedio cuando el
   destino esta en la ventana virtual, para no reentrar en libfat desde el
   manejador de fallos de pagina.
@@ -56,8 +60,10 @@ Requisitos y avisos
   - En Dolphin hay que activar "Enable MMU".
   - Cargar el juego tarda mas. Las escrituras a la NAND gastan el flash; las
     paginas nuevas ya no se escriben dos veces (antes se rellenaba con ceros).
-  - Con SD/USB: si la consola se apaga con el archivo abierto, FAT puede
-    quedar inconsistente. Codigo sin probar en hardware real.
+  - Con SD/USB: la reserva previa reduce el riesgo, pero no lo elimina: libfat
+    guarda escrituras en cache y un apagado brusco puede dejar datos a medias
+    (y el archivo pagefile.sys sin borrar). La reserva anade tiempo de carga
+    (se escriben ceros por adelantado). Codigo sin probar en hardware real.
 
 Licencias
   wii_vm.c / wii_vm.h: Copyright 2013 tueidj, usado con permiso del autor
