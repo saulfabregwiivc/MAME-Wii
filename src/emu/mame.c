@@ -106,7 +106,8 @@ struct _region_info
 	astring *		name;
 	UINT32			length;
 	UINT32			flags;
-	UINT8			padding[32 - 2 * sizeof(void *) - 2 * sizeof(UINT32)];
+	UINT8 *			data;
+	UINT8			padding[32 - 3 * sizeof(void *) - 2 * sizeof(UINT32)];
 	UINT8			base[1];
 };
 
@@ -182,6 +183,18 @@ static UINT8 started_empty;
 
 /* set when a game picked from the game select menu failed to start (e.g. out of memory) */
 static char startup_failed_msg[128];
+
+#ifdef WII_VM
+/* Wii: virtual memory rescue mode (see src/osd/wii/wiimem2.c) */
+extern void wii_vm_request(void);
+extern int wii_mem_failed(void);
+extern void wii_vm_machine_begin(void);
+extern void wii_vm_machine_end(void);
+extern void *wii_vm_region_alloc(const char *name, size_t size);
+
+/* driver that was already retried with virtual memory */
+static const game_driver *vm_retry_driver = NULL;
+#endif
 
 /* output channels */
 static output_callback_func output_cb[OUTPUT_CHANNEL_COUNT];
@@ -325,6 +338,9 @@ int mame_execute(core_options *options)
 			}
 
 			/* then finish setting up our local machine */
+#ifdef WII_VM
+			wii_vm_machine_begin();		/* before the ROMs are loaded */
+#endif
 			init_machine(machine);
 
 			/* load the configuration settings and NVRAM */
@@ -414,15 +430,36 @@ int mame_execute(core_options *options)
 		/* enough memory on the Wii): don't quit the whole program, go back to the menu */
 		if (error != MAMERR_NONE && !exit_pending && started_empty && driver != &GAME_NAME(empty))
 		{
-			mame_printf_error("%s failed to start (error %d), returning to the game select menu\n", driver->name, error);
-			sprintf(startup_failed_msg, "%s failed to start (error %d, not enough memory?). See mame_wii_log.txt", driver->name, error);
-			options_set_string(mame_options(), OPTION_GAMENAME, "", OPTION_PRIORITY_CMDLINE);
-			error = MAMERR_NONE;
-			firstrun = TRUE;
+#ifdef WII_VM
+			if (wii_mem_failed() && driver != vm_retry_driver)
+			{
+				/* not enough memory: start the same game again, this time with the big ROM regions */
+				/* in virtual memory (slower, and loading takes longer) */
+				mame_printf_error("%s ran out of memory (error %d), retrying with virtual memory\n", driver->name, error);
+				vm_retry_driver = driver;
+				wii_vm_request();
+				strcpy(startup_failed_msg, "Not enough memory: using virtual memory (slower)");
+				error = MAMERR_NONE;
+			}
+			else
+#endif
+			{
+#ifdef WII_VM
+				vm_retry_driver = NULL;
+#endif
+				mame_printf_error("%s failed to start (error %d), returning to the game select menu\n", driver->name, error);
+				sprintf(startup_failed_msg, "%s failed to start (error %d, not enough memory?). See mame_wii_log.txt", driver->name, error);
+				options_set_string(mame_options(), OPTION_GAMENAME, "", OPTION_PRIORITY_CMDLINE);
+				error = MAMERR_NONE;
+				firstrun = TRUE;
+			}
 		}
 
 		/* destroy the machine */
 		destroy_machine(machine);
+#ifdef WII_VM
+		wii_vm_machine_end();
+#endif
 
 		/* reset the options */
 		mame_opts = NULL;
@@ -806,7 +843,17 @@ UINT8 *memory_region_alloc(running_machine *machine, const char *name, UINT32 le
     		fatalerror("memory_region_alloc called with duplicate region name \"%s\"\n", name);
 
 	/* allocate the region */
+#ifdef WII_VM
+	/* big graphics/sample regions may live in virtual memory (rescue mode); the header stays in RAM */
+	{
+		UINT8 *vmdata = (UINT8 *)wii_vm_region_alloc(name, length);
+		info = (region_info *)alloc_array_or_die(UINT8, sizeof(*info) + (vmdata != NULL ? 0 : length));
+		info->data = (vmdata != NULL) ? vmdata : info->base;
+	}
+#else
 	info = (region_info *)alloc_array_or_die(UINT8, sizeof(*info) + length);
+	info->data = info->base;
+#endif
 	info->next = NULL;
 	info->name = astring_dupc(name);
 	info->length = length;
@@ -814,7 +861,7 @@ UINT8 *memory_region_alloc(running_machine *machine, const char *name, UINT32 le
 
 	/* hook us into the list */
 	*infoptr = info;
-	return info->base;
+	return info->data;
 }
 
 
@@ -862,7 +909,7 @@ UINT8 *memory_region(running_machine *machine, const char *name)
     /* make sure we don't have a region of the same name */
     for (info = mame->regions; info != NULL; info = info->next)
     	if (astring_cmpc(info->name, name) == 0)
-    		return info->base;
+    		return info->data;
 
     return NULL;
 }

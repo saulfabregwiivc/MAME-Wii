@@ -21,6 +21,11 @@
 #include <stdlib.h>
 #include <malloc.h>
 #include <string.h>
+#include <errno.h>
+#include "wii_vm.h"
+
+void wii_log(const char *format, ...);
+#include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <fcntl.h>
@@ -36,10 +41,13 @@
 #define MEM2_MARGIN			(2 * 1024 * 1024)
 
 // MEM1 left to libc's own heap (small blocks, GX textures) after the big
-// MEM1 heap has been carved out of the arena. Everything else goes to the
+// MEM1 heap has been carved out of the arena (see wii_mem_init_mem1). Everything else goes to the
 // big MEM1 heap, which holds only large blocks and is therefore not
 // fragmented by long-lived small allocations.
-#define MEM1_SMALL_RESERVE	(1400 * 1024)
+#define MEM1_BIG_WANT		(16896 * 1024)		// 16.5 MB: a 16 MB block plus some slack
+// blocks at least this big may use the big MEM1 heap right away; smaller ones only as a last resort
+#define MEM1_BIG_MIN		(1024 * 1024)
+#define MEM1_SMALL_MIN		(256 * 1024)		// never leave libc's heap less than this
 
 // allocations of at least this many bytes are logged (helps to spot memory hogs)
 #define BIG_ALLOC_LOG		(1024 * 1024)
@@ -71,6 +79,7 @@ static bigheap m2;					// MEM2
 static bigheap m1;					// big blocks in MEM1
 static int m2_inited = 0;
 static int mem_closed = 0;			// set by wii_mem_shutdown(): the arenas were handed back
+static int mem_failed = 0;			// set when an allocation could not be satisfied
 static u32 m1_old_hi = 0;			// arena 1 top before we carved the big MEM1 heap
 
 static void m2_init(void)
@@ -100,22 +109,28 @@ static void m2_init(void)
 //
 //  Call once from main(), after the video/GX setup has taken
 //  its share and before MAME starts. Whatever is left of
-//  arena 1 after MEM1_SMALL_RESERVE becomes a separate lwp heap
+//  arena 1 (all but MEM1_SMALL_MIN, up to MEM1_BIG_WANT) becomes a separate lwp heap
 //  for large blocks. libc's heap (small blocks, textures) keeps
-//  MEM1_SMALL_RESERVE bytes, and both heaps fall back to MEM2.
+//  the rest, and both heaps fall back to MEM2.
 //============================================================
 
 void wii_mem_init_mem1(void)
 {
 	u32 lo = (u32) SYS_GetArena1Lo();
 	u32 hi = (u32) SYS_GetArena1Hi();
-	u32 base;
+	u32 base, size;
 
-	if (m1.end != 0 || hi <= lo + MEM1_SMALL_RESERVE + 1024 * 1024)
+	if (m1.end != 0 || hi <= lo + MEM1_SMALL_MIN + 1024 * 1024)
 		return;
 
-	base = (lo + MEM1_SMALL_RESERVE + 31) & ~31;		// libc's heap keeps [lo, base)
-	if (base >= hi)
+	// the big heap gets MEM1_BIG_WANT bytes (a 16 MB graphics block must fit, and a
+	// few small blocks that end up in this heap must not get in its way); libc's
+	// heap keeps the rest of the arena, but at least MEM1_SMALL_MIN
+	size = MEM1_BIG_WANT;
+	if (size > hi - lo - MEM1_SMALL_MIN)
+		size = hi - lo - MEM1_SMALL_MIN;
+	base = (hi - size) & ~31;
+	if (base <= lo)
 		return;
 
 	__lwp_heap_init(&m1.heap, (void *) base, hi - base, 32);
@@ -123,6 +138,9 @@ void wii_mem_init_mem1(void)
 	m1.end = hi;
 	m1_old_hi = hi;
 	SYS_SetArena1Hi((void *) base);
+
+	wii_log("[mem] MEM1 big heap %u KB, libc heap keeps %u KB\n",
+			(unsigned) ((hi - base) / 1024), (unsigned) ((base - lo) / 1024));
 }
 
 static inline int bh_owns(bigheap *bh, void *ptr)
@@ -278,7 +296,18 @@ void *__wrap_malloc(size_t size)
 
 	if (size >= MEM2_THRESHOLD)
 	{
-		p = big_alloc(size);
+		if (size >= MEM1_BIG_MIN)
+			p = big_alloc(size);			// MEM2, then the big MEM1 heap
+		else
+		{
+			u32 level;
+
+			if (!m2_inited)
+				m2_init();
+			_CPU_ISR_Disable(level);
+			p = bh_alloc_locked(&m2, size);		// mid-size: MEM2, then libc's heap (below)
+			_CPU_ISR_Restore(level);
+		}
 		if (p != NULL)
 		{
 			if (size >= BIG_ALLOC_LOG)
@@ -288,12 +317,13 @@ void *__wrap_malloc(size_t size)
 	}
 
 	p = __real_malloc(size);
-	if (p == NULL && size < MEM2_THRESHOLD)
-		p = big_alloc(size);		// libc's MEM1 heap is full: small blocks may go to the big heaps
+	if (p == NULL)
+		p = big_alloc(size);		// libc's MEM1 heap is full: last resort, any size may go to the big heaps
 
 	if (p == NULL)
 	{
 		struct mallinfo mi = mallinfo();
+		mem_failed = 1;
 		wii_log("[mem] malloc(%u) FAILED (MEM2 used %u KB, free %u KB; MEM1 big heap used %u KB, free %u KB; libc heap free %u KB)\n",
 				(unsigned) size,
 				(unsigned) (m2.used / 1024), (unsigned) ((m2.end - m2.start - m2.used) / 1024),
@@ -325,6 +355,10 @@ void __wrap_free(void *ptr)
 	if (ptr == NULL)
 		return;
 
+	// blocks in the virtual memory window are released all at once by VM_Deinit
+	if (VM_Owns(ptr))
+		return;
+
 	if (m2_owns(ptr))
 	{
 		_CPU_ISR_Disable(level);
@@ -353,6 +387,9 @@ void *__wrap_realloc(void *ptr, size_t size)
 		__wrap_free(ptr);
 		return NULL;
 	}
+
+	if (VM_Owns(ptr))
+		return NULL;		// not supported (VM blocks have no size header)
 
 	if (!m2_owns(ptr) && !m1_owns(ptr))
 		return __real_realloc(ptr, size);
@@ -437,4 +474,100 @@ void wii_mem_shutdown(void)
 		SYS_SetArena1Hi((void *) m1_old_hi);
 	mem_closed = 1;
 	_CPU_ISR_Restore(level);
+}
+
+//============================================================
+//  Virtual memory rescue mode
+//
+//  Normally MAME runs entirely from MEM1/MEM2. A game that does
+//  not fit (mame.c notices because an allocation failed while it
+//  started) is started again with wii_vm_request() set. For that
+//  machine a pagefile in NAND (wii_vm.c) backs a window of virtual
+//  memory, and the big read-mostly ROM regions are placed in it
+//  (wii_vm_region_alloc). The pool of real RAM that backs the
+//  window is taken from the normal heaps, so the mode is only
+//  used for the machine that needs it and everything is released
+//  when that machine ends.
+//============================================================
+
+// size of the virtual window and of the real RAM that backs it
+#define VM_WINDOW_SIZE		(48 * 1024 * 1024)
+#define VM_POOL_SIZE		(8 * 1024 * 1024)
+
+// regions at least this big go to virtual memory
+#define VM_MIN_REGION		(1024 * 1024)
+
+static int vm_wanted = 0;
+
+void wii_vm_request(void)
+{
+	vm_wanted = 1;
+}
+
+// true if an allocation failed since the last wii_vm_machine_begin
+int wii_mem_failed(void)
+{
+	return mem_failed;
+}
+
+// called before a machine is initialized (before its ROMs are loaded)
+void wii_vm_machine_begin(void)
+{
+	int want = vm_wanted;
+
+	mem_failed = 0;
+	vm_wanted = 0;			// the request is for this machine only
+
+	if (!want || mem_closed)
+		return;
+
+	if (VM_Init(VM_WINDOW_SIZE, VM_POOL_SIZE) == NULL)
+	{
+		wii_log("[vm] VM_Init failed (errno %d); starting without virtual memory\n", errno);
+		return;
+	}
+	wii_log("[vm] virtual memory on: %u MB window, %u MB real RAM pool\n",
+			(unsigned) (VM_WINDOW_SIZE / (1024 * 1024)), (unsigned) (VM_POOL_SIZE / (1024 * 1024)));
+	wii_mem_report("vm on");
+}
+
+// called after a machine has been destroyed
+void wii_vm_machine_end(void)
+{
+	u32 pageins, pageouts, zerofills, errors, used;
+
+	// (vm_wanted is not cleared here: mame.c asks for the retry before the failed
+	// machine is destroyed, and the request is consumed by wii_vm_machine_begin)
+	if (!VM_IsActive())
+		return;
+
+	VM_GetStats(&pageins, &pageouts, &zerofills, &errors, &used);
+	wii_log("[vm] virtual memory off: %u KB used, page-ins %u, page-outs %u, zero-fills %u, errors %u\n",
+			(unsigned) (used / 1024), (unsigned) pageins, (unsigned) pageouts,
+			(unsigned) zerofills, (unsigned) errors);
+	VM_Deinit();
+}
+
+// block from the virtual window, or NULL when the mode is off (or full)
+void *wii_vm_alloc(size_t size)
+{
+	void *p;
+
+	if (!VM_IsActive())
+		return NULL;
+	p = VM_Alloc(size);
+	if (p != NULL)
+		wii_log("[vm] %u KB in virtual memory\n", (unsigned) (size / 1024));
+	return p;
+}
+
+// memory for a ROM region: only large graphics/sample regions go to virtual memory
+// (the CPU ROMs are executed all the time and stay in real RAM)
+void *wii_vm_region_alloc(const char *name, size_t size)
+{
+	if (size < VM_MIN_REGION)
+		return NULL;
+	if (strncmp(name, "gfx", 3) != 0 && strcmp(name, "shared") != 0)
+		return NULL;
+	return wii_vm_alloc(size);
 }

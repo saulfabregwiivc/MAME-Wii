@@ -1150,6 +1150,9 @@ Registers (word-wise):
 ***************************************************************************/
 
 #include "driver.h"
+#ifdef WII_VM
+extern void *wii_vm_alloc(size_t size);
+#endif
 #include "video/konamiic.h"
 
 #define VERBOSE 0
@@ -3874,7 +3877,13 @@ void K055673_vh_start(running_machine *machine, const char *gfx_memory_region, i
 		size4 = (memory_region_length(machine, gfx_memory_region)/(1024*1024))/5;
 		size4 *= 4*1024*1024;
 		/* set the # of tiles based on the 4bpp section */
-		K055673_rom = auto_alloc_array(machine, UINT16, size4 * 5 / 8);
+		K055673_rom = NULL;
+#ifdef WII_VM
+		/* this 5bpp copy is only read to decode sprites; in the Wii's virtual memory rescue mode it lives there */
+		K055673_rom = (UINT16 *)wii_vm_alloc(size4 * 5 / 8 * sizeof(UINT16));
+#endif
+		if (K055673_rom == NULL)
+			K055673_rom = auto_alloc_array(machine, UINT16, size4 * 5 / 8);
 		d = (UINT8 *)K055673_rom;
 		// now combine the graphics together to form 5bpp
 		s1 = memory_region(machine, gfx_memory_region); // 4bpp area

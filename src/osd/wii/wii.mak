@@ -74,7 +74,17 @@ OSDCOREOBJS = \
 
 OSDOBJS = \
 	$(WIIOBJ)/wiimain.o \
-	$(WIIOBJ)/wiimem2.o
+	$(WIIOBJ)/wiimem2.o \
+	$(WIIOBJ)/wii_vm.o \
+	$(WIIOBJ)/dsihandler.o
+
+# virtual memory rescue mode (hooks in mame.c and konamiic.c)
+DEFS += -DWII_VM
+
+# assembly sources (the DSI exception stub of the virtual memory code)
+$(WIIOBJ)/%.o: $(WIISRC)/%.S | $(OSPREBUILD)
+	@echo Assembling $<...
+	$(CC) $(CDEFS) $(CFLAGS) -c $< -o $@
 
 
 #-------------------------------------------------
