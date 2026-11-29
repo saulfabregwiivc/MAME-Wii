@@ -190,10 +190,14 @@ extern void wii_vm_request(void);
 extern int wii_mem_failed(void);
 extern void wii_vm_machine_begin(void);
 extern void wii_vm_machine_end(void);
+extern const char *wii_vm_backend_name(void);
 extern void *wii_vm_region_alloc(const char *name, size_t size);
 
 /* driver that was already retried with virtual memory */
 static const game_driver *vm_retry_driver = NULL;
+
+/* set when the machine being started is a retry with virtual memory: the popup tells where the pagefile is */
+static int vm_retry_notice = 0;
 #endif
 
 /* output channels */
@@ -352,6 +356,21 @@ int mame_execute(core_options *options)
 			ui_display_startup_screens(machine, firstrun, !settingsloaded);
 			firstrun = FALSE;
 
+#ifdef WII_VM
+			/* virtual memory retry: say where the pagefile is (NAND, SD or USB, as chosen in vm.cfg */
+			/* and possibly changed by a fallback when the machine was initialized) */
+			if (vm_retry_notice)
+			{
+				const char *medium = wii_vm_backend_name();
+
+				vm_retry_notice = 0;
+				if (medium != NULL)
+					ui_popup_time(8, "Not enough memory: using virtual memory on %s (slower)", medium);
+				else
+					ui_popup_time(8, "Not enough memory: virtual memory could not be started");
+			}
+#endif
+
 			/* tell the user why we are back at the game select menu */
 			if (startup_failed_msg[0] != 0)
 			{
@@ -438,7 +457,7 @@ int mame_execute(core_options *options)
 				mame_printf_error("%s ran out of memory (error %d), retrying with virtual memory\n", driver->name, error);
 				vm_retry_driver = driver;
 				wii_vm_request();
-				strcpy(startup_failed_msg, "Not enough memory: using virtual memory (slower)");
+				vm_retry_notice = 1;		/* the popup is made once the pagefile device is known */
 				error = MAMERR_NONE;
 			}
 			else

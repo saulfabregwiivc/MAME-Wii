@@ -508,6 +508,8 @@ void wii_mem_shutdown(void)
 
 static int vm_wanted = 0;
 
+const char *wii_vm_backend_name(void);
+
 #ifdef WII_VM_SELECT
 //============================================================
 //  vm.cfg - which device holds the pagefile
@@ -632,7 +634,7 @@ void wii_vm_machine_begin(void)
 	}
 	wii_log("[vm] virtual memory on: %u MB window, %u MB real RAM pool, pagefile on %s\n",
 			(unsigned) (VM_WINDOW_SIZE / (1024 * 1024)), (unsigned) (VM_POOL_SIZE / (1024 * 1024)),
-			VM_GetBackend() == VM_BACKEND_SD ? "SD" : VM_GetBackend() == VM_BACKEND_USB ? "USB" : "NAND");
+			wii_vm_backend_name());
 	wii_mem_report("vm on");
 }
 
@@ -651,6 +653,15 @@ void wii_vm_machine_end(void)
 			(unsigned) (used / 1024), (unsigned) pageins, (unsigned) pageouts,
 			(unsigned) zerofills, (unsigned) errors);
 	VM_Deinit();
+}
+
+// name of the device that holds the pagefile of the running machine ("NAND", "SD" or
+// "USB"), or NULL if virtual memory is not active
+const char *wii_vm_backend_name(void)
+{
+	if (!VM_IsActive())
+		return NULL;
+	return VM_GetBackend() == VM_BACKEND_SD ? "SD" : VM_GetBackend() == VM_BACKEND_USB ? "USB" : "NAND";
 }
 
 // block from the virtual window, or NULL when the mode is off (or full)
