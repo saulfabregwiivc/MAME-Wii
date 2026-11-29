@@ -518,6 +518,8 @@ static int vm_wanted = 0;
 
 #define VM_CFG_NAME		"vm.cfg"
 
+void wii_vm_ensure_cfg(void);
+
 static const char vm_cfg_default[] =
 	"# MAME Wii virtual memory (paging)\r\n"
 	"# pagefile = nand | sd | usb\r\n"
@@ -527,23 +529,50 @@ static const char vm_cfg_default[] =
 	"# If the chosen device can't be used, the NAND is used instead.\r\n"
 	"pagefile = nand\r\n";
 
+//============================================================
+//  wii_vm_ensure_cfg
+//
+//  Called from main() on startup (like the default.cfg check):
+//  if vm.cfg is missing or empty, write the default one.
+//============================================================
+
+void wii_vm_ensure_cfg(void)
+{
+	FILE *f = fopen(VM_CFG_NAME, "rb");
+	long size = -1;
+
+	if (f != NULL)
+	{
+		if (fseek(f, 0, SEEK_END) == 0)
+			size = ftell(f);
+		fclose(f);
+		if (size > 0)
+			return;
+	}
+
+	f = fopen(VM_CFG_NAME, "wb");
+	if (f == NULL)
+	{
+		wii_log("[vm] could not create %s\n", VM_CFG_NAME);
+		return;
+	}
+	fputs(vm_cfg_default, f);
+	fclose(f);
+	wii_log("[vm] %s was missing, wrote the default (pagefile = nand)\n", VM_CFG_NAME);
+}
+
 static int vm_read_backend(void)
 {
 	char line[128];
 	int backend = VM_BACKEND_NAND;
-	FILE *f = fopen(VM_CFG_NAME, "r");
+	FILE *f;
 
+	// normally created at startup; this also covers it being deleted while running
+	wii_vm_ensure_cfg();
+
+	f = fopen(VM_CFG_NAME, "r");
 	if (f == NULL)
-	{
-		f = fopen(VM_CFG_NAME, "w");
-		if (f != NULL)
-		{
-			fputs(vm_cfg_default, f);
-			fclose(f);
-			wii_log("[vm] %s was missing, wrote the default (pagefile = nand)\n", VM_CFG_NAME);
-		}
 		return backend;
-	}
 
 	while (fgets(line, sizeof(line), f) != NULL)
 	{

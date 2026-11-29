@@ -33,6 +33,9 @@ extern void wii_log_callback(void *param, const char *format, va_list args);
 extern void wii_log_close(void);
 extern void wii_mem_shutdown(void);
 extern void wii_mem_init_mem1(void);
+#if defined(WII_VM) && defined(WII_VM_SELECT)
+extern void wii_vm_ensure_cfg(void);
+#endif
 extern void wii_mem_machine_start(void);
 
 
@@ -184,6 +187,12 @@ int main(int argc, char *argv[])
 	// first run / deleted config: restore the default control mapping
 	if (cwd_ok)
 		wii_ensure_default_cfg();
+
+#if defined(WII_VM) && defined(WII_VM_SELECT)
+	// likewise for the virtual memory settings (which device holds the pagefile)
+	if (cwd_ok)
+		wii_vm_ensure_cfg();
+#endif
 
 	wii_setup_width(); 
 	wii_setup_video();

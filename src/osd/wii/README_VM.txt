@@ -28,8 +28,9 @@ Como compilarlo
   de ese codigo existe en el ejecutable.
 
 Eleccion del dispositivo (solo con WII_VM_SELECT activo, que es el valor por defecto)
-  El archivo vm.cfg en la carpeta mame se lee cada vez que se activa la memoria
-  virtual (se crea con "pagefile = nand" si falta):
+  El archivo vm.cfg en la carpeta mame (usb:/mame/ o sd:/mame/) se crea al
+  arrancar MAME Wii con "pagefile = nand" si falta (o esta vacio) y se lee cada
+  vez que se activa la memoria virtual, asi que se puede editar sin reiniciar:
       pagefile = nand   (por defecto) /tmp/pagefile.sys en la NAND
       pagefile = sd     sd:/mame/pagefile.sys
       pagefile = usb    usb:/mame/pagefile.sys
