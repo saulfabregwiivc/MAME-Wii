@@ -6,8 +6,11 @@
  * Adapted for MAME Wii: no progress bar/video init, physical pool taken from
  * the MAME heaps, lazily grown pagefile, a small bump allocator for the
  * virtual window (VM_Alloc), safer init/deinit so it can be repeated for
- * every machine, and paging statistics.
+ * every machine, paging statistics, and (with -DWII_VM_SELECT) a choice of
+ * pagefile device: NAND (default), SD or USB.
  */
+
+#ifdef WII_VM
 
 #include <gccore.h>
 #include <stdio.h>
@@ -17,6 +20,11 @@
 #include <ogc/machine/processor.h>
 
 #include <string.h>
+#ifdef WII_VM_SELECT
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#endif
 
 #include "wii_vm.h"
 
@@ -39,6 +47,11 @@
 #define PTE_COUNT        (PTE_SIZE>>3)
 
 #define VM_FILENAME      "/tmp/pagefile.sys"
+#ifdef WII_VM_SELECT
+// pagefile on a FAT device (the mame folder is created by MAME Wii on startup)
+#define VM_FILENAME_SD   "sd:/mame/pagefile.sys"
+#define VM_FILENAME_USB  "usb:/mame/pagefile.sys"
+#endif
 
 // keeps a record of each currently mapped page
 typedef union
@@ -102,6 +115,11 @@ static void* mem_raw = NULL;
 
 static int pagefile_fd = -1;
 static u32 pagefile_len = 0;
+static int pf_backend = VM_BACKEND_NAND;			// backend of the open pagefile
+#ifdef WII_VM_SELECT
+static int pf_choice = VM_BACKEND_NAND;				// backend requested with VM_SetBackend
+static const char* pf_path = NULL;					// path of the pagefile when it is a FAT file
+#endif
 static mutex_t vm_mutex = LWP_MUTEX_NULL;
 static u32 vm_initialized = 0;
 static int vm_atexit_done = 0;
@@ -223,9 +241,42 @@ static void tlbia(void)
 		asm volatile("tlbie %0" :: "r" (i*PAGE_SIZE));
 }
 
-// make sure the pagefile is at least 'upto' bytes long (it grows on demand,
-// so loading is not delayed by writing the whole file up front)
-static int pagefile_grow(u32 upto)
+//============================================================
+//  pagefile backends
+//
+//  NAND: ISFS file in /tmp (always available, the default).
+//  SD/USB (only with -DWII_VM_SELECT): a normal file through libfat.
+//  The functions below are also called from the DSI handler.
+//  Using libfat there is only safe while nothing else is inside
+//  libfat on the same thread; osd_read/osd_write (wiifile.c) never
+//  read into or write from the virtual window directly for that reason.
+//============================================================
+
+static int pf_raw_write(u32 off, const void* buf, u32 len)
+{
+#ifdef WII_VM_SELECT
+	if (pf_backend != VM_BACKEND_NAND)
+		return (lseek(pagefile_fd, off, SEEK_SET) == (off_t)off
+			&& write(pagefile_fd, buf, len) == (int)len) ? 0 : -1;
+#endif
+	return (ISFS_Seek(pagefile_fd, off, SEEK_SET) >= 0
+		&& ISFS_Write(pagefile_fd, buf, len) == (s32)len) ? 0 : -1;
+}
+
+static int pf_raw_read(u32 off, void* buf, u32 len)
+{
+#ifdef WII_VM_SELECT
+	if (pf_backend != VM_BACKEND_NAND)
+		return (lseek(pagefile_fd, off, SEEK_SET) == (off_t)off
+			&& read(pagefile_fd, buf, len) == (int)len) ? 0 : -1;
+#endif
+	return (ISFS_Seek(pagefile_fd, off, SEEK_SET) >= 0
+		&& ISFS_Read(pagefile_fd, buf, len) == (s32)len) ? 0 : -1;
+}
+
+// the file grows on demand (so loading is not delayed by writing the whole file
+// up front): only the gap between the current end and 'upto' is filled with zeros
+static int pf_fill_to(u32 upto)
 {
 	while (pagefile_len < upto)
 	{
@@ -233,13 +284,74 @@ static int pagefile_grow(u32 upto)
 
 		if (n > sizeof(zero_buf))
 			n = sizeof(zero_buf);
-		if (ISFS_Seek(pagefile_fd, pagefile_len, SEEK_SET) < 0)
-			return -1;
-		if (ISFS_Write(pagefile_fd, zero_buf, n) != (s32)n)
+		if (pf_raw_write(pagefile_len, zero_buf, n) != 0)
 			return -1;
 		pagefile_len += n;
 	}
 	return 0;
+}
+
+// write at 'off'; the data itself extends the file (no zeros are written first)
+static int pf_write(u32 off, const void* buf, u32 len)
+{
+	if (pf_fill_to(off) != 0)
+		return -1;
+	if (pf_raw_write(off, buf, len) != 0)
+		return -1;
+	if (off + len > pagefile_len)
+		pagefile_len = off + len;
+	return 0;
+}
+
+// creates an empty pagefile; returns 0 on success
+static int pf_open(void)
+{
+	pagefile_len = 0;
+
+#ifdef WII_VM_SELECT
+	if (pf_choice != VM_BACKEND_NAND)
+	{
+		pf_path = (pf_choice == VM_BACKEND_SD) ? VM_FILENAME_SD : VM_FILENAME_USB;
+		pagefile_fd = open(pf_path, O_RDWR | O_CREAT | O_TRUNC, 0666);
+		if (pagefile_fd >= 0)
+		{
+			pf_backend = pf_choice;
+			return 0;
+		}
+		// can't use that device: fall back to the NAND
+		pagefile_fd = -1;
+		pf_path = NULL;
+	}
+#endif
+	pf_backend = VM_BACKEND_NAND;
+	ISFS_Initialize();
+	// start from an empty pagefile (a previous run may have left one behind)
+	ISFS_Delete(VM_FILENAME);
+	// doesn't matter if this fails, will be caught when file is opened
+	ISFS_CreateFile(VM_FILENAME, 0, ISFS_OPEN_RW, ISFS_OPEN_RW, ISFS_OPEN_RW);
+	pagefile_fd = ISFS_Open(VM_FILENAME, ISFS_OPEN_RW);
+	return (pagefile_fd < 0) ? -1 : 0;
+}
+
+// closes and deletes the pagefile
+static void pf_close(void)
+{
+	if (pagefile_fd < 0)
+		return;
+#ifdef WII_VM_SELECT
+	if (pf_backend != VM_BACKEND_NAND)
+	{
+		close(pagefile_fd);
+		if (pf_path != NULL)
+			unlink(pf_path);
+		pf_path = NULL;
+		pagefile_fd = -1;
+		return;
+	}
+#endif
+	ISFS_Close(pagefile_fd);
+	pagefile_fd = -1;
+	ISFS_Delete(VM_FILENAME);
 }
 
 /* This definition is wrong, pHndl does not take frame_context* as a parameter,
@@ -285,21 +397,13 @@ void* VM_Init(size_t VMSize, size_t MEMSize)
 		return NULL;
 	}
 
-	ISFS_Initialize();
-	// start from an empty pagefile (a previous run may have left one behind)
-	ISFS_Delete(VM_FILENAME);
-	// doesn't matter if this fails, will be caught when file is opened
-	ISFS_CreateFile(VM_FILENAME, 0, ISFS_OPEN_RW, ISFS_OPEN_RW, ISFS_OPEN_RW);
-
-	pagefile_fd = ISFS_Open(VM_FILENAME, ISFS_OPEN_RW);
-	if (pagefile_fd < 0)
+	if (pf_open() != 0)
 	{
 		LWP_MutexDestroy(vm_mutex);
 		vm_mutex = LWP_MUTEX_NULL;
 		errno = ENOENT;
 		return NULL;
 	}
-	pagefile_len = 0;
 	st_pageins = st_pageouts = st_zerofills = st_errors = 0;
 
 	// physical pool (+ the hash table). Taken from the MAME heaps (MEM2 or the big
@@ -309,9 +413,7 @@ void* VM_Init(size_t VMSize, size_t MEMSize)
 
 	if (mem_raw==NULL)
 	{
-		ISFS_Close(pagefile_fd);
-		pagefile_fd = -1;
-		ISFS_Delete(VM_FILENAME);
+		pf_close();
 		LWP_MutexDestroy(vm_mutex);
 		vm_mutex = LWP_MUTEX_NULL;
 		errno = ENOMEM;
@@ -398,12 +500,7 @@ void VM_Deinit(void)
 		vm_mutex = LWP_MUTEX_NULL;
 	}
 
-	if (pagefile_fd >= 0)
-	{
-		ISFS_Close(pagefile_fd);
-		pagefile_fd = -1;
-		ISFS_Delete(VM_FILENAME);
-	}
+	pf_close();
 }
 
 //============================================================
@@ -441,6 +538,18 @@ int VM_IsActive(void)
 {
 	return vm_initialized != 0;
 }
+
+int VM_GetBackend(void)
+{
+	return pf_backend;
+}
+
+#ifdef WII_VM_SELECT
+void VM_SetBackend(int backend)
+{
+	pf_choice = backend;
+}
+#endif
 
 void VM_GetStats(u32* pageins, u32* pageouts, u32* zerofills, u32* errors, u32* used_bytes)
 {
@@ -559,9 +668,7 @@ int vm_dsi_handler(frame_context* state, u32 dsisr_val)
 			pmap_head++;
 		}
 
-		if (pagefile_grow((flush_v_index + pages_to_flush) * PAGE_SIZE) == 0
-			&& ISFS_Seek(pagefile_fd, flush_v_index*PAGE_SIZE, SEEK_SET) >= 0
-			&& ISFS_Write(pagefile_fd, MEM_Base+phys_index, PAGE_SIZE*pages_to_flush) == (s32)(PAGE_SIZE*pages_to_flush))
+		if (pf_write(flush_v_index*PAGE_SIZE, MEM_Base+phys_index, PAGE_SIZE*pages_to_flush) == 0)
 			st_pageouts += pages_to_flush;
 		else
 			st_errors++;
@@ -570,8 +677,7 @@ int vm_dsi_handler(frame_context* state, u32 dsisr_val)
 	// fetch virtual_index if it has been previously committed
 	if (virt_map[virt_index].committed)
 	{
-		if (ISFS_Seek(pagefile_fd, virt_index*PAGE_SIZE, SEEK_SET) >= 0
-			&& ISFS_Read(pagefile_fd, MEM_Base+phys_index, PAGE_SIZE) == PAGE_SIZE)
+		if (pf_raw_read(virt_index*PAGE_SIZE, MEM_Base+phys_index, PAGE_SIZE) == 0)
 			st_pageins++;
 		else
 		{
@@ -594,3 +700,5 @@ int vm_dsi_handler(frame_context* state, u32 dsisr_val)
 
 	return 1;
 }
+
+#endif /* WII_VM */

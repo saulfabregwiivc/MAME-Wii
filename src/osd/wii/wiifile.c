@@ -9,6 +9,10 @@
 
 #include <string.h>
 #include <sys/stat.h>
+#ifdef WII_VM_SELECT
+#include <stdlib.h>
+#include "wii_vm.h"
+#endif
 #include "osdcore.h"
 
 
@@ -100,6 +104,67 @@ file_error osd_close(osd_file *file)
 }
 
 
+#ifdef WII_VM_SELECT
+//============================================================
+//  bounce buffers for the virtual memory window
+//
+//  With the pagefile on SD/USB, a page fault handled inside libfat
+//  (fread/fwrite filling or reading a buffer that lives in the
+//  virtual window) would re-enter libfat from the fault handler.
+//  So data for such buffers goes through a normal RAM buffer.
+//============================================================
+
+#define VM_BOUNCE_SIZE		(32 * 1024)
+
+static size_t fread_bounced(void *dst, size_t length, FILE *f)
+{
+	UINT8 *tmp = (UINT8 *)malloc(VM_BOUNCE_SIZE);
+	size_t total = 0;
+
+	if (tmp == NULL)
+		return fread(dst, 1, length, f);		// no memory for a bounce buffer: read directly
+
+	while (length > 0)
+	{
+		size_t chunk = (length > VM_BOUNCE_SIZE) ? VM_BOUNCE_SIZE : length;
+		size_t got = fread(tmp, 1, chunk, f);
+
+		memcpy((UINT8 *)dst + total, tmp, got);
+		total += got;
+		length -= got;
+		if (got < chunk)
+			break;
+	}
+	free(tmp);
+	return total;
+}
+
+static size_t fwrite_bounced(const void *src, size_t length, FILE *f)
+{
+	UINT8 *tmp = (UINT8 *)malloc(VM_BOUNCE_SIZE);
+	size_t total = 0;
+
+	if (tmp == NULL)
+		return fwrite(src, 1, length, f);
+
+	while (length > 0)
+	{
+		size_t chunk = (length > VM_BOUNCE_SIZE) ? VM_BOUNCE_SIZE : length;
+		size_t put;
+
+		memcpy(tmp, (const UINT8 *)src + total, chunk);
+		put = fwrite(tmp, 1, chunk, f);
+		total += put;
+		length -= put;
+		if (put < chunk)
+			break;
+	}
+	free(tmp);
+	return total;
+}
+#endif
+
+
 //============================================================
 //  osd_read
 //============================================================
@@ -112,6 +177,11 @@ file_error osd_read(osd_file *file, void *buffer, UINT64 offset, UINT32 length, 
 	fseek((FILE *)file, offset, SEEK_SET);
 
 	// perform the read
+#ifdef WII_VM_SELECT
+	if (VM_Owns(buffer))
+		count = fread_bounced(buffer, length, (FILE *)file);
+	else
+#endif
 	count = fread(buffer, 1, length, (FILE *)file);
 	if (actual != NULL)
 		*actual = count;
@@ -132,6 +202,11 @@ file_error osd_write(osd_file *file, const void *buffer, UINT64 offset, UINT32 l
 	fseek((FILE *)file, offset, SEEK_SET);
 
 	// perform the write
+#ifdef WII_VM_SELECT
+	if (VM_Owns(buffer))
+		count = fwrite_bounced(buffer, length, (FILE *)file);
+	else
+#endif
 	count = fwrite(buffer, 1, length, (FILE *)file);
 	if (actual != NULL)
 		*actual = count;

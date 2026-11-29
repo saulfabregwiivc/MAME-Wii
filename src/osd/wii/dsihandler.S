@@ -19,6 +19,8 @@
  *
 **/
 
+#ifdef WII_VM
+
 #include <ppc-asm.h>
 #include <ogc/machine/asm.h>
 
@@ -85,3 +87,5 @@ FUNC_START(dsi_handler)
 	lwz         sp,GPR1_OFFSET(sp)
 	rfi
 FUNC_END(dsi_handler)
+
+#endif /* WII_VM */

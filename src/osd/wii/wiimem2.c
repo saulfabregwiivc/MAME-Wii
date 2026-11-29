@@ -21,8 +21,11 @@
 #include <stdlib.h>
 #include <malloc.h>
 #include <string.h>
+#include <strings.h>
 #include <errno.h>
+#ifdef WII_VM
 #include "wii_vm.h"
+#endif
 
 void wii_log(const char *format, ...);
 #include <string.h>
@@ -44,7 +47,7 @@ void wii_log(const char *format, ...);
 // MEM1 heap has been carved out of the arena (see wii_mem_init_mem1). Everything else goes to the
 // big MEM1 heap, which holds only large blocks and is therefore not
 // fragmented by long-lived small allocations.
-#define MEM1_BIG_WANT		(16896 * 1024)		// 16.5 MB: a 16 MB block plus some slack
+#define MEM1_BIG_WANT		(16640 * 1024)		// 16.25 MB: a 16 MB block plus 256 KB of slack
 // blocks at least this big may use the big MEM1 heap right away; smaller ones only as a last resort
 #define MEM1_BIG_MIN		(1024 * 1024)
 #define MEM1_SMALL_MIN		(256 * 1024)		// never leave libc's heap less than this
@@ -355,9 +358,11 @@ void __wrap_free(void *ptr)
 	if (ptr == NULL)
 		return;
 
+#ifdef WII_VM
 	// blocks in the virtual memory window are released all at once by VM_Deinit
 	if (VM_Owns(ptr))
 		return;
+#endif
 
 	if (m2_owns(ptr))
 	{
@@ -388,8 +393,10 @@ void *__wrap_realloc(void *ptr, size_t size)
 		return NULL;
 	}
 
+#ifdef WII_VM
 	if (VM_Owns(ptr))
 		return NULL;		// not supported (VM blocks have no size header)
+#endif
 
 	if (!m2_owns(ptr) && !m1_owns(ptr))
 		return __real_realloc(ptr, size);
@@ -476,6 +483,8 @@ void wii_mem_shutdown(void)
 	_CPU_ISR_Restore(level);
 }
 
+#ifdef WII_VM
+
 //============================================================
 //  Virtual memory rescue mode
 //
@@ -499,6 +508,68 @@ void wii_mem_shutdown(void)
 
 static int vm_wanted = 0;
 
+#ifdef WII_VM_SELECT
+//============================================================
+//  vm.cfg - which device holds the pagefile
+//
+//  Read from the mame folder every time virtual memory is
+//  started. Created with the default (nand) if it is missing.
+//============================================================
+
+#define VM_CFG_NAME		"vm.cfg"
+
+static const char vm_cfg_default[] =
+	"# MAME Wii virtual memory (paging)\r\n"
+	"# pagefile = nand | sd | usb\r\n"
+	"#   nand: pagefile in the Wii's internal NAND (default)\r\n"
+	"#   sd:   sd:/mame/pagefile.sys\r\n"
+	"#   usb:  usb:/mame/pagefile.sys\r\n"
+	"# If the chosen device can't be used, the NAND is used instead.\r\n"
+	"pagefile = nand\r\n";
+
+static int vm_read_backend(void)
+{
+	char line[128];
+	int backend = VM_BACKEND_NAND;
+	FILE *f = fopen(VM_CFG_NAME, "r");
+
+	if (f == NULL)
+	{
+		f = fopen(VM_CFG_NAME, "w");
+		if (f != NULL)
+		{
+			fputs(vm_cfg_default, f);
+			fclose(f);
+			wii_log("[vm] %s was missing, wrote the default (pagefile = nand)\n", VM_CFG_NAME);
+		}
+		return backend;
+	}
+
+	while (fgets(line, sizeof(line), f) != NULL)
+	{
+		char *p = line, *v;
+
+		while (*p == ' ' || *p == '\t')
+			p++;
+		if (strncmp(p, "pagefile", 8) != 0)
+			continue;
+		v = strchr(p, '=');
+		if (v == NULL)
+			continue;
+		for (v++; *v == ' ' || *v == '\t'; v++)
+			;
+		if (strncasecmp(v, "sd", 2) == 0)
+			backend = VM_BACKEND_SD;
+		else if (strncasecmp(v, "usb", 3) == 0)
+			backend = VM_BACKEND_USB;
+		else
+			backend = VM_BACKEND_NAND;
+	}
+	fclose(f);
+	return backend;
+}
+#endif
+
 void wii_vm_request(void)
 {
 	vm_wanted = 1;
@@ -521,13 +592,18 @@ void wii_vm_machine_begin(void)
 	if (!want || mem_closed)
 		return;
 
+#ifdef WII_VM_SELECT
+	VM_SetBackend(vm_read_backend());
+#endif
+
 	if (VM_Init(VM_WINDOW_SIZE, VM_POOL_SIZE) == NULL)
 	{
 		wii_log("[vm] VM_Init failed (errno %d); starting without virtual memory\n", errno);
 		return;
 	}
-	wii_log("[vm] virtual memory on: %u MB window, %u MB real RAM pool\n",
-			(unsigned) (VM_WINDOW_SIZE / (1024 * 1024)), (unsigned) (VM_POOL_SIZE / (1024 * 1024)));
+	wii_log("[vm] virtual memory on: %u MB window, %u MB real RAM pool, pagefile on %s\n",
+			(unsigned) (VM_WINDOW_SIZE / (1024 * 1024)), (unsigned) (VM_POOL_SIZE / (1024 * 1024)),
+			VM_GetBackend() == VM_BACKEND_SD ? "SD" : VM_GetBackend() == VM_BACKEND_USB ? "USB" : "NAND");
 	wii_mem_report("vm on");
 }
 
@@ -571,3 +647,5 @@ void *wii_vm_region_alloc(const char *name, size_t size)
 		return NULL;
 	return wii_vm_alloc(size);
 }
+
+#endif /* WII_VM */
