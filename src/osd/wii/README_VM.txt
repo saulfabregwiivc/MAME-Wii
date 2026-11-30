@@ -51,6 +51,33 @@ Ajustes (src/osd/wii/wiimem2.c)
   wii_vm_region_alloc: nombres de region que se paginan (gfx*, shared)
   MEM1_BIG_WANT   tamano del heap grande de MEM1 (16640 KB)
 
+Menu "Virtual Memory (pagefile)" (solo con WII_VM_SELECT activo)
+  Se abre desde:
+    - la pantalla de seleccion de juego, debajo de "Configure General Inputs"
+    - el menu Tab dentro de un juego, justo encima de "Select New game"
+  Lista NAND, SD y USB con una nota a la derecha:
+      selected              es el que esta guardado en vm.cfg
+      in use                lo usa ahora el juego que corre con memoria virtual
+      not mounted           el dispositivo no esta montado
+      no mame folder        esta montado pero no tiene la carpeta mame
+  Al seleccionar uno (boton de seleccion) se escribe en vm.cfg (solo cambia la
+  linea "pagefile =", se conservan los comentarios) y sale un mensaje:
+      "Pagefile device set to X. Saved in vm.cfg..."        guardado
+      "X is not mounted or not available. The configuration was not changed."
+      "X is mounted but has no 'mame' folder. ... not changed."
+      "The pagefile device is already X. vm.cfg was not changed."
+      "Could not read or create vm.cfg. ... not changed."
+      "Could not write vm.cfg (write-protected card or disk full?) ..."
+  El cambio se usa la proxima vez que arranque la memoria virtual (no afecta al
+  juego que ya esta corriendo).
+
+Aviso en pantalla
+  Al reintentar un juego con memoria virtual, MAME muestra durante 8 segundos
+  "Not enough memory: using virtual memory on NAND/SD/USB (slower)". El medio
+  es el que realmente se usa (tras leer vm.cfg y aplicar el respaldo a NAND si
+  el dispositivo elegido falla). Si la memoria virtual no pudo iniciarse:
+  "Not enough memory: virtual memory could not be started".
+
 Lineas de mame_wii_log.txt a buscar
   "[vm] virtual memory on ... pagefile on NAND/SD/USB"
   "[vm] N KB in virtual memory"

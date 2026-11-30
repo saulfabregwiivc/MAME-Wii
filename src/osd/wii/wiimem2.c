@@ -22,6 +22,7 @@
 #include <malloc.h>
 #include <string.h>
 #include <strings.h>
+#include <dirent.h>
 #include <errno.h>
 #ifdef WII_VM
 #include "wii_vm.h"
@@ -598,6 +599,147 @@ static int vm_read_backend(void)
 	}
 	fclose(f);
 	return backend;
+}
+
+//============================================================
+//  Support for the "Virtual Memory (pagefile)" menu (uimenu.c)
+//============================================================
+
+const char *wii_vm_backend_label(int backend);
+
+const char *wii_vm_backend_label(int backend)
+{
+	return backend == VM_BACKEND_SD ? "SD" : backend == VM_BACKEND_USB ? "USB" : "NAND";
+}
+
+// the device currently stored in vm.cfg
+int wii_vm_cfg_get(void)
+{
+	return vm_read_backend();
+}
+
+// 0: usable, 1: device not mounted, 2: mounted but it has no mame folder
+int wii_vm_backend_status(int backend)
+{
+	DIR *d;
+
+	if (backend == VM_BACKEND_NAND)
+		return 0;
+
+	d = opendir(backend == VM_BACKEND_SD ? "sd:/" : "usb:/");
+	if (d == NULL)
+		return 1;
+	closedir(d);
+
+	d = opendir(backend == VM_BACKEND_SD ? "sd:/mame" : "usb:/mame");
+	if (d == NULL)
+		return 2;
+	closedir(d);
+	return 0;
+}
+
+// the device that holds the pagefile of the running machine, or -1 if virtual memory is off
+int wii_vm_backend_active(void)
+{
+	return VM_IsActive() ? VM_GetBackend() : -1;
+}
+
+// Stores 'backend' in vm.cfg, changing only the "pagefile =" line (comments and other
+// lines are kept). Returns 0 on success, -1 if vm.cfg can't be read or created,
+// -2 if it can't be written.
+int wii_vm_cfg_set(int backend)
+{
+	static const char *const names[] = { "nand", "sd", "usb" };
+	char *in, *out, *p;
+	size_t n, outlen = 0;
+	long size;
+	int replaced = 0;
+	FILE *f;
+
+	if (backend < 0 || backend > 2)
+		return -1;
+
+	wii_vm_ensure_cfg();
+	f = fopen(VM_CFG_NAME, "rb");
+	if (f == NULL)
+		return -1;
+	if (fseek(f, 0, SEEK_END) != 0 || (size = ftell(f)) < 0 || size > 8192 || fseek(f, 0, SEEK_SET) != 0)
+	{
+		fclose(f);
+		return -1;
+	}
+
+	in = (char *) malloc(size + 1);
+	out = (char *) malloc(size + 64);
+	if (in == NULL || out == NULL)
+	{
+		fclose(f);
+		free(in);
+		free(out);
+		return -1;
+	}
+	n = fread(in, 1, size, f);
+	fclose(f);
+	in[n] = 0;
+
+	// copy line by line, replacing the "pagefile =" line
+	p = in;
+	while (*p != 0)
+	{
+		char *eol = p, *q;
+		size_t linelen;
+		int has_nl;
+
+		while (*eol != 0 && *eol != '\n')
+			eol++;
+		linelen = eol - p;
+		has_nl = (*eol == '\n');
+
+		for (q = p; q < eol && (*q == ' ' || *q == '\t'); q++)
+			;
+		if (!replaced && (size_t) (eol - q) >= 8 && strncmp(q, "pagefile", 8) == 0 && memchr(q, '=', eol - q) != NULL)
+		{
+			int crlf = (linelen > 0 && p[linelen - 1] == '\r');
+
+			outlen += sprintf(out + outlen, "pagefile = %s%s", names[backend], crlf ? "\r" : "");
+			replaced = 1;
+		}
+		else
+		{
+			memcpy(out + outlen, p, linelen);
+			outlen += linelen;
+		}
+		if (has_nl)
+			out[outlen++] = '\n';
+		p = has_nl ? eol + 1 : eol;
+	}
+	if (!replaced)
+	{
+		if (outlen > 0 && out[outlen - 1] != '\n')
+			outlen += sprintf(out + outlen, "\r\n");
+		outlen += sprintf(out + outlen, "pagefile = %s\r\n", names[backend]);
+	}
+
+	f = fopen(VM_CFG_NAME, "wb");
+	if (f == NULL)
+	{
+		free(in);
+		free(out);
+		return -2;
+	}
+	n = fwrite(out, 1, outlen, f);
+	free(in);
+	free(out);
+	if (n != outlen)
+	{
+		fclose(f);
+		return -2;
+	}
+	if (fclose(f) != 0)
+		return -2;
+
+	wii_log("[vm] vm.cfg: pagefile = %s (changed from the menu)\n", names[backend]);
+	return 0;
 }
 #endif
 

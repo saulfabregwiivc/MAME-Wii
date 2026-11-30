@@ -298,6 +298,17 @@ static int CLIB_DECL menu_select_game_driver_compare(const void *elem1, const vo
 static void menu_select_game_build_driver_list(ui_menu *menu, select_game_state *menustate);
 static void menu_select_game_custom_render(running_machine *machine, ui_menu *menu, void *state, void *selectedref, float top, float bottom, float x, float y, float x2, float y2);
 
+#ifdef WII_VM_SELECT
+/* Wii: "Virtual Memory (pagefile)" menu (which device holds the pagefile) */
+static void menu_vm_pagefile(running_machine *machine, ui_menu *menu, void *parameter, void *state);
+static void menu_vm_pagefile_populate(running_machine *machine, ui_menu *menu);
+extern int wii_vm_cfg_get(void);
+extern int wii_vm_cfg_set(int backend);
+extern int wii_vm_backend_status(int backend);
+extern int wii_vm_backend_active(void);
+extern const char *wii_vm_backend_label(int backend);
+#endif
+
 /* menu helpers */
 static void menu_render_triangle(bitmap_t *dest, const bitmap_t *source, const rectangle *sbounds, void *param);
 static void menu_settings_custom_render_one(float x1, float y1, float x2, float y2, const dip_descriptor *dip, UINT32 selectedmask);
@@ -1517,6 +1528,10 @@ static void menu_main_populate(running_machine *machine, ui_menu *menu, void *st
 	/* add memory card menu */
 	if (machine->config->memcard_handler != NULL)
 		ui_menu_item_append(menu, "Memory Card", NULL, 0, (void *)menu_memory_card);
+
+#ifdef WII_VM_SELECT
+	ui_menu_item_append(menu, "Virtual Memory (pagefile)", NULL, 0, (void *)menu_vm_pagefile);
+#endif
 
 	/* add reset and exit menus */
 	ui_menu_item_append(menu, "Select New " CAPSTARTGAMENOUN, NULL, 0, (void *)menu_select_game);
@@ -3403,6 +3418,12 @@ static void menu_select_game(running_machine *machine, ui_menu *menu, void *para
 			if ((FPTR)driver == 1)
 				ui_menu_stack_push(ui_menu_alloc(menu->machine, menu_input_groups, NULL));
 
+#ifdef WII_VM_SELECT
+			/* special case for the virtual memory (pagefile) menu */
+			else if ((FPTR)driver == 2)
+				ui_menu_stack_push(ui_menu_alloc(menu->machine, menu_vm_pagefile, NULL));
+#endif
+
 			/* anything else is a driver */
 			else
 			{
@@ -3517,6 +3538,9 @@ static void menu_select_game_populate(running_machine *machine, ui_menu *menu, s
 	{
 		ui_menu_item_append(menu, MENU_SEPARATOR_ITEM, NULL, 0, NULL);
 		ui_menu_item_append(menu, "Configure General Inputs", NULL, 0, (void *)1);
+#ifdef WII_VM_SELECT
+		ui_menu_item_append(menu, "Virtual Memory (pagefile)", NULL, 0, (void *)2);
+#endif
 	}
 
 	/* configure the custom rendering */
@@ -3655,8 +3679,8 @@ static void menu_select_game_custom_render(running_machine *machine, ui_menu *me
 					  DRAW_NORMAL, UI_TEXT_COLOR, UI_TEXT_BG_COLOR, NULL, NULL);
 
 	/* determine the text to render below */
-	driver = ((FPTR)selectedref > 1) ? (const game_driver *)selectedref : NULL;
-	if ((FPTR)driver > 1)
+	driver = ((FPTR)selectedref > 2) ? (const game_driver *)selectedref : NULL;
+	if ((FPTR)driver > 2)
 	{
 		const char *gfxstat, *soundstat;
 
@@ -3814,3 +3838,92 @@ static void menu_render_triangle(bitmap_t *dest, const bitmap_t *source, const r
 		}
 	}
 }
+
+
+#ifdef WII_VM_SELECT
+
+/***************************************************************************
+    VIRTUAL MEMORY (PAGEFILE) MENU - Wii
+
+    Lists NAND, SD and USB. Selecting one writes it to vm.cfg (the pagefile
+    device used the next time virtual memory starts) and says what happened.
+***************************************************************************/
+
+/*-------------------------------------------------
+    menu_vm_pagefile_populate - populate the
+    pagefile device list
+-------------------------------------------------*/
+
+static void menu_vm_pagefile_populate(running_machine *machine, ui_menu *menu)
+{
+	int selected = wii_vm_cfg_get();
+	int active = wii_vm_backend_active();
+	int backend;
+
+	for (backend = 0; backend < 3; backend++)
+	{
+		int status = wii_vm_backend_status(backend);
+		const char *subtext = "";
+
+		if (status == 1)
+			subtext = (backend == selected) ? "selected, not mounted" : "not mounted";
+		else if (status == 2)
+			subtext = (backend == selected) ? "selected, no mame folder" : "no mame folder";
+		else if (backend == selected)
+			subtext = (backend == active) ? "selected, in use" : "selected";
+		else if (backend == active)
+			subtext = "in use";
+
+		ui_menu_item_append(menu, wii_vm_backend_label(backend), subtext, 0, (void *)(FPTR)(backend + 1));
+	}
+}
+
+
+/*-------------------------------------------------
+    menu_vm_pagefile - handle the pagefile device
+    menu
+-------------------------------------------------*/
+
+static void menu_vm_pagefile(running_machine *machine, ui_menu *menu, void *parameter, void *state)
+{
+	const ui_menu_event *event;
+
+	/* if the menu isn't built, populate now */
+	if (!ui_menu_populated(menu))
+		menu_vm_pagefile_populate(machine, menu);
+
+	/* process the menu */
+	event = ui_menu_process(machine, menu, 0);
+	if (event != NULL && event->itemref != NULL && event->iptkey == IPT_UI_SELECT)
+	{
+		int backend = (int)(FPTR)event->itemref - 1;
+		const char *name = wii_vm_backend_label(backend);
+		int status = wii_vm_backend_status(backend);
+
+		if (status == 1)
+			ui_popup_time(5, "%s is not mounted or not available.\nThe configuration was not changed.", name);
+		else if (status == 2)
+			ui_popup_time(5, "%s is mounted but has no 'mame' folder.\nThe configuration was not changed.", name);
+		else if (backend == wii_vm_cfg_get())
+			ui_popup_time(4, "The pagefile device is already %s.\nvm.cfg was not changed.", name);
+		else
+		{
+			int result = wii_vm_cfg_set(backend);
+
+			if (result == 0)
+			{
+				ui_popup_time(5, "Pagefile device set to %s.\nSaved in vm.cfg. It will be used the next\ntime virtual memory starts.", name);
+				ui_menu_reset(menu, UI_MENU_RESET_REMEMBER_REF);
+			}
+			else if (result == -1)
+				ui_popup_time(5, "Could not read or create vm.cfg.\nThe configuration was not changed.");
+			else
+			{
+				ui_popup_time(6, "Could not write vm.cfg (write-protected\ncard or disk full?). The configuration\nmay not have been saved.");
+				ui_menu_reset(menu, UI_MENU_RESET_REMEMBER_REF);
+			}
+		}
+	}
+}
+
+#endif
