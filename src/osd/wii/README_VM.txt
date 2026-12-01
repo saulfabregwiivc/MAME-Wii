@@ -4,10 +4,16 @@ MAME Wii - modo de rescate con memoria virtual (paginacion)
 Que hace
   Si un juego elegido desde el menu falla por falta de memoria, MAME lo
   vuelve a lanzar automaticamente UNA vez en "modo memoria virtual":
-    - wii_vm.c crea una ventana de memoria virtual (48 MB) respaldada por un
-      archivo de paginacion y un pool de RAM real (8 MB).
-    - Las regiones de ROM "gfx*" y "shared" de >= 1 MB y la copia de 5 bpp de
-      sprites de Konami GX (K055673) se colocan en esa ventana.
+    - wii_vm.c crea una ventana de memoria virtual respaldada por un archivo
+      de paginacion y un pool de RAM real (8 MB). Tamano de la ventana:
+        NAND: 48 MB (maximo, fijo)
+        SD/USB: 192 MB (solo con WII_VM_SELECT)
+      Si el pagefile elegido en vm.cfg no se puede usar y se cae a la NAND, la
+      ventana baja a 48 MB.
+    - Se colocan en esa ventana: las regiones de ROM "gfx*" y "shared" de
+      >= 1 MB, la copia de 5 bpp de sprites de Konami GX (K055673) y los
+      bitmaps de >= 4 MB (por ejemplo los de los tilemaps; se crean a cero y no
+      se borran, asi que las paginas que nunca se tocan no cuestan nada).
     - Al terminar esa maquina todo se libera y el archivo se borra.
   Los juegos que ya caben en memoria NO usan memoria virtual.
 
@@ -45,7 +51,8 @@ Eleccion del dispositivo (solo con WII_VM_SELECT activo, que es el valor por def
   manejador de fallos de pagina.
 
 Ajustes (src/osd/wii/wiimem2.c)
-  VM_WINDOW_SIZE  tamano de la ventana virtual
+  VM_WINDOW_SIZE  tamano de la ventana virtual con SD/USB (192 MB); con la NAND
+                  el limite es VM_NAND_MAX_WINDOW (48 MB, en wii_vm.h)
   VM_POOL_SIZE    RAM real que respalda la ventana (maximo 15 MB)
   VM_MIN_REGION   tamano minimo de region para ir a memoria virtual
   wii_vm_region_alloc: nombres de region que se paginan (gfx*, shared)
@@ -83,6 +90,12 @@ Lineas de mame_wii_log.txt a buscar
   "[vm] N KB in virtual memory"
   "[vm] virtual memory off: ... page-ins X, page-outs Y, ... errors Z"
   "[vm] VM_Init failed (errno N)"
+
+Juegos que necesitan mucha memoria virtual (por ejemplo luckywld, ~120 MB de
+bitmaps de tilemaps): solo caben con el pagefile en SD/USB (ventana de 192 MB).
+Con la NAND (48 MB) fallan con un error de falta de memoria. En SD/USB el
+espacio se reserva al crear cada bloque (se escriben ceros y se hace fsync), asi
+que la carga tarda y necesita tanto espacio libre como la memoria virtual usada.
 
 Requisitos y avisos
   - En Dolphin hay que activar "Enable MMU".

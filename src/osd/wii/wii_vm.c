@@ -311,11 +311,47 @@ static int pf_write(u32 off, const void* buf, u32 len)
 // never change the FAT or the directory entry.
 static int pf_reserve(u32 upto)
 {
+	// a big temporary zero buffer makes reserving large blocks (bitmaps) much faster;
+	// the small static one is the fallback
+	const u32 bigsize = 256 * 1024;
+	u8* buf;
+	u32 bufsize;
+	int result = 0;
+
 	if (pagefile_len >= upto)
 		return 0;
-	if (pf_fill_to(upto) != 0)
-		return -1;
-	return fsync(pagefile_fd) == 0 ? 0 : -1;
+
+	buf = (u8*)malloc(bigsize);
+	if (buf != NULL)
+	{
+		memset(buf, 0, bigsize);
+		bufsize = bigsize;
+	}
+	else
+	{
+		buf = zero_buf;
+		bufsize = sizeof(zero_buf);
+	}
+
+	while (pagefile_len < upto)
+	{
+		u32 n = upto - pagefile_len;
+
+		if (n > bufsize)
+			n = bufsize;
+		if (pf_raw_write(pagefile_len, buf, n) != 0)
+		{
+			result = -1;
+			break;
+		}
+		pagefile_len += n;
+	}
+	if (buf != zero_buf)
+		free(buf);
+
+	if (result == 0 && fsync(pagefile_fd) != 0)
+		result = -1;
+	return result;
 }
 #endif
 
@@ -421,6 +457,13 @@ void* VM_Init(size_t VMSize, size_t MEMSize)
 		return NULL;
 	}
 	st_pageins = st_pageouts = st_zerofills = st_errors = 0;
+
+	// a pagefile in the NAND keeps the small window; SD/USB may use the full size
+	if (pf_backend == VM_BACKEND_NAND && VMSize > VM_NAND_MAX_WINDOW)
+	{
+		VMSize = VM_NAND_MAX_WINDOW;
+		VM_Base = (vm_page*)(0x80000000 - VMSize);
+	}
 
 	// physical pool (+ the hash table). Taken from the MAME heaps (MEM2 or the big
 	// MEM1 heap) and aligned here to a page.
@@ -568,6 +611,11 @@ int VM_IsActive(void)
 int VM_GetBackend(void)
 {
 	return pf_backend;
+}
+
+size_t VM_GetWindowSize(void)
+{
+	return vm_initialized ? vm_end - (u32)VM_Base : 0;
 }
 
 #ifdef WII_VM_SELECT

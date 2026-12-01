@@ -500,8 +500,15 @@ void wii_mem_shutdown(void)
 //  when that machine ends.
 //============================================================
 
-// size of the virtual window and of the real RAM that backs it
-#define VM_WINDOW_SIZE		(48 * 1024 * 1024)
+// size of the virtual window and of the real RAM that backs it. A pagefile in the NAND
+// is limited to a 48 MB window (VM_NAND_MAX_WINDOW in wii_vm.h); with the choice of device
+// (-DWII_VM_SELECT) a pagefile on SD/USB gets the large window, which is what the big
+// bitmaps of some games need. VM_Init lowers it to 48 MB when the pagefile ends up in the NAND.
+#ifdef WII_VM_SELECT
+#define VM_WINDOW_SIZE		(192 * 1024 * 1024)
+#else
+#define VM_WINDOW_SIZE		VM_NAND_MAX_WINDOW
+#endif
 #define VM_POOL_SIZE		(8 * 1024 * 1024)
 
 // regions at least this big go to virtual memory
@@ -775,7 +782,7 @@ void wii_vm_machine_begin(void)
 		return;
 	}
 	wii_log("[vm] virtual memory on: %u MB window, %u MB real RAM pool, pagefile on %s\n",
-			(unsigned) (VM_WINDOW_SIZE / (1024 * 1024)), (unsigned) (VM_POOL_SIZE / (1024 * 1024)),
+			(unsigned) (VM_GetWindowSize() / (1024 * 1024)), (unsigned) (VM_POOL_SIZE / (1024 * 1024)),
 			wii_vm_backend_name());
 	wii_mem_report("vm on");
 }

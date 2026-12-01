@@ -20,7 +20,10 @@ extern "C" {
 #define VM_BACKEND_SD		1		// file on the SD card (needs -DWII_VM_SELECT)
 #define VM_BACKEND_USB		2		// file on the USB drive (needs -DWII_VM_SELECT)
 
-// VMSize: size of the virtual window; MEMSize: physical RAM used as the page pool
+// VMSize: size of the virtual window; MEMSize: physical RAM used as the page pool.
+// With the pagefile in the NAND the window is limited to VM_NAND_MAX_WINDOW (VM_Init
+// lowers VMSize if the pagefile ends up in the NAND); SD/USB use the size requested.
+#define VM_NAND_MAX_WINDOW	(48 * 1024 * 1024)
 void* VM_Init(size_t VMSize, size_t MEMSize);
 void VM_Deinit(void);
 
@@ -31,6 +34,7 @@ void VM_InvalidateAll(void);
 void* VM_Alloc(size_t size);		// page-aligned block from the virtual window
 int VM_Owns(const void* ptr);		// is ptr inside the virtual window?
 int VM_IsActive(void);
+size_t VM_GetWindowSize(void);		// size of the virtual window in use (0 if off)
 int VM_GetBackend(void);			// backend of the pagefile in use (VM_BACKEND_*)
 #ifdef WII_VM_SELECT
 void VM_SetBackend(int backend);		// choose the backend for the next VM_Init

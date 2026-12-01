@@ -50,6 +50,12 @@
     bitmap of the given format
 -------------------------------------------------*/
 
+#ifdef WII_VM
+/* bitmaps of at least this many bytes may live in the Wii's virtual memory (see wiimem2.c) */
+#define WII_VM_BITMAP_MIN	(4 * 1024 * 1024)
+extern void *wii_vm_alloc(size_t size);
+#endif
+
 bitmap_t *bitmap_alloc(int width, int height, bitmap_format format)
 {
 	return bitmap_alloc_slop(width, height, 0, 0, format);
@@ -67,6 +73,7 @@ bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_
 	size_t allocbytes;
 	bitmap_t *bitmap;
 	int rowpixels;
+	int invm;
 
 	/* fail if invalid format */
 	if (bpp == 0)
@@ -83,15 +90,27 @@ bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_
 
 	/* allocate memory for the bitmap itself */
 	allocbytes = rowpixels * (height + 2 * yslop) * bpp / 8;
-	bitmap->alloc = malloc(allocbytes);
+	invm = 0;
+#ifdef WII_VM
+	/* Wii virtual memory rescue mode: big bitmaps (tilemaps...) go to virtual memory, */
+	/* where untouched pages cost nothing; its pages start out zeroed */
+	if (allocbytes >= WII_VM_BITMAP_MIN)
+	{
+		bitmap->alloc = wii_vm_alloc(allocbytes);
+		invm = (bitmap->alloc != NULL);
+	}
+#endif
+	if (!invm)
+		bitmap->alloc = malloc(allocbytes);
 	if (bitmap->alloc == NULL)
 	{
 		free(bitmap);
 		return NULL;
 	}
 
-	/* clear to 0 by default */
-	memset(bitmap->alloc, 0, allocbytes);
+	/* clear to 0 by default (virtual memory blocks are already zero) */
+	if (!invm)
+		memset(bitmap->alloc, 0, allocbytes);
 
 	/* fill in the data */
 	bitmap->format = format;
