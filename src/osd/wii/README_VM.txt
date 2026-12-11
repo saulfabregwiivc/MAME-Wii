@@ -14,6 +14,11 @@ Que hace
       >= 1 MB, la copia de 5 bpp de sprites de Konami GX (K055673) y los
       bitmaps de >= 4 MB (por ejemplo los de los tilemaps; se crean a cero y no
       se borran, asi que las paginas que nunca se tocan no cuestan nada).
+    - Los datos de graficos decodificados (gfxdata) de >= 4 MB usan RAM real si
+      hay sitio; si no, van a la ventana virtual (se decodifican bajo demanda,
+      asi que solo se tocan los elementos que se dibujan).
+      Los graficos decodificados de >= 4 MB (gfxdata, drawgfx.c) usan la RAM
+      normal si hay sitio y la ventana virtual solo si no cabe.
     - Al terminar esa maquina todo se libera y el archivo se borra.
   Los juegos que ya caben en memoria NO usan memoria virtual.
 

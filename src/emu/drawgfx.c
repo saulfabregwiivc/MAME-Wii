@@ -13,6 +13,12 @@
 #include "drawgfxm.h"
 #include "deprecat.h"
 
+#ifdef WII_VM
+/* decoded graphics of at least this many bytes may live in the Wii's virtual memory (see wiimem2.c) */
+#define WII_VM_GFX_MIN	(4 * 1024 * 1024)
+extern void *wii_vm_alloc(size_t size);
+#endif
+
 
 /***************************************************************************
     GLOBAL VARIABLES
@@ -172,6 +178,22 @@ gfx_element *gfx_element_alloc(running_machine *machine, const gfx_layout *gl, c
 		gfx->char_modulo = gfx->line_modulo * gfx->origheight;
 
 		/* allocate memory for the data */
+#ifdef WII_VM
+		/* Wii: big decoded graphics use real RAM if there is room; otherwise (virtual memory */
+		/* rescue mode) they go to the virtual memory window. Elements are decoded on demand, */
+		/* so only the pages that are drawn get touched. */
+		if ((size_t)gfx->total_elements * gfx->char_modulo >= WII_VM_GFX_MIN)
+		{
+			size_t gfxbytes = (size_t)gfx->total_elements * gfx->char_modulo;
+
+			gfx->gfxdata = (UINT8 *)malloc(gfxbytes);
+			if (gfx->gfxdata == NULL)
+				gfx->gfxdata = (UINT8 *)wii_vm_alloc(gfxbytes);
+			if (gfx->gfxdata == NULL)
+				fatalerror("Failed to allocate %d bytes (%s:%d)", (int)gfxbytes, __FILE__, __LINE__);
+		}
+		else
+#endif
 		gfx->gfxdata = alloc_array_or_die(UINT8, gfx->total_elements * gfx->char_modulo);
 	}
 
