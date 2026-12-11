@@ -77,7 +77,7 @@ void wii_setup_video()
 
 	currfb = 0;
 
-	VIDEO_Init();
+	//VIDEO_Init();
 	VIDEO_SetBlack(true);
 	vmode = VIDEO_GetPreferredMode(NULL);
 

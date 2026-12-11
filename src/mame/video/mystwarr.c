@@ -30,7 +30,7 @@ static void mystwarr_decode_tiles(running_machine *machine)
 			break;
 	assert(gfxnum != ARRAY_LENGTH(machine->gfx));
 
-	decoded = auto_alloc_array(machine, UINT8, len);
+	decoded = s; // Wii fix: decode in-place to save RAM
 	d = decoded;
 
 	// now convert the data into a drawable format so we can decode it
@@ -59,7 +59,7 @@ static void mystwarr_decode_tiles(running_machine *machine)
 		d += 5;
 	}
 
-	gfx_element_set_source(machine->gfx[gfxnum], decoded);
+	// gfx_element_set_source not needed - decoded in-place
 }
 
 
