@@ -36,6 +36,9 @@ int VM_Owns(const void* ptr);		// is ptr inside the virtual window?
 int VM_IsActive(void);
 size_t VM_GetWindowSize(void);		// size of the virtual window in use (0 if off)
 int VM_GetBackend(void);			// backend of the pagefile in use (VM_BACKEND_*)
+#ifdef WII_VM_VERIFY
+void VM_GetVerify(u32* bad, u32* first_page);	// pages read back with a different checksum than written
+#endif
 #ifdef WII_VM_SELECT
 void VM_SetBackend(int backend);		// choose the backend for the next VM_Init
 #endif

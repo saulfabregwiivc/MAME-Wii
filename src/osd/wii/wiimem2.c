@@ -855,6 +855,15 @@ void wii_vm_machine_end(void)
 	wii_log("[vm] virtual memory off: %u KB used, page-ins %u, page-outs %u, zero-fills %u, errors %u\n",
 			(unsigned) (used / 1024), (unsigned) pageins, (unsigned) pageouts,
 			(unsigned) zerofills, (unsigned) errors);
+#ifdef WII_VM_VERIFY
+	{
+		u32 bad, first;
+
+		VM_GetVerify(&bad, &first);
+		wii_log("[vm] verify: %u pages came back different from what was written (first virtual page: %d)\n",
+				(unsigned) bad, (int) first);
+	}
+#endif
 	VM_Deinit();
 }
 

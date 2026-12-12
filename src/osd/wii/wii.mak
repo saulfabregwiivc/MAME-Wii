@@ -96,11 +96,18 @@ OSDOBJS = \
 WII_VM ?= 1
 WII_VM_SELECT ?= 1
 
+# Debug aid, off by default: checksum every page written to the pagefile and check it when
+# it is read back (make WII_VM_VERIFY=1). The result is logged when the game ends.
+WII_VM_VERIFY ?= 0
+
 # a switch is on unless it is empty, 0, no or false
 ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM))),)
 DEFS += -DWII_VM
 ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM_SELECT))),)
 DEFS += -DWII_VM_SELECT
+endif
+ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM_VERIFY))),)
+DEFS += -DWII_VM_VERIFY
 endif
 OSDOBJS += \
 	$(WIIOBJ)/wii_vm.o \

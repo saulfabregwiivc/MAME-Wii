@@ -128,6 +128,24 @@ static int vm_atexit_done = 0;
 // bump allocator inside the virtual window
 static u32 vm_next = 0, vm_end = 0;
 
+#ifdef WII_VM_VERIFY
+// Debug aid (-DWII_VM_VERIFY): a checksum of every page written to the pagefile, checked
+// when the page is read back. A mismatch means the paging itself corrupted the data.
+static u32* page_sum = NULL;
+static u32 st_verify_bad = 0, st_verify_first = 0xFFFFFFFF;
+
+static u32 page_checksum(const void* page)
+{
+	const u32* w = (const u32*)page;
+	u32 s = 0x9E3779B9;
+	int i;
+
+	for (i = 0; i < PAGE_SIZE/4; i++)
+		s = ((s << 5) | (s >> 27)) ^ w[i];
+	return s | 1;		// never 0: 0 means "no checksum yet"
+}
+#endif
+
 // statistics (read with VM_GetStats)
 static u32 st_pageins = 0, st_pageouts = 0, st_zerofills = 0, st_errors = 0;
 
@@ -457,6 +475,11 @@ void* VM_Init(size_t VMSize, size_t MEMSize)
 		return NULL;
 	}
 	st_pageins = st_pageouts = st_zerofills = st_errors = 0;
+#ifdef WII_VM_VERIFY
+	st_verify_bad = 0;
+	st_verify_first = 0xFFFFFFFF;
+	page_sum = (u32*)calloc(65536, sizeof(u32));
+#endif
 
 	// a pagefile in the NAND keeps the small window; SD/USB may use the full size
 	if (pf_backend == VM_BACKEND_NAND && VMSize > VM_NAND_MAX_WINDOW)
@@ -548,6 +571,10 @@ void VM_Deinit(void)
 	__exception_sethandler(EX_DSI, default_exceptionhandler);
 
 	tlbia();
+#ifdef WII_VM_VERIFY
+	free(page_sum);
+	page_sum = NULL;
+#endif
 	free(mem_raw);
 	mem_raw = NULL;
 	MEM_Base = NULL;
@@ -607,6 +634,14 @@ int VM_IsActive(void)
 {
 	return vm_initialized != 0;
 }
+
+#ifdef WII_VM_VERIFY
+void VM_GetVerify(u32* bad, u32* first_page)
+{
+	if (bad) *bad = st_verify_bad;
+	if (first_page) *first_page = st_verify_first;
+}
+#endif
 
 int VM_GetBackend(void)
 {
@@ -743,7 +778,17 @@ int vm_dsi_handler(frame_context* state, u32 dsisr_val)
 		}
 
 		if (pf_write(flush_v_index*PAGE_SIZE, MEM_Base+phys_index, PAGE_SIZE*pages_to_flush) == 0)
+		{
 			st_pageouts += pages_to_flush;
+#ifdef WII_VM_VERIFY
+			if (page_sum != NULL)
+			{
+				unsigned int k;
+				for (k = 0; k < pages_to_flush; k++)
+					page_sum[flush_v_index + k] = page_checksum(MEM_Base + phys_index + k);
+			}
+#endif
+		}
 		else
 			st_errors++;
 	}
@@ -752,7 +797,17 @@ int vm_dsi_handler(frame_context* state, u32 dsisr_val)
 	if (virt_map[virt_index].committed)
 	{
 		if (pf_raw_read(virt_index*PAGE_SIZE, MEM_Base+phys_index, PAGE_SIZE) == 0)
+		{
 			st_pageins++;
+#ifdef WII_VM_VERIFY
+			if (page_sum != NULL && page_sum[virt_index] != 0 && page_checksum(MEM_Base + phys_index) != page_sum[virt_index])
+			{
+				st_verify_bad++;
+				if (st_verify_first == 0xFFFFFFFF)
+					st_verify_first = virt_index;
+			}
+#endif
+		}
 		else
 		{
 			// can't do anything better inside an exception handler

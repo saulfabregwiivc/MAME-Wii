@@ -96,6 +96,14 @@ Lineas de mame_wii_log.txt a buscar
   "[vm] virtual memory off: ... page-ins X, page-outs Y, ... errors Z"
   "[vm] VM_Init failed (errno N)"
 
+Modo de verificacion (depuracion, desactivado por defecto)
+  make WII_VM_VERIFY=1 ...  (-DWII_VM_VERIFY)
+  Guarda un checksum de cada pagina que se escribe en el pagefile y lo comprueba
+  al leerla de nuevo. Al terminar el juego el log dice:
+      [vm] verify: N pages came back different from what was written (first virtual page: P)
+  N > 0 significa que la propia paginacion estropea datos. N = 0 descarta el
+  pagefile como causa de un fallo grafico/de datos. Con WII_VM=0 no existe.
+
 Juegos que necesitan mucha memoria virtual (por ejemplo luckywld, ~120 MB de
 bitmaps de tilemaps): solo caben con el pagefile en SD/USB (ventana de 192 MB).
 Con la NAND (48 MB) fallan con un error de falta de memoria. En SD/USB el
