@@ -53,6 +53,13 @@ void wii_log(const char *format, ...);
 #define MEM1_BIG_MIN		(1024 * 1024)
 #define MEM1_SMALL_MIN		(256 * 1024)		// never leave libc's heap less than this
 
+// MEM1 reserved for GX textures. Without a reserve the textures compete with the machine for
+// the last free memory and, when a game takes everything, a texture allocation fails while the
+// game is already running (nothing can be done then). With the reserve, running out of memory
+// shows up while the machine starts, where MAME can report it (and retry with virtual memory).
+#define MEM1_TEX_WANT		(1280 * 1024)
+#define MEM1_TEX_MIN		(256 * 1024)
+
 // allocations of at least this many bytes are logged (helps to spot memory hogs)
 #define BIG_ALLOC_LOG		(1024 * 1024)
 
@@ -81,6 +88,7 @@ extern void __real_free(void *ptr);
 
 static bigheap m2;					// MEM2
 static bigheap m1;					// big blocks in MEM1
+static bigheap tex;					// reserved for GX textures (MEM1)
 static int m2_inited = 0;
 static int mem_closed = 0;			// set by wii_mem_shutdown(): the arenas were handed back
 static int mem_failed = 0;			// set when an allocation could not be satisfied
@@ -143,8 +151,30 @@ void wii_mem_init_mem1(void)
 	m1_old_hi = hi;
 	SYS_SetArena1Hi((void *) base);
 
-	wii_log("[mem] MEM1 big heap %u KB, libc heap keeps %u KB\n",
-			(unsigned) ((hi - base) / 1024), (unsigned) ((base - lo) / 1024));
+	// texture pool: taken from what libc's heap would keep, leaving it at least MEM1_SMALL_MIN
+	{
+		u32 avail = base - lo;
+
+		if (avail >= MEM1_SMALL_MIN + MEM1_TEX_MIN)
+		{
+			u32 tsize = MEM1_TEX_WANT;
+			u32 tbase;
+
+			if (tsize > avail - MEM1_SMALL_MIN)
+				tsize = avail - MEM1_SMALL_MIN;
+			tbase = (base - tsize) & ~31;
+
+			__lwp_heap_init(&tex.heap, (void *) tbase, base - tbase, 32);
+			tex.start = tbase;
+			tex.end = base;
+			SYS_SetArena1Hi((void *) tbase);
+			base = tbase;
+		}
+	}
+
+	wii_log("[mem] MEM1 big heap %u KB, texture pool %u KB, libc heap keeps %u KB\n",
+			(unsigned) ((m1.end - m1.start) / 1024), (unsigned) ((tex.end - tex.start) / 1024),
+			(unsigned) ((base - lo) / 1024));
 }
 
 static inline int bh_owns(bigheap *bh, void *ptr)
@@ -193,6 +223,7 @@ static void bh_free_locked(bigheap *bh, void *ptr)
 
 static inline int m2_owns(void *ptr) { return bh_owns(&m2, ptr); }
 static inline int m1_owns(void *ptr) { return bh_owns(&m1, ptr); }
+static inline int tex_owns(void *ptr) { return bh_owns(&tex, ptr); }
 
 // MEM2 first, then the big MEM1 heap
 static void *big_alloc(size_t size)
@@ -221,8 +252,18 @@ static void *big_alloc(size_t size)
 
 void *wii_malloc_aligned32(size_t size)
 {
-	void *p = memalign(32, size);
+	void *p = NULL;
+	u32 level;
 
+	// the reserved texture pool first, then libc's heap, then the big heaps
+	if (tex.end != 0)
+	{
+		_CPU_ISR_Disable(level);
+		p = bh_alloc_locked(&tex, size);
+		_CPU_ISR_Restore(level);
+	}
+	if (p == NULL)
+		p = memalign(32, size);
 	if (p == NULL)
 		p = big_alloc(size);
 	return p;
@@ -377,6 +418,12 @@ void __wrap_free(void *ptr)
 		bh_free_locked(&m1, ptr);
 		_CPU_ISR_Restore(level);
 	}
+	else if (tex_owns(ptr))
+	{
+		_CPU_ISR_Disable(level);
+		bh_free_locked(&tex, ptr);
+		_CPU_ISR_Restore(level);
+	}
 	else
 		__real_free(ptr);
 }
@@ -399,7 +446,7 @@ void *__wrap_realloc(void *ptr, size_t size)
 		return NULL;		// not supported (VM blocks have no size header)
 #endif
 
-	if (!m2_owns(ptr) && !m1_owns(ptr))
+	if (!m2_owns(ptr) && !m1_owns(ptr) && !tex_owns(ptr))
 		return __real_realloc(ptr, size);
 
 	hdr = (m2_header *) ((u8 *) ptr - sizeof(m2_header));
@@ -426,10 +473,11 @@ void wii_mem_report(const char *where)
 		m2_init();
 	mi = mallinfo();
 
-	wii_log("[mem] %s: libc heap free %u KB, MEM1 arena free %u KB, MEM1 big heap used %u KB of %u KB (peak %u KB), MEM2 used %u KB of %u KB (peak %u KB)\n",
+	wii_log("[mem] %s: libc heap free %u KB, MEM1 arena free %u KB, texture pool used %u KB of %u KB (peak %u KB), MEM1 big heap used %u KB of %u KB (peak %u KB), MEM2 used %u KB of %u KB (peak %u KB)\n",
 			where,
 			(unsigned) (mi.fordblks / 1024),
 			(unsigned) (((u32) SYS_GetArena1Hi() - (u32) SYS_GetArena1Lo()) / 1024),
+			(unsigned) (tex.used / 1024), (unsigned) ((tex.end - tex.start) / 1024), (unsigned) (tex.peak / 1024),
 			(unsigned) (m1.used / 1024), (unsigned) ((m1.end - m1.start) / 1024), (unsigned) (m1.peak / 1024),
 			(unsigned) (m2.used / 1024), (unsigned) ((m2.end - m2.start) / 1024), (unsigned) (m2.peak / 1024));
 }
@@ -450,6 +498,12 @@ void wii_mem_machine_start(void)
 	{
 		_CPU_ISR_Disable(level);
 		__lwp_heap_init(&m1.heap, (void *) m1.start, m1.end - m1.start, 32);
+		_CPU_ISR_Restore(level);
+	}
+	if (tex.end != 0 && tex.used == 0 && !mem_closed)
+	{
+		_CPU_ISR_Disable(level);
+		__lwp_heap_init(&tex.heap, (void *) tex.start, tex.end - tex.start, 32);
 		_CPU_ISR_Restore(level);
 	}
 }

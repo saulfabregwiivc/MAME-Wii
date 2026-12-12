@@ -256,6 +256,23 @@ inline u16 GXGetRGBA5551_PALETTE16(u16 *src, u32 x, int i, const rgb_t *palette)
 	else return (u32)(((RGB_RED(rgb) >> 4) << 8) | ((RGB_GREEN(rgb) >> 4) << 4) | ((RGB_BLUE(rgb) >> 4) << 0) | ((RGB_ALPHA(rgb) >> 5) << 12));
 }
 
+extern void wii_log(const char *format, ...);
+
+// No memory for a texture: don't crash (writing through a NULL pointer froze the console),
+// skip the texture instead; the primitive is drawn with the previously loaded one.
+static gx_tex *texture_alloc_failed(gx_tex *newTex, size_t bytes)
+{
+	static int reported = 0;
+
+	free(newTex);
+	if (!reported)
+	{
+		reported = 1;
+		wii_log("[mem] a texture of %u KB could not be allocated (out of memory); some video will be missing\n", (unsigned) (bytes / 1024));
+	}
+	return NULL;
+}
+
 static gx_tex *create_texture(render_primitive *prim)
 {
 	int j, k, l, x, y, tx, ty, bpp;
@@ -269,6 +286,8 @@ static gx_tex *create_texture(render_primitive *prim)
 	u16 *fixed;
 	gx_tex *newTex = malloc(sizeof(*newTex));
 
+	if (newTex == NULL)
+		return NULL;
 	memset(newTex, 0, sizeof(*newTex));
 
 	j = 0;
@@ -280,6 +299,8 @@ static gx_tex *create_texture(render_primitive *prim)
 		newTex->format = GX_TF_RGBA8;
 		bpp = 4;
 		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
+		if (fixed == NULL)
+			return texture_alloc_failed(newTex, height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -313,6 +334,8 @@ static gx_tex *create_texture(render_primitive *prim)
 		newTex->format = GX_TF_RGB5A3;
 		bpp = 2;
 		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
+		if (fixed == NULL)
+			return texture_alloc_failed(newTex, height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -337,6 +360,8 @@ static gx_tex *create_texture(render_primitive *prim)
 		newTex->format = GX_TF_RGB5A3;
 		bpp = 2;
 		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
+		if (fixed == NULL)
+			return texture_alloc_failed(newTex, height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -361,6 +386,8 @@ static gx_tex *create_texture(render_primitive *prim)
 		newTex->format = GX_TF_RGBA8;
 		bpp = 4;
 		fixed = (newTex->data) ? newTex->data : wii_malloc_aligned32(height * width * bpp);
+		if (fixed == NULL)
+			return texture_alloc_failed(newTex, height * width * bpp);
 		for (y = 0; y < height; y+=4)
 		{
 			for (x = 0; x < width; x+=4)
@@ -390,6 +417,7 @@ static gx_tex *create_texture(render_primitive *prim)
 		}
 		break;
 	default:
+		free(newTex);
 		return NULL;
 	}
 
