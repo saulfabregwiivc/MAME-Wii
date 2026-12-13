@@ -535,6 +535,11 @@ static void *wii_video_thread()
 		osd_lock_acquire(list->lock);
 		LWP_MutexUnlock(listmutex);
 
+		// Textures are rebuilt in memory every frame (and the same addresses are reused by
+		// later textures, even by those of the next game). The GPU keeps a cache of texture
+		// data by address, so without this it can draw stale data from an older texture.
+		GX_InvalidateTexAll();
+
 		for (prim = list->head; prim != NULL; prim = prim->next)
 		{
 			u8 r, g, b, a;

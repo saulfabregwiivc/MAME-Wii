@@ -196,6 +196,9 @@ extern void *wii_vm_region_alloc(const char *name, size_t size);
 /* driver that was already retried with virtual memory */
 static const game_driver *vm_retry_driver = NULL;
 
+/* set when the machine that just ended asked for a retry, so vm_retry_driver must stay set for the next one */
+static int vm_retry_scheduled = 0;
+
 /* set when the machine being started is a retry with virtual memory: the popup tells where the pagefile is */
 static int vm_retry_notice = 0;
 #endif
@@ -456,6 +459,7 @@ int mame_execute(core_options *options)
 				/* in virtual memory (slower, and loading takes longer) */
 				mame_printf_error("%s ran out of memory (error %d), retrying with virtual memory\n", driver->name, error);
 				vm_retry_driver = driver;
+				vm_retry_scheduled = 1;
 				wii_vm_request();
 				vm_retry_notice = 1;		/* the popup is made once the pagefile device is known */
 				error = MAMERR_NONE;
@@ -478,6 +482,12 @@ int mame_execute(core_options *options)
 		destroy_machine(machine);
 #ifdef WII_VM
 		wii_vm_machine_end();
+
+		/* the retry is over once the retried machine itself has ended (successfully or not): forget it, */
+		/* so the same game can be retried again the next time it is started */
+		if (!vm_retry_scheduled)
+			vm_retry_driver = NULL;
+		vm_retry_scheduled = 0;
 #endif
 
 		/* reset the options */
