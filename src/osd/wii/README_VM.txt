@@ -101,6 +101,14 @@ Modo de verificacion (depuracion, desactivado por defecto)
   Guarda un checksum de cada pagina que se escribe en el pagefile y lo comprueba
   al leerla de nuevo. Al terminar el juego el log dice:
       [vm] verify: N pages came back different from what was written (first virtual page: P)
+  Ademas, con este modo MAME escribe en el log un checksum (crc32) de cada region
+  de memoria del juego, justo despues de cargarlo y al terminar:
+      [regions] loaded tattass: gfx1 2097152 bytes crc32 XXXXXXXX
+      [regions] end tattass: gfx1 2097152 bytes crc32 XXXXXXXX
+  Los datos de un mismo juego son siempre iguales: si el crc32 "loaded" de una
+  region cambia entre dos cargas del mismo juego, los datos se perdieron o se
+  estropearon al cargar; si "loaded" y "end" difieren, cambiaron durante la partida.
+  (Hace que la carga sea mas lenta: recorre toda la memoria.)
   N > 0 significa que la propia paginacion estropea datos. N = 0 descarta el
   pagefile como causa de un fallo grafico/de datos. Con WII_VM=0 no existe.
 

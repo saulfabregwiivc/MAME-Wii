@@ -89,6 +89,9 @@
 #include "deprecat.h"
 #include "debug/debugcon.h"
 
+#ifdef WII_VM_VERIFY
+#include "zlib.h"
+#endif
 #include <stdarg.h>
 #include <setjmp.h>
 #include <time.h>
@@ -269,6 +272,22 @@ INLINE void eat_all_cpu_cycles(running_machine *machine)
     mame_execute - run the core emulation
 -------------------------------------------------*/
 
+#ifdef WII_VM_VERIFY
+/* Debug aid: log a checksum of every memory region. The ROM data is the same every time a game
+   is loaded, so a different checksum between two loads of the same game means the data was lost
+   or corrupted (while loading, or while the game ran: compare "loaded" with "end"). */
+static void log_region_checksums(running_machine *machine, const char *when)
+{
+	mame_private *mame = machine->mame_data;
+	region_info *info;
+
+	for (info = mame->regions; info != NULL; info = info->next)
+		mame_printf_info("[regions] %s %s: %s %u bytes crc32 %08X\n", when, machine->gamedrv->name,
+				astring_c(info->name), (unsigned)info->length,
+				(unsigned)crc32(0, info->data, info->length));
+}
+#endif
+
 int mame_execute(core_options *options)
 {
 	int exit_pending = FALSE;
@@ -349,6 +368,9 @@ int mame_execute(core_options *options)
 			wii_vm_machine_begin();		/* before the ROMs are loaded */
 #endif
 			init_machine(machine);
+#ifdef WII_VM_VERIFY
+			log_region_checksums(machine, "loaded");
+#endif
 
 			/* load the configuration settings and NVRAM */
 			settingsloaded = config_load_settings(machine);
@@ -479,6 +501,10 @@ int mame_execute(core_options *options)
 		}
 
 		/* destroy the machine */
+#ifdef WII_VM_VERIFY
+		if (error == MAMERR_NONE)
+			log_region_checksums(machine, "end");
+#endif
 		destroy_machine(machine);
 #ifdef WII_VM
 		wii_vm_machine_end();
