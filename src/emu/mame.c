@@ -285,6 +285,30 @@ static void log_region_checksums(running_machine *machine, const char *when)
 		mame_printf_info("[regions] %s %s: %s %u bytes crc32 %08X\n", when, machine->gamedrv->name,
 				astring_c(info->name), (unsigned)info->length,
 				(unsigned)crc32(0, info->data, info->length));
+
+	/* the decoded graphics are a pure function of the region data and the layout: decode every */
+	/* element of the small graphics sets and log a checksum of the result */
+	{
+		int i;
+
+		for (i = 0; i < MAX_GFX_ELEMENTS; i++)
+		{
+			gfx_element *gfx = machine->gfx[i];
+			UINT32 code, bytes;
+
+			if (gfx == NULL || gfx->srcdata == NULL || (gfx->flags & GFX_ELEMENT_DONT_FREE))
+				continue;
+			bytes = gfx->total_elements * gfx->char_modulo;
+			if (bytes > 4 * 1024 * 1024)
+				continue;
+			for (code = 0; code < gfx->total_elements; code++)
+				if (gfx->dirty[code])
+					gfx_element_decode(gfx, code);
+			mame_printf_info("[gfx] %s %s: gfx%d %dx%d, %u elements, %u bytes decoded, crc32 %08X\n", when, machine->gamedrv->name,
+					i, gfx->width, gfx->height, (unsigned)gfx->total_elements, (unsigned)bytes,
+					(unsigned)crc32(0, gfx->gfxdata, bytes));
+		}
+	}
 }
 #endif
 
