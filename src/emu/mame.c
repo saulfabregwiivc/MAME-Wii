@@ -442,6 +442,10 @@ int mame_execute(core_options *options)
 			sound_mute(machine, TRUE);
 			nvram_save(machine);
 			config_save_settings(machine);
+#ifdef WII_VM_VERIFY
+			/* the regions are still there (the exit callbacks free them) */
+			log_region_checksums(machine, "end");
+#endif
 		}
 		mame->fatal_error_jmpbuf_valid = FALSE;
 
@@ -501,10 +505,6 @@ int mame_execute(core_options *options)
 		}
 
 		/* destroy the machine */
-#ifdef WII_VM_VERIFY
-		if (error == MAMERR_NONE)
-			log_region_checksums(machine, "end");
-#endif
 		destroy_machine(machine);
 #ifdef WII_VM
 		wii_vm_machine_end();
