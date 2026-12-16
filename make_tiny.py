@@ -77,6 +77,16 @@ class Driver:
         self.from_extra = []         # objetos añadidos con --extra
 
 
+# Cores que el propio emulador necesita en TODOS los builds tiny (no dependen
+# del driver). MCS48: libemu compila el laserdisc (ldpr8210.c, ldvp931.c), que
+# usa CPUs i8049/i8748.
+BASE_CPUS = ["MCS48"]
+
+# Un sonido que necesita otro core para que su código se compile.
+# YM2610 -> YM2610B: 2610intf.c llama a ym2610b_update_one, que solo existe
+# si HAS_YM2610B está activo, y eso ocurre solo cuando YM2610B está en SOUNDS.
+SOUND_IMPLIES = {"YM2610": ["YM2610B"]}
+
 RE_GROUP = re.compile(r'^\$\(MAMEOBJ\)/(\w+)\.a\s*:')
 VAR_TO_DIR = {"$(DRIVERS)": "drivers", "$(MACHINE)": "machine",
               "$(VIDEO)": "video", "$(AUDIO)": "audio", "$(MAMEOBJ)/": ""}
@@ -292,6 +302,16 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
     for s_ in seen_objs:
         if s_.endswith(".c") and s_ != d.main_rel and s_ not in d.sources:
             d.sources.append(s_)
+
+    for c in BASE_CPUS:
+        if c not in d.cpus:
+            d.cpus.append(c)
+            d.warnings.append("CPU %s añadido como base del emulador (laserdisc de libemu)" % c)
+    for snd in list(d.sounds):
+        for imp in SOUND_IMPLIES.get(snd, []):
+            if imp not in d.sounds:
+                d.sounds.append(imp)
+                d.warnings.append("sonido %s añadido: lo requiere %s" % (imp, snd))
 
     if not d.games:
         d.warnings.append("No se encontraron juegos GAME(...) para el driver")
