@@ -25,6 +25,8 @@ Nothing new for the moment.
 
 ## Pre-2.0 Changelog
 
+### 1.0 - sfg Wii VC MOD v1.0.0 - October 1, 2023
+
 * Fix compiling with devkitPPC r26
 * Increased ROM limit number from 150 to 10000
 * Newer Wiimote support
