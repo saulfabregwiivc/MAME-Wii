@@ -9,6 +9,7 @@
 
 #include "osdepend.h"
 #include <ogcsys.h>
+#include <gccore.h>
 #include <wiiuse/wpad.h>
 #include <fat.h>
 #include <unistd.h>
@@ -168,6 +169,12 @@ int main(int argc, char *argv[])
 	BOOL cwd_ok;
 	BOOL poweroff;
 	L2Enhance();
+
+	// IOS58 is the official IOS with USB 2.0. Reload it before anything opens a
+	// device (Wiimotes, SD, USB). If it isn't installed, the current IOS stays.
+	if (IOS_GetVersion() != 58)
+		IOS_ReloadIOS(58);
+
 	WPAD_Init();
 	PAD_Init();
 
@@ -183,6 +190,7 @@ int main(int argc, char *argv[])
 	mame_set_output_channel(OUTPUT_CHANNEL_ERROR, wii_log_callback, NULL, NULL, NULL);
 	mame_set_output_channel(OUTPUT_CHANNEL_WARNING, wii_log_callback, NULL, NULL, NULL);
 	mame_set_output_channel(OUTPUT_CHANNEL_INFO, wii_log_callback, NULL, NULL, NULL);
+	wii_log("[main] running on IOS%d\n", (int) IOS_GetVersion());
 
 	// first run / deleted config: restore the default control mapping
 	if (cwd_ok)
