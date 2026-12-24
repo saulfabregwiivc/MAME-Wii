@@ -23,6 +23,23 @@ static int deco32_ace_ram_dirty, has_ace_ram;
 int deco32_raster_display_position;
 UINT16 *deco32_raster_display_list;
 
+/* The state above lives in globals that survive from one machine to the next when games are
+   changed from the game select menu (a new process starts with them all at 0). VIDEO_UPDATE
+   of some games sets them and VIDEO_UPDATE of others never does: e.g. nslasher/tattass uses
+   deco32_pf1_bank for the text layer but never assigns it, so after lockload (dragngun's
+   update sets it) the text was drawn with the wrong graphics bank. Start every game from 0. */
+static void deco32_reset_video_state(void)
+{
+	deco32_pf1_bank = deco32_pf2_bank = deco32_pf3_bank = deco32_pf4_bank = 0;
+	deco32_pf1_flip = deco32_pf2_flip = deco32_pf3_flip = deco32_pf4_flip = 0;
+	deco32_pf2_colourbank = deco32_pf4_colourbank = 0;
+	deco32_pri = 0;
+	deco32_ace_ram_dirty = 0;
+	has_ace_ram = 0;
+	dragngun_sprite_ctrl = 0;
+	deco32_raster_display_position = 0;
+}
+
 /******************************************************************************/
 
 WRITE32_HANDLER( deco32_pf1_data_w )
@@ -968,6 +985,7 @@ static TILE_GET_INFO( get_ll_pf4_tile_info )
 
 VIDEO_START( captaven )
 {
+	deco32_reset_video_state();
 	pf1_tilemap = tilemap_create(machine, get_pf1_tile_info,    tilemap_scan_rows, 8, 8,64,32);
 	pf1a_tilemap =tilemap_create(machine, get_pf1a_tile_info,   deco16_scan_rows,16,16,64,32);
 	pf2_tilemap = tilemap_create(machine, get_pf2_tile_info,    deco16_scan_rows,16,16,64,32);
@@ -987,6 +1005,7 @@ VIDEO_START( captaven )
 
 VIDEO_START( fghthist )
 {
+	deco32_reset_video_state();
 	pf1_tilemap = tilemap_create(machine, get_pf1_tile_info, tilemap_scan_rows, 8, 8,64,32);
 	pf2_tilemap = tilemap_create(machine, get_pf2_tile_info, deco16_scan_rows, 16,16,64,32);
 	pf3_tilemap = tilemap_create(machine, get_pf3_tile_info, deco16_scan_rows, 16,16,64,32);
@@ -1007,6 +1026,7 @@ VIDEO_START( fghthist )
 
 VIDEO_START( dragngun )
 {
+	deco32_reset_video_state();
 	pf1_tilemap = tilemap_create(machine, get_pf1_tile_info,    tilemap_scan_rows, 8, 8,64,32);
 	pf2_tilemap = tilemap_create(machine, get_pf2_tile_info,    deco16_scan_rows,16,16,64,32);
 	pf3_tilemap = tilemap_create(machine, get_ll_pf3_tile_info, deco16_scan_rows,16,16,64,32);
@@ -1029,6 +1049,7 @@ VIDEO_START( dragngun )
 
 VIDEO_START( lockload )
 {
+	deco32_reset_video_state();
 	pf1_tilemap = tilemap_create(machine, get_pf1_tile_info,    tilemap_scan_rows, 8, 8,64,32);
 	pf2_tilemap = tilemap_create(machine, get_pf2_tile_info,    deco16_scan_rows,16,16,64,32);
 	pf3_tilemap = tilemap_create(machine, get_ll_pf3_tile_info, deco16_scan_rows,16,16,32,32);
@@ -1054,6 +1075,7 @@ VIDEO_START( nslasher )
 {
 	int width, height;
 
+	deco32_reset_video_state();
 	pf1_tilemap = tilemap_create(machine, get_pf1_tile_info, tilemap_scan_rows, 8, 8,64,32);
 	pf2_tilemap = tilemap_create(machine, get_pf2_tile_info, deco16_scan_rows,16,16,64,32);
 	pf3_tilemap = tilemap_create(machine, get_pf3_tile_info, deco16_scan_rows,16,16,64,32);

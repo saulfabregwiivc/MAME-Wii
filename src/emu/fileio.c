@@ -431,6 +431,10 @@ file_error mame_fcompress(mame_file *file, int level)
 
 int mame_fseek(mame_file *file, INT64 offset, int whence)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 1;
+
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -452,6 +456,10 @@ int mame_fseek(mame_file *file, INT64 offset, int whence)
 
 UINT64 mame_ftell(mame_file *file)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 0;
+
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -474,6 +482,10 @@ UINT64 mame_ftell(mame_file *file)
 
 int mame_feof(mame_file *file)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 1;
+
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -495,6 +507,10 @@ int mame_feof(mame_file *file)
 
 UINT64 mame_fsize(mame_file *file)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 0;
+
 	/* use the ZIP length if present */
 	if (file->zipfile != NULL)
 		return file->ziplength;
@@ -518,6 +534,10 @@ UINT64 mame_fsize(mame_file *file)
 
 UINT32 mame_fread(mame_file *file, void *buffer, UINT32 length)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 0;
+
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -539,6 +559,10 @@ UINT32 mame_fread(mame_file *file, void *buffer, UINT32 length)
 
 int mame_fgetc(mame_file *file)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return -1;
+
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -582,6 +606,10 @@ int mame_ungetc(int c, mame_file *file)
 
 char *mame_fgets(char *s, int n, mame_file *file)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return NULL;
+
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -608,6 +636,10 @@ char *mame_fgets(char *s, int n, mame_file *file)
 
 UINT32 mame_fwrite(mame_file *file, const void *buffer, UINT32 length)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 0;
+
 	/* write the data if we can */
 	if (file->file != NULL)
 		return core_fwrite(file->file, buffer, length);
@@ -622,6 +654,10 @@ UINT32 mame_fwrite(mame_file *file, const void *buffer, UINT32 length)
 
 int mame_fputs(mame_file *file, const char *s)
 {
+	/* a NULL file (e.g. the nvram file could not be created) must not crash the emulator */
+	if (file == NULL)
+		return 0;
+
 	/* write the data if we can */
 	if (file->file != NULL)
 		return core_fputs(file->file, s);

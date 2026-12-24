@@ -354,10 +354,14 @@ tilemap *tilemap_create(running_machine *machine, tile_get_info_func tile_get_in
 
 	/* allocate the pixel data cache */
 	tmap->pixmap = bitmap_alloc(tmap->width, tmap->height, BITMAP_FORMAT_INDEXED16);
+	if (tmap->pixmap == NULL)
+		fatalerror("Failed to allocate the %d x %d tilemap pixel bitmap (out of memory)", tmap->width, tmap->height);
 
 	/* allocate transparency mapping data */
 	tmap->tileflags = alloc_array_or_die(UINT8, tmap->max_logical_index);
 	tmap->flagsmap = bitmap_alloc(tmap->width, tmap->height, BITMAP_FORMAT_INDEXED8);
+	if (tmap->flagsmap == NULL)
+		fatalerror("Failed to allocate the %d x %d tilemap flags bitmap (out of memory)", tmap->width, tmap->height);
 	tmap->pen_to_flags = alloc_array_clear_or_die(UINT8, MAX_PEN_TO_FLAGS * TILEMAP_NUM_GROUPS);
 	for (group = 0; group < TILEMAP_NUM_GROUPS; group++)
 		tilemap_map_pens_to_layer(tmap, group, 0, 0, TILEMAP_PIXEL_LAYER0);

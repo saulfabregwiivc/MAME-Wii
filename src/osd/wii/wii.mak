@@ -73,7 +73,51 @@ OSDCOREOBJS = \
 #-------------------------------------------------
 
 OSDOBJS = \
-	$(WIIOBJ)/wiimain.o
+	$(WIIOBJ)/wiimain.o \
+	$(WIIOBJ)/wiimem2.o
+
+#-------------------------------------------------
+# virtual memory rescue mode (pagefile paging)
+#
+# Both switches are ON by default:
+#   WII_VM        builds the virtual memory code (-DWII_VM): wii_vm.c, dsihandler.S
+#                 and the hooks in mame.c, konamiic.c, wiimem2.c and wiifile.c
+#   WII_VM_SELECT adds the choice of pagefile device (-DWII_VM_SELECT): vm.cfg in
+#                 the mame folder selects nand (default), sd or usb. Without it
+#                 the pagefile always lives in the NAND.
+#
+# To turn them off, set the make variable to 0:
+#   make WII_VM_SELECT=0      virtual memory on, NAND only
+#   make WII_VM=0             no virtual memory at all (WII_VM_SELECT is ignored)
+# (or change the defaults below). Do not add -DWII_VM / -DWII_VM_SELECT to DEFS by
+# hand; use these variables. After changing them do a "make clean".
+#-------------------------------------------------
+
+WII_VM ?= 1
+WII_VM_SELECT ?= 1
+
+# Debug aid, off by default: checksum every page written to the pagefile and check it when
+# it is read back (make WII_VM_VERIFY=1). The result is logged when the game ends.
+WII_VM_VERIFY ?= 0
+
+# a switch is on unless it is empty, 0, no or false
+ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM))),)
+DEFS += -DWII_VM
+ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM_SELECT))),)
+DEFS += -DWII_VM_SELECT
+endif
+ifneq ($(filter-out 0 no NO false FALSE,$(strip $(WII_VM_VERIFY))),)
+DEFS += -DWII_VM_VERIFY
+endif
+OSDOBJS += \
+	$(WIIOBJ)/wii_vm.o \
+	$(WIIOBJ)/dsihandler.o
+endif
+
+# assembly sources (the DSI exception stub of the virtual memory code)
+$(WIIOBJ)/%.o: $(WIISRC)/%.S | $(OSPREBUILD)
+	@echo Assembling $<...
+	$(CC) $(CDEFS) $(CFLAGS) -c $< -o $@
 
 
 #-------------------------------------------------
