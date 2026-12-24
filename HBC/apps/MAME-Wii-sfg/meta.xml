@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+	<name>MAME Wii - saulfabreg Wii VC Edition</name>
+	<coder>saulfabreg Wii VC, ToadKing, MAME Team</coder>
+	<version>2.0-RC1 (MAME 0.134u4)</version>
+	<release_date>20261224</release_date>
+	<short_description>Arcade Emulation</short_description>
+	<long_description>
+MAME Wii - saulfabreg Wii VC Edition
+
+v2.0-RC1 (MAME 0.134u4)
+
+An unofficial continuation of ToadKing's MAME Wii 1.0 (a Wii port of SDLMAME 0.134u4) with various bugfixes and improvements, made by saulfabreg Wii VC with the assistance of Claude's Sonnet 5.5.
+
+Various changes has been made to the original MAME Wii 1.0:
+
+* Fixed a long-lasting bug where memory used to overflow too much in MAME Wii, resulting in crashes on game change and/or emulator exit.
+* MAME Wii now uses both the Wii's MEM1 and MEM2.
+* Implemented an experimental (but functional) VM (virtual memory) pagefile system configurable to use in NAND (default), SD card, or USB drive (untested).
+* Patched/fixed various DSI crashes causes.
+* Compiled with devkitPPC r26.
+* Newer Wiimotes (Wii Remotes with Wii MotionPlus inside) support.
+* Increased ROM limit from 150 to 10000.
+* WiiFlow support for autoload games via arguments.
+
+Please keep in mind that while most of the crashes are now fixed, there could be a few more that remain unpatched. If you encounter an error or even a DSI/ISI crash, be sure to check and save a copy of the mame_wii_log.txt file found in device_root:/mame/ and report the issue on http://github.com/saulfabregwiivc/MAME-Wii/issues/
+
+Original description:
+
+This is a port of MAME for the Wii.
+
+Unlike the previous SDL MAME for the Wii, this is not based on Wii Linux. Please note that although many games work well with the emulator, others may not work at all. Please read the original ToadKing's MAME Wii README for details.
+	</long_description>
+	<ahb_access/>
+</app>
