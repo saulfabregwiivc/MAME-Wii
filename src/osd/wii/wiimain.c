@@ -84,7 +84,7 @@ static BOOL shutdown_handled = FALSE;
 
 static const options_entry wii_mame_options[] =
 {
-	{ "initpath", ".;/mame", 0, "path to ini files" },
+	{ "initpath", ".;/" WII_MAME_DIR, 0, "path to ini files" },
 	{ NULL, NULL, OPTION_HEADER, "WII OPTIONS" },
 	{ "safearea(0.01-1)", "1.0", 0, "Adjust video for safe areas on older TVs (.9 or .85 are usually good values)" },
 	{ NULL }
@@ -176,7 +176,7 @@ int main(int argc, char *argv[])
 	SYS_SetResetCallback(wii_reset);
 
 	fatInitDefault();
-	cwd_ok = (chdir("usb:/mame/") == 0 || chdir("sd:/mame/") == 0);
+	cwd_ok = (chdir("usb:/" WII_MAME_DIR "/") == 0 || chdir("sd:/" WII_MAME_DIR "/") == 0);
 
 	// log file in the mame folder (also receives MAME's own error/warning/info output)
 	wii_log_init("mame_wii_log.txt");

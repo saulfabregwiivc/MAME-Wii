@@ -24,6 +24,7 @@
 #include <strings.h>
 #include <dirent.h>
 #include <errno.h>
+#include "wiimisc.h"
 #ifdef WII_VM
 #include "wii_vm.h"
 #endif
@@ -588,8 +589,8 @@ static const char vm_cfg_default[] =
 	"# MAME Wii virtual memory (paging)\r\n"
 	"# pagefile = nand | sd | usb\r\n"
 	"#   nand: pagefile in the Wii's internal NAND (default)\r\n"
-	"#   sd:   sd:/mame/pagefile.sys\r\n"
-	"#   usb:  usb:/mame/pagefile.sys\r\n"
+	"#   sd:   sd:/" WII_MAME_DIR "/pagefile.sys\r\n"
+	"#   usb:  usb:/" WII_MAME_DIR "/pagefile.sys\r\n"
 	"# If the chosen device can't be used, the NAND is used instead.\r\n"
 	"pagefile = nand\r\n";
 
@@ -692,7 +693,7 @@ int wii_vm_backend_status(int backend)
 		return 1;
 	closedir(d);
 
-	d = opendir(backend == VM_BACKEND_SD ? "sd:/mame" : "usb:/mame");
+	d = opendir(backend == VM_BACKEND_SD ? "sd:/" WII_MAME_DIR : "usb:/" WII_MAME_DIR);
 	if (d == NULL)
 		return 2;
 	closedir(d);

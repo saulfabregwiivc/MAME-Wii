@@ -3868,7 +3868,7 @@ static void menu_vm_pagefile_populate(running_machine *machine, ui_menu *menu)
 		if (status == 1)
 			subtext = (backend == selected) ? "selected, not mounted" : "not mounted";
 		else if (status == 2)
-			subtext = (backend == selected) ? "selected, no mame folder" : "no mame folder";
+			subtext = (backend == selected) ? "selected, folder missing" : "folder missing";
 		else if (backend == selected)
 			subtext = (backend == active) ? "selected, in use" : "selected";
 		else if (backend == active)

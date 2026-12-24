@@ -28,6 +28,7 @@
 #endif
 
 #include "wii_vm.h"
+#include "wiimisc.h"
 
 // maximum virtual memory size
 #define MAX_VM_SIZE      (256*1024*1024)
@@ -50,8 +51,8 @@
 #define VM_FILENAME      "/tmp/pagefile.sys"
 #ifdef WII_VM_SELECT
 // pagefile on a FAT device (the mame folder is created by MAME Wii on startup)
-#define VM_FILENAME_SD   "sd:/mame/pagefile.sys"
-#define VM_FILENAME_USB  "usb:/mame/pagefile.sys"
+#define VM_FILENAME_SD   "sd:/" WII_MAME_DIR "/pagefile.sys"
+#define VM_FILENAME_USB  "usb:/" WII_MAME_DIR "/pagefile.sys"
 #endif
 
 // keeps a record of each currently mapped page
