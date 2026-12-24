@@ -4,18 +4,81 @@ An unofficial continuation of **ToadKing's MAME Wii 1.0** (a Wii port of **SDLMA
 
 Various changes has been made to the original MAME Wii 1.0:
 
-* Fixed a long-lasting bug where memory used to overflow too much in MAME Wii, resulting in crashes on game change and/or emulator exit.
-* MAME Wii now uses both the Wii's **MEM1 and MEM2**.
+* Fixed a long-lasting bug where it occurred multiple memory overflows in MAME Wii, resulting in crashes on game change and/or emulator exit.
+* MAME Wii now uses both the Wii's **MEM1 and MEM2** RAM memories.
 * Implemented an **experimental** (but functional) **VM (virtual memory) pagefile system** configurable to use in NAND (default), SD card, or USB drive (untested).
-* Patched/fixed various DSI crashes causes.
-* Compiled with **devkitPPC r26**.
+* Patched/fixed various DSI crashes causes, including these caused by not found folders or even troubles trying to write the NVRAM files.
+* Fixes to get to compile with **devkitPPC r26**.
 * **Newer Wiimotes** (Wii Remotes with Wii MotionPlus inside) support.
-* Increased ROM limit from 150 to **10000**.
+* Increased maximum ROM limit number from 150 to **10000**.
 * **WiiFlow support** for autoload games via arguments.
 
-Please keep in mind that while most of the crashes are now fixed, there could be a few more that remain unpatched.
+Please keep in mind that while most of the crashes are now fixed, there could be a few more that still remain unpatched.
 
-If you encounter an error or even a DSI/ISI crash, be sure to check and save a copy of the **mame_wii_log.txt** file found in **device_root:/mame/** on your SD card or USB drive, and report the issue on the issue tracker http://github.com/saulfabregwiivc/MAME-Wii/issues/
+If you encounter an error or even a DSI/ISI crash/exception, please be sure to check and save a copy of the generated **mame_wii_log.txt** file found in the folder **device_root:/mame/** on your SD card or USB drive, and report the issue on the issue tracker attaching the log txt file obtained. The issue tracker can be accessed here: http://github.com/saulfabregwiivc/MAME-Wii/issues/
+
+If you want to help improving more further this unofficial continuation of MAME Wii by optimizing code, improving compatibility, and a large etc., any PRs and help are welcome.
+
+## Changelog
+
+Nothing new for the moment.
+
+## Pre-2.0 Changelog
+
+* Fix compiling with devkitPPC r26
+* Increased ROM limit number from 150 to 10000
+* Newer Wiimote support
+* WiiFlow support
+
+## Original MAME Wii (ToadKing) changelog
+
+### 1.0 - December 13, 2011
+
+* Rewritten frontend code entirely, no longer uses SDL.
+* Added better joystick support; Gamecube joystick works!
+
+### 0.6 - January 12, 2011
+
+* Compiled with libogc 1.8.6, USB loading should be faster now if you have IOS58
+* Changed video code around. Most games get a speedup or remain the same from this, but at least one (frogger) is slower for some reason.
+* Widescreen support
+* Fixed some games giving duplication errors and causing the emulator to exit
+
+### 0.5 - March 26, 2010
+
+* Downgraded to MAME 0.134u4 due to issues with some ROMs not working
+* SDL no longer used for video; FPS is increased
+* WiiMote Sensor support more stable
+* Fixed default font being too small; the custom font has been removed
+
+### 0.4 - November 24, 2009
+
+* Upgraded MAME to 0.135
+* Added WiiMote Sensor support
+* Stereo support fixed
+* Game list now shows up to 150 ROMs instead of just 15
+* Changed USB/SD detection (Tries USB first, then falls back to SD)
+
+### 0.3.1 - November 3, 2009
+
+* Upgraded libfat to 1.0.6, hopefully this fixes the SD card corruption bug
+* Added USB support (Start SDL MAME Wii from a USB drive to enable it)
+* Fixed "Unexpected option gl_lib queried" error log
+* Fixed Nunchuck control mapping
+* Switched Buttons 1 and 2 around (by public demand)
+* Fixed support for some games (including Donkey Kong and Frogger)
+* Moved errors.txt and ui.bdf files into /mame/
+
+### 0.3 - October 29, 2009
+
+* Added support for many more ROMs
+* Fatal errors are now logged in errors.txt
+* More default control changes
+
+### 0.2 - October 27, 2009
+
+* Fixed rom selection bug
+* Changes to the layout of the configuration files to make it more like other Wii homebrew
 
 ## AI Usage
 
