@@ -1,4 +1,4 @@
-![MAME Wii saulfabreg Wii VC Edition logo](https://github.com/saulfabregwiivc-MAME-Wii/raw/MAME-Wii-sfg-MOD/MAME-Wii-saulfabreg-Wii-VC-Logo-transparent.png)
+![MAME Wii saulfabreg Wii VC Edition logo](https://github.com/saulfabregwiivc/MAME-Wii/raw/MAME-Wii-sfg-MOD/MAME-Wii-saulfabreg-Wii-VC-Logo-transparent.png)
 
 # MAME Wii - saulfabreg Wii VC Edition
 
@@ -23,7 +23,7 @@ If you want to help improving more further this unofficial continuation of MAME 
 
 ## Changelog
 
-Nothing new for the moment.
+Nothing new at the moment.
 
 ## Pre-2.0 Changelog
 
