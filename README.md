@@ -1,3 +1,5 @@
+![MAME Wii saulfabreg Wii VC Edition logo](https://github.com/saulfabregwiivc-MAME-Wii/raw/MAME-Wii-sfg-MOD/MAME-Wii-saulfabreg-Wii-VC-Logo-transparent.png)
+
 # MAME Wii - saulfabreg Wii VC Edition
 
 An unofficial continuation of **ToadKing's MAME Wii 1.0** (a Wii port of **SDLMAME 0.134u4**) with various bugfixes and improvements, made by saulfabreg Wii VC with the assistance of Claude's Sonnet 5.5.
