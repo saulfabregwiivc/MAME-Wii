@@ -4,22 +4,24 @@
 
 An unofficial continuation of **ToadKing's MAME Wii 1.0** (a Wii port of **SDLMAME 0.134u4**) with various bugfixes and improvements, made by saulfabreg Wii VC with the assistance of Claude's Sonnet 5.5.
 
+## GBAtemp thread: https://gbatemp.net/threads/687953/
+
 Various changes has been made to the original MAME Wii 1.0:
 
 * Fixed a long-lasting bug where it occurred multiple memory overflows in MAME Wii, resulting in crashes on game change and/or emulator exit.
-* MAME Wii now uses both the Wii's **MEM1 and MEM2** RAM memories.
-* Implemented an **experimental** (but functional) **VM (virtual memory) pagefile system** configurable to use in NAND (default), SD card, or USB drive (untested).
+* MAME Wii now uses both the Wii's **MEM1** and **MEM2** RAM memories.
+* Implemented an **experimental** (but functional) **VM (virtual memory) pagefile system** configurable to use in **NAND** (default), **SD card**, or **USB drive** (untested).
 * Patched/fixed various DSI crashes causes, including these caused by not found folders or even troubles trying to write the NVRAM files.
 * Fixes to get to compile with **devkitPPC r26**.
 * **Newer Wiimotes** (Wii Remotes with Wii MotionPlus inside) support.
 * Increased maximum ROM limit number from 150 to **10000**.
-* **IOS58 reload** to take advatage of **USB 2.0** speeds.
+* **IOS58 reload** to take advantage of **USB 2.0** speeds.
 * Main folder is now **device_root:/mame-wii/** in order to avoid conflicts between other versions or forks of MAME Wii.
 * **WiiFlow support** for autoload games via arguments.
 
 Please keep in mind that while most of the crashes are now fixed, there could be a few more that still remain unpatched.
 
-If you encounter an error or even a DSI/ISI crash/exception, please be sure to check and save a copy of the generated **mame_wii_log.txt** file found in the folder **device_root:/mame/** on your SD card or USB drive, and report the issue on the issue tracker attaching the log txt file obtained. The issue tracker can be accessed here: http://github.com/saulfabregwiivc/MAME-Wii/issues/
+If you encounter an error or even a DSI/ISI crash/exception, please be sure to check and save a copy of the generated **mame_wii_log.txt** file found in the folder **device_root:/mame-wii/** on your SD card or USB drive, and report the issue on the issue tracker or on the GBAtemp thread, attaching the log txt file obtained. The issue tracker can be accessed here: http://github.com/saulfabregwiivc/MAME-Wii/issues/
 
 If you want to help improving more further this unofficial continuation of MAME Wii by optimizing code, improving compatibility, and a large etc., any PRs and help are welcome.
 
