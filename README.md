@@ -13,6 +13,8 @@ Various changes has been made to the original MAME Wii 1.0:
 * Fixes to get to compile with **devkitPPC r26**.
 * **Newer Wiimotes** (Wii Remotes with Wii MotionPlus inside) support.
 * Increased maximum ROM limit number from 150 to **10000**.
+* **IOS58 reload** to take advatage of **USB 2.0** speeds.
+* Main folder is now **device_root:/mame-wii/** in order to avoid conflicts between other versions or forks of MAME Wii.
 * **WiiFlow support** for autoload games via arguments.
 
 Please keep in mind that while most of the crashes are now fixed, there could be a few more that still remain unpatched.
@@ -23,7 +25,13 @@ If you want to help improving more further this unofficial continuation of MAME 
 
 ## Changelog
 
-Nothing new at the moment.
+### 2.0-RC1 - December 24, 2026
+
+* Initial release of MAME Wii - saulfabreg Wii VC Edition.
+* main folder is now **device_root:/mame-wii/** in order to avoid conflicts between other versions or forks of MAME Wii.
+* MEM1/MEM2/VM (experimental) usage implementations and fixes.
+* Fix crashes related to folder handle/creation, NVRAM, and a few emulator behaviors (tilemaps, bitmaps, code handling, etc.)
+* Memory overflow fixes. Now DSI exceptions because of these are no more.
 
 ## Pre-2.0 Changelog
 
@@ -104,4 +112,5 @@ Please read the [original ToadKing's MAME Wii README](https://github.com/saulfab
 
 * [MAME Team](https://www.mamedev.org/), for their original project [MAME - Multiple Arcade Machine Emulator](https://github.com/mamedev/mame).
 * [Toad King](https://code.google.com/archive/p/sdl-mame-wii/), for the original [MAME Wii](https://wiibrew.org/wiki/MAME_Wii) (formerly known as SDL MAME Wii) port.
+* the developers behind the SDL port of MAME called [SDL MAME](https://web.archive.org/web/20240311014208/https://rbelmont.mameworld.info/?page_id=163).
 * me ([saulfabreg Wii VC](https://github.com/saulfabregwiivc)), for this unofficial continuation.
