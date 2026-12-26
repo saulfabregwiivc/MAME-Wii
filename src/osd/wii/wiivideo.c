@@ -567,17 +567,51 @@ static void *wii_video_thread()
 			switch (prim->type)
 			{
 				case RENDER_PRIMITIVE_LINE:
+				{
+					float x0 = prim->bounds.x0+hofs, y0 = prim->bounds.y0+vofs;
+					float x1 = prim->bounds.x1+hofs, y1 = prim->bounds.y1+vofs;
+					float dx = x1 - x0, dy = y1 - y0;
+
 					GX_LoadTexObj(&blankTex, GX_TEXMAP0);
+
+					// vector games draw shots, stars, etc. as lines of (almost) zero length,
+					// which GX_LINES does not rasterize: draw those as a small square dot
+					if (dx*dx + dy*dy < 1.0f)
+					{
+						// as wide as the lines (GX line widths are in 1/6 pixel), at least 2 pixels
+						float half = prim->width * (16.0f / 6.0f) * 0.5f;
+						float cx = (x0 + x1) * 0.5f, cy = (y0 + y1) * 0.5f;
+
+						if (half < 1.0f)
+							half = 1.0f;
+						GX_Begin(GX_QUADS, GX_VTXFMT0, 4);
+							GX_Position2f32(cx - half, cy - half);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+							GX_Position2f32(cx - half, cy + half);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+							GX_Position2f32(cx + half, cy + half);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+							GX_Position2f32(cx + half, cy - half);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+						GX_End();
+						break;
+					}
+
 					GX_SetLineWidth((u8)(prim->width * 16.0f), GX_TO_ZERO);
 					GX_Begin(GX_LINES, GX_VTXFMT0, 2);
-						GX_Position2f32(prim->bounds.x0+hofs, prim->bounds.y0+vofs);
+						GX_Position2f32(x0, y0);
 						GX_Color4u8(r, g, b, a);
 						GX_TexCoord2f32(0, 0);
-						GX_Position2f32(prim->bounds.x1+hofs, prim->bounds.y1+vofs);
+						GX_Position2f32(x1, y1);
 						GX_Color4u8(r, g, b, a);
 						GX_TexCoord2f32(0, 0);
 					GX_End();
 					break;
+				}
 				case RENDER_PRIMITIVE_QUAD:
 					if (prim->texture.base != NULL)
 					{
