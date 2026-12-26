@@ -279,6 +279,9 @@ int mame_is_valid_machine(running_machine *machine);
 /* schedule an exit */
 void mame_schedule_exit(running_machine *machine);
 
+/* TRUE if the program was started without a game, so quitting one goes back to the game select menu */
+int mame_started_empty(void);
+
 /* schedule a hard reset */
 void mame_schedule_hard_reset(running_machine *machine);
 

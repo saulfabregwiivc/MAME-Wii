@@ -229,6 +229,9 @@ struct _crosshair_item_data
 static ui_menu *menu_stack;
 static ui_menu *menu_free;
 
+/* itemref of the main menu's "Quit Game" / "Exit to Loader" entry (it opens no submenu) */
+static char quit_item_ref;
+
 static bitmap_t *hilight_bitmap;
 static render_texture *hilight_texture;
 
@@ -1453,7 +1456,14 @@ static void menu_main(running_machine *machine, ui_menu *menu, void *parameter, 
 	/* process the menu */
 	event = ui_menu_process(machine, menu, 0);
 	if (event != NULL && event->iptkey == IPT_UI_SELECT)
-		ui_menu_stack_push(ui_menu_alloc(machine, (ui_menu_handler_func)event->itemref, NULL));
+	{
+		/* same as the cancel combination in game: back to the game select menu, or */
+		/* out of the program if a game was given on the command line */
+		if (event->itemref == &quit_item_ref)
+			mame_schedule_exit(machine);
+		else
+			ui_menu_stack_push(ui_menu_alloc(machine, (ui_menu_handler_func)event->itemref, NULL));
+	}
 }
 
 
@@ -1535,6 +1545,7 @@ static void menu_main_populate(running_machine *machine, ui_menu *menu, void *st
 
 	/* add reset and exit menus */
 	ui_menu_item_append(menu, "Select New " CAPSTARTGAMENOUN, NULL, 0, (void *)menu_select_game);
+	ui_menu_item_append(menu, mame_started_empty() ? "Quit " CAPSTARTGAMENOUN : "Exit to Loader", NULL, 0, (void *)&quit_item_ref);
 }
 
 

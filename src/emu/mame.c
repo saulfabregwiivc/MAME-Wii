@@ -697,6 +697,17 @@ int mame_is_valid_machine(running_machine *machine)
 ***************************************************************************/
 
 /*-------------------------------------------------
+    mame_started_empty - was the program started
+    at the game select menu?
+-------------------------------------------------*/
+
+int mame_started_empty(void)
+{
+	return started_empty;
+}
+
+
+/*-------------------------------------------------
     mame_schedule_exit - schedule a clean exit
 -------------------------------------------------*/
 
