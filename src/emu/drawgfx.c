@@ -179,16 +179,17 @@ gfx_element *gfx_element_alloc(running_machine *machine, const gfx_layout *gl, c
 
 		/* allocate memory for the data */
 #ifdef WII_VM
-		/* Wii: big decoded graphics use real RAM if there is room; otherwise (virtual memory */
-		/* rescue mode) they go to the virtual memory window. Elements are decoded on demand, */
-		/* so only the pages that are drawn get touched. */
+		/* Wii: in virtual memory rescue mode big decoded graphics go to the virtual memory */
+		/* window, otherwise to real RAM. Elements are decoded on demand, so only the pages */
+		/* that are drawn get touched. */
 		if ((size_t)gfx->total_elements * gfx->char_modulo >= WII_VM_GFX_MIN)
 		{
 			size_t gfxbytes = (size_t)gfx->total_elements * gfx->char_modulo;
 
-			gfx->gfxdata = (UINT8 *)malloc(gfxbytes);
+			/* NULL unless virtual memory is on: then keep real RAM for what needs it */
+			gfx->gfxdata = (UINT8 *)wii_vm_alloc(gfxbytes);
 			if (gfx->gfxdata == NULL)
-				gfx->gfxdata = (UINT8 *)wii_vm_alloc(gfxbytes);
+				gfx->gfxdata = (UINT8 *)malloc(gfxbytes);
 			if (gfx->gfxdata == NULL)
 				fatalerror("Failed to allocate %d bytes (%s:%d)", (int)gfxbytes, __FILE__, __LINE__);
 		}

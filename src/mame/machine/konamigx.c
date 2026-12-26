@@ -52,6 +52,39 @@ void K053936GP_set_cliprect(int chip, int minx, int maxx, int miny, int maxy)
 	cliprect->max_y = maxy;
 }
 
+static K053936GP_tile_func K053936_direct_func;
+
+void K053936GP_set_direct_source(K053936GP_tile_func func) { K053936_direct_func = func; }
+
+/* last tile looked up: neighbouring pixels nearly always share it */
+typedef struct
+{
+	int index;				/* -1: empty */
+	const UINT8 *data;
+	int rowbytes, base, flipx;
+} roz_cache;
+
+/* same value the 8192x8192 pixmap would hold at (srcx,srcy): 512x512 map, 16x16 tiles, gfx 0 */
+INLINE int K053936GP_direct_pixel(running_machine *machine, roz_cache *cache, int srcx, int srcy)
+{
+	int index = ((srcy >> 4) << 9) | (srcx >> 4);
+	int x = srcx & 15;
+
+	if (index != cache->index)
+	{
+		const gfx_element *gfx = machine->gfx[0];
+		int code = 0, color = 0, flipx = 0;
+
+		(*K053936_direct_func)(machine, index, &code, &color, &flipx);
+		cache->data = gfx_element_get_data(gfx, code % gfx->total_elements);
+		cache->rowbytes = gfx->line_modulo;
+		cache->base = gfx->color_base + gfx->color_granularity * color;
+		cache->flipx = flipx ? 15 : 0;
+		cache->index = index;
+	}
+	return (UINT16)(cache->base + cache->data[(srcy & 15) * cache->rowbytes + (x ^ cache->flipx)]);
+}
+
 INLINE void K053936GP_copyroz32clip( running_machine *machine,
 		bitmap_t *dst_bitmap, bitmap_t *src_bitmap,
 		const rectangle *dst_cliprect, const rectangle *src_cliprect,
@@ -67,6 +100,7 @@ INLINE void K053936GP_copyroz32clip( running_machine *machine,
 	UINT16 *src_base;
 	const pen_t *pal_base;
 	UINT32 *dst_ptr;
+	roz_cache cache;
 
 	int tx, dst_pitch;
 	UINT32 *dst_base;
@@ -105,8 +139,10 @@ INLINE void K053936GP_copyroz32clip( running_machine *machine,
 	pal_base = machine->pens;
 	cmask = colormask[tilebpp];
 
-	src_pitch = src_bitmap->rowpixels;
-	src_base = (UINT16 *)src_bitmap->base;
+	/* no source bitmap: fetch pixels through the direct source */
+	src_pitch = (src_bitmap != NULL) ? src_bitmap->rowpixels : 0;
+	src_base = (src_bitmap != NULL) ? (UINT16 *)src_bitmap->base : NULL;
+	cache.index = -1;
 
 	dst_ptr = dst_base;
 	cy = starty;
@@ -129,7 +165,8 @@ INLINE void K053936GP_copyroz32clip( running_machine *machine,
 				if (srcx < src_minx || srcx > src_maxx || srcy < src_miny || srcy > src_maxy)
 					continue;
 
-				pixel = src_base[srcy * src_pitch + srcx];
+				pixel = (src_base != NULL) ? src_base[srcy * src_pitch + srcx]
+						: K053936GP_direct_pixel(machine, &cache, srcx, srcy);
 				if (!(pixel & cmask))
 					continue;
 
@@ -186,7 +223,8 @@ INLINE void K053936GP_copyroz32clip( running_machine *machine,
 				if (srcx < src_minx || srcx > src_maxx || srcy < src_miny || srcy > src_maxy)
 					continue;
 
-				pixel = src_base[srcy * src_pitch + srcx];
+				pixel = (src_base != NULL) ? src_base[srcy * src_pitch + srcx]
+						: K053936GP_direct_pixel(machine, &cache, srcx, srcy);
 				if (!(pixel & cmask))
 					continue;
 
@@ -216,7 +254,7 @@ static void K053936GP_zoom_draw(running_machine *machine,
 	UINT32 startx, starty;
 	int incxx, incxy, incyx, incyy, y, maxy, clip;
 
-	src_bitmap = tilemap_get_pixmap(tmap);
+	src_bitmap = (tmap == K053936GP_DIRECT) ? NULL : tilemap_get_pixmap(tmap);
 	src_cliprect = &K053936_cliprect[chip];
 	clip = K053936_clip_enabled[chip];
 

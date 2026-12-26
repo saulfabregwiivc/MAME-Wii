@@ -7,6 +7,11 @@ void K053247GP_set_SpriteOffset(int offsx, int offsy);
 void K053936GP_set_offset(int chip, int xoffs, int yoffs);
 void K053936GP_clip_enable(int chip, int status);
 void K053936GP_set_cliprect(int chip, int minx, int maxx, int miny, int maxy);
+/* ROZ source read straight from the map ROM, without a tilemap (saves 192 MB for a */
+/* 512x512 map of 16x16 tiles). Pass K053936GP_DIRECT as konamigx_mixer's sub1. */
+typedef void (*K053936GP_tile_func)(running_machine *machine, int tile_index, int *code, int *color, int *flipx);
+#define K053936GP_DIRECT ((tilemap *)1)
+void K053936GP_set_direct_source(K053936GP_tile_func func);
 void K053936GP_0_zoom_draw(running_machine *machine, bitmap_t *bitmap, const rectangle *cliprect, tilemap *tmap, int tilebpp, int blend, int alpha);
 void K053936GP_1_zoom_draw(running_machine *machine, bitmap_t *bitmap, const rectangle *cliprect, tilemap *tmap, int tilebpp, int blend, int alpha);
 

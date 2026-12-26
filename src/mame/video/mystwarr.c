@@ -13,7 +13,6 @@ static int layer_colorbase[6];
 static int oinprion, cbparam;
 static int sprite_colorbase, sub1_colorbase, last_psac_colorbase, gametype;
 static int roz_enable, roz_rombank;
-static tilemap *ult_936_tilemap;
 
 // create a decoding buffer to hold decodable tiles so that the ROM test will pass by
 // reading the original raw data
@@ -137,7 +136,7 @@ static void martchmp_sprite_callback(int *code, int *color, int *priority)
 
 
 
-static TILE_GET_INFO( get_gai_936_tile_info )
+static void gai_936_tile(running_machine *machine, int tile_index, int *code, int *color, int *flipx)
 {
 	int tileno, colour;
 	UINT8 *ROM = memory_region(machine, "gfx4");
@@ -154,7 +153,9 @@ static TILE_GET_INFO( get_gai_936_tile_info )
 
 	colour |= sub1_colorbase << 4;
 
-	SET_TILE_INFO(0, tileno, colour, 0);
+	*code = tileno;
+	*color = colour;
+	*flipx = 0;
 }
 
 VIDEO_START(gaiapols)
@@ -180,11 +181,10 @@ VIDEO_START(gaiapols)
 	K053936_wraparound_enable(0, 1);
 	K053936GP_set_offset(0, -10,  0); // floor tiles in demo loop2 (Elaine vs. boss)
 
-	ult_936_tilemap = tilemap_create(machine, get_gai_936_tile_info, tilemap_scan_rows,  16, 16, 512, 512);
-	tilemap_set_transparent_pen(ult_936_tilemap, 0);
+	K053936GP_set_direct_source(gai_936_tile);
 }
 
-static TILE_GET_INFO( get_ult_936_tile_info )
+static void ult_936_tile(running_machine *machine, int tile_index, int *code, int *color, int *flipx)
 {
 	int tileno, colour;
 	UINT8 *ROM = memory_region(machine, "gfx4");
@@ -194,7 +194,9 @@ static TILE_GET_INFO( get_ult_936_tile_info )
 
 	colour = sub1_colorbase;
 
-	SET_TILE_INFO(0, tileno, colour, (dat1[tile_index]&0x40) ? TILE_FLIPX : 0);
+	*code = tileno;
+	*color = colour;
+	*flipx = dat1[tile_index] & 0x40;
 }
 
 VIDEO_START(dadandrn)
@@ -222,8 +224,7 @@ VIDEO_START(dadandrn)
 	K053936_wraparound_enable(0, 1);
 	K053936GP_set_offset(0, -8, 0); // Brainy's laser
 
-	ult_936_tilemap = tilemap_create(machine, get_ult_936_tile_info, tilemap_scan_rows,  16, 16, 512, 512);
-	tilemap_set_transparent_pen(ult_936_tilemap, 0);
+	K053936GP_set_direct_source(ult_936_tile);
 }
 
 VIDEO_START(mystwarr)
@@ -533,12 +534,10 @@ VIDEO_UPDATE(dadandrn) /* and gaiapols */
 
 	if (last_psac_colorbase != sub1_colorbase)
 	{
-		tilemap_mark_all_tiles_dirty(ult_936_tilemap);
-
 		if (MW_VERBOSE)
 			popmessage("K053936: PSAC colorbase changed");
 	}
 
-	konamigx_mixer(screen->machine, bitmap, cliprect, (roz_enable) ? ult_936_tilemap : 0, rozmode, 0, 0, 0);
+	konamigx_mixer(screen->machine, bitmap, cliprect, (roz_enable) ? K053936GP_DIRECT : 0, rozmode, 0, 0, 0);
 	return 0;
 }
