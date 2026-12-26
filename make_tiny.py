@@ -79,8 +79,8 @@ class Driver:
 
 # Cores que el propio emulador necesita en TODOS los builds tiny (no dependen
 # del driver). MCS48: libemu compila el laserdisc (ldpr8210.c, ldvp931.c), que
-# usa CPUs i8049/i8748.
-BASE_CPUS = ["MCS48"]
+# usa CPUs i8049/i8748; ldv1000.c usa un Z80.
+BASE_CPUS = ["MCS48", "Z80"]
 
 # Un sonido que necesita otro core para que su código se compile.
 # YM2610 -> YM2610B: 2610intf.c llama a ym2610b_update_one, que solo existe
@@ -459,6 +459,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="no escribe archivos, solo muestra resumen")
     ap.add_argument("--extra", action="append", default=[],
                     help="fuente extra de src/mame a compilar, p.ej. machine/deco156.c (se puede repetir)")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="fuente de src/mame detectada de más, p.ej. video/seta.c (se puede repetir)")
     args = ap.parse_args()
 
     root = os.path.abspath(args.root)
@@ -471,6 +473,7 @@ def main():
 
     for drv in args.drivers:
         d = analyze(root, drv, known_cpus, known_sounds, groups, args.extra)
+        d.sources = [s_ for s_ in d.sources if s_.replace(os.sep, "/") not in args.exclude]
         c_path = os.path.join(mame, "tiny_%s.c" % d.name)
         m_path = os.path.join(mame, "tiny_%s.mak" % d.name)
         print("=== %s ===" % d.name)
