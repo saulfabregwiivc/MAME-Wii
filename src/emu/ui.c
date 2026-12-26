@@ -1242,21 +1242,6 @@ static UINT32 handler_ingame(running_machine *machine, UINT32 state)
 	if (ui_input_pressed(machine, IPT_UI_TOGGLE_CHEAT))
 		cheat_set_global_enable(machine, !cheat_get_global_enable(machine));
 
-	/* toggle movie recording */
-	if (ui_input_pressed(machine, IPT_UI_RECORD_MOVIE))
-	{
-		if (!video_mng_is_movie_active(machine))
-		{
-			video_mng_begin_recording(machine, NULL);
-			popmessage("REC START");
-		}
-		else
-		{
-			video_mng_end_recording(machine);
-			popmessage("REC STOP");
-		}
-	}
-
 	/* toggle profiler display */
 	if (ui_input_pressed(machine, IPT_UI_SHOW_PROFILER))
 		ui_set_show_profiler(!ui_get_show_profiler());

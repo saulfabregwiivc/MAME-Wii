@@ -15,7 +15,6 @@
 #include "debugger.h"
 #include "rendutil.h"
 #include "ui.h"
-#include "aviio.h"
 #include "deprecat.h"
 
 #include "snap.lh"
@@ -130,13 +129,6 @@ struct _video_global
 	UINT8					snap_native;			/* are we using native per-screen layouts? */
 	INT32					snap_width;				/* width of snapshots (0 == auto) */
 	INT32					snap_height;			/* height of snapshots (0 == auto) */
-
-	/* movie recording */
-	mame_file *				mngfile;				/* handle to the open movie file */
-	avi_file *				avifile;				/* handle to the open movie file */
-	attotime				movie_frame_period;		/* period of a single movie frame */
-	attotime				movie_next_frame_time;	/* time of next frame */
-	UINT32 					movie_frame;			/* current movie frame number */
 };
 
 
@@ -199,10 +191,6 @@ static void update_refresh_speed(running_machine *machine);
 /* screen snapshots */
 static void create_snapshot_bitmap(const device_config *screen);
 static file_error mame_fopen_next(running_machine *machine, const char *pathoption, const char *extension, mame_file **file);
-
-/* movie recording */
-static void video_mng_record_frame(running_machine *machine);
-static void video_avi_record_frame(running_machine *machine);
 
 /* burn-in generation */
 static void video_update_burnin(running_machine *machine);
@@ -309,7 +297,6 @@ INLINE int original_speed_setting(void)
 
 void video_init(running_machine *machine)
 {
-	const char *filename;
 	const char *viewname;
 
 	/* validate */
@@ -369,15 +356,6 @@ void video_init(running_machine *machine)
 	if (sscanf(options_get_string(mame_options(), OPTION_SNAPSIZE), "%dx%d", &global.snap_width, &global.snap_height) != 2)
 		global.snap_width = global.snap_height = 0;
 
-	/* start recording movie if specified */
-	filename = options_get_string(mame_options(), OPTION_MNGWRITE);
-	if (filename[0] != 0)
-		video_mng_begin_recording(machine, filename);
-
-	filename = options_get_string(mame_options(), OPTION_AVIWRITE);
-	if (filename[0] != 0)
-		video_avi_begin_recording(machine, filename);
-
 	/* if no screens, create a periodic timer to drive updates */
 	if (machine->primary_screen == NULL)
 	{
@@ -398,10 +376,6 @@ static void video_exit(running_machine *machine)
 	/* validate */
 	assert(machine != NULL);
 	assert(machine->config != NULL);
-
-	/* stop recording any movie */
-	video_mng_end_recording(machine);
-	video_avi_end_recording(machine);
 
 	/* free all the graphics elements */
 	for (i = 0; i < MAX_GFX_ELEMENTS; i++)
@@ -1243,7 +1217,6 @@ static STATE_POSTLOAD( video_screen_postload )
 {
 	const device_config *screen = (const device_config *)param;
 	realloc_screen_bitmaps(screen);
-	global.movie_next_frame_time = timer_get_time(machine);
 }
 
 
@@ -1545,13 +1518,9 @@ static int finish_screen_updates(running_machine *machine)
 		state->changed = FALSE;
 	}
 
-	/* update our movie recording and burn-in state */
+	/* update our burn-in state */
 	if (!mame_is_paused(machine))
-	{
-		video_mng_record_frame(machine);
-		video_avi_record_frame(machine);
 		video_update_burnin(machine);
-	}
 
 	/* draw any crosshairs */
 	for (screen = video_screen_first(machine->config); screen != NULL; screen = video_screen_next(screen))
@@ -2319,292 +2288,6 @@ static file_error mame_fopen_next(running_machine *machine, const char *pathopti
     astring_free(fname);
     astring_free(snapstr);
     return filerr;
-}
-
-
-
-/***************************************************************************
-    MNG MOVIE RECORDING
-***************************************************************************/
-
-/*-------------------------------------------------
-    video_mng_is_movie_active - return true if a
-    MNG movie is currently being recorded
--------------------------------------------------*/
-
-int video_mng_is_movie_active(running_machine *machine)
-{
-	return (global.mngfile != NULL);
-}
-
-
-/*-------------------------------------------------
-    video_mng_begin_recording - begin recording
-    of a MNG movie
--------------------------------------------------*/
-
-void video_mng_begin_recording(running_machine *machine, const char *name)
-{
-	screen_state *state = NULL;
-	file_error filerr;
-	png_error pngerr;
-	int rate;
-
-	/* close any existing movie file */
-	if (global.mngfile != NULL)
-		video_mng_end_recording(machine);
-
-	/* look up the primary screen */
-	if (machine->primary_screen != NULL)
-		state = get_safe_token(machine->primary_screen);
-
-	/* create a snapshot bitmap so we know what the target size is */
-	create_snapshot_bitmap(NULL);
-
-	/* create a new movie file and start recording */
-	if (name != NULL)
-		filerr = mame_fopen(SEARCHPATH_MOVIE, name, OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, &global.mngfile);
-	else
-		filerr = mame_fopen_next(machine, SEARCHPATH_MOVIE, "mng", &global.mngfile);
-
-	/* start the capture */
-	rate = (state != NULL) ? ATTOSECONDS_TO_HZ(state->frame_period) : DEFAULT_FRAME_RATE;
-	pngerr = mng_capture_start(mame_core_file(global.mngfile), global.snap_bitmap, rate);
-	if (pngerr != PNGERR_NONE)
-	{
-		video_mng_end_recording(machine);
-		return;
-	}
-
-	/* compute the frame time */
-	global.movie_next_frame_time = timer_get_time(machine);
-	global.movie_frame_period = ATTOTIME_IN_HZ(rate);
-	global.movie_frame = 0;
-}
-
-
-/*-------------------------------------------------
-    video_mng_end_recording - stop recording of
-    a MNG movie
--------------------------------------------------*/
-
-void video_mng_end_recording(running_machine *machine)
-{
-	/* close the file if it exists */
-	if (global.mngfile != NULL)
-	{
-		mng_capture_stop(mame_core_file(global.mngfile));
-		mame_fclose(global.mngfile);
-		global.mngfile = NULL;
-		global.movie_frame = 0;
-	}
-}
-
-
-/*-------------------------------------------------
-    video_mng_record_frame - record a frame of a
-    movie
--------------------------------------------------*/
-
-static void video_mng_record_frame(running_machine *machine)
-{
-	/* only record if we have a file */
-	if (global.mngfile != NULL)
-	{
-		attotime curtime = timer_get_time(machine);
-		png_info pnginfo = { 0 };
-		png_error error;
-
-		profiler_mark_start(PROFILER_MOVIE_REC);
-
-		/* create the bitmap */
-		create_snapshot_bitmap(NULL);
-
-		/* loop until we hit the right time */
-		while (attotime_compare(global.movie_next_frame_time, curtime) <= 0)
-		{
-			const rgb_t *palette;
-
-			/* set up the text fields in the movie info */
-			if (global.movie_frame == 0)
-			{
-				char text[256];
-
-				sprintf(text, APPNAME " %s", build_version);
-				png_add_text(&pnginfo, "Software", text);
-				sprintf(text, "%s %s", machine->gamedrv->manufacturer, machine->gamedrv->description);
-				png_add_text(&pnginfo, "System", text);
-			}
-
-			/* write the next frame */
-			palette = (machine->palette != NULL) ? palette_entry_list_adjusted(machine->palette) : NULL;
-			error = mng_capture_frame(mame_core_file(global.mngfile), &pnginfo, global.snap_bitmap, machine->config->total_colors, palette);
-			png_free(&pnginfo);
-			if (error != PNGERR_NONE)
-			{
-				video_mng_end_recording(machine);
-				break;
-			}
-
-			/* advance time */
-			global.movie_next_frame_time = attotime_add(global.movie_next_frame_time, global.movie_frame_period);
-			global.movie_frame++;
-		}
-
-		profiler_mark_end();
-	}
-}
-
-
-
-/***************************************************************************
-    AVI MOVIE RECORDING
-***************************************************************************/
-
-/*-------------------------------------------------
-    video_avi_begin_recording - begin recording
-    of an AVI movie
--------------------------------------------------*/
-
-void video_avi_begin_recording(running_machine *machine, const char *name)
-{
-	screen_state *state = NULL;
-	avi_movie_info info;
-	mame_file *tempfile;
-	file_error filerr;
-	avi_error avierr;
-
-	/* close any existing movie file */
-	if (global.avifile != NULL)
-		video_avi_end_recording(machine);
-
-	/* look up the primary screen */
-	if (machine->primary_screen != NULL)
-		state = get_safe_token(machine->primary_screen);
-
-	/* create a snapshot bitmap so we know what the target size is */
-	create_snapshot_bitmap(NULL);
-
-	/* build up information about this new movie */
-	info.video_format = 0;
-	info.video_timescale = 1000 * ((state != NULL) ? ATTOSECONDS_TO_HZ(state->frame_period) : DEFAULT_FRAME_RATE);
-	info.video_sampletime = 1000;
-	info.video_numsamples = 0;
-	info.video_width = global.snap_bitmap->width;
-	info.video_height = global.snap_bitmap->height;
-	info.video_depth = 24;
-
-	info.audio_format = 0;
-	info.audio_timescale = machine->sample_rate;
-	info.audio_sampletime = 1;
-	info.audio_numsamples = 0;
-	info.audio_channels = 2;
-	info.audio_samplebits = 16;
-	info.audio_samplerate = machine->sample_rate;
-
-	/* create a new temporary movie file */
-	if (name != NULL)
-		filerr = mame_fopen(SEARCHPATH_MOVIE, name, OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, &tempfile);
-	else
-		filerr = mame_fopen_next(machine, SEARCHPATH_MOVIE, "avi", &tempfile);
-
-	/* reset our tracking */
-	global.movie_frame = 0;
-	global.movie_next_frame_time = timer_get_time(machine);
-	global.movie_frame_period = attotime_div(ATTOTIME_IN_SEC(1000), info.video_timescale);
-
-	/* if we succeeded, make a copy of the name and create the real file over top */
-	if (filerr == FILERR_NONE)
-	{
-		astring *fullname = astring_dupc(mame_file_full_name(tempfile));
-		mame_fclose(tempfile);
-
-		/* create the file and free the string */
-		avierr = avi_create(astring_c(fullname), &info, &global.avifile);
-		astring_free(fullname);
-	}
-}
-
-
-/*-------------------------------------------------
-    video_avi_end_recording - stop recording of
-    a avi movie
--------------------------------------------------*/
-
-void video_avi_end_recording(running_machine *machine)
-{
-	/* close the file if it exists */
-	if (global.avifile != NULL)
-	{
-		avi_close(global.avifile);
-		global.avifile = NULL;
-		global.movie_frame = 0;
-	}
-}
-
-
-/*-------------------------------------------------
-    video_avi_record_frame - record a frame of a
-    movie
--------------------------------------------------*/
-
-static void video_avi_record_frame(running_machine *machine)
-{
-	/* only record if we have a file */
-	if (global.avifile != NULL)
-	{
-		attotime curtime = timer_get_time(machine);
-		avi_error avierr;
-
-		profiler_mark_start(PROFILER_MOVIE_REC);
-
-		/* create the bitmap */
-		create_snapshot_bitmap(NULL);
-
-		/* loop until we hit the right time */
-		while (attotime_compare(global.movie_next_frame_time, curtime) <= 0)
-		{
-			/* write the next frame */
-			avierr = avi_append_video_frame_rgb32(global.avifile, global.snap_bitmap);
-			if (avierr != AVIERR_NONE)
-			{
-				video_avi_end_recording(machine);
-				break;
-			}
-
-			/* advance time */
-			global.movie_next_frame_time = attotime_add(global.movie_next_frame_time, global.movie_frame_period);
-			global.movie_frame++;
-		}
-
-		profiler_mark_end();
-	}
-}
-
-
-/*-------------------------------------------------
-    video_avi_add_sound - add sound to an AVI
-    recording
--------------------------------------------------*/
-
-void video_avi_add_sound(running_machine *machine, const INT16 *sound, int numsamples)
-{
-	/* only record if we have a file */
-	if (global.avifile != NULL)
-	{
-		avi_error avierr;
-
-		profiler_mark_start(PROFILER_MOVIE_REC);
-
-		/* write the next frame */
-		avierr = avi_append_sound_samples(global.avifile, 0, sound + 0, numsamples, 1);
-		if (avierr == AVIERR_NONE)
-			avierr = avi_append_sound_samples(global.avifile, 1, sound + 1, numsamples, 1);
-		if (avierr != AVIERR_NONE)
-			video_avi_end_recording(machine);
-
-		profiler_mark_end();
-	}
 }
 
 

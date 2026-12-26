@@ -259,15 +259,8 @@ void video_screen_save_snapshot(running_machine *machine, const device_config *s
 void video_save_active_screen_snapshots(running_machine *machine);
 
 
-/* ----- movie recording ----- */
 
-int video_mng_is_movie_active(running_machine *machine);
-void video_mng_begin_recording(running_machine *machine, const char *name);
-void video_mng_end_recording(running_machine *machine);
 
-void video_avi_begin_recording(running_machine *machine, const char *name);
-void video_avi_end_recording(running_machine *machine);
-void video_avi_add_sound(running_machine *machine, const INT16 *sound, int numsamples);
 
 
 /* ----- configuration helpers ----- */

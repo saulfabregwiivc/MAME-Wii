@@ -53,7 +53,6 @@
 ***************************************************************************/
 
 #define PNG_Signature       "\x89\x50\x4E\x47\x0D\x0A\x1A\x0A"
-#define MNG_Signature       "\x8A\x4D\x4E\x47\x0D\x0A\x1A\x0A"
 
 /* Chunk names */
 #define PNG_CN_IHDR			0x49484452L
@@ -73,11 +72,6 @@
 #define PNG_CN_tIME			0x74494D45L
 #define PNG_CN_sCAL			0x7343414CL
 
-/* MNG Chunk names */
-#define MNG_CN_MHDR			0x4D484452L
-#define MNG_CN_MEND			0x4D454E44L
-#define MNG_CN_TERM			0x5445524DL
-#define MNG_CN_BACK			0x4241434BL
 
 /* Prediction filters */
 #define PNG_PF_None			0
@@ -158,8 +152,5 @@ png_error png_expand_buffer_8bit(png_info *p);
 png_error png_add_text(png_info *pnginfo, const char *keyword, const char *text);
 png_error png_write_bitmap(core_file *fp, png_info *info, bitmap_t *bitmap, int palette_length, const UINT32 *palette);
 
-png_error mng_capture_start(core_file *fp, bitmap_t *bitmap, double rate);
-png_error mng_capture_frame(core_file *fp, png_info *info, bitmap_t *bitmap, int palette_length, const UINT32 *palette);
-png_error mng_capture_stop(core_file *fp);
 
 #endif	/* __PNG_H__ */
