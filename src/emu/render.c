@@ -552,6 +552,8 @@ void render_init(running_machine *machine)
 	/* zap the free lists */
 	render_primitive_free_list = NULL;
 	container_item_free_list = NULL;
+	render_ref_free_list = NULL;
+	render_texture_free_list = NULL;
 
 	/* zap more variables */
 	ui_target = NULL;
@@ -610,6 +612,12 @@ static void render_exit(running_machine *machine)
 		render_container_free(temp);
 	}
 
+	/* free the targets first: their layouts still own textures, and their primitive */
+	/* lists go back to the free lists. Doing this after the pools are released writes */
+	/* into freed memory and hands it out again in the next game */
+	while (targetlist != NULL)
+		render_target_free(targetlist);
+
 	/* remove all non-head entries from the texture free list */
 	for (texture_ptr = &render_texture_free_list; *texture_ptr != NULL; texture_ptr = &(*texture_ptr)->next)
 		while (*texture_ptr != NULL && (*texture_ptr)->base != *texture_ptr)
@@ -646,10 +654,6 @@ static void render_exit(running_machine *machine)
 		container_item_free_list = temp->next;
 		free(temp);
 	}
-
-	/* free the targets */
-	while (targetlist != NULL)
-		render_target_free(targetlist);
 
 	/* free the screen overlay */
 	if (screen_overlay != NULL)
