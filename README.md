@@ -18,6 +18,7 @@ Various changes has been made to the original MAME Wii 1.0:
 * **IOS58 reload** to take advantage of **USB 2.0** speeds.
 * Main folder is now **device_root:/mame-wii/** in order to avoid conflicts between other versions or forks of MAME Wii.
 * **WiiFlow support** for autoload games via arguments.
+* **Open source!**
 
 Please keep in mind that while most of the crashes are now fixed, there could be a few more that still remain unpatched.
 
@@ -34,6 +35,7 @@ If you want to help improving more further this unofficial continuation of MAME 
 * MEM1/MEM2/VM (experimental) usage implementations and fixes.
 * Fix crashes related to folder handle/creation, NVRAM, and a few emulator behaviors (tilemaps, bitmaps, code handling, etc.)
 * Memory overflow fixes. Now DSI exceptions because of these are no more.
+* IOS58 reload to take advantage of USB 2.0 speeds.
 
 ## Pre-2.0 Changelog
 
