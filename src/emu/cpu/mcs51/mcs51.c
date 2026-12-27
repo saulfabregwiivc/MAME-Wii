@@ -298,6 +298,7 @@ struct _mcs51_state_t
 		UINT8	previous_ta;		/* Previous Timed Access value */
 		UINT8	ta_window;			/* Limed Access window */
 		UINT8	range;				/* Memory Range */
+		INT32	rnr_delay;			/* cycles until a random number is ready */
 		const ds5002fp_config *config;	/* Bootstrap Configuration */
 	} ds5002fp;
 
@@ -1975,6 +1976,10 @@ static CPU_EXECUTE( mcs51 )
 
 		burn_cycles(mcs51_state, mcs51_state->inst_cycles);
 
+		/* random number generator (backported from current MAME) */
+		if ((mcs51_state->features & FEATURE_DS5002FP) && mcs51_state->ds5002fp.rnr_delay > 0)
+			mcs51_state->ds5002fp.rnr_delay -= mcs51_state->inst_cycles;
+
 		/* decrement the timed access window */
 		if (mcs51_state->features & FEATURE_DS5002FP)
 			mcs51_state->ds5002fp.ta_window = (mcs51_state->ds5002fp.ta_window ? mcs51_state->ds5002fp.ta_window-- : 0x00);
@@ -2192,6 +2197,7 @@ static CPU_RESET( mcs51 )
 		// set internal CPU state
 		mcs51_state->ds5002fp.previous_ta = 0;
 		mcs51_state->ds5002fp.ta_window = 0;
+		mcs51_state->ds5002fp.rnr_delay = 160;
 		mcs51_state->ds5002fp.range = (GET_RG1 << 1) | GET_RG0;
 	}
 
@@ -2372,8 +2378,14 @@ static UINT8 ds5002fp_sfr_read(mcs51_state_t *mcs51_state, size_t offset)
 		case ADDR_CRCH: 	DS5_LOGR(CRCH, data); 		break;
 		case ADDR_MCON: 	DS5_LOGR(MCON, data);		break;
 		case ADDR_TA: 		DS5_LOGR(TA, data);			break;
-		case ADDR_RNR: 		DS5_LOGR(RNR, data);		break;
-		case ADDR_RPCTL: 	DS5_LOGR(RPCTL, data);		break;
+		case ADDR_RNR:
+			if (mcs51_state->ds5002fp.rnr_delay > 0)
+				return 0x00;
+			mcs51_state->ds5002fp.rnr_delay = 160;	/* until the next one */
+			return mame_rand(mcs51_state->device->machine);
+		case ADDR_RPCTL:	/* bit 7 is the read-only "random number ready" flag */
+			return (memory_read_byte_8le(mcs51_state->data, (size_t) offset | 0x100) & 0x3f) |
+					((mcs51_state->ds5002fp.rnr_delay <= 0) ? 0x80 : 0x00);
 		case ADDR_RPS: 		DS5_LOGR(RPS, data);		break;
 		case ADDR_PCON:
 			SET_PFW(0);		/* reset PFW flag */
@@ -2401,6 +2413,7 @@ static CPU_INIT( ds5002fp )
 	state_save_register_device_item(device, 0, mcs51_state->ds5002fp.previous_ta );
 	state_save_register_device_item(device, 0, mcs51_state->ds5002fp.ta_window );
 	state_save_register_device_item(device, 0, mcs51_state->ds5002fp.range );
+	state_save_register_device_item(device, 0, mcs51_state->ds5002fp.rnr_delay );
 
 }
 
