@@ -95,6 +95,9 @@
 #include <stdarg.h>
 #include <setjmp.h>
 #include <time.h>
+#ifdef GEKKO
+#include <unistd.h>
+#endif
 
 
 
@@ -245,6 +248,63 @@ static void logfile_callback(running_machine *machine, const char *buffer);
 
 
 
+/*-------------------------------------------------
+    log_selected_game - write to the log which game
+    is about to be loaded, and the path of its .zip
+    (and of its parent/BIOS .zip files)
+-------------------------------------------------*/
+
+static void log_selected_game(const game_driver *driver, int from_menu)
+{
+	const char *rompath = options_get_string(mame_options(), OPTION_ROMPATH);
+	const game_driver *drv;
+	char cwd[256] = "";
+
+#ifdef GEKKO
+	if (getcwd(cwd, sizeof(cwd)) == NULL)
+		cwd[0] = 0;
+#endif
+
+	mame_printf_info("[game] selected from %s: %s (%s)\n",
+			from_menu ? "game menu" : "arguments", driver->name, driver->description);
+	mame_printf_info("[game] rompath: %s\n", rompath);
+
+	for (drv = driver; drv != NULL; drv = driver_get_clone(drv))
+	{
+		const char *start = rompath;
+		int found = FALSE;
+
+		/* try each of the ';' separated directories, in search order */
+		while (!found && *start != 0)
+		{
+			const char *end = strchr(start, ';');
+			int len = (end != NULL) ? (int)(end - start) : (int)strlen(start);
+			char path[512];
+			FILE *file;
+
+			snprintf(path, sizeof(path), "%.*s%s%s.zip", len, start,
+					(len > 0 && start[len - 1] != '/') ? "/" : "", drv->name);
+			file = fopen(path, "rb");
+			if (file != NULL)
+			{
+				/* show relative paths as full ones */
+				int relative = (cwd[0] != 0 && path[0] != '/' && strchr(path, ':') == NULL);
+
+				fclose(file);
+				mame_printf_info("[game] %s zip: %s%s%s\n", (drv == driver) ? "game" : "parent",
+						relative ? cwd : "", (relative && cwd[strlen(cwd) - 1] != '/') ? "/" : "", path);
+				found = TRUE;
+			}
+			start += len + (end != NULL ? 1 : 0);
+		}
+
+		if (!found)
+			mame_printf_info("[game] %s zip: %s.zip not found in rompath\n",
+					(drv == driver) ? "game" : "parent", drv->name);
+	}
+}
+
+
 /***************************************************************************
     CORE IMPLEMENTATION
 ***************************************************************************/
@@ -318,6 +378,7 @@ int mame_execute(core_options *options)
 	int error = MAMERR_NONE;
 	int firstgame = TRUE;
 	int firstrun = TRUE;
+	int from_menu = FALSE;
 
 	/* loop across multiple hard resets */
 	while (error == MAMERR_NONE && !exit_pending)
@@ -352,6 +413,10 @@ int mame_execute(core_options *options)
 		/* parse any INI files as the first thing */
 		options_revert(mame_options(), OPTION_PRIORITY_INI);
 		mame_parse_ini_files(mame_options(), driver);
+
+		/* log it now, before anything is loaded (the INI files may change rompath) */
+		if (driver != &GAME_NAME(empty))
+			log_selected_game(driver, from_menu);
 
 		/* create the machine structure and driver */
 		machine = create_machine(driver);
@@ -495,6 +560,7 @@ int mame_execute(core_options *options)
 		{
 			options_set_string(mame_options(), OPTION_GAMENAME, mame->new_driver_pending->name, OPTION_PRIORITY_CMDLINE);
 			firstrun = TRUE;
+			from_menu = TRUE;
 		}
 		exit_pending = mame->exit_pending;
 
