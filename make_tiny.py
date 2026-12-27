@@ -34,6 +34,20 @@ CPU_ALIAS = {
     "M68010": "M680X0",
     "M68020": "M680X0",
     "M68EC020": "M680X0",
+    "I8031": "MCS51",
+    "I8032": "MCS51",
+    "I8051": "MCS51",
+    "I8751": "MCS51",
+    "I8052": "MCS51",
+    "I8752": "MCS51",
+    "I80C31": "MCS51",
+    "I80C32": "MCS51",
+    "I80C51": "MCS51",
+    "I80C52": "MCS51",
+    "I87C51": "MCS51",
+    "I87C52": "MCS51",
+    "AT89C4051": "MCS51",
+    "DS5002FP": "MCS51",
 }
 
 # Macros del core de MAME que indican tipos de CPU y de sonido.

@@ -26,6 +26,7 @@
 #include "sound/gaelco.h"
 #include "rendlay.h"
 #include "includes/gaelco2.h"
+#include "cpu/mcs51/mcs51.h"
 
 #define TILELAYOUT16(NUM) static const gfx_layout tilelayout16_##NUM =				\
 {																					\
@@ -1083,6 +1084,43 @@ ROM_END
                             WORLD RALLY 2
   ============================================================================*/
 
+/*============================================================================
+    DS5002FP (backported from current MAME)
+  ============================================================================*/
+
+static UINT16 *wrally2_shareram;
+
+/* the MCU sees the shared RAM as big endian bytes, whatever the host is */
+static READ8_HANDLER( wrally2_mcu_share_r )
+{
+	UINT8 *shareram = (UINT8 *)wrally2_shareram;
+	return shareram[BYTE_XOR_BE(offset)];
+}
+
+static WRITE8_HANDLER( wrally2_mcu_share_w )
+{
+	UINT8 *shareram = (UINT8 *)wrally2_shareram;
+	shareram[BYTE_XOR_BE(offset)] = data;
+}
+
+static ADDRESS_MAP_START( wrally2_mcu_program_map, ADDRESS_SPACE_PROGRAM, 8 )
+	AM_RANGE(0x0000, 0x7fff) AM_ROM
+ADDRESS_MAP_END
+
+static ADDRESS_MAP_START( wrally2_mcu_data_map, ADDRESS_SPACE_IO, 8 )
+	/* expanded bus: window into the 68000 shared RAM */
+	AM_RANGE(0x08000, 0x0ffff) AM_READWRITE(wrally2_mcu_share_r, wrally2_mcu_share_w)
+	/* byte-wide bus: the program SRAM, also used by the game as data */
+	AM_RANGE(0x10000, 0x17fff) AM_RAM AM_REGION("mcu", 0)
+ADDRESS_MAP_END
+
+static const ds5002fp_config wrally2_dallas_config =
+{
+	0x69,	/* MCON */
+	0x00,	/* RPCTL */
+	0x80	/* CRCR */
+};
+
 static ADDRESS_MAP_START( wrally2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM																			/* ROM */
 	AM_RANGE(0x202890, 0x2028ff) AM_DEVREADWRITE("gaelco", gaelcosnd_r, gaelcosnd_w) AM_BASE(&gaelco_sndregs)	/* Sound Registers */
@@ -1097,7 +1135,8 @@ static ADDRESS_MAP_START( wrally2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x400000, 0x400011) AM_WRITE(wrally2_coin_w)														/* Coin Counters */
 	AM_RANGE(0x400028, 0x400029) AM_WRITE(wrally2_adc_clk)														/* ADCs clock-in line */
 	AM_RANGE(0x400030, 0x400031) AM_WRITE(wrally2_adc_cs)														/* ADCs chip select line */
-	AM_RANGE(0xfe0000, 0xfeffff) AM_RAM																			/* Work RAM */
+	AM_RANGE(0xfe0000, 0xfe7fff) AM_RAM									/* Work RAM */
+	AM_RANGE(0xfe8000, 0xfeffff) AM_RAM AM_BASE(&wrally2_shareram)	/* Work RAM (shared with DS5002FP) */
 ADDRESS_MAP_END
 
 
@@ -1201,6 +1240,14 @@ static MACHINE_DRIVER_START( wrally2 )
 	MDRV_CPU_ADD("maincpu", M68000, 26000000/2)			/* 13 MHz */
 	MDRV_CPU_PROGRAM_MAP(wrally2_map)
 	MDRV_CPU_VBLANK_INT("lscreen", irq6_line_hold)
+
+	MDRV_CPU_ADD("mcu", DS5002FP, 26000000/2)			/* 13 MHz */
+	MDRV_CPU_CONFIG(wrally2_dallas_config)
+	MDRV_CPU_PROGRAM_MAP(wrally2_mcu_program_map)
+	MDRV_CPU_IO_MAP(wrally2_mcu_data_map)
+
+	/* 68000 <-> MCU sync; current MAME uses a perfect quantum, too slow for Wii */
+	MDRV_QUANTUM_TIME(HZ(38400))
 
 	MDRV_NVRAM_HANDLER(gaelco2)
 
@@ -1345,6 +1392,9 @@ ROM_START( wrally2 )
 	ROM_LOAD16_BYTE( "wr2.64",	0x000000, 0x080000, CRC(4cdf4e1e) SHA1(a3b3ff4a70336b61c7bba5d518527bf4bd901867) )
 	ROM_LOAD16_BYTE( "wr2.63",	0x000001, 0x080000, CRC(94887c9f) SHA1(ad09f1fbeff4c3ba47f72346d261b22fa6a51457) )
 
+	ROM_REGION( 0x10000, "mcu", ROMREGION_ERASE00 )	/* DS5002FP code (SRAM dump) */
+	ROM_LOAD( "wrally2_ds5002fp_sram.bin", 0x00000, 0x8000, CRC(4c532e9e) SHA1(d0aad72b204d4abd3b8d7d5bbaf8d2d2f78edaa6) )
+
 	ROM_REGION( 0x0a00000, "gfx1", 0 )	/* GFX + Sound */
 	ROM_LOAD( "wr2.16d",	0x0000000, 0x0080000, CRC(ad26086b) SHA1(487ffaaca57c9d030fc486b8cae6735ee40a0ac3) ) 	/* GFX only */
 	ROM_LOAD( "wr2.17d",	0x0080000, 0x0080000, CRC(c1ec0745) SHA1(a6c3ce9c889e6a53f4155f54d6655825af34a35b) ) 	/* GFX only */
@@ -1421,7 +1471,7 @@ GAME( 1994, aligatorun, aligator, alighunt, alighunt, alighunt, ROT0, "Gaelco", 
 GAME( 1995, touchgo,  0,        touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (World)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1995, touchgon, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (Non North America)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1995, touchgoe, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (earlier revision)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1995, wrally2,  0,        wrally2,  wrally2,  0,        ROT0, "Gaelco", "World Rally 2: Twin Racing", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+GAME( 1995, wrally2,  0,        wrally2,  wrally2,  0,        ROT0, "Gaelco", "World Rally 2: Twin Racing", 0 )
 GAME( 1996, maniacsq, 0,        maniacsq, maniacsq, 0,        ROT0, "Gaelco", "Maniac Square (unprotected)", 0 )
 GAME( 1996, snowboar, 0,        snowboar, snowboar, snowboar, ROT0, "Gaelco", "Snow Board Championship (set 1)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1996, snowboara,snowboar, snowboar, snowboar, 0,        ROT0, "Gaelco", "Snow Board Championship (Version 2.1)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
