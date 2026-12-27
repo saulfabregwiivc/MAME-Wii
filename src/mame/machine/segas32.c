@@ -135,8 +135,8 @@ WRITE16_HANDLER(sonic_level_load_protection)
 		else
 		{
 			const UINT8 *ROM = memory_region(space->machine, "maincpu");
-			level =  *((ROM + LEVEL_ORDER_ARRAY) + (system32_workram[CLEARED_LEVELS / 2] * 2) - 1);
-			level |= *((ROM + LEVEL_ORDER_ARRAY) + (system32_workram[CLEARED_LEVELS / 2] * 2) - 2) << 8;
+			level =  ROM[BYTE_XOR_LE(LEVEL_ORDER_ARRAY + (system32_workram[CLEARED_LEVELS / 2] * 2) - 1)];
+			level |= ROM[BYTE_XOR_LE(LEVEL_ORDER_ARRAY + (system32_workram[CLEARED_LEVELS / 2] * 2) - 2)] << 8;
 		}
 		system32_workram[CURRENT_LEVEL / 2] = level;
 
