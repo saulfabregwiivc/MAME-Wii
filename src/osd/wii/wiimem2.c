@@ -64,6 +64,11 @@ void wii_log(const char *format, ...);
 // allocations of at least this many bytes are logged (helps to spot memory hogs)
 #define BIG_ALLOC_LOG		(1024 * 1024)
 
+// MEM1 arena that program allocations must leave alone. newlib's internals (printf of
+// floating point numbers, stdio buffers, strdup...) call _malloc_r/_calloc_r directly, which
+// --wrap=malloc/calloc does not catch: they can only use libc's heap, with no MEM2 fallback.
+#define LIBC_RESERVE		(128 * 1024)
+
 #define MEM2_MAGIC			0x4D454D32	// 'MEM2'
 
 typedef struct
@@ -336,6 +341,13 @@ void wii_log_close(void)
 	}
 }
 
+// true when libc's heap should not grow any further
+static inline int libc_heap_low(void)
+{
+	return m1.end != 0 && !mem_closed &&
+			(u32) SYS_GetArena1Hi() - (u32) SYS_GetArena1Lo() < LIBC_RESERVE;
+}
+
 void *__wrap_malloc(size_t size)
 {
 	void *p = NULL;
@@ -362,7 +374,12 @@ void *__wrap_malloc(size_t size)
 		}
 	}
 
-	p = __real_malloc(size);
+	// keep the last part of MEM1 for newlib's internal allocations (see LIBC_RESERVE)
+	if (libc_heap_low())
+		p = big_alloc(size);
+
+	if (p == NULL)
+		p = __real_malloc(size);
 	if (p == NULL)
 		p = big_alloc(size);		// libc's MEM1 heap is full: last resort, any size may go to the big heaps
 
@@ -448,7 +465,25 @@ void *__wrap_realloc(void *ptr, size_t size)
 #endif
 
 	if (!m2_owns(ptr) && !m1_owns(ptr) && !tex_owns(ptr))
-		return __real_realloc(ptr, size);
+	{
+		size_t old = malloc_usable_size(ptr);
+
+		// let libc handle it, unless the block has to grow and libc's heap is running low
+		if (size <= old || !libc_heap_low())
+		{
+			newp = __real_realloc(ptr, size);
+			if (newp != NULL)
+				return newp;
+		}
+
+		// move the block; __wrap_malloc can use the big heaps
+		newp = __wrap_malloc(size);
+		if (newp == NULL)
+			return NULL;
+		memcpy(newp, ptr, old < size ? old : size);
+		__real_free(ptr);
+		return newp;
+	}
 
 	hdr = (m2_header *) ((u8 *) ptr - sizeof(m2_header));
 	if (size <= hdr->size)
