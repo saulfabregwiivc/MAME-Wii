@@ -417,6 +417,40 @@ ROM_END
 
 
 /*============================================================================
+    DS5002FP (backported from current MAME)
+  ============================================================================*/
+
+static UINT16 *gaelco2_shareram;
+
+/* the MCU sees the shared RAM as big endian bytes, whatever the host is */
+static READ8_HANDLER( gaelco2_mcu_share_r )
+{
+	UINT8 *shareram = (UINT8 *)gaelco2_shareram;
+	return shareram[BYTE_XOR_BE(offset)];
+}
+
+static WRITE8_HANDLER( gaelco2_mcu_share_w )
+{
+	UINT8 *shareram = (UINT8 *)gaelco2_shareram;
+	shareram[BYTE_XOR_BE(offset)] = data;
+}
+
+static ADDRESS_MAP_START( gaelco2_mcu_program_map, ADDRESS_SPACE_PROGRAM, 8 )
+	AM_RANGE(0x0000, 0x7fff) AM_ROM
+ADDRESS_MAP_END
+
+static ADDRESS_MAP_START( gaelco2_mcu_data_map, ADDRESS_SPACE_IO, 8 )
+	/* expanded bus: window into the 68000 shared RAM */
+	AM_RANGE(0x08000, 0x0ffff) AM_READWRITE(gaelco2_mcu_share_r, gaelco2_mcu_share_w)
+	/* byte-wide bus: the program SRAM, also used by the game as data */
+	AM_RANGE(0x10000, 0x17fff) AM_RAM AM_REGION("mcu", 0)
+ADDRESS_MAP_END
+
+/* MCON, RPCTL, CRCR: initial values, different for each game */
+static const ds5002fp_config alighunt_dallas_config = { 0x19, 0x00, 0x80 };
+static const ds5002fp_config wrally2_dallas_config = { 0x69, 0x00, 0x80 };
+
+/*============================================================================
                             ALLIGATOR HUNT
   ============================================================================*/
 
@@ -432,7 +466,8 @@ static ADDRESS_MAP_START( alighunt_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x320000, 0x320001) AM_READ_PORT("COIN")																/* COINSW + SERVICESW */
 	AM_RANGE(0x500000, 0x500001) AM_WRITE(gaelco2_coin_w)															/* Coin lockout + counters */
 	AM_RANGE(0x500006, 0x500007) AM_WRITENOP																		/* ??? */
-	AM_RANGE(0xfe0000, 0xfeffff) AM_RAM																				/* Work RAM */
+	AM_RANGE(0xfe0000, 0xfe7fff) AM_RAM									/* Work RAM */
+	AM_RANGE(0xfe8000, 0xfeffff) AM_RAM AM_BASE(&gaelco2_shareram)	/* Work RAM (shared with DS5002FP) */
 ADDRESS_MAP_END
 
 
@@ -551,6 +586,18 @@ static MACHINE_DRIVER_START( alighunt )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
+/* protected sets: same board plus the DS5002FP */
+static MACHINE_DRIVER_START( alighunt_d5002fp )
+	MDRV_IMPORT_FROM(alighunt)
+
+	MDRV_CPU_ADD("mcu", DS5002FP, 24000000/2)			/* 12 MHz */
+	MDRV_CPU_CONFIG(alighunt_dallas_config)
+	MDRV_CPU_PROGRAM_MAP(gaelco2_mcu_program_map)
+	MDRV_CPU_IO_MAP(gaelco2_mcu_data_map)
+
+	MDRV_QUANTUM_TIME(HZ(38400))
+MACHINE_DRIVER_END
+
 
 /*
 PCB Layout:
@@ -592,6 +639,9 @@ ROM_START( aligator )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE(	"u45",	0x000000, 0x080000, CRC(61c47c56) SHA1(6dd3fc6fdab252e0fb43c0793eef70203c888d7f) )
 	ROM_LOAD16_BYTE(	"u44",	0x000001, 0x080000, CRC(f0be007a) SHA1(2112b2e5f020028b50c8f2c72c83c9fee7a78224) )
+
+	ROM_REGION( 0x10000, "mcu", ROMREGION_ERASE00 )	/* DS5002FP code (SRAM dump) */
+	ROM_LOAD( "aligator_ds5002fp_sram.bin", 0x00000, 0x8000, CRC(6558f215) SHA1(c961a9c81aa6b746294baf83ea5d1fcf7acab9db) )
 
 	ROM_REGION( 0x1400000, "gfx1", 0 ) /* GFX + Sound */
 	/* 0x0000000-0x0ffffff filled in in the DRIVER_INIT */
@@ -1084,43 +1134,6 @@ ROM_END
                             WORLD RALLY 2
   ============================================================================*/
 
-/*============================================================================
-    DS5002FP (backported from current MAME)
-  ============================================================================*/
-
-static UINT16 *wrally2_shareram;
-
-/* the MCU sees the shared RAM as big endian bytes, whatever the host is */
-static READ8_HANDLER( wrally2_mcu_share_r )
-{
-	UINT8 *shareram = (UINT8 *)wrally2_shareram;
-	return shareram[BYTE_XOR_BE(offset)];
-}
-
-static WRITE8_HANDLER( wrally2_mcu_share_w )
-{
-	UINT8 *shareram = (UINT8 *)wrally2_shareram;
-	shareram[BYTE_XOR_BE(offset)] = data;
-}
-
-static ADDRESS_MAP_START( wrally2_mcu_program_map, ADDRESS_SPACE_PROGRAM, 8 )
-	AM_RANGE(0x0000, 0x7fff) AM_ROM
-ADDRESS_MAP_END
-
-static ADDRESS_MAP_START( wrally2_mcu_data_map, ADDRESS_SPACE_IO, 8 )
-	/* expanded bus: window into the 68000 shared RAM */
-	AM_RANGE(0x08000, 0x0ffff) AM_READWRITE(wrally2_mcu_share_r, wrally2_mcu_share_w)
-	/* byte-wide bus: the program SRAM, also used by the game as data */
-	AM_RANGE(0x10000, 0x17fff) AM_RAM AM_REGION("mcu", 0)
-ADDRESS_MAP_END
-
-static const ds5002fp_config wrally2_dallas_config =
-{
-	0x69,	/* MCON */
-	0x00,	/* RPCTL */
-	0x80	/* CRCR */
-};
-
 static ADDRESS_MAP_START( wrally2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM																			/* ROM */
 	AM_RANGE(0x202890, 0x2028ff) AM_DEVREADWRITE("gaelco", gaelcosnd_r, gaelcosnd_w) AM_BASE(&gaelco_sndregs)	/* Sound Registers */
@@ -1136,7 +1149,7 @@ static ADDRESS_MAP_START( wrally2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x400028, 0x400029) AM_WRITE(wrally2_adc_clk)														/* ADCs clock-in line */
 	AM_RANGE(0x400030, 0x400031) AM_WRITE(wrally2_adc_cs)														/* ADCs chip select line */
 	AM_RANGE(0xfe0000, 0xfe7fff) AM_RAM									/* Work RAM */
-	AM_RANGE(0xfe8000, 0xfeffff) AM_RAM AM_BASE(&wrally2_shareram)	/* Work RAM (shared with DS5002FP) */
+	AM_RANGE(0xfe8000, 0xfeffff) AM_RAM AM_BASE(&gaelco2_shareram)	/* Work RAM (shared with DS5002FP) */
 ADDRESS_MAP_END
 
 
@@ -1243,8 +1256,8 @@ static MACHINE_DRIVER_START( wrally2 )
 
 	MDRV_CPU_ADD("mcu", DS5002FP, 26000000/2)			/* 13 MHz */
 	MDRV_CPU_CONFIG(wrally2_dallas_config)
-	MDRV_CPU_PROGRAM_MAP(wrally2_mcu_program_map)
-	MDRV_CPU_IO_MAP(wrally2_mcu_data_map)
+	MDRV_CPU_PROGRAM_MAP(gaelco2_mcu_program_map)
+	MDRV_CPU_IO_MAP(gaelco2_mcu_data_map)
 
 	/* 68000 <-> MCU sync; current MAME uses a perfect quantum, too slow for Wii */
 	MDRV_QUANTUM_TIME(HZ(38400))
@@ -1466,7 +1479,7 @@ ROM_START( grtesoro )
 	ROM_LOAD( "palce16v8h.u29",  0x0000, 0x0117, BAD_DUMP CRC(4a0a6f39) SHA1(57351e471649391c9abf110828fe2f128fe84eee) )
 ROM_END
 
-GAME( 1994, aligator,   0,        alighunt, alighunt, alighunt, ROT0, "Gaelco", "Alligator Hunt", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+GAME( 1994, aligator,   0,        alighunt_d5002fp, alighunt, alighunt, ROT0, "Gaelco", "Alligator Hunt", 0 )
 GAME( 1994, aligatorun, aligator, alighunt, alighunt, alighunt, ROT0, "Gaelco", "Alligator Hunt (unprotected)", 0 )
 GAME( 1995, touchgo,  0,        touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (World)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1995, touchgon, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (Non North America)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
