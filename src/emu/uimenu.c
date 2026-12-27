@@ -366,6 +366,23 @@ INLINE int item_is_selectable(const ui_menu_item *item)
 
 
 /*-------------------------------------------------
+    item_is_back - return TRUE if the item at the
+    given index is the "Return to ..." one; it is
+    the last item, except in the main menu, where
+    "Quit Game" / "Exit to Loader" goes below it
+-------------------------------------------------*/
+
+INLINE int item_is_back(const ui_menu *menu, int index)
+{
+	int last = menu->numitems - 1;
+
+	if (menu->item[last].ref == (void *)&quit_item_ref)
+		return (index == last - 1);
+	return (index == last);
+}
+
+
+/*-------------------------------------------------
     exclusive_input_pressed - return TRUE if the
     given key is pressed and we haven't already
     reported a key
@@ -1117,7 +1134,7 @@ static void ui_menu_handle_events(ui_menu *menu)
 					if (event.event_type == UI_EVENT_MOUSE_DOUBLE_CLICK)
 					{
 						menu->event.iptkey = IPT_UI_SELECT;
-						if (menu->selected == menu->numitems - 1)
+						if (item_is_back(menu, menu->selected))
 						{
 							menu->event.iptkey = IPT_UI_CANCEL;
 							ui_menu_stack_pop(menu->machine);
@@ -1161,7 +1178,7 @@ static void ui_menu_handle_keys(ui_menu *menu, UINT32 flags)
 	/* if we hit select, return TRUE or pop the stack, depending on the item */
 	if (exclusive_input_pressed(menu, IPT_UI_SELECT, 0))
 	{
-		if (menu->selected == menu->numitems - 1)
+		if (item_is_back(menu, menu->selected))
 		{
 			menu->event.iptkey = IPT_UI_CANCEL;
 			ui_menu_stack_pop(menu->machine);
@@ -1546,6 +1563,13 @@ static void menu_main_populate(running_machine *machine, ui_menu *menu, void *st
 	/* add reset and exit menus */
 	ui_menu_item_append(menu, "Select New " CAPSTARTGAMENOUN, NULL, 0, (void *)menu_select_game);
 	ui_menu_item_append(menu, mame_started_empty() ? "Quit " CAPSTARTGAMENOUN : "Exit to Loader", NULL, 0, (void *)&quit_item_ref);
+
+	/* items are always inserted above "Return to ...", so swap the last two */
+	{
+		ui_menu_item temp = menu->item[menu->numitems - 1];
+		menu->item[menu->numitems - 1] = menu->item[menu->numitems - 2];
+		menu->item[menu->numitems - 2] = temp;
+	}
 }
 
 
