@@ -313,25 +313,32 @@ WRITE16_HANDLER( gaelco2_eeprom_data_w )
 ***************************************************************************/
 
 UINT16 *snowboar_protection;
+static UINT32 snowboar_latch;
 
 /*
-    The game writes 2 values and then reads from a memory address.
-    If the read value is wrong, the game can crash in some places.
-    If we always return 0, the game doesn't crash but you can't see
-    the full intro (because it expects 0xffff somewhere).
-
-    The protection handles sound, controls, gameplay and some sprites
+    Protection simulation, backported from current MAME: the game writes
+    two words and reads back a value computed from them.
 */
+
+static UINT16 snowboar_mangle(UINT32 x)
+{
+	UINT16 lo = BITSWAP16(x, 6, 11, 18, 20, 3, 26, 14, 2, 17, 0, 4, 5, 30, 13, 15, 23);
+	UINT16 hi = BITSWAP16(x, 31, 22, 1, 12, 29, 10, 19, 21, 8, 27, 24, 16, 7, 28, 25, 9);
+	UINT16 v = ((lo ^ 0x0010) - (hi ^ 0x0024)) ^ 0x5496;
+
+	return BITSWAP16(v, 15, 14, 0, 4, 11, 1, 7, 3, 13, 6, 2, 12, 5, 10, 8, 9);
+}
 
 READ16_HANDLER( snowboar_protection_r )
 {
-	logerror("%06x: protection read from %04x\n", cpu_get_pc(space->cpu), offset*2);
-	return 0x0000;
+	UINT16 ret = snowboar_mangle(snowboar_latch);
+
+	return ((ret & 0xff00) >> 8) | ((ret & 0x00ff) << 8);
 }
 
 WRITE16_HANDLER( snowboar_protection_w )
 {
 	COMBINE_DATA(&snowboar_protection[offset]);
-	logerror("%06x: protection write %04x to %04x\n", cpu_get_pc(space->cpu), data, offset*2);
 
+	snowboar_latch = (snowboar_latch << 16) | data;
 }
