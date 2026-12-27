@@ -42,47 +42,12 @@ struct _global_entry
 };
 
 
-typedef struct _cheat_map cheat_map;
-struct _cheat_map
-{
-	UINT64		offset;
-	UINT64		first_value;
-	UINT64		previous_value;
-	UINT8		state:1;
-	UINT8		undo:7;
-};
-
-
-typedef struct _cheat_system cheat_system;
-struct _cheat_system
-{
-	char		cpu;
-	UINT64		length;
-	UINT8		width;
-	cheat_map *	cheatmap;
-	UINT8		undo;
-	UINT8		signed_cheat;
-	UINT8		swapped_cheat;
-};
-
-
-typedef struct _cheat_region_map cheat_region_map;
-struct _cheat_region_map
-{
-	UINT64		offset;
-	UINT64		endoffset;
-	UINT8		share;
-	UINT8		disabled;
-};
-
-
 
 /***************************************************************************
     GLOBAL VARIABLES
 ***************************************************************************/
 
 static global_entry global_array[MAX_GLOBALS];
-static cheat_system cheat;
 
 
 
@@ -131,88 +96,18 @@ static void execute_wplist(running_machine *machine, int ref, int params, const 
 static void execute_hotspot(running_machine *machine, int ref, int params, const char **param);
 static void execute_save(running_machine *machine, int ref, int params, const char **param);
 static void execute_dump(running_machine *machine, int ref, int params, const char **param);
-static void execute_cheatinit(running_machine *machine, int ref, int params, const char **param);
-static void execute_cheatnext(running_machine *machine, int ref, int params, const char **param);
-static void execute_cheatlist(running_machine *machine, int ref, int params, const char **param);
-static void execute_cheatundo(running_machine *machine, int ref, int params, const char **param);
 static void execute_dasm(running_machine *machine, int ref, int params, const char **param);
 static void execute_find(running_machine *machine, int ref, int params, const char **param);
 static void execute_trace(running_machine *machine, int ref, int params, const char **param);
 static void execute_traceover(running_machine *machine, int ref, int params, const char **param);
 static void execute_traceflush(running_machine *machine, int ref, int params, const char **param);
 static void execute_history(running_machine *machine, int ref, int params, const char **param);
-static void execute_snap(running_machine *machine, int ref, int params, const char **param);
 static void execute_source(running_machine *machine, int ref, int params, const char **param);
 static void execute_map(running_machine *machine, int ref, int params, const char **param);
 static void execute_memdump(running_machine *machine, int ref, int params, const char **param);
 static void execute_symlist(running_machine *machine, int ref, int params, const char **param);
 static void execute_softreset(running_machine *machine, int ref, int params, const char **param);
 static void execute_hardreset(running_machine *machine, int ref, int params, const char **param);
-
-
-
-/***************************************************************************
-    INLINE FUNCTIONS
-***************************************************************************/
-
-/*-------------------------------------------------
-    cheat_address_is_valid - return TRUE if the
-    given address is valid for cheating
--------------------------------------------------*/
-
-INLINE int cheat_address_is_valid(const address_space *space, offs_t address)
-{
-	return debug_cpu_translate(space, TRANSLATE_READ, &address) && (memory_get_write_ptr(space, address) != NULL);
-}
-
-
-/*-------------------------------------------------
-    cheat_sign_extend - sign-extend a value to
-    the current cheat width, if signed
--------------------------------------------------*/
-
-INLINE UINT64 cheat_sign_extend(const cheat_system *cheatsys, UINT64 value)
-{
-	if (cheatsys->signed_cheat)
-	{
-		switch (cheatsys->width)
-		{
-			case 1:	value = (INT8)value;	break;
-			case 2:	value = (INT16)value;	break;
-			case 4:	value = (INT32)value;	break;
-		}
-	}
-	return value;
-}
-/*-------------------------------------------------
-    cheat_byte_swap - swap a value
--------------------------------------------------*/
-
-INLINE UINT64 cheat_byte_swap(const cheat_system *cheatsys, UINT64 value)
-{
-	if (cheatsys->swapped_cheat)
-	{
-		switch (cheatsys->width)
-		{
-			case 2:	value = ((value >> 8) & 0x00ff) | ((value << 8) & 0xff00);	break;
-			case 4:	value = ((value >> 24) & 0x000000ff) | ((value >> 8) & 0x0000ff00) | ((value << 8) & 0x00ff0000) | ((value << 24) & 0xff000000);	break;
-			case 8:	value = ((value >> 56) & U64(0x00000000000000ff)) | ((value >> 40) & U64(0x000000000000ff00)) | ((value >> 24) & U64(0x0000000000ff0000)) | ((value >> 8) & U64(0x00000000ff000000)) |
-							((value << 8) & U64(0x000000ff00000000)) | ((value << 24) & U64(0x0000ff0000000000)) | ((value << 40) & U64(0x00ff000000000000)) | ((value << 56) & U64(0xff00000000000000));	break;
-		}
-	}
-	return value;
-}
-
-/*-------------------------------------------------
-    cheat_read_extended - read a value from memory
-    in the given address space, sign-extending
-    and swapping if necessary
--------------------------------------------------*/
-
-INLINE UINT64 cheat_read_extended(const cheat_system *cheatsys, const address_space *space, offs_t address)
-{
-	return cheat_sign_extend(cheatsys, cheat_byte_swap(cheatsys, debug_read_memory(space, address, cheatsys->width, TRUE)));
-}
 
 
 
@@ -319,22 +214,10 @@ void debug_command_init(running_machine *machine)
 	debug_console_register_command(machine, "dumpd",     CMDFLAG_NONE, ADDRESS_SPACE_DATA, 3, 6, execute_dump);
 	debug_console_register_command(machine, "dumpi",     CMDFLAG_NONE, ADDRESS_SPACE_IO, 3, 6, execute_dump);
 
-	debug_console_register_command(machine, "cheatinit", CMDFLAG_NONE, 0, 0, 4, execute_cheatinit);
-	debug_console_register_command(machine, "ci",        CMDFLAG_NONE, 0, 0, 4, execute_cheatinit);
 
-	debug_console_register_command(machine, "cheatrange",CMDFLAG_NONE, 1, 2, 2, execute_cheatinit);
-	debug_console_register_command(machine, "cr",        CMDFLAG_NONE, 1, 2, 2, execute_cheatinit);
 
-	debug_console_register_command(machine, "cheatnext", CMDFLAG_NONE, 0, 1, 2, execute_cheatnext);
-	debug_console_register_command(machine, "cn",        CMDFLAG_NONE, 0, 1, 2, execute_cheatnext);
-	debug_console_register_command(machine, "cheatnextf",CMDFLAG_NONE, 1, 1, 2, execute_cheatnext);
-	debug_console_register_command(machine, "cnf",       CMDFLAG_NONE, 1, 1, 2, execute_cheatnext);
 
-	debug_console_register_command(machine, "cheatlist", CMDFLAG_NONE, 0, 0, 1, execute_cheatlist);
-	debug_console_register_command(machine, "cl",        CMDFLAG_NONE, 0, 0, 1, execute_cheatlist);
 
-	debug_console_register_command(machine, "cheatundo", CMDFLAG_NONE, 0, 0, 0, execute_cheatundo);
-	debug_console_register_command(machine, "cu",        CMDFLAG_NONE, 0, 0, 0, execute_cheatundo);
 
 	debug_console_register_command(machine, "f",         CMDFLAG_KEEP_QUOTES, ADDRESS_SPACE_PROGRAM, 3, MAX_COMMAND_PARAMS, execute_find);
 	debug_console_register_command(machine, "find",      CMDFLAG_KEEP_QUOTES, ADDRESS_SPACE_PROGRAM, 3, MAX_COMMAND_PARAMS, execute_find);
@@ -351,7 +234,6 @@ void debug_command_init(running_machine *machine)
 
 	debug_console_register_command(machine, "history",   CMDFLAG_NONE, 0, 0, 2, execute_history);
 
-	debug_console_register_command(machine, "snap",      CMDFLAG_NONE, 0, 0, 1, execute_snap);
 
 	debug_console_register_command(machine, "source",    CMDFLAG_NONE, 0, 1, 1, execute_source);
 
@@ -394,9 +276,6 @@ static void debug_command_exit(running_machine *machine)
 	/* turn off all traces */
 	for (cpu = machine->firstcpu; cpu != NULL; cpu = cpu_next(cpu))
 		debug_cpu_trace(cpu, NULL, 0, NULL);
-
-	if (cheat.length)
-		free(cheat.cheatmap);
 }
 
 
@@ -1716,440 +1595,6 @@ static void execute_dump(running_machine *machine, int ref, int params, const ch
 
 
 /*-------------------------------------------------
-   execute_cheatinit - initialize the cheat system
--------------------------------------------------*/
-
-static void execute_cheatinit(running_machine *machine, int ref, int params, const char *param[])
-{
-	UINT64 offset, length = 0, real_length = 0;
-	const address_space *space;
-	UINT32 active_cheat = 0;
-	UINT64 curaddr;
-	UINT8 i, region_count = 0;
-
-	address_map_entry *entry;
-	cheat_region_map cheat_region[100];
-
-	memset(cheat_region, 0, sizeof(cheat_region));
-
-	/* validate parameters */
-	if (!debug_command_parameter_cpu_space(machine, (params > 3) ? param[3] : NULL, ADDRESS_SPACE_PROGRAM, &space))
-		return;
-
-	if (ref == 0)
-	{
-		cheat.width = 1;
-		cheat.signed_cheat = FALSE;
-		cheat.swapped_cheat = FALSE;
-		if (params > 0)
-		{
-			char *srtpnt = (char*)param[0];
-
-			if (*srtpnt == 's')
-				cheat.signed_cheat = TRUE;
-			else if (*srtpnt == 'u')
-				cheat.signed_cheat = FALSE;
-			else
-			{
-				debug_console_printf(machine, "Invalid sign: expected s or u\n");
-				return;
-			}
-
-			if (*(++srtpnt) == 'b')
-				cheat.width = 1;
-			else if (*srtpnt == 'w')
-				cheat.width = 2;
-			else if (*srtpnt == 'd')
-				cheat.width = 4;
-			else if (*srtpnt == 'q')
-				cheat.width = 8;
-			else
-			{
-				debug_console_printf(machine, "Invalid width: expected b, w, d or q\n");
-				return;
-			}
-
-			if (*(++srtpnt) == 's')
-				cheat.swapped_cheat = TRUE;
-			else
-				cheat.swapped_cheat = FALSE;
-		}
-	}
-
-	/* initialize entire memory by default */
-	if (params <= 1)
-	{
-		offset = 0;
-		length = space->bytemask + 1;
-		for (entry = space->map->entrylist; entry != NULL; entry = entry->next)
-		{
-			cheat_region[region_count].offset = memory_address_to_byte(space, entry->addrstart) & space->bytemask;
-			cheat_region[region_count].endoffset = memory_address_to_byte(space, entry->addrend) & space->bytemask;
-			cheat_region[region_count].share = entry->share;
-			cheat_region[region_count].disabled = (entry->write.shandler8 == SMH_RAM) ? FALSE : TRUE;
-
-			/* disable double share regions */
-			if (entry->share != 0)
-				for (i = 0; i < region_count; i++)
-					if (cheat_region[i].share == entry->share)
-						cheat_region[region_count].disabled = TRUE;
-
-			region_count++;
-		}
-	}
-	else
-	{
-		/* validate parameters */
-		if (!debug_command_parameter_number(machine, param[(ref == 0) ? 1 : 0], &offset))
-			return;
-		if (!debug_command_parameter_number(machine, param[(ref == 0) ? 2 : 1], &length))
-			return;
-
-		/* force region to the specified range */
-		cheat_region[region_count].offset = memory_address_to_byte(space, offset) & space->bytemask;;
-		cheat_region[region_count].endoffset = memory_address_to_byte(space, offset + length - 1) & space->bytemask;;
-		cheat_region[region_count].share = 0;
-		cheat_region[region_count].disabled = FALSE;
-		region_count++;
-	}
-
-	/* determine the writable extent of each region in total */
-	for (i = 0; i <= region_count; i++)
-		if (!cheat_region[i].disabled)
-			for (curaddr = cheat_region[i].offset; curaddr <= cheat_region[i].endoffset; curaddr += cheat.width)
-				if (cheat_address_is_valid(space, curaddr))
-					real_length++;
-
-	if (real_length == 0)
-	{
-		debug_console_printf(machine, "No writable bytes found in this area\n");
-		return;
-	}
-
-	if (ref == 0)
-	{
-		/* initialize new cheat system */
-		if (cheat.cheatmap != NULL)
-			free(cheat.cheatmap);
-		cheat.cheatmap = (cheat_map *)malloc(real_length * sizeof(cheat_map));
-		if (cheat.cheatmap == NULL)
-		{
-			debug_console_printf(machine, "Unable of allocate the necessary memory\n");
-			return;
-		}
-
-		cheat.length = real_length;
-		cheat.undo = 0;
-		cheat.cpu = (params > 3) ? *param[3] : '0';
-	}
-	else
-	{
-		/* add range to cheat system */
-		cheat_map * cheatmap_bak = cheat.cheatmap;
-
-		if (cheat.cpu == 0)
-		{
-			debug_console_printf(machine, "Use cheatinit before cheatrange\n");
-			return;
-		}
-
-		if (!debug_command_parameter_cpu_space(machine, &cheat.cpu, ADDRESS_SPACE_PROGRAM, &space))
-			return;
-
-		cheat.cheatmap = (cheat_map *)realloc(cheat.cheatmap, (cheat.length + real_length) * sizeof(cheat_map));
-		if (cheat.cheatmap == NULL)
-		{
-			cheat.cheatmap = cheatmap_bak;
-			debug_console_printf(machine, "Unable of allocate the necessary memory\n");
-			return;
-		}
-
-		active_cheat = cheat.length;
-		cheat.length += real_length;
-	}
-
-	/* initialize cheatmap in the selected space */
-	for (i = 0; i < region_count; i++)
-		if (!cheat_region[i].disabled)
-			for (curaddr = cheat_region[i].offset; curaddr <= cheat_region[i].endoffset; curaddr += cheat.width)
-				if (cheat_address_is_valid(space, curaddr))
-				{
-					cheat.cheatmap[active_cheat].previous_value = cheat_read_extended(&cheat, space, curaddr);
-					cheat.cheatmap[active_cheat].first_value = cheat.cheatmap[active_cheat].previous_value;
-					cheat.cheatmap[active_cheat].offset = curaddr;
-					cheat.cheatmap[active_cheat].state = 1;
-					cheat.cheatmap[active_cheat].undo = 0;
-					active_cheat++;
-				}
-
-	debug_console_printf(machine, "%u cheat initialized\n", active_cheat);
-}
-
-
-/*-------------------------------------------------
-    execute_cheatnext - execute the search
--------------------------------------------------*/
-
-static void execute_cheatnext(running_machine *machine, int ref, int params, const char *param[])
-{
-	const address_space *space;
-	UINT64 cheatindex;
-	UINT32 active_cheat = 0;
-	UINT8 condition;
-	UINT64 comp_value = 0;
-
-	enum
-	{
-		CHEAT_ALL = 0,
-		CHEAT_EQUAL,
-		CHEAT_NOTEQUAL,
-		CHEAT_EQUALTO,
-		CHEAT_NOTEQUALTO,
-		CHEAT_DECREASE,
-		CHEAT_INCREASE,
-		CHEAT_DECREASE_OR_EQUAL,
-		CHEAT_INCREASE_OR_EQUAL,
-		CHEAT_DECREASEOF,
-		CHEAT_INCREASEOF,
-		CHEAT_SMALLEROF,
-		CHEAT_GREATEROF
-	};
-
-	if (cheat.cpu == 0)
-	{
-		debug_console_printf(machine, "Use cheatinit before cheatnext\n");
-		return;
-	}
-
-	if (!debug_command_parameter_cpu_space(machine, &cheat.cpu, ADDRESS_SPACE_PROGRAM, &space))
-		return;
-
-	if (params > 1 && !debug_command_parameter_number(machine, param[1], &comp_value))
-		return;
-	comp_value = cheat_sign_extend(&cheat, comp_value);
-
-	/* decode contidion */
-	if (!strcmp(param[0], "all"))
-		condition = CHEAT_ALL;
-	else if (!strcmp(param[0], "equal") || !strcmp(param[0], "eq"))
-		condition = (params > 1) ? CHEAT_EQUALTO : CHEAT_EQUAL;
-	else if (!strcmp(param[0], "notequal") || !strcmp(param[0], "ne"))
-		condition = (params > 1) ? CHEAT_NOTEQUALTO : CHEAT_NOTEQUAL;
-	else if (!strcmp(param[0], "decrease") || !strcmp(param[0], "de") || !strcmp(param[0], "-"))
-		condition = (params > 1) ? CHEAT_DECREASEOF : CHEAT_DECREASE;
-	else if (!strcmp(param[0], "increase") || !strcmp(param[0], "in") || !strcmp(param[0], "+"))
-		condition = (params > 1) ? CHEAT_INCREASEOF : CHEAT_INCREASE;
-	else if (!strcmp(param[0], "decreaseorequal") || !strcmp(param[0], "deeq"))
-		condition = CHEAT_DECREASE_OR_EQUAL;
-	else if (!strcmp(param[0], "increaseorequal") || !strcmp(param[0], "ineq"))
-		condition = CHEAT_INCREASE_OR_EQUAL;
-	else if (!strcmp(param[0], "smallerof") || !strcmp(param[0], "lt") || !strcmp(param[0], "<"))
-		condition = CHEAT_SMALLEROF;
-	else if (!strcmp(param[0], "greaterof") || !strcmp(param[0], "gt") || !strcmp(param[0], ">"))
-		condition = CHEAT_GREATEROF;
-	else
-	{
-		debug_console_printf(machine, "Invalid condition type\n");
-		return;
-	}
-
-	cheat.undo++;
-
-	/* execute the search */
-	for (cheatindex = 0; cheatindex < cheat.length; cheatindex += 1)
-		if (cheat.cheatmap[cheatindex].state == 1)
-		{
-			UINT64 cheat_value = cheat_read_extended(&cheat, space, cheat.cheatmap[cheatindex].offset);
-			UINT64 comp_byte = (ref == 0) ? cheat.cheatmap[cheatindex].previous_value : cheat.cheatmap[cheatindex].first_value;
-			UINT8 disable_byte = FALSE;
-
-			switch (condition)
-			{
-				case CHEAT_ALL:
-					break;
-
-				case CHEAT_EQUAL:
-					disable_byte = (cheat_value != comp_byte);
-					break;
-
-				case CHEAT_NOTEQUAL:
-					disable_byte = (cheat_value == comp_byte);
-					break;
-
-				case CHEAT_EQUALTO:
-					disable_byte = (cheat_value != comp_value);
-					break;
-
-				case CHEAT_NOTEQUALTO:
-					disable_byte = (cheat_value == comp_value);
-					break;
-
-				case CHEAT_DECREASE:
-					if (cheat.signed_cheat)
-						disable_byte = ((INT64)cheat_value >= (INT64)comp_byte);
-					else
-						disable_byte = ((UINT64)cheat_value >= (UINT64)comp_byte);
-					break;
-
-				case CHEAT_INCREASE:
-					if (cheat.signed_cheat)
-						disable_byte = ((INT64)cheat_value <= (INT64)comp_byte);
-					else
-						disable_byte = ((UINT64)cheat_value <= (UINT64)comp_byte);
-					break;
-
-				case CHEAT_DECREASE_OR_EQUAL:
-					if (cheat.signed_cheat)
-						disable_byte = ((INT64)cheat_value > (INT64)comp_byte);
-					else
-						disable_byte = ((UINT64)cheat_value > (UINT64)comp_byte);
-					break;
-
-				case CHEAT_INCREASE_OR_EQUAL:
-					if (cheat.signed_cheat)
-						disable_byte = ((INT64)cheat_value < (INT64)comp_byte);
-					else
-						disable_byte = ((UINT64)cheat_value < (UINT64)comp_byte);
-					break;
-
-				case CHEAT_DECREASEOF:
-					disable_byte = (cheat_value != comp_byte - comp_value);
-					break;
-
-				case CHEAT_INCREASEOF:
-					disable_byte = (cheat_value != comp_byte + comp_value);
-					break;
-
-				case CHEAT_SMALLEROF:
-					if (cheat.signed_cheat)
-						disable_byte = ((INT64)cheat_value >= (INT64)comp_value);
-					else
-						disable_byte = ((UINT64)cheat_value >= (UINT64)comp_value);
-					break;
-
-				case CHEAT_GREATEROF:
-					if (cheat.signed_cheat)
-						disable_byte = ((INT64)cheat_value <= (INT64)comp_value);
-					else
-						disable_byte = ((UINT64)cheat_value <= (UINT64)comp_value);
-					break;
-			}
-
-			if (disable_byte)
-			{
-				cheat.cheatmap[cheatindex].state = 0;
-				cheat.cheatmap[cheatindex].undo = cheat.undo;
-			}
-			else
-				active_cheat++;
-
-			/* update previous value */
-			cheat.cheatmap[cheatindex].previous_value = cheat_value;
-		}
-
-	if (active_cheat <= 5)
-		execute_cheatlist(machine, 0, 0, NULL);
-
-	debug_console_printf(machine, "%u cheats found\n", active_cheat);
-}
-
-
-/*-------------------------------------------------
-    execute_cheatlist - show a list of active cheat
--------------------------------------------------*/
-
-static void execute_cheatlist(running_machine *machine, int ref, int params, const char *param[])
-{
-	char spaceletter, sizeletter;
-	const address_space *space;
-	const device_config *cpu;
-	UINT32 active_cheat = 0;
-	UINT64 cheatindex;
-	UINT64 sizemask;
-	FILE *f = NULL;
-
-	if (!debug_command_parameter_cpu_space(machine, &cheat.cpu, ADDRESS_SPACE_PROGRAM, &space))
-		return;
-
-	if (!debug_command_parameter_cpu(machine, &cheat.cpu, &cpu))
-		return;
-
-	if (params > 0)
-		f = fopen(param[0], "w");
-
-	switch (space->spacenum)
-	{
-		default:
-		case ADDRESS_SPACE_PROGRAM:	spaceletter = 'p';	break;
-		case ADDRESS_SPACE_DATA:	spaceletter = 'd';	break;
-		case ADDRESS_SPACE_IO:		spaceletter = 'i';	break;
-	}
-
-	switch (cheat.width)
-	{
-		default:
-		case 1:						sizeletter = 'b';	sizemask = 0xff;					break;
-		case 2:						sizeletter = 'w';	sizemask = 0xffff;					break;
-		case 4:						sizeletter = 'd';	sizemask = 0xffffffff;				break;
-		case 8:						sizeletter = 'q';	sizemask = U64(0xffffffffffffffff);	break;
-	}
-
-	/* write the cheat list */
-	for (cheatindex = 0; cheatindex < cheat.length; cheatindex += 1)
-	{
-		if (cheat.cheatmap[cheatindex].state == 1)
-		{
-			UINT64 value = cheat_byte_swap(&cheat, cheat_read_extended(&cheat, space, cheat.cheatmap[cheatindex].offset)) & sizemask;
-			offs_t address = memory_byte_to_address(space, cheat.cheatmap[cheatindex].offset);
-
-			if (params > 0)
-			{
-				active_cheat++;
-				fprintf(f, "  <cheat desc=\"Possibility %d : %s (%s)\">\n", active_cheat, core_i64_hex_format(address, space->logaddrchars), core_i64_hex_format(value, cheat.width * 2));
-				fprintf(f, "    <script state=\"run\">\n");
-				fprintf(f, "      <action>%s.p%c%c@%s=%s</action>\n", cpu->tag, spaceletter, sizeletter, core_i64_hex_format(address, space->logaddrchars), core_i64_hex_format(cheat_byte_swap(&cheat, cheat.cheatmap[cheatindex].first_value) & sizemask, cheat.width * 2));
-				fprintf(f, "    </script>\n");
-				fprintf(f, "  </cheat>\n\n");
-			}
-			else
-				debug_console_printf(machine, "Address=%s Start=%s Current=%s\n", core_i64_hex_format(address, space->logaddrchars), core_i64_hex_format(cheat_byte_swap(&cheat, cheat.cheatmap[cheatindex].first_value) & sizemask, cheat.width * 2), core_i64_hex_format(value, cheat.width * 2));
-		}
-	}
-	if (params > 0)
-		fclose(f);
-}
-
-
-/*-------------------------------------------------
-    execute_cheatundo - undo the last search
--------------------------------------------------*/
-
-static void execute_cheatundo(running_machine *machine, int ref, int params, const char *param[])
-{
-	UINT64 cheatindex;
-	UINT32 undo_count = 0;
-
-	if (cheat.undo > 0)
-	{
-		for (cheatindex = 0; cheatindex < cheat.length; cheatindex += 1)
-		{
-			if (cheat.cheatmap[cheatindex].undo == cheat.undo)
-			{
-				cheat.cheatmap[cheatindex].state = 1;
-				cheat.cheatmap[cheatindex].undo = 0;
-				undo_count++;
-			}
-		}
-
-		cheat.undo--;
-		debug_console_printf(machine, "%u cheat reactivated\n", undo_count);
-	}
-	else
-		debug_console_printf(machine, "Maximum undo reached\n");
-}
-
-
-/*-------------------------------------------------
     execute_find - execute the find command
 -------------------------------------------------*/
 
@@ -2486,55 +1931,6 @@ static void execute_history(running_machine *machine, int ref, int params, const
 		debug_cpu_disassemble(space->cpu, buffer, pc, opbuf, argbuf);
 
 		debug_console_printf(machine, "%s: %s\n", core_i64_hex_format(pc, space->logaddrchars), buffer);
-	}
-}
-
-
-/*-------------------------------------------------
-    execute_snap - execute the snapshot command
--------------------------------------------------*/
-
-static void execute_snap(running_machine *machine, int ref, int params, const char *param[])
-{
-	/* if no params, use the default behavior */
-	if (params == 0)
-	{
-		video_save_active_screen_snapshots(machine);
-		debug_console_printf(machine, "Saved snapshot\n");
-	}
-
-	/* otherwise, we have to open the file ourselves */
-	else
-	{
-		file_error filerr;
-		mame_file *fp;
-		const char *filename = param[0];
-		int scrnum = (params > 1) ? atoi(param[1]) : 0;
-		astring *fname;
-
-		const device_config *screen = device_list_find_by_index(machine->config->devicelist, VIDEO_SCREEN, scrnum);
-
-		if ((screen == NULL) || !render_is_live_screen(screen))
-		{
-			debug_console_printf(machine, "Invalid screen number '%d'\n", scrnum);
-			return;
-		}
-
-		fname = astring_dupc(filename);
-		if (astring_findc(fname, 0, ".png") == -1)
-			astring_catc(fname, ".png");
-		filerr = mame_fopen(SEARCHPATH_SCREENSHOT, astring_c(fname), OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, &fp);
-		astring_free(fname);
-
-		if (filerr != FILERR_NONE)
-		{
-			debug_console_printf(machine, "Error creating file '%s'\n", filename);
-			return;
-		}
-
-		video_screen_save_snapshot(screen->machine, screen, fp);
-		mame_fclose(fp);
-		debug_console_printf(machine, "Saved screen #%d snapshot as '%s'\n", scrnum, filename);
 	}
 }
 

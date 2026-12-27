@@ -14,7 +14,6 @@
 #include "video/vector.h"
 #include "machine/laserdsc.h"
 #include "profiler.h"
-#include "cheat.h"
 #include "render.h"
 #include "rendfont.h"
 #include "ui.h"
@@ -102,8 +101,6 @@ static slider_state *slider_init(running_machine *machine);
 static INT32 slider_volume(running_machine *machine, void *arg, astring *string, INT32 newval);
 static INT32 slider_mixervol(running_machine *machine, void *arg, astring *string, INT32 newval);
 static INT32 slider_adjuster(running_machine *machine, void *arg, astring *string, INT32 newval);
-static INT32 slider_overclock(running_machine *machine, void *arg, astring *string, INT32 newval);
-static INT32 slider_refresh(running_machine *machine, void *arg, astring *string, INT32 newval);
 static INT32 slider_brightness(running_machine *machine, void *arg, astring *string, INT32 newval);
 static INT32 slider_contrast(running_machine *machine, void *arg, astring *string, INT32 newval);
 static INT32 slider_gamma(running_machine *machine, void *arg, astring *string, INT32 newval);
@@ -355,9 +352,6 @@ void ui_update_and_render(running_machine *machine)
 		if (alpha >= 0)
 			render_ui_add_rect(0.0f, 0.0f, 1.0f, 1.0f, MAKE_ARGB(alpha,0x00,0x00,0x00), PRIMFLAG_BLENDMODE(BLENDMODE_ALPHA));
 	}
-
-	/* render any cheat stuff at the bottom */
-	cheat_render_text(machine);
 
 	/* call the current UI handler */
 	assert(ui_handler_callback != NULL);
@@ -1221,10 +1215,6 @@ static UINT32 handler_ingame(running_machine *machine, UINT32 state)
 		return ui_set_handler(handler_load_save, LOADSAVE_LOAD);
 	}
 
-	/* handle a save snapshot request */
-	if (ui_input_pressed(machine, IPT_UI_SNAPSHOT))
-		video_save_active_screen_snapshots(machine);
-
 	/* toggle pause */
 	if (ui_input_pressed(machine, IPT_UI_PAUSE))
 	{
@@ -1237,10 +1227,6 @@ static UINT32 handler_ingame(running_machine *machine, UINT32 state)
 		else
 			mame_pause(machine, !mame_is_paused(machine));
 	}
-
-	/* handle a toggle cheats request */
-	if (ui_input_pressed(machine, IPT_UI_TOGGLE_CHEAT))
-		cheat_set_global_enable(machine, !cheat_get_global_enable(machine));
 
 	/* toggle profiler display */
 	if (ui_input_pressed(machine, IPT_UI_SHOW_PROFILER))
@@ -1442,18 +1428,6 @@ static slider_state *slider_init(running_machine *machine)
 				tailptr = &(*tailptr)->next;
 			}
 
-	/* add CPU overclocking (cheat only) */
-	if (options_get_bool(mame_options(), OPTION_CHEAT))
-	{
-		for (device = machine->firstcpu; device != NULL; device = cpu_next(device))
-		{
-			void *param = (void *)device;
-			astring_printf(string, "Overclock CPU %s", device->tag);
-			*tailptr = slider_alloc(machine, astring_c(string), 10, 1000, 2000, 1, slider_overclock, param);
-			tailptr = &(*tailptr)->next;
-		}
-	}
-
 	/* add screen parameters */
 	for (device = video_screen_first(machine->config); device != NULL; device = video_screen_next(device))
 	{
@@ -1463,14 +1437,6 @@ static slider_state *slider_init(running_machine *machine)
 		int defxoffset = floor(scrconfig->xoffset * 1000.0f + 0.5f);
 		int defyoffset = floor(scrconfig->yoffset * 1000.0f + 0.5f);
 		void *param = (void *)device;
-
-		/* add refresh rate tweaker */
-		if (options_get_bool(mame_options(), OPTION_CHEAT))
-		{
-			astring_printf(string, "%s Refresh Rate", slider_get_screen_desc(device));
-			*tailptr = slider_alloc(machine, astring_c(string), -10000, 0, 10000, 1000, slider_refresh, param);
-			tailptr = &(*tailptr)->next;
-		}
 
 		/* add standard brightness/contrast/gamma controls per-screen */
 		astring_printf(string, "%s Brightness", slider_get_screen_desc(device));
@@ -1609,48 +1575,6 @@ static INT32 slider_adjuster(running_machine *machine, void *arg, astring *strin
 	if (string != NULL)
 		astring_printf(string, "%d%%", settings.value);
 	return settings.value;
-}
-
-
-/*-------------------------------------------------
-    slider_overclock - CPU overclocker slider
-    callback
--------------------------------------------------*/
-
-static INT32 slider_overclock(running_machine *machine, void *arg, astring *string, INT32 newval)
-{
-	const device_config *cpu = (const device_config *)arg;
-	if (newval != SLIDER_NOCHANGE)
-		cpu_set_clockscale(cpu, (float)newval * 0.001f);
-	if (string != NULL)
-		astring_printf(string, "%3.0f%%", floor(cpu_get_clockscale(cpu) * 100.0f + 0.5f));
-	return floor(cpu_get_clockscale(cpu) * 1000.0f + 0.5f);
-}
-
-
-/*-------------------------------------------------
-    slider_refresh - refresh rate slider callback
--------------------------------------------------*/
-
-static INT32 slider_refresh(running_machine *machine, void *arg, astring *string, INT32 newval)
-{
-	const device_config *screen = (const device_config *)arg;
-	const screen_config *scrconfig = (const screen_config *)screen->inline_config;
-	double defrefresh = ATTOSECONDS_TO_HZ(scrconfig->refresh);
-	double refresh;
-
-	if (newval != SLIDER_NOCHANGE)
-	{
-		int width = video_screen_get_width(screen);
-		int height = video_screen_get_height(screen);
-		const rectangle *visarea = video_screen_get_visible_area(screen);
-
-		video_screen_configure(screen, width, height, visarea, HZ_TO_ATTOSECONDS(defrefresh + (double)newval * 0.001));
-	}
-	if (string != NULL)
-		astring_printf(string, "%.3ffps", ATTOSECONDS_TO_HZ(video_screen_get_frame_period(machine->primary_screen).attoseconds));
-	refresh = ATTOSECONDS_TO_HZ(video_screen_get_frame_period(machine->primary_screen).attoseconds);
-	return floor((refresh - defrefresh) * 1000.0f + 0.5f);
 }
 
 

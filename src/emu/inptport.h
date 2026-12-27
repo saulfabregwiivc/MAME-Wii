@@ -306,8 +306,6 @@ enum
 	IPT_UI_THROTTLE,
 	IPT_UI_FAST_FORWARD,
 	IPT_UI_SHOW_FPS,
-	IPT_UI_SNAPSHOT,
-	IPT_UI_TOGGLE_CHEAT,
 	IPT_UI_UP,
 	IPT_UI_DOWN,
 	IPT_UI_LEFT,
@@ -993,7 +991,7 @@ struct _inp_header
 /* ----- core system management ----- */
 
 /* initialize the input ports, processing the given token list */
-time_t input_port_init(running_machine *machine, const input_port_token *tokens);
+void input_port_init(running_machine *machine, const input_port_token *tokens);
 
 
 

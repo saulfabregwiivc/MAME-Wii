@@ -54,7 +54,6 @@
                 - calls the driver's MACHINE_START, SOUND_START, and VIDEO_START callbacks
                 - disposes of regions marked as disposable
                 - calls saveload_init() [mame.c] to set up for save/load
-                - calls cheat_init() [cheat.c] to initialize the cheat system
 
             - calls config_load_settings() [config.c] to load the configuration file
             - calls nvram_load [machine/generic.c] to load NVRAM
@@ -78,7 +77,6 @@
 #include "osdepend.h"
 #include "driver.h"
 #include "config.h"
-#include "cheat.h"
 #include "debugger.h"
 #include "profiler.h"
 #include "render.h"
@@ -1632,7 +1630,6 @@ static void destroy_machine(running_machine *machine)
 static void init_machine(running_machine *machine)
 {
 	mame_private *mame = machine->mame_data;
-	time_t newbase;
 
 	/* initialize basic can't-fail systems here */
 	fileio_init(machine);
@@ -1660,15 +1657,13 @@ static void init_machine(running_machine *machine)
 	/* init the osd layer */
 	osd_init(machine);
 
-	/* initialize the base time (needed for doing record/playback) */
+	/* initialize the base time */
 	time(&mame->base_time);
 
 	/* initialize the input system and input ports for the game */
 	/* this must be done before memory_init in order to allow specifying */
 	/* callbacks based on input port tags */
-	newbase = input_port_init(machine, machine->gamedrv->ipt);
-	if (newbase != 0)
-		mame->base_time = newbase;
+	input_port_init(machine, machine->gamedrv->ipt);
 
 	/* intialize UI input */
 	ui_input_init(machine);
@@ -1724,8 +1719,6 @@ static void init_machine(running_machine *machine)
 
 	/* initialize miscellaneous systems */
 	saveload_init(machine);
-	if (options_get_bool(mame_options(), OPTION_CHEAT))
-		cheat_init(machine);
 }
 
 

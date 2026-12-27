@@ -260,11 +260,6 @@ struct _input_port_private
 	attotime					last_frame_time;	/* time of the last frame callback */
 	attoseconds_t				last_delta_nsec;	/* nanoseconds that passed since the previous callback */
 
-	/* playback/record information */
-	mame_file *					record_file;		/* recording file (NULL if not recording) */
-	mame_file *					playback_file;		/* playback file (NULL if not recording) */
-	UINT64						playback_accumulated_speed;/* accumulated speed during playback */
-	UINT32						playback_accumulated_frames;/* accumulated frames during playback */
 };
 
 
@@ -483,17 +478,7 @@ static int save_this_input_field_type(int type);
 static void save_default_inputs(running_machine *machine, xml_data_node *parentnode);
 static void save_game_inputs(running_machine *machine, xml_data_node *parentnode);
 
-/* input playback */
-static time_t playback_init(running_machine *machine);
-static void playback_end(running_machine *machine, const char *message);
-static void playback_frame(running_machine *machine, attotime curtime);
-static void playback_port(const input_port_config *port);
 
-/* input recording */
-static void record_init(running_machine *machine);
-static void record_end(running_machine *machine, const char *message);
-static void record_frame(running_machine *machine, attotime curtime);
-static void record_port(const input_port_config *port);
 
 
 
@@ -630,11 +615,10 @@ INLINE int condition_equal(const input_condition *cond1, const input_condition *
     system
 -------------------------------------------------*/
 
-time_t input_port_init(running_machine *machine, const input_port_token *tokens)
+void input_port_init(running_machine *machine, const input_port_token *tokens)
 {
 	input_port_private *portdata;
 	char errorbuf[1024];
-	time_t basetime;
 
 	/* allocate memory for our data structure */
 	machine->input_port_data = auto_alloc_clear(machine, input_port_private);
@@ -659,25 +643,16 @@ time_t input_port_init(running_machine *machine, const input_port_token *tokens)
 	/* register callbacks for when we load configurations */
 	config_register(machine, "input", load_config_callback, save_config_callback);
 
-	/* open playback and record files if specified */
-	basetime = playback_init(machine);
-	record_init(machine);
-
-	return basetime;
 }
 
 
 /*-------------------------------------------------
     input_port_exit - exit callback to ensure
-    we clean up and close our files
+    we clean up
 -------------------------------------------------*/
 
 static void input_port_exit(running_machine *machine)
 {
-	/* close any playback or recording files */
-	playback_end(machine, NULL);
-	record_end(machine, NULL);
-
 	/* free our allocated config */
 	if (machine->portconfig != NULL)
 		input_port_config_free(machine->portconfig);
@@ -1947,10 +1922,6 @@ static void frame_update(running_machine *machine)
 
 profiler_mark_start(PROFILER_INPUT);
 
-	/* record/playback information about the current frame */
-	playback_frame(machine, curtime);
-	record_frame(machine, curtime);
-
 	/* track the duration of the previous frame */
 	portdata->last_delta_nsec = attotime_to_attoseconds(attotime_sub(curtime, portdata->last_frame_time)) / ATTOSECONDS_PER_NANOSECOND;
 	portdata->last_frame_time = curtime;
@@ -2019,13 +1990,6 @@ profiler_mark_start(PROFILER_INPUT);
 
 		/* remember the last value */
 		port->state->lastvalue = newvalue;
-	}
-
-	/* handle playback/record */
-	for (port = machine->portconfig; port != NULL; port = port->next)
-	{
-		playback_port(port);
-		record_port(port);
 	}
 
 profiler_mark_end();
@@ -3784,408 +3748,4 @@ static void save_game_inputs(running_machine *machine, xml_data_node *parentnode
 					}
 				}
 			}
-}
-
-
-
-/***************************************************************************
-    INPUT PLAYBACK
-***************************************************************************/
-
-/*-------------------------------------------------
-    playback_read_uint8 - read an 8-bit value
-    from the playback file
--------------------------------------------------*/
-
-static UINT8 playback_read_uint8(running_machine *machine)
-{
-	input_port_private *portdata = machine->input_port_data;
-	UINT8 result;
-
-	/* protect against NULL handles if previous reads fail */
-	if (portdata->playback_file == NULL)
-		return 0;
-
-	/* read the value; if we fail, end playback */
-	if (mame_fread(portdata->playback_file, &result, sizeof(result)) != sizeof(result))
-	{
-		playback_end(machine, "End of file");
-		return 0;
-	}
-
-	/* return the appropriate value */
-	return result;
-}
-
-
-/*-------------------------------------------------
-    playback_read_uint32 - read a 32-bit value
-    from the playback file
--------------------------------------------------*/
-
-static UINT32 playback_read_uint32(running_machine *machine)
-{
-	input_port_private *portdata = machine->input_port_data;
-	UINT32 result;
-
-	/* protect against NULL handles if previous reads fail */
-	if (portdata->playback_file == NULL)
-		return 0;
-
-	/* read the value; if we fail, end playback */
-	if (mame_fread(portdata->playback_file, &result, sizeof(result)) != sizeof(result))
-	{
-		playback_end(machine, "End of file");
-		return 0;
-	}
-
-	/* return the appropriate value */
-	return LITTLE_ENDIANIZE_INT32(result);
-}
-
-
-/*-------------------------------------------------
-    playback_read_uint64 - read a 64-bit value
-    from the playback file
--------------------------------------------------*/
-
-static UINT64 playback_read_uint64(running_machine *machine)
-{
-	input_port_private *portdata = machine->input_port_data;
-	UINT64 result;
-
-	/* protect against NULL handles if previous reads fail */
-	if (portdata->playback_file == NULL)
-		return 0;
-
-	/* read the value; if we fail, end playback */
-	if (mame_fread(portdata->playback_file, &result, sizeof(result)) != sizeof(result))
-	{
-		playback_end(machine, "End of file");
-		return 0;
-	}
-
-	/* return the appropriate value */
-	return LITTLE_ENDIANIZE_INT64(result);
-}
-
-
-/*-------------------------------------------------
-    playback_init - initialize INP playback
--------------------------------------------------*/
-
-static time_t playback_init(running_machine *machine)
-{
-	const char *filename = options_get_string(mame_options(), OPTION_PLAYBACK);
-	input_port_private *portdata = machine->input_port_data;
-	UINT8 header[INP_HEADER_SIZE];
-	file_error filerr;
-	time_t basetime;
-
-	/* if no file, nothing to do */
-	if (filename[0] == 0)
-		return 0;
-
-	/* open the playback file */
-	filerr = mame_fopen(SEARCHPATH_INPUTLOG, filename, OPEN_FLAG_READ, &portdata->playback_file);
-	assert_always(filerr == FILERR_NONE, "Failed to open file for playback");
-
-	/* read the header and verify that it is a modern version; if not, print an error */
-	if (mame_fread(portdata->playback_file, header, sizeof(header)) != sizeof(header))
-		fatalerror("Input file is corrupt or invalid (missing header)");
-	if (memcmp(header, "MAMEINP\0", 8) != 0)
-		fatalerror("Input file invalid or in an older, unsupported format");
-	if (header[0x10] != INP_HEADER_MAJVERSION)
-		fatalerror("Input file format version mismatch");
-
-	/* output info to console */
-	mame_printf_info("Input file: %s\n", filename);
-	mame_printf_info("INP version %d.%d\n", header[0x10], header[0x11]);
-	basetime = header[0x08] | (header[0x09] << 8) | (header[0x0a] << 16) | (header[0x0b] << 24) |
-				((UINT64)header[0x0c] << 32) | ((UINT64)header[0x0d] << 40) | ((UINT64)header[0x0e] << 48) | ((UINT64)header[0x0f] << 56);
-	mame_printf_info("Created %s", ctime(&basetime));
-	mame_printf_info("Recorded using %s\n", header + 0x20);
-
-	/* verify the header against the current game */
-	if (memcmp(machine->gamedrv->name, header + 0x14, strlen(machine->gamedrv->name) + 1) != 0)
-		fatalerror("Input file is for " GAMENOUN " '%s', not for current " GAMENOUN " '%s'\n", header + 0x14, machine->gamedrv->name);
-
-	/* enable compression */
-	mame_fcompress(portdata->playback_file, FCOMPRESS_MEDIUM);
-
-	return basetime;
-}
-
-
-/*-------------------------------------------------
-    playback_end - end INP playback
--------------------------------------------------*/
-
-static void playback_end(running_machine *machine, const char *message)
-{
-	input_port_private *portdata = machine->input_port_data;
-
-	/* only applies if we have a live file */
-	if (portdata->playback_file != NULL)
-	{
-		/* close the file */
-		mame_fclose(portdata->playback_file);
-		portdata->playback_file = NULL;
-
-		/* pop a message */
-		if (message != NULL)
-			popmessage("Playback Ended\nReason: %s", message);
-
-		/* display speed stats */
-		portdata->playback_accumulated_speed /= portdata->playback_accumulated_frames;
-		mame_printf_info("Total playback frames: %d\n", (UINT32)portdata->playback_accumulated_frames);
-		mame_printf_info("Average recorded speed: %d%%\n", (UINT32)((portdata->playback_accumulated_speed * 200 + 1) >> 21));
-	}
-}
-
-
-/*-------------------------------------------------
-    playback_frame - start of frame callback for
-    playback
--------------------------------------------------*/
-
-static void playback_frame(running_machine *machine, attotime curtime)
-{
-	input_port_private *portdata = machine->input_port_data;
-
-	/* if playing back, fetch the information and verify */
-	if (portdata->playback_file != NULL)
-	{
-		attotime readtime;
-
-		/* first the absolute time */
-		readtime.seconds = playback_read_uint32(machine);
-		readtime.attoseconds = playback_read_uint64(machine);
-		if (attotime_compare(readtime, curtime) != 0)
-			playback_end(machine, "Out of sync");
-
-		/* then the speed */
-		portdata->playback_accumulated_speed += playback_read_uint32(machine);
-		portdata->playback_accumulated_frames++;
-	}
-}
-
-
-/*-------------------------------------------------
-    playback_port - per-port callback for playback
--------------------------------------------------*/
-
-static void playback_port(const input_port_config *port)
-{
-	input_port_private *portdata = port->machine->input_port_data;
-
-	/* if playing back, fetch information about this port */
-	if (portdata->playback_file != NULL)
-	{
-		analog_field_state *analog;
-
-		/* read the default value and the digital state */
-		port->state->defvalue = playback_read_uint32(port->machine);
-		port->state->digital = playback_read_uint32(port->machine);
-
-		/* loop over analog ports and save their data */
-		for (analog = port->state->analoglist; analog != NULL; analog = analog->next)
-		{
-			/* read current and previous values */
-			analog->accum = playback_read_uint32(port->machine);
-			analog->previous = playback_read_uint32(port->machine);
-
-			/* read configuration information */
-			analog->sensitivity = playback_read_uint32(port->machine);
-			analog->reverse = playback_read_uint8(port->machine);
-		}
-	}
-}
-
-
-
-/***************************************************************************
-    INPUT RECORDING
-***************************************************************************/
-
-/*-------------------------------------------------
-    record_write_uint8 - write an 8-bit value
-    to the record file
--------------------------------------------------*/
-
-static void record_write_uint8(running_machine *machine, UINT8 data)
-{
-	input_port_private *portdata = machine->input_port_data;
-	UINT8 result = data;
-
-	/* protect against NULL handles if previous reads fail */
-	if (portdata->record_file == NULL)
-		return;
-
-	/* read the value; if we fail, end playback */
-	if (mame_fwrite(portdata->record_file, &result, sizeof(result)) != sizeof(result))
-		record_end(machine, "Out of space");
-}
-
-
-/*-------------------------------------------------
-    record_write_uint32 - write a 32-bit value
-    to the record file
--------------------------------------------------*/
-
-static void record_write_uint32(running_machine *machine, UINT32 data)
-{
-	input_port_private *portdata = machine->input_port_data;
-	UINT32 result = LITTLE_ENDIANIZE_INT32(data);
-
-	/* protect against NULL handles if previous reads fail */
-	if (portdata->record_file == NULL)
-		return;
-
-	/* read the value; if we fail, end playback */
-	if (mame_fwrite(portdata->record_file, &result, sizeof(result)) != sizeof(result))
-		record_end(machine, "Out of space");
-}
-
-
-/*-------------------------------------------------
-    record_write_uint64 - write a 64-bit value
-    to the record file
--------------------------------------------------*/
-
-static void record_write_uint64(running_machine *machine, UINT64 data)
-{
-	input_port_private *portdata = machine->input_port_data;
-	UINT64 result = LITTLE_ENDIANIZE_INT64(data);
-
-	/* protect against NULL handles if previous reads fail */
-	if (portdata->record_file == NULL)
-		return;
-
-	/* read the value; if we fail, end playback */
-	if (mame_fwrite(portdata->record_file, &result, sizeof(result)) != sizeof(result))
-		record_end(machine, "Out of space");
-}
-
-
-/*-------------------------------------------------
-    record_init - initialize INP recording
--------------------------------------------------*/
-
-static void record_init(running_machine *machine)
-{
-	const char *filename = options_get_string(mame_options(), OPTION_RECORD);
-	input_port_private *portdata = machine->input_port_data;
-	UINT8 header[INP_HEADER_SIZE];
-	mame_system_time systime;
-	file_error filerr;
-
-	/* if no file, nothing to do */
-	if (filename[0] == 0)
-		return;
-
-	/* open the record file  */
-	filerr = mame_fopen(SEARCHPATH_INPUTLOG, filename, OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, &portdata->record_file);
-	assert_always(filerr == FILERR_NONE, "Failed to open file for recording");
-
-	/* get the base time */
-	mame_get_base_datetime(machine, &systime);
-
-	/* fill in the header */
-	memset(header, 0, sizeof(header));
-	memcpy(header, "MAMEINP\0", 8);
-	header[0x08] = systime.time >> 0;
-	header[0x09] = systime.time >> 8;
-	header[0x0a] = systime.time >> 16;
-	header[0x0b] = systime.time >> 24;
-	header[0x0c] = systime.time >> 32;
-	header[0x0d] = systime.time >> 40;
-	header[0x0e] = systime.time >> 48;
-	header[0x0f] = systime.time >> 56;
-	header[0x10] = INP_HEADER_MAJVERSION;
-	header[0x11] = INP_HEADER_MINVERSION;
-	strcpy((char *)header + 0x14, machine->gamedrv->name);
-	sprintf((char *)header + 0x20, APPNAME " %s", build_version);
-
-	/* write it */
-	mame_fwrite(portdata->record_file, header, sizeof(header));
-
-	/* enable compression */
-	mame_fcompress(portdata->record_file, FCOMPRESS_MEDIUM);
-}
-
-
-/*-------------------------------------------------
-    record_end - end INP recording
--------------------------------------------------*/
-
-static void record_end(running_machine *machine, const char *message)
-{
-	input_port_private *portdata = machine->input_port_data;
-
-	/* only applies if we have a live file */
-	if (portdata->record_file != NULL)
-	{
-		/* close the file */
-		mame_fclose(portdata->record_file);
-		portdata->record_file = NULL;
-
-		/* pop a message */
-		if (message != NULL)
-			popmessage("Recording Ended\nReason: %s", message);
-	}
-}
-
-
-/*-------------------------------------------------
-    record_frame - start of frame callback for
-    recording
--------------------------------------------------*/
-
-static void record_frame(running_machine *machine, attotime curtime)
-{
-	input_port_private *portdata = machine->input_port_data;
-
-	/* if recording, record information about the current frame */
-	if (portdata->record_file != NULL)
-	{
-		/* first the absolute time */
-		record_write_uint32(machine, curtime.seconds);
-		record_write_uint64(machine, curtime.attoseconds);
-
-		/* then the current speed */
-		record_write_uint32(machine, video_get_speed_percent(machine) * (double)(1 << 20));
-	}
-}
-
-
-/*-------------------------------------------------
-    record_port - per-port callback for record
--------------------------------------------------*/
-
-static void record_port(const input_port_config *port)
-{
-	input_port_private *portdata = port->machine->input_port_data;
-
-	/* if recording, store information about this port */
-	if (portdata->record_file != NULL)
-	{
-		analog_field_state *analog;
-
-		/* store the default value and digital state */
-		record_write_uint32(port->machine, port->state->defvalue);
-		record_write_uint32(port->machine, port->state->digital);
-
-		/* loop over analog ports and save their data */
-		for (analog = port->state->analoglist; analog != NULL; analog = analog->next)
-		{
-			/* store current and previous values */
-			record_write_uint32(port->machine, analog->accum);
-			record_write_uint32(port->machine, analog->previous);
-
-			/* store configuration information */
-			record_write_uint32(port->machine, analog->sensitivity);
-			record_write_uint8(port->machine, analog->reverse);
-		}
-	}
 }

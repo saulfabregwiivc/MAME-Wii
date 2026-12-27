@@ -1706,11 +1706,6 @@ void osd_customize_input_type_list(input_type_desc *typelist)
 				typedesc->name = "Decrease Prescaling";
 				input_seq_set_2(&typedesc->seq[SEQ_TYPE_STANDARD], KEYCODE_F6, KEYCODE_LCONTROL);
 				break;
-			// add a Not lcrtl condition to the toggle cheat key
-			case IPT_UI_TOGGLE_CHEAT:
-				input_seq_set_3(&typedesc->seq[SEQ_TYPE_STANDARD], KEYCODE_F6, SEQCODE_NOT, KEYCODE_LCONTROL);
-				break;
-			
 			// LCTRL-F7 to increase OpenGL prescaling
 			case IPT_OSD_7:
 				typedesc->token = "INCREASE_PRESCALE";

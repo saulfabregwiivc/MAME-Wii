@@ -11,7 +11,6 @@
 
 #include "ui.h"
 #include "rendutil.h"
-#include "cheat.h"
 #include "uiinput.h"
 #include "uimenu.h"
 #include "audit.h"
@@ -281,8 +280,6 @@ static void menu_bookkeeping(running_machine *machine, ui_menu *menu, void *para
 static void menu_bookkeeping_populate(running_machine *machine, ui_menu *menu, attotime *curtime);
 #endif
 static void menu_game_info(running_machine *machine, ui_menu *menu, void *parameter, void *state);
-static void menu_cheat(running_machine *machine, ui_menu *menu, void *parameter, void *state);
-static void menu_cheat_populate(running_machine *machine, ui_menu *menu);
 static void menu_memory_card(running_machine *machine, ui_menu *menu, void *parameter, void *state);
 static void menu_memory_card_populate(running_machine *machine, ui_menu *menu, int cardnum);
 static void menu_sliders(running_machine *machine, ui_menu *menu, void *parameter, void *state);
@@ -1252,10 +1249,6 @@ static void ui_menu_handle_keys(ui_menu *menu, UINT32 flags)
 	if (!ignorepause && exclusive_input_pressed(menu, IPT_UI_PAUSE, 0))
 		mame_pause(menu->machine, !mame_is_paused(menu->machine));
 
-	/* handle a toggle cheats request */
-	if (ui_input_pressed_repeat(menu->machine, IPT_UI_TOGGLE_CHEAT, 0))
-		cheat_set_global_enable(menu->machine, !cheat_get_global_enable(menu->machine));
-
 	/* see if any other UI keys are pressed */
 	if (menu->event.iptkey == IPT_INVALID)
 		for (code = __ipt_ui_start; code <= __ipt_ui_end; code++)
@@ -1547,10 +1540,6 @@ static void menu_main_populate(running_machine *machine, ui_menu *menu, void *st
 	/* add crosshair options menu */
 	if (crosshair_get_usage(machine))
 		ui_menu_item_append(menu, "Crosshair Options", NULL, 0, (void *)menu_crosshair);
-
-	/* add cheat menu */
-	if (options_get_bool(mame_options(), OPTION_CHEAT) && cheat_get_next_menu_entry(machine, NULL, NULL, NULL, NULL) != NULL)
-		ui_menu_item_append(menu, "Cheat", NULL, 0, (void *)menu_cheat);
 
 	/* add memory card menu */
 	if (machine->config->memcard_handler != NULL)
@@ -2518,124 +2507,6 @@ static void menu_game_info(running_machine *machine, ui_menu *menu, void *parame
 
 	/* process the menu */
 	ui_menu_process(machine, menu, 0);
-}
-
-
-/*-------------------------------------------------
-    menu_cheat - handle the cheat menu
--------------------------------------------------*/
-
-static void menu_cheat(running_machine *machine, ui_menu *menu, void *parameter, void *state)
-{
-	const ui_menu_event *event;
-
-	/* if the menu isn't built, populate now */
-	if (!ui_menu_populated(menu))
-		menu_cheat_populate(machine, menu);
-
-	/* process the menu */
-	event = ui_menu_process(machine, menu, UI_MENU_PROCESS_LR_REPEAT);
-
-	/* handle events */
-	if (event != NULL && event->itemref != NULL)
-	{
-		int changed = FALSE;
-
-		/* clear cheat comment on any movement or keypress */
-		popmessage(NULL);
-
-		/* handle reset all + reset all cheats for reload all option */
-		if ((FPTR)event->itemref < 3 && event->iptkey == IPT_UI_SELECT)
-		{
-			void *curcheat;
-			for (curcheat = cheat_get_next_menu_entry(machine, NULL, NULL, NULL, NULL);
-				 curcheat != NULL;
-				 curcheat = cheat_get_next_menu_entry(machine, curcheat, NULL, NULL, NULL))
-			{
-				changed |= cheat_select_default_state(machine, curcheat);
-			}
-		}
-
-
-		/* handle individual cheats */
-		else if ((FPTR)event->itemref > 2)
-		{
-			switch (event->iptkey)
-			{
-				/* if selected, activate a oneshot */
-				case IPT_UI_SELECT:
-					changed = cheat_activate(machine, event->itemref);
-					break;
-
-				/* if cleared, reset to default value */
-				case IPT_UI_CLEAR:
-					changed = cheat_select_default_state(machine, event->itemref);
-					break;
-
-				/* left decrements */
-				case IPT_UI_LEFT:
-					changed = cheat_select_previous_state(machine, event->itemref);
-					break;
-
-				/* right increments */
-				case IPT_UI_RIGHT:
-					changed = cheat_select_next_state(machine, event->itemref);
-					break;
-
-				/* bring up display comment if one exists */
-				case IPT_UI_DISPLAY_COMMENT:
-				case IPT_UI_UP:
-				case IPT_UI_DOWN:
-					if (cheat_get_comment(event->itemref) != NULL)
-						popmessage("Cheat Comment:\n%s", astring_c(cheat_get_comment(event->itemref)));
-					break;
-			}
-		}
-
-		/* handle reload all  */
-		if ((FPTR)event->itemref == 2 && event->iptkey == IPT_UI_SELECT)
-		{
-			/* re-init cheat engine and thus reload cheats/cheats have already been turned off by here */
-			cheat_reload(machine);
-
-			/* display the reloaded cheats */
-			ui_menu_reset(menu, UI_MENU_RESET_REMEMBER_REF);
-			popmessage("All cheats reloaded");
-		}
-
-		/* if things changed, update */
-		if (changed)
-			ui_menu_reset(menu, UI_MENU_RESET_REMEMBER_REF);
-	}
-}
-
-
-/*-------------------------------------------------
-    menu_cheat_populate - populate the cheat menu
--------------------------------------------------*/
-
-static void menu_cheat_populate(running_machine *machine, ui_menu *menu)
-{
-	const char *text, *subtext;
-	void *curcheat;
-	UINT32 flags;
-
-	/* iterate over cheats */
-	for (curcheat = cheat_get_next_menu_entry(machine, NULL, &text, &subtext, &flags);
-		 curcheat != NULL;
-		 curcheat = cheat_get_next_menu_entry(machine, curcheat, &text, &subtext, &flags))
-	{
-		ui_menu_item_append(menu, text, subtext, flags, curcheat);
-	}
-
-	/* add a separator */
-	ui_menu_item_append(menu, MENU_SEPARATOR_ITEM, NULL, 0, NULL);
-
-	/* add a reset all option */
-	ui_menu_item_append(menu, "Reset All", NULL, 0, (void *)1);
-
-	/* add a reload all cheats option */
-	ui_menu_item_append(menu, "Reload All", NULL, 0, (void *)2);
 }
 
 

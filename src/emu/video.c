@@ -11,13 +11,11 @@
 
 #include "driver.h"
 #include "profiler.h"
-#include "png.h"
 #include "debugger.h"
 #include "rendutil.h"
 #include "ui.h"
 #include "deprecat.h"
 
-#include "snap.lh"
 
 
 
@@ -58,7 +56,6 @@ struct _screen_state
 	/* textures and bitmaps */
 	render_texture *		texture[2];				/* 2x textures for the screen bitmap */
 	bitmap_t *				bitmap[2];				/* 2x bitmaps for rendering */
-	bitmap_t *				burnin;					/* burn-in bitmap */
 	UINT8					curbitmap;				/* current bitmap index */
 	UINT8					curtexture;				/* current texture index */
 	INT32					texture_format;			/* texture format of bitmap for this screen */
@@ -123,12 +120,6 @@ struct _video_global
 	UINT8					skipping_this_frame;	/* flag: TRUE if we are skipping the current frame */
 	osd_ticks_t				average_oversleep;		/* average number of ticks the OSD oversleeps */
 
-	/* snapshot stuff */
-	render_target *			snap_target;			/* screen shapshot target */
-	bitmap_t *				snap_bitmap;			/* screen snapshot bitmap */
-	UINT8					snap_native;			/* are we using native per-screen layouts? */
-	INT32					snap_width;				/* width of snapshots (0 == auto) */
-	INT32					snap_height;			/* height of snapshots (0 == auto) */
 };
 
 
@@ -188,16 +179,8 @@ static void update_frameskip(running_machine *machine);
 static void recompute_speed(running_machine *machine, attotime emutime);
 static void update_refresh_speed(running_machine *machine);
 
-/* screen snapshots */
-static void create_snapshot_bitmap(const device_config *screen);
-static file_error mame_fopen_next(running_machine *machine, const char *pathoption, const char *extension, mame_file **file);
 
-/* burn-in generation */
-static void video_update_burnin(running_machine *machine);
-static void video_finalize_burnin(const device_config *screen);
 
-/* software rendering */
-static void rgb888_draw_primitives(const render_primitive *primlist, void *dstdata, UINT32 width, UINT32 height, UINT32 pitch);
 
 
 
@@ -297,7 +280,6 @@ INLINE int original_speed_setting(void)
 
 void video_init(running_machine *machine)
 {
-	const char *viewname;
 
 	/* validate */
 	assert(machine != NULL);
@@ -331,31 +313,6 @@ void video_init(running_machine *machine)
 	if (machine->config->init_palette != NULL)
 		(*machine->config->init_palette)(machine, memory_region(machine, "proms"));
 
-	/* create a render target for snapshots */
-	viewname = options_get_string(mame_options(), OPTION_SNAPVIEW);
-	global.snap_native = (machine->primary_screen != NULL && (viewname[0] == 0 || strcmp(viewname, "native") == 0));
-
-	/* the native target is hard-coded to our internal layout and has all options disabled */
-	if (global.snap_native)
-	{
-		global.snap_target = render_target_alloc(machine, layout_snap, RENDER_CREATE_SINGLE_FILE | RENDER_CREATE_HIDDEN);
-		assert(global.snap_target != NULL);
-		render_target_set_layer_config(global.snap_target, 0);
-	}
-
-	/* other targets select the specified view and turn off effects */
-	else
-	{
-		global.snap_target = render_target_alloc(machine, NULL, RENDER_CREATE_HIDDEN);
-		assert(global.snap_target != NULL);
-		render_target_set_view(global.snap_target, video_get_view_for_target(machine, global.snap_target, viewname, 0, 1));
-		render_target_set_layer_config(global.snap_target, render_target_get_layer_config(global.snap_target) & ~LAYER_CONFIG_ENABLE_SCREEN_OVERLAY);
-	}
-
-	/* extract snap resolution if present */
-	if (sscanf(options_get_string(mame_options(), OPTION_SNAPSIZE), "%dx%d", &global.snap_width, &global.snap_height) != 2)
-		global.snap_width = global.snap_height = 0;
-
 	/* if no screens, create a periodic timer to drive updates */
 	if (machine->primary_screen == NULL)
 	{
@@ -380,12 +337,6 @@ static void video_exit(running_machine *machine)
 	/* free all the graphics elements */
 	for (i = 0; i < MAX_GFX_ELEMENTS; i++)
 		gfx_element_free(machine->gfx[i]);
-
-	/* free the snapshot target */
-	if (global.snap_target != NULL)
-		render_target_free(global.snap_target);
-	if (global.snap_bitmap != NULL)
-		bitmap_free(global.snap_bitmap);
 
 	/* print a final result if we have at least 5 seconds' worth of data */
 	if (global.overall_emutime.seconds >= 5)
@@ -1176,18 +1127,6 @@ static DEVICE_START( video_screen )
 	if (screen->machine->config->video_attributes & VIDEO_UPDATE_SCANLINE)
 		timer_adjust_oneshot(state->scanline_timer, video_screen_get_time_until_pos(screen, 0, 0), 0);
 
-	/* create burn-in bitmap */
-	if (options_get_int(mame_options(), OPTION_BURNIN) > 0)
-	{
-		int width, height;
-		if (sscanf(options_get_string(mame_options(), OPTION_SNAPSIZE), "%dx%d", &width, &height) != 2 || width == 0 || height == 0)
-			width = height = 300;
-		state->burnin = bitmap_alloc(width, height, BITMAP_FORMAT_INDEXED64);
-		if (state->burnin == NULL)
-			fatalerror("Error allocating burn-in bitmap for screen at (%dx%d)\n", width, height);
-		bitmap_fill(state->burnin, NULL, 0);
-	}
-
 	state_save_register_device_item(screen, 0, state->width);
 	state_save_register_device_item(screen, 0, state->height);
 	state_save_register_device_item(screen, 0, state->visarea.min_x);
@@ -1238,11 +1177,6 @@ static DEVICE_STOP( video_screen )
 		bitmap_free(state->bitmap[0]);
 	if (state->bitmap[1] != NULL)
 		bitmap_free(state->bitmap[1]);
-	if (state->burnin != NULL)
-	{
-		video_finalize_burnin(screen);
-		bitmap_free(state->burnin);
-	}
 }
 
 
@@ -1517,10 +1451,6 @@ static int finish_screen_updates(running_machine *machine)
 			anything_changed = TRUE;
 		state->changed = FALSE;
 	}
-
-	/* update our burn-in state */
-	if (!mame_is_paused(machine))
-		video_update_burnin(machine);
 
 	/* draw any crosshairs */
 	for (screen = video_screen_first(machine->config); screen != NULL; screen = video_screen_next(screen))
@@ -2074,379 +2004,8 @@ static void recompute_speed(running_machine *machine, attotime emutime)
 	/* if we're past the "time-to-execute" requested, signal an exit */
 	if (global.seconds_to_run != 0 && emutime.seconds >= global.seconds_to_run)
 	{
-		if (machine->primary_screen != NULL)
-		{
-			astring *fname = astring_assemble_2(astring_alloc(), machine->basename, PATH_SEPARATOR "final.png");
-			file_error filerr;
-			mame_file *file;
-
-			/* create a final screenshot */
-			filerr = mame_fopen(SEARCHPATH_SCREENSHOT, astring_c(fname), OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, &file);
-			if (filerr == FILERR_NONE)
-			{
-				video_screen_save_snapshot(machine, machine->primary_screen, file);
-				mame_fclose(file);
-			}
-			astring_free(fname);
-		}
-
 		/* schedule our demise */
 		mame_schedule_exit(machine);
-	}
-}
-
-
-
-/***************************************************************************
-    SCREEN SNAPSHOTS
-***************************************************************************/
-
-/*-------------------------------------------------
-    video_screen_save_snapshot - save a snapshot
-    to  the given file handle
--------------------------------------------------*/
-
-void video_screen_save_snapshot(running_machine *machine, const device_config *screen, mame_file *fp)
-{
-	png_info pnginfo = { 0 };
-	const rgb_t *palette;
-	png_error error;
-	char text[256];
-
-	/* validate */
-	assert(!global.snap_native || screen != NULL);
-	assert(fp != NULL);
-
-	/* create the bitmap to pass in */
-	create_snapshot_bitmap(screen);
-
-	/* add two text entries describing the image */
-	sprintf(text, APPNAME " %s", build_version);
-	png_add_text(&pnginfo, "Software", text);
-	sprintf(text, "%s %s", machine->gamedrv->manufacturer, machine->gamedrv->description);
-	png_add_text(&pnginfo, "System", text);
-
-	/* now do the actual work */
-	palette = (machine->palette != NULL) ? palette_entry_list_adjusted(machine->palette) : NULL;
-	error = png_write_bitmap(mame_core_file(fp), &pnginfo, global.snap_bitmap, machine->config->total_colors, palette);
-
-	/* free any data allocated */
-	png_free(&pnginfo);
-}
-
-
-/*-------------------------------------------------
-    video_save_active_screen_snapshots - save a
-    snapshot of all active screens
--------------------------------------------------*/
-
-void video_save_active_screen_snapshots(running_machine *machine)
-{
-	mame_file *fp;
-	const device_config *screen;
-
-	/* validate */
-	assert(machine != NULL);
-	assert(machine->config != NULL);
-
-	/* if we're native, then write one snapshot per visible screen */
-	if (global.snap_native)
-	{
-		/* write one snapshot per visible screen */
-		for (screen = video_screen_first(machine->config); screen != NULL; screen = video_screen_next(screen))
-			if (render_is_live_screen(screen))
-			{
-				file_error filerr = mame_fopen_next(machine, SEARCHPATH_SCREENSHOT, "png", &fp);
-				if (filerr == FILERR_NONE)
-				{
-					video_screen_save_snapshot(machine, screen, fp);
-					mame_fclose(fp);
-				}
-			}
-	}
-
-	/* otherwise, just write a single snapshot */
-	else
-	{
-		file_error filerr = mame_fopen_next(machine, SEARCHPATH_SCREENSHOT, "png", &fp);
-		if (filerr == FILERR_NONE)
-		{
-			video_screen_save_snapshot(machine, NULL, fp);
-			mame_fclose(fp);
-		}
-	}
-}
-
-
-/*-------------------------------------------------
-    creare_snapshot_bitmap - creates a
-    bitmap containing the screenshot for the
-    given screen
--------------------------------------------------*/
-
-static void create_snapshot_bitmap(const device_config *screen)
-{
-	const render_primitive_list *primlist;
-	INT32 width, height;
-	int view_index;
-
-	/* select the appropriate view in our dummy target */
-	if (global.snap_native && screen != NULL)
-	{
-		view_index = device_list_index(screen->machine->config->devicelist, VIDEO_SCREEN, screen->tag);
-		assert(view_index != -1);
-		render_target_set_view(global.snap_target, view_index);
-	}
-
-	/* get the minimum width/height and set it on the target */
-	width = global.snap_width;
-	height = global.snap_height;
-	if (width == 0 || height == 0)
-		render_target_get_minimum_size(global.snap_target, &width, &height);
-	render_target_set_bounds(global.snap_target, width, height, 0);
-
-	/* if we don't have a bitmap, or if it's not the right size, allocate a new one */
-	if (global.snap_bitmap == NULL || width != global.snap_bitmap->width || height != global.snap_bitmap->height)
-	{
-		if (global.snap_bitmap != NULL)
-			bitmap_free(global.snap_bitmap);
-		global.snap_bitmap = bitmap_alloc(width, height, BITMAP_FORMAT_RGB32);
-		assert(global.snap_bitmap != NULL);
-	}
-
-	/* render the screen there */
-	primlist = render_target_get_primitives(global.snap_target);
-	osd_lock_acquire(primlist->lock);
-	rgb888_draw_primitives(primlist->head, global.snap_bitmap->base, width, height, global.snap_bitmap->rowpixels);
-	osd_lock_release(primlist->lock);
-}
-
-
-/*-------------------------------------------------
-    mame_fopen_next - open the next non-existing
-    file of type filetype according to our
-    numbering scheme
--------------------------------------------------*/
-
-static file_error mame_fopen_next(running_machine *machine, const char *pathoption, const char *extension, mame_file **file)
-{
-	const char *snapname = options_get_string(mame_options(), OPTION_SNAPNAME);
-	astring *snapstr = astring_alloc();
-	astring *fname = astring_alloc();
-	file_error filerr;
-	int index;
-
-	/* handle defaults */
-	if (snapname == NULL || snapname[0] == 0)
-		snapname = "%g/%i";
-	astring_cpyc(snapstr, snapname);
-
-	/* strip any extension in the provided name and add our own */
-	index = astring_rchr(snapstr, 0, '.');
-	if (index != -1)
-		astring_substr(snapstr, 0, index);
-	astring_catc(snapstr, ".");
-	astring_catc(snapstr, extension);
-
-	/* substitute path and gamename up front */
-	astring_replacec(snapstr, 0, "/", PATH_SEPARATOR);
-	astring_replacec(snapstr, 0, "%g", machine->basename);
-
-	/* determine if the template has an index; if not, we always use the same name */
-	if (astring_findc(snapstr, 0, "%i") == -1)
-		astring_cpy(fname, snapstr);
-
-	/* otherwise, we scan for the next available filename */
-	else
-	{
-		int seq;
-
-		/* try until we succeed */
-		for (seq = 0; ; seq++)
-		{
-			char seqtext[10];
-
-			/* make text for the sequence number */
-			sprintf(seqtext, "%04d", seq);
-
-			/* build up the filename */
-			astring_cpy(fname, snapstr);
-			astring_replacec(fname, 0, "%i", seqtext);
-
-			/* try to open the file; stop when we fail */
-			filerr = mame_fopen(pathoption, astring_c(fname), OPEN_FLAG_READ, file);
-			if (filerr != FILERR_NONE)
-				break;
-			mame_fclose(*file);
-		}
-	}
-
-	/* create the final file */
-    filerr = mame_fopen(pathoption, astring_c(fname), OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, file);
-
-    /* free the name and get out */
-    astring_free(fname);
-    astring_free(snapstr);
-    return filerr;
-}
-
-
-
-/***************************************************************************
-    BURN-IN GENERATION
-***************************************************************************/
-
-/*-------------------------------------------------
-    video_update_burnin - update the burnin bitmap
-    for all screens
--------------------------------------------------*/
-
-#undef rand
-static void video_update_burnin(running_machine *machine)
-{
-	const device_config *screen;
-
-	/* iterate over screens and update the burnin for the ones that care */
-	for (screen = video_screen_first(machine->config); screen != NULL; screen = video_screen_next(screen))
-	{
-		screen_state *state = get_safe_token(screen);
-		if (state->burnin != NULL)
-		{
-			bitmap_t *srcbitmap = state->bitmap[state->curtexture];
-			int srcwidth = srcbitmap->width;
-			int srcheight = srcbitmap->height;
-			int dstwidth = state->burnin->width;
-			int dstheight = state->burnin->height;
-			int xstep = (srcwidth << 16) / dstwidth;
-			int ystep = (srcheight << 16) / dstheight;
-			int xstart = ((UINT32)rand() % 32767) * xstep / 32767;
-			int ystart = ((UINT32)rand() % 32767) * ystep / 32767;
-			int srcx, srcy;
-			int x, y;
-
-			/* iterate over rows in the destination */
-			for (y = 0, srcy = ystart; y < dstheight; y++, srcy += ystep)
-			{
-				UINT64 *dst = BITMAP_ADDR64(state->burnin, y, 0);
-
-				/* handle the 16-bit palettized case */
-				if (srcbitmap->format == BITMAP_FORMAT_INDEXED16)
-				{
-					const UINT16 *src = BITMAP_ADDR16(srcbitmap, srcy >> 16, 0);
-					const rgb_t *palette = palette_entry_list_adjusted(machine->palette);
-					for (x = 0, srcx = xstart; x < dstwidth; x++, srcx += xstep)
-					{
-						rgb_t pixel = palette[src[srcx >> 16]];
-						dst[x] += RGB_GREEN(pixel) + RGB_RED(pixel) + RGB_BLUE(pixel);
-					}
-				}
-
-				/* handle the 15-bit RGB case */
-				else if (srcbitmap->format == BITMAP_FORMAT_RGB15)
-				{
-					const UINT16 *src = BITMAP_ADDR16(srcbitmap, srcy >> 16, 0);
-					for (x = 0, srcx = xstart; x < dstwidth; x++, srcx += xstep)
-					{
-						rgb15_t pixel = src[srcx >> 16];
-						dst[x] += ((pixel >> 10) & 0x1f) + ((pixel >> 5) & 0x1f) + ((pixel >> 0) & 0x1f);
-					}
-				}
-
-				/* handle the 32-bit RGB case */
-				else if (srcbitmap->format == BITMAP_FORMAT_RGB32)
-				{
-					const UINT32 *src = BITMAP_ADDR32(srcbitmap, srcy >> 16, 0);
-					for (x = 0, srcx = xstart; x < dstwidth; x++, srcx += xstep)
-					{
-						rgb_t pixel = src[srcx >> 16];
-						dst[x] += RGB_GREEN(pixel) + RGB_RED(pixel) + RGB_BLUE(pixel);
-					}
-				}
-			}
-		}
-	}
-}
-
-
-/*-------------------------------------------------
-    video_finalize_burnin - finalize the burnin
-    bitmaps for all screens
--------------------------------------------------*/
-
-static void video_finalize_burnin(const device_config *screen)
-{
-	screen_state *state = get_safe_token(screen);
-	if (state->burnin != NULL)
-	{
-		astring *fname = astring_alloc();
-		rectangle scaledvis;
-		bitmap_t *finalmap;
-		UINT64 minval = ~(UINT64)0;
-		UINT64 maxval = 0;
-		file_error filerr;
-		mame_file *file;
-		int x, y;
-
-		/* compute the scaled visible region */
-		scaledvis.min_x = state->visarea.min_x * state->burnin->width / state->width;
-		scaledvis.max_x = state->visarea.max_x * state->burnin->width / state->width;
-		scaledvis.min_y = state->visarea.min_y * state->burnin->height / state->height;
-		scaledvis.max_y = state->visarea.max_y * state->burnin->height / state->height;
-
-		/* wrap a bitmap around the subregion we care about */
-		finalmap = bitmap_alloc(scaledvis.max_x + 1 - scaledvis.min_x,
-		                        scaledvis.max_y + 1 - scaledvis.min_y,
-		                        BITMAP_FORMAT_ARGB32);
-
-		/* find the maximum value */
-		for (y = 0; y < finalmap->height; y++)
-		{
-			UINT64 *src = BITMAP_ADDR64(state->burnin, y, 0);
-			for (x = 0; x < finalmap->width; x++)
-			{
-				minval = MIN(minval, src[x]);
-				maxval = MAX(maxval, src[x]);
-			}
-		}
-
-		/* now normalize and convert to RGB */
-		for (y = 0; y < finalmap->height; y++)
-		{
-			UINT64 *src = BITMAP_ADDR64(state->burnin, y, 0);
-			UINT32 *dst = BITMAP_ADDR32(finalmap, y, 0);
-			for (x = 0; x < finalmap->width; x++)
-			{
-				int brightness = (UINT64)(maxval - src[x]) * 255 / (maxval - minval);
-				dst[x] = MAKE_ARGB(0xff, brightness, brightness, brightness);
-			}
-		}
-
-		/* write the final PNG */
-
-		/* compute the name and create the file */
-		astring_printf(fname, "%s" PATH_SEPARATOR "burnin-%s.png", screen->machine->basename, screen->tag);
-		filerr = mame_fopen(SEARCHPATH_SCREENSHOT, astring_c(fname), OPEN_FLAG_WRITE | OPEN_FLAG_CREATE | OPEN_FLAG_CREATE_PATHS, &file);
-		if (filerr == FILERR_NONE)
-		{
-			png_info pnginfo = { 0 };
-			png_error pngerr;
-			char text[256];
-
-			/* add two text entries describing the image */
-			sprintf(text, APPNAME " %s", build_version);
-			png_add_text(&pnginfo, "Software", text);
-			sprintf(text, "%s %s", screen->machine->gamedrv->manufacturer, screen->machine->gamedrv->description);
-			png_add_text(&pnginfo, "System", text);
-
-			/* now do the actual work */
-			pngerr = png_write_bitmap(mame_core_file(file), &pnginfo, finalmap, 0, NULL);
-
-			/* free any data allocated */
-			png_free(&pnginfo);
-			mame_fclose(file);
-		}
-		astring_free(fname);
-		bitmap_free(finalmap);
 	}
 }
 
@@ -2558,21 +2117,3 @@ void video_assert_out_of_range_pixels(running_machine *machine, bitmap_t *bitmap
 	}
 #endif
 }
-
-
-
-/***************************************************************************
-    SOFTWARE RENDERING
-***************************************************************************/
-
-#define FUNC_PREFIX(x)		rgb888_##x
-#define PIXEL_TYPE			UINT32
-#define SRCSHIFT_R			0
-#define SRCSHIFT_G			0
-#define SRCSHIFT_B			0
-#define DSTSHIFT_R			16
-#define DSTSHIFT_G			8
-#define DSTSHIFT_B			0
-#define BILINEAR_FILTER		1
-
-#include "rendersw.c"
