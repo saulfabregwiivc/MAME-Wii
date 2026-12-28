@@ -97,6 +97,37 @@ void wii_init_input(running_machine *machine)
 	}
 }
 
+// set once the calibration of a connected Classic Controller has been logged
+static int classic_seen[4];
+
+// Convert a raw Classic Controller stick position to -65536..65536. The calibration
+// sent by the controller is used only if it makes sense: bad values (which old libogc
+// versions don't filter out) give inverted, dead or drifting directions.
+static int classic_axis(int pos, int min, int center, int max, int nominal_center, int nominal_range)
+{
+	const int full = 128 * 512;
+	const int dead = full * 12 / 100;
+	int range, value;
+
+	if (center < nominal_center * 3 / 4 || center > nominal_center * 5 / 4 ||
+			center - min < nominal_range * 3 / 4 || max - center < nominal_range * 3 / 4)
+	{
+		center = nominal_center;
+		range = nominal_range;
+	}
+	else
+		range = (pos < center) ? center - min : max - center;
+
+	value = (pos - center) * full / range;
+	if (value > full) value = full;
+	if (value < -full) value = -full;
+
+	// dead zone, rescaled so the movement still starts from zero
+	if (value > dead) return (int)((long long)(value - dead) * full / (full - dead));
+	if (value < -dead) return (int)((long long)(value + dead) * full / (full - dead));
+	return 0;
+}
+
 void wii_poll_input()
 {
 	int i;
@@ -144,13 +175,38 @@ void wii_poll_input()
 		wiimote_hats[i][2] = ((buttons & (WPAD_BUTTON_UP    | WPAD_CLASSIC_BUTTON_LEFT))  != 0) ? 0x80 : 0;
 		wiimote_hats[i][3] = ((buttons & (WPAD_BUTTON_DOWN  | WPAD_CLASSIC_BUTTON_RIGHT)) != 0) ? 0x80 : 0;
 
-		// convert angle/magnitude to x/y
-		wiimote_axis[i][0] = wd->exp.classic.ljs.mag * sin((M_PI * wd->exp.classic.ljs.ang) / 180.0f) * 128.0f * 512;
-		wiimote_axis[i][1] = wd->exp.classic.ljs.mag * cos((M_PI * wd->exp.classic.ljs.ang) / 180.0f) * 128.0f * -512;
-		wiimote_axis[i][2] = wd->exp.classic.rjs.mag * sin((M_PI * wd->exp.classic.rjs.ang) / 180.0f) * 128.0f * 512;
-		wiimote_axis[i][3] = wd->exp.classic.rjs.mag * cos((M_PI * wd->exp.classic.rjs.ang) / 180.0f) * 128.0f * -512;
-		wiimote_axis[i][4] = wd->exp.classic.l_shoulder * 128.0f * 512;
-		wiimote_axis[i][5] = wd->exp.classic.r_shoulder * 128.0f * 512;
+		// only read these when a Classic Controller is really plugged in: with anything
+		// else this memory holds data of another extension, or nothing
+		if (wd->exp.type == WPAD_EXP_CLASSIC)
+		{
+			const struct classic_ctrl_t *cc = &wd->exp.classic;
+			const struct joystick_t *l = &cc->ljs;
+			const struct joystick_t *r = &cc->rjs;
+			// nominal stick centre and travel: left 6 bits, right 5 bits, Wii U Pro (type 2) 8 bits
+			int pro = (cc->type == 2);
+			int lc = pro ? 128 : 32, lr = pro ? 72 : 26;
+			int rc = pro ? 128 : 16, rr = pro ? 72 : 13;
+
+			wiimote_axis[i][0] =  classic_axis(l->pos.x, l->min.x, l->center.x, l->max.x, lc, lr);
+			wiimote_axis[i][1] = -classic_axis(l->pos.y, l->min.y, l->center.y, l->max.y, lc, lr);
+			wiimote_axis[i][2] =  classic_axis(r->pos.x, r->min.x, r->center.x, r->max.x, rc, rr);
+			wiimote_axis[i][3] = -classic_axis(r->pos.y, r->min.y, r->center.y, r->max.y, rc, rr);
+			wiimote_axis[i][4] = cc->l_shoulder * 128.0f * 512;
+			wiimote_axis[i][5] = cc->r_shoulder * 128.0f * 512;
+
+			if (!classic_seen[i])
+				mame_printf_info("[input] classic controller %d (type %d): left x %d/%d/%d y %d/%d/%d, right x %d/%d/%d y %d/%d/%d (min/center/max)\n",
+						i + 1, cc->type,
+						l->min.x, l->center.x, l->max.x, l->min.y, l->center.y, l->max.y,
+						r->min.x, r->center.x, r->max.x, r->min.y, r->center.y, r->max.y);
+			classic_seen[i] = 1;
+		}
+		else
+		{
+			for (j = 0; j < 6; j++)
+				wiimote_axis[i][j] = 0;
+			classic_seen[i] = 0;
+		}
 
 		if (wd->ir.valid)
 		{
