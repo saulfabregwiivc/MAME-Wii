@@ -51,8 +51,8 @@ CPU_ALIAS = {
 }
 
 # Macros del core de MAME que indican tipos de CPU y de sonido.
-RE_CPU_ADD = re.compile(r'\bMDRV_CPU_ADD\s*\(\s*(?:"[^"]*"\s*,\s*)?([A-Za-z0-9_]+)')
-RE_SOUND_ADD = re.compile(r'\bMDRV_SOUND_ADD\s*\(\s*(?:"[^"]*"\s*,\s*)?([A-Za-z0-9_]+)')
+RE_CPU_ADD = re.compile(r'\bMDRV_CPU_(?:ADD|REPLACE)\s*\(\s*(?:"[^"]*"\s*,\s*)?([A-Za-z0-9_]+)')
+RE_SOUND_ADD = re.compile(r'\bMDRV_SOUND_(?:ADD|REPLACE)\s*\(\s*(?:"[^"]*"\s*,\s*)?([A-Za-z0-9_]+)')
 RE_GAME = re.compile(r'^\s*GAME[A-Z]*\s*\(\s*\w+\s*,\s*(\w+)\s*,', re.MULTILINE)
 RE_INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.MULTILINE)
 RE_DEFINED = re.compile(r'defined\s+in\s+((?:\w+/)?\w+\.c)')
@@ -72,6 +72,54 @@ def load_known_cores(root):
             for name, kind in RE_FILTER.findall(f.read()):
                 (cpus if kind == "CPUS" else sounds).add(name)
     return cpus, sounds
+
+
+def derive_aliases(root, mak_rel, header_glob_dir, obj_var, var_name, prefix, macro):
+    """
+    Deduce {chip: core} a partir del propio emulador: cada cabecera define
+    sus chips (#define CPU_X / SOUND_X ...) y el .mak dice qué core compila
+    el .o que acompaña a esa cabecera. P. ej. MB8884 -> MCS48,
+    N2A03 -> M6502, M58817 -> TMS5110.
+    """
+    mak = os.path.join(root, mak_rel)
+    if not os.path.exists(mak):
+        return {}
+    by_obj, by_dir = {}, {}          # "dir/archivo" -> core, "dir" -> core
+    block = re.compile(r'^ifneq \(\$\(filter ([A-Z0-9_]+),\$\(%s\)\),\)(.*?)^endif'
+                       % var_name, re.MULTILINE | re.DOTALL)
+    with open(mak, encoding="latin-1") as f:
+        text = f.read().replace("\r\n", "\n")
+    for core, body in block.findall(text):
+        for obj in re.findall(r'\$\(%s\)/([\w/]+)\.o' % obj_var, body):
+            by_obj.setdefault(obj, core)
+            if "/" in obj:
+                by_dir.setdefault(obj.split("/")[0], core)
+
+    aliases = {}
+    define = re.compile(r'^\s*#\s*define\s+%s_([A-Z0-9_]+)\s+%s' % (prefix, macro), re.MULTILINE)
+    base = os.path.join(root, header_glob_dir)
+    for folder, _, files in os.walk(base):
+        for fn in sorted(files):
+            if not fn.endswith(".h"):
+                continue
+            rel = os.path.relpath(os.path.join(folder, fn), base).replace(os.sep, "/")[:-2]
+            core = by_obj.get(rel) or by_dir.get(rel.split("/")[0] if "/" in rel else "")
+            if core is None:
+                continue
+            with open(os.path.join(folder, fn), encoding="latin-1") as f:
+                for chip in define.findall(f.read()):
+                    aliases[chip] = core
+    return aliases
+
+
+CPU_DERIVED, SOUND_DERIVED = {}, {}
+
+
+def load_derived_aliases(root):
+    CPU_DERIVED.update(derive_aliases(root, "src/emu/cpu/cpu.mak", "src/emu/cpu",
+                                      "CPUOBJ", "CPUS", "CPU", "CPU_GET_INFO_NAME"))
+    SOUND_DERIVED.update(derive_aliases(root, "src/emu/sound/sound.mak", "src/emu/sound",
+                                        "SOUNDOBJ", "SOUNDS", "SOUND", "DEVICE_GET_INFO_NAME"))
 
 
 class Driver:
@@ -254,10 +302,14 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
         for t in RE_CPU_ADD.findall(text):
             t = CPU_ALIAS.get(t, t)
             if t not in known_cpus:
+                t = CPU_DERIVED.get(t, t)
+            if t not in known_cpus:
                 d.warnings.append("CPU '%s' no reconocida en cpu.mak (revisar %s)" % (t, rel))
             elif t not in d.cpus:
                 d.cpus.append(t)
         for t in RE_SOUND_ADD.findall(text):
+            if t not in known_sounds:
+                t = SOUND_DERIVED.get(t, t)
             if t not in known_sounds:
                 d.warnings.append("Sonido '%s' no reconocido en sound.mak (revisar %s)" % (t, rel))
             elif t not in d.sounds:
@@ -482,6 +534,7 @@ def main():
         sys.exit("ERROR: no encuentro src/mame en %s (usa --root)" % root)
 
     known_cpus, known_sounds = load_known_cores(root)
+    load_derived_aliases(root)
     groups = load_mame_mak_groups(root)
     mame = mame_dir(root)
 
