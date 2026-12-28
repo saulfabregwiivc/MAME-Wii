@@ -564,9 +564,10 @@ int mame_execute(core_options *options)
 		}
 		exit_pending = mame->exit_pending;
 
-		/* a game chosen from the game select menu failed to start (typically not */
-		/* enough memory on the Wii): don't quit the whole program, go back to the menu */
-		if (error != MAMERR_NONE && !exit_pending && started_empty && driver != &GAME_NAME(empty))
+		/* a game failed to start, typically because there is not enough memory on the Wii. */
+		/* Retry it with virtual memory, however it was started (menu or arguments). If that */
+		/* is not possible, go back to the game select menu if we came from it, else quit. */
+		if (error != MAMERR_NONE && !exit_pending && driver != &GAME_NAME(empty))
 		{
 #ifdef WII_VM
 			if (wii_mem_failed() && driver != vm_retry_driver)
@@ -582,6 +583,7 @@ int mame_execute(core_options *options)
 			}
 			else
 #endif
+			if (started_empty)
 			{
 #ifdef WII_VM
 				vm_retry_driver = NULL;
