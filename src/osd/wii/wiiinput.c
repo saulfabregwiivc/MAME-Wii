@@ -12,6 +12,8 @@
 #include "wiimisc.h"
 #include <wiiuse/wpad.h>
 #include <ogc/pad.h>
+#include "ui.h"
+#include "uimenu.h"
 
 static int gamecube_buttons[4][8];
 static int gamecube_hats[4][4];
@@ -128,6 +130,24 @@ static int wii_stick_axis(int pos, int min, int center, int max, int nominal_cen
 	return 0;
 }
 
+// with a Nunchuk, A and B take the place of 2 and 1 in the menus. Each press keeps the
+// meaning it had when it started, so that the button which opened or closed a menu
+// doesn't turn into another one while it is still held.
+enum { PRESS_NONE, PRESS_NORMAL, PRESS_MENU };
+static UINT8 a_press[4], b_press[4];
+
+static UINT32 wii_menu_button(UINT32 buttons, UINT32 from, UINT32 to, UINT8 *press, int in_menu)
+{
+	if (!(buttons & from))
+		*press = PRESS_NONE;
+	else if (*press == PRESS_NONE)
+		*press = in_menu ? PRESS_MENU : PRESS_NORMAL;
+
+	if (*press == PRESS_MENU)
+		buttons = (buttons & ~from) | to;
+	return buttons;
+}
+
 void wii_poll_input()
 {
 	int i;
@@ -173,6 +193,16 @@ void wii_poll_input()
 		// (Nunchuk Z and C are the same bits as Classic Controller Up and Left)
 		if (wd->exp.type != WPAD_EXP_CLASSIC)
 			buttons &= 0xffff;
+
+		{
+			// not while assigning a control: there the buttons must be what they are
+			int in_menu = nunchuk && ui_is_menu_active() && !ui_menu_is_polling_input();
+
+			if (in_menu)
+				buttons &= ~(WPAD_BUTTON_1 | WPAD_BUTTON_2);
+			buttons = wii_menu_button(buttons, WPAD_BUTTON_A, WPAD_BUTTON_2, &a_press[i], in_menu);
+			buttons = wii_menu_button(buttons, WPAD_BUTTON_B, WPAD_BUTTON_1, &b_press[i], in_menu);
+		}
 
 		for (j = 0; j < 15; j++)
 			wiimote_buttons[i][j] = ((buttons & buttonmap[j]) != 0) ? 0x80 : 0;

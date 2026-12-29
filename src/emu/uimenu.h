@@ -140,6 +140,9 @@ void ui_menu_stack_pop(running_machine *machine);
 
 /* ----- UI system interaction ----- */
 
+/* TRUE while a menu is waiting for a control to be assigned */
+int ui_menu_is_polling_input(void);
+
 /* master handler */
 UINT32 ui_menu_ui_handler(running_machine *machine, UINT32 state);
 

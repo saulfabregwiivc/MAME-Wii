@@ -257,6 +257,9 @@ static void ui_menu_handle_keys(ui_menu *menu, UINT32 flags);
 static void ui_menu_validate_selection(ui_menu *menu, int scandir);
 static void ui_menu_clear_free_list(running_machine *machine);
 
+/* set while a menu is waiting for the new assignment of a control */
+static int polling_input;
+
 /* menu handlers */
 static void menu_main(running_machine *machine, ui_menu *menu, void *parameter, void *state);
 static void menu_main_populate(running_machine *machine, ui_menu *menu, void *state);
@@ -1358,6 +1361,17 @@ void ui_menu_stack_pop(running_machine *machine)
 ***************************************************************************/
 
 /*-------------------------------------------------
+    ui_menu_is_polling_input - return TRUE while a
+    menu is waiting for a control to be assigned
+-------------------------------------------------*/
+
+int ui_menu_is_polling_input(void)
+{
+	return polling_input;
+}
+
+
+/*-------------------------------------------------
     ui_menu_ui_handler - displays the current menu
     and calls the menu handler
 -------------------------------------------------*/
@@ -1372,6 +1386,7 @@ UINT32 ui_menu_ui_handler(running_machine *machine, UINT32 state)
 	if (menu_stack != NULL)
 	{
 		ui_menu *menu = menu_stack;
+		polling_input = FALSE;	/* the input menu sets it again while polling */
 		(*menu->handler)(machine, menu, menu->parameter, menu->state);
 	}
 
@@ -1875,6 +1890,8 @@ static void menu_input_common(running_machine *machine, ui_menu *menu, void *par
 			menustate->pollingref = menustate->pollingitem->ref;
 		ui_menu_reset(menu, UI_MENU_RESET_REMEMBER_POSITION);
 	}
+
+	polling_input = (menustate->pollingitem != NULL);
 }
 
 
