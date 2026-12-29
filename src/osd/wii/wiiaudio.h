@@ -7,8 +7,12 @@
 //
 //============================================================
 
+#ifndef _WIIAUDIO_H_
+#define _WIIAUDIO_H_
 #include "mame.h"
 
-void wii_init_audio(running_machine *machine);
-void wii_setup_audio();
-void wii_shutdown_audio();
+extern void wii_init_audio(running_machine *machine);
+extern void wii_setup_audio(void);
+extern void wii_shutdown_audio(void);
+extern void wii_audio_cleanup(running_machine *machine);
+#endif

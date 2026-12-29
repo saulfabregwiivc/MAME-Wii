@@ -65,8 +65,7 @@ OSDCOREOBJS = \
 	$(WIIOBJ)/wiitime.o \
 	$(WIIOBJ)/wiivideo.o \
 	$(WIIOBJ)/wiiwork.o \
-
-
+	$(WIIOBJ)/run_dol.o \
 
 #-------------------------------------------------
 # OSD mini library
