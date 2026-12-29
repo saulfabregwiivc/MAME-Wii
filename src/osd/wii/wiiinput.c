@@ -64,7 +64,7 @@ void wii_init_input(running_machine *machine)
 
 	for (i = 0; i < 4; i++)
 	{
-		static const char* const buttons[17] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller LR", "Classic Controller R", "Classic Controller ZR", "Nunchuk C", "Nunchuk Z" };
+		static const char* const buttons[17] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR", "Nunchuk C", "Nunchuk Z" };
 		char name[10];
 		int j;
 		input_device *devinfo;
