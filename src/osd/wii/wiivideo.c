@@ -568,15 +568,27 @@ static void *wii_video_thread()
 			{
 				case RENDER_PRIMITIVE_LINE:
 					GX_LoadTexObj(&blankTex, GX_TEXMAP0);
-					GX_SetLineWidth((u8)(prim->width * 16.0f), GX_TO_ZERO);
-					GX_Begin(GX_LINES, GX_VTXFMT0, 2);
-						GX_Position2f32(prim->bounds.x0+hofs, prim->bounds.y0+vofs);
-						GX_Color4u8(r, g, b, a);
-						GX_TexCoord2f32(0, 0);
-						GX_Position2f32(prim->bounds.x1+hofs, prim->bounds.y1+vofs);
-						GX_Color4u8(r, g, b, a);
-						GX_TexCoord2f32(0, 0);
-					GX_End();
+					if((prim->bounds.x0 == prim->bounds.x1) &&
+					   (prim->bounds.y0 == prim->bounds.y1)) {
+						GX_SetPointSize((u8)(prim->width * 16.0f), GX_TO_ZERO);
+						GX_Begin(GX_POINTS, GX_VTXFMT0, 1);
+							GX_Position2f32(prim->bounds.x0+hofs, prim->bounds.y0+vofs);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+						GX_End();
+					}
+					else {
+						GX_SetLineWidth((u8)(prim->width * 16.0f), GX_TO_ZERO);
+						GX_Begin(GX_LINES, GX_VTXFMT0, 2);
+							GX_Position2f32(prim->bounds.x0+hofs, prim->bounds.y0+vofs);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+							GX_Position2f32(prim->bounds.x1+hofs, prim->bounds.y1+vofs);
+							GX_Color4u8(r, g, b, a);
+							GX_TexCoord2f32(0, 0);
+						GX_End();
+					}
+
 					break;
 				case RENDER_PRIMITIVE_QUAD:
 					if (prim->texture.base != NULL)
