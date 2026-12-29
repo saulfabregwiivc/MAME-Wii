@@ -42,7 +42,6 @@ const options_entry mame_core_options[] =
 	{ "ctrlrpath;ctrlr_directory",   "ctrlr",     0,                 "path to controller definitions" },
 	{ "inipath",                     ".;ini",     0,                 "path to ini files" },
 	{ "fontpath",                    ".",         0,                 "path to font files" },
-	{ "cheatpath",                   "cheat",     0,                 "path to cheat files" },
 	{ "crosshairpath",               "crosshair", 0,                 "path to crosshair files" },
 
 	/* output directory options */
@@ -50,23 +49,15 @@ const options_entry mame_core_options[] =
 	{ "cfg_directory",               "cfg",       0,                 "directory to save configurations" },
 	{ "nvram_directory",             "nvram",     0,                 "directory to save nvram contents" },
 	{ "memcard_directory",           "memcard",   0,                 "directory to save memory card contents" },
-	{ "input_directory",             "inp",       0,                 "directory to save input device logs" },
 	{ "state_directory",             "sta",       0,                 "directory to save states" },
-	{ "snapshot_directory",          "snap",      0,                 "directory to save screenshots" },
 	{ "diff_directory",              "diff",      0,                 "directory to save hard drive image difference files" },
 	{ "comment_directory",           "comments",  0,                 "directory to save debugger comments" },
 
-	/* state/playback options */
-	{ NULL,                          NULL,        OPTION_HEADER,     "CORE STATE/PLAYBACK OPTIONS" },
+	/* state options */
+	{ NULL,                          NULL,        OPTION_HEADER,     "CORE STATE OPTIONS" },
 	{ "state",                       NULL,        0,                 "saved state to load" },
 	{ "autosave",                    "0",         OPTION_BOOLEAN,    "enable automatic restore at startup, and automatic save at exit time" },
-	{ "playback;pb",                 NULL,        0,                 "playback an input file" },
-	{ "record;rec",                  NULL,        0,                 "record an input file" },
 	{ "wavwrite",                    NULL,        0,                 "optional filename to write a WAV file of the current session" },
-	{ "snapname",                    "%g/%i",     0,                 "override of the default snapshot/movie naming; %g == gamename, %i == index" },
-	{ "snapsize",                    "auto",      0,                 "specify snapshot/movie resolution (<width>x<height>) or 'auto' to use minimal size " },
-	{ "snapview",                    "internal",  0,                 "specify snapshot/movie view or 'internal' to use internal pixel-aspect views" },
-	{ "burnin",                      "0",         OPTION_BOOLEAN,    "create burn-in snapshots for each screen" },
 
 	/* performance options */
 	{ NULL,                          NULL,        OPTION_HEADER,     "CORE PERFORMANCE OPTIONS" },
@@ -152,7 +143,6 @@ const options_entry mame_core_options[] =
 	/* misc options */
 	{ NULL,                          NULL,        OPTION_HEADER,     "CORE MISC OPTIONS" },
 	{ "bios",                        NULL,        0,                 "select the system BIOS to use" },
-	{ "cheat;c",                     "0",         OPTION_BOOLEAN,    "enable cheat subsystem" },
 	{ "skip_gameinfo",               "0",         OPTION_BOOLEAN,    "skip displaying the information screen at startup" },
 
 	{ NULL }

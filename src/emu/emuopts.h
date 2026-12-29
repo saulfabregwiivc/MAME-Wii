@@ -51,29 +51,20 @@
 #define OPTION_CTRLRPATH			"ctrlrpath"
 #define OPTION_INIPATH				"inipath"
 #define OPTION_FONTPATH				"fontpath"
-#define OPTION_CHEATPATH			"cheatpath"
 #define OPTION_CROSSHAIRPATH		"crosshairpath"
 
 /* core directory options */
 #define OPTION_CFG_DIRECTORY		"cfg_directory"
 #define OPTION_NVRAM_DIRECTORY		"nvram_directory"
 #define OPTION_MEMCARD_DIRECTORY	"memcard_directory"
-#define OPTION_INPUT_DIRECTORY		"input_directory"
 #define OPTION_STATE_DIRECTORY		"state_directory"
-#define OPTION_SNAPSHOT_DIRECTORY	"snapshot_directory"
 #define OPTION_DIFF_DIRECTORY		"diff_directory"
 #define OPTION_COMMENT_DIRECTORY	"comment_directory"
 
 /* core state/playback options */
 #define OPTION_STATE				"state"
 #define OPTION_AUTOSAVE				"autosave"
-#define OPTION_PLAYBACK				"playback"
-#define OPTION_RECORD				"record"
 #define OPTION_WAVWRITE				"wavwrite"
-#define OPTION_SNAPNAME				"snapname"
-#define OPTION_SNAPSIZE				"snapsize"
-#define OPTION_SNAPVIEW				"snapview"
-#define OPTION_BURNIN				"burnin"
 
 /* core performance options */
 #define OPTION_AUTOFRAMESKIP		"autoframeskip"
@@ -147,7 +138,6 @@
 
 /* core misc options */
 #define OPTION_BIOS					"bios"
-#define OPTION_CHEAT				"cheat"
 #define OPTION_SKIP_GAMEINFO		"skip_gameinfo"
 
 

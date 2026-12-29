@@ -250,13 +250,6 @@ int video_get_fastforward(void);
 void video_set_fastforward(int fastforward);
 
 
-/* ----- snapshots ----- */
-
-/* save a snapshot of a given screen */
-void video_screen_save_snapshot(running_machine *machine, const device_config *screen, mame_file *fp);
-
-/* save a snapshot of all the active screens */
-void video_save_active_screen_snapshots(running_machine *machine);
 
 
 

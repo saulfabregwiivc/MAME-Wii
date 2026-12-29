@@ -38,7 +38,6 @@ OBJDIRS += \
 EMUOBJS = \
 	$(EMUOBJ)/attotime.o \
 	$(EMUOBJ)/audit.o \
-	$(EMUOBJ)/cheat.o \
 	$(EMUOBJ)/clifront.o \
 	$(EMUOBJ)/config.o \
 	$(EMUOBJ)/cpuexec.o \
@@ -247,4 +246,3 @@ $(EMUOBJ)/rendlay.o:	$(EMULAYOUT)/dualhovu.lh \
 						$(EMULAYOUT)/hoffff20.lh \
 						$(EMULAYOUT)/voffff20.lh \
 
-$(EMUOBJ)/video.o:		$(EMULAYOUT)/snap.lh

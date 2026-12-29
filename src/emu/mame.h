@@ -137,7 +137,6 @@ typedef struct _sound_private sound_private;
 typedef struct _input_private input_private;
 typedef struct _input_port_private input_port_private;
 typedef struct _ui_input_private ui_input_private;
-typedef struct _cheat_private cheat_private;
 typedef struct _debugcpu_private debugcpu_private;
 typedef struct _debugvw_private debugvw_private;
 
@@ -189,7 +188,6 @@ struct _running_machine
 	input_private *			input_data;			/* internal data from input.c */
 	input_port_private *	input_port_data;	/* internal data from inptport.c */
 	ui_input_private *		ui_input_data;		/* internal data from uiinput.c */
-	cheat_private *			cheat_data;			/* internal data from cheat.c */
 	debugcpu_private *		debugcpu_data;		/* internal data from debugcpu.c */
 	debugvw_private *		debugvw_data;		/* internal data from debugvw.c */
 #ifdef MESS
