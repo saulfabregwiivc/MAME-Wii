@@ -64,6 +64,7 @@
 /* core state/playback options */
 #define OPTION_STATE				"state"
 #define OPTION_AUTOSAVE				"autosave"
+#define OPTION_WAVWRITE				"wavwrite"
 
 /* core performance options */
 #define OPTION_AUTOFRAMESKIP		"autoframeskip"

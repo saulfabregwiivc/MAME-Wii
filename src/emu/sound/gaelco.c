@@ -37,12 +37,14 @@ Registers per channel:
 #include "cpuintrf.h"
 #include "streams.h"
 #include "gaelco.h"
+#include "wavwrite.h"
 
 #define VERBOSE_SOUND 0
 #define VERBOSE_READ_WRITES 0
 #define LOG_SOUND(x) do { if (VERBOSE_SOUND) logerror x; } while (0)
 #define LOG_READ_WRITES(x) do { if (VERBOSE_READ_WRITES) logerror x; } while (0)
 
+#define LOG_WAVE  0
 //#define ALT_MIX
 
 #define GAELCO_NUM_CHANNELS 	0x07
@@ -75,6 +77,7 @@ struct _gaelco_sound_state
 	INT16 volume_table[VOLUME_LEVELS][256];
 };
 
+static wav_file *	wavraw;					/* raw waveform */
 
 INLINE gaelco_sound_state *get_safe_token(const device_config *device)
 {
@@ -186,6 +189,9 @@ static STREAM_UPDATE( gaelco_update )
 		outputs[0][j] = output_l;
 		outputs[1][j] = output_r;
 	}
+
+	if (wavraw)
+		wav_add_data_32lr(wavraw, outputs[0], outputs[1], samples, 0);
 }
 
 /*============================================================================
@@ -271,7 +277,20 @@ static DEVICE_START( gaelco )
 			info->volume_table[vol][(j ^ 0x80) & 0xff] = (vol*j*256)/(VOLUME_LEVELS - 1);
 		}
 	}
+
+	if (LOG_WAVE)
+		wavraw = wav_open("gae1_snd.wav", 8000, 2);
 }
+
+
+static DEVICE_STOP( gaelco )
+{
+	if (wavraw)
+		wav_close(wavraw);
+	wavraw = NULL;
+}
+
+
 
 
 /**************************************************************************
@@ -287,6 +306,7 @@ DEVICE_GET_INFO( gaelco_gae1 )
 
 		/* --- the following bits of info are returned as pointers to data or functions --- */
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( gaelco );		break;
+		case DEVINFO_FCT_STOP:							info->stop = DEVICE_STOP_NAME( gaelco );				break;
 		case DEVINFO_FCT_RESET:							/* nothing */										break;
 
 		/* --- the following bits of info are returned as NULL-terminated strings --- */
@@ -313,6 +333,7 @@ DEVICE_GET_INFO( gaelco_cg1v )
 
 		/* --- the following bits of info are returned as pointers to data or functions --- */
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( gaelco );		break;
+		case DEVINFO_FCT_STOP:							info->stop = DEVICE_STOP_NAME( gaelco );				break;
 		case DEVINFO_FCT_RESET:							/* nothing */										break;
 
 		/* --- the following bits of info are returned as NULL-terminated strings --- */
