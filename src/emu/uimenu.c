@@ -22,6 +22,9 @@
 #endif /* MESS */
 
 #include <ctype.h>
+#ifdef GEKKO
+int wii_menu_back_held(void);
+#endif
 
 
 
@@ -255,6 +258,9 @@ static void ui_menu_handle_events(ui_menu *menu);
 static void ui_menu_handle_keys(ui_menu *menu, UINT32 flags);
 static void ui_menu_validate_selection(ui_menu *menu, int scandir);
 static void ui_menu_clear_free_list(running_machine *machine);
+
+/* set while a menu is waiting for the new assignment of a control */
+static int polling_input;
 
 /* menu handlers */
 static void menu_main(running_machine *machine, ui_menu *menu, void *parameter, void *state);
@@ -1186,6 +1192,23 @@ static void ui_menu_handle_keys(ui_menu *menu, UINT32 flags)
 	/* hitting cancel also pops the stack */
 	if (exclusive_input_pressed(menu, IPT_UI_CANCEL, 0))
 	{
+#ifdef GEKKO
+		/* Wii: on the game list with no game open, popping would quit the emulator, */
+		/* so the "back" button must not do it. The event is still reported, so that */
+		/* it can dismiss the missing ROMs message */
+		if (wii_menu_back_held() && menu->handler == menu_select_game &&
+				menu->parent != NULL && menu->parent->handler == menu_quit_game && menu->parent->parent == NULL)
+		{
+			select_game_state *menustate = (select_game_state *)menu->state;
+
+			/* with search text typed, popping only clears it, as before */
+			if (menustate->error || menustate->search[0] == 0)
+			{
+				menu->event.iptkey = IPT_UI_CANCEL;
+				return;
+			}
+		}
+#endif
 		ui_menu_stack_pop(menu->machine);
 		return;
 	}
@@ -1351,6 +1374,17 @@ void ui_menu_stack_pop(running_machine *machine)
 ***************************************************************************/
 
 /*-------------------------------------------------
+    ui_menu_is_polling_input - return TRUE while a
+    menu is waiting for a control to be assigned
+-------------------------------------------------*/
+
+int ui_menu_is_polling_input(void)
+{
+	return polling_input;
+}
+
+
+/*-------------------------------------------------
     ui_menu_ui_handler - displays the current menu
     and calls the menu handler
 -------------------------------------------------*/
@@ -1365,6 +1399,7 @@ UINT32 ui_menu_ui_handler(running_machine *machine, UINT32 state)
 	if (menu_stack != NULL)
 	{
 		ui_menu *menu = menu_stack;
+		polling_input = FALSE;	/* the input menu sets it again while polling */
 		(*menu->handler)(machine, menu, menu->parameter, menu->state);
 	}
 
@@ -1864,6 +1899,8 @@ static void menu_input_common(running_machine *machine, ui_menu *menu, void *par
 			menustate->pollingref = menustate->pollingitem->ref;
 		ui_menu_reset(menu, UI_MENU_RESET_REMEMBER_POSITION);
 	}
+
+	polling_input = (menustate->pollingitem != NULL);
 }
 
 
