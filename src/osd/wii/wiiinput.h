@@ -15,4 +15,7 @@
 void wii_init_input(running_machine *machine);
 void wii_poll_input();
 
+/* TRUE while the "back" button of the menus is held (see wiiinput.c) */
+int wii_menu_back_held(void);
+
 #endif

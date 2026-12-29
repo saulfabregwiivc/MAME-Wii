@@ -14,6 +14,9 @@
 #include "inptport.h"
 #include "profiler.h"
 #include "render.h"
+#ifdef GEKKO
+int wii_menu_back_held(void);
+#endif
 
 
 /***************************************************************************
@@ -105,6 +108,13 @@ static void ui_input_frame_update(running_machine *machine)
 	for (code = __ipt_ui_start; code <= __ipt_ui_end; code++)
 	{
 		int pressed = input_seq_pressed(machine, input_type_seq(machine, code, 0, SEQ_TYPE_STANDARD));
+
+#ifdef GEKKO
+		/* Wii: a button to go back in the menus, whatever the configured controls are. */
+		/* It is merged here so that a press never goes back twice */
+		if (code == IPT_UI_CANCEL && wii_menu_back_held())
+			pressed = TRUE;
+#endif
 		if (!pressed || uidata->seqpressed[code] != SEQ_PRESSED_RESET)
 			uidata->seqpressed[code] = pressed;
 	}

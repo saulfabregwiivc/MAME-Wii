@@ -148,6 +148,30 @@ static UINT32 wii_menu_button(UINT32 buttons, UINT32 from, UINT32 to, UINT8 *pre
 	return buttons;
 }
 
+// The "back" button of the menus, one state per GameCube controller and per Wii Remote.
+// Only presses that start inside a menu count, so a button held during the game or
+// while assigning a control doesn't close anything.
+static UINT8 gamecube_back[4], wiimote_back[4];
+
+static void wii_update_back(int held, UINT8 *press, int in_menu)
+{
+	if (!held)
+		*press = PRESS_NONE;
+	else if (*press == PRESS_NONE)
+		*press = in_menu ? PRESS_MENU : PRESS_NORMAL;
+}
+
+int wii_menu_back_held(void)
+{
+	int i;
+
+	if (ui_is_menu_active() && !ui_menu_is_polling_input())
+		for (i = 0; i < 4; i++)
+			if (gamecube_back[i] == PRESS_MENU || wiimote_back[i] == PRESS_MENU)
+				return TRUE;
+	return FALSE;
+}
+
 void wii_poll_input()
 {
 	int i;
@@ -160,6 +184,9 @@ void wii_poll_input()
 		int j;
 
 		UINT16 buttons = PAD_ButtonsHeld(i);
+
+		wii_update_back(buttons & PAD_BUTTON_B, &gamecube_back[i],
+				ui_is_menu_active() && !ui_menu_is_polling_input());
 
 		for (j = 0; j < 8; j++)
 			gamecube_buttons[i][j] = ((buttons & buttonmap[j]) != 0) ? 0x80 : 0;
@@ -193,6 +220,15 @@ void wii_poll_input()
 		// (Nunchuk Z and C are the same bits as Classic Controller Up and Left)
 		if (wd->exp.type != WPAD_EXP_CLASSIC)
 			buttons &= 0xffff;
+
+		{
+			// back: B on the Classic Controller, B on the Remote with a Nunchuk, else 1
+			UINT32 back = (wd->exp.type == WPAD_EXP_CLASSIC) ? WPAD_CLASSIC_BUTTON_B :
+					nunchuk ? WPAD_BUTTON_B : WPAD_BUTTON_1;
+
+			wii_update_back((wd->btns_h & back) != 0, &wiimote_back[i],
+					ui_is_menu_active() && !ui_menu_is_polling_input());
+		}
 
 		{
 			// not while assigning a control: there the buttons must be what they are
