@@ -12,7 +12,7 @@ Various changes has been made to the original MAME Wii 1.0:
 * MAME Wii now uses both the Wii's **MEM1** and **MEM2** RAM memories.
 * Implemented an **experimental** (but functional) **VM (virtual memory) pagefile system** configurable to use in **NAND** (default), **SD card**, or **USB drive** (untested).
 * Patched/fixed various DSI crashes causes, including these caused by not found folders or even troubles trying to write the NVRAM files.
-* Fixes to get to compile with **devkitPPC r26**.
+* Fixes to get to compile with **devkitPPC r26** and **libOGC 1.8.15-1**.
 * **Newer Wiimotes** (Wii Remotes with Wii MotionPlus inside) support.
 * Increased maximum ROM limit number from 150 to **10000**.
 * **IOS58 reload** to take advantage of **USB 2.0** speeds.
