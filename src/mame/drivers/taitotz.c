@@ -67,6 +67,7 @@ IC7 Panasonic MN1020819DA E68-01
 20.000 oscillator near IC7
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/powerpc/ppc.h"
@@ -142,5 +143,7 @@ ROM_START( landhigh )
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "landhigh", 0, SHA1(7cea4ea5c3899e6ac774a4eb12821f44541d9c9c) )
 ROM_END
+#endif
 
-GAME( 1999, landhigh, 0, taitotz, taitotz, 0, ROT0, "Taito", "Landing High Japan", GAME_NOT_WORKING | GAME_NO_SOUND )
+
+//GAME( 1999, landhigh, 0, taitotz, taitotz, 0, ROT0, "Taito", "Landing High Japan", GAME_NOT_WORKING | GAME_NO_SOUND )

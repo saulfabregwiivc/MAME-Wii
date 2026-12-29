@@ -69,29 +69,20 @@ VIDEO_START( oneshot )
 
 static void draw_crosshairs( running_machine *machine, bitmap_t *bitmap, const rectangle *cliprect )
 {
-    int xpos,ypos;
     /* get gun raw coordonates (player 1) */
     gun_x_p1 = (input_port_read(machine, "LIGHT0_X") & 0xff) * 320 / 256;
     gun_y_p1 = (input_port_read(machine, "LIGHT0_Y") & 0xff) * 240 / 256;
 
     /* compute the coordonates for drawing (from routine at 0x009ab0) */
-    xpos = gun_x_p1;
-    ypos = gun_y_p1;
-
-    gun_x_p1+=gun_x_shift;
-
+    gun_x_p1 += gun_x_shift;
     gun_y_p1 -= 0x0a;
     if (gun_y_p1 < 0)
         gun_y_p1=0;
-
 
     /* get gun raw coordonates (player 2) */
     gun_x_p2 = (input_port_read(machine, "LIGHT1_X") & 0xff) * 320 / 256;
     gun_y_p2 = (input_port_read(machine, "LIGHT1_Y") & 0xff) * 240 / 256;
     /* compute the coordonates for drawing (from routine at 0x009b6e) */
-    xpos = gun_x_p2;
-    ypos = gun_y_p2;
-
     gun_x_p2 += gun_x_shift-0x0a;
     if (gun_x_p2 < 0)
         gun_x_p2=0;

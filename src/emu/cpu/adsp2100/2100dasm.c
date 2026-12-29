@@ -194,7 +194,7 @@ static int alumac(char *buffer, int dest, int op)
 	{
 		xop = mac_xop[(op >> 8) & 7];
 		yop = mac_yop[(op >> 11) & 3];
-		dst = mac_dst[dest];
+		dst = mac_dst[dest%2];
 	}
 	opstring = alumac_op[opindex][((op >> 11) & 3) == 3];
 	if (opstring[0] == '!')

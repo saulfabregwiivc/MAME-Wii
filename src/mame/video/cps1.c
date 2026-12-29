@@ -1395,7 +1395,7 @@ static const int cps1_scroll_size =0x4000;	/* scroll1, scroll2, scroll3 */
 static const int cps1_obj_size    =0x0800;
 static const int cps1_other_size  =0x0800;
 static const int cps1_palette_align=0x0400;	/* minimum alignment is a single palette page (512 colors). Verified on pcb. */
-static const int cps1_palette_size=cps1_palette_entries*32; /* Size of palette RAM */
+//static const int cps1_palette_size=cps1_palette_entries*32; /* Size of palette RAM */
 
 static UINT16 *cps1_scroll1;
 static UINT16 *cps1_scroll2;

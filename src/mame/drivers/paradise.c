@@ -82,12 +82,14 @@ static ADDRESS_MAP_START( paradise_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe100, 0xffff) AM_RAM	// RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( tgtball_map, ADDRESS_SPACE_PROGRAM, 8 )
 	STANDARD_MAP
 	AM_RANGE(0xd800, 0xd8ff) AM_RAM	// RAM
 	AM_RANGE(0xd900, 0xd9ff) AM_RAM AM_BASE(&spriteram) AM_SIZE(&spriteram_size	)	// Sprites
 	AM_RANGE(0xda00, 0xffff) AM_RAM	// RAM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( torus_map, ADDRESS_SPACE_PROGRAM, 8 )
 	STANDARD_MAP
@@ -218,7 +220,7 @@ static INPUT_PORTS_START( paradise )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( tgtball )
 	PORT_START("DSW1")	/* port $2020 */
 	PORT_DIPNAME( 0x03, 0x02, "Time" )
@@ -231,7 +233,7 @@ static INPUT_PORTS_START( tgtball )
 	PORT_DIPSETTING(    0x08, "20" )
 	PORT_DIPSETTING(    0x04, "25" )
 	PORT_DIPSETTING(    0x00, "30" )
-	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
 	PORT_DIPSETTING(    0x10, "6" )
@@ -297,6 +299,7 @@ static INPUT_PORTS_START( tgtball )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( torus )
 	PORT_START("DSW1")	/* port $2020 */
@@ -389,7 +392,7 @@ static INPUT_PORTS_START( madball )
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x04, "5" )
@@ -574,12 +577,14 @@ static MACHINE_DRIVER_START( paradise )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( tgtball )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(paradise)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(tgtball_map)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( torus )
 	/* basic machine hardware */
@@ -787,7 +792,7 @@ Notes:
 
 
 ***************************************************************************/
-
+#if 0
 ROM_START( tgtball )
 	ROM_REGION( 0x44000, "maincpu", 0 )		/* Z80 Code */
 	ROM_LOAD( "rom7.u128", 0x00000, 0x0c000, CRC(8dbeab12) SHA1(7181c23459990aecbe2d13377aaf19f65108eac6) )
@@ -814,7 +819,8 @@ ROM_START( tgtball )
 	ROM_REGION( 0x80000, "oki2", 0 )	/* Samples (banked) */
 	ROM_LOAD( "yunsung.u113", 0x00000, 0x40000, CRC(150a6cc6) SHA1(b435fcf8ba48006f506db6b63ba54a30a6b3eade) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tgtballa )
 	ROM_REGION( 0x44000, "maincpu", 0 )		/* Z80 Code */
 	ROM_LOAD( "yunsung.u128", 0x00000, 0x0c000, CRC(cb0f3d46) SHA1(b56c4abbd4248074c1559a0f1902d2ea11cb01a8) )
@@ -841,7 +847,7 @@ ROM_START( tgtballa )
 	ROM_REGION( 0x80000, "oki2", 0 )	/* Samples (banked) */
 	ROM_LOAD( "yunsung.u113", 0x00000, 0x40000, CRC(150a6cc6) SHA1(b435fcf8ba48006f506db6b63ba54a30a6b3eade) )
 ROM_END
-
+#endif
 /*
 
 Yun Sung Torus (c) 1996
@@ -991,6 +997,7 @@ ROM_START( madball ) /* Models in swimsuits only, no nudity */
 	ROM_LOAD( "s.u28", 0x00000, 0x80000, CRC(78f02584) SHA1(70542e126db73a573db9ef41399d3a07fb7ea94b) )
 ROM_END
 
+#if 0
 ROM_START( madballn ) /* Even numbered stages show topless models.  Is nudity controlled by a dipswitch? */
 	ROM_REGION( 0x24000, "maincpu", 0 )		/* Z80 Code */
 	ROM_LOAD( "u1.bin", 0x00000, 0xc000, CRC(531fa919) SHA1(0eafc663b9ad50d0dfc5491fe96c9bcf30483991) )
@@ -1014,6 +1021,7 @@ ROM_START( madballn ) /* Even numbered stages show topless models.  Is nudity co
 	ROM_REGION( 0x80000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "s.u28", 0x00000, 0x80000, CRC(78f02584) SHA1(70542e126db73a573db9ef41399d3a07fb7ea94b) )
 ROM_END
+#endif
 
 static DRIVER_INIT (paradise)
 {
@@ -1043,8 +1051,8 @@ static DRIVER_INIT (torus)
 GAME( 1994+, paradise, 0,       paradise, paradise, paradise, ROT90, "Yun Sung", "Paradise", 0 )
 GAME( 1994+, paradlx,  0,       paradise, paradise, paradise, ROT90, "Yun Sung", "Paradise Deluxe", GAME_IMPERFECT_GRAPHICS )
 GAME( 1994+, para2dx , 0,       paradise, paradise, paradise, ROT90, "Yun Sung", "Paradise 2 Deluxe", GAME_IMPERFECT_GRAPHICS )
-GAME( 1995,  tgtball,  0,       tgtball,  tgtball,  tgtball,  ROT0,  "Yun Sung", "Target Ball (Nude)", 0 )
-GAME( 1995,  tgtballa, tgtball, tgtball,  tgtball,  tgtball,  ROT0,  "Yun Sung", "Target Ball", 0 )
+//GAME( 1995,  tgtball,  0,       tgtball,  tgtball,  tgtball,  ROT0,  "Yun Sung", "Target Ball (Nude)", 0 )
+//GAME( 1995,  tgtballa, tgtball, tgtball,  tgtball,  tgtball,  ROT0,  "Yun Sung", "Target Ball", 0 )
 GAME( 1996,  torus,    0,       torus,    torus,    torus,    ROT90, "Yun Sung", "Torus", 0 )
 GAME( 1998,  madball,  0,       madball,  madball,  tgtball,  ROT0,  "Yun Sung", "Mad Ball V2.0", 0 )
-GAME( 1997,  madballn, madball, madball,  madball,  tgtball,  ROT0,  "Yun Sung", "Mad Ball V2.0 (With Nudity)", 0 )
+//GAME( 1997,  madballn, madball, madball,  madball,  tgtball,  ROT0,  "Yun Sung", "Mad Ball V2.0 (With Nudity)", 0 )

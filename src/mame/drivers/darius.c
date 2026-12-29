@@ -125,7 +125,6 @@ When you add a coin there is temporary volume distortion of other
 sounds.
 
 ***************************************************************************/
-
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
 #include "video/taitoic.h"
@@ -137,7 +136,7 @@ sounds.
 
 #include "darius.lh"
 
-
+#if 0 
 static MACHINE_START( darius );
 static MACHINE_RESET( darius );
 
@@ -149,7 +148,6 @@ static UINT16 coin_word=0;
 
 extern UINT16 *darius_fg_ram;
 WRITE16_HANDLER( darius_fg_layer_w );
-
 
 static void parse_control( running_machine *machine )	/* assumes Z80 sandwiched between 68Ks */
 {
@@ -175,12 +173,12 @@ static WRITE16_HANDLER( darius_watchdog_w )
 {
 	watchdog_reset_w(space,0,data);
 }
-
+#endif
 
 /**********************************************************
                         GAME INPUTS
 **********************************************************/
-
+#if 0
 static READ16_HANDLER( darius_ioc_r )
 {
 	switch (offset)
@@ -241,12 +239,12 @@ static WRITE16_HANDLER( darius_ioc_w )
 
 logerror("CPU #0 PC %06x: warning - write unmapped ioc offset %06x with %04x\n",cpu_get_pc(space->cpu),offset,data);
 }
-
+#endif
 
 /***********************************************************
                      MEMORY STRUCTURES
 ***********************************************************/
-
+#if 0
 static ADDRESS_MAP_START( darius_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x05ffff) AM_ROM
 	AM_RANGE(0x080000, 0x08ffff) AM_RAM												/* main RAM */
@@ -273,11 +271,12 @@ static ADDRESS_MAP_START( darius_cpub_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe01000, 0xe02fff) AM_RAM AM_SHARE(2)
 	AM_RANGE(0xe08000, 0xe0ffff) AM_RAM_WRITE(darius_fg_layer_w) AM_SHARE(3)
 ADDRESS_MAP_END
-
+#endif
 
 /*****************************************************
                         SOUND
 *****************************************************/
+#if 0
 
 static INT32 banknum;
 static UINT8 adpcm_command = 0;
@@ -304,7 +303,6 @@ static WRITE8_HANDLER( adpcm_command_w )
 	/* logerror("#ADPCM command write =%2x\n",data); */
 }
 
-#if 0
 static WRITE8_HANDLER( display_value )
 {
 	popmessage("d800=%x",data);
@@ -315,6 +313,7 @@ static WRITE8_HANDLER( display_value )
 /*****************************************************
                Sound mixer/pan control
 *****************************************************/
+#if 0
 
 static UINT32 darius_def_vol[0x10];
 
@@ -466,12 +465,12 @@ static WRITE8_DEVICE_HANDLER( darius_write_portB1 )
 	update_psg1( device->machine, 1 );
 	update_psg1( device->machine, 2 );
 }
-
+#endif
 
 /*****************************************************
            Sound memory structures / ADPCM
 *****************************************************/
-
+#if 0
 static ADDRESS_MAP_START( darius_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROMBANK(1)
 	AM_RANGE(0x8000, 0x8fff) AM_RAM
@@ -493,7 +492,6 @@ static ADDRESS_MAP_START( darius_sound2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_READWRITE(SMH_ROM, SMH_NOP)
 	/* yes, no RAM */
 ADDRESS_MAP_END
-
 
 static void darius_adpcm_int (const device_config *device)
 {
@@ -548,7 +546,7 @@ static ADDRESS_MAP_START( darius_sound2_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x02, 0x02) AM_READ(readport2) AM_DEVWRITE("msm", adpcm_data_w)	/* readport2 ??? */
 	AM_RANGE(0x03, 0x03) AM_READ(readport3)	/* ??? */
 ADDRESS_MAP_END
-
+#endif
 
 /***********************************************************
                       INPUT PORTS, DIPs
@@ -586,7 +584,7 @@ ADDRESS_MAP_END
 	PORT_DIPSETTING(      0x0100, DEF_STR( Hard ) ) \
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
 
-
+#if 0
 static INPUT_PORTS_START( darius_common )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_PLAYER(1) PORT_8WAY
@@ -618,7 +616,8 @@ static INPUT_PORTS_START( darius_common )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW,  IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW,  IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( darius )
 	PORT_INCLUDE( darius_common )
 
@@ -640,7 +639,7 @@ static INPUT_PORTS_START( darius )
 	PORT_DIPSETTING(      0x0c00, "600k only" )
 	PORT_DIPSETTING(      0x0400, "800k only" )
 	PORT_DIPSETTING(      0x0000, DEF_STR( None ) )
-	PORT_DIPNAME( 0x3000, 0x3000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x3000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x3000, "3" )
 	PORT_DIPSETTING(      0x2000, "4" )
 	PORT_DIPSETTING(      0x1000, "5" )
@@ -652,7 +651,8 @@ static INPUT_PORTS_START( darius )
 	PORT_DIPSETTING(      0x0000, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dariuse )
 	PORT_INCLUDE( darius_common )
 
@@ -674,7 +674,7 @@ static INPUT_PORTS_START( dariuse )
 	PORT_DIPSETTING(      0x0c00, "600k only" )
 	PORT_DIPSETTING(      0x0400, "800k only" )
 	PORT_DIPSETTING(      0x0000, DEF_STR( None ) )
-	PORT_DIPNAME( 0x3000, 0x3000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x3000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x3000, "3" )
 	PORT_DIPSETTING(      0x2000, "4" )
 	PORT_DIPSETTING(      0x1000, "5" )
@@ -686,7 +686,8 @@ static INPUT_PORTS_START( dariuse )
 	PORT_DIPSETTING(      0x0000, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dariusj )
 	PORT_INCLUDE( darius_common )
 
@@ -708,7 +709,7 @@ static INPUT_PORTS_START( dariusj )
 	PORT_DIPSETTING(      0x0c00, "600k only" )
 	PORT_DIPSETTING(      0x0400, "800k only" )
 	PORT_DIPSETTING(      0x0000, DEF_STR( None ) )
-	PORT_DIPNAME( 0x3000, 0x3000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x3000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x3000, "3" )
 	PORT_DIPSETTING(      0x2000, "4" )
 	PORT_DIPSETTING(      0x1000, "5" )
@@ -720,11 +721,11 @@ static INPUT_PORTS_START( dariusj )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /**************************************************************
                            GFX DECODING
 **************************************************************/
-
+#if 0
 static const gfx_layout tilelayout =
 {
 	16,16,	/* 16*16 sprites */
@@ -738,7 +739,8 @@ static const gfx_layout tilelayout =
 	  64*8 + 4*32, 64*8 + 5*32, 64*8 + 6*32, 64*8 + 7*32 },
 	128*8	/* every sprite takes 128 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout charlayout =
 {
 	8,8,	/* 8*8 characters */
@@ -749,7 +751,8 @@ static const gfx_layout charlayout =
 	{ 0*32, 1*32, 2*32, 3*32, 4*32, 5*32, 6*32, 7*32 },
 	32*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout char2layout =
 {
 	8,8,	/* 8*8 characters */
@@ -760,24 +763,27 @@ static const gfx_layout char2layout =
 	{ 0*16, 1*16, 2*16, 3*16, 4*16, 5*16, 6*16, 7*16 },
 	16*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static GFXDECODE_START( darius )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout,   0, 256 )	/* sprites */
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,   0, 256 )	/* scr tiles */
 	GFXDECODE_ENTRY( "gfx3", 0, char2layout,  0, 256 )	/* top layer scr tiles */
 GFXDECODE_END
-
+#endif
 
 /**************************************************************
                         YM2203 (SOUND)
 **************************************************************/
 
 /* handler called by the YM2203 emulator when the internal timers cause an IRQ */
+#if 0
 static void irqhandler(const device_config *device, int irq)	/* assumes Z80 sandwiched between 68Ks */
 {
 	cputag_set_input_line(device->machine, "audiocpu", 0, irq ? ASSERT_LINE : CLEAR_LINE);
 }
-
+#endif
+#if 0
 static const ym2203_interface ym2203_interface_1 =
 {
 	{
@@ -790,7 +796,8 @@ static const ym2203_interface ym2203_interface_1 =
 	},
 	irqhandler
 };
-
+#endif
+#if 0
 static const ym2203_interface ym2203_interface_2 =
 {
 	{
@@ -802,12 +809,12 @@ static const ym2203_interface ym2203_interface_2 =
 		DEVCB_HANDLER(darius_write_portB1)		/* portB write */
 	},
 };
-
+#endif
 
 /***********************************************************
                        MACHINE DRIVERS
 ***********************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( darius )
 
 	/* basic machine hardware */
@@ -929,12 +936,12 @@ static MACHINE_DRIVER_START( darius )
 	MDRV_SOUND_ADD("msm5205.r", FILTER_VOLUME, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                   DRIVERS
 ***************************************************************************/
-
+#if 0
 ROM_START( darius )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 68000 code */
 	ROM_FILL( 0x00000, 0x60000, 0xff )
@@ -993,7 +1000,8 @@ ROM_START( darius )
 	ROM_LOAD16_BYTE( "a96-25.164",   0x0400, 0x0400, CRC(265508a6) SHA1(f8ee1c658b33ae76d8a457a4042d9b4b58247823) )
 	ROM_LOAD16_BYTE( "a96-26.165",   0x0800, 0x0400, CRC(4891b9c0) SHA1(1f550a9a4ad3ca379f88f5865ed1b281c7b87f31) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dariusj )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 68000 code */
 	ROM_FILL( 0x00000, 0x60000, 0xff )
@@ -1048,7 +1056,8 @@ ROM_START( dariusj )
 	ROM_LOAD16_BYTE( "a96-25.164",   0x0400, 0x0400, CRC(265508a6) SHA1(f8ee1c658b33ae76d8a457a4042d9b4b58247823) )
 	ROM_LOAD16_BYTE( "a96-26.165",   0x0800, 0x0400, CRC(4891b9c0) SHA1(1f550a9a4ad3ca379f88f5865ed1b281c7b87f31) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dariuso )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 68000 code */
 	ROM_FILL( 0x00000, 0x60000, 0xff )
@@ -1103,7 +1112,8 @@ ROM_START( dariuso )
 	ROM_LOAD16_BYTE( "a96-25.164",   0x0400, 0x0400, CRC(265508a6) SHA1(f8ee1c658b33ae76d8a457a4042d9b4b58247823) )
 	ROM_LOAD16_BYTE( "a96-26.165",   0x0800, 0x0400, CRC(4891b9c0) SHA1(1f550a9a4ad3ca379f88f5865ed1b281c7b87f31) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dariuse )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 68000 code */
 	ROM_FILL( 0x00000, 0x60000, 0xff )
@@ -1158,21 +1168,22 @@ ROM_START( dariuse )
 	ROM_LOAD16_BYTE( "a96-25.164",   0x0400, 0x0400, CRC(265508a6) SHA1(f8ee1c658b33ae76d8a457a4042d9b4b58247823) )
 	ROM_LOAD16_BYTE( "a96-26.165",   0x0800, 0x0400, CRC(4891b9c0) SHA1(1f550a9a4ad3ca379f88f5865ed1b281c7b87f31) )
 ROM_END
-
-
+#endif
+#if 0
 static DRIVER_INIT( darius )
 {
 //  taitosnd_setz80_soundcpu( 2 );
 
 }
-
-
+#endif
+#if 0
 static STATE_POSTLOAD( darius_postload )
 {
 	parse_control(machine);
 	reset_sound_region(machine);
 }
-
+#endif
+#if 0
 static MACHINE_START( darius )
 {
 	cpua_ctrl = 0xff;
@@ -1188,8 +1199,8 @@ static MACHINE_START( darius )
 	state_save_register_global(machine, nmi_enable);
 	state_save_register_postload(machine, darius_postload, NULL);
 }
-
-
+#endif
+#if 0
 static MACHINE_RESET( darius )
 {
 	int  i;
@@ -1216,9 +1227,10 @@ static MACHINE_RESET( darius )
 		darius_def_vol[i] = (int)(100.0f / (float)pow(10.0f, (32.0f - (i * (32.0f / (float)(0xf)))) / 20.0f));
 	}
 }
+#endif
 
 
-GAME( 1986, darius,   0,        darius,   darius,   darius,   ROT0, "Taito Corporation Japan", "Darius (World)", 0 )
-GAME( 1986, dariusj,  darius,   darius,   dariusj,  darius,   ROT0, "Taito Corporation", "Darius (Japan)", 0 )
-GAME( 1986, dariuso,  darius,   darius,   dariusj,  darius,   ROT0, "Taito Corporation", "Darius (Japan old version)", 0 )
-GAME( 1986, dariuse,  darius,   darius,   dariuse,  darius,   ROT0, "Taito Corporation", "Darius (Extra) (Japan)", 0 )
+//GAME( 1986, darius,   0,        darius,   darius,   darius,   ROT0, "Taito Corporation Japan", "Darius (World)", 0 )
+//GAME( 1986, dariusj,  darius,   darius,   dariusj,  darius,   ROT0, "Taito Corporation", "Darius (Japan)", 0 )
+//GAME( 1986, dariuso,  darius,   darius,   dariusj,  darius,   ROT0, "Taito Corporation", "Darius (Japan old version)", 0 )
+//GAME( 1986, dariuse,  darius,   darius,   dariuse,  darius,   ROT0, "Taito Corporation", "Darius (Extra) (Japan)", 0 )

@@ -37,18 +37,18 @@ struct _machine_entry
 /***************************************************************************
     GLOBAL VARIABLES
 ***************************************************************************/
-
+#ifndef __WII__
 static machine_entry *machine_list;
 static int atexit_registered;
-
+#endif
 
 
 /***************************************************************************
     FUNCTION PROTOTYPES
 ***************************************************************************/
-
+#ifndef __WII__
 static void debugger_exit(running_machine *machine);
-
+#endif
 
 
 /***************************************************************************
@@ -61,6 +61,7 @@ static void debugger_exit(running_machine *machine);
 
 void debugger_init(running_machine *machine)
 {
+#ifndef __WII__
 	/* only if debugging is enabled */
 	if (machine->debug_flags & DEBUG_FLAG_ENABLED)
 	{
@@ -88,6 +89,7 @@ void debugger_init(running_machine *machine)
 		/* listen in on the errorlog */
 		add_logerror_callback(machine, debug_errorlog_write_line);
 	}
+#endif
 }
 
 
@@ -106,7 +108,7 @@ void debugger_refresh_display(running_machine *machine)
     debugger_exit - remove ourself from the
     global list of active machines for cleanup
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void debugger_exit(running_machine *machine)
 {
 	machine_entry **entryptr;
@@ -121,7 +123,7 @@ static void debugger_exit(running_machine *machine)
 			break;
 		}
 }
-
+#endif
 
 /*-------------------------------------------------
     debugger_flush_all_traces_on_abnormal_exit -
@@ -131,6 +133,7 @@ static void debugger_exit(running_machine *machine)
 
 void debugger_flush_all_traces_on_abnormal_exit(void)
 {
+#ifndef __WII__
 	/* clear out the machine list and flush traces on each one */
 	while (machine_list != NULL)
 	{
@@ -139,4 +142,5 @@ void debugger_flush_all_traces_on_abnormal_exit(void)
 		machine_list = deleteme->next;
 		free(deleteme);
 	}
+#endif
 }

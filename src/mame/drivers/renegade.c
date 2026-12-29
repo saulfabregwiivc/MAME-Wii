@@ -242,6 +242,7 @@ static const UINT8 renegade_xor_table[0x37] =
 	0x60, 0x68, 0xA8, 0x68, 0xAA, 0x18, 0x60
 };
 
+#if 0
 static const UINT8 kuniokun_xor_table[0x2a] =
 {
 	0x48, 0x8a, 0x48, 0xa5, 0x01, 0x48, 0xa9, 0x00,
@@ -251,6 +252,7 @@ static const UINT8 kuniokun_xor_table[0x2a] =
 	0xca, 0xd0, 0xed, 0x68, 0x85, 0x01, 0x68, 0xaa,
 	0x68, 0x60
 };
+#endif
 
 static void setbank(running_machine *machine)
 {
@@ -274,12 +276,14 @@ static MACHINE_START( renegade )
 	state_save_register_postload(machine, renegade_postload, NULL);
 }
 
+#if 0
 static DRIVER_INIT( kuniokun )
 {
 	mcu_type = 0x85;
 	mcu_encrypt_table = kuniokun_xor_table;
 	mcu_encrypt_table_len = 0x2a;
 }
+#endif
 
 static DRIVER_INIT( renegade )
 {
@@ -612,7 +616,7 @@ static INPUT_PORTS_START( renegade )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPNAME( 0x20, 0x20, "Bonus" )
@@ -860,6 +864,7 @@ ROM_START( renegade )
 	ROM_LOAD( "n3-5.bin",     0x18000, 0x8000, CRC(78fd6190) SHA1(995df0e88f5c34946e0634b50bda8c1cc621afaa) )
 ROM_END
 
+#if 0
 ROM_START( kuniokun )
 	ROM_REGION( 0x14000, "maincpu", 0 )	/* 64k for code + bank switched ROM */
 	ROM_LOAD( "nb-01.bin",    0x08000, 0x8000, CRC(93fcfdf5) SHA1(51cdb9377544ae17895e427f21d150ce195ab8e7) ) // original
@@ -902,7 +907,8 @@ ROM_START( kuniokun )
 	ROM_LOAD( "ta18-08.bin",  0x10000, 0x8000, CRC(c9312613) SHA1(fbbdf7c56c34cbee42984e41fcf2a21da2b87a31) )
 	ROM_LOAD( "ta18-09.bin",  0x18000, 0x8000, CRC(07ed4705) SHA1(6fd4b78ca846fa602504f06f3105b2da03bcd00c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kuniokunb )
 	ROM_REGION( 0x14000, "maincpu", 0 )	/* 64k for code + bank switched ROM */
 	ROM_LOAD( "ta18-10.bin",  0x08000, 0x8000, CRC(a90cf44a) SHA1(6d63d9c29da7b8c5bc391e074b6b8fe6ae3892ae) ) // bootleg
@@ -942,9 +948,9 @@ ROM_START( kuniokunb )
 	ROM_LOAD( "ta18-08.bin",  0x10000, 0x8000, CRC(c9312613) SHA1(fbbdf7c56c34cbee42984e41fcf2a21da2b87a31) )
 	ROM_LOAD( "ta18-09.bin",  0x18000, 0x8000, CRC(07ed4705) SHA1(6fd4b78ca846fa602504f06f3105b2da03bcd00c) )
 ROM_END
-
+#endif
 
 
 GAME( 1986, renegade, 0,        renegade, renegade, renegade, ROT0, "Technos Japan (Taito America license)", "Renegade (US)", 0 )
-GAME( 1986, kuniokun, renegade, renegade, renegade, kuniokun, ROT0, "Technos Japan", "Nekketsu Kouha Kunio-kun (Japan)", 0 )
-GAME( 1986, kuniokunb,renegade, renegade, renegade, 0,        ROT0, "bootleg", "Nekketsu Kouha Kunio-kun (Japan bootleg)", 0 )
+//GAME( 1986, kuniokun, renegade, renegade, renegade, kuniokun, ROT0, "Technos Japan", "Nekketsu Kouha Kunio-kun (Japan)", 0 )
+//GAME( 1986, kuniokunb,renegade, renegade, renegade, 0,        ROT0, "bootleg", "Nekketsu Kouha Kunio-kun (Japan bootleg)", 0 )

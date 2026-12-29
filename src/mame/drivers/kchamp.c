@@ -91,33 +91,38 @@ static WRITE8_HANDLER( control_w )
 	nmi_enable = data & 1;
 }
 
+#if 0
 static WRITE8_HANDLER( sound_reset_w )
 {
 	if ( !( data & 1 ) )
 		cputag_set_input_line(space->machine, "audiocpu", INPUT_LINE_RESET, PULSE_LINE);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( sound_control_w )
 {
 	msm5205_reset_w( device, !( data & 1 ) );
 	sound_nmi_enable = ( ( data >> 1 ) & 1 );
 }
+#endif
 
 static WRITE8_HANDLER( sound_command_w )
 {
 	soundlatch_w( space, 0, data );
 	cputag_set_input_line_and_vector(space->machine, "audiocpu", 0, HOLD_LINE, 0xff );
 }
-
+#if 0
 static int msm_data = 0;
 static int msm_play_lo_nibble;
-
+#endif
+#if 0
 static WRITE8_HANDLER( sound_msm_w )
 {
 	msm_data = data;
 	msm_play_lo_nibble = 1;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( kchampvs_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xcfff) AM_RAM
@@ -127,7 +132,8 @@ static ADDRESS_MAP_START( kchampvs_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd900, 0xdfff) AM_RAM
 	AM_RANGE(0xe000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( kchampvs_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READ_PORT("P1") AM_WRITE(kchamp_flipscreen_w)
@@ -137,12 +143,14 @@ static ADDRESS_MAP_START( kchampvs_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x80, 0x80) AM_READ_PORT("SYSTEM")
 	AM_RANGE(0xc0, 0xc0) AM_READ_PORT("DSW")
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( kchampvs_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x6000, 0xffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( kchampvs_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x01) AM_DEVWRITE("ay1", ay8910_data_address_w)
@@ -151,7 +159,7 @@ static ADDRESS_MAP_START( kchampvs_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x04, 0x04) AM_WRITE(sound_msm_w)
 	AM_RANGE(0x05, 0x05) AM_DEVWRITE("msm", sound_control_w)
 ADDRESS_MAP_END
-
+#endif
 
 /********************
 * 1 Player Version  *
@@ -203,6 +211,7 @@ static ADDRESS_MAP_START( kchamp_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x06, 0x06) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
 
+#if 0
 static INPUT_PORTS_START( kchampvs )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICKLEFT_RIGHT ) PORT_4WAY
@@ -257,7 +266,7 @@ static INPUT_PORTS_START( kchampvs )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /********************
 * 1 Player Version  *
@@ -360,6 +369,7 @@ static INTERRUPT_GEN( kc_interrupt )
 		cpu_set_input_line(device, INPUT_LINE_NMI, PULSE_LINE);
 }
 
+#if 0
 static void msmint(const device_config *device)
 {
 
@@ -380,13 +390,14 @@ static void msmint(const device_config *device)
 		}
 	}
 }
-
+#endif
+#if 0
 static const msm5205_interface msm_interface =
 {
 	msmint,			/* interrupt function */
 	MSM5205_S96_4B	/* 1 / 96 = 3906.25Hz playback */
 };
-
+#endif
 /********************
 * 1 Player Version  *
 ********************/
@@ -397,7 +408,7 @@ static INTERRUPT_GEN( sound_int )
 		cpu_set_input_line(device, INPUT_LINE_NMI, PULSE_LINE);
 }
 
-
+#if 0
 static MACHINE_DRIVER_START( kchampvs )
 
 	/* basic machine hardware */
@@ -439,7 +450,7 @@ static MACHINE_DRIVER_START( kchampvs )
 	MDRV_SOUND_CONFIG(msm_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 /********************
 * 1 Player Version  *
 ********************/
@@ -536,6 +547,7 @@ ROM_START( kchamp )
 	ROM_LOAD( "br25", 0x0200, 0x0100, CRC(ba4a5651) SHA1(77e81bd64ab59a7466d20eabdff4be241e963c52) ) /* blue */
 ROM_END
 
+#if 0
 ROM_START( karatedo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "be14", 0x0000, 0x2000, CRC(44e60aa0) SHA1(6d007d7082c15182832f947444b00b7feb0e7738) )
@@ -577,7 +589,8 @@ ROM_START( karatedo )
 	ROM_LOAD( "br26", 0x0100, 0x0100, CRC(3ddbb6c4) SHA1(0eca5594d6812bc79f8b78f83fe003877d20c973) ) /* green */
 	ROM_LOAD( "br25", 0x0200, 0x0100, CRC(ba4a5651) SHA1(77e81bd64ab59a7466d20eabdff4be241e963c52) ) /* blue */
 ROM_END
-
+#endif
+#if 0
 ROM_START( kchampvs )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "bs24", 0x0000, 0x2000, CRC(829da69b) SHA1(3266e7686e537f34ee5ce4cccc349eb12fc65038) )
@@ -618,7 +631,8 @@ ROM_START( kchampvs )
 	ROM_LOAD( "br26", 0x0100, 0x0100, CRC(3ddbb6c4) SHA1(0eca5594d6812bc79f8b78f83fe003877d20c973) ) /* green */
 	ROM_LOAD( "br25", 0x0200, 0x0100, CRC(ba4a5651) SHA1(77e81bd64ab59a7466d20eabdff4be241e963c52) ) /* blue */
 ROM_END
-
+#endif
+#if 0
 ROM_START( kchampvs2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "lt.d13", 0x0000, 0x2000, CRC(eef41aa8) SHA1(6d4e8159e9c3cd629337863c0397ff90b4c8d3fa) )
@@ -659,7 +673,8 @@ ROM_START( kchampvs2 )
 	ROM_LOAD( "lt.k9",   0x0100, 0x0100, CRC(3ddbb6c4) SHA1(0eca5594d6812bc79f8b78f83fe003877d20c973) ) /* green */
 	ROM_LOAD( "lt.k8",   0x0200, 0x0100, CRC(ba4a5651) SHA1(77e81bd64ab59a7466d20eabdff4be241e963c52) ) /* blue */
 ROM_END
-
+#endif
+#if 0
 ROM_START( karatevs )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "br24", 0x0000, 0x2000, CRC(ea9cda49) SHA1(7d753a8d391418d0fe5231eb88b3627f7d3fd99e) )
@@ -700,8 +715,8 @@ ROM_START( karatevs )
 	ROM_LOAD( "br26", 0x0100, 0x0100, CRC(3ddbb6c4) SHA1(0eca5594d6812bc79f8b78f83fe003877d20c973) ) /* green */
 	ROM_LOAD( "br25", 0x0200, 0x0100, CRC(ba4a5651) SHA1(77e81bd64ab59a7466d20eabdff4be241e963c52) ) /* blue */
 ROM_END
-
-
+#endif
+#if 0
 static UINT8 *decrypt_code(running_machine *machine)
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -716,8 +731,8 @@ static UINT8 *decrypt_code(running_machine *machine)
 
 	return decrypted;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( kchampvs )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -743,7 +758,7 @@ static DRIVER_INIT( kchampvs )
 	decrypted[A] = rom[A];	/* fix fourth opcode (ld ($xxxx),a */
 	/* and from here on, opcodes are encrypted */
 }
-
+#endif
 
 static DRIVER_INIT( kchamp )
 {
@@ -751,6 +766,7 @@ static DRIVER_INIT( kchamp )
 	sound_nmi_enable = 0;
 }
 
+#if 0
 static DRIVER_INIT( kchampvs2 )
 {
 	DRIVER_INIT_CALL( kchamp );
@@ -758,12 +774,12 @@ static DRIVER_INIT( kchampvs2 )
 	msm_data = 0;
 	msm_play_lo_nibble = 1;
 }
-
+#endif
 
 
 GAME( 1984, kchamp,    0,      kchamp,   kchamp,   kchamp,    ROT90, "Data East USA", "Karate Champ (US)", 0 )
-GAME( 1984, karatedo,  kchamp, kchamp,   kchamp,   kchamp,    ROT90, "Data East Corporation", "Karate Dou (Japan)", 0 )
-GAME( 1984, kchampvs,  kchamp, kchampvs, kchampvs, kchampvs,  ROT90, "Data East USA", "Karate Champ (US, VS version set 1)", 0 )
-GAME( 1984, kchampvs2, kchamp, kchampvs, kchampvs, kchampvs2, ROT90, "Data East USA", "Karate Champ (US, VS version set 2)", 0 )
-GAME( 1984, karatevs,  kchamp, kchampvs, kchampvs, kchampvs,  ROT90, "Data East Corporation", "Taisen Karate Dou (Japan VS version)", 0 )
+//GAME( 1984, karatedo,  kchamp, kchamp,   kchamp,   kchamp,    ROT90, "Data East Corporation", "Karate Dou (Japan)", 0 )
+//GAME( 1984, kchampvs,  kchamp, kchampvs, kchampvs, kchampvs,  ROT90, "Data East USA", "Karate Champ (US, VS version set 1)", 0 )
+//GAME( 1984, kchampvs2, kchamp, kchampvs, kchampvs, kchampvs2, ROT90, "Data East USA", "Karate Champ (US, VS version set 2)", 0 )
+//GAME( 1984, karatevs,  kchamp, kchampvs, kchampvs, kchampvs,  ROT90, "Data East Corporation", "Taisen Karate Dou (Japan VS version)", 0 )
 

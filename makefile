@@ -32,11 +32,8 @@ TARGET = mame
 endif
 
 ifndef SUBTARGET
-#SUBTARGET = $(TARGET)
-SUBTARGET = mini
+SUBTARGET = 4wii
 endif
-
-
 
 #-------------------------------------------------
 # specify OSD layer: windows, sdl, etc.
@@ -51,8 +48,6 @@ endif
 ifndef CROSS_BUILD_OSD
 CROSS_BUILD_OSD = $(OSD)
 endif
-
-
 
 #-------------------------------------------------
 # specify OS target, which further differentiates
@@ -69,7 +64,6 @@ endif
 endif
 
 
-
 #-------------------------------------------------
 # configure name of final executable
 #-------------------------------------------------
@@ -79,7 +73,6 @@ endif
 
 # uncomment and specify suffix to be added to the name
 # SUFFIX =
-
 
 
 #-------------------------------------------------
@@ -93,8 +86,7 @@ endif
 #   optimize for G4:     ARCHOPTS = -mcpu=G4
 # note that we leave this commented by default so that you can
 # configure this in your environment and never have to think about it
-ARCHOPTS = -mcpu=750
-
+ARCHOPTS =  -mrvl -mcpu=750 -meabi -mhard-float 
 
 
 #-------------------------------------------------
@@ -113,9 +105,6 @@ ARCHOPTS = -mcpu=750
 # a native backend
 # FORCE_DRC_C_BACKEND = 1
 
-# uncomment next line to build using unix-style libsdl on Mac OS X
-# (vs. the native framework port).  Normal users should not enable this.
-# MACOSX_USE_LIBSDL = 1
 
 
 #-------------------------------------------------
@@ -130,10 +119,10 @@ ARCHOPTS = -mcpu=750
 BIGENDIAN = 1
 
 # uncomment next line to build expat as part of MAME build
-BUILD_EXPAT = 1
+# BUILD_EXPAT = 1
 
 # uncomment next line to build zlib as part of MAME build
-BUILD_ZLIB = 1
+# BUILD_ZLIB = 1
 
 # uncomment next line to include the symbols
 # SYMBOLS = 1
@@ -203,13 +192,12 @@ endif
 CCEXE = .exe
 
 # compiler, linker and utilities
-AR = @$(PREFIX)ar
-CC = @$(PREFIX)gcc
+AR  = @$(PREFIX)ar
+CC  = $(PREFIX)gcc
+CXX = @$(PREFIX)g++
 LD = $(CC)
 MD = -mkdir$(EXE)
 RM = @rm -f
-
-
 
 #-------------------------------------------------
 # form the name of the executable
@@ -240,8 +228,6 @@ FULLNAME = $(PREFIX)$(NAME)$(CPPSUFFIX)$(SUFFIX)$(DEBUGSUFFIX)
 EMULATOR = $(FULLNAME).elf
 EMULATORDOL = $(FULLNAME).dol
 
-
-
 #-------------------------------------------------
 # source and object locations
 #-------------------------------------------------
@@ -251,8 +237,6 @@ SRC = src
 
 # build the targets in different object dirs, so they can co-exist
 OBJ = obj/$(OSD)/$(FULLNAME)
-
-
 
 #-------------------------------------------------
 # compile-time definitions
@@ -284,16 +268,12 @@ endif
 # define MAME_DEBUG if we are a debugging build
 ifdef DEBUG
 DEFS += -DMAME_DEBUG
-else
-DEFS += -DNDEBUG 
 endif
 
 # define MAME_PROFILER if we are a profiling build
 ifdef PROFILER
 DEFS += -DMAME_PROFILER
 endif
-
-
 
 #-------------------------------------------------
 # compile flags
@@ -307,18 +287,10 @@ CCOMFLAGS =
 CONLYFLAGS =
 CPPONLYFLAGS =
 
-# CFLAGS is defined based on C or C++ targets
-# (remember, expansion only happens when used, so doing it here is ok)
-ifdef CPP_COMPILE
-CFLAGS = $(CCOMFLAGS) $(CPPONLYFLAGS)
-else
-CFLAGS = $(CCOMFLAGS) $(CONLYFLAGS)
-endif
-
 # we compile C-only to C89 standard with GNU extensions
 # we compile C++ code to C++98 standard with GNU extensions
-CONLYFLAGS += -std=gnu89
-CPPONLYFLAGS += -x c++ -std=gnu++98
+CONLYFLAGS += -std=gnu11
+CPPONLYFLAGS += -x c++ -std=gnu++11
 
 # this speeds it up a bit by piping between the preprocessor/compiler/assembler
 CCOMFLAGS += -pipe
@@ -341,6 +313,9 @@ endif
 # add the optimization flag
 CCOMFLAGS += -O$(OPTIMIZE)
 CCOMFLAGS += $(MACHDEP)
+CCOMFLAGS += $(GAME_LIST)
+CCOMFLAGS += -DWII_VERSION=\"$(WII_VERSION)\"
+CCOMFLAGS += -DWII_BUILD=\"$(WII_BUILD)\"
 
 # if we are optimizing, include optimization options
 # and make all errors into warnings
@@ -375,7 +350,6 @@ ifneq ($(TARGETOS),os2)
 CONLYFLAGS += -Wdeclaration-after-statement
 endif
 
-
 #-------------------------------------------------
 # include paths
 #-------------------------------------------------
@@ -392,7 +366,13 @@ CCOMFLAGS += \
 	-I$(SRC)/osd \
 	-I$(SRC)/osd/$(OSD) \
 
-
+# CFLAGS is defined based on C or C++ targets
+# (remember, expansion only happens when used, so doing it here is ok)
+ifdef CPP_COMPILE
+CFLAGS = $(CCOMFLAGS) $(CPPONLYFLAGS)
+else
+CFLAGS = $(CCOMFLAGS) $(CONLYFLAGS)
+endif
 
 #-------------------------------------------------
 # linking flags
@@ -439,8 +419,6 @@ LDFLAGS += $(MACHDEP) -L$(LIBOGC_LIB)
 
 OBJDIRS = $(OBJ)
 
-
-
 #-------------------------------------------------
 # define standard libarires for CPU and sounds
 #-------------------------------------------------
@@ -454,8 +432,6 @@ LIBOCORE = $(OBJ)/libocore.a
 LIBOSD = $(OBJ)/libosd.a
 
 VERSIONOBJ = $(OBJ)/version.o
-
-
 
 #-------------------------------------------------
 # either build or link against the included 
@@ -483,9 +459,21 @@ LIBS += -lz
 ZLIB =
 endif
 
+#---------------------------------------------------------------------------------
+# build a list of include paths
+#---------------------------------------------------------------------------------
+INCLUDE	:=	$(foreach dir,$(PORTLIBS),-I$(dir)/include) \
+			-I$(LIBOGC_INC)
+
+#---------------------------------------------------------------------------------
+# build a list of library paths
+#---------------------------------------------------------------------------------
+LIBPATHS	:=	$(foreach dir,$(PORTLIBS),-L$(dir)/lib) \
+				-L$(LIBOGC_LIB)
+
 #LIBS += -ldb -lfat -logc -lwiiuse -lbte -lasnd -lwiikeyboard -lm
-LIBS += -lfat -logc -lwiiuse -lbte -lm
-CFLAGS += -I$(LIBOGC_INC)
+LIBS += -lfat -lwiiuse -lbte -lasnd -logc -lm $(LIBPATHS)
+CFLAGS += -I$(INCLUDE) -D__WII__
 
 #-------------------------------------------------
 # 'all' target needs to go here, before the 
@@ -493,9 +481,6 @@ CFLAGS += -I$(LIBOGC_INC)
 #-------------------------------------------------
 
 all: maketree buildtools emulator
-
-
-
 
 #-------------------------------------------------
 # defines needed by multiple make files
@@ -519,7 +504,6 @@ include $(SRC)/emu/emu.mak
 include $(SRC)/lib/lib.mak
 include $(SRC)/build/build.mak
 -include $(SRC)/osd/$(CROSS_BUILD_OSD)/build.mak
-include $(SRC)/tools/tools.mak
 
 # combine the various definitions to one
 CDEFS = $(DEFS) $(COREDEFS) $(SOUNDDEFS)
@@ -533,8 +517,6 @@ CDEFS = $(DEFS) $(COREDEFS) $(SOUNDDEFS)
 emulator: maketree $(BUILD) $(EMULATORDOL)
 
 buildtools: maketree $(BUILD)
-
-tools: maketree $(TOOLS)
 
 maketree: $(sort $(OBJDIRS))
 

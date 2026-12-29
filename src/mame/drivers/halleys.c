@@ -861,13 +861,20 @@ COMMAND_MODE:
 				ax = (UINT16)src1_ptr[edx];
 				al = src1_ptr[edx+0x10000];
 				ax |= BG_RGB;
-				if (al & 0x01) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
-				if (al & 0x02) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
-				if (al & 0x04) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
-				if (al & 0x08) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
-				if (al & 0x10) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
-				if (al & 0x20) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
-				if (al & 0x40) dst_ptr[ecx] = ax;  ecx++; ecx &= WARPMASK;
+				if (al & 0x01) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
+				if (al & 0x02) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
+				if (al & 0x04) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
+				if (al & 0x08) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
+				if (al & 0x10) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
+				if (al & 0x20) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
+				if (al & 0x40) dst_ptr[ecx] = ax;  
+				ecx++; ecx &= WARPMASK;
 				if (al & 0x80) dst_ptr[ecx] = ax;
 				dst_ptr += SCREEN_WIDTH;
 			} while (++edx);
@@ -1314,12 +1321,18 @@ static void copy_fixed_xp(bitmap_t *bitmap, UINT16 *source)
 		do {
 			ax = esi[ecx];
 			bx = esi[ecx+1];
-			if (ax) edi[ecx  ] = ax; ax = esi[ecx+2];
-			if (bx) edi[ecx+1] = bx; bx = esi[ecx+3];
-			if (ax) edi[ecx+2] = ax; ax = esi[ecx+4];
-			if (bx) edi[ecx+3] = bx; bx = esi[ecx+5];
-			if (ax) edi[ecx+4] = ax; ax = esi[ecx+6];
-			if (bx) edi[ecx+5] = bx; bx = esi[ecx+7];
+			if (ax) edi[ecx  ] = ax; 
+			ax = esi[ecx+2];
+			if (bx) edi[ecx+1] = bx; 
+			bx = esi[ecx+3];
+			if (ax) edi[ecx+2] = ax; 
+			ax = esi[ecx+4];
+			if (bx) edi[ecx+3] = bx; 
+			bx = esi[ecx+5];
+			if (ax) edi[ecx+4] = ax; 
+			ax = esi[ecx+6];
+			if (bx) edi[ecx+5] = bx; 
+			bx = esi[ecx+7];
 			if (ax) edi[ecx+6] = ax;
 			if (bx) edi[ecx+7] = bx;
 		}
@@ -1350,24 +1363,44 @@ static void copy_fixed_2b(bitmap_t *bitmap, UINT16 *source)
 			ax = esi[ecx];
 			bx = esi[ecx+1];
 
-			if (!(ax)) goto SKIP0; if (!(ax&SP_2BACK)) goto DRAW0; if (edi[ecx  ]) goto SKIP0;
+			if (!(ax)) goto SKIP0; 
+			if (!(ax&SP_2BACK)) goto DRAW0; 
+			if (edi[ecx  ]) goto SKIP0;
 			DRAW0: edi[ecx  ] = ax; SKIP0: ax = esi[ecx+2];
-			if (!(bx)) goto SKIP1; if (!(bx&SP_2BACK)) goto DRAW1; if (edi[ecx+1]) goto SKIP1;
+			
+			if (!(bx)) goto SKIP1; 
+			if (!(bx&SP_2BACK)) goto DRAW1; 
+			if (edi[ecx+1]) goto SKIP1;
 			DRAW1: edi[ecx+1] = bx; SKIP1: bx = esi[ecx+3];
 
-			if (!(ax)) goto SKIP2; if (!(ax&SP_2BACK)) goto DRAW2; if (edi[ecx+2]) goto SKIP2;
+			if (!(ax)) goto SKIP2; 
+			if (!(ax&SP_2BACK)) goto DRAW2; 
+			if (edi[ecx+2]) goto SKIP2;
 			DRAW2: edi[ecx+2] = ax; SKIP2: ax = esi[ecx+4];
-			if (!(bx)) goto SKIP3; if (!(bx&SP_2BACK)) goto DRAW3; if (edi[ecx+3]) goto SKIP3;
+			
+			if (!(bx)) goto SKIP3; 
+			if (!(bx&SP_2BACK)) goto DRAW3; 
+			if (edi[ecx+3]) goto SKIP3;
 			DRAW3: edi[ecx+3] = bx; SKIP3: bx = esi[ecx+5];
 
-			if (!(ax)) goto SKIP4; if (!(ax&SP_2BACK)) goto DRAW4; if (edi[ecx+4]) goto SKIP4;
+			if (!(ax)) goto SKIP4; 
+			if (!(ax&SP_2BACK)) goto DRAW4; 
+			if (edi[ecx+4]) goto SKIP4;
 			DRAW4: edi[ecx+4] = ax; SKIP4: ax = esi[ecx+6];
-			if (!(bx)) goto SKIP5; if (!(bx&SP_2BACK)) goto DRAW5; if (edi[ecx+5]) goto SKIP5;
+			
+			if (!(bx)) goto SKIP5; 
+			if (!(bx&SP_2BACK)) goto DRAW5; 
+			if (edi[ecx+5]) goto SKIP5;
 			DRAW5: edi[ecx+5] = bx; SKIP5: bx = esi[ecx+7];
 
-			if (!(ax)) goto SKIP6; if (!(ax&SP_2BACK)) goto DRAW6; if (edi[ecx+6]) goto SKIP6;
+			if (!(ax)) goto SKIP6; 
+			if (!(ax&SP_2BACK)) goto DRAW6; 
+			if (edi[ecx+6]) goto SKIP6;
 			DRAW6: edi[ecx+6] = ax; SKIP6:
-			if (!(bx)) continue;   if (!(bx&SP_2BACK)) goto DRAW7; if (edi[ecx+7]) continue;
+			
+			if (!(bx)) continue;   
+			if (!(bx&SP_2BACK)) goto DRAW7; 
+			if (edi[ecx+7]) continue;
 			DRAW7: edi[ecx+7] = bx;
 		}
 		while (ecx += 8);
@@ -1675,7 +1708,7 @@ static INPUT_PORTS_START( benberob )
 	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Free_Play ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x18, "5" )
@@ -1807,7 +1840,7 @@ static INPUT_PORTS_START( halleys )
 	PORT_DIPSETTING(    0x0c, "200k 800k 600k+" )           /* last bonus life at 6800k : max. 12 bonus lives */
 	PORT_DIPSETTING(    0x08, "200k 1000k 800k+" )          /* last bonus life at 9000k : max. 12 bonus lives */
 	PORT_DIPSETTING(    0x04, "200k 1200k 1000k+" )         /* last bonus life at 9200k : max. 10 bonus lives */
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW3:5,6")
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW3:5,6")
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -2033,7 +2066,7 @@ ROM_START( halleys )
 	ROM_LOAD( "a26-13.111",  0x0040, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 ROM_END
 
-
+#if 0
 ROM_START( halleycj )
 	ROM_REGION( 0x10000, "maincpu", 0 ) //MAIN PRG
 	ROM_LOAD( "a62_01.30",   0x0000, 0x4000, CRC(a5e82b3e) SHA1(c16c6a6c23a579454b8a2be4b951c35b04f2a856) )
@@ -2060,8 +2093,8 @@ ROM_START( halleycj )
 	ROM_LOAD( "a26-13.110",  0x0020, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 	ROM_LOAD( "a26-13.111",  0x0040, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( halleysc )
 	ROM_REGION( 0x10000, "maincpu", 0 ) //MAIN PRG
 	ROM_LOAD( "a62_01.30",   0x0000, 0x4000, CRC(a5e82b3e) SHA1(c16c6a6c23a579454b8a2be4b951c35b04f2a856) )
@@ -2088,8 +2121,8 @@ ROM_START( halleysc )
 	ROM_LOAD( "a26-13.110",  0x0020, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 	ROM_LOAD( "a26-13.111",  0x0040, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( halley87 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) //MAIN PRG
 	ROM_LOAD( "a62-17.30",   0x0000, 0x4000, CRC(fa2a58a6) SHA1(42cb587aad166ff74ece987f275aa7ad16d58300) )
@@ -2116,7 +2149,7 @@ ROM_START( halley87 )
 	ROM_LOAD( "a26-13.110",  0x0020, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 	ROM_LOAD( "a26-13.111",  0x0040, 0x0020, CRC(ec449aee) SHA1(aa33e82b592276d5ffd540d9a73d1b48d7d4accf) )
 ROM_END
-
+#endif
 
 //**************************************************************************
 // Driver Initializations
@@ -2219,6 +2252,7 @@ static DRIVER_INIT( halleys )
 	init_common(machine);
 }
 
+#if 0
 static DRIVER_INIT( halley87 )
 {
 	game_id = GAME_HALLEYS;
@@ -2226,13 +2260,13 @@ static DRIVER_INIT( halley87 )
 
 	init_common(machine);
 }
-
+#endif
 
 //**************************************************************************
 // Game Definitions
 
 GAME( 1984, benberob, 0,       benberob, benberob, benberob,  ROT0,  "Taito", "Ben Bero Beh (Japan)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_COLORS | GAME_NO_COCKTAIL )
 GAME( 1986, halleys,  0,       halleys,  halleys,  halleys,   ROT90, "Taito America Corporation (Coin-It license)", "Halley's Comet (US)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
-GAME( 1986, halleysc, halleys, halleys,  halleys,  halleys,   ROT90, "Taito Corporation", "Halley's Comet (Japan, Newer)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
-GAME( 1986, halleycj, halleys, halleys,  halleys,  halleys,   ROT90, "Taito Corporation", "Halley's Comet (Japan, Older)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
-GAME( 1986, halley87, halleys, halleys,  halleys,  halley87,  ROT90, "Taito Corporation", "Halley's Comet '87", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
+//GAME( 1986, halleysc, halleys, halleys,  halleys,  halleys,   ROT90, "Taito Corporation", "Halley's Comet (Japan, Newer)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
+//GAME( 1986, halleycj, halleys, halleys,  halleys,  halleys,   ROT90, "Taito Corporation", "Halley's Comet (Japan, Older)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
+//GAME( 1986, halley87, halleys, halleys,  halleys,  halley87,  ROT90, "Taito Corporation", "Halley's Comet '87", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )

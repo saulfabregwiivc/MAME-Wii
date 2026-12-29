@@ -162,6 +162,7 @@ static WRITE16_HANDLER( tigeroad_soundcmd_w )
 		soundlatch_w(space,offset,data >> 8);
 }
 
+#if 0
 static WRITE8_DEVICE_HANDLER( msm5205_w )
 {
 	msm5205_reset_w(device,(data>>7)&1);
@@ -169,7 +170,7 @@ static WRITE8_DEVICE_HANDLER( msm5205_w )
 	msm5205_vclk_w(device,1);
 	msm5205_vclk_w(device,0);
 }
-
+#endif
 
 /***************************************************************************/
 
@@ -202,16 +203,18 @@ static ADDRESS_MAP_START( sound_port_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x7f, 0x7f) AM_WRITE(soundlatch2_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( sample_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( sample_port_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READ(soundlatch2_r)
 	AM_RANGE(0x01, 0x01) AM_DEVWRITE("msm", msm5205_w)
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( tigeroad )
 	PORT_START("P1_P2")
@@ -266,7 +269,7 @@ static INPUT_PORTS_START( tigeroad )
 	PORT_DIPNAME( 0x0080, 0x0080, DEF_STR( Flip_Screen ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ))
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "4" )
 	PORT_DIPSETTING(      0x0100, "5" )
@@ -289,6 +292,7 @@ static INPUT_PORTS_START( tigeroad )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( toramich )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_8WAY
@@ -342,7 +346,7 @@ static INPUT_PORTS_START( toramich )
 	PORT_DIPNAME( 0x0080, 0x0080, DEF_STR( Flip_Screen ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ))
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "4" )
 	PORT_DIPSETTING(      0x0100, "5" )
@@ -365,6 +369,7 @@ static INPUT_PORTS_START( toramich )
 	PORT_DIPSETTING(      0x0000, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Yes ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( f1dream )
 	PORT_START("P1_P2")
@@ -419,7 +424,7 @@ static INPUT_PORTS_START( f1dream )
 	PORT_DIPNAME( 0x0080, 0x0080, DEF_STR( Flip_Screen ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ))
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "4" )
 	PORT_DIPSETTING(      0x0100, "5" )
@@ -514,12 +519,13 @@ static const ym2203_interface ym2203_config =
 	irqhandler
 };
 
+#if 0
 static const msm5205_interface msm5205_config =
 {
 	0,				/* interrupt function */
 	MSM5205_SEX_4B	/* 4KHz playback ?  */
 };
-
+#endif
 
 static MACHINE_DRIVER_START( tigeroad )
 
@@ -562,8 +568,8 @@ static MACHINE_DRIVER_START( tigeroad )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.25)
 MACHINE_DRIVER_END
 
-
 /* same as above but with additional Z80 for samples playback */
+#if 0
 static MACHINE_DRIVER_START( toramich )
 
 	/* basic machine hardware */
@@ -579,8 +585,7 @@ static MACHINE_DRIVER_START( toramich )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -624,6 +629,7 @@ ROM_START( tigeroad )
 	ROM_LOAD( "trprom.bin",   0x0000, 0x0100, CRC(ec80ae36) SHA1(397ec8fc1b106c8b8d4bf6798aa429e8768a101a) )	/* priority (not used) */
 ROM_END
 
+#if 0
 ROM_START( toramich )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 256K for 68000 code */
 	ROM_LOAD16_BYTE( "tr_02.bin",    0x00000, 0x20000, CRC(b54723b1) SHA1(dfad82e96dff072c967dd59e3db71fb3b43b6dcb) )
@@ -660,7 +666,8 @@ ROM_START( toramich )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "trprom.bin",   0x0000, 0x0100, CRC(ec80ae36) SHA1(397ec8fc1b106c8b8d4bf6798aa429e8768a101a) )	/* priority (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( tigeroadb )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 256K for 68000 code */
 	ROM_LOAD16_BYTE( "tgrroad.3",    0x00000, 0x10000, CRC(14c87e07) SHA1(31363b56dd9d387f3ebd7ca1c209148c389ec1aa) )
@@ -699,6 +706,7 @@ ROM_START( tigeroadb )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "trprom.bin",   0x0000, 0x0100, CRC(ec80ae36) SHA1(397ec8fc1b106c8b8d4bf6798aa429e8768a101a) )	/* priority (not used) */
 ROM_END
+#endif
 
 ROM_START( f1dream )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 256K for 68000 code */
@@ -735,6 +743,7 @@ ROM_START( f1dream )
 	ROM_LOAD( "09e_tr.bin",   0x0000, 0x0100, CRC(ec80ae36) SHA1(397ec8fc1b106c8b8d4bf6798aa429e8768a101a) )	/* priority (not used) */
 ROM_END
 
+#if 0
 ROM_START( f1dreamb )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 256K for 68000 code */
 	ROM_LOAD16_BYTE( "f1d_04.bin",   0x00000, 0x10000, CRC(903febad) SHA1(73726b220ce45e1f13798e50fb6455671f1150f3) )
@@ -768,7 +777,7 @@ ROM_START( f1dreamb )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "09e_tr.bin",   0x0000, 0x0100, CRC(ec80ae36) SHA1(397ec8fc1b106c8b8d4bf6798aa429e8768a101a) )	/* priority (not used) */
 ROM_END
-
+#endif
 
 
 static DRIVER_INIT( tigeroad )
@@ -784,9 +793,9 @@ static DRIVER_INIT( f1dream )
 
 
 GAME( 1987, tigeroad, 0,        tigeroad, tigeroad, tigeroad, ROT0, "Capcom (Romstar license)", "Tiger Road (US)", 0 )
-GAME( 1987, toramich, tigeroad, toramich, toramich, tigeroad, ROT0, "Capcom", "Tora-he no Michi (Japan)", 0 )
-GAME( 1987, tigeroadb,tigeroad, tigeroad, tigeroad, tigeroad, ROT0, "bootleg", "Tiger Road (US bootleg)", 0 )
+//GAME( 1987, toramich, tigeroad, toramich, toramich, tigeroad, ROT0, "Capcom", "Tora-he no Michi (Japan)", 0 )
+//GAME( 1987, tigeroadb,tigeroad, tigeroad, tigeroad, tigeroad, ROT0, "bootleg", "Tiger Road (US bootleg)", 0 )
 
 /* F1 Dream has an Intel 8751 microcontroller for protection */
 GAME( 1988, f1dream,  0,        tigeroad, f1dream,  f1dream,  ROT0, "Capcom (Romstar license)", "F-1 Dream", 0 )
-GAME( 1988, f1dreamb, f1dream,  tigeroad, f1dream,  tigeroad, ROT0, "bootleg", "F-1 Dream (bootleg)", 0 )
+//GAME( 1988, f1dreamb, f1dream,  tigeroad, f1dream,  tigeroad, ROT0, "bootleg", "F-1 Dream (bootleg)", 0 )

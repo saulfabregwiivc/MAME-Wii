@@ -40,6 +40,7 @@ The PCB is Spanish and manufacured by Gamart.
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/nec/nec.h"
@@ -326,6 +327,8 @@ static DRIVER_INIT (ttchamp)
 	memory_set_bankptr(machine, 1,&ROM1[0x120000]);
 	memory_set_bankptr(machine, 2,&ROM1[0x180000]);
 }
+#endif
 
-GAME( 199?, ttchamp, 0,        ttchamp, ttchamp, ttchamp, ROT0,  "Gamart?", "Table Tennis Champions (set 1)", GAME_NOT_WORKING|GAME_NO_SOUND )
-GAME( 199?, ttchampa,ttchamp,  ttchamp, ttchamp, ttchamp, ROT0,  "Gamart?", "Table Tennis Champions (set 2)", GAME_NOT_WORKING|GAME_NO_SOUND )
+
+//GAME( 199?, ttchamp, 0,        ttchamp, ttchamp, ttchamp, ROT0,  "Gamart?", "Table Tennis Champions (set 1)", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 199?, ttchampa,ttchamp,  ttchamp, ttchamp, ttchamp, ROT0,  "Gamart?", "Table Tennis Champions (set 2)", GAME_NOT_WORKING|GAME_NO_SOUND )

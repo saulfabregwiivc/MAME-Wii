@@ -159,6 +159,7 @@ static ADDRESS_MAP_START( sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x18, 0x1b) AM_DEVREADWRITE("ym", ym2610_r, ym2610_w)
 ADDRESS_MAP_END
 
+#if 0
 static WRITE16_HANDLER( f1gpb_misc_w )
 {
 	/*
@@ -183,7 +184,8 @@ static WRITE16_HANDLER( f1gpb_misc_w )
 
     */
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( f1gpb_cpu1_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x2fffff) AM_READ(extrarom_r)
@@ -215,13 +217,15 @@ static ADDRESS_MAP_START( f1gpb_cpu1_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfff050, 0xfff051) AM_READ_PORT("DSW3")
 	AM_RANGE(0xfff800, 0xfff809) AM_RAM AM_BASE(&f1gpb_rozregs)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( f1gpb_cpu2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x01ffff) AM_ROM
 	AM_RANGE(0xff8000, 0xffbfff) AM_RAM
 	AM_RANGE(0xffc000, 0xffcfff) AM_READWRITE(sharedram_r, sharedram_w)
 	AM_RANGE(0xfff030, 0xfff031) AM_NOP //?
 ADDRESS_MAP_END
+#endif
 
 static INPUT_PORTS_START( f1gp )
 	PORT_START("INPUTS")
@@ -463,7 +467,7 @@ static MACHINE_DRIVER_START( f1gp )
 	MDRV_SOUND_ROUTE(2, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( f1gpb )
 
 	/* basic machine hardware */
@@ -499,7 +503,7 @@ static MACHINE_DRIVER_START( f1gpb )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.50)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( f1gp2 )
 
@@ -570,7 +574,7 @@ ROM_END
 /* This is a bootleg of f1gp, produced by Playmark in Italy
    the video hardware is different, it lacks the sound z80, and has less samples
  */
-
+#if 0
 ROM_START( f1gpb )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 68000 code */
 	/* these have extra data at 0x30000 which isn't preset in the f1gp set, is it related to the changed sound hardware? */
@@ -626,7 +630,7 @@ ROM_START( f1gpb )
 	ROM_LOAD( "6.ic13",   0x000000, 0x030000, CRC(6e83ffd8) SHA1(618fd6cd6c0844a4be96f77ff22cd41364718d16) )
 	ROM_CONTINUE(         0x040000, 0x050000 )
 ROM_END
-
+#endif
 
 ROM_START( f1gp2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 68000 code */
@@ -665,7 +669,7 @@ ROM_END
 
 
 GAME( 1991, f1gp,  0,    f1gp,  f1gp,  0, ROT90, "Video System Co.", "F-1 Grand Prix",         GAME_NO_COCKTAIL )
-GAME( 1991, f1gpb, f1gp, f1gpb, f1gp,  0, ROT90, "[Video System Co.] (Playmark bootleg)", "F-1 Grand Prix (Playmark bootleg)", GAME_NOT_WORKING ) // PCB marked 'Super Formula II', manufactured by Playmark.
+//GAME( 1991, f1gpb, f1gp, f1gpb, f1gp,  0, ROT90, "[Video System Co.] (Playmark bootleg)", "F-1 Grand Prix (Playmark bootleg)", GAME_NOT_WORKING ) // PCB marked 'Super Formula II', manufactured by Playmark.
 
 GAME( 1992, f1gp2, 0,    f1gp2, f1gp2, 0, ROT90, "Video System Co.", "F-1 Grand Prix Part II", GAME_NO_COCKTAIL )
 

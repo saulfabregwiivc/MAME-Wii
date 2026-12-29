@@ -116,6 +116,7 @@ static READ16_HANDLER(histryma_700000_r)
 	return (data);
 }
 
+#if 0
 static READ16_HANDLER(bbprot_700000_r)
 {
 	UINT16 data = 0;
@@ -125,6 +126,7 @@ static READ16_HANDLER(bbprot_700000_r)
 	data |= ((fitfight_700000_data & 0x0020) << 2);
 	return (data);
 }
+#endif
 
 static WRITE16_HANDLER(fitfight_700000_w)
 {
@@ -185,6 +187,7 @@ static ADDRESS_MAP_START( fitfight_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe00000, 0xe0ffff) AM_RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( bbprot_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 
@@ -215,7 +218,7 @@ static ADDRESS_MAP_START( bbprot_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 
 	AM_RANGE(0xe00000, 0xe0ffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 /* 7810 (?) sound cpu */
 
@@ -541,6 +544,7 @@ INPUT_PORTS_END
 /* Surprisingly, the Dip Switches look very similar to the ones from 'histryma'
    (the only difference being that there is no "Needed Points/Maximum Points"
    Dip Switch, the value always being set to "2/3") */
+#if 0
 static INPUT_PORTS_START( bbprot )
 	PORT_START("P1_P2")	// 0x300000.w
 	/* players inputs -> 0xe0545e.w and 0xe05464.w */
@@ -668,7 +672,7 @@ static INPUT_PORTS_START( bbprot )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0002, 0x0002, "SW1:7" )		// must be Off during P.O.S.T. !
 	PORT_DIPUNKNOWN_DIPLOC( 0x0001, 0x0001, "SW1:8" )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout fof_tile_layout =
 {
@@ -696,6 +700,7 @@ static const gfx_layout fof_sprite_layout =
 	16*16
 };
 
+#if 0
 static const gfx_layout bbprot_sprite_layout =
 {
 	16,16,
@@ -709,6 +714,7 @@ static const gfx_layout bbprot_sprite_layout =
 	},
 	16*16
 };
+#endif
 
 static GFXDECODE_START( fitfight )
 	GFXDECODE_ENTRY( "gfx1", 0, fof_tile_layout,   0x000, 256  ) /* tx tiles */
@@ -718,6 +724,7 @@ static GFXDECODE_START( fitfight )
 
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( prot )
 	GFXDECODE_ENTRY( "gfx1", 0, fof_tile_layout,     0x0000, 256  ) /* tx tiles */
 	GFXDECODE_ENTRY( "gfx1", 0, fof_tile_layout,     0x0800, 256  ) /* mid tiles */
@@ -725,7 +732,7 @@ static GFXDECODE_START( prot )
 	GFXDECODE_ENTRY( "gfx2", 0, bbprot_sprite_layout,0x1800, 256  ) /* sprites */
 
 GFXDECODE_END
-
+#endif
 
 static MACHINE_DRIVER_START( fitfight )
 	MDRV_CPU_ADD("maincpu",M68000, 12000000)
@@ -760,6 +767,7 @@ static MACHINE_DRIVER_START( fitfight )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( bbprot )
 	MDRV_CPU_ADD("maincpu",M68000, 12000000)
 	MDRV_CPU_PROGRAM_MAP(bbprot_main_map)
@@ -786,7 +794,7 @@ static MACHINE_DRIVER_START( bbprot )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7low)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 /***
 
 Here's the info about this dump:
@@ -927,7 +935,7 @@ Some of the eproms seem to be two times inserted in different slots of the board
 but with a different date wrote on the stickers, those are the ??_DD_MM.bin files.
 
 ***/
-
+#if 0
 ROM_START( bbprot )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "l_bb.bin", 0x000001, 0x080000, CRC(2b7b9a9a) SHA1(51088358814cc337af150526ac7fd6216c102299) )
@@ -962,7 +970,7 @@ ROM_START( bbprot )
 	ROM_LOAD( "s16_x_mc.bin",  0x100000, 0x080000, CRC(1ad5447f) SHA1(65f542c91358fe460b3ad3c7ef435505aa95b3e6) )
 	ROM_LOAD( "s16_h_mc.bin",  0x080000, 0x080000, CRC(3b9091de) SHA1(b426dab6361f5d48519dc9de146e1b2270af6c8b) )
 ROM_END
-
+#endif
 /* INIT */
 
 static DRIVER_INIT( fitfight )
@@ -981,13 +989,15 @@ static DRIVER_INIT( histryma )
 	bbprot_kludge = 0;
 }
 
+#if 0
 static DRIVER_INIT( bbprot )
 {
 	bbprot_kludge = 1;
 }
+#endif
 
 /* GAME */
 
 GAME( 199?, fitfight, 0, fitfight, fitfight, fitfight, ROT0, "bootleg", "Fit of Fighting", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND )
 GAME( 199?, histryma, 0, fitfight, histryma, histryma, ROT0, "bootleg", "The History of Martial Arts", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND )
-GAME( 199?, bbprot,   0, bbprot,   bbprot,   bbprot,   ROT0, "<unknown>", "Untitled Fighter 'BB' (prototype)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND )
+//GAME( 199?, bbprot,   0, bbprot,   bbprot,   bbprot,   ROT0, "<unknown>", "Untitled Fighter 'BB' (prototype)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND )

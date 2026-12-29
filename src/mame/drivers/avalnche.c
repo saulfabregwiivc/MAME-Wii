@@ -180,7 +180,7 @@ static INPUT_PORTS_START( avalnche )
 	PORT_DIPNAME( 0x04, 0x04, "Allow Extended Play" )	PORT_DIPLOCATION("SW:8")
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x08, 0x00, "Lives/Extended Play" )	PORT_DIPLOCATION("SW:7")
+	PORT_DIPNAME( 0x08, 0x08, "Lives/Extended Play" )	PORT_DIPLOCATION("SW:7")
 	PORT_DIPSETTING(    0x00, "3/450 Points" )
 	PORT_DIPSETTING(    0x08, "5/750 Points" )
 	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_UNKNOWN )		/* SLAM */
@@ -192,7 +192,7 @@ static INPUT_PORTS_START( avalnche )
 	PORT_BIT( 0xff, 0x80, IPT_PADDLE ) PORT_MINMAX(0x40, 0xb7) PORT_SENSITIVITY(50) PORT_KEYDELTA(10) PORT_CENTERDELTA(0)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( cascade )
 	PORT_INCLUDE( avalnche )
 
@@ -208,7 +208,7 @@ static INPUT_PORTS_START( cascade )
 	PORT_DIPSETTING(    0x00, "1500 Points" )
 	PORT_DIPSETTING(    0x08, "2500 Points" )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -260,6 +260,7 @@ ROM_START( avalnche )
 	ROM_LOAD_NIB_LOW ( "30614.c3",     	0x7800, 0x0800, CRC(a12d5d64) SHA1(1647d7416bf9266d07f066d3797bda943e004d24) )
 ROM_END
 
+#if 0
 ROM_START( cascade )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "10005.1a",     	0x6800, 0x0400, CRC(54774594) SHA1(03e013b563675fb8a30bd69836466a353db9bfc7) )
@@ -269,7 +270,7 @@ ROM_START( cascade )
 	ROM_LOAD( "10005.3a",     	0x7800, 0x0400, CRC(d1f422ff) SHA1(65ecbf0a22ba340d6a1768ed029030bac9c19e0f) )
 	ROM_LOAD( "10005.3b",     	0x7c00, 0x0400, CRC(bb243d96) SHA1(3a387a8c50cd9b0db37d12b94dc9e260892dbf21) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -279,4 +280,4 @@ ROM_END
  *************************************/
 
 GAMEL( 1978, avalnche, 0,        avalnche, avalnche, 0, ROT0, "Atari", "Avalanche", 0, layout_avalnche )
-GAMEL( 1978, cascade,  avalnche, avalnche, cascade,  0, ROT0, "Sidam", "Cascade", 0, layout_avalnche )
+//GAMEL( 1978, cascade,  avalnche, avalnche, cascade,  0, ROT0, "Sidam", "Cascade", 0, layout_avalnche )

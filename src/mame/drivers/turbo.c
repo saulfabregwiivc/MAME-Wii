@@ -175,11 +175,9 @@
 #define VBEND				(0)
 #define VBSTART				(224)
 
-
-
+#if 0
 static READ8_DEVICE_HANDLER( turbo_analog_r );
-
-
+#endif
 
 /*************************************
  *
@@ -208,55 +206,55 @@ static MACHINE_RESET( buckrog )
         2 = IC123 - CPU Board, Sheet 6, D4
         3 = IC6 - CPU Board, Sheet 5, D7
 */
-
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi0a_w )
 {
 	/* bit0-7 = 0PA0-7 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->turbo_opa = data;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi0b_w )
 {
 	/* bit0-7 = 0PB0-7 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->turbo_opb = data;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi0c_w )
 {
 	/* bit0-7 = 0PC0-7 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->turbo_opc = data;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi1a_w )
 {
 	/* bit0-7 = 1PA0-7 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->turbo_ipa = data;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi1b_w )
 {
 	/* bit0-7 = 1PB0-7 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->turbo_ipb = data;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi1c_w )
 {
 	/* bit0-7 = 1PC0-7 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->turbo_ipc = data;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( turbo_ppi3c_w )
 {
 	/* bit 0-3 = PLA0-3 */
@@ -266,8 +264,8 @@ static WRITE8_DEVICE_HANDLER( turbo_ppi3c_w )
 	state->turbo_fbpla = data & 0x0f;
 	state->turbo_fbcol = (data >> 4) & 0x07;
 }
-
-
+#endif
+#if 0
 static const ppi8255_interface turbo_8255_intf[4] =
 {
 	{
@@ -303,8 +301,7 @@ static const ppi8255_interface turbo_8255_intf[4] =
 		DEVCB_HANDLER(turbo_ppi3c_w)
 	}
 };
-
-
+#endif
 
 /*************************************
  *
@@ -317,7 +314,7 @@ static const ppi8255_interface turbo_8255_intf[4] =
         0 = IC117 - CPU Board, Sheet 3, A6
         1 = IC119 - CPU Board, Sheet 3, A5
 */
-
+#if 0
 static WRITE8_DEVICE_HANDLER( subroc3d_ppi0a_w )
 {
 	/* bit 0-3 = PLY0-3 */
@@ -325,16 +322,16 @@ static WRITE8_DEVICE_HANDLER( subroc3d_ppi0a_w )
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->subroc3d_ply = data & 0x0f;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( subroc3d_ppi0c_w )
 {
 	/* bit 0-3 = COL0-3 */
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	state->subroc3d_col = data & 0x0f;
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( subroc3d_ppi0b_w )
 {
 	/* bit 0 = COM1 (COIN METER 1) */
@@ -348,8 +345,8 @@ static WRITE8_DEVICE_HANDLER( subroc3d_ppi0b_w )
 	set_led_status(0, data & 0x04);
 	state->subroc3d_flip = (data >> 4) & 1;
 }
-
-
+#endif
+#if 0
 static const ppi8255_interface subroc3d_8255_intf[2] =
 {
 	{
@@ -369,8 +366,7 @@ static const ppi8255_interface subroc3d_8255_intf[2] =
 		DEVCB_HANDLER(subroc3d_sound_c_w)
 	}
 };
-
-
+#endif
 
 /*************************************
  *
@@ -621,37 +617,37 @@ static WRITE8_HANDLER( turbo_8279_w )
  *  Misc Turbo inputs/outputs
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( turbo_collision_r )
 {
 	turbo_state *state = (turbo_state *)space->machine->driver_data;
 	video_screen_update_partial(space->machine->primary_screen, video_screen_get_vpos(space->machine->primary_screen));
 	return input_port_read(space->machine, "DSW3") | (state->turbo_collision & 15);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( turbo_collision_clear_w )
 {
 	turbo_state *state = (turbo_state *)space->machine->driver_data;
 	video_screen_update_partial(space->machine->primary_screen, video_screen_get_vpos(space->machine->primary_screen));
 	state->turbo_collision = 0;
 }
-
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( turbo_analog_r )
 {
 	turbo_state *state = (turbo_state *)device->machine->driver_data;
 	return input_port_read(device->machine, "DIAL") - state->turbo_last_analog;
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( turbo_analog_reset_w )
 {
 	turbo_state *state = (turbo_state *)space->machine->driver_data;
 	state->turbo_last_analog = input_port_read(space->machine, "DIAL");
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( turbo_coin_and_lamp_w )
 {
 	switch (offset & 7)
@@ -667,7 +663,7 @@ static WRITE8_HANDLER( turbo_coin_and_lamp_w )
 			break;
 	}
 }
-
+#endif
 
 
 /*************************************
@@ -737,7 +733,7 @@ static WRITE8_DEVICE_HANDLER( buckrog_ppi8255_0_w )
  *  Turbo CPU memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( turbo_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0xa000, 0xa0ff) AM_MIRROR(0x0700) AM_MASK(0x0f7) AM_RAM AM_BASE_MEMBER(turbo_state, spriteram)
@@ -755,15 +751,14 @@ static ADDRESS_MAP_START( turbo_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xfd00, 0xfdff) AM_READ_PORT("INPUT")
 	AM_RANGE(0xfe00, 0xfeff) AM_READ(turbo_collision_r)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
  *  Subroc3D CPU memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( subroc3d_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x9fff) AM_ROM
 	AM_RANGE(0xa000, 0xa3ff) AM_RAM AM_BASE_MEMBER(turbo_state, sprite_position)	// CONT RAM
@@ -779,8 +774,7 @@ static ADDRESS_MAP_START( subroc3d_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf000, 0xf003) AM_MIRROR(0x07fc) AM_DEVREADWRITE("ppi8255_1", ppi8255_r, ppi8255_w)
 	AM_RANGE(0xf800, 0xf801) AM_MIRROR(0x07fe) AM_READWRITE(turbo_8279_r, turbo_8279_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
@@ -825,7 +819,7 @@ ADDRESS_MAP_END
  *  Port definitions
  *
  *************************************/
-
+#if 0
 static INPUT_PORTS_START( turbo )
 	PORT_START("INPUT")	/* IN0 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON2 )				/* ACCEL B */
@@ -913,8 +907,8 @@ static INPUT_PORTS_START( turbo )
 	PORT_START("VR2")
 	PORT_ADJUSTER(91, "Sprite scale gain")
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( subroc3d )
 	PORT_START("IN0")
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN )
@@ -949,14 +943,14 @@ static INPUT_PORTS_START( subroc3d )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(    0x18, DEF_STR( 1C_6C ) )
-	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7,8")
+	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7,8")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
 	PORT_DIPSETTING(    0x80, "4" )
 	PORT_DIPSETTING(    0xc0, "5" )
 
 	PORT_START("DSW3")  /* DSW 3 */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW3:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW3:1,2")
 	PORT_DIPSETTING(    0x00, "20000" )
 	PORT_DIPSETTING(    0x01, "40000" )
 	PORT_DIPSETTING(    0x02, "60000" )
@@ -982,7 +976,7 @@ static INPUT_PORTS_START( subroc3d )
 
 	PORT_START("DSW1")  /* DSW 1 */					/* Unused */
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( buckrog )
 	PORT_START("IN0")
@@ -1044,7 +1038,7 @@ static INPUT_PORTS_START( buckrog )
 	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Difficulty ) ) PORT_DIPLOCATION("SW2:5")
 	PORT_DIPSETTING(    0x10, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:6,7")
+	PORT_DIPNAME( 0x60, 0x60, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:6,7")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x40, "5" )
@@ -1073,7 +1067,7 @@ GFXDECODE_END
  *  Machine drivers
  *
  *************************************/
-
+#if 0
 static MACHINE_DRIVER_START( turbo )
 	MDRV_DRIVER_DATA(turbo_state)
 
@@ -1103,8 +1097,8 @@ static MACHINE_DRIVER_START( turbo )
 	/* sound hardware */
 	MDRV_IMPORT_FROM(turbo_samples)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( subroc3d )
 	MDRV_DRIVER_DATA(turbo_state)
 
@@ -1132,7 +1126,7 @@ static MACHINE_DRIVER_START( subroc3d )
 	/* sound hardware */
 	MDRV_IMPORT_FROM(subroc3d_samples)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( buckrog )
 	MDRV_DRIVER_DATA(turbo_state)
@@ -1176,7 +1170,7 @@ MACHINE_DRIVER_END
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( turbo )
 	ROM_REGION( 0x6000, "maincpu", 0 )
 	ROM_LOAD( "epr-1513.cpu-ic76",  0x0000, 0x2000, CRC(0326adfc) SHA1(d9f06f0bc78667fa58c4b8ab3a3897d0dd0bdfbf) )
@@ -1229,8 +1223,8 @@ ROM_START( turbo )
 	ROM_LOAD( "pr-1123.prom-ic12",  0x0c00, 0x0400, CRC(02d2cb52) SHA1(c34d6b60355747ce20fcb8d322df0e188d187f10) )	/* sprite/road/background priorities */
 	ROM_LOAD( "pr-1279.sound-ic40", 0x1000, 0x0020, CRC(b369a6ae) SHA1(dda7c6cf58ce5173f29a3084c85393c0c4587086) )	/* sound board PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( turboa )
 	ROM_REGION( 0x6000, "maincpu", 0 )
 	ROM_LOAD( "epr-1262.cpu-ic76",  0x0000, 0x2000, CRC(1951b83a) SHA1(31933676140db66281b7ca016a1b42cb985f44dd) )
@@ -1283,8 +1277,8 @@ ROM_START( turboa )
 	ROM_LOAD( "pr-1123.prom-ic12",  0x0c00, 0x0400, CRC(02d2cb52) SHA1(c34d6b60355747ce20fcb8d322df0e188d187f10) )	/* sprite/road/background priorities */
 	ROM_LOAD( "pr-1279.sound-ic40", 0x1000, 0x0020, CRC(b369a6ae) SHA1(dda7c6cf58ce5173f29a3084c85393c0c4587086) )	/* sound board PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( turbob )
 	ROM_REGION( 0x6000, "maincpu", 0 )
 	ROM_LOAD( "epr-1363.cpu-ic76",  0x0000, 0x2000, CRC(5c110fb6) SHA1(fdcdf488bd112db12aa22c4b7e9f34004185d4ce) )
@@ -1337,8 +1331,8 @@ ROM_START( turbob )
 	ROM_LOAD( "pr-1123.prom-ic12",  0x0c00, 0x0400, CRC(02d2cb52) SHA1(c34d6b60355747ce20fcb8d322df0e188d187f10) )	/* sprite/road/background priorities */
 	ROM_LOAD( "pr-1279.sound-ic40", 0x1000, 0x0020, CRC(b369a6ae) SHA1(dda7c6cf58ce5173f29a3084c85393c0c4587086) )	/* sound board PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( subroc3d )
 	ROM_REGION( 0xa000, "maincpu", 0 )
 	ROM_LOAD( "epr-1614a.cpu-ic88", 0x0000, 0x2000, CRC(0ed856b4) SHA1(c2f48170365a53bff312ca20df5b74466de6349a) )
@@ -1384,7 +1378,7 @@ ROM_START( subroc3d )
 	ROM_LOAD( "pr-1453.cpu-ic39",  0x00900, 0x0020, CRC(181c6d23) SHA1(4749b205cbaa513ee65a644946235d2cfe275648) )  /* sprite state machine */
 	ROM_LOAD( "pr-1454.cpu-ic67",  0x00920, 0x0020, CRC(dc683440) SHA1(8469914d364dc8f9d0839cae3c864de3b2f3c8df) )  /* flipped tilemap addressing */
 ROM_END
-
+#endif
 
 ROM_START( buckrog )
 	ROM_REGION( 0xc000, "maincpu", 0 )
@@ -1423,7 +1417,7 @@ ROM_START( buckrog )
 	ROM_LOAD( "pr-5199.cpu-ic95", 0x0700, 0x0400, CRC(45e997a8) SHA1(023703b90b503310351b12157b1e732e61430fa5) )  /* sprite color table */
 ROM_END
 
-
+#if 0
 ROM_START( buckrogn )
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "cpu-ic3.bin", 0x0000, 0x4000, CRC(7f1910af) SHA1(22d37750282676d8fd1f602e928c174f823245c9) )
@@ -1460,7 +1454,7 @@ ROM_START( buckrogn )
 	ROM_LOAD( "pr-5198.cpu-ic93", 0x0500, 0x0200, CRC(32e74bc8) SHA1(dd2c812efd7b8f6b31a45e698d6453ea6bec132e) )  /* char color table */
 	ROM_LOAD( "pr-5199.cpu-ic95", 0x0700, 0x0400, CRC(45e997a8) SHA1(023703b90b503310351b12157b1e732e61430fa5) )  /* sprite color table */
 ROM_END
-
+#endif
 
 /*
 Buck Rogers Zoom 909 (early version of Buck Rogers Planet of Zoom)
@@ -1595,7 +1589,7 @@ Notes:
       Note! On my PCB, ROMs 58 and 74 match. It could be
       wrong, but the PCB appears to work perfectly.
 */
-
+#if 0
 ROM_START( zoom909 )
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "epr-5217b.cpu-ic3",  0x0000, 0x4000, CRC(1b56e7dd) SHA1(ccf638c318ebce754ac9628271d2064e05ced35c) )	/* encrypted */
@@ -1632,15 +1626,14 @@ ROM_START( zoom909 )
 	ROM_LOAD( "pr-5198.cpu-ic93", 0x0500, 0x0200, CRC(32e74bc8) SHA1(dd2c812efd7b8f6b31a45e698d6453ea6bec132e) )  /* char color table */
 	ROM_LOAD( "pr-5199.cpu-ic95", 0x0700, 0x0400, BAD_DUMP CRC(45e997a8) SHA1(023703b90b503310351b12157b1e732e61430fa5) )  /* sprite color table */
 ROM_END
-
-
+#endif
 
 /*************************************
  *
  *  Turbo ROM decoding
  *
  *************************************/
-
+#if 0
 static void turbo_rom_decode(running_machine *machine)
 {
 	/*
@@ -1740,20 +1733,19 @@ static void turbo_rom_decode(running_machine *machine)
 		RAM[offs] = src ^ xortable[i][j];
 	}
 }
-
-
+#endif
 
 /*************************************
  *
  *  Driver init
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( turbo_enc )
 {
 	turbo_rom_decode(machine);
 }
-
+#endif
 
 static DRIVER_INIT( buckrog_enc )
 {
@@ -1768,10 +1760,10 @@ static DRIVER_INIT( buckrog_enc )
  *
  *************************************/
 
-GAMEL( 1981, turbo,    0,       turbo,    turbo,    0,           ROT270,             "Sega", "Turbo", GAME_IMPERFECT_SOUND , layout_turbo )
-GAMEL( 1981, turboa,   turbo,   turbo,    turbo,    turbo_enc,   ROT270,             "Sega", "Turbo (encrypted set 1)", GAME_IMPERFECT_SOUND , layout_turbo )
-GAMEL( 1981, turbob,   turbo,   turbo,    turbo,    turbo_enc,   ROT270,             "Sega", "Turbo (encrypted set 2)", GAME_IMPERFECT_SOUND , layout_turbo )
-GAMEL( 1982, subroc3d, 0,       subroc3d, subroc3d, 0,           ORIENTATION_FLIP_X, "Sega", "Subroc-3D", GAME_IMPERFECT_SOUND , layout_subroc3d )
+//GAMEL( 1981, turbo,    0,       turbo,    turbo,    0,           ROT270,             "Sega", "Turbo", GAME_IMPERFECT_SOUND , layout_turbo )
+//GAMEL( 1981, turboa,   turbo,   turbo,    turbo,    turbo_enc,   ROT270,             "Sega", "Turbo (encrypted set 1)", GAME_IMPERFECT_SOUND , layout_turbo )
+//GAMEL( 1981, turbob,   turbo,   turbo,    turbo,    turbo_enc,   ROT270,             "Sega", "Turbo (encrypted set 2)", GAME_IMPERFECT_SOUND , layout_turbo )
+//GAMEL( 1982, subroc3d, 0,       subroc3d, subroc3d, 0,           ORIENTATION_FLIP_X, "Sega", "Subroc-3D", GAME_IMPERFECT_SOUND , layout_subroc3d )
 GAMEL( 1982, buckrog,  0,       buckrog,  buckrog,  buckrog_enc, ROT0,               "Sega", "Buck Rogers: Planet of Zoom", GAME_IMPERFECT_SOUND , layout_buckrog )
-GAMEL( 1982, zoom909,  buckrog, buckrog,  buckrog,  buckrog_enc, ROT0,               "Sega", "Zoom 909", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_COLORS, layout_buckrog ) // bad PROM
-GAMEL( 1982, buckrogn, buckrog, buckrog,  buckrog,  0,           ROT0,               "Sega", "Buck Rogers: Planet of Zoom (not encrypted)", GAME_IMPERFECT_SOUND , layout_buckrog )
+//GAMEL( 1982, zoom909,  buckrog, buckrog,  buckrog,  buckrog_enc, ROT0,               "Sega", "Zoom 909", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_COLORS, layout_buckrog ) // bad PROM
+//GAMEL( 1982, buckrogn, buckrog, buckrog,  buckrog,  0,           ROT0,               "Sega", "Buck Rogers: Planet of Zoom (not encrypted)", GAME_IMPERFECT_SOUND , layout_buckrog )

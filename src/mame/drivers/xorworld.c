@@ -29,6 +29,7 @@ Unmapped addresses in the driver:
 EEPROM chip: 93C46
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -268,6 +269,7 @@ static DRIVER_INIT( xorworld )
 
 	PATCH(0x31ff);									/* adjust checksum */
 }
+#endif
 
 
-GAME( 1990, xorworld, 0, xorworld, xorworld, xorworld, ROT0, "Gaelco", "Xor World (prototype)", 0 )
+//GAME( 1990, xorworld, 0, xorworld, xorworld, xorworld, ROT0, "Gaelco", "Xor World (prototype)", 0 )

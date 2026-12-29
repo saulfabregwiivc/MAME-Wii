@@ -303,35 +303,50 @@ static int h8_get_priority(h83xx_state *h8, UINT8 bit)
 	switch(bit)
 	{
 	case 3: // NMI
-		res = 2; break;
+		res = 2; 
+		break;
 	case 4: // IRQ0
-		if (h8->per_regs[0xc7]&0x01) res = 1; break;
+		if (h8->per_regs[0xc7]&0x01) res = 1; 
+		break;
 	case 5: // IRQ1
-		if (h8->per_regs[0xc7]&0x02) res = 1; break;
+		if (h8->per_regs[0xc7]&0x02) res = 1; 
+		break;
 	case 6: // IRQ2
-		if (h8->per_regs[0xc7]&0x04) res = 1; break;
+		if (h8->per_regs[0xc7]&0x04) res = 1; 
+		break;
 	case 7: // IRQ3
-		if (h8->per_regs[0xc7]&0x08) res = 1; break;
+		if (h8->per_regs[0xc7]&0x08) res = 1; 
+		break;
 	case 8: // IRQ4
-		if (h8->per_regs[0xc7]&0x10) res = 1; break;
+		if (h8->per_regs[0xc7]&0x10) res = 1; 
+		break;
 	case 9: // IRQ5
-		if (h8->per_regs[0xc7]&0x20) res = 1; break;
+		if (h8->per_regs[0xc7]&0x20) res = 1; 
+		break;
 	case 10: // IRQ6
-		if (h8->per_regs[0xc7]&0x40) res = 1; break;
+		if (h8->per_regs[0xc7]&0x40) res = 1; 
+		break;
 	case 11: // IRQ7
-		if (h8->per_regs[0xc7]&0x80) res = 1; break;
+		if (h8->per_regs[0xc7]&0x80) res = 1; 
+		break;
 	case 19: // 8-bit timer 0 match A
-		if (h8->TCR[0] & 0x40) res = 1; break;
+		if (h8->TCR[0] & 0x40) res = 1; 
+		break;
 	case 20: // 8-bit timer 0 match B
-		if (h8->TCR[0] & 0x80) res = 1; break;
+		if (h8->TCR[0] & 0x80) res = 1; 
+		break;
 	case 22: // 8-bit timer 1 match A
-		if (h8->TCR[1] & 0x40) res = 1; break;
+		if (h8->TCR[1] & 0x40) res = 1; 
+		break;
 	case 23: // 8-bit timer 1 match B
-		if (h8->TCR[1] & 0x80) res = 1; break;
+		if (h8->TCR[1] & 0x80) res = 1; 
+		break;
 	case 28: // SCI0 Rx
-		if (h8->per_regs[0xda]&0x40) res = 1; break;
+		if (h8->per_regs[0xda]&0x40) res = 1; 
+		break;
 	case 32: // SCI1 Rx
-		if (h8->per_regs[0x8a]&0x40) res = 1; break;
+		if (h8->per_regs[0x8a]&0x40) res = 1; 
+		break;
 	}
 	return res;
 }
@@ -352,7 +367,7 @@ static void h8_check_irqs(h83xx_state *h8)
 		// which one ?
 		for(bit = 0, source = 0xff; source == 0xff && bit < 32; bit++)
 		{
-			if( h8->h8_IRQrequestL & (1<<bit) )
+			if( h8->h8_IRQrequestL & (1U<<bit) )
 			{
 				if (h8_get_priority(h8, bit) >= lv)
 				{
@@ -364,7 +379,7 @@ static void h8_check_irqs(h83xx_state *h8)
 		// which one ?
 		for(bit = 0; source == 0xff && bit < 32; bit++)
 		{
-			if( h8->h8_IRQrequestH & (1<<bit) )
+			if( h8->h8_IRQrequestH & (1U<<bit) )
 			{
 				if (h8_get_priority(h8, bit + 32) >= lv)
 				{

@@ -82,6 +82,7 @@ Notes:
       675*  - 27C240 EPROMs
 
 ***************************************************************************/
+#if 0
 
 #define CPU_CLOCK	(XTAL_24MHz / 2)	/* 68000 clock */
 #define SOUND_CLOCK	XTAL_16_9344MHz		/* YMZ280 clock */
@@ -204,7 +205,7 @@ static INPUT_PORTS_START( bishi )
 	PORT_DIPSETTING(      0x0002, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Very_Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0038, 0x0028, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0038, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0038, "1" )
 	PORT_DIPSETTING(      0x0030, "2" )
 	PORT_DIPSETTING(      0x0028, "3" )
@@ -305,7 +306,7 @@ static INPUT_PORTS_START( bishi2p )
 	PORT_DIPSETTING(      0x0002, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Very_Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0038, 0x0028, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0038, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0038, "1" )
 	PORT_DIPSETTING(      0x0030, "2" )
 	PORT_DIPSETTING(      0x0028, "3" )
@@ -496,8 +497,8 @@ ROM_START( sbishik )
 	ROM_LOAD( "675kaa03.6f", 0x100000, 0x080000, CRC(83f91beb) SHA1(3af95f503f26fc88e75c786a9fef8a333c21d1d6) )
 	ROM_LOAD( "675kaa04.8f", 0x180000, 0x080000, CRC(ebcbd813) SHA1(d67540d0ea303f09866f4a766e2d5162f05cd4ac) )
 ROM_END
+#endif
 
-
-GAME( 1996, bishi,    0,      bishi, bishi, 0, ROT0, "Konami", "Bishi Bashi Championship Mini Game Senshuken (ver JAA, 3 Players)", GAME_IMPERFECT_GRAPHICS)
-GAME( 1998, sbishi,   0,      bishi, bishi2p, 0, ROT0, "Konami", "Super Bishi Bashi Championship (ver JAA, 2 Players)", GAME_IMPERFECT_GRAPHICS)
-GAME( 1998, sbishik,  sbishi, bishi, bishi, 0, ROT0, "Konami", "Super Bishi Bashi Championship (ver KAA, 3 Players)", GAME_IMPERFECT_GRAPHICS)
+//GAME( 1996, bishi,    0,      bishi, bishi, 0, ROT0, "Konami", "Bishi Bashi Championship Mini Game Senshuken (ver JAA, 3 Players)", GAME_IMPERFECT_GRAPHICS)
+//GAME( 1998, sbishi,   0,      bishi, bishi2p, 0, ROT0, "Konami", "Super Bishi Bashi Championship (ver JAA, 2 Players)", GAME_IMPERFECT_GRAPHICS)
+//GAME( 1998, sbishik,  sbishi, bishi, bishi, 0, ROT0, "Konami", "Super Bishi Bashi Championship (ver KAA, 3 Players)", GAME_IMPERFECT_GRAPHICS)

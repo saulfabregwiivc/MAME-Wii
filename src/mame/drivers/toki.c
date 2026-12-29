@@ -56,21 +56,23 @@ WRITE16_HANDLER( toki_background2_videoram16_w );
 WRITE16_HANDLER( toki_control_w );
 WRITE16_HANDLER( toki_foreground_videoram16_w );
 
-
+#if 0
 static WRITE16_HANDLER( tokib_soundcommand16_w )
 {
 	soundlatch_w(space, 0, data & 0xff);
 	cputag_set_input_line(space->machine, "audiocpu", 0, HOLD_LINE);
 }
-
+#endif
+#if 0
 static READ16_HANDLER( pip16_r )
 {
 	return ~0;
 }
-
-
+#endif
+#if 0
 static int msm5205next;
-
+#endif
+#if 0
 static void toki_adpcm_int (const device_config *device)
 {
 	static int toggle = 0;
@@ -82,7 +84,8 @@ static void toki_adpcm_int (const device_config *device)
 	if (toggle)
 		cputag_set_input_line(device->machine, "audiocpu", INPUT_LINE_NMI, PULSE_LINE);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( toki_adpcm_control_w )
 {
 	int bankaddress;
@@ -95,12 +98,13 @@ static WRITE8_DEVICE_HANDLER( toki_adpcm_control_w )
 
 	msm5205_reset_w(device,data & 0x08);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( toki_adpcm_data_w )
 {
 	msm5205next = data;
 }
-
+#endif
 
 /*****************************************************************************/
 
@@ -120,6 +124,7 @@ static ADDRESS_MAP_START( toki_map, ADDRESS_SPACE_PROGRAM, 16 )
 ADDRESS_MAP_END
 
 /* In the bootleg, sound and sprites are remapped to 0x70000 */
+#if 0
 static ADDRESS_MAP_START( tokib_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x05ffff) AM_ROM
 	AM_RANGE(0x060000, 0x06dfff) AM_RAM
@@ -141,9 +146,9 @@ static ADDRESS_MAP_START( tokib_map, ADDRESS_SPACE_PROGRAM, 16 )
 				/* the sound command quickly followed by 0 and the */
 				/* sound CPU often misses the command. */
 ADDRESS_MAP_END
-
+#endif
 /*****************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( tokib_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_READ(SMH_ROM)
 	AM_RANGE(0x8000, 0xbfff) AM_READ(SMH_BANK(1))
@@ -154,7 +159,7 @@ static ADDRESS_MAP_START( tokib_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf000, 0xf7ff) AM_RAM
 	AM_RANGE(0xf800, 0xf800) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
+#endif
 /*****************************************************************************/
 
 static INPUT_PORTS_START( toki )
@@ -191,12 +196,12 @@ static INPUT_PORTS_START( toki )
 	PORT_DIPNAME( 0x0080, 0x0080, DEF_STR( Flip_Screen ) ) PORT_DIPLOCATION("SW1:8")
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )  PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0100, DEF_STR( Lives ) )  PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0100, "5" )
 	PORT_DIPSETTING(      0x0000, "Infinite (Cheat)")
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(      0x0800, "50000 150000" )
 	PORT_DIPSETTING(      0x0000, "70000 140000 210000" )
 	PORT_DIPSETTING(      0x0c00, "70000" )
@@ -242,6 +247,7 @@ static INPUT_PORTS_START( toki )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tokib )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x001f, 0x001f, DEF_STR( Coinage ) )
@@ -274,12 +280,12 @@ static INPUT_PORTS_START( tokib )
 	PORT_DIPNAME( 0x0080, 0x0080, DEF_STR( Flip_Screen ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0100, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0100, "5" )
 	PORT_DIPSETTING(      0x0000, "Infinite (Cheat)")
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(      0x0800, "50000 150000" )
 	PORT_DIPSETTING(      0x0000, "70000 140000 210000" )
 	PORT_DIPSETTING(      0x0c00, "70000" )
@@ -324,7 +330,7 @@ static INPUT_PORTS_START( tokib )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /*****************************************************************************/
 
@@ -372,6 +378,7 @@ static GFXDECODE_START( toki )
 	GFXDECODE_ENTRY( "gfx4", 0, toki_tilelayout,  48*16, 16 )
 GFXDECODE_END
 
+#if 0
 static const gfx_layout tokib_charlayout =
 {
 	8,8,	/* 8 by 8 */
@@ -382,7 +389,8 @@ static const gfx_layout tokib_charlayout =
 	{ 0, 8, 16, 24, 32, 40, 48, 56},		/* y bit */
 	8*8
 };
-
+#endif
+#if 0
 static const gfx_layout tokib_tilelayout =
 {
 	16,16,	/* 16 by 16 */
@@ -398,7 +406,8 @@ static const gfx_layout tokib_tilelayout =
 	  0x10000*8+40, 0x10000*8+48, 0x10000*8+56 },			/* y bit */
 	8*8
 };
-
+#endif
+#if 0
 static const gfx_layout tokib_spriteslayout =
 {
 	16,16,	/* 16 by 16 */
@@ -410,23 +419,24 @@ static const gfx_layout tokib_spriteslayout =
 	{ 0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120 },		/* y bit */
 	16*16
 };
-
+#endif
+#if 0
 static GFXDECODE_START( tokib )
 	GFXDECODE_ENTRY( "gfx1", 0, tokib_charlayout,	16*16, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, tokib_spriteslayout,  0*16, 16 )
 	GFXDECODE_ENTRY( "gfx3", 0, tokib_tilelayout,	32*16, 16 )
 	GFXDECODE_ENTRY( "gfx4", 0, tokib_tilelayout,	48*16, 16 )
 GFXDECODE_END
-
+#endif
 
 /*****************************************************************************/
-
+#if 0
 static const msm5205_interface msm5205_config =
 {
 	toki_adpcm_int,	/* interrupt function */
 	MSM5205_S96_4B	/* 4KHz               */
 };
-
+#endif
 
 static MACHINE_DRIVER_START( toki ) /* KOYO 20.000MHz near the cpu */
 
@@ -459,7 +469,7 @@ static MACHINE_DRIVER_START( toki ) /* KOYO 20.000MHz near the cpu */
 	SEIBU_SOUND_SYSTEM_YM3812_RAIDEN_INTERFACE(XTAL_14_31818MHz/4,XTAL_12MHz/12) /* verifed on pcb */
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( tokib )
 
 	/* basic machine hardware */
@@ -496,8 +506,7 @@ static MACHINE_DRIVER_START( tokib )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -534,7 +543,7 @@ ROM_START( toki )
 	ROM_LOAD( "tokijp.009",   0x00000, 0x20000, CRC(ae7a6b8b) SHA1(1d410f91354ffd1774896b2e64f20a2043607805) )
 ROM_END
 
-
+#if 0
 ROM_START( tokia )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "tokijp.006",   0x00000, 0x20000, CRC(03d726b1) SHA1(bbe3a1ea1943cd73b821b3de4d5bf3dfbffd2168) )
@@ -563,7 +572,8 @@ ROM_START( tokia )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
 	ROM_LOAD( "tokijp.009",   0x00000, 0x20000, CRC(ae7a6b8b) SHA1(1d410f91354ffd1774896b2e64f20a2043607805) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tokiu )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "6b.10m",       0x00000, 0x20000, CRC(3674d9fe) SHA1(7c610bee23b0f7e6a9e3d5d72d6084e025eb89ec) )
@@ -592,7 +602,8 @@ ROM_START( tokiu )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
 	ROM_LOAD( "tokijp.009",   0x00000, 0x20000, CRC(ae7a6b8b) SHA1(1d410f91354ffd1774896b2e64f20a2043607805) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( juju )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "tokijp.006",   0x00000, 0x20000, CRC(03d726b1) SHA1(bbe3a1ea1943cd73b821b3de4d5bf3dfbffd2168) )
@@ -621,7 +632,8 @@ ROM_START( juju )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
 	ROM_LOAD( "tokijp.009",   0x00000, 0x20000, CRC(ae7a6b8b) SHA1(1d410f91354ffd1774896b2e64f20a2043607805) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( jujub )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "8.19g",   0x20000, 0x10000,  CRC(208fb08a) SHA1(113d3924d738705cb73d137712a23fa25cd4c78c) )
@@ -674,7 +686,8 @@ ROM_START( jujub )
 	ROM_LOAD( "1.6a",   0x00000, 0x10000, CRC(377153ad) SHA1(1c184197b344c2b65b5842f9ba99fab776a9577b) )
 	ROM_LOAD( "2.7a",   0x10000, 0x10000, CRC(093ca15d) SHA1(1b298146c9eea93c22c03e63513200b483b86a3f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tokib )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "toki.e3",      0x00000, 0x20000, CRC(ae9b3da4) SHA1(14eabbd0b3596528e96e4399dde03f5817eddbaa) )
@@ -722,7 +735,7 @@ ROM_START( tokib )
 	ROM_LOAD( "toki.e10",     0x060000, 0x10000, CRC(e15c1d0f) SHA1(d0d571dd1055d7307379850313216da86b0704e6) )
 	ROM_LOAD( "toki.e6",      0x070000, 0x10000, CRC(6f4b878a) SHA1(4560b1e705a0eb9fad7fdc11fadf952ff67eb264) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( toki )
 {
@@ -741,7 +754,7 @@ static DRIVER_INIT( toki )
 	seibu_sound_decrypt(machine,"audiocpu",0x2000);
 }
 
-
+#if 0
 static DRIVER_INIT( tokib )
 {
 	UINT8 *temp = alloc_array_or_die(UINT8, 65536 * 2);
@@ -786,7 +799,8 @@ static DRIVER_INIT( tokib )
 
 		free (temp);
 }
-
+#endif
+#if 0
 static DRIVER_INIT(jujub)
 {
 	/* Program ROMs are bitswapped */
@@ -835,12 +849,13 @@ static DRIVER_INIT(jujub)
 		free(buffer);
 	}
 }
+#endif
 
 
 GAME( 1989, toki,  0,    toki,  toki,  toki,  ROT0, "Tad", "Toki (World set 1)", 0 )
-GAME( 1989, tokia, toki, toki,  toki,  toki,  ROT0, "Tad", "Toki (World set 2)", 0 )
-GAME( 1989, tokiu, toki, toki,  toki,  toki,  ROT0, "Tad (Fabtek license)", "Toki (US)", 0 )
-GAME( 1989, juju,  toki, toki,  toki,  toki,  ROT0, "Tad", "JuJu Densetsu (Japan)", 0 )
-GAME( 1990, tokib, toki, tokib, tokib, tokib, ROT0, "bootleg", "Toki (Datsu bootleg)", 0 )
+//GAME( 1989, tokia, toki, toki,  toki,  toki,  ROT0, "Tad", "Toki (World set 2)", 0 )
+//GAME( 1989, tokiu, toki, toki,  toki,  toki,  ROT0, "Tad (Fabtek license)", "Toki (US)", 0 )
+//GAME( 1989, juju,  toki, toki,  toki,  toki,  ROT0, "Tad", "JuJu Densetsu (Japan)", 0 )
+//GAME( 1990, tokib, toki, tokib, tokib, tokib, ROT0, "bootleg", "Toki (Datsu bootleg)", 0 )
 /* Sound hardware seems to have been slightly modified, the coins are handled ok, but there is no music and bad sfx.  Program roms have a slight bitswap, Flipscreen also seems to be ignored */
-GAME( 1989, jujub, toki, toki,  toki,  jujub, ROT180, "bootleg", "JuJu Densetsu (Japan, bootleg)", GAME_IMPERFECT_SOUND ) // bootleg of tokia/tokij revison
+//GAME( 1989, jujub, toki, toki,  toki,  jujub, ROT180, "bootleg", "JuJu Densetsu (Japan, bootleg)", GAME_IMPERFECT_SOUND ) // bootleg of tokia/tokij revison

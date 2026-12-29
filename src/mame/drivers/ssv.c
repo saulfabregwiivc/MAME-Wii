@@ -322,6 +322,7 @@ static WRITE16_HANDLER( ssv_lockout_w )
 }
 
 /* Same as above but with inverted lockout lines */
+#if 0
 static WRITE16_HANDLER( ssv_lockout_inv_w )
 {
 //  popmessage("%02X",data & 0xff);
@@ -335,6 +336,7 @@ static WRITE16_HANDLER( ssv_lockout_inv_w )
 		ssv_enable_video( data & 0x80);
 	}
 }
+#endif
 
 static MACHINE_RESET( ssv )
 {
@@ -445,9 +447,9 @@ static READ16_HANDLER( fake_r )   {   return ssv_scroll[offset];  }
 	AM_RANGE(_ROM, 0xffffff) AM_ROMBANK(1)														/*  ROM     */	\
 //AM_RANGE(0x990000, 0x99007f) AM_READ(fake_r)
 
-
+#if 0
 static UINT16 *ssv_input_sel;
-
+#endif
 /***************************************************************************
                                 Drift Out '94
 ***************************************************************************/
@@ -621,7 +623,7 @@ ADDRESS_MAP_END
     version with some battery backed RAM (which would indeed be on the
     rom-board, AFAIK)
 */
-
+#if 0
 static READ16_HANDLER( hypreact_input_r )
 {
 	UINT16 input_sel = *ssv_input_sel;
@@ -632,7 +634,8 @@ static READ16_HANDLER( hypreact_input_r )
 	logerror("CPU #0 PC %06X: unknown input read: %04X\n",cpu_get_pc(space->cpu),input_sel);
 	return 0xffff;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hypreact_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x210000, 0x210001) AM_READ(watchdog_reset16_r)			// Watchdog
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)                      // ? 5 at the start
@@ -643,12 +646,12 @@ static ADDRESS_MAP_START( hypreact_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00008, 0xc00009) AM_NOP									//
 	SSV_MAP( 0xf00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Hyper Reaction 2
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( hypreac2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x210000, 0x210001) AM_READ(watchdog_reset16_r)				// Watchdog
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)                          // ? 5 at the start
@@ -660,14 +663,15 @@ static ADDRESS_MAP_START( hypreac2_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  0x540000, 0x540003  communication with other units
 	SSV_MAP( 0xe00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Jan Jan Simasyo
 ***************************************************************************/
-
+#if 0
 static READ16_HANDLER( srmp4_input_r );
-
+#endif
+#if 0
 static ADDRESS_MAP_START( janjans1_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x210000, 0x210001) AM_WRITE(SMH_NOP)							// koikois2 but not janjans1
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)                          // ? 1 at the start
@@ -676,12 +680,12 @@ static ADDRESS_MAP_START( janjans1_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800002, 0x800003) AM_READ(srmp4_input_r)						// Inputs
 	SSV_MAP( 0xc00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Keith & Lucy
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( keithlcy_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)  // ? 1 at the start
 	AM_RANGE(0x210010, 0x210011) AM_WRITE(SMH_NOP)	//
@@ -689,12 +693,12 @@ static ADDRESS_MAP_START( keithlcy_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x400000, 0x47ffff) AM_WRITE(SMH_RAM)	// ?
 	SSV_MAP( 0xe00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Meosis Magic
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( meosism_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x210000, 0x210001) AM_READ(watchdog_reset16_r	)							// Watchdog
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)                                      // ? 5 at the start
@@ -703,23 +707,26 @@ static ADDRESS_MAP_START( meosism_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x580000, 0x58ffff) AM_RAM AM_BASE(&ssv_nvram) AM_SIZE(&ssv_nvram_size)	// NVRAM
 	SSV_MAP( 0xf00000 )
 ADDRESS_MAP_END
+#endif
 
 /***************************************************************************
                                 Monster Slider
 ***************************************************************************/
 
 /* Monster Slider needs the RAM mirrored for the gameplay logic to work correctly */
-
+#if 0
 static READ16_HANDLER( ssv_mainram_r )
 {
 	return ssv_mainram[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( ssv_mainram_w )
 {
 	COMBINE_DATA(&ssv_mainram[offset]);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mslider_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x010000, 0x01ffff) AM_READWRITE(ssv_mainram_r, ssv_mainram_w)	// RAM Mirror
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)                          // ? 1 at the start
@@ -727,23 +734,23 @@ static ADDRESS_MAP_START( mslider_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  AM_RANGE(0x500000, 0x500001) AM_WRITE(SMH_NOP)                          // ? ff at the start
 	SSV_MAP( 0xf00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                     Gourmet Battle Quiz Ryohrioh CooKing
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( ryorioh_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x210000, 0x210001) AM_WRITE(watchdog_reset16_w)	// Watchdog
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)              // ? 1 at the start
 	SSV_MAP( 0xc00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Super Real Mahjong PIV
 ***************************************************************************/
-
+#if 0
 static READ16_HANDLER( srmp4_input_r )
 {
 	UINT16 input_sel = *ssv_input_sel;
@@ -754,7 +761,8 @@ static READ16_HANDLER( srmp4_input_r )
 	logerror("CPU #0 PC %06X: unknown input read: %04X\n",cpu_get_pc(space->cpu),input_sel);
 	return 0xffff;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( srmp4_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x210000, 0x210001) AM_READ(watchdog_reset16_r)				// Watchdog
 //  AM_RANGE(0x210002, 0x210003) AM_WRITE(SMH_NOP)                          // ? 1,5 at the start
@@ -763,7 +771,7 @@ static ADDRESS_MAP_START( srmp4_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00010, 0xc00011) AM_WRITE(SMH_NOP)							//
 	SSV_MAP( 0xf00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Super Real Mahjong P7
@@ -773,11 +781,13 @@ ADDRESS_MAP_END
     Interrupts aren't supported by the chip emulator yet
     (lev 5 in this case, I guess)
 */
+#if 0
 static READ16_HANDLER( srmp7_irqv_r )
 {
 	return 0x0080;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( srmp7_sound_bank_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -790,7 +800,8 @@ static WRITE16_HANDLER( srmp7_sound_bank_w )
 	}
 //  popmessage("%04X",data);
 }
-
+#endif
+#if 0
 static READ16_HANDLER( srmp7_input_r )
 {
 	UINT16 input_sel = *ssv_input_sel;
@@ -801,7 +812,8 @@ static READ16_HANDLER( srmp7_input_r )
 	logerror("CPU #0 PC %06X: unknown input read: %04X\n",cpu_get_pc(space->cpu),input_sel);
 	return 0xffff;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( srmp7_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x010000, 0x050faf) AM_RAM										// More RAM
 	AM_RANGE(0x210000, 0x210001) AM_READ(watchdog_reset16_r)				// Watchdog
@@ -814,7 +826,7 @@ static ADDRESS_MAP_START( srmp7_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x680000, 0x680001) AM_WRITE(SMH_RAM) AM_BASE(&ssv_input_sel)	// Inputs
 	SSV_MAP( 0xc00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Survival Arts
@@ -836,19 +848,22 @@ ADDRESS_MAP_END
 /***************************************************************************
                             Pachinko Sexy Reaction
 ***************************************************************************/
-
+#if 0
 static UINT16 serial;
-
+#endif
+#if 0
 static READ16_HANDLER( sxyreact_ballswitch_r )
 {
 	return input_port_read_safe(space->machine, "SERVICE", 0);
 }
-
+#endif
+#if 0
 static READ16_HANDLER( sxyreact_dial_r )
 {
 	return ((serial >> 1) & 0x80);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( sxyreact_dial_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -864,12 +879,14 @@ static WRITE16_HANDLER( sxyreact_dial_w )
 		old = data;
 	}
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( sxyreact_motor_w )
 {
 //  popmessage("%04X",data);   // 8 = motor on; 0 = motor off
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( sxyreact_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  AM_RANGE(0x020000, 0x03ffff) AM_READWRITE(ssv_mainram_r, ssv_mainram_w)             // sxyreac2 reads / writes here, why?
 	AM_RANGE(0x210000, 0x210001) AM_READ(watchdog_reset16_r)							// Watchdog
@@ -881,7 +898,7 @@ static ADDRESS_MAP_START( sxyreact_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x580000, 0x58ffff) AM_RAM AM_BASE(&ssv_nvram) AM_SIZE(&ssv_nvram_size)	// NVRAM
 	SSV_MAP( 0xe00000 )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Twin Eagle II
@@ -914,16 +931,18 @@ ADDRESS_MAP_END
 ***************************************************************************/
 
 /* from st0016.c */
-
+#if 0
 static UINT32 latches[8];
-
+#endif
+#if 0
 static READ32_HANDLER(latch32_r)
 {
 	if(!offset)
 		latches[2]&=~2;
 	return latches[offset];
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER(latch32_w)
 {
 	if(!offset)
@@ -931,14 +950,16 @@ static WRITE32_HANDLER(latch32_w)
 	COMBINE_DATA(&latches[offset]);
 	timer_call_after_resynch(space->machine, NULL, 0, NULL);
 }
-
+#endif
+#if 0
 static READ16_HANDLER(latch16_r)
 {
 	if(!offset)
 		latches[2]&=~1;
 	return latches[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER(latch16_w)
 {
 	if(!offset)
@@ -946,7 +967,8 @@ static WRITE16_HANDLER(latch16_w)
 	latches[offset]=data;
 	timer_call_after_resynch(space->machine, NULL, 0, NULL);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( jsk_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x050000, 0x05ffff) AM_READWRITE(ssv_mainram_r, ssv_mainram_w)	// RAM Mirror?
 	AM_RANGE(0x210000, 0x210001) AM_WRITE(watchdog_reset16_w)				// Watchdog
@@ -954,8 +976,8 @@ static ADDRESS_MAP_START( jsk_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x900000, 0x900007) AM_READWRITE(latch16_r, latch16_w)
 	SSV_MAP( 0xf00000 )
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( jsk_v810_mem, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x00000000, 0x0001ffff) AM_RAM
 	AM_RANGE(0x80000000, 0x8001ffff) AM_RAM
@@ -963,14 +985,15 @@ static ADDRESS_MAP_START( jsk_v810_mem, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x40000000, 0x4000000f) AM_READWRITE(latch32_r, latch32_w)
 	AM_RANGE(0xfff80000, 0xffffffff) AM_ROM AM_REGION("sub", 0)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
   Eagle Shot Golf
 ***************************************************************************/
-
+#if 0
 static UINT8 trackball_select, gfxrom_select;
-
+#endif
+#if 0
 static READ16_HANDLER( eaglshot_gfxrom_r )
 {
 	UINT8 *rom	=	memory_region(space->machine, "gfx1");
@@ -983,13 +1006,15 @@ static READ16_HANDLER( eaglshot_gfxrom_r )
 
 	return rom[offset] + (rom[offset+1]<<8);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( eaglshot_gfxrom_w )
 {
 	if (ACCESSING_BITS_0_7)
 		gfxrom_select = data;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( eaglshot_trackball_r )
 {
 	switch(trackball_select)
@@ -1002,20 +1027,21 @@ static READ16_HANDLER( eaglshot_trackball_r )
 	}
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( eaglshot_trackball_w )
 {
 	if (ACCESSING_BITS_0_7)
 		trackball_select = data;
 }
-
-
-
+#endif
+#if 0
 static READ16_HANDLER( eaglshot_gfxram_r )
 {
 	return eaglshot_gfxram[offset + (ssv_scroll[0x76/2] & 0xf) * 0x40000/2];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( eaglshot_gfxram_w )
 {
 	offset += (ssv_scroll[0x76/2] & 0xf) * 0x40000/2;
@@ -1023,8 +1049,8 @@ static WRITE16_HANDLER( eaglshot_gfxram_w )
 	gfx_element_mark_dirty(space->machine->gfx[0], offset / (16*8/2));
 	gfx_element_mark_dirty(space->machine->gfx[1], offset / (16*8/2));
 }
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( eaglshot_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x180000, 0x1bffff) AM_READWRITE(eaglshot_gfxram_r, eaglshot_gfxram_w)
 	AM_RANGE(0x210000, 0x210001) AM_READ(/*watchdog_reset16_r*/SMH_NOP)					// Watchdog
@@ -1037,8 +1063,7 @@ static ADDRESS_MAP_START( eaglshot_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd00000, 0xd00001) AM_READ(eaglshot_trackball_r)
 	SSV_MAP( 0xf00000 )
 ADDRESS_MAP_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -1141,7 +1166,7 @@ INPUT_PORTS_END
 /***************************************************************************
                         Common Mahjong Inputs
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( ssv_mahjong )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -1185,12 +1210,12 @@ static INPUT_PORTS_START( ssv_mahjong )
 	PORT_BIT( 0x0040, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                          Common Quiz Inputs
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( ssv_quiz )
 	PORT_START("DSW1")	// IN0 - $210002
 	PORT_DIPUNUSED_DIPLOC( 0x0001, 0x0001, "DSW1:1" ) /* Manual states this dip is "Unused" */
@@ -1239,12 +1264,12 @@ static INPUT_PORTS_START( ssv_quiz )
 	PORT_BIT( 0x0008, IP_ACTIVE_LOW, IPT_TILT     )
 	PORT_BIT( 0x00f0, IP_ACTIVE_LOW, IPT_UNKNOWN  )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                            Change Air Blade
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( cairblad )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -1276,7 +1301,7 @@ static INPUT_PORTS_START( cairblad )
 	PORT_DIPSETTING(      0x0000, DEF_STR( None ) )
 	PORT_SERVICE_DIPLOC( 0x0080, IP_ACTIVE_LOW, "DSW2:8" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Drift Out '94
@@ -1345,7 +1370,7 @@ static INPUT_PORTS_START( dynagear )
 	PORT_DIPSETTING(      0x000c, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0004, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )		PORT_DIPLOCATION( "DSW2:5,6" )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION( "DSW2:5,6" )
 	PORT_DIPSETTING(      0x0010, "1" )
 	PORT_DIPSETTING(      0x0030, "2" )
 	PORT_DIPSETTING(      0x0020, "3" )
@@ -1365,7 +1390,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Eagle Shot Golf
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( eaglshot )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -1411,7 +1436,7 @@ static INPUT_PORTS_START( eaglshot )
 	PORT_START("TRACKY")	// IN6 - trackball y ($d00000)
     PORT_BIT( 0x0fff, 0x0000, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(30) PORT_KEYDELTA(30) PORT_RESET PORT_PLAYER(1)
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                      Mobil Suit Gundam Final Shooting
@@ -1488,7 +1513,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Hyper Reaction
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( hypreact )
 	PORT_START("DSW1")	// IN0 - $210002
 	SSV_COINAGE_STANDARD( 0, 0x07, DEF_STR( Coin_A ), "DSWA:1,2,3" )
@@ -1583,12 +1608,12 @@ static INPUT_PORTS_START( hypreact )
 	PORT_BIT( 0x0008, IP_ACTIVE_LOW, IPT_MAHJONG_PON )
 	PORT_BIT( 0xfff0, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Hyper Reaction 2
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( hypreac2 )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -1657,12 +1682,12 @@ static INPUT_PORTS_START( hypreac2 )
 	PORT_BIT( 0x0008, IP_ACTIVE_LOW, IPT_MAHJONG_PON )
 	PORT_BIT( 0xfff0, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 JangJang Shimasho
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( janjans1 )
 	PORT_INCLUDE(ssv_mahjong)
 
@@ -1704,12 +1729,12 @@ static INPUT_PORTS_START( janjans1 )
 	PORT_DIPSETTING(      0x0040, "Board 1 (Main)" )
 	PORT_DIPSETTING(      0x0000, "Board 2 (Sub)" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 JangJang Shimasho 2
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( janjans2 )
 	PORT_INCLUDE(ssv_mahjong)
 
@@ -1750,12 +1775,12 @@ static INPUT_PORTS_START( janjans2 )
 	PORT_DIPSETTING(      0x0040, "Transmitter" )
 	PORT_DIPSETTING(      0x0000, "Receiver" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                            Joryuu Syougi Kyoushitsu
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( jsk )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -1807,12 +1832,12 @@ static INPUT_PORTS_START( jsk )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Keith & Lucy
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( keithlcy )
 	PORT_INCLUDE(ssv_quiz)
 
@@ -1820,7 +1845,7 @@ static INPUT_PORTS_START( keithlcy )
 	SSV_COINAGE_BASIC( 6, 0x03, DEF_STR( Coin_B ), "DSW1:7,8" )
 
 	PORT_MODIFY("DSW2")	// IN1 - $210004
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )		PORT_DIPLOCATION( "DSW2:3,4" )
+	PORT_DIPNAME( 0x000c, 0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION( "DSW2:3,4" )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
 	PORT_DIPSETTING(      0x0004, "4" )
@@ -1833,12 +1858,12 @@ static INPUT_PORTS_START( keithlcy )
 	PORT_DIPUNUSED_DIPLOC( 0x0040, 0x0040, "DSW2:7" ) /* Manual lists these dips as "Unused" */
 	PORT_DIPUNUSED_DIPLOC( 0x0080, 0x0080, "DSW2:8" ) /* Manual lists these dips as "Unused" */
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Koi Koi Simasho 2
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( koikois2 )
 	PORT_INCLUDE(ssv_mahjong)
 
@@ -1877,12 +1902,12 @@ static INPUT_PORTS_START( koikois2 )
 	PORT_DIPSETTING(      0x0040, "Board 1 (Main)" )
 	PORT_DIPSETTING(      0x0000, "Board 2 (Sub)" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Meosis Magic
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( meosism )
 	PORT_START("DSW1")	// IN0 - $210002
 	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Coinage ) )		PORT_DIPLOCATION( "DSW1:1,2" )
@@ -1956,12 +1981,12 @@ static INPUT_PORTS_START( meosism )
 	PORT_BIT( 0x0010, IP_ACTIVE_LOW, IPT_BUTTON5  )	//max bet
 	PORT_BIT( 0x00e0, IP_ACTIVE_LOW, IPT_UNKNOWN  )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Monster Slider
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( mslider )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -1991,12 +2016,12 @@ static INPUT_PORTS_START( mslider )
 	PORT_DIPUNUSED_DIPLOC( 0x0040, 0x0040, "DSW2:7" ) /* Manual lists these dips as "Unused" */
 	PORT_DIPUNUSED_DIPLOC( 0x0080, 0x0080, "DSW2:8" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                     Gourmet Battle Quiz Ryohrioh CooKing
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( ryorioh )
 	PORT_INCLUDE(ssv_quiz)
 
@@ -2012,12 +2037,12 @@ static INPUT_PORTS_START( ryorioh )
 	PORT_DIPUNUSED_DIPLOC( 0x0040, 0x0040, "DSW2:7" )
 	PORT_DIPUNUSED_DIPLOC( 0x0080, 0x0080, "DSW2:8" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Super Real Mahjong PIV
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( srmp4 )
 	PORT_INCLUDE(ssv_mahjong)
 
@@ -2067,12 +2092,12 @@ static INPUT_PORTS_START( srmp4 )
 	PORT_DIPSETTING(      0x0040, DEF_STR( Yes ) )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0080, 0x0080, "DSW2:8" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Super Real Mahjong P7
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( srmp7 )
 	PORT_START("DSW1")	// IN0 - $210002
 	PORT_DIPNAME( 0x0007, 0x0007, DEF_STR( Coinage ) )			PORT_DIPLOCATION( "DSW1:1,2,3" )
@@ -2172,7 +2197,7 @@ static INPUT_PORTS_START( srmp7 )
 	PORT_BIT( 0x0040, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Storm Blade
@@ -2201,7 +2226,7 @@ static INPUT_PORTS_START( stmblade )
 	PORT_DIPSETTING(      0x000c, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0004, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )		PORT_DIPLOCATION( "DSW2:5,6" )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION( "DSW2:5,6" )
 	PORT_DIPSETTING(      0x0020, "1" )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
@@ -2265,7 +2290,7 @@ INPUT_PORTS_END
 /***************************************************************************
                             Pachinko Sexy Reaction
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( sxyreact )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -2309,7 +2334,7 @@ static INPUT_PORTS_START( sxyreact )
 	PORT_START("PADDLE")	// IN6 - $500004
 	PORT_BIT( 0xff, 0x00, IPT_PADDLE ) PORT_MINMAX(0,0xcf) PORT_SENSITIVITY(15) PORT_KEYDELTA(15) PORT_CENTERDELTA(0) PORT_CODE_DEC(KEYCODE_N) PORT_CODE_INC(KEYCODE_M)
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Twin Eagle II
@@ -2411,7 +2436,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                Vasara
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( vasara )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -2435,12 +2460,12 @@ static INPUT_PORTS_START( vasara )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x000c, 0x000c, "Bomber Stock" )			PORT_DIPLOCATION("DSW2:3,4")
+	PORT_DIPNAME( 0x000c, 0x0003, "Bomber Stock" )			PORT_DIPLOCATION("DSW2:3,4")
 	PORT_DIPSETTING(      0x0000, "0" )
 	PORT_DIPSETTING(      0x0004, "1" )
 	PORT_DIPSETTING(      0x000c, "2" )
 	PORT_DIPSETTING(      0x0008, "3" )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ))			PORT_DIPLOCATION("DSW2:5,6")
+	PORT_DIPNAME( 0x0030, 0x0020, DEF_STR( Lives ))			PORT_DIPLOCATION("DSW2:5,6")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
@@ -2452,11 +2477,11 @@ static INPUT_PORTS_START( vasara )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                                Vasara 2
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( vasara2 )
 	PORT_INCLUDE(ssv_joystick)
 
@@ -2480,7 +2505,7 @@ static INPUT_PORTS_START( vasara2 )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )		PORT_DIPLOCATION("DSW2:3,4")
+	PORT_DIPNAME( 0x000c, 0x0008, DEF_STR( Lives ) )		PORT_DIPLOCATION("DSW2:3,4")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0004, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
@@ -2498,8 +2523,7 @@ static INPUT_PORTS_START( vasara2 )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -2556,6 +2580,7 @@ static const gfx_layout layout_16x8x8_2 =
 	16*8*8
 };
 
+#if 0
 static const gfx_layout layout_16x8x6_2 =
 {
 	16,8,
@@ -2566,11 +2591,13 @@ static const gfx_layout layout_16x8x6_2 =
 	{	STEP8(0,16*8)	},
 	16*8*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( eaglshot )
 	GFXDECODE_ENTRY( "gfx1", 0, layout_16x8x8_2, 0, 0x8000/64 ) // [0] Sprites (256 colors, decoded from ram)
 	GFXDECODE_ENTRY( "gfx1", 0, layout_16x8x6_2, 0, 0x8000/64 ) // [1] Sprites (64 colors, decoded from ram)
 GFXDECODE_END
+#endif
 
 static const gfx_layout layout_16x16x8 =
 {
@@ -2630,6 +2657,7 @@ static void init_ssv(void)
 	interrupt_ultrax = 0;
 }
 
+#if 0
 static void init_ssv_hypreac2(void)
 {
 	int i;
@@ -2639,46 +2667,66 @@ static void init_ssv_hypreac2(void)
 	for (i = 0; i < 16; i++)
 		ssv_tile_code[i]	=	(i << 16);
 }
-
+#endif
 
 static DRIVER_INIT( drifto94 )		{	init_ssv();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;	}
+#if 0
 static DRIVER_INIT( eaglshot )		{	init_ssv_hypreac2();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = 0;	ssv_tilemap_offsy = -0xef; }
+#endif
 static DRIVER_INIT( gdfs )			{	init_ssv();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = 1;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = 0;	}
+#if 0
 static DRIVER_INIT( hypreact )		{	init_ssv();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf7;	}
+#endif
+#if 0
 static DRIVER_INIT( hypreac2 )		{	init_ssv_hypreac2();	// different
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf8;	}
+#endif
+#if 0
 static DRIVER_INIT( janjans1 )		{	init_ssv();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xe8;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;	}
+#endif
+#if 0
 static DRIVER_INIT( keithlcy )		{	init_ssv();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0xf1;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;	}
+#endif
+#if 0
 static DRIVER_INIT( meosism )		{	init_ssv();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xe8;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xef;	}
+#endif
+#if 0
 static DRIVER_INIT( mslider )		{	init_ssv();
 								ssv_sprites_offsx =-16;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = +8;	ssv_tilemap_offsy = -0xf1;	}
+#endif
+#if 0
 static DRIVER_INIT( ryorioh )		{	init_ssv();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xe8;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;	}
+#endif
+#if 0
 static DRIVER_INIT( srmp4 )		{	init_ssv();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;
 //  ((UINT16 *)memory_region(machine, "user1"))[0x2b38/2] = 0x037a;   /* patch to see gal test mode */
 							}
+#endif
+#if 0
 static DRIVER_INIT( srmp7 )		{	init_ssv();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = -0xf;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;	}
+#endif
 static DRIVER_INIT( stmblade )		{	init_ssv();
 								ssv_sprites_offsx = -8; ssv_sprites_offsy = +0xef;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf0;	}
@@ -2688,25 +2736,32 @@ static DRIVER_INIT( survarts )		{	init_ssv();
 static DRIVER_INIT( dynagear )		{	init_ssv();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0xec;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xef;	}
+#if 0
 static DRIVER_INIT( sxyreact )		{	init_ssv_hypreac2();	// different
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xe8;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xef;	}
+#endif
+#if 0
 static DRIVER_INIT( sxyreac2 )		{	init_ssv_hypreac2();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xe8;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xef;	}
+#endif
 static DRIVER_INIT( twineag2 )		{	init_ssv();interrupt_ultrax=1;
 								ssv_sprites_offsx = -6; ssv_sprites_offsy = +0x01;
 								ssv_tilemap_offsx = -2; ssv_tilemap_offsy = +0x00;	}
 static DRIVER_INIT( ultrax )		{	init_ssv();interrupt_ultrax=1;
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0x01;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = +0x00;	}
+#if 0
 static DRIVER_INIT( vasara )		{	init_ssv();
 								ssv_sprites_offsx = +0;	ssv_sprites_offsy = +0xf0;
 								ssv_tilemap_offsx = +0;	ssv_tilemap_offsy = -0xf8;	}
+#endif
+#if 0
 static DRIVER_INIT( jsk )			{	init_ssv();
 								ssv_sprites_offsx = -8;	ssv_sprites_offsy = +0xf5;
 								ssv_tilemap_offsx = 0;	ssv_tilemap_offsy = -0xf4;	}
-
+#endif
 
 static MACHINE_DRIVER_START( ssv )
 
@@ -2772,7 +2827,7 @@ static MACHINE_DRIVER_START( gdfs )
 	MDRV_VIDEO_UPDATE(gdfs)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( hypreact )
 
 	/* basic machine hardware */
@@ -2784,8 +2839,8 @@ static MACHINE_DRIVER_START( hypreact )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(8, 0x148-1, 16, 0xf0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hypreac2 )
 
 	/* basic machine hardware */
@@ -2797,8 +2852,8 @@ static MACHINE_DRIVER_START( hypreac2 )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 8, 0xf8-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( janjans1 )
 
 	/* basic machine hardware */
@@ -2810,8 +2865,8 @@ static MACHINE_DRIVER_START( janjans1 )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( keithlcy )
 
 	/* basic machine hardware */
@@ -2823,8 +2878,8 @@ static MACHINE_DRIVER_START( keithlcy )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 4, 0xf0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( meosism )
 
 	/* basic machine hardware */
@@ -2838,8 +2893,8 @@ static MACHINE_DRIVER_START( meosism )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mslider )
 
 	/* basic machine hardware */
@@ -2851,8 +2906,8 @@ static MACHINE_DRIVER_START( mslider )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( ryorioh )
 
 	/* basic machine hardware */
@@ -2864,8 +2919,8 @@ static MACHINE_DRIVER_START( ryorioh )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( srmp4 )
 
 	/* basic machine hardware */
@@ -2877,8 +2932,8 @@ static MACHINE_DRIVER_START( srmp4 )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 4, 0xf4-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( srmp7 )
 
 	/* basic machine hardware */
@@ -2890,7 +2945,7 @@ static MACHINE_DRIVER_START( srmp7 )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( stmblade )
 
@@ -2926,7 +2981,7 @@ static MACHINE_DRIVER_START( dynagear )
 	MDRV_SCREEN_VISIBLE_AREA(8, 0x158-16-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( eaglshot )
 
 	/* basic machine hardware */
@@ -2944,8 +2999,8 @@ static MACHINE_DRIVER_START( eaglshot )
 	MDRV_VIDEO_START(eaglshot)
 	MDRV_VIDEO_UPDATE(eaglshot)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( sxyreact )
 
 	/* basic machine hardware */
@@ -2959,7 +3014,7 @@ static MACHINE_DRIVER_START( sxyreact )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( twineag2 )
 
@@ -2986,6 +3041,7 @@ static MACHINE_DRIVER_START( ultrax )
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( jsk )
 
 	/* basic machine hardware */
@@ -3000,7 +3056,7 @@ static MACHINE_DRIVER_START( jsk )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x150-1, 0, 0xf0-1)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -3044,7 +3100,7 @@ AC1810E01.U32   27C160
 
 
 ***************************************************************************/
-
+#if 0
 ROM_START( cairblad )
 	ROM_REGION16_LE( 0x200000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "ac1810e0.u32",  0x000000, 0x200000, CRC(13a0b4c2) SHA1(3498303e9b186ab329ee761cee9d4cb8ed552455) ) // AC1810E01.U32    27C160
@@ -3064,7 +3120,7 @@ ROM_START( cairblad )
 	ROM_REGION16_BE( 0x400000, "ensoniq.0", 0 )	/* Samples */
 	ROM_LOAD16_WORD_SWAP( "ac1410m0.u41", 0x000000, 0x400000, CRC(ecf1f255) SHA1(984b1529b8f0c7d94ea713c85d71df00f54eba79) ) // AC1807M01.U41   32M Mask
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3242,7 +3298,7 @@ Chips of note:  mc14584b - Motorola HEX Schmitt Trigger
 This chip is used for the trackball trigger / reading / converting values
 
 ***************************************************************************/
-
+#if 0
 ROM_START( eaglshot )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "si003-09.u18",  0x000000, 0x080000, CRC(219c71ce) SHA1(4f8996b4c5b267a90073d67857358147732f8c0d) )
@@ -3269,7 +3325,7 @@ ROM_START( eaglshot )
 	ROM_REGION16_BE( 0x400000, "ensoniq.3", 0 ) /* Samples */
 	ROM_COPY( "ensoniq.0", 0x000000, 0x000000, 0x400000 )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3280,7 +3336,7 @@ ROM_END
 P1-102A (ROM board)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( hypreact )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "s14-1-02.u2", 0x000000, 0x080000, CRC(d90a383c) SHA1(9945f60ce6e1f50c24c2ae3c2c5d0df9ec3b8926) )
@@ -3307,7 +3363,7 @@ ROM_START( hypreact )
 	ROM_LOAD16_WORD_SWAP( "s14-1-04.u4", 0x000000, 0x200000, CRC(a5955336) SHA1(1ac0f5d27224e93acfe449d8ca5c3ab3b7f5dd8c) )
 	ROM_LOAD16_WORD_SWAP( "s14-1-03.u5", 0x200000, 0x200000, CRC(283a6ec2) SHA1(766c685384ea8d801c53a2ae36b4980318aff06b) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3318,7 +3374,7 @@ ROM_END
 P1-112A (ROM board)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( hypreac2 )
 	ROM_REGION16_LE( 0x200000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "u2.bin",  0x000000, 0x080000, CRC(05c93266) SHA1(0833e80f67ccb4ac17e771fa04dc6f433554a34f) )
@@ -3350,7 +3406,7 @@ ROM_START( hypreac2 )
 	ROM_REGION16_BE( 0x400000, "ensoniq.2", 0 )	/* Samples */
 	ROM_LOAD16_WORD_SWAP( "s16-1-07.u42", 0x000000, 0x400000, CRC(42bcb41b) SHA1(060312b19bd52770410cec1f77e5d8d6478d80eb) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3359,7 +3415,7 @@ ROM_END
 (c)1996 Visco, SSV System
 
 ***************************************************************************/
-
+#if 0
 ROM_START( janjans1 )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "jj1-data.bin", 0x000000, 0x200000, CRC(6734537e) SHA1(a40f84479141a6f33ce465e66ba9313b54915002) )
@@ -3391,7 +3447,7 @@ ROM_START( janjans1 )
 	ROM_REGION16_BE( 0x400000, "ensoniq.1", ROMREGION_ERASE | 0 )	/* Samples */
 	ROM_LOAD16_BYTE( "jj1-snd1.bin", 0x000000, 0x200000, CRC(9b3a7ae5) SHA1(193743fcce779c4a8a73a44c54b5391d08116331) )
 ROM_END
-
+#endif
 /***************************************************************************
 
             Lovely Pop Mahjong JangJang Shimasho 2 (Japan)
@@ -3406,7 +3462,7 @@ NEC D71051 (DIP28)
 2x 8-pin connectors for extra controls
 
 ***************************************************************************/
-
+#if 0
 ROM_START( janjans2 )
     ROM_REGION16_LE( 0x400000, "user1", 0 )        /* V60 Code */
     ROM_LOAD16_WORD( "jan2-dat.u28",  0x000000, 0x200000, CRC(0c9c62bf) SHA1(17c6eea7cec05860c238cc22706fec1a8e3d9263) )
@@ -3434,7 +3490,7 @@ ROM_START( janjans2 )
     ROM_REGION16_BE( 0x400000, "ensoniq.1", ROMREGION_ERASE | 0 )    /* Samples */
     ROM_LOAD16_BYTE( "jan2-snd1.u33", 0x000000, 0x200000, CRC(cbcac4a6) SHA1(f0c57fa6784e910bdb94f046d09e58e26921773b) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3479,7 +3535,7 @@ addr   old  this
 1FFF7: FF   00
 
 ***************************************************************************/
-
+#if 0
 ROM_START( jsk )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )
 	ROM_LOAD16_BYTE( "jsk-u72.bin", 0x00000, 0x80000, CRC(db6b2554) SHA1(c4c6617461e1d3f8660a2b97fd2c38ef245f0d4a) )
@@ -3509,7 +3565,7 @@ ROM_START( jsk )
 	ROM_REGION16_BE( 0x400000, "ensoniq.3", 0 ) /* Samples */
 	ROM_COPY( "ensoniq.0", 0x000000, 0x000000, 0x400000 )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3520,7 +3576,7 @@ ROM_END
 STS-0001 (ROM board)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( keithlcy )
 	ROM_REGION16_LE( 0x200000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "vg002-07.u28", 0x000000, 0x100000, CRC(57f80ff5) SHA1(9dcc35a79d3799407190d113e0f1b57864d6c56a) )	// "SETA SoundDriver"
@@ -3537,7 +3593,7 @@ ROM_START( keithlcy )
 	ROM_LOAD16_WORD_SWAP( "vg002-05.u29", 0x000000, 0x200000, CRC(66aecd79) SHA1(7735034b8fb35ad5e7916acd0c2e224a7c62e195) )
 	ROM_LOAD16_WORD_SWAP( "vg002-06.u33", 0x200000, 0x200000, CRC(75d8c8ea) SHA1(545768ac6d8953cd3044680953476276337a94b9) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3567,7 +3623,7 @@ KK2_SND1.BIN [e5a963e1] /
 (socket for DATA ROM is empty)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( koikois2 )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 //  socket for DATA ROM is empty
@@ -3601,7 +3657,7 @@ ROM_START( koikois2 )
 	ROM_REGION16_BE( 0x400000, "ensoniq.3", 0 ) /* Samples */
 	ROM_COPY( "ensoniq.1", 0x000000, 0x000000, 0x400000 )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3617,7 +3673,7 @@ Others:     M62X42B (RTC?)
             Ni-Cd Battery
 
 ***************************************************************************/
-
+#if 0
 ROM_START( meosism )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "s15-2-2.u47", 0x000000, 0x080000, CRC(2ab0373f) SHA1(826aec3b9698ec5db5d7a72c3a24b1ef779fb227) )
@@ -3635,7 +3691,7 @@ ROM_START( meosism )
 	ROM_LOAD16_WORD_SWAP( "s15-1-4.u45", 0x000000, 0x200000, CRC(0c6738a7) SHA1(acf9056bb052db7a11cf903d77ab16425d813835) )
 	ROM_LOAD16_WORD_SWAP( "s15-1-3.u43", 0x200000, 0x200000, CRC(d7e83178) SHA1(74e5c09f6d3b2c8e1c1cc2b0eab0490b5bbc9099) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3666,7 +3722,7 @@ Other parts:    uPD71051
                 OSC 8.0000MHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( mslider )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "ms-pl.bin", 0x000000, 0x080000, CRC(70b2a05d) SHA1(387cf67e3e505c4cc1b5cd0b6c9fb3bc27d07e24) )
@@ -3688,7 +3744,7 @@ ROM_START( mslider )
 	ROM_LOAD16_WORD_SWAP( "ms-snd0.bin", 0x000000, 0x200000, CRC(cda6e3a5) SHA1(28ad8f34bc4f907654582f3522b377b97234eba8) )
 	ROM_LOAD16_WORD_SWAP( "ms-snd1.bin", 0x200000, 0x200000, CRC(8f484b35) SHA1(cbf3ee7ec6337915f9d90a5b43d2de1eaa5537d0) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3697,7 +3753,7 @@ ROM_END
 (c)1998 Visco, SSV System
 
 ***************************************************************************/
-
+#if 0
 ROM_START( ryorioh )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD( "ryorioh.dat",      0x000000, 0x200000, CRC(d1335a6a) SHA1(a5670ab3c399736232baaabc59573bdb3bf762da) )
@@ -3722,7 +3778,7 @@ ROM_START( ryorioh )
 	ROM_REGION16_BE( 0x400000, "ensoniq.0", ROMREGION_ERASE | 0 )	/* Samples */
 	ROM_LOAD16_BYTE( "ryorioh.snd", 0x000000, 0x200000, CRC(7bd38b76) SHA1(d8490b4af839ef0802b8b2a47277fcd4091e4d37) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3758,7 +3814,7 @@ ST-0006 (Video controller - 32768 palettes from 24bit color)
 ST-0007 (System controller)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( srmp4 )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "sx001-14.prl", 0x000000, 0x080000, CRC(19aaf46e) SHA1(0c0f5acc1880971c56e7e2c2e3ad7c2932b82d4b) )
@@ -3783,7 +3839,8 @@ ROM_START( srmp4 )
 	ROM_LOAD16_WORD_SWAP( "sx001-10.sd0", 0x000000, 0x200000, CRC(45409ef1) SHA1(327d0a63deac6f0f8b9a408a321c03dd4e965569) )
 	ROM_RELOAD(                           0x200000, 0x200000             )
 ROM_END
-
+#endif
+#if 0
 ROM_START( srmp4o )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "sx001-11.prl", 0x000000, 0x080000, CRC(dede3e64) SHA1(6fe998babfd2ad8f268c59bd365115a2d7cfc8f9) )
@@ -3808,7 +3865,7 @@ ROM_START( srmp4o )
 	ROM_LOAD16_WORD_SWAP( "sx001-10.sd0", 0x000000, 0x200000, CRC(45409ef1) SHA1(327d0a63deac6f0f8b9a408a321c03dd4e965569) )
 	ROM_RELOAD(                           0x200000, 0x200000             )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3817,7 +3874,7 @@ ROM_END
 (c)1997 Seta, SSV system
 
 ***************************************************************************/
-
+#if 0
 ROM_START( srmp7 )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "sx015-10.dat", 0x000000, 0x200000, CRC(fad3ac6a) SHA1(9a4695c06bc74ca4de0c1a83bdf38f6651c0e2a1) )
@@ -3863,7 +3920,7 @@ ROM_START( srmp7 )
 	ROM_LOAD16_BYTE( "sx015-03.s3", 0x000000, 0x200000, CRC(5b51ab21) SHA1(cf3e86e41f7984208984d6486b04cec117dadc18) )
 	ROM_LOAD16_BYTE( "sx015-01.s5", 0x400000, 0x200000, CRC(481b00ed) SHA1(2c3d158dd5be9af0ee57fd5dd94d2ec75e28b182) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3999,6 +4056,7 @@ ROM_START( survarts )
 	ROM_LOAD( "gal16v8b.u5",   0x0000, 0x0117, CRC(378ce368) SHA1(cc068c9b63e6f91165f9caec581645ad45b2d3d0) )
 ROM_END
 
+#if 0
 ROM_START( survartsu )
 	ROM_REGION16_LE( 0x100000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "usa-pr-l.u4", 0x000000, 0x080000, CRC(fa328673) SHA1(f7217eaa2a8d3fb7f706fa1aecaaa5b1b8d5e32c) )
@@ -4027,7 +4085,7 @@ ROM_START( survartsu )
 	ROM_LOAD16_WORD_SWAP( "si001-12.u7", 0x200000, 0x100000, CRC(e9b2b45b) SHA1(17fd27cdb8a0b9932cb1e71e0547c0d9d6fc7d06) ) /* S2 */
 	ROM_LOAD16_WORD_SWAP( "si001-13.u6", 0x300000, 0x100000, CRC(d66a7e26) SHA1(57b659daef00421b6742963f792bd5e020f625c9) ) /* S3 */
 ROM_END
-
+#endif
 /***************************************************************************
 
                         Dynagears
@@ -4112,7 +4170,7 @@ Chips:  DX-102 x2
         64k NVRAM
 
 ***************************************************************************/
-
+#if 0
 ROM_START( sxyreact )
 	ROM_REGION16_LE( 0x200000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_BYTE( "ac414e00.u2",  0x000000, 0x080000, CRC(d5dd7593) SHA1(ad1c7c2f27e0423ab346172a5c91316c9c0b3620) )
@@ -4146,7 +4204,7 @@ ROM_START( sxyreact )
 	ROM_REGION16_BE( 0x400000, "ensoniq.2", 0 )	/* Samples */
 	ROM_COPY( "ensoniq.1", 0x000000,    0x200000, 0x200000 )
 ROM_END
-
+#endif
 /***************************************************************************
 
                         Pachinko Sexy Reaction 2 (Japan)
@@ -4200,7 +4258,7 @@ Notes:
       U32      - ST Microelectronics M27C160 16MBit EPROM (DIP42)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( sxyreac2 )
 	ROM_REGION16_LE( 0x200000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "ac1714e00.u32",  0x000000, 0x200000, CRC(78075d70) SHA1(05c84bb32c6f97fceb5436d192c14cac79d9ab07) )
@@ -4227,7 +4285,7 @@ ROM_START( sxyreac2 )
 	ROM_REGION16_BE( 0x400000, "ensoniq.2", 0 )	/* Samples */
 	ROM_COPY( "ensoniq.1", 0x000000,    0x200000, 0x200000 )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -4467,7 +4525,7 @@ Vasara 2 has a secret character code like the Raizing games:
     To enable this character full time, set dip 8 of switch 2
 
 ****************************************************************************/
-
+#if 0
 ROM_START( vasara )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "data.u34",  0x000000, 0x200000, CRC(7704cc7e) SHA1(62bb018b7f0c7ee67fee37de17bb22a73bb9e420) )
@@ -4488,7 +4546,8 @@ ROM_START( vasara )
 	ROM_REGION16_BE( 0x400000, "ensoniq.1", ROMREGION_ERASE | 0 )	/* Samples */
 	ROM_LOAD16_BYTE( "s1.u37", 0x000000, 0x200000, CRC(5f303698) SHA1(bd6495f912aa9d761d245ef0a1566d9d7bdbb2ad) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vasara2 )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "data.u34",  0x000000, 0x200000, CRC(493d0103) SHA1(fda68fb089328cabb3bbd52f8703b445a9509bf1) )
@@ -4509,7 +4568,8 @@ ROM_START( vasara2 )
 	ROM_REGION16_BE( 0x400000, "ensoniq.1", ROMREGION_ERASE | 0 )	/* Samples */
 	ROM_LOAD16_BYTE( "s1.u37", 0x000000, 0x200000, CRC(11cd7098) SHA1(f75288b5c89df039dfb41d66bd275cda8605e75a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vasara2a )
 	ROM_REGION16_LE( 0x400000, "user1", 0 )		/* V60 Code */
 	ROM_LOAD16_WORD( "data.u34",     0x000000, 0x200000, CRC(493d0103) SHA1(fda68fb089328cabb3bbd52f8703b445a9509bf1) )
@@ -4530,7 +4590,7 @@ ROM_START( vasara2a )
 	ROM_REGION16_BE( 0x400000, "ensoniq.1", ROMREGION_ERASE | 0 )	/* Samples */
 	ROM_LOAD16_BYTE( "s1.u37", 0x000000, 0x200000, CRC(11cd7098) SHA1(f75288b5c89df039dfb41d66bd275cda8605e75a) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Mobile Suit Gundam Final Shooting
@@ -4638,30 +4698,30 @@ ROM_END
 //     year   rom       clone     machine   inputs    init      monitor manufacturer          title                                               flags
 
 GAME( 1993,  dynagear, 0,        dynagear, dynagear, dynagear, ROT0,   "Sammy",              "Dyna Gear",                                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1993,  keithlcy, 0,        keithlcy, keithlcy, keithlcy, ROT0,   "Visco",              "Dramatic Adventure Quiz Keith & Lucy (Japan)",     GAME_NO_COCKTAIL )
-GAME( 1993,  srmp4,    0,        srmp4,    srmp4,    srmp4,    ROT0,   "Seta",               "Super Real Mahjong PIV (Japan)",                   GAME_NO_COCKTAIL )
-GAME( 1993,  srmp4o,   srmp4,    srmp4,    srmp4,    srmp4,    ROT0,   "Seta",               "Super Real Mahjong PIV (Japan, older set)",        GAME_NO_COCKTAIL ) // by the numbering of the program roms this should be older
+//GAME( 1993,  keithlcy, 0,        keithlcy, keithlcy, keithlcy, ROT0,   "Visco",              "Dramatic Adventure Quiz Keith & Lucy (Japan)",     GAME_NO_COCKTAIL )
+//GAME( 1993,  srmp4,    0,        srmp4,    srmp4,    srmp4,    ROT0,   "Seta",               "Super Real Mahjong PIV (Japan)",                   GAME_NO_COCKTAIL )
+//GAME( 1993,  srmp4o,   srmp4,    srmp4,    srmp4,    srmp4,    ROT0,   "Seta",               "Super Real Mahjong PIV (Japan, older set)",        GAME_NO_COCKTAIL ) // by the numbering of the program roms this should be older
 GAME( 1993,  survarts, 0,        survarts, survarts, survarts, ROT0,   "Sammy",              "Survival Arts (World)",                            GAME_NO_COCKTAIL )
-GAME( 1993,  survartsu,survarts, survarts, survarts, survarts, ROT0,   "American Sammy",     "Survival Arts (USA)",                              GAME_NO_COCKTAIL )
+//GAME( 1993,  survartsu,survarts, survarts, survarts, survarts, ROT0,   "American Sammy",     "Survival Arts (USA)",                              GAME_NO_COCKTAIL )
 GAME( 1994,  drifto94, 0,        drifto94, drifto94, drifto94, ROT0,   "Visco",              "Drift Out '94 - The Hard Order (Japan)",           GAME_NO_COCKTAIL )
-GAME( 1994,  eaglshot, 0,        eaglshot, eaglshot, eaglshot, ROT0,   "Sammy",              "Eagle Shot Golf",                                  GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1995,  hypreact, 0,        hypreact, hypreact, hypreact, ROT0,   "Sammy",              "Mahjong Hyper Reaction (Japan)",                   GAME_NO_COCKTAIL )
+//GAME( 1994,  eaglshot, 0,        eaglshot, eaglshot, eaglshot, ROT0,   "Sammy",              "Eagle Shot Golf",                                  GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1995,  hypreact, 0,        hypreact, hypreact, hypreact, ROT0,   "Sammy",              "Mahjong Hyper Reaction (Japan)",                   GAME_NO_COCKTAIL )
 GAME( 1994,  twineag2, 0,        twineag2, twineag2, twineag2, ROT270, "Seta",               "Twin Eagle II - The Rescue Mission",               GAME_NO_COCKTAIL )
 GAME( 1995,  gdfs,     0,        gdfs,     gdfs,     gdfs,     ROT0,   "Banpresto",          "Mobil Suit Gundam Final Shooting (Japan)",         GAME_NO_COCKTAIL )
 GAME( 1995,  ultrax,   0,        ultrax,   ultrax,   ultrax,   ROT270, "Banpresto + Tsuburaya Prod.", "Ultra X Weapons / Ultra Keibitai",        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1996,  janjans1, 0,        janjans1, janjans1, janjans1, ROT0,   "Visco",              "Lovely Pop Mahjong JangJang Shimasho (Japan)",     GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1996?, meosism,  0,        meosism,  meosism,  meosism,  ROT0,   "Sammy",              "Meosis Magic (Japan)",                             GAME_NO_COCKTAIL )
+//GAME( 1996,  janjans1, 0,        janjans1, janjans1, janjans1, ROT0,   "Visco",              "Lovely Pop Mahjong JangJang Shimasho (Japan)",     GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996?, meosism,  0,        meosism,  meosism,  meosism,  ROT0,   "Sammy",              "Meosis Magic (Japan)",                             GAME_NO_COCKTAIL )
 GAME( 1996,  stmblade, 0,        stmblade, stmblade, stmblade, ROT270, "Visco",              "Storm Blade (US)",                                 GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1997,  hypreac2, 0,        hypreac2, hypreac2, hypreac2, ROT0,   "Sammy",              "Mahjong Hyper Reaction 2 (Japan)",                 GAME_NO_COCKTAIL )
-GAME( 1997,  jsk,      0,        jsk,      jsk,      jsk,      ROT0,   "Visco",              "Joryuu Syougi Kyoushitsu (Japan)",                 GAME_NO_COCKTAIL )
-GAME( 1997,  koikois2, 0,        janjans1, koikois2, janjans1, ROT0,   "Visco",              "Koi Koi Shimasho 2 - Super Real Hanafuda (Japan)", GAME_NO_COCKTAIL )
-GAME( 1997,  mslider,  0,        mslider,  mslider,  mslider,  ROT0,   "Visco / Datt Japan", "Monster Slider (Japan)",                           GAME_NO_COCKTAIL )
-GAME( 1997,  srmp7,    0,        srmp7,    srmp7,    srmp7,    ROT0,   "Seta",               "Super Real Mahjong P7 (Japan)",                    GAME_NO_COCKTAIL | GAME_IMPERFECT_SOUND )
-GAME( 1998,  ryorioh,  0,        ryorioh,  ryorioh,  ryorioh,  ROT0,   "Visco",              "Gourmet Battle Quiz Ryohrioh CooKing (Japan)",     GAME_NO_COCKTAIL )
-GAME( 1998,  sxyreact, 0,        sxyreact, sxyreact, sxyreact, ROT0,   "Sammy",              "Pachinko Sexy Reaction (Japan)",                   GAME_NO_COCKTAIL )
-GAME( 1999,  sxyreac2, 0,        sxyreact, sxyreact, sxyreac2, ROT0,   "Sammy",              "Pachinko Sexy Reaction 2 (Japan)",                 GAME_NO_COCKTAIL )
-GAME( 1999,  cairblad, 0,        sxyreact, cairblad, sxyreact, ROT270, "Sammy",              "Change Air Blade (Japan)",                         GAME_NO_COCKTAIL )
-GAME( 2000,  janjans2, 0,        janjans1, janjans2, janjans1, ROT0,   "Visco",              "Lovely Pop Mahjong JangJang Shimasho 2 (Japan)",   GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2000,  vasara,   0,        ryorioh,  vasara,   vasara,   ROT270, "Visco",              "Vasara",                                           GAME_NO_COCKTAIL )
-GAME( 2001,  vasara2,  0,        ryorioh,  vasara2,  vasara,   ROT270, "Visco",              "Vasara 2 (set 1)",                                 GAME_NO_COCKTAIL )
-GAME( 2001,  vasara2a, vasara2,  ryorioh,  vasara2,  vasara,   ROT270, "Visco",              "Vasara 2 (set 2)",                                 GAME_NO_COCKTAIL )
+//GAME( 1997,  hypreac2, 0,        hypreac2, hypreac2, hypreac2, ROT0,   "Sammy",              "Mahjong Hyper Reaction 2 (Japan)",                 GAME_NO_COCKTAIL )
+//GAME( 1997,  jsk,      0,        jsk,      jsk,      jsk,      ROT0,   "Visco",              "Joryuu Syougi Kyoushitsu (Japan)",                 GAME_NO_COCKTAIL )
+//GAME( 1997,  koikois2, 0,        janjans1, koikois2, janjans1, ROT0,   "Visco",              "Koi Koi Shimasho 2 - Super Real Hanafuda (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1997,  mslider,  0,        mslider,  mslider,  mslider,  ROT0,   "Visco / Datt Japan", "Monster Slider (Japan)",                           GAME_NO_COCKTAIL )
+//GAME( 1997,  srmp7,    0,        srmp7,    srmp7,    srmp7,    ROT0,   "Seta",               "Super Real Mahjong P7 (Japan)",                    GAME_NO_COCKTAIL | GAME_IMPERFECT_SOUND )
+//GAME( 1998,  ryorioh,  0,        ryorioh,  ryorioh,  ryorioh,  ROT0,   "Visco",              "Gourmet Battle Quiz Ryohrioh CooKing (Japan)",     GAME_NO_COCKTAIL )
+//GAME( 1998,  sxyreact, 0,        sxyreact, sxyreact, sxyreact, ROT0,   "Sammy",              "Pachinko Sexy Reaction (Japan)",                   GAME_NO_COCKTAIL )
+//GAME( 1999,  sxyreac2, 0,        sxyreact, sxyreact, sxyreac2, ROT0,   "Sammy",              "Pachinko Sexy Reaction 2 (Japan)",                 GAME_NO_COCKTAIL )
+//GAME( 1999,  cairblad, 0,        sxyreact, cairblad, sxyreact, ROT270, "Sammy",              "Change Air Blade (Japan)",                         GAME_NO_COCKTAIL )
+//GAME( 2000,  janjans2, 0,        janjans1, janjans2, janjans1, ROT0,   "Visco",              "Lovely Pop Mahjong JangJang Shimasho 2 (Japan)",   GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2000,  vasara,   0,        ryorioh,  vasara,   vasara,   ROT270, "Visco",              "Vasara",                                           GAME_NO_COCKTAIL )
+//GAME( 2001,  vasara2,  0,        ryorioh,  vasara2,  vasara,   ROT270, "Visco",              "Vasara 2 (set 1)",                                 GAME_NO_COCKTAIL )
+//GAME( 2001,  vasara2a, vasara2,  ryorioh,  vasara2,  vasara,   ROT270, "Visco",              "Vasara 2 (set 2)",                                 GAME_NO_COCKTAIL )

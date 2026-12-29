@@ -167,12 +167,14 @@ static INPUT_PORTS_START( travrusa )
 INPUT_PORTS_END
 
 /* same as travrusa, no "Title" switch */
+#if 0
 static INPUT_PORTS_START( motorace )
 	PORT_INCLUDE( travrusa )
 
 	PORT_MODIFY("DSW2")
 	PORT_DIPUNUSED( 0x20, IP_ACTIVE_LOW )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( shtrider )
 	PORT_START("SYSTEM")
@@ -375,6 +377,7 @@ ROM_START( travrusa )
 	ROM_LOAD( "tbp24s10.3",   0x0220, 0x0100, CRC(76062638) SHA1(7378a26cf455d9d3df90929dc665870514c34b54) ) /* sprite lookup table */
 ROM_END
 
+#if 0
 ROM_START( motorace )
 	ROM_REGION( 0x12000, "maincpu", 0 )
 	ROM_LOAD( "mr.cpu",       0x0000, 0x2000, CRC(89030b0c) SHA1(dec4209385bbccff4a3c0d93d6507110ef841331) )	/* encrypted */
@@ -400,7 +403,7 @@ ROM_START( motorace )
 	ROM_LOAD( "tbp18s.2",     0x0200, 0x0020, CRC(a1130007) SHA1(9deb0eed75dd06e86f83c819a3393158be7c9dce) ) /* sprite palette */
 	ROM_LOAD( "tbp24s10.3",   0x0220, 0x0100, CRC(76062638) SHA1(7378a26cf455d9d3df90929dc665870514c34b54) ) /* sprite lookup table */
 ROM_END
-
+#endif
 /* it's probably a bootleg of the original Seibu version with the roms decrypted (no epoxy block) */
 ROM_START( shtrider )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -429,6 +432,7 @@ ROM_START( shtrider )
 	ROM_LOAD( "3.bpr",   0x0220, 0x0100, CRC(5db47092) SHA1(8e234ee88143755a4fd5ec86a03b55be5f9c5db8) )
 ROM_END
 
+#if 0
 ROM_START( shtridera )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1.bin",   0x0000, 0x2000, CRC(eb51315c) SHA1(0101c008b6731cd8ec796fee645113e2be79bd08) ) /* was inside epoxy block with cpu, encrypted */
@@ -455,7 +459,8 @@ ROM_START( shtridera )
 	ROM_LOAD( "4.bpr",   0x0200, 0x0020, CRC(ee97c581) SHA1(a5d0ba5e03f3bcbdd72f89f0495a98cef2821e59) )
 	ROM_LOAD( "3.bpr",   0x0220, 0x0100, CRC(5db47092) SHA1(8e234ee88143755a4fd5ec86a03b55be5f9c5db8) )
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( motorace )
 {
 	int A,j;
@@ -473,7 +478,8 @@ static DRIVER_INIT( motorace )
 
 		free(buffer);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( shtridra )
 {
 	int A;
@@ -483,10 +489,10 @@ static DRIVER_INIT( shtridra )
 	for (A = 0; A < 0x2000; A++)
 		rom[A] = BITSWAP8(rom[A],7,5,6,3,4,2,1,0);
 }
-
+#endif
 
 
 GAME( 1983, travrusa, 0,        travrusa, travrusa, 0,        ROT270, "Irem", "Traverse USA / Zippy Race", 0 )
-GAME( 1983, motorace, travrusa, travrusa, motorace, motorace, ROT270, "Irem (Williams license)", "MotoRace USA", 0 )
+//GAME( 1983, motorace, travrusa, travrusa, motorace, motorace, ROT270, "Irem (Williams license)", "MotoRace USA", 0 )
 GAME( 1985, shtrider, 0,        shtrider, shtrider, 0,        ROT270|ORIENTATION_FLIP_X, "Seibu Kaihatsu", "Shot Rider", 0 )
-GAME( 1984, shtridera,shtrider, shtrider, shtrider, shtridra, ROT270|ORIENTATION_FLIP_X, "Seibu Kaihatsu (Sigma license)", "Shot Rider (Sigma license)", 0 )
+//GAME( 1984, shtridera,shtrider, shtrider, shtrider, shtridra, ROT270|ORIENTATION_FLIP_X, "Seibu Kaihatsu (Sigma license)", "Shot Rider (Sigma license)", 0 )

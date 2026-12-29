@@ -60,14 +60,15 @@ Code disassembling
 #include "video/mc6845.h"
 #include "machine/8255ppi.h"
 
+#if 0
 static tilemap *bg_tilemap;
 static UINT8 mux_data;
 static int bank;
 static UINT8 *cus_ram;
 static UINT8 prot_lock;
-
+#endif
 #define MASTER_CLOCK XTAL_12MHz
-
+#if 0
 static TILE_GET_INFO( y_get_bg_tile_info )
 {
 	int code = videoram[tile_index];
@@ -79,21 +80,22 @@ static TILE_GET_INFO( y_get_bg_tile_info )
 			color & 0x7,
 			0);
 }
-
-
+#endif
+#if 0
 static VIDEO_START( yumefuda )
 {
 	bg_tilemap = tilemap_create(machine, y_get_bg_tile_info,tilemap_scan_rows,8,8,32,32);
 }
-
+#endif
+#if 0
 static VIDEO_UPDATE( yumefuda )
 {
 	tilemap_draw(bitmap,cliprect,bg_tilemap,0,0);
 	return 0;
 }
-
+#endif
 /***************************************************************************************/
-
+#if 0
 static const gfx_layout charlayout =
 {
 	8,8,
@@ -104,57 +106,66 @@ static const gfx_layout charlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( yumefuda )
 	GFXDECODE_ENTRY( "gfx1", 0x0000, charlayout,   0, 8 )
 GFXDECODE_END
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( yumefuda_vram_w )
 {
 	videoram[offset] = data;
 	tilemap_mark_tile_dirty(bg_tilemap,offset);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( yumefuda_cram_w )
 {
 	colorram[offset] = data;
 	tilemap_mark_tile_dirty(bg_tilemap,offset);
 }
+#endif
 
 /*Custom RAM (Thrash Protection)*/
+#if 0
 static READ8_HANDLER( custom_ram_r )
 {
 //  logerror("Custom RAM read at %02x PC = %x\n",offset+0xaf80,cpu_get_pc(space->cpu));
 	return cus_ram[offset];// ^ 0x55;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( custom_ram_w )
 {
 //  logerror("Custom RAM write at %02x : %02x PC = %x\n",offset+0xaf80,data,cpu_get_pc(space->cpu));
 	if(prot_lock) { cus_ram[offset] = data; }
 }
+#endif
 
 /*this might be used as NVRAM commands btw*/
+#if 0
 static WRITE8_HANDLER( prot_lock_w )
 {
 //  logerror("PC %04x Prot lock value written %02x\n",cpu_get_pc(space->cpu),data);
 	prot_lock = data;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( eeprom_w )
 {
 	eeprom_write_bit(data & 0x04);
 	eeprom_set_cs_line((data & 0x02) ? CLEAR_LINE : ASSERT_LINE);
 	eeprom_set_clock_line((data & 0x08) ? ASSERT_LINE : CLEAR_LINE);
 }
-
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( eeprom_r )
 {
 	return ((~eeprom_read_bit() & 0x01)<<6) | (input_port_read(device->machine, "SYSTEM") & ~0x40);
 }
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( mux_r )
 {
 	switch(mux_data)
@@ -170,7 +181,8 @@ static READ8_DEVICE_HANDLER( mux_r )
 
 	return 0xff;
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( mux_w )
 {
 	int new_bank = (data&0xc0)>>6;
@@ -190,7 +202,8 @@ static WRITE8_DEVICE_HANDLER( mux_w )
 
 	mux_data = data & ~0xc0;
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( yumefuda_output_w )
 {
 	coin_counter_w(0,~data & 4);
@@ -200,7 +213,8 @@ static WRITE8_DEVICE_HANDLER( yumefuda_output_w )
 	//data & 0x08 divider (active HIGH)
 	flip_screen_set(device->machine, ~data & 0x20);
 }
-
+#endif
+#if 0
 static const ay8910_interface ay8910_config =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -210,7 +224,8 @@ static const ay8910_interface ay8910_config =
 	DEVCB_HANDLER(yumefuda_output_w),
 	DEVCB_NULL
 };
-
+#endif
+#if 0
 static const mc6845_interface mc6845_intf =
 {
 	"screen",	/* screen we are acting on */
@@ -224,7 +239,8 @@ static const mc6845_interface mc6845_intf =
 	DEVCB_NULL,	/* VSYNC callback */
 	NULL		/* update address callback */
 };
-
+#endif
+#if 0
 static const ppi8255_interface ppi8255_intf =
 {
 	DEVCB_NULL,						/* Port A read */
@@ -234,9 +250,9 @@ static const ppi8255_interface ppi8255_intf =
 	DEVCB_NULL,						/* Port B write */
 	DEVCB_NULL						/* Port C write */
 };
-
+#endif
 /***************************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x9fff) AM_ROMBANK(1)
@@ -249,7 +265,8 @@ static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd000, 0xd3ff) AM_RAM_WRITE(yumefuda_cram_w) AM_BASE(&colorram)
 	AM_RANGE(0xe000, 0xffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( port_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_DEVWRITE("crtc", mc6845_address_w)
@@ -259,14 +276,16 @@ static ADDRESS_MAP_START( port_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x80, 0x83) AM_DEVREADWRITE("ppi8255_0", ppi8255_r, ppi8255_w)
 	AM_RANGE(0xc0, 0xc0) AM_WRITE(watchdog_reset_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static MACHINE_RESET( yumefuda )
 {
 	mux_data = 0;
 	bank = -1;
 	prot_lock = 0;
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( yumefuda )
 
 	/* basic machine hardware */
@@ -305,9 +324,9 @@ static MACHINE_DRIVER_START( yumefuda )
 	MDRV_SOUND_CONFIG(ay8910_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( yumefuda )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_SERVICE1 ) PORT_NAME("Reset SW") //doesn't work?
@@ -398,10 +417,10 @@ static INPUT_PORTS_START( yumefuda )
 	PORT_DIPSETTING(    0x80, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Cocktail ) )//pressing Flip-Flop button makes the screen flip
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************************/
 
-
+#if 0
 ROM_START( yumefuda )
 	ROM_REGION( 0x18000, "maincpu", 0 ) /* code */
 	ROM_LOAD("zg004y02.u43", 0x00000, 0x8000, CRC(974c543c) SHA1(56aeb318cb00445f133246dfddc8c24bb0c23f2d))
@@ -413,5 +432,5 @@ ROM_START( yumefuda )
 	ROM_LOAD("zg001004.u4", 0x8000, 0x4000, CRC(d8676435) SHA1(9b6df5378948f492717e1a4d9c833ddc5a9e8225))
 	ROM_LOAD("zg001003.u3", 0xc000, 0x4000, CRC(5822ff27) SHA1(d40fa0790de3c912f770ef8f610bd8c42bc3500f))
 ROM_END
-
-GAME( 1991, yumefuda, 0, yumefuda, yumefuda, 0, ROT0, "Alba", "(Medal) Yumefuda [BET]", GAME_NO_COCKTAIL )
+#endif
+//GAME( 1991, yumefuda, 0, yumefuda, yumefuda, 0, ROT0, "Alba", "(Medal) Yumefuda [BET]", GAME_NO_COCKTAIL )

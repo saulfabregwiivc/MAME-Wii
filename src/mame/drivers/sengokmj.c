@@ -50,6 +50,7 @@ RSSENGO1.68
 RSSENGO2.72   chr.
 
 *******************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/nec/nec.h"
@@ -345,6 +346,8 @@ ROM_START( sengokmj )
 	ROM_REGION( 0x200, "user1", 0 ) /* not used */
 	ROM_LOAD( "rs006.89", 0x000, 0x200, CRC(96f7646e) SHA1(400a831b83d6ac4d2a46ef95b97b1ee237099e44) ) /* Priority */
 ROM_END
+#endif
 
-GAME( 1991, sengokmj, 0, sengokmj, sengokmj, 0, ROT0, "Sigma", "Sengoku Mahjong [BET] (Japan)", GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1991, sengokmj, 0, sengokmj, sengokmj, 0, ROT0, "Sigma", "Sengoku Mahjong [BET] (Japan)", GAME_IMPERFECT_GRAPHICS )
 /*Non-Bet Version?*/

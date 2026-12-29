@@ -28,8 +28,6 @@
 #include "machine/eeprom.h"
 #include <ctype.h>
 
-
-
 /***************************************************************************
     CONSTANTS
 ***************************************************************************/
@@ -81,7 +79,7 @@ struct _debugcpu_private
 /***************************************************************************
     FUNCTION PROTOTYPES
 ***************************************************************************/
-
+#ifndef __WII__
 /* internal helpers */
 static void debug_cpu_exit(running_machine *machine);
 static void on_vblank(const device_config *device, void *param, int vblank_state);
@@ -123,6 +121,7 @@ static UINT64 get_logunmap(void *globalref, void *ref);
 static void set_logunmap(void *globalref, void *ref, UINT64 value);
 static UINT64 get_cpu_reg(void *globalref, void *ref);
 static void set_cpu_reg(void *globalref, void *ref, UINT64 value);
+#endif
 
 
 
@@ -132,17 +131,19 @@ static void set_cpu_reg(void *globalref, void *ref, UINT64 value);
 
 const express_callbacks debug_expression_callbacks =
 {
+#ifndef __WII__
 	expression_read_memory,
 	expression_write_memory,
 	expression_validate
+#endif
 };
+
 
 
 
 /***************************************************************************
     INITIALIZATION AND CLEANUP
 ***************************************************************************/
-
 /*-------------------------------------------------
     debug_cpu_init - initialize the CPU
     information for debugging
@@ -150,6 +151,7 @@ const express_callbacks debug_expression_callbacks =
 
 void debug_cpu_init(running_machine *machine)
 {
+#ifndef __WII__
 	const device_config *first_screen = video_screen_first(machine->config);
 	debugcpu_private *global;
 	const device_config *cpu;
@@ -254,6 +256,9 @@ void debug_cpu_init(running_machine *machine)
 		video_screen_register_vblank_callback(machine->primary_screen, on_vblank, NULL);
 
 	add_exit_callback(machine, debug_cpu_exit);
+#else
+	machine->debugcpu_data = NULL;
+#endif
 }
 
 
@@ -265,6 +270,7 @@ void debug_cpu_init(running_machine *machine)
 
 void debug_cpu_flush_traces(running_machine *machine)
 {
+#ifndef __WII__
 	const device_config *cpu;
 
 	for (cpu = machine->firstcpu; cpu != NULL; cpu = cpu_next(cpu))
@@ -276,6 +282,7 @@ void debug_cpu_flush_traces(running_machine *machine)
 		if (info != NULL && info->trace.file != NULL)
 			fflush(info->trace.file);
 	}
+#endif
 }
 
 
@@ -291,7 +298,11 @@ void debug_cpu_flush_traces(running_machine *machine)
 
 const device_config *debug_cpu_get_visible_cpu(running_machine *machine)
 {
+#ifndef __WII__	
 	return machine->debugcpu_data->visiblecpu;
+#else
+	return NULL;
+#endif
 }
 
 
@@ -302,7 +313,11 @@ const device_config *debug_cpu_get_visible_cpu(running_machine *machine)
 
 int debug_cpu_within_instruction_hook(running_machine *machine)
 {
+#ifndef __WII__
 	return machine->debugcpu_data->within_instruction_hook;
+#else
+	return FALSE;
+#endif
 }
 
 
@@ -313,8 +328,12 @@ int debug_cpu_within_instruction_hook(running_machine *machine)
 
 int debug_cpu_is_stopped(running_machine *machine)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	return (global != NULL) ? (global->execution_state == EXECUTION_STATE_STOPPED) : FALSE;
+#else
+	return FALSE;
+#endif
 }
 
 
@@ -330,7 +349,11 @@ int debug_cpu_is_stopped(running_machine *machine)
 
 symbol_table *debug_cpu_get_global_symtable(running_machine *machine)
 {
+#ifndef __WII__
 	return machine->debugcpu_data->symtable;
+#else
+	return NULL;
+#endif
 }
 
 
@@ -341,7 +364,11 @@ symbol_table *debug_cpu_get_global_symtable(running_machine *machine)
 
 symbol_table *debug_cpu_get_visible_symtable(running_machine *machine)
 {
+#ifndef __WII__
 	return cpu_get_debug_data(machine->debugcpu_data->visiblecpu)->symtable;
+#else
+	return NULL;
+#endif
 }
 
 
@@ -352,7 +379,11 @@ symbol_table *debug_cpu_get_visible_symtable(running_machine *machine)
 
 symbol_table *debug_cpu_get_symtable(const device_config *device)
 {
+#ifndef __WII__
 	return cpu_get_debug_data(device)->symtable;
+#else
+	return NULL;
+#endif
 }
 
 
@@ -369,12 +400,14 @@ symbol_table *debug_cpu_get_symtable(const device_config *device)
 
 int debug_cpu_translate(const address_space *space, int intention, offs_t *address)
 {
+#ifndef __WII__
 	if (space->cpu != NULL && space->cpu->type == CPU)
 	{
 		cpu_debug_data *info = cpu_get_debug_data(space->cpu);
 		if (info->translate != NULL)
 			return (*info->translate)(space->cpu, space->spacenum, intention, address);
 	}
+#endif
 	return TRUE;
 }
 
@@ -386,8 +419,9 @@ int debug_cpu_translate(const address_space *space, int intention, offs_t *addre
 
 offs_t debug_cpu_disassemble(const device_config *device, char *buffer, offs_t pc, const UINT8 *oprom, const UINT8 *opram)
 {
-	cpu_debug_data *info = cpu_get_debug_data(device);
 	offs_t result = 0;
+#ifndef __WII__
+	cpu_debug_data *info = cpu_get_debug_data(device);
 
 	/* check for disassembler override */
 	if (info->dasm_override != NULL)
@@ -433,7 +467,7 @@ offs_t debug_cpu_disassemble(const device_config *device, char *buffer, offs_t p
 	(void) bytes; /* appease compiler */
 }
 #endif
-
+#endif
 	return result;
 }
 
@@ -445,9 +479,11 @@ offs_t debug_cpu_disassemble(const device_config *device, char *buffer, offs_t p
 
 void debug_cpu_set_dasm_override(const device_config *device, cpu_disassemble_func dasm_override)
 {
+#ifndef __WII__
 	cpu_debug_data *info = cpu_get_debug_data(device);
 	if (info != NULL)
 		info->dasm_override = dasm_override;
+#endif
 }
 
 
@@ -464,6 +500,7 @@ void debug_cpu_set_dasm_override(const device_config *device, cpu_disassemble_fu
 
 void debug_cpu_start_hook(const device_config *device, attotime endtime)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
@@ -514,6 +551,7 @@ void debug_cpu_start_hook(const device_config *device, attotime endtime)
 
 	/* recompute the debugging mode */
 	compute_debug_flags(device);
+#endif
 }
 
 
@@ -525,6 +563,7 @@ void debug_cpu_start_hook(const device_config *device, attotime endtime)
 
 void debug_cpu_stop_hook(const device_config *device)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
@@ -539,6 +578,7 @@ void debug_cpu_stop_hook(const device_config *device)
 
 	/* clear the live CPU */
 	global->livecpu = NULL;
+#endif
 }
 
 
@@ -549,6 +589,7 @@ void debug_cpu_stop_hook(const device_config *device)
 
 void debug_cpu_interrupt_hook(const device_config *device, int irqline)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
@@ -559,6 +600,7 @@ void debug_cpu_interrupt_hook(const device_config *device, int irqline)
 		debug_console_printf(device->machine, "Stopped on interrupt (CPU '%s', IRQ %d)\n", device->tag, irqline);
 		compute_debug_flags(device);
 	}
+#endif
 }
 
 
@@ -569,6 +611,7 @@ void debug_cpu_interrupt_hook(const device_config *device, int irqline)
 
 void debug_cpu_exception_hook(const device_config *device, int exception)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
@@ -579,6 +622,7 @@ void debug_cpu_exception_hook(const device_config *device, int exception)
 		debug_console_printf(device->machine, "Stopped on exception (CPU '%s', exception %d)\n", device->tag, exception);
 		compute_debug_flags(device);
 	}
+#endif
 }
 
 
@@ -589,6 +633,7 @@ void debug_cpu_exception_hook(const device_config *device, int exception)
 
 void debug_cpu_instruction_hook(const device_config *device, offs_t curpc)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
@@ -706,6 +751,7 @@ void debug_cpu_instruction_hook(const device_config *device, offs_t curpc)
 
 	/* no longer in debugger code */
 	global->within_instruction_hook = FALSE;
+#endif
 }
 
 
@@ -717,6 +763,7 @@ void debug_cpu_instruction_hook(const device_config *device, offs_t curpc)
 
 void debug_cpu_memory_read_hook(const address_space *space, offs_t address, UINT64 mem_mask)
 {
+#ifndef __WII__
 	cpu_debug_data *info = cpu_get_debug_data(space->cpu);
 
 	/* check watchpoints */
@@ -725,6 +772,7 @@ void debug_cpu_memory_read_hook(const address_space *space, offs_t address, UINT
 	/* check hotspots */
 	if (info->hotspots != NULL)
 		check_hotspots(space, address);
+#endif
 }
 
 
@@ -736,7 +784,9 @@ void debug_cpu_memory_read_hook(const address_space *space, offs_t address, UINT
 
 void debug_cpu_memory_write_hook(const address_space *space, offs_t address, UINT64 data, UINT64 mem_mask)
 {
+#ifndef __WII__
 	watchpoint_check(space, WATCHPOINT_WRITE, address, data, mem_mask);
+#endif
 }
 
 
@@ -752,6 +802,7 @@ void debug_cpu_memory_write_hook(const address_space *space, offs_t address, UIN
 
 void debug_cpu_halt_on_next_instruction(const device_config *device, const char *fmt, ...)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 	va_list arg;
@@ -774,6 +825,7 @@ void debug_cpu_halt_on_next_instruction(const device_config *device, const char 
 	}
 	else
 		global->breakcpu = device;
+#endif
 }
 
 
@@ -784,6 +836,7 @@ void debug_cpu_halt_on_next_instruction(const device_config *device, const char 
 
 void debug_cpu_ignore_cpu(const device_config *device, int ignore)
 {
+#ifndef _WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
@@ -794,6 +847,7 @@ void debug_cpu_ignore_cpu(const device_config *device, int ignore)
 
 	if (device == global->livecpu && ignore)
 		debug_cpu_next_cpu(device->machine);
+#endif
 }
 
 
@@ -804,6 +858,7 @@ void debug_cpu_ignore_cpu(const device_config *device, int ignore)
 
 void debug_cpu_single_step(running_machine *machine, int numsteps)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -813,6 +868,7 @@ void debug_cpu_single_step(running_machine *machine, int numsteps)
 	info->stepaddr = ~0;
 	info->flags |= DEBUG_FLAG_STEPPING;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -824,6 +880,7 @@ void debug_cpu_single_step(running_machine *machine, int numsteps)
 
 void debug_cpu_single_step_over(running_machine *machine, int numsteps)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -833,6 +890,7 @@ void debug_cpu_single_step_over(running_machine *machine, int numsteps)
 	info->stepaddr = ~0;
 	info->flags |= DEBUG_FLAG_STEPPING_OVER;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -843,6 +901,7 @@ void debug_cpu_single_step_over(running_machine *machine, int numsteps)
 
 void debug_cpu_single_step_out(running_machine *machine)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -852,6 +911,7 @@ void debug_cpu_single_step_out(running_machine *machine)
 	info->stepaddr = ~0;
 	info->flags |= DEBUG_FLAG_STEPPING_OUT;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -862,6 +922,7 @@ void debug_cpu_single_step_out(running_machine *machine)
 
 void debug_cpu_go(running_machine *machine, offs_t targetpc)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -870,6 +931,7 @@ void debug_cpu_go(running_machine *machine, offs_t targetpc)
 	info->stopaddr = targetpc;
 	info->flags |= DEBUG_FLAG_STOP_PC;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -880,6 +942,7 @@ void debug_cpu_go(running_machine *machine, offs_t targetpc)
 
 void debug_cpu_go_vblank(running_machine *machine)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -888,6 +951,7 @@ void debug_cpu_go_vblank(running_machine *machine)
 	global->vblank_occurred = FALSE;
 	info->flags |= DEBUG_FLAG_STOP_VBLANK;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -898,6 +962,7 @@ void debug_cpu_go_vblank(running_machine *machine)
 
 void debug_cpu_go_interrupt(running_machine *machine, int irqline)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -906,6 +971,7 @@ void debug_cpu_go_interrupt(running_machine *machine, int irqline)
 	info->stopirq = irqline;
 	info->flags |= DEBUG_FLAG_STOP_INTERRUPT;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -916,6 +982,7 @@ void debug_cpu_go_interrupt(running_machine *machine, int irqline)
 
 void debug_cpu_go_exception(running_machine *machine, int exception)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -924,6 +991,7 @@ void debug_cpu_go_exception(running_machine *machine, int exception)
 	info->stopexception = exception;
 	info->flags |= DEBUG_FLAG_STOP_EXCEPTION;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -934,6 +1002,7 @@ void debug_cpu_go_exception(running_machine *machine, int exception)
 
 void debug_cpu_go_milliseconds(running_machine *machine, UINT64 milliseconds)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -942,6 +1011,7 @@ void debug_cpu_go_milliseconds(running_machine *machine, UINT64 milliseconds)
 	info->stoptime = attotime_add(timer_get_time(machine), ATTOTIME_IN_MSEC(milliseconds));
 	info->flags |= DEBUG_FLAG_STOP_TIME;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -952,6 +1022,7 @@ void debug_cpu_go_milliseconds(running_machine *machine, UINT64 milliseconds)
 
 void debug_cpu_next_cpu(running_machine *machine)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(global->visiblecpu);
 
@@ -959,6 +1030,7 @@ void debug_cpu_next_cpu(running_machine *machine)
 
 	info->flags |= DEBUG_FLAG_STOP_CONTEXT;
 	global->execution_state = EXECUTION_STATE_RUNNING;
+#endif
 }
 
 
@@ -974,6 +1046,7 @@ void debug_cpu_next_cpu(running_machine *machine)
 
 int debug_cpu_breakpoint_set(const device_config *device, offs_t address, parsed_expression *condition, const char *action)
 {
+#ifndef __WII__
 	debugcpu_private *global = device->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(device);
 	debug_cpu_breakpoint *bp;
@@ -1000,6 +1073,9 @@ int debug_cpu_breakpoint_set(const device_config *device, offs_t address, parsed
 	/* ensure the live breakpoint flag is set */
 	breakpoint_update_flags(info);
 	return bp->index;
+#else
+	return -1;
+#endif
 }
 
 
@@ -1010,6 +1086,7 @@ int debug_cpu_breakpoint_set(const device_config *device, offs_t address, parsed
 
 int debug_cpu_breakpoint_clear(running_machine *machine, int bpnum)
 {
+#ifndef __WII__
 	debug_cpu_breakpoint *bp, *pbp;
 	const device_config *cpu;
 
@@ -1038,7 +1115,7 @@ int debug_cpu_breakpoint_clear(running_machine *machine, int bpnum)
 				return TRUE;
 			}
 	}
-
+#endif
 	/* we didn't find it; return an error */
 	return FALSE;
 }
@@ -1051,6 +1128,7 @@ int debug_cpu_breakpoint_clear(running_machine *machine, int bpnum)
 
 int debug_cpu_breakpoint_enable(running_machine *machine, int bpnum, int enable)
 {
+#ifndef __WII__
 	debug_cpu_breakpoint *bp;
 	const device_config *cpu;
 
@@ -1066,7 +1144,7 @@ int debug_cpu_breakpoint_enable(running_machine *machine, int bpnum, int enable)
 				return TRUE;
 			}
 	}
-
+#endif
 	return FALSE;
 }
 
@@ -1083,6 +1161,7 @@ int debug_cpu_breakpoint_enable(running_machine *machine, int bpnum, int enable)
 
 int debug_cpu_watchpoint_set(const address_space *space, int type, offs_t address, offs_t length, parsed_expression *condition, const char *action)
 {
+#ifndef __WII__
 	debugcpu_private *global = space->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(space->cpu);
 	debug_cpu_watchpoint *wp = alloc_or_die(debug_cpu_watchpoint);
@@ -1108,6 +1187,9 @@ int debug_cpu_watchpoint_set(const address_space *space, int type, offs_t addres
 	watchpoint_update_flags(space);
 
 	return wp->index;
+#else
+	return -1;
+#endif
 }
 
 
@@ -1118,6 +1200,7 @@ int debug_cpu_watchpoint_set(const address_space *space, int type, offs_t addres
 
 int debug_cpu_watchpoint_clear(running_machine *machine, int wpnum)
 {
+#ifndef __WII__
 	debug_cpu_watchpoint *wp, *pwp;
 	const device_config *cpu;
 	int spacenum;
@@ -1148,7 +1231,7 @@ int debug_cpu_watchpoint_clear(running_machine *machine, int wpnum)
 					return TRUE;
 				}
 	}
-
+#endif
 	/* we didn't find it; return an error */
 	return FALSE;
 }
@@ -1161,6 +1244,7 @@ int debug_cpu_watchpoint_clear(running_machine *machine, int wpnum)
 
 int debug_cpu_watchpoint_enable(running_machine *machine, int wpnum, int enable)
 {
+#ifndef __WII__
 	debug_cpu_watchpoint *wp;
 	const device_config *cpu;
 	int spacenum;
@@ -1179,6 +1263,7 @@ int debug_cpu_watchpoint_enable(running_machine *machine, int wpnum, int enable)
 					return TRUE;
 				}
 	}
+#endif
 	return FALSE;
 }
 
@@ -1195,6 +1280,7 @@ int debug_cpu_watchpoint_enable(running_machine *machine, int wpnum, int enable)
 
 void debug_cpu_source_script(running_machine *machine, const char *file)
 {
+#ifndef __WII__
 	debugcpu_private *global = machine->debugcpu_data;
 
 	/* close any existing source file */
@@ -1216,6 +1302,7 @@ void debug_cpu_source_script(running_machine *machine, const char *file)
 				fatalerror("Cannot open command file '%s'", file);
 		}
 	}
+#endif
 }
 
 
@@ -1226,6 +1313,7 @@ void debug_cpu_source_script(running_machine *machine, const char *file)
 
 void debug_cpu_trace(const device_config *device, FILE *file, int trace_over, const char *action)
 {
+#ifndef __WII__
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
 	/* close existing files and delete expressions */
@@ -1252,6 +1340,7 @@ void debug_cpu_trace(const device_config *device, FILE *file, int trace_over, co
 		info->flags |= trace_over ? DEBUG_FLAG_TRACING_OVER : DEBUG_FLAG_TRACING;
 	else
 		info->flags &= ~DEBUG_FLAG_TRACING_ANY;
+#endif
 }
 
 
@@ -1262,6 +1351,7 @@ void debug_cpu_trace(const device_config *device, FILE *file, int trace_over, co
 
 void debug_cpu_trace_printf(const device_config *device, const char *fmt, ...)
 {
+#ifndef __WII__
 	va_list va;
 
 	cpu_debug_data *info = cpu_get_debug_data(device);
@@ -1272,6 +1362,7 @@ void debug_cpu_trace_printf(const device_config *device, const char *fmt, ...)
 		vfprintf(info->trace.file, fmt, va);
 		va_end(va);
 	}
+#endif
 }
 
 
@@ -1282,6 +1373,7 @@ void debug_cpu_trace_printf(const device_config *device, const char *fmt, ...)
 
 void debug_cpu_set_instruction_hook(const device_config *device, debug_instruction_hook_func hook)
 {
+#ifndef __WII__
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
 	/* set the hook and also the CPU's flag for fast knowledge of the hook */
@@ -1290,6 +1382,7 @@ void debug_cpu_set_instruction_hook(const device_config *device, debug_instructi
 		info->flags |= DEBUG_FLAG_HOOKED;
 	else
 		info->flags &= ~DEBUG_FLAG_HOOKED;
+#endif
 }
 
 
@@ -1300,6 +1393,7 @@ void debug_cpu_set_instruction_hook(const device_config *device, debug_instructi
 
 int debug_cpu_hotspot_track(const device_config *device, int numspots, int threshhold)
 {
+#ifndef __WII__
 	cpu_debug_data *info = cpu_get_debug_data(device);
 
 	/* if we already have tracking info, kill it */
@@ -1320,6 +1414,7 @@ int debug_cpu_hotspot_track(const device_config *device, int numspots, int thres
 	}
 
 	watchpoint_update_flags(cpu_get_address_space(device, ADDRESS_SPACE_PROGRAM));
+#endif
 	return TRUE;
 }
 
@@ -1336,10 +1431,11 @@ int debug_cpu_hotspot_track(const device_config *device, int numspots, int thres
 
 UINT8 debug_read_byte(const address_space *space, offs_t address, int apply_translation)
 {
+	UINT8 result;
+#ifndef __WII__
 	cpu_debug_data *info = (space->cpu->type == CPU) ? cpu_get_debug_data(space->cpu) : NULL;
 	debugcpu_private *global = space->machine->debugcpu_data;
 	UINT64 custom;
-	UINT8 result;
 
 	/* mask against the logical byte mask */
 	address &= space->logbytemask;
@@ -1361,6 +1457,9 @@ UINT8 debug_read_byte(const address_space *space, offs_t address, int apply_tran
 
 	/* no longer accessing via the debugger */
 	memory_set_debugger_access(space, global->debugger_access = FALSE);
+#else
+	result = 0xff;
+#endif
 	return result;
 }
 
@@ -1372,8 +1471,9 @@ UINT8 debug_read_byte(const address_space *space, offs_t address, int apply_tran
 
 UINT16 debug_read_word(const address_space *space, offs_t address, int apply_translation)
 {
-	debugcpu_private *global = space->machine->debugcpu_data;
 	UINT16 result;
+#ifndef __WII__
+	debugcpu_private *global = space->machine->debugcpu_data;
 
 	/* mask against the logical byte mask */
 	address &= space->logbytemask;
@@ -1415,7 +1515,10 @@ UINT16 debug_read_word(const address_space *space, offs_t address, int apply_tra
 		/* no longer accessing via the debugger */
 		memory_set_debugger_access(space, global->debugger_access = FALSE);
 	}
-
+#else
+	result = 0xffff;
+#endif
+	
 	return result;
 }
 
@@ -1427,8 +1530,9 @@ UINT16 debug_read_word(const address_space *space, offs_t address, int apply_tra
 
 UINT32 debug_read_dword(const address_space *space, offs_t address, int apply_translation)
 {
-	debugcpu_private *global = space->machine->debugcpu_data;
 	UINT32 result;
+#ifndef __WII__
+	debugcpu_private *global = space->machine->debugcpu_data;
 
 	/* mask against the logical byte mask */
 	address &= space->logbytemask;
@@ -1470,7 +1574,9 @@ UINT32 debug_read_dword(const address_space *space, offs_t address, int apply_tr
 		/* no longer accessing via the debugger */
 		memory_set_debugger_access(space, global->debugger_access = FALSE);
 	}
-
+#else
+	result = 0xffffffff;
+#endif
 	return result;
 }
 
@@ -1482,8 +1588,9 @@ UINT32 debug_read_dword(const address_space *space, offs_t address, int apply_tr
 
 UINT64 debug_read_qword(const address_space *space, offs_t address, int apply_translation)
 {
-	debugcpu_private *global = space->machine->debugcpu_data;
 	UINT64 result;
+#ifndef __WII__
+	debugcpu_private *global = space->machine->debugcpu_data;
 
 	/* mask against the logical byte mask */
 	address &= space->logbytemask;
@@ -1525,6 +1632,9 @@ UINT64 debug_read_qword(const address_space *space, offs_t address, int apply_tr
 		/* no longer accessing via the debugger */
 		memory_set_debugger_access(space, global->debugger_access = FALSE);
 	}
+#else
+	result = ~(UINT64)0;
+#endif
 
 	return result;
 }
@@ -1556,6 +1666,7 @@ UINT64 debug_read_memory(const address_space *space, offs_t address, int size, i
 
 void debug_write_byte(const address_space *space, offs_t address, UINT8 data, int apply_translation)
 {
+#ifndef __WII__
 	cpu_debug_data *info = (space->cpu->type == CPU) ? cpu_get_debug_data(space->cpu) : NULL;
 	debugcpu_private *global = space->machine->debugcpu_data;
 
@@ -1580,6 +1691,7 @@ void debug_write_byte(const address_space *space, offs_t address, UINT8 data, in
 	/* no longer accessing via the debugger */
 	memory_set_debugger_access(space, global->debugger_access = FALSE);
 	global->memory_modified = TRUE;
+#endif
 }
 
 
@@ -1590,6 +1702,7 @@ void debug_write_byte(const address_space *space, offs_t address, UINT8 data, in
 
 void debug_write_word(const address_space *space, offs_t address, UINT16 data, int apply_translation)
 {
+#ifndef __WII__
 	debugcpu_private *global = space->machine->debugcpu_data;
 
 	/* mask against the logical byte mask */
@@ -1634,6 +1747,7 @@ void debug_write_word(const address_space *space, offs_t address, UINT16 data, i
 		memory_set_debugger_access(space, global->debugger_access = FALSE);
 		global->memory_modified = TRUE;
 	}
+#endif
 }
 
 
@@ -1644,6 +1758,7 @@ void debug_write_word(const address_space *space, offs_t address, UINT16 data, i
 
 void debug_write_dword(const address_space *space, offs_t address, UINT32 data, int apply_translation)
 {
+#ifndef __WII__
 	debugcpu_private *global = space->machine->debugcpu_data;
 
 	/* mask against the logical byte mask */
@@ -1688,6 +1803,7 @@ void debug_write_dword(const address_space *space, offs_t address, UINT32 data, 
 		memory_set_debugger_access(space, global->debugger_access = FALSE);
 		global->memory_modified = TRUE;
 	}
+#endif
 }
 
 
@@ -1698,6 +1814,7 @@ void debug_write_dword(const address_space *space, offs_t address, UINT32 data, 
 
 void debug_write_qword(const address_space *space, offs_t address, UINT64 data, int apply_translation)
 {
+#ifndef __WII__
 	debugcpu_private *global = space->machine->debugcpu_data;
 
 	/* mask against the logical byte mask */
@@ -1742,6 +1859,7 @@ void debug_write_qword(const address_space *space, offs_t address, UINT64 data, 
 		memory_set_debugger_access(space, global->debugger_access = FALSE);
 		global->memory_modified = TRUE;
 	}
+#endif
 }
 
 
@@ -1769,6 +1887,7 @@ void debug_write_memory(const address_space *space, offs_t address, UINT64 data,
 
 UINT64 debug_read_opcode(const address_space *space, offs_t address, int size, int arg)
 {
+#ifndef __WII__
 	UINT64 result = ~(UINT64)0 & (~(UINT64)0 >> (64 - 8*size)), result2;
 	debugcpu_private *global = space->machine->debugcpu_data;
 	cpu_debug_data *info = cpu_get_debug_data(space->cpu);
@@ -1913,6 +2032,10 @@ UINT64 debug_read_opcode(const address_space *space, offs_t address, int size, i
 	/* no longer accessing via the debugger */
 	memory_set_debugger_access(space, global->debugger_access = FALSE);
 	return result;
+#else
+	return ~(UINT64)0;
+#endif
+
 }
 
 
@@ -1924,7 +2047,7 @@ UINT64 debug_read_opcode(const address_space *space, offs_t address, int size, i
 /*-------------------------------------------------
     debug_cpu_exit - free all memory
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void debug_cpu_exit(running_machine *machine)
 {
 	debugcpu_private *global = machine->debugcpu_data;
@@ -3120,3 +3243,4 @@ static void set_cpu_reg(void *globalref, void *ref, UINT64 value)
 	const device_config *device = (const device_config *)globalref;
 	cpu_set_reg(device, (FPTR)ref, value);
 }
+#endif

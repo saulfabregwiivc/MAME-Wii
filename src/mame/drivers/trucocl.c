@@ -31,6 +31,7 @@ Daughterboard: Custom made, plugged in the 2 roms and Z80 mainboard sockets.
   Caloi (Carlos Loiseau), is the Clemente's creator.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -192,10 +193,9 @@ static DRIVER_INIT( trucocl )
 	cur_dac_address = -1;
 	cur_dac_address_index = 0;
 }
-
-
+#endif
 
 /******************************************************************************/
 /*    YEAR   NAME     PARENT  MACHINE  INPUT    INIT     MONITOR  */
 
-GAME( 1991, trucocl,  0,      trucocl, trucocl, trucocl, ROT0, "Miky SRL", "Truco Clemente", GAME_IMPERFECT_SOUND )
+//GAME( 1991, trucocl,  0,      trucocl, trucocl, trucocl, ROT0, "Miky SRL", "Truco Clemente", GAME_IMPERFECT_SOUND )

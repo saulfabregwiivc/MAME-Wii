@@ -25,6 +25,7 @@ ft5_v6_c3.u61 |
 ft5_v6_c4.u58 /
 
 */
+#if 0
 
 #define NVRAM_HACK 1
 
@@ -284,5 +285,7 @@ static DRIVER_INIT(koftball)
 	}
 #endif
 }
+#endif
 
-GAME( 1995, koftball,    0, koftball,    koftball,    koftball, ROT0,  "BMC", "King of Football", GAME_NOT_WORKING | GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1995, koftball,    0, koftball,    koftball,    koftball, ROT0,  "BMC", "King of Football", GAME_NOT_WORKING | GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )

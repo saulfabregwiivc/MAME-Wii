@@ -5,7 +5,7 @@
     Preliminary driver by Mariusz Wojcieszek
 
 **************************************************************************************/
-
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -457,8 +457,7 @@ static DRIVER_INIT(mquake)
 	memory_configure_bank(machine, 1, 0, 1, amiga_chip_ram, 0);
 	memory_configure_bank(machine, 1, 1, 1, memory_region(machine, "user1"), 0);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -466,4 +465,4 @@ static DRIVER_INIT(mquake)
  *
  *************************************/
 
-GAME( 1987, mquake, 0, mquake, mquake, mquake, 0, "Sente", "Moonquake", GAME_NOT_WORKING | GAME_NO_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1987, mquake, 0, mquake, mquake, mquake, 0, "Sente", "Moonquake", GAME_NOT_WORKING | GAME_NO_SOUND | GAME_IMPERFECT_GRAPHICS )

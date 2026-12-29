@@ -7,6 +7,7 @@
     Rom appears to be encrypted / scrambled
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/se3208/se3208.h"
@@ -81,14 +82,13 @@ static MACHINE_DRIVER_START( ddz )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
-
 ROM_START( ddz )
 	ROM_REGION( 0x400000, "maincpu", 0 )
 	ROM_LOAD("ddz.001.rom",  0x000000, 0x400000, CRC(b379f823) SHA1(531885b35d668d22c75a9759994f4aca6eacb046) )
 	ROM_LOAD("ddz.002.rom",  0x000000, 0x400000, CRC(285c744d) SHA1(2f8bc70825e55e3114015cb263e786df35cde275) )
 	ROM_LOAD("ddz.003.rom",  0x000000, 0x400000, CRC(61c9b5c9) SHA1(0438417398403456a1c49408881797a94aa86f49) )
 ROM_END
+#endif
 
 
-GAME( 200?, ddz,	0,  ddz, ddz, 0, ROT0, "IGS?", "Dou Di Zhu", GAME_NOT_WORKING )
+//GAME( 200?, ddz,	0,  ddz, ddz, 0, ROT0, "IGS?", "Dou Di Zhu", GAME_NOT_WORKING )

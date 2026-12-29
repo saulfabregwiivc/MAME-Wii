@@ -213,6 +213,8 @@ static void external_int(v30mz_state *cpustate)
 /****************************************************************************/
 /*                             OPCODES                                      */
 /****************************************************************************/
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 
 #define OP(num,func_name) static void func_name(v30mz_state *cpustate)
 
@@ -881,6 +883,7 @@ OP( 0xff, i_ffpre ) { UINT32 tmp, tmp1; GetModRM; tmp=GetRMWord(ModRM);
 		default:   logerror("%06x: FF Pre with unimplemented mod\n",PC(cpustate));
 	}
 }
+#pragma GCC diagnostic pop
 
 static void i_invalid(v30mz_state *cpustate)
 {

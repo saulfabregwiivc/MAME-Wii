@@ -346,7 +346,7 @@ logerror("PC %04x: write %02x to port 01\n",cpu_get_pc(space->cpu),data);
   Memory handlers
 
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( mgakuen_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)
@@ -356,6 +356,7 @@ static ADDRESS_MAP_START( mgakuen_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xefff) AM_RAM	/* Work RAM */
 	AM_RANGE(0xf000, 0xffff) AM_READWRITE(mgakuen_objram_r,mgakuen_objram_w)	/* OBJ RAM */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( mitchell_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -384,7 +385,7 @@ static ADDRESS_MAP_START( mitchell_io_map, ADDRESS_SPACE_IO, 8 )
 ADDRESS_MAP_END
 
 /* spangbl */
-
+#if 0
 static ADDRESS_MAP_START( spangbl_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1) AM_WRITENOP
@@ -393,7 +394,8 @@ static ADDRESS_MAP_START( spangbl_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd000, 0xdfff) AM_READWRITE(pang_videoram_r, pang_videoram_w)	AM_BASE(&pang_videoram) AM_SIZE(&pang_videoram_size) /* Banked char / OBJ RAM */
 	AM_RANGE(0xe000, 0xffff) AM_RAM		/* Work RAM */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( spangbl_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x02) AM_READ(input_r)	/* Super Pang needs a kludge to initialize EEPROM. */
@@ -408,28 +410,29 @@ static ADDRESS_MAP_START( spangbl_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x10, 0x10) AM_WRITE(eeprom_clock_w)
 	AM_RANGE(0x18, 0x18) AM_WRITE(eeprom_serial_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static int sample_buffer = 0;
 static int sample_select = 0;
-
+#endif
 #ifdef UNUSED_FUNCTION
 static WRITE8_HANDLER( spangbl_msm5205_data_w )
 {
     sample_buffer = data;
 }
 #endif
-
+#if 0
 static ADDRESS_MAP_START( spangbl_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 //  AM_RANGE(0xec00, 0xec00) AM_WRITE( spangbl_msm5205_data_w )
 	AM_RANGE(0xf000, 0xf3ff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( spangbl_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 ADDRESS_MAP_END
-
+#endif
 /**** Monsters World ****/
 
 static WRITE8_DEVICE_HANDLER( oki_banking_w )
@@ -469,7 +472,7 @@ ADDRESS_MAP_END
 
 /**** End Monsters World ****/
 
-
+#if 0
 static INPUT_PORTS_START( mj_common )
 	PORT_START("DSW0")	/* DSW */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* USED - handled in port5_r */
@@ -589,7 +592,8 @@ static INPUT_PORTS_START( mj_common )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( mgakuen )
 	PORT_INCLUDE( mj_common )
 
@@ -641,14 +645,16 @@ static INPUT_PORTS_START( mgakuen )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( marukin )
 	PORT_INCLUDE( mj_common )
 
 	PORT_MODIFY("DSW0")
 	PORT_SERVICE_NO_TOGGLE( 0x02, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pkladies )
 	/* same unknown ports as the mahjong games, so we include the following */
 	PORT_INCLUDE( marukin )
@@ -718,6 +724,7 @@ static INPUT_PORTS_START( pkladies )
 	PORT_MODIFY("KEY9")		/* IN2 */
 	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( pang )
 	PORT_START("DSW0")		/* DSW */
@@ -759,12 +766,14 @@ static INPUT_PORTS_START( pang )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(2)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spangbl )
 	PORT_INCLUDE( pang )
 
 	PORT_MODIFY("IN1")
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_UNKNOWN ) // must be high for game to boot..
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( mstworld )
 	/* this port may not have the same role */
@@ -816,7 +825,7 @@ static INPUT_PORTS_START( mstworld )
 	PORT_DIPSETTING(    0x05, "A 2Coins 1Credit / B 1Coin 3Credits" )
 	PORT_DIPSETTING(    0x06, "A 3Coins 1Credit / B 1Coin 2Credits" )
 	PORT_DIPSETTING(    0x07, "A 4Coins 1Credit / B 1Coin 1Credit" )
-	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
@@ -883,6 +892,7 @@ static INPUT_PORTS_START( mstworld )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( qtono1 )
 	PORT_START("DSW0")		/* DSW */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* USED - handled in port5_r */
@@ -922,6 +932,7 @@ static INPUT_PORTS_START( qtono1 )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( block )
 	PORT_START("DSW0")		/* DSW */
@@ -965,6 +976,7 @@ static INPUT_PORTS_START( block )
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(50) PORT_KEYDELTA(20) PORT_PLAYER(2)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( blockjoy )
 	PORT_START("DSW0")		/* DSW */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* USED - handled in port5_r */
@@ -1004,7 +1016,7 @@ static INPUT_PORTS_START( blockjoy )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 
 static const gfx_layout charlayout =
@@ -1018,6 +1030,7 @@ static const gfx_layout charlayout =
 	16*8    /* every char takes 16 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout marukin_charlayout =
 {
 	8,8,	/* 8*8 characters */
@@ -1028,6 +1041,7 @@ static const gfx_layout marukin_charlayout =
 	{ 0*32, 1*32, 2*32, 3*32, 4*32, 5*32, 6*32, 7*32 },
 	32*8    /* every char takes 32 consecutive bytes */
 };
+#endif
 
 static const gfx_layout spritelayout =
 {
@@ -1042,15 +1056,18 @@ static const gfx_layout spritelayout =
 	64*8    /* every sprite takes 64 consecutive bytes */
 };
 
+#if 0
 static GFXDECODE_START( mgakuen )
 	GFXDECODE_ENTRY( "gfx1", 0, marukin_charlayout, 0,  64 ) /* colors 0-1023 */
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,       0,  16 ) /* colors 0- 255 */
 GFXDECODE_END
-
+#endif
+#if 0
 static GFXDECODE_START( marukin )
 	GFXDECODE_ENTRY( "gfx1", 0, marukin_charlayout, 0, 128 ) /* colors 0-2047 */
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,       0,  16 ) /* colors 0- 255 */
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( mitchell )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,     0, 128 ) /* colors 0-2047 */
@@ -1088,6 +1105,7 @@ static GFXDECODE_START( mstworld )
 	GFXDECODE_ENTRY( "gfx2", 0, mstworld_spritelayout, 0x000, 0x40 )
 GFXDECODE_END
 
+#if 0
 static MACHINE_DRIVER_START( mgakuen )
 
 	/* basic machine hardware */
@@ -1120,7 +1138,7 @@ static MACHINE_DRIVER_START( mgakuen )
 	MDRV_SOUND_ADD("ym", YM2413, 4000000)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( pang )
 
@@ -1157,6 +1175,7 @@ static MACHINE_DRIVER_START( pang )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static const gfx_layout blcharlayout =
 {
 	8,8,	/* 8*8 characters */
@@ -1167,15 +1186,14 @@ static const gfx_layout blcharlayout =
 	{ 0*16, 1*16, 2*16, 3*16, 4*16, 5*16, 6*16, 7*16 },
 	16*8    /* every char takes 16 consecutive bytes */
 };
-
-
+#endif
+#if 0
 static GFXDECODE_START( spangbl )
 	GFXDECODE_ENTRY( "gfx1", 0, blcharlayout,     0, 128 ) /* colors 0-2047 */
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,   0,  16 ) /* colors 0- 255 */
 GFXDECODE_END
-
-
-
+#endif
+#if 0
 static void spangbl_adpcm_int(const device_config *device)
 {
 	msm5205_data_w(device, sample_buffer & 0x0F);
@@ -1184,15 +1202,15 @@ static void spangbl_adpcm_int(const device_config *device)
 	if(sample_select == 0)
 		cputag_set_input_line(device->machine, "soundcpu", INPUT_LINE_NMI, PULSE_LINE);
 }
-
-
+#endif
+#if 0
 static const msm5205_interface msm5205_config =
 {
 	spangbl_adpcm_int,	/* interrupt function */
 	MSM5205_S48_4B		/* 4KHz 4-bit */
 };
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( spangbl )
 	MDRV_IMPORT_FROM(pang)
 
@@ -1214,6 +1232,7 @@ static MACHINE_DRIVER_START( spangbl )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( mstworld )
 
@@ -1251,7 +1270,7 @@ static MACHINE_DRIVER_START( mstworld )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( marukin )
 
 	/* basic machine hardware */
@@ -1286,9 +1305,8 @@ static MACHINE_DRIVER_START( marukin )
 	MDRV_SOUND_ADD("ym", YM2413, 4000000)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
-
+#endif
+#if 0
 ROM_START( mgakuen )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "mg-1.1j",      0x00000, 0x08000, CRC(bf02ea6b) SHA1(bb1f5fbb211a5ed181f1afbba6b39737639d3ee7) )
@@ -1307,7 +1325,8 @@ ROM_START( mgakuen )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "mg-5.1c",      0x00000, 0x80000, CRC(170332f1) SHA1(bc60f144a224f348fd5b8c0207e18a881f739fc1) )	/* banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( 7toitsu )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "mc01.1j",      0x00000, 0x08000, CRC(0bebe45f) SHA1(24fadffd0033565441a75f36e2cb085a37e0f0e5) )
@@ -1326,7 +1345,8 @@ ROM_START( 7toitsu )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "mg-5.1c",      0x00000, 0x80000, CRC(170332f1) SHA1(bc60f144a224f348fd5b8c0207e18a881f739fc1) )	/* banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( mgakuen2 )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "mg2-xf.1j",    0x00000, 0x08000, CRC(c8165d2d) SHA1(95146e293b2e005c4015590811119a4070dda65b) )
@@ -1346,7 +1366,8 @@ ROM_START( mgakuen2 )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "mg2-e.1c",     0x00000, 0x80000, CRC(70fd0809) SHA1(7f85fc5f575c925c3246b45fc041f57fc3eb7cc8) )	/* banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( pkladies )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "pko-prg1.14f", 0x00000, 0x08000, CRC(86585a94) SHA1(067791da20556e6c47de26fbf85389d92f9709db) )
@@ -1366,7 +1387,8 @@ ROM_START( pkladies )
 	ROM_LOAD( "pko-voi1.2d",  0x00000, 0x20000, CRC(07e0f531) SHA1(315715f7686ae09c446029da36faec5bab7fcaf0) )
 	ROM_LOAD( "pko-voi2.3d",  0x20000, 0x20000, CRC(18398bf6) SHA1(9e9ab85383350d01ba597951a48f18ecee1f46c6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pkladiesl )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "pk05.14f",     0x00000, 0x08000, CRC(ea1740a6) SHA1(eafd3fb0056a648dfc67b5d0a1dc93c4262e2a8b) )
@@ -1386,7 +1408,8 @@ ROM_START( pkladiesl )
 	ROM_LOAD( "pko-voi1.2d",  0x00000, 0x20000, CRC(07e0f531) SHA1(315715f7686ae09c446029da36faec5bab7fcaf0) )
 	ROM_LOAD( "pko-voi2.3d",  0x20000, 0x20000, CRC(18398bf6) SHA1(9e9ab85383350d01ba597951a48f18ecee1f46c6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pkladiesla )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "05.14f",       0x00000, 0x08000, CRC(fa18e16a) SHA1(05fff3335a55b9ebf13a0bc89216f00fba6b6b6d) )
@@ -1406,7 +1429,8 @@ ROM_START( pkladiesla )
 	ROM_LOAD( "pko-voi1.2d",  0x00000, 0x20000, CRC(07e0f531) SHA1(315715f7686ae09c446029da36faec5bab7fcaf0) )
 	ROM_LOAD( "pko-voi2.3d",  0x20000, 0x20000, CRC(18398bf6) SHA1(9e9ab85383350d01ba597951a48f18ecee1f46c6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dokaben )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "db06.11h",     0x00000, 0x08000, CRC(413e0886) SHA1(e9e6117fbbd980bc0f5448ada6c1856919bf92b5) )
@@ -1428,6 +1452,7 @@ ROM_START( dokaben )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "db01.1d",      0x00000, 0x20000, CRC(62fa6b81) SHA1(0168b40df583f11cb28718aa8ab8be7cc08bf561) )
 ROM_END
+#endif
 
 ROM_START( pang )
 	ROM_REGION( 0x50000, "maincpu", 0 )
@@ -1450,8 +1475,7 @@ ROM_START( pang )
 	ROM_LOAD( "bb1.bin",      0x00000, 0x20000, CRC(c52e5b8e) SHA1(933b954bfdd2d67e28b032ffabde192531249c1f) )
 ROM_END
 
-
-
+#if 0
 ROM_START( pangb )
 	ROM_REGION( 2*0x50000, "maincpu", 0 )
 	ROM_LOAD( "pang_04.bin",  0x50000, 0x08000, CRC(f68f88a5) SHA1(6f57891d399a46d8d5a531771129552ed420d10a) )   /* Decrypted opcode + data */
@@ -1474,10 +1498,11 @@ ROM_START( pangb )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "bb1.bin",      0x00000, 0x20000, CRC(c52e5b8e) SHA1(933b954bfdd2d67e28b032ffabde192531249c1f) )
 ROM_END
-
+#endif
 /* I suspect the only real difference in this set is that it doesn't have the date hacked to (c)1990 like
    the above bootleg, and it uses a different PCB layout.  Multiple PCBs with these ROMs have been found,
    so it's worth supporting anyway. */
+#if 0
 ROM_START( pangbold )
 	ROM_REGION( 2*0x50000, "maincpu", 0 )
 	ROM_LOAD( "4.6l",  0x50000, 0x08000, CRC(f68f88a5) SHA1(6f57891d399a46d8d5a531771129552ed420d10a) )   /* Decrypted opcode + data */
@@ -1502,9 +1527,10 @@ ROM_START( pangbold )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "1.1a",      0x00000, 0x10000, CRC(b6463907) SHA1(b79e0dca10c639b7f0ea9cbc49300b80708d46fa) )
 ROM_END
-
+#endif
 /* this bootleg has different sound hardware, the sound program is the same as 'rebus' by microhard
    I suspect it was produced by the same company as 'spangbl' */
+#if 0
 ROM_START( pangba )
 	ROM_REGION( 2*0x50000, "maincpu", 0 )
 	ROM_LOAD( "pang.3",  0x50000, 0x08000, CRC(2548534f) SHA1(c67964e1d0b51ea7bb62685055dee1910e9f0fb9) )
@@ -1542,8 +1568,8 @@ ROM_START( pangba )
 	ROM_LOAD( "pang.12",    0x000000, 0x10000, CRC(fa247a04) SHA1(b5cab5f65eb3af3deeea6afba955056ca51f39af) )
 	ROM_LOAD( "pang.10",    0x010000, 0x10000, CRC(082151ee) SHA1(0857b9f7430e0fc6217eafbaf008ff9da8e7a493) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bbros )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "bb6.bin",      0x00000, 0x08000, CRC(a3041ca4) SHA1(2accb2151f621e4802211efe986969ebd3acb6d4) )
@@ -1564,7 +1590,8 @@ ROM_START( bbros )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "bb1.bin",      0x00000, 0x20000, CRC(c52e5b8e) SHA1(933b954bfdd2d67e28b032ffabde192531249c1f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pompingw )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "pwj_06.11h",   0x00000, 0x08000, CRC(4a0a6426) SHA1(c61346c5f80507bdf543e9ea32ee3f814be8e27f) )
@@ -1585,7 +1612,8 @@ ROM_START( pompingw )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "bb1.bin",      0x00000, 0x20000, CRC(c52e5b8e) SHA1(933b954bfdd2d67e28b032ffabde192531249c1f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cworld )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "cw05.bin",     0x00000, 0x08000, CRC(d3c1723d) SHA1(b67f63e39f4301909c967555222820b54e98a205) )
@@ -1609,7 +1637,8 @@ ROM_START( cworld )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "cw01.bin",     0x00000, 0x20000, CRC(f4368f5b) SHA1(7a8657dd4c5f3b60f5137af3c644793c479562a8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hatena )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "q2-05.rom",    0x00000, 0x08000, CRC(66c9e1da) SHA1(7ddbc4acf9d9d5b69f0bb60af65a171f3ba185b1) )
@@ -1633,8 +1662,7 @@ ROM_START( hatena )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "q2-01.rom",    0x00000, 0x20000, CRC(149e7a89) SHA1(103ab075b92c895e9991e7ef23df2b38d6a792c6) )
 ROM_END
-
-
+#endif
 
 /* seems to be the same basic hardware, but the memory map and io map are different at least.. */
 ROM_START( mstworld )
@@ -1709,7 +1737,7 @@ Note    1x JAMMA edge connector
 1x trimmer (volume)
 1x 8 switches dip
 */
-
+#if 0
 ROM_START( spangbl )
 	ROM_REGION( 0x50000*2, "maincpu", ROMREGION_ERASEFF )
 	ROM_LOAD( "ic17.1",   0x00000, 0x08000, CRC(f0b2bf86) SHA1(b42a6c0b98c7ccd1e8acd41066a25c7ed4a3aabe) )
@@ -1755,8 +1783,8 @@ ROM_START( spangbl )
 	ROM_LOAD( "ic124.15",  0x010000, 0x10000, CRC(4702c768) SHA1(ff996f1355f32451fa57836c2255027a8108eb40) )
 	ROM_LOAD( "ic125.14",  0x030000, 0x10000, CRC(bd5c2f4b) SHA1(3c71d63637633a98ab513e4336e2954af3f964f4) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( spangj )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "spj_11h.bin",    0x00000, 0x08000, CRC(1a548b0b) SHA1(3aa65028876ab6e176f5b227366e65212c944888) )
@@ -1778,7 +1806,8 @@ ROM_START( spangj )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "01.d1",          0x00000, 0x20000, CRC(b96ea126) SHA1(83fa71994518d40b8938520faa8701c63b7f579e) )	// spj01_1d.bin
 ROM_END
-
+#endif
+#if 0
 ROM_START( sbbros )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "06.j12",       0x00000, 0x08000, CRC(292eee6a) SHA1(d33368d2373a1ee9e24ada6aa045e0675c8e8160) )
@@ -1800,7 +1829,8 @@ ROM_START( sbbros )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "01.d1",        0x00000, 0x20000, CRC(b96ea126) SHA1(83fa71994518d40b8938520faa8701c63b7f579e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( marukin )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "mg3-01.9d",    0x00000, 0x08000, CRC(04357973) SHA1(61b0b347479126213c90ef6833c09537fab03093) )
@@ -1819,7 +1849,8 @@ ROM_START( marukin )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "mg3-e.1d",     0x00000, 0x80000, CRC(106c2fa9) SHA1(21d4579f41282dc69ea11fe2977c427543f1c69d) )	/* banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( qtono1 )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "q3-05.rom",    0x00000, 0x08000, CRC(1dd0a344) SHA1(814049bf957b78ff2d1c8da316dfe5303abee4df) )
@@ -1843,7 +1874,8 @@ ROM_START( qtono1 )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "q3-01.rom",    0x00000, 0x20000, CRC(6c1be591) SHA1(7cab7121d78284dc95ae4218d1e7639a659dda8b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( qsangoku )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "q4-05c.rom",   0x00000, 0x08000, CRC(e1d010b4) SHA1(7fca1ee45054331320abb6a99f10fa98dd4be994) )
@@ -1867,7 +1899,7 @@ ROM_START( qsangoku )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "q4-01.rom",    0x00000, 0x20000, CRC(5d0d07d8) SHA1(d36e42852dd1ec0955d19b16e7dfe157b3d48522) )
 ROM_END
-
+#endif
 
 ROM_START( block )
 	ROM_REGION( 0x50000, "maincpu", 0 )
@@ -1891,6 +1923,7 @@ ROM_START( block )
 	ROM_LOAD( "bl_01.rom",    0x00000, 0x20000, CRC(c2ec2abb) SHA1(89981f2a887ace4c4580e2828cbdc962f89c215e) )
 ROM_END
 
+#if 0
 ROM_START( blockj )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "blj_05.rom",   0x00000, 0x08000, CRC(3b55969a) SHA1(86de2f1f5878de380a8b1e3935cffa146863f07f) )
@@ -1912,7 +1945,8 @@ ROM_START( blockj )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "bl_01.rom",    0x00000, 0x20000, CRC(c2ec2abb) SHA1(89981f2a887ace4c4580e2828cbdc962f89c215e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( blockjoy )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "ble_05.bin",   0x00000, 0x08000, CRC(fa2a4536) SHA1(8f584745116bd0ced4d66719cd80c0372b797134) )
@@ -1939,7 +1973,8 @@ ROM_START( blockjoy )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "bl_01.rom",    0x00000, 0x20000, CRC(c2ec2abb) SHA1(89981f2a887ace4c4580e2828cbdc962f89c215e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( blockbl )
 	ROM_REGION( 0x50000*2, "maincpu", 0 )
 	ROM_LOAD( "m7.l6",        0x50000, 0x08000, CRC(3b576fd9) SHA1(99cf14eba089ed9c7d9f287277dab4a8a997a9a4) )   /* Decrypted opcode + data */
@@ -1965,7 +2000,7 @@ ROM_START( blockbl )
 	ROM_REGION( 0x80000, "oki", 0 )	/* OKIM */
 	ROM_LOAD( "bl_01.rom",    0x00000, 0x20000, CRC(c2ec2abb) SHA1(89981f2a887ace4c4580e2828cbdc962f89c215e) )
 ROM_END
-
+#endif
 
 static void bootleg_decode(running_machine *machine)
 {
@@ -1981,7 +2016,7 @@ static void configure_banks(running_machine *machine)
 	pang_port5_kludge = 0;
 }
 
-
+#if 0
 static DRIVER_INIT( dokaben )
 {
 	input_type = 0;
@@ -1989,6 +2024,8 @@ static DRIVER_INIT( dokaben )
 	mgakuen2_decode(machine);
 	configure_banks(machine);
 }
+#endif
+
 static DRIVER_INIT( pang )
 {
 	input_type = 0;
@@ -1996,6 +2033,8 @@ static DRIVER_INIT( pang )
 	pang_decode(machine);
 	configure_banks(machine);
 }
+
+#if 0
 static DRIVER_INIT( pangb )
 {
 	input_type = 0;
@@ -2003,6 +2042,8 @@ static DRIVER_INIT( pangb )
 	bootleg_decode(machine);
 	configure_banks(machine);
 }
+#endif
+#if 0
 static DRIVER_INIT( cworld )
 {
 	input_type = 0;
@@ -2010,6 +2051,8 @@ static DRIVER_INIT( cworld )
 	cworld_decode(machine);
 	configure_banks(machine);
 }
+#endif
+#if 0
 static DRIVER_INIT( hatena )
 {
 	input_type = 0;
@@ -2017,6 +2060,8 @@ static DRIVER_INIT( hatena )
 	hatena_decode(machine);
 	configure_banks(machine);
 }
+#endif
+
 static DRIVER_INIT( spang )
 {
 	input_type = 3;
@@ -2026,6 +2071,7 @@ static DRIVER_INIT( spang )
 	configure_banks(machine);
 }
 
+#if 0
 static DRIVER_INIT( spangbl )
 {
 	input_type = 3;
@@ -2034,7 +2080,8 @@ static DRIVER_INIT( spangbl )
 	bootleg_decode(machine);
 	configure_banks(machine);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( spangj )
 {
 	input_type = 3;
@@ -2051,6 +2098,8 @@ static DRIVER_INIT( spangj )
 		rom[0x0185] = 0x0e;
 	}
 }
+#endif
+#if 0
 static DRIVER_INIT( sbbros )
 {
 	input_type = 3;
@@ -2059,6 +2108,8 @@ static DRIVER_INIT( sbbros )
 	sbbros_decode(machine);
 	configure_banks(machine);
 }
+#endif
+#if 0
 static DRIVER_INIT( qtono1 )
 {
 	input_type = 0;
@@ -2066,6 +2117,8 @@ static DRIVER_INIT( qtono1 )
 	qtono1_decode(machine);
 	configure_banks(machine);
 }
+#endif
+#if 0
 static DRIVER_INIT( qsangoku )
 {
 	input_type = 0;
@@ -2073,6 +2126,8 @@ static DRIVER_INIT( qsangoku )
 	qsangoku_decode(machine);
 	configure_banks(machine);
 }
+#endif
+#if 0
 static DRIVER_INIT( mgakuen )
 {
 	input_type = 1;
@@ -2080,6 +2135,8 @@ static DRIVER_INIT( mgakuen )
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x03, 0x03, 0, 0, "DSW1");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x04, 0x04, 0, 0, "DSW2");
 }
+#endif
+#if 0
 static DRIVER_INIT( mgakuen2 )
 {
 	input_type = 1;
@@ -2088,6 +2145,8 @@ static DRIVER_INIT( mgakuen2 )
 	configure_banks(machine);
 	pang_port5_kludge = 1;
 }
+#endif
+#if 0
 static DRIVER_INIT( pkladies )
 {
 	input_type = 1;
@@ -2095,6 +2154,8 @@ static DRIVER_INIT( pkladies )
 	mgakuen2_decode(machine);
 	configure_banks(machine);
 }
+#endif
+#if 0
 static DRIVER_INIT( marukin )
 {
 	input_type = 1;
@@ -2102,6 +2163,8 @@ static DRIVER_INIT( marukin )
 	marukin_decode(machine);
 	configure_banks(machine);
 }
+#endif
+
 static DRIVER_INIT( block )
 {
 	input_type = 2;
@@ -2110,6 +2173,8 @@ static DRIVER_INIT( block )
 	block_decode(machine);
 	configure_banks(machine);
 }
+
+#if 0
 static DRIVER_INIT( blockbl )
 {
 	input_type = 2;
@@ -2118,6 +2183,7 @@ static DRIVER_INIT( blockbl )
 	bootleg_decode(machine);
 	configure_banks(machine);
 }
+#endif
 
 static DRIVER_INIT( mstworld )
 {
@@ -2167,31 +2233,31 @@ static DRIVER_INIT( mstworld )
 }
 
 
-GAME( 1988, mgakuen,   0,        mgakuen, mgakuen,  mgakuen,  ROT0,   "Yuga", "Mahjong Gakuen", 0 )
-GAME( 1988, 7toitsu,   mgakuen,  mgakuen, mgakuen,  mgakuen,  ROT0,   "Yuga", "Chi-Toitsu", 0 )
-GAME( 1989, mgakuen2,  0,        marukin, marukin,  mgakuen2, ROT0,   "Face", "Mahjong Gakuen 2 Gakuen-chou no Fukushuu", 0 )
-GAME( 1989, pkladies,  0,        marukin, pkladies, pkladies, ROT0,   "Mitchell", "Poker Ladies", 0 )
-GAME( 1989, pkladiesl, pkladies, marukin, pkladies, pkladies, ROT0,   "Leprechaun", "Poker Ladies (Leprechaun ver. 510)", 0 )
-GAME( 1989, pkladiesla,pkladies, marukin, pkladies, pkladies, ROT0,   "Leprechaun", "Poker Ladies (Leprechaun ver. 401)", 0 )
-GAME( 1989, dokaben,   0,        pang,    pang,     dokaben,  ROT0,   "Capcom", "Dokaben (Japan)", 0 )
+//GAME( 1988, mgakuen,   0,        mgakuen, mgakuen,  mgakuen,  ROT0,   "Yuga", "Mahjong Gakuen", 0 )
+//GAME( 1988, 7toitsu,   mgakuen,  mgakuen, mgakuen,  mgakuen,  ROT0,   "Yuga", "Chi-Toitsu", 0 )
+//GAME( 1989, mgakuen2,  0,        marukin, marukin,  mgakuen2, ROT0,   "Face", "Mahjong Gakuen 2 Gakuen-chou no Fukushuu", 0 )
+//GAME( 1989, pkladies,  0,        marukin, pkladies, pkladies, ROT0,   "Mitchell", "Poker Ladies", 0 )
+//GAME( 1989, pkladiesl, pkladies, marukin, pkladies, pkladies, ROT0,   "Leprechaun", "Poker Ladies (Leprechaun ver. 510)", 0 )
+//GAME( 1989, pkladiesla,pkladies, marukin, pkladies, pkladies, ROT0,   "Leprechaun", "Poker Ladies (Leprechaun ver. 401)", 0 )
+//GAME( 1989, dokaben,   0,        pang,    pang,     dokaben,  ROT0,   "Capcom", "Dokaben (Japan)", 0 )
 GAME( 1989, pang,      0,        pang,    pang,     pang,     ROT0,   "Mitchell", "Pang (World)", 0 )
-GAME( 1989, pangb,     pang,     pang,    pang,     pangb,    ROT0,   "[Mitchell] (bootleg)", "Pang (bootleg, set 1)", 0 )
-GAME( 1989, pangbold,  pang,     pang,    pang,     pangb,    ROT0,   "[Mitchell] (bootleg)", "Pang (bootleg, set 2)", 0 )
-GAME( 1989, pangba,    pang,     spangbl, pang,     pangb,    ROT0,   "[Mitchell] (bootleg)", "Pang (bootleg, set 3)", GAME_NO_SOUND )
-GAME( 1989, bbros,     pang,     pang,    pang,     pang,     ROT0,   "Capcom", "Buster Bros. (US)", 0 )
-GAME( 1989, pompingw,  pang,     pang,    pang,     pang,     ROT0,   "Mitchell", "Pomping World (Japan)", 0 )
-GAME( 1989, cworld,    0,        pang,    qtono1,   cworld,   ROT0,   "Capcom", "Capcom World (Japan)", 0 )
-GAME( 1990, hatena,    0,        pang,    qtono1,   hatena,   ROT0,   "Capcom", "Adventure Quiz 2 Hatena Hatena no Dai-Bouken (Japan 900228)", 0 )
+//GAME( 1989, pangb,     pang,     pang,    pang,     pangb,    ROT0,   "[Mitchell] (bootleg)", "Pang (bootleg, set 1)", 0 )
+//GAME( 1989, pangbold,  pang,     pang,    pang,     pangb,    ROT0,   "[Mitchell] (bootleg)", "Pang (bootleg, set 2)", 0 )
+//GAME( 1989, pangba,    pang,     spangbl, pang,     pangb,    ROT0,   "[Mitchell] (bootleg)", "Pang (bootleg, set 3)", GAME_NO_SOUND )
+//GAME( 1989, bbros,     pang,     pang,    pang,     pang,     ROT0,   "Capcom", "Buster Bros. (US)", 0 )
+//GAME( 1989, pompingw,  pang,     pang,    pang,     pang,     ROT0,   "Mitchell", "Pomping World (Japan)", 0 )
+//GAME( 1989, cworld,    0,        pang,    qtono1,   cworld,   ROT0,   "Capcom", "Capcom World (Japan)", 0 )
+//GAME( 1990, hatena,    0,        pang,    qtono1,   hatena,   ROT0,   "Capcom", "Adventure Quiz 2 Hatena Hatena no Dai-Bouken (Japan 900228)", 0 )
 GAME( 1990, spang,     0,        pang,    pang,     spang,    ROT0,   "Mitchell", "Super Pang (World 900914)", 0 )
-GAME( 1990, spangj,    spang,    pang,    pang,     spangj,   ROT0,   "Mitchell", "Super Pang (Japan 901023)", 0 )
-GAME( 1990, spangbl,   spang,    spangbl, spangbl,  spangbl,  ROT0,   "[Mitchell] (bootleg)", "Super Pang (World 900914, bootleg)", GAME_NO_SOUND ) // different sound hardware
+//GAME( 1990, spangj,    spang,    pang,    pang,     spangj,   ROT0,   "Mitchell", "Super Pang (Japan 901023)", 0 )
+//GAME( 1990, spangbl,   spang,    spangbl, spangbl,  spangbl,  ROT0,   "[Mitchell] (bootleg)", "Super Pang (World 900914, bootleg)", GAME_NO_SOUND ) // different sound hardware
 GAME( 1994, mstworld,  0,        mstworld,mstworld, mstworld, ROT0,   "TCH", "Monsters World",GAME_IMPERFECT_GRAPHICS ) // bootleg of Spang
-GAME( 1990, sbbros,    spang,    pang,    pang,     sbbros,   ROT0,   "Mitchell + Capcom", "Super Buster Bros. (US 901001)", 0 )
-GAME( 1990, marukin,   0,        marukin, marukin,  marukin,  ROT0,   "Yuga", "Super Marukin-Ban (Japan 901017)", 0 )
-GAME( 1991, qtono1,    0,        pang,    qtono1,   qtono1,   ROT0,   "Capcom", "Quiz Tonosama no Yabou (Japan)", 0 )
-GAME( 1991, qsangoku,  0,        pang,    qtono1,   qsangoku, ROT0,   "Capcom", "Quiz Sangokushi (Japan)", 0 )
+//GAME( 1990, sbbros,    spang,    pang,    pang,     sbbros,   ROT0,   "Mitchell + Capcom", "Super Buster Bros. (US 901001)", 0 )
+//GAME( 1990, marukin,   0,        marukin, marukin,  marukin,  ROT0,   "Yuga", "Super Marukin-Ban (Japan 901017)", 0 )
+//GAME( 1991, qtono1,    0,        pang,    qtono1,   qtono1,   ROT0,   "Capcom", "Quiz Tonosama no Yabou (Japan)", 0 )
+//GAME( 1991, qsangoku,  0,        pang,    qtono1,   qsangoku, ROT0,   "Capcom", "Quiz Sangokushi (Japan)", 0 )
 GAME( 1991, block,     0,        pang,    block,    block,    ROT270, "Capcom", "Block Block (World 910910)", 0 )
-GAME( 1991, blockj,    block,    pang,    block,    block,    ROT270, "Capcom", "Block Block (Japan 910910)", 0 )
-GAME( 1991, blockjoy,  block,    pang,    blockjoy, block,    ROT270, "Capcom", "Block Block (World 911106 Joystick)", 0 )
-GAME( 1991, blockbl,   block,    pang,    block,    blockbl,  ROT270, "bootleg", "Block Block (bootleg)", 0 )
+//GAME( 1991, blockj,    block,    pang,    block,    block,    ROT270, "Capcom", "Block Block (Japan 910910)", 0 )
+//GAME( 1991, blockjoy,  block,    pang,    blockjoy, block,    ROT270, "Capcom", "Block Block (World 911106 Joystick)", 0 )
+//GAME( 1991, blockbl,   block,    pang,    block,    blockbl,  ROT270, "bootleg", "Block Block (bootleg)", 0 )
 

@@ -14,6 +14,7 @@ DIP Locations verified for:
     - bking2
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -779,7 +780,9 @@ static DRIVER_INIT( bking )
 {
 	sndnmi_enable = 1;
 }
+#endif
 
-GAME( 1982, bking,  0, bking,  bking,  bking, ROT270, "Taito Corporation", "Birdie King", 0 )
-GAME( 1983, bking2, 0, bking,  bking2, bking, ROT90,  "Taito Corporation", "Birdie King 2", 0 )
-GAME( 1984, bking3, 0, bking3, bking2, bking, ROT90,  "Taito Corporation", "Birdie King 3", 0 )
+
+//GAME( 1982, bking,  0, bking,  bking,  bking, ROT270, "Taito Corporation", "Birdie King", 0 )
+//GAME( 1983, bking2, 0, bking,  bking2, bking, ROT90,  "Taito Corporation", "Birdie King 2", 0 )
+//GAME( 1984, bking3, 0, bking3, bking2, bking, ROT90,  "Taito Corporation", "Birdie King 3", 0 )

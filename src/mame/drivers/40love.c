@@ -271,30 +271,30 @@ static WRITE8_HANDLER( nmi_enable_w )
 	}
 }
 
-
-
 #if 0
 static WRITE8_HANDLER( fortyl_coin_counter_w )
 {
 	coin_counter_w(offset,data);
 }
 #endif
-
-
+#if 0
 static READ8_HANDLER( fortyl_mcu_r )
 {
 	return buggychl_mcu_r(space,offset);
 }
-
+#endif
+#if 0
 static READ8_HANDLER( fortyl_mcu_status_r )
 {
 	return buggychl_mcu_status_r(space,offset);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( fortyl_mcu_w )
 {
 	buggychl_mcu_w(space,offset,data);
 }
+#endif
 
 static WRITE8_HANDLER( bank_select_w )
 {
@@ -609,6 +609,7 @@ static DRIVER_INIT( undoukai )
 	fortyl_pix_color[3] = 0x1ec;
 }
 
+#if 0
 static DRIVER_INIT( 40love )
 {
 	UINT8 *ROM = memory_region(machine, "maincpu");
@@ -631,7 +632,7 @@ static DRIVER_INIT( 40love )
 	fortyl_pix_color[2] = 0x16c;
 	fortyl_pix_color[3] = 0x1ec;
 }
-
+#endif
 /***************************************************************************/
 
 static UINT8 snd_data;
@@ -655,7 +656,7 @@ static WRITE8_HANDLER( to_main_w )
 }
 
 /***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( 40love_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM	/* M5517P on main board */
@@ -680,6 +681,7 @@ static ADDRESS_MAP_START( 40love_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xbfff) AM_ROMBANK(1)
 	AM_RANGE(0xc000, 0xffff) AM_READWRITE(fortyl_pixram_r, fortyl_pixram_w) /* banked pixel layer */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( undoukai_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -791,6 +793,7 @@ static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xefff) AM_ROM /* space for diagnostics ROM */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( mcu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7ff)
 	AM_RANGE(0x0000, 0x0000) AM_READWRITE(buggychl_68705_portA_r, buggychl_68705_portA_w)
@@ -802,7 +805,7 @@ static ADDRESS_MAP_START( mcu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0010, 0x007f) AM_RAM
 	AM_RANGE(0x0080, 0x07ff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( 40love )
 	PORT_START("DSW1")
@@ -811,7 +814,7 @@ static INPUT_PORTS_START( 40love )
 	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Free_Play ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(    0x04, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:4,5")
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:4,5")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
@@ -918,7 +921,7 @@ static INPUT_PORTS_START( undoukai )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "1 (Easy)" )
-	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:4")
+	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(    0x08, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW1:5")
@@ -1038,6 +1041,7 @@ static MACHINE_START( 40love )
     state_save_register_global(machine, snd_ctrl3);
 }
 
+#if 0
 static MACHINE_DRIVER_START( 40love )
 
 	/* basic machine hardware */
@@ -1095,6 +1099,7 @@ static MACHINE_DRIVER_START( 40love )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( undoukai )
 
@@ -1154,7 +1159,7 @@ static MACHINE_DRIVER_START( undoukai )
 MACHINE_DRIVER_END
 
 /*******************************************************************************/
-
+#if 0
 ROM_START( 40love )
 	ROM_REGION( 0x14000, "maincpu", 0 ) /* Z80 main CPU */
 	ROM_LOAD( "a30-19.ic1", 0x00000, 0x2000, CRC(7baca598) SHA1(b1767f5af9b3f484afb4423afe1f9c15db92c2ac) )
@@ -1192,8 +1197,8 @@ ROM_START( 40love )
 	ROM_LOAD( "a30-16.u01", 0x0400, 0x0400, CRC(13997e20) SHA1(9fae1cf633409a88263dc66a17b1c2eeccd05f4f) )	/* green */
 	ROM_LOAD( "a30-17.u02", 0x0800, 0x0400, CRC(5031f2f3) SHA1(1836d82fdc9f39cb318a791af2a935c27baabfd7) )	/* blue */
 	ROM_LOAD( "a30-18.u13", 0x0c00, 0x0400, CRC(78697c0f) SHA1(31382ed4c0d44024f7f57a9de6407527f4d5b0d1) )	/* ??? */
-
 ROM_END
+#endif
 
 ROM_START( fieldday )
 	ROM_REGION( 0x14000, "maincpu", 0 ) /* Z80 main CPU  */
@@ -1236,6 +1241,7 @@ ROM_START( fieldday )
 	ROM_LOAD( "a17-18.23v", 0x0c00, 0x0400, CRC(3023a1da) SHA1(08ce4c6e99d04b358d66f0588852311d07183619) )	/* ??? */
 ROM_END
 
+#if 0
 ROM_START( undoukai )
 	ROM_REGION( 0x14000, "maincpu", 0 ) /* Z80 main CPU  */
 	ROM_LOAD( "a17-01.70c", 0x00000, 0x4000, CRC(6ce324d9) SHA1(9c5207ac897eaae5a6aa1a05a918c9cb58544664) )
@@ -1268,7 +1274,9 @@ ROM_START( undoukai )
 	ROM_LOAD( "a17-17.9v",  0x0800, 0x0400, CRC(c42ae956) SHA1(057ce3783305c98622f7dfc0ee7d4882137a2ef8) )	/* blue */
 	ROM_LOAD( "a17-18.23v", 0x0c00, 0x0400, CRC(3023a1da) SHA1(08ce4c6e99d04b358d66f0588852311d07183619) )	/* ??? */
 ROM_END
+#endif
 
-GAME( 1984, 40love,   0,        40love,   40love,   40love,   ROT0, "Taito Corporation", "Forty-Love", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1984, 40love,   0,        40love,   40love,   40love,   ROT0, "Taito Corporation", "Forty-Love", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_GRAPHICS )
 GAME( 1984, fieldday, 0,        undoukai, undoukai, undoukai, ROT0, "Taito Corporation", "Field Day", GAME_SUPPORTS_SAVE )
-GAME( 1984, undoukai, fieldday, undoukai, undoukai, undoukai, ROT0, "Taito Corporation", "The Undoukai (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, undoukai, fieldday, undoukai, undoukai, undoukai, ROT0, "Taito Corporation", "The Undoukai (Japan)", GAME_SUPPORTS_SAVE )

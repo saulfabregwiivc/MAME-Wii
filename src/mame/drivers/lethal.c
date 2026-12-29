@@ -553,6 +553,7 @@ static INPUT_PORTS_START( lethalen )
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, -1.0, 0.0, 0) PORT_SENSITIVITY(25) PORT_KEYDELTA(15) PORT_PLAYER(2)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( lethalej )
 	PORT_INCLUDE( lethalen )
 
@@ -568,6 +569,7 @@ static INPUT_PORTS_START( lethalej )
 	PORT_MODIFY("LIGHT1_Y")
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, -1.0, 0.0, 0) PORT_SENSITIVITY(25) PORT_KEYDELTA(15) PORT_PLAYER(2) PORT_REVERSE
 INPUT_PORTS_END
+#endif
 
 static const k054539_interface k054539_config =
 {
@@ -649,12 +651,14 @@ static MACHINE_DRIVER_START( lethalen )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( lethalej )
 	MDRV_IMPORT_FROM(lethalen)
 
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(224, 512-1, 16, 240-1)
 MACHINE_DRIVER_END
+#endif
 
 ROM_START( lethalen )	// US version UAE
 	ROM_REGION( 0x50000, "maincpu", 0 )
@@ -690,6 +694,7 @@ ROM_START( lethalen )	// US version UAE
 	ROM_LOAD( "191a03", 0x000000, 0x200000, CRC(9b13fbe8) SHA1(19b02dbd9d6da54045b0ba4dfe7b282c72745c9c))
 ROM_END
 
+#if 0
 ROM_START( lethalenj )	// Japan version JAD
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	/* main program */
@@ -723,7 +728,8 @@ ROM_START( lethalenj )	// Japan version JAD
 	/* K054539 samples */
 	ROM_LOAD( "191a03", 0x000000, 0x200000, CRC(9b13fbe8) SHA1(19b02dbd9d6da54045b0ba4dfe7b282c72745c9c))
 ROM_END
-
+#endif
+#if 0
 ROM_START( lethalenux )	// US version ?, proto / hack?, very different to other sets
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	/* main program */
@@ -757,7 +763,8 @@ ROM_START( lethalenux )	// US version ?, proto / hack?, very different to other 
 	/* K054539 samples */
 	ROM_LOAD( "191a03", 0x000000, 0x200000, CRC(9b13fbe8) SHA1(19b02dbd9d6da54045b0ba4dfe7b282c72745c9c))
 ROM_END
-
+#endif
+#if 0
 ROM_START( lethaleneab )	// Euro ver. EAB
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	/* main program */
@@ -791,7 +798,8 @@ ROM_START( lethaleneab )	// Euro ver. EAB
 	/* K054539 samples */
 	ROM_LOAD( "191a03", 0x000000, 0x200000, CRC(9b13fbe8) SHA1(19b02dbd9d6da54045b0ba4dfe7b282c72745c9c))
 ROM_END
-
+#endif
+#if 0
 ROM_START( lethaleneae )	// Euro ver. EAE
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	/* main program */
@@ -825,7 +833,8 @@ ROM_START( lethaleneae )	// Euro ver. EAE
 	/* K054539 samples */
 	ROM_LOAD( "191a03", 0x000000, 0x200000, CRC(9b13fbe8) SHA1(19b02dbd9d6da54045b0ba4dfe7b282c72745c9c))
 ROM_END
-
+#endif
+#if 0
 ROM_START( lethalenua )	// *might* be UAA (writes UA to Eeprom)
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	/* main program */
@@ -859,8 +868,7 @@ ROM_START( lethalenua )	// *might* be UAA (writes UA to Eeprom)
 	/* K054539 samples */
 	ROM_LOAD( "191a03", 0x000000, 0x200000, CRC(9b13fbe8) SHA1(19b02dbd9d6da54045b0ba4dfe7b282c72745c9c))
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT( lethalen )
 {
@@ -870,9 +878,9 @@ static DRIVER_INIT( lethalen )
 }
 
 GAME( 1992, lethalen,   0,        lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver UAE, 11/19/92 15:04)", GAME_IMPERFECT_GRAPHICS) // writes UE to eeprom
-GAME( 1992, lethalenua, lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver unknown, US, 08/17/92 21:38)", GAME_IMPERFECT_GRAPHICS) // UAA? (writes UA to eeprom)
-GAME( 1992, lethalenux, lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver unknown, US, 08/06/92 15:11, hacked/proto?)", GAME_IMPERFECT_GRAPHICS) // writes UA to eeprom but earlier than suspected UAA set, might be a proto, might be hacked, fails rom test
-GAME( 1992, lethaleneab,lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver EAB, 10/14/92 19:53)", GAME_IMPERFECT_GRAPHICS) // writes EC to eeprom?!
-GAME( 1992, lethaleneae,lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver EAE, 11/19/92 16:24)", GAME_IMPERFECT_GRAPHICS) // writes EE to eeprom
+//GAME( 1992, lethalenua, lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver unknown, US, 08/17/92 21:38)", GAME_IMPERFECT_GRAPHICS) // UAA? (writes UA to eeprom)
+//GAME( 1992, lethalenux, lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver unknown, US, 08/06/92 15:11, hacked/proto?)", GAME_IMPERFECT_GRAPHICS) // writes UA to eeprom but earlier than suspected UAA set, might be a proto, might be hacked, fails rom test
+//GAME( 1992, lethaleneab,lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver EAB, 10/14/92 19:53)", GAME_IMPERFECT_GRAPHICS) // writes EC to eeprom?!
+//GAME( 1992, lethaleneae,lethalen, lethalen, lethalen, lethalen, ORIENTATION_FLIP_Y, "Konami", "Lethal Enforcers (ver EAE, 11/19/92 16:24)", GAME_IMPERFECT_GRAPHICS) // writes EE to eeprom
 // different mirror / display setup, shoot off the top of the screen to reload..
-GAME( 1992, lethalenj,  lethalen, lethalej, lethalej, lethalen, ORIENTATION_FLIP_X, "Konami", "Lethal Enforcers (ver JAD, 12/04/92 17:16)", GAME_IMPERFECT_GRAPHICS) // writes JC to eeprom?!
+//GAME( 1992, lethalenj,  lethalen, lethalej, lethalej, lethalen, ORIENTATION_FLIP_X, "Konami", "Lethal Enforcers (ver JAD, 12/04/92 17:16)", GAME_IMPERFECT_GRAPHICS) // writes JC to eeprom?!

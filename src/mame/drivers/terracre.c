@@ -117,6 +117,7 @@ static const UINT16 mAmazonProtData[] =
 	0xc800 /* checksum */
 };
 
+#if 0
 static const UINT16 mAmatelasProtData[] =
 {
 	/* default high scores (0x40db4) */
@@ -130,6 +131,7 @@ static const UINT16 mAmatelasProtData[] =
 	0x4ef9,0x0000,0x632e,0x0000,0x4ef9,0x0000,0x80C2,0x0000,
 	0x6100 /* checksum */
 };
+#endif
 
 static const UINT16 mHoreKidProtData[] =
 {
@@ -255,6 +257,7 @@ static ADDRESS_MAP_START( sound_3526_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x06, 0x06) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( sound_2203_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x01) AM_DEVWRITE("ym1", ym2203_w)
@@ -263,6 +266,7 @@ static ADDRESS_MAP_START( sound_2203_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x04, 0x04) AM_READ(soundlatch_clear_r)
 	AM_RANGE(0x06, 0x06) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
+#endif
 
 static INPUT_PORTS_START( terracre )
 	PORT_START("P1")
@@ -296,7 +300,7 @@ static INPUT_PORTS_START( terracre )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
 	PORT_DIPSETTING(      0x0001, "5" )
@@ -370,7 +374,7 @@ static INPUT_PORTS_START( amazon )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("IN3")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
 	PORT_DIPSETTING(      0x0001, "5" )
@@ -414,7 +418,7 @@ INPUT_PORTS_END
 
 static INPUT_PORTS_START( horekid )
 	PORT_START("IN0")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
 	PORT_DIPSETTING(      0x0001, "5" )
@@ -615,6 +619,7 @@ static MACHINE_DRIVER_START( ym3526 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( ym2203 )
 	MDRV_CPU_ADD("maincpu", M68000, 8000000) /* 8 MHz?? */
 	MDRV_CPU_PROGRAM_MAP(terracre_map)
@@ -660,6 +665,7 @@ static MACHINE_DRIVER_START( ym2203 )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
+#endif
 
 ROM_START( terracre )
 	ROM_REGION( 0x20000, "maincpu", 0 )	/* 128K for 68000 code */
@@ -703,7 +709,7 @@ ROM_END
 /**********************************************************/
 /* Notes: All the roms are the same except the SOUND ROMs */
 /**********************************************************/
-
+#if 0
 ROM_START( terracrea )
 	ROM_REGION( 0x20000, "maincpu", 0 )	/* 128K for 68000 code */
 	ROM_LOAD16_BYTE( "1a_4b.rom",    0x00001, 0x4000, CRC(76f17479) SHA1(e6be7f78fe7dc9d66feb3ada6ad08d461c66640d) )
@@ -742,11 +748,11 @@ ROM_START( terracrea )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "tc2a_4e.bin",  0x0000, 0x0100, CRC(2c43991f) SHA1(312112832bee511b0545524295aa9bc2e756db0f) )	/* sprite palette bank */
 ROM_END
-
+#endif
 /**********************************************************/
 /* Notes: All the roms are the same except the SOUND ROMs */
 /**********************************************************/
-
+#if 0
 ROM_START( terracren ) /* 'n' for OPN(YM2203) */
 	ROM_REGION( 0x20000, "maincpu", 0 )	/* 128K for 68000 code */
 	ROM_LOAD16_BYTE( "1a_4b.rom",    0x00001, 0x4000, CRC(76f17479) SHA1(e6be7f78fe7dc9d66feb3ada6ad08d461c66640d) )
@@ -784,6 +790,7 @@ ROM_START( terracren ) /* 'n' for OPN(YM2203) */
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "tc2a_4e.bin",  0x0000, 0x0100, CRC(2c43991f) SHA1(312112832bee511b0545524295aa9bc2e756db0f) )	/* sprite palette bank */
 ROM_END
+#endif
 
 ROM_START( amazon )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code (main CPU) */
@@ -824,6 +831,7 @@ ROM_START( amazon )
 	ROM_LOAD( "16.18g",	0x0000, 0x2000, CRC(1d8d592b) SHA1(be8d6df8b5926069ae2cbc1dc26e1fa92d63f297) )
 ROM_END
 
+#if 0
 ROM_START( amatelas )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code (main CPU) */
 	ROM_LOAD16_BYTE( "a11.4d",	0x00000, 0x8000,CRC(3d226d0b) SHA1(b3f36973117dcca7ec6f891503ada1055694059d) )
@@ -862,6 +870,7 @@ ROM_START( amatelas )
 	ROM_REGION( 0x2000, "user2", 0 ) /* unknown, mostly text */
 	ROM_LOAD( "16.18g",	0x0000, 0x2000, CRC(1d8d592b) SHA1(be8d6df8b5926069ae2cbc1dc26e1fa92d63f297) )
 ROM_END
+#endif
 
 ROM_START( horekid )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code (main CPU) */
@@ -903,6 +912,7 @@ ROM_START( horekid )
 	ROM_LOAD( "horekid.17",	0x0000, 0x2000, CRC(1d8d592b) SHA1(be8d6df8b5926069ae2cbc1dc26e1fa92d63f297) )
 ROM_END
 
+#if 0
 ROM_START( horekidb )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code (main CPU) */
 	ROM_LOAD16_BYTE( "knhhd5", 0x00000, 0x8000, CRC(786619c7) SHA1(6b4a659839a7c19370a81f9f9b26e4fe0d210d7b) )
@@ -942,13 +952,14 @@ ROM_START( horekidb )
 	ROM_REGION( 0x2000, "user2", 0 ) /* unknown, mostly text */
 	ROM_LOAD( "horekid.17",	0x0000, 0x2000, CRC(1d8d592b) SHA1(be8d6df8b5926069ae2cbc1dc26e1fa92d63f297) )
 ROM_END
-
+#endif
 /* This is not the REAL Booby Kids (early Japanese version of Kid no Hore Hore Daisakusen),
   it is a bootleg that was manufactureed in Italy which became popular in Europe.  The bootleggers
   probably called it 'Booby Kids' because this is the name under which the game was known on home systems
   at the time.  This is actually just a graphic hack of the other bootleg (horekidb) it is supported because
   it is a common PCB, and we need to clarify that this is not the real thing.
 */
+#if 0
 ROM_START( boobhack )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code (main CPU) */
 	ROM_LOAD16_BYTE( "1-c.bin", 0x00000, 0x8000, CRC(786619c7) SHA1(6b4a659839a7c19370a81f9f9b26e4fe0d210d7b) )
@@ -985,16 +996,19 @@ ROM_START( boobhack )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "kid_prom.4e",  0x000, 0x100, NO_DUMP CRC(e4fb54ee) SHA1(aba89d347b24dc6680e6f25b4a6c0d6657bb6a83) ) /* ctable */
 ROM_END
+#endif
 
 static DRIVER_INIT( amazon )
 {
 	mpProtData = mAmazonProtData;
 }
 
+#if 0
 static DRIVER_INIT( amatelas )
 {
 	mpProtData = mAmatelasProtData;
 }
+#endif
 
 static DRIVER_INIT( horekid )
 {
@@ -1002,12 +1016,13 @@ static DRIVER_INIT( horekid )
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x44004, 0x44005, 0, 0, horekid_IN2_r);
 }
 
+
 /*    YEAR, NAME,   PARENT,     MACHINE, INPUT,    INIT,     MONITOR,  COMPANY,      FULLNAME, FLAGS */
 GAME( 1985, terracre, 0,        ym3526,  terracre, 0,        ROT270,  "Nichibutsu", "Terra Cresta (YM3526 set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1985, terracrea,terracre, ym3526,  terracre, 0,        ROT270,  "Nichibutsu", "Terra Cresta (YM3526 set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1985, terracren,terracre, ym2203,  terracre, 0,        ROT270,  "Nichibutsu", "Terra Cresta (YM2203)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, terracrea,terracre, ym3526,  terracre, 0,        ROT270,  "Nichibutsu", "Terra Cresta (YM3526 set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, terracren,terracre, ym2203,  terracre, 0,        ROT270,  "Nichibutsu", "Terra Cresta (YM2203)", GAME_SUPPORTS_SAVE )
 GAME( 1986, amazon,   0,        amazon,  amazon,   amazon,   ROT270,  "Nichibutsu", "Soldier Girl Amazon", GAME_SUPPORTS_SAVE )
-GAME( 1986, amatelas, amazon,   amazon,  amazon,   amatelas, ROT270,  "Nichibutsu", "Sei Senshi Amatelass", GAME_SUPPORTS_SAVE )
+//GAME( 1986, amatelas, amazon,   amazon,  amazon,   amatelas, ROT270,  "Nichibutsu", "Sei Senshi Amatelass", GAME_SUPPORTS_SAVE )
 GAME( 1987, horekid,  0,        amazon,  horekid,  horekid,  ROT270,  "Nichibutsu", "Kid no Hore Hore Daisakusen", GAME_SUPPORTS_SAVE )
-GAME( 1987, horekidb, horekid,  amazon,  horekid,  horekid,  ROT270,  "bootleg", "Kid no Hore Hore Daisakusen (bootleg)", GAME_SUPPORTS_SAVE )
-GAME( 1987, boobhack, horekid,  amazon,  horekid,  horekid,  ROT270,  "bootleg", "Booby Kids (Italian manufactured graphic hack / bootleg of Kid no Hore Hore Daisakusen (bootleg))", GAME_SUPPORTS_SAVE )
+//GAME( 1987, horekidb, horekid,  amazon,  horekid,  horekid,  ROT270,  "bootleg", "Kid no Hore Hore Daisakusen (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, boobhack, horekid,  amazon,  horekid,  horekid,  ROT270,  "bootleg", "Booby Kids (Italian manufactured graphic hack / bootleg of Kid no Hore Hore Daisakusen (bootleg))", GAME_SUPPORTS_SAVE )

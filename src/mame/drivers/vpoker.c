@@ -77,6 +77,7 @@ mm74c920J/mmc6551j-9    x2
 
 
 **************************************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6809/m6809.h"
@@ -451,5 +452,7 @@ ROM_START( vpoker )
 	ROM_LOAD16_BYTE( "vpoker.r10", 0x4001, 0x0800, CRC(5e0a7011) SHA1(9981f080581ef97f482e9a4b4ea0447c8bf89fc8) )
 	ROM_LOAD16_BYTE( "vpoker.r11", 0x5001, 0x0800, CRC(960b1e05) SHA1(c692835f3cd0be6c221623c3955977ba6d8fd0cf) )
 ROM_END
+#endif
 
-GAME( 198?, vpoker,  0,       vpoker,  vpoker,  0, ROT0, "Videotronics", "Videotronics Poker", GAME_NOT_WORKING | GAME_NO_SOUND )
+
+//GAME( 198?, vpoker,  0,       vpoker,  vpoker,  0, ROT0, "Videotronics", "Videotronics Poker", GAME_NOT_WORKING | GAME_NO_SOUND )

@@ -360,7 +360,9 @@ static void draw_sprites(running_machine *machine, bitmap_t *bitmap,const rectan
 	int zx,zy,zoomx,zoomy,priority=0;
 	UINT8 small_sprite,col,flipx,flipy;
 	UINT16 code,bigsprite,map_index;
+#if 0
 	UINT16 rotate=0;
+#endif
 	UINT16 tile_mask = (machine->gfx[0]->total_elements) - 1;
 	static const int primasks[2] = {0x0, 0xfffc};	/* fff0 => under rhs of road only */
 
@@ -380,15 +382,14 @@ static void draw_sprites(running_machine *machine, bitmap_t *bitmap,const rectan
                control: for time being we kludge zoom using 1 word.
                Timing problems are causing many glitches. */
 
-if ((spriteram16[i + 4]==0xfff6) && (spriteram16[i + 5]==0))
-	continue;
-
-if (((spriteram16[i + 4]!=0xf800) && (spriteram16[i + 4]!=0xfff6))
-	|| ((spriteram16[i + 5]!=0xf800) && (spriteram16[i + 5]!=0))
-	|| spriteram16[i + 7]!=0)
-
-	rotate = i << 1;
-
+			if ((spriteram16[i + 4]==0xfff6) && (spriteram16[i + 5]==0))
+				continue;
+#if 0
+			if (((spriteram16[i + 4]!=0xf800) && (spriteram16[i + 4]!=0xfff6))
+				|| ((spriteram16[i + 5]!=0xf800) && (spriteram16[i + 5]!=0))
+				|| spriteram16[i + 7]!=0)
+				rotate = i << 1;
+#endif
 	/***** Begin zoom kludge ******/
 
 			zoomx = (spriteram16[i + 3] &0x1ff) + 1;
@@ -518,8 +519,6 @@ INLINE void bryan2_drawscanline(
 	}
 }
 
-
-
 static void wgp_piv_layer_draw(running_machine *machine,bitmap_t *bitmap,const rectangle *cliprect,int layer,int flags,UINT32 priority)
 {
 	bitmap_t *srcbitmap = tilemap_get_pixmap(wgp_piv_tilemap[layer]);
@@ -531,7 +530,7 @@ static void wgp_piv_layer_draw(running_machine *machine,bitmap_t *bitmap,const r
 
 	/* I have a fairly strong feeling these should be UINT32's, x_index is
        falling through from max +ve to max -ve quite a lot in this routine */
-	int sx,x_index,x_step,x_max;
+	int sx,x_index,x_step;	// x_max;
 
 	UINT32 zoomx,zoomy;
 	UINT16 scanline[512];
@@ -603,7 +602,7 @@ static void wgp_piv_layer_draw(running_machine *machine,bitmap_t *bitmap,const r
 			x_step += (((0x7f - row_zoom) << 8) &0xffff);
 		}
 
-		x_max = x_index + screen_width * x_step;
+//		x_max = x_index + screen_width * x_step;
 		src16 = BITMAP_ADDR16(srcbitmap, src_y_index, 0);
 		tsrc  = BITMAP_ADDR8(flagsbitmap, src_y_index, 0);
 		dst16 = scanline;

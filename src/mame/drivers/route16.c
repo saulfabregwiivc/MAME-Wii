@@ -85,9 +85,9 @@ VIDEO_UPDATE( route16 );
 VIDEO_UPDATE( stratvox );
 VIDEO_UPDATE( ttmahjng );
 
+#if 0
 static READ8_HANDLER( routex_prot_read );
-
-
+#endif
 
 /*************************************
  *
@@ -159,16 +159,16 @@ static WRITE8_DEVICE_HANDLER( stratvox_sn76477_w )
  *  T.T Mahjong's multiplixed ports
  *
  *************************************/
-
+#if 0
 static UINT8 ttmahjng_port_select;
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( ttmahjng_input_port_matrix_w )
 {
 	ttmahjng_port_select = data;
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( ttmahjng_input_port_matrix_r )
 {
 	UINT8 ret = 0;
@@ -184,7 +184,7 @@ static READ8_HANDLER( ttmahjng_input_port_matrix_r )
 
 	return ret;
 }
-
+#endif
 
 
 /***************************************************************************
@@ -235,7 +235,7 @@ static ADDRESS_MAP_START( route16_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xbfff) AM_RAM AM_BASE(&route16_videoram1) AM_SIZE(&route16_videoram_size)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( routex_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x43ff) AM_READWRITE(sharedram_r, route16_sharedram_w) AM_BASE(&sharedram)
@@ -245,7 +245,7 @@ static ADDRESS_MAP_START( routex_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
  	AM_RANGE(0x6400, 0x6400) AM_READ(routex_prot_read)
 	AM_RANGE(0x8000, 0xbfff) AM_RAM AM_BASE(&route16_videoram1) AM_SIZE(&route16_videoram_size)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( stratvox_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -267,7 +267,7 @@ static ADDRESS_MAP_START( speakres_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xbfff) AM_RAM AM_BASE(&route16_videoram1) AM_SIZE(&route16_videoram_size)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( ttmahjng_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x43ff) AM_READWRITE(sharedram_r, sharedram_w) AM_BASE(&sharedram)
@@ -278,7 +278,7 @@ static ADDRESS_MAP_START( ttmahjng_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6900, 0x6900) AM_DEVWRITE("ay8910", ay8910_address_w)
 	AM_RANGE(0x8000, 0xbfff) AM_RAM AM_BASE(&route16_videoram1) AM_SIZE(&route16_videoram_size)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( route16_cpu2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
@@ -305,7 +305,7 @@ ADDRESS_MAP_END
 
 static INPUT_PORTS_START( route16 )
 	PORT_START("DSW")		/* DSW 1 */
-	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Unknown ) ) // Doesn't seem to
@@ -350,10 +350,10 @@ static INPUT_PORTS_START( route16 )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_START1 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( stratvox )
 	PORT_START("DSW")		/* IN0 */
-	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPNAME( 0x02, 0x00, "Replenish Astronouts" )
@@ -395,11 +395,11 @@ static INPUT_PORTS_START( stratvox )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_START2 )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_START1 )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( speakres )
 	PORT_START("DSW")		/* IN0 */
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -441,10 +441,10 @@ static INPUT_PORTS_START( speakres )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_START1 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( spacecho )
 	PORT_START("DSW")		/* IN0 */
-	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPNAME( 0x02, 0x00, "Replenish Astronouts" )
@@ -486,8 +486,8 @@ static INPUT_PORTS_START( spacecho )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_START2 )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_START1 )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( ttmahjng )
 	PORT_START("DSW")		/* IN0 */
 	PORT_DIPNAME( 0x01, 0x00, "Unknown 01" )
@@ -565,8 +565,7 @@ static INPUT_PORTS_START( ttmahjng )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
 
 static const ay8910_interface stratvox_ay8910_interface =
 {
@@ -634,7 +633,7 @@ static MACHINE_DRIVER_START( route16 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( routex )
 
 	/* basic machine hardware */
@@ -642,7 +641,7 @@ static MACHINE_DRIVER_START( routex )
 	MDRV_CPU_MODIFY("cpu1")
 	MDRV_CPU_PROGRAM_MAP(routex_cpu1_map)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( stratvox )
 
@@ -679,7 +678,7 @@ static MACHINE_DRIVER_START( speakres )
 	MDRV_CPU_PROGRAM_MAP(speakres_cpu1_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( spacecho )
 
 	/* basic machine hardware */
@@ -687,8 +686,8 @@ static MACHINE_DRIVER_START( spacecho )
 	MDRV_CPU_MODIFY("cpu2")
 	MDRV_CPU_VBLANK_INT_HACK(irq0_line_hold,48)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( ttmahjng )
 
 	MDRV_IMPORT_FROM(route16)
@@ -699,8 +698,7 @@ static MACHINE_DRIVER_START( ttmahjng )
 	/* video hardware */
 	MDRV_VIDEO_UPDATE(ttmahjng)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -729,6 +727,7 @@ ROM_START( route16 )
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
 
+#if 0
 ROM_START( route16a )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "vg-54",        0x0000, 0x0800, CRC(0c966319) SHA1(2f57e9a30dab864bbee2ccb0107c1b4212c5abaf) )
@@ -749,7 +748,8 @@ ROM_START( route16a )
 	ROM_LOAD( "im5623.f10", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
-
+#endif
+#if 0
 ROM_START( route16b )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "rt16.0",       0x0000, 0x0800, CRC(b1f0f636) SHA1(f21915ed40ebdf64970fb7e3cd8071ebfc4aa0b5) )
@@ -770,7 +770,8 @@ ROM_START( route16b )
 	ROM_LOAD( "im5623.f10", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
-
+#endif
+#if 0
 ROM_START( routex )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "routex01.a0",  0x0000, 0x0800, CRC(99b500e7) SHA1(2561c04a1425d7ac3309faf29fcfde63a0cda4da) )
@@ -792,6 +793,7 @@ ROM_START( routex )
 	ROM_LOAD( "im5623.f10", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
+#endif
 
 ROM_START( speakres )
 	ROM_REGION( 0x10000, "cpu1", 0 )
@@ -812,6 +814,7 @@ ROM_START( speakres )
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
 
+#if 0
 ROM_START( stratvox )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "ls01.bin",     0x0000, 0x0800, CRC(bf4d582e) SHA1(456f37e16d037a30dc4c1c460ebf9a248bf1a57c) )
@@ -830,7 +833,8 @@ ROM_START( stratvox )
 	ROM_LOAD( "im5623.f10", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
-
+#endif
+#if 0
 ROM_START( stratvoxb )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "j0-1",       0x0000, 0x0800, CRC(93c78274) SHA1(d7c8b5a064eaf96bcfd261b9857f06249477f6b8) )
@@ -849,7 +853,8 @@ ROM_START( stratvoxb )
 	ROM_LOAD( "im5623.f10", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
-
+#endif
+#if 0
 ROM_START( spacecho )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "rom.a0",       0x0000, 0x0800, CRC(40d74dce) SHA1(891d7fde1d4b0b66c38fa7f8933480e201c68113) )
@@ -869,7 +874,7 @@ ROM_START( spacecho )
 	ROM_LOAD( "im5623.f10", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "im5623.f12", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
-
+#endif
 /*
 rom.b0                  cb7.5b                  IDENTICAL
 rom.a5                  cb6.2.3t                IDENTICAL
@@ -893,6 +898,7 @@ Spacech2:    0x008b:  im 1          ed 56
 So... spacech2 is avoiding to enter the sub at $2929.
 
 */
+#if 0
 ROM_START( spacecho2 )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "c11.5.6t",    0x0000, 0x0800, CRC(90637f25) SHA1(820d2f326a5d8d0a04a0fca46b035624dfd7222c) )	// 3 bytes different at 0x8e
@@ -912,7 +918,8 @@ ROM_START( spacecho2 )
 	ROM_LOAD( "mb7052.6k", 0x0000, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* top bitmap */
 	ROM_LOAD( "mb7052.6m", 0x0100, 0x0100, CRC(08793ef7) SHA1(bfc27aaf25d642cd57c0fbe73ab575853bd5f3ca) ) /* bottom bitmap */
 ROM_END
-
+#endif
+#if 0
 ROM_START( ttmahjng )
 	ROM_REGION( 0x10000, "cpu1", 0 )
 	ROM_LOAD( "ju04", 0x0000, 0x1000, CRC(fe7c693a) SHA1(be0630557e0bcd9ec2e9542cc4a4d947889ec57a) )
@@ -930,15 +937,14 @@ ROM_START( ttmahjng )
 	ROM_LOAD( "ju03", 0x0000, 0x0100, CRC(27d47624) SHA1(ee04ce8043216be8b91413b546479419fca2b917) )
 	ROM_LOAD( "ju09", 0x0100, 0x0100, CRC(27d47624) SHA1(ee04ce8043216be8b91413b546479419fca2b917) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
  *  Protection handling
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( routex_prot_read )
 {
 	if (cpu_get_pc(space->cpu) == 0x2f) return 0xfb;
@@ -947,7 +953,7 @@ static READ8_HANDLER( routex_prot_read )
 	return 0x00;
 
 }
-
+#endif
 
 /*************************************
  *
@@ -969,7 +975,7 @@ static DRIVER_INIT( route16 )
 	ROM[0x0756] = 0x07;
 }
 
-
+#if 0
 static DRIVER_INIT( route16a )
 {
 	UINT8 *ROM = memory_region(machine, "cpu1");
@@ -990,8 +996,7 @@ static DRIVER_INIT( route16a )
 	ROM[0x0748] = 0x56;
 	ROM[0x0749] = 0x07;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -1000,12 +1005,12 @@ static DRIVER_INIT( route16a )
  *************************************/
 
 GAME( 1981, route16,  0,        route16,  route16,  route16,  ROT270, "Tehkan/Sun (Centuri license)", "Route 16 (set 1)", 0 )
-GAME( 1981, route16a, route16,  route16,  route16,  route16a, ROT270, "Tehkan/Sun (Centuri license)", "Route 16 (set 2)", 0 )
-GAME( 1981, route16b, route16,  route16,  route16,  0,        ROT270, "bootleg", "Route 16 (bootleg)", 0 )
-GAME( 1981, routex,   route16,  routex,   route16,  0,        ROT270, "bootleg", "Route X (bootleg)", 0 )
+//GAME( 1981, route16a, route16,  route16,  route16,  route16a, ROT270, "Tehkan/Sun (Centuri license)", "Route 16 (set 2)", 0 )
+//GAME( 1981, route16b, route16,  route16,  route16,  0,        ROT270, "bootleg", "Route 16 (bootleg)", 0 )
+//GAME( 1981, routex,   route16,  routex,   route16,  0,        ROT270, "bootleg", "Route X (bootleg)", 0 )
 GAME( 1980, speakres, 0,        speakres, speakres, 0,        ROT270, "Sun Electronics", "Speak & Rescue", 0 )
-GAME( 1980, stratvox, speakres, stratvox, stratvox, 0,        ROT270, "[Sun Electronics] (Taito license)", "Stratovox", 0 )
-GAME( 1980, stratvoxb,speakres, stratvox, stratvox, 0,        ROT270, "bootleg", "Stratovox (bootleg)", 0 )
-GAME( 1980, spacecho, speakres, spacecho, spacecho, 0,        ROT270, "bootleg", "Space Echo (set 1)", 0 )
-GAME( 1980, spacecho2,speakres, spacecho, spacecho, 0,        ROT270, "bootleg", "Space Echo (set 2)", 0 )
-GAME( 1981, ttmahjng, 0,        ttmahjng, ttmahjng, 0,        ROT0,   "Taito", "T.T Mahjong", 0 )
+//GAME( 1980, stratvox, speakres, stratvox, stratvox, 0,        ROT270, "[Sun Electronics] (Taito license)", "Stratovox", 0 )
+//GAME( 1980, stratvoxb,speakres, stratvox, stratvox, 0,        ROT270, "bootleg", "Stratovox (bootleg)", 0 )
+//GAME( 1980, spacecho, speakres, spacecho, spacecho, 0,        ROT270, "bootleg", "Space Echo (set 1)", 0 )
+//GAME( 1980, spacecho2,speakres, spacecho, spacecho, 0,        ROT270, "bootleg", "Space Echo (set 2)", 0 )
+//GAME( 1981, ttmahjng, 0,        ttmahjng, ttmahjng, 0,        ROT0,   "Taito", "T.T Mahjong", 0 )

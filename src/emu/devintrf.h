@@ -324,7 +324,7 @@ struct _device_config
 	device_execute_func 	execute;				/* quick pointer to execute callback */
 
 	/* tag (always valid; at end because it is variable-length) */
-	char					tag[1];					/* tag for this instance */
+	char					tag[1] __attribute__((aligned));					/* tag for this instance */
 };
 
 

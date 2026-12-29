@@ -6,9 +6,6 @@
  The program rom extracted from the Z180 also refers to this as Lucky 74..
 
 
-
-
-
  Lucky Girl
  Wing 1991
 
@@ -71,7 +68,7 @@
 
 
 */
-
+#if 0
 
 #include "driver.h"
 #include "cpu/z180/z180.h"
@@ -191,6 +188,8 @@ ROM_START( luckgrln )
 	ROM_LOAD( "falcon.5", 0x20000, 0x20000, CRC(c9ac1fe7) SHA1(fc027002754b90cc49ca74fac5240a99a194c0b3))
 	ROM_LOAD( "falcon.6", 0x40000, 0x20000, CRC(bfb02c87) SHA1(1b5ca562ed76eb3f1b4a52d379a6af07e79b6ee5))
 ROM_END
+#endif
 
-GAME( 1991, luckgrln,  0,    luckgrln, luckgrln,  luckgrln, ROT0, "Wing", "Lucky Girl (newer Z180 based hardware)", GAME_NOT_WORKING|GAME_NO_SOUND )
+
+//GAME( 1991, luckgrln,  0,    luckgrln, luckgrln,  luckgrln, ROT0, "Wing", "Lucky Girl (newer Z180 based hardware)", GAME_NOT_WORKING|GAME_NO_SOUND )
 

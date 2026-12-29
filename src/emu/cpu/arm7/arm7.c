@@ -577,41 +577,40 @@ static READ32_DEVICE_HANDLER( arm7_rt_r_callback )
     UINT32 opcode = offset;
     UINT8 cReg = ( opcode & INSN_COPRO_CREG ) >> INSN_COPRO_CREG_SHIFT;
     UINT8 op2 =  ( opcode & INSN_COPRO_OP2 )  >> INSN_COPRO_OP2_SHIFT;
-    UINT8 op3 =    opcode & INSN_COPRO_OP3;
+//	UINT8 op3 =    opcode & INSN_COPRO_OP3;
     UINT8 cpnum = (opcode & INSN_COPRO_CPNUM) >> INSN_COPRO_CPNUM_SHIFT;
     UINT32 data = 0;
 
-//    printf("cpnum %d cReg %d op2 %d op3 %d (%x)\n", cpnum, cReg, op2, op3, GET_REGISTER(cpustate, 15));
+//	printf("cpnum %d cReg %d op2 %d op3 %d (%x)\n", cpnum, cReg, op2, op3, GET_REGISTER(cpustate, 15));
 
     // we only handle system copro here
     if (cpnum != 15)
     {
     	if (cpustate->archFlags & eARM_ARCHFLAGS_XSCALE)
-	{
-		// handle XScale specific CP14
-		if (cpnum == 14)
 		{
-			switch( cReg )
+		// handle XScale specific CP14
+			if (cpnum == 14)
 			{
+				switch( cReg )
+				{
 				case 1:	// clock counter
 					data = (UINT32)cpu_get_total_cycles(device);
 					break;
-
 				default:
 					break;
+				}
 			}
+			else
+			{
+				fatalerror("XScale: Unhandled coprocessor %d (archFlags %x)\n", cpnum, cpustate->archFlags);
+			}
+
+			return data;
 		}
 		else
 		{
-			fatalerror("XScale: Unhandled coprocessor %d (archFlags %x)\n", cpnum, cpustate->archFlags);
+			fatalerror("ARM7: Unhandled coprocessor %d (archFlags %x)\n", cpnum, cpustate->archFlags);
 		}
-
-		return data;
-	}
-	else
-	{
-		fatalerror("ARM7: Unhandled coprocessor %d (archFlags %x)\n", cpnum, cpustate->archFlags);
-	}
     }
 
     switch( cReg )
@@ -707,9 +706,6 @@ static READ32_DEVICE_HANDLER( arm7_rt_r_callback )
             LOG( ( "arm7_rt_r_callback, Test / Clock / Idle \n" ) );
             break;
     }
-
-    op2 = 0;
-    op3 = 0;
 
     return data;
 }

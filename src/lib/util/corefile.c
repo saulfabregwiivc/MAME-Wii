@@ -432,7 +432,8 @@ UINT64 core_fsize(core_file *file)
 /*-------------------------------------------------
     core_fread - read from a file
 -------------------------------------------------*/
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 UINT32 core_fread(core_file *file, void *buffer, UINT32 length)
 {
 	file_error filerr;
@@ -481,7 +482,7 @@ UINT32 core_fread(core_file *file, void *buffer, UINT32 length)
 	file->offset += bytes_read;
 	return bytes_read;
 }
-
+#pragma GCC diagnostic pop
 
 /*-------------------------------------------------
     core_fgetc - read a character from a file
@@ -767,7 +768,8 @@ file_error core_fload(const char *filename, void **data, UINT32 *length)
 /*-------------------------------------------------
     core_fwrite - write to a file
 -------------------------------------------------*/
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 UINT32 core_fwrite(core_file *file, const void *buffer, UINT32 length)
 {
 	UINT32 bytes_written = 0;
@@ -792,7 +794,7 @@ UINT32 core_fwrite(core_file *file, const void *buffer, UINT32 length)
 	file->length = MAX(file->length, file->offset);
 	return bytes_written;
 }
-
+#pragma GCC diagnostic pop
 
 /*-------------------------------------------------
     core_fputs - write a line to a text file

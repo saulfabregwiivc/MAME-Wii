@@ -14,6 +14,7 @@ NVRAM   :   Battery for main RAM
   for simulating the nine reels of a slot machine.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z180/z180.h"
@@ -791,6 +792,8 @@ ROM_START( gp98 )
 	ROM_REGION( 0x40000, "oki", ROMREGION_ERASE00 )
 	/* no OKI on this */
 ROM_END
+#endif
 
-GAME( 1995?, jingbell, 0, jingbell, jingbell, jingbell, ROT0, "IGS", "Jingle Bell (Italy, V133I)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
-GAME( 1998,  gp98,  0,    gp98,  jingbell,        0,    ROT0, "Romtec Co. LTD", "Grand Prix '98",GAME_NOT_WORKING| GAME_NO_SOUND )
+
+//GAME( 1995?, jingbell, 0, jingbell, jingbell, jingbell, ROT0, "IGS", "Jingle Bell (Italy, V133I)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
+//GAME( 1998,  gp98,  0,    gp98,  jingbell,        0,    ROT0, "Romtec Co. LTD", "Grand Prix '98",GAME_NOT_WORKING| GAME_NO_SOUND )

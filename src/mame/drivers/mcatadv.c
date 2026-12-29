@@ -307,7 +307,7 @@ static INPUT_PORTS_START( mcatadv )
 	PORT_DIPSETTING(      0x0300, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0100, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(      0x0400, "2" )
 	PORT_DIPSETTING(      0x0c00, "3" )
 	PORT_DIPSETTING(      0x0800, "4" )
@@ -353,7 +353,7 @@ static INPUT_PORTS_START( nost )
 	PORT_BIT( 0xfc00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0300, 0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0100, "4" )
@@ -513,6 +513,7 @@ ROM_START( mcatadv )
 	ROM_LOAD( "mca-u53.bin", 0x00000, 0x80000, CRC(64c76e05) SHA1(379cef5e0cba78d0e886c9cede41985850a3afb7) )
 ROM_END
 
+#if 0
 ROM_START( mcatadvj )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* M68000 */
 	ROM_LOAD16_BYTE( "u30.bin", 0x00000, 0x80000, CRC(05762f42) SHA1(3675fb606bf9d7be9462324e68263f4a6c2fea1c) )
@@ -541,7 +542,8 @@ ROM_START( mcatadvj )
 	ROM_REGION( 0x80000, "ym", 0 ) /* Samples - ADPCM or Delta-T? */
 	ROM_LOAD( "mca-u53.bin", 0x00000, 0x80000, CRC(64c76e05) SHA1(379cef5e0cba78d0e886c9cede41985850a3afb7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( catt )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* M68000 */
 	ROM_LOAD16_BYTE( "catt-u30.bin",  0x00000, 0x80000, CRC(8c921e1e) SHA1(2fdaa9b743e1731f3cfe9d8334f1b759cf46855d) )
@@ -573,7 +575,8 @@ ROM_START( catt )
 	ROM_REGION( 0x0400, "plds", 0 )
 	ROM_LOAD( "peel18cv8.u1", 0x0000, 0x0155, NO_DUMP )
 	ROM_LOAD( "gal16v8a.u10", 0x0200, 0x0117, NO_DUMP )
-	ROM_END
+ROM_END
+#endif
 
 ROM_START( nost )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* M68000 */
@@ -604,6 +607,7 @@ ROM_START( nost )
 	ROM_LOAD( "nossn-00.u53", 0x00000, 0x100000, CRC(3bd1bcbc) SHA1(1bcad43792e985402db4eca122676c2c555f3313) )
 ROM_END
 
+#if 0
 ROM_START( nostj )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* M68000 */
 	ROM_LOAD16_BYTE( "nos-pe-j.u30", 0x00000, 0x80000, CRC(4b080149) SHA1(e1dbbe5bf554c7c5731cc3079850f257417e3caa) )
@@ -632,7 +636,8 @@ ROM_START( nostj )
 	ROM_REGION( 0x100000, "ym", 0 ) /* Samples - ADPCM or Delta-T? */
 	ROM_LOAD( "nossn-00.u53", 0x00000, 0x100000, CRC(3bd1bcbc) SHA1(1bcad43792e985402db4eca122676c2c555f3313) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( nostk )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* M68000 */
 	ROM_LOAD16_BYTE( "nos-pe-t.u30", 0x00000, 0x80000, CRC(bee5fbc8) SHA1(a8361fa004bb31471f973ece51a9a87b9f3438ab) )
@@ -661,10 +666,12 @@ ROM_START( nostk )
 	ROM_REGION( 0x100000, "ym", 0 ) /* Samples - ADPCM or Delta-T? */
 	ROM_LOAD( "nossn-00.u53", 0x00000, 0x100000, CRC(3bd1bcbc) SHA1(1bcad43792e985402db4eca122676c2c555f3313) )
 ROM_END
+#endif
+
 
 GAME( 1993, mcatadv,  0,       mcatadv, mcatadv, mcatadv, ROT0,   "Wintechno", "Magical Cat Adventure", GAME_NO_COCKTAIL )
-GAME( 1993, mcatadvj, mcatadv, mcatadv, mcatadv, mcatadv, ROT0,   "Wintechno", "Magical Cat Adventure (Japan)", GAME_NO_COCKTAIL )
-GAME( 1993, catt,     mcatadv, mcatadv, mcatadv, mcatadv, ROT0,   "Wintechno", "Catt (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1993, mcatadvj, mcatadv, mcatadv, mcatadv, mcatadv, ROT0,   "Wintechno", "Magical Cat Adventure (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1993, catt,     mcatadv, mcatadv, mcatadv, mcatadv, ROT0,   "Wintechno", "Catt (Japan)", GAME_NO_COCKTAIL )
 GAME( 1993, nost,     0,       nost,    nost,    mcatadv, ROT270, "Face",      "Nostradamus", GAME_NO_COCKTAIL )
-GAME( 1993, nostj,    nost,    nost,    nost,    mcatadv, ROT270, "Face",      "Nostradamus (Japan)", GAME_NO_COCKTAIL )
-GAME( 1993, nostk,    nost,    nost,    nost,    mcatadv, ROT270, "Face",      "Nostradamus (Korea)", GAME_NO_COCKTAIL )
+//GAME( 1993, nostj,    nost,    nost,    nost,    mcatadv, ROT270, "Face",      "Nostradamus (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1993, nostk,    nost,    nost,    nost,    mcatadv, ROT270, "Face",      "Nostradamus (Korea)", GAME_NO_COCKTAIL )

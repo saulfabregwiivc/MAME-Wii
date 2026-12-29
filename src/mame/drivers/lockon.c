@@ -221,7 +221,7 @@ ADDRESS_MAP_END
 static INPUT_PORTS_START( lockon )
 	PORT_START("DSW")
 	/* DSW 1 - verified on PCB as a 8 position dipswitch block */
-	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0001, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -303,7 +303,7 @@ static INPUT_PORTS_START( lockon )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_BUTTON4 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( lockone )
 	PORT_INCLUDE( lockon )
 
@@ -329,7 +329,7 @@ static INPUT_PORTS_START( lockone )
  	PORT_DIPSETTING(      0x2000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On )  )
 INPUT_PORTS_END
-
+#endif
 
 /*************************************
  *
@@ -635,7 +635,7 @@ ROM_START( lockon )
 	ROM_LOAD_NIB_HIGH( "lo_4.68", 0x800, 0x800, CRC(ca4874ef) SHA1(c742f79729b0dc4d227379e9109c7ed21b4c38bb) )
 ROM_END
 
-
+#if 0
 ROM_START( lockonc )
 	/* TF012 V30 (Main) */
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -746,7 +746,7 @@ ROM_START( lockonc )
 	ROM_LOAD_NIB_LOW ( "lo_3.69", 0x800, 0x800, CRC(9d9c41a9) SHA1(aabeefe95274f10400b4b7810ea50afcc4f19fde) )
 	ROM_LOAD_NIB_HIGH( "lo_4.68", 0x800, 0x800, CRC(ca4874ef) SHA1(c742f79729b0dc4d227379e9109c7ed21b4c38bb) )
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -755,4 +755,4 @@ ROM_END
  *************************************/
 
 GAME( 1986, lockon,  0,      lockon,  lockon,  0, ROT0, "Tatsumi", "Lock-On (rev. E)", 0 )
-GAME( 1986, lockonc, lockon, lockon,  lockone, 0, ROT0, "Tatsumi", "Lock-On (rev. C)", 0 )
+//GAME( 1986, lockonc, lockon, lockon,  lockone, 0, ROT0, "Tatsumi", "Lock-On (rev. C)", 0 )

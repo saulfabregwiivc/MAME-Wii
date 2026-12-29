@@ -151,10 +151,10 @@ CPU_DISASSEMBLE( h6280 )
 	opc = op6280[OP];
     arg = op6280[OP+1];
 
-    if (opc == _jsr || opc == _bsr)
-    	flags = DASMFLAG_STEP_OVER;
-    else if (opc == _rts)
-    	flags = DASMFLAG_STEP_OUT;
+	if (opc == _jsr || opc == _bsr)
+		flags = DASMFLAG_STEP_OVER;
+	else if (opc == _rts)
+		flags = DASMFLAG_STEP_OUT;
 
 	switch(arg)
 	{

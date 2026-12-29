@@ -407,7 +407,7 @@ ROM_START( cloak )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
 
-
+#if 0
 ROM_START( cloaksp )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136023-501.bin",      0x4000, 0x2000, CRC(c2dbef1b) SHA1(3bab091afb846ea5f09200e3b44dc8dd430993fe) )
@@ -435,8 +435,8 @@ ROM_START( cloaksp )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( cloakfr )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136023-501.bin",      0x4000, 0x2000, CRC(c2dbef1b) SHA1(3bab091afb846ea5f09200e3b44dc8dd430993fe) )
@@ -464,8 +464,8 @@ ROM_START( cloakfr )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( cloakgr )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136023-501.bin",      0x4000, 0x2000, CRC(c2dbef1b) SHA1(3bab091afb846ea5f09200e3b44dc8dd430993fe) )
@@ -493,8 +493,8 @@ ROM_START( cloakgr )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( agentx4 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136401-023.bin",      0x4000, 0x2000, CRC(f7edac86) SHA1(80e8738460d408343cbae2a99bcdfd92664d13bb) )
@@ -522,8 +522,8 @@ ROM_START( agentx4 )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( agentx3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136301-023.bin",      0x4000, 0x2000, CRC(fba1d9de) SHA1(e8a72531f912a6ff1cd1c67a5c3fd0d18ede54f6) )
@@ -551,8 +551,8 @@ ROM_START( agentx3 )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( agentx2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136201-023.bin",      0x4000, 0x2000, CRC(e6c7041f) SHA1(dd253b2a1417498b16c2986f7e2d885cfc11f8e9) )
@@ -580,8 +580,8 @@ ROM_START( agentx2 )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( agentx1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136101-023.bin",      0x4000, 0x2000, CRC(a12b9c22) SHA1(40fef20782bdb05ef5ef81327e69286abab6449c) )
@@ -609,7 +609,7 @@ ROM_START( agentx1 )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136023-116.3n",  0x000, 0x100, CRC(ef2668e5) SHA1(442df346a40b1e20d599ed9877c699e00ab518ba) ) /* 82S129 Vertical timing PROM */
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -619,10 +619,10 @@ ROM_END
  *************************************/
 
 GAME( 1983, cloak,   0,     cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (rev 5)", GAME_SUPPORTS_SAVE )
-GAME( 1983, cloaksp, cloak, cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (Spanish)", GAME_SUPPORTS_SAVE )
-GAME( 1983, cloakfr, cloak, cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (French)", GAME_SUPPORTS_SAVE )
-GAME( 1983, cloakgr, cloak, cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (German)", GAME_SUPPORTS_SAVE )
-GAME( 1983, agentx4, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 4)", GAME_SUPPORTS_SAVE )
-GAME( 1983, agentx3, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 3)", GAME_SUPPORTS_SAVE )
-GAME( 1983, agentx2, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 2)", GAME_SUPPORTS_SAVE )
-GAME( 1983, agentx1, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, cloaksp, cloak, cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (Spanish)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, cloakfr, cloak, cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (French)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, cloakgr, cloak, cloak, cloak, 0, ROT0, "Atari", "Cloak & Dagger (German)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, agentx4, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 4)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, agentx3, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 3)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, agentx2, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, agentx1, cloak, cloak, cloak, 0, ROT0, "Atari", "Agent X (prototype, rev 1)", GAME_SUPPORTS_SAVE )

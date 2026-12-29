@@ -99,6 +99,7 @@ static ADDRESS_MAP_START( m90_main_cpu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( dynablsb_main_cpu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x3ffff) AM_ROM
 	AM_RANGE(0x6000e, 0x60fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)
@@ -107,7 +108,8 @@ static ADDRESS_MAP_START( dynablsb_main_cpu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe0000, 0xe03ff) AM_RAM_WRITE(paletteram16_xBBBBBGGGGGRRRRR_word_w) AM_BASE(&paletteram16)
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bomblord_main_cpu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x7ffff) AM_ROM
 	AM_RANGE(0xa0000, 0xa3fff) AM_RAM
@@ -116,6 +118,7 @@ static ADDRESS_MAP_START( bomblord_main_cpu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe0000, 0xe03ff) AM_RAM_WRITE(paletteram16_xBBBBBGGGGGRRRRR_word_w) AM_BASE(&paletteram16)
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( m90_main_cpu_io_map, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x00, 0x01) AM_WRITE(m72_sound_command_w)
@@ -128,6 +131,7 @@ static ADDRESS_MAP_START( m90_main_cpu_io_map, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x80, 0x8f) AM_WRITE(m90_video_control_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( dynablsb_cpu_io_map, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x00, 0x01) AM_WRITE(m72_sound_command_w)
 	AM_RANGE(0x00, 0x01) AM_READ_PORT("P1_P2")
@@ -139,7 +143,7 @@ static ADDRESS_MAP_START( dynablsb_cpu_io_map, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x80, 0x8f) AM_WRITE(m90_video_control_w)
 //  AM_RANGE(0x90, 0x91) AM_WRITE(unknown_w)
 ADDRESS_MAP_END
-
+#endif
 /*****************************************************************************/
 
 static ADDRESS_MAP_START( m90_sound_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
@@ -167,8 +171,7 @@ static ADDRESS_MAP_START( bbmanw_sound_io_map, ADDRESS_SPACE_IO, 8 )
 ADDRESS_MAP_END
 
 /*****************************************************************************/
-
-
+#if 0
 static INPUT_PORTS_START( hasamu )
 	PORT_START("P1_P2")
 	IREM_GENERIC_JOYSTICKS_2_BUTTONS(1, 2)
@@ -220,6 +223,7 @@ static INPUT_PORTS_START( hasamu )
 	PORT_START("P3_P4")	/* unused */
 	PORT_BIT( 0xffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( dynablst )
 	PORT_START("P1_P2")
@@ -229,7 +233,7 @@ static INPUT_PORTS_START( dynablst )
 	IREM_COINS
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -271,6 +275,7 @@ static INPUT_PORTS_START( dynablst )
 	IREM_INPUT_PLAYER_4
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( dynablsb )
 	PORT_START("P1_P2")
 	IREM_GENERIC_JOYSTICKS_4_BUTTONS(2, 1)
@@ -279,7 +284,7 @@ static INPUT_PORTS_START( dynablsb )
 	IREM_COINS
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -320,8 +325,8 @@ static INPUT_PORTS_START( dynablsb )
 	IREM_INPUT_PLAYER_3
 	IREM_INPUT_PLAYER_4
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( atompunk )
 	PORT_INCLUDE(dynablst)
 
@@ -330,7 +335,8 @@ static INPUT_PORTS_START( atompunk )
 	PORT_DIPSETTING(      0x0010, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( bombrman ) /* Does not appear to support 4 players or cocktail mode */
 	PORT_START("P1_P2")
 	IREM_GENERIC_JOYSTICKS_2_BUTTONS(1, 2)
@@ -339,7 +345,7 @@ static INPUT_PORTS_START( bombrman ) /* Does not appear to support 4 players or 
 	IREM_COINS
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -374,6 +380,7 @@ static INPUT_PORTS_START( bombrman ) /* Does not appear to support 4 players or 
 	PORT_START("P3_P4")	/* unused */
 	PORT_BIT( 0xffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bbmanw )
 	PORT_START("P1_P2")
@@ -383,7 +390,7 @@ static INPUT_PORTS_START( bbmanw )
 	IREM_COINS
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -434,6 +441,7 @@ static INPUT_PORTS_START( bbmanwj )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( quizf1 )
 	PORT_START("P1_P2")
 	IREM_GENERIC_JOYSTICKS_4_BUTTONS(1, 2)
@@ -442,7 +450,7 @@ static INPUT_PORTS_START( quizf1 )
 	IREM_COINS
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -484,6 +492,7 @@ static INPUT_PORTS_START( quizf1 )
 	PORT_START("P3_P4")	/* unused */
 	PORT_BIT( 0xffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( matchit2 )
 	PORT_START("P1_P2")
@@ -540,6 +549,7 @@ static INPUT_PORTS_START( matchit2 )
 	PORT_BIT( 0xffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( shisen2 )
 	PORT_START("P1_P2")
 	IREM_GENERIC_JOYSTICKS_3_BUTTONS(1, 2)
@@ -596,6 +606,7 @@ static INPUT_PORTS_START( shisen2 )
 	PORT_START("P3_P4")	/* unused */
 	PORT_BIT( 0xffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( riskchal )
 	PORT_START("P1_P2")
@@ -605,7 +616,7 @@ static INPUT_PORTS_START( riskchal )
 	IREM_COINS
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -690,11 +701,12 @@ static INTERRUPT_GEN( m90_interrupt )
 	cpu_set_input_line_and_vector(device, 0, HOLD_LINE, 0x60/4);
 }
 
+#if 0
 static INTERRUPT_GEN( bomblord_interrupt )
 {
 	cpu_set_input_line_and_vector(device, 0, HOLD_LINE, 0x50/4);
 }
-
+#endif
 
 /* Basic hardware -- no decryption table is setup for CPU */
 static MACHINE_DRIVER_START( m90 )
@@ -738,15 +750,20 @@ static MACHINE_DRIVER_START( m90 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.10)
 MACHINE_DRIVER_END
 
-
+#if 0
 static const nec_config hasamu_config ={ gunforce_decryption_table, };
+#endif
+#if 0
 static MACHINE_DRIVER_START( hasamu )
 	MDRV_IMPORT_FROM( m90 )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_CONFIG(hasamu_config)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static const nec_config quizf1_config ={ 	lethalth_decryption_table, };
+#endif
+#if 0
 static MACHINE_DRIVER_START( quizf1 )
 	MDRV_IMPORT_FROM( m90 )
 	MDRV_CPU_MODIFY("maincpu")
@@ -754,6 +771,7 @@ static MACHINE_DRIVER_START( quizf1 )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(6*8, 54*8-1, 17*8-8, 47*8-1+8)
 MACHINE_DRIVER_END
+#endif
 
 static const nec_config matchit2_config ={ 	matchit2_decryption_table, };
 static MACHINE_DRIVER_START( matchit2 )
@@ -862,8 +880,10 @@ static MACHINE_DRIVER_START( bbmanw )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.10)
 MACHINE_DRIVER_END
 
+#if 0
 static const nec_config no_table ={ NULL, };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( bbmanwj )
 
 	MDRV_IMPORT_FROM( bbmanw )
@@ -874,7 +894,8 @@ static MACHINE_DRIVER_START( bbmanwj )
 								/* IRQs are generated by main Z80 and YM2151 */
 
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( bomblord )
 
 	MDRV_IMPORT_FROM( bbmanw )
@@ -889,7 +910,8 @@ static MACHINE_DRIVER_START( bomblord )
 	MDRV_CPU_VBLANK_INT("screen", bomblord_interrupt)
 
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dynablsb )
 
 	/* basic machine hardware */
@@ -930,11 +952,11 @@ static MACHINE_DRIVER_START( dynablsb )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.10)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************/
 
 #define CODE_SIZE 0x100000
-
+#if 0
 ROM_START( hasamu )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "hasc-p1.bin",  0x00001, 0x20000, CRC(53df9834) SHA1(2e7e38157a497e3def69c4abcae5803f71a098da) )
@@ -953,6 +975,7 @@ ROM_START( hasamu )
 	ROM_REGION( 0x20000, "samples", ROMREGION_ERASE00 )	/* samples */
 	/* No samples */
 ROM_END
+#endif
 
 ROM_START( dynablst )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
@@ -973,6 +996,7 @@ ROM_START( dynablst )
 	ROM_LOAD( "bbm-v0.20",    0x0000, 0x20000, CRC(0fa803fe) SHA1(d2ac1e624de38bed385442ceae09a76f203fa084) )
 ROM_END
 
+#if 0
 ROM_START( bombrman )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bbm-p1.62",   0x00001, 0x20000, CRC(982bd166) SHA1(ed67393ec319127616bff5fa3b7f84e8ac8e1d93) )
@@ -991,7 +1015,8 @@ ROM_START( bombrman )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "bbm-v0.20",    0x0000, 0x20000, CRC(0fa803fe) SHA1(d2ac1e624de38bed385442ceae09a76f203fa084) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( atompunk )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bbm-cp0d.65",   0x00001, 0x20000, CRC(860c0479) SHA1(7556d62955d0d7a7100fbd9d9cb7356b96a4df78) )
@@ -1010,7 +1035,8 @@ ROM_START( atompunk )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "bbm-v0.20",    0x0000, 0x20000, CRC(0fa803fe) SHA1(d2ac1e624de38bed385442ceae09a76f203fa084) ) /* Labeled as 9132E9001 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dynablstb )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "db2-26.bin",   0x00001, 0x20000, CRC(a78c72f8) SHA1(e3ed1bce0278bada6357b5d0823511fa0241f3cd) )
@@ -1029,7 +1055,7 @@ ROM_START( dynablstb )
 	ROM_REGION( 0x20000, "samples", ROMREGION_ERASE00 )	/* samples */
 	/* Does this have a sample rom? */
 ROM_END
-
+#endif
 
 /*
 New Dyna Blaster Global Quest
@@ -1089,6 +1115,7 @@ ROM_START( bbmanw )
 	ROM_LOAD( "bbm2-v0.30",    0x0000, 0x20000, CRC(4ad889ed) SHA1(b685892a2348f17f89c6d6ce91216f6cf1e33751) )
 ROM_END
 
+#if 0
 ROM_START( bbmanwj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bbm2-h0.77",  0x00001, 0x40000, CRC(e1407b91) SHA1(6c94afc6b1d2a469295890ee5dd9d9d5a02ae5c4) )
@@ -1107,6 +1134,7 @@ ROM_START( bbmanwj )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "bbm2-v0-b.30",  0x0000, 0x20000, CRC(0ae655ff) SHA1(78752182662fd8f5b55bbbc2787c9f2b04096ea1) )
 ROM_END
+#endif
 
 ROM_START( newapunk )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
@@ -1127,6 +1155,7 @@ ROM_START( newapunk )
 	ROM_LOAD( "bbm2-v0.30",    0x0000, 0x20000, CRC(4ad889ed) SHA1(b685892a2348f17f89c6d6ce91216f6cf1e33751) )
 ROM_END
 
+#if 0
 ROM_START( bomblord )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bomblord.3",  0x00001, 0x40000, CRC(65d5c54a) SHA1(f794a193d5927b5fb838ab2351c176d8cbd37236) )
@@ -1145,7 +1174,8 @@ ROM_START( bomblord )
 	ROM_REGION( 0x20000, "samples", 0 )
 	ROM_LOAD( "bomblord.2",    0x0000, 0x20000, CRC(37d356bd) SHA1(15f187954f94e2b1a4757e4a27ab7be9598972ff) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( quizf1 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "qf1-h0-.77",   0x000001, 0x40000, CRC(280e3049) SHA1(3b1f303d803f844fd260ed93e4d12a72876e4dbe) )
@@ -1168,6 +1198,7 @@ ROM_START( quizf1 )
 	ROM_REGION( 0x40000, "samples", 0 )	/* samples */
 	ROM_LOAD( "qf1-v0-.30",   0x0000, 0x40000, CRC(b8d16e7c) SHA1(28a20afb171dc68848f9fe793f53571d4c7502dd) )
 ROM_END
+#endif
 
 ROM_START( riskchal )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
@@ -1188,6 +1219,7 @@ ROM_START( riskchal )
 	ROM_LOAD( "rc_v0.rom",    0x0000, 0x40000, CRC(cddac360) SHA1(a3b18325991473c6d54b778a02bed86180aad37c) )
 ROM_END
 
+#if 0
 ROM_START( gussun )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "l4_h0.rom",    0x00001, 0x40000, CRC(9d585e61) SHA1(e108a9dc2dc1b75c1439271a2391f943c3a53fe1) )
@@ -1206,6 +1238,7 @@ ROM_START( gussun )
 	ROM_REGION( 0x40000, "samples", 0 )	/* samples */
 	ROM_LOAD( "rc_v0.rom",    0x0000, 0x40000, CRC(cddac360) SHA1(a3b18325991473c6d54b778a02bed86180aad37c) )
 ROM_END
+#endif
 
 ROM_START( matchit2 )
 	ROM_REGION( CODE_SIZE * 2, "maincpu", 0 )
@@ -1226,6 +1259,7 @@ ROM_START( matchit2 )
 	/* Does this have a sample rom? */
 ROM_END
 
+#if 0
 ROM_START( shisen2 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "sis2-h0-.rom", 0x00001, 0x40000, CRC(6fae0aea) SHA1(7ebecbfdb17e15b8c0ebd293cd42a618c596782e) )
@@ -1244,15 +1278,14 @@ ROM_START( shisen2 )
 	ROM_REGION( 0x20000, "samples", ROMREGION_ERASE00 )	/* samples */
 	/* Does this have a sample rom? */
 ROM_END
-
-
-
-
+#endif
+#if 0
 static STATE_POSTLOAD( quizf1_postload )
 {
 	set_m90_bank(machine);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( quizf1 )
 {
 	bankaddress = 0;
@@ -1261,9 +1294,8 @@ static DRIVER_INIT( quizf1 )
 	state_save_register_global(machine, bankaddress);
 	state_save_register_postload(machine, quizf1_postload, NULL);
 }
-
-
-
+#endif
+#if 0
 static DRIVER_INIT( bomblord )
 {
 	UINT8 *RAM = memory_region(machine, "maincpu");
@@ -1281,21 +1313,21 @@ static DRIVER_INIT( bomblord )
 		RAM[i+7]=BITSWAP8(RAM[i+7], 6, 5, 7, 0, 3, 2, 1, 4);
 	}
 }
+#endif
 
 
-
-GAME( 1991, hasamu,   0,        hasamu,   hasamu,   0,        ROT0, "Irem", "Hasamu (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1991, hasamu,   0,        hasamu,   hasamu,   0,        ROT0, "Irem", "Hasamu (Japan)", GAME_NO_COCKTAIL )
 GAME( 1991, dynablst, 0,        bombrman, dynablst, 0,        ROT0, "Irem (licensed from Hudson Soft)", "Dynablaster / Bomber Man", GAME_NO_COCKTAIL )
-GAME( 1991, bombrman, dynablst, bombrman, bombrman, 0,        ROT0, "Irem (licensed from Hudson Soft)", "Bomber Man (Japan)", GAME_NO_COCKTAIL )
-GAME( 1991, atompunk, dynablst, bombrman, atompunk, 0,        ROT0, "Irem America (licensed from Hudson Soft)", "Atomic Punk (US)", GAME_NO_COCKTAIL )
-GAME( 1991, dynablstb,dynablst, dynablsb, dynablsb, 0,        ROT0, "bootleg", "Dynablaster (bootleg)", GAME_NO_COCKTAIL )
+//GAME( 1991, bombrman, dynablst, bombrman, bombrman, 0,        ROT0, "Irem (licensed from Hudson Soft)", "Bomber Man (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1991, atompunk, dynablst, bombrman, atompunk, 0,        ROT0, "Irem America (licensed from Hudson Soft)", "Atomic Punk (US)", GAME_NO_COCKTAIL )
+//GAME( 1991, dynablstb,dynablst, dynablsb, dynablsb, 0,        ROT0, "bootleg", "Dynablaster (bootleg)", GAME_NO_COCKTAIL )
 GAME( 1992, bbmanw,   0,        bbmanw,   bbmanw,   0,        ROT0, "Irem", "Bomber Man World / New Dyna Blaster - Global Quest", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
-GAME( 1992, bbmanwj,  bbmanw,   bbmanwj,  bbmanwj,  0,        ROT0, "Irem", "Bomber Man World (Japan)", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
+//GAME( 1992, bbmanwj,  bbmanw,   bbmanwj,  bbmanwj,  0,        ROT0, "Irem", "Bomber Man World (Japan)", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
 GAME( 1992, newapunk, bbmanw,   bbmanw,   bbmanwj,  0,        ROT0, "Irem America", "New Atomic Punk - Global Quest (US)", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
-GAME( 1992, bomblord, bbmanw,   bomblord, bbmanw,   bomblord, ROT0, "bootleg", "Bomber Lord (bootleg)", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
-GAME( 1992, quizf1,   0,        quizf1,   quizf1,   quizf1,   ROT0, "Irem", "Quiz F1 1-2 Finish (Japan)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
+//GAME( 1992, bomblord, bbmanw,   bomblord, bbmanw,   bomblord, ROT0, "bootleg", "Bomber Lord (bootleg)", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
+//GAME( 1992, quizf1,   0,        quizf1,   quizf1,   quizf1,   ROT0, "Irem", "Quiz F1 1-2 Finish (Japan)", GAME_IMPERFECT_GRAPHICS | GAME_NO_COCKTAIL )
 GAME( 1993, riskchal, 0,        riskchal, riskchal, 0,        ROT0, "Irem", "Risky Challenge", GAME_NO_COCKTAIL )
-GAME( 1993, gussun,   riskchal, riskchal, riskchal, 0,        ROT0, "Irem", "Gussun Oyoyo (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1993, gussun,   riskchal, riskchal, riskchal, 0,        ROT0, "Irem", "Gussun Oyoyo (Japan)", GAME_NO_COCKTAIL )
 GAME( 1993, matchit2, 0,        matchit2, matchit2, 0,        ROT0, "Tamtex", "Match It II", GAME_NO_COCKTAIL )
-GAME( 1993, shisen2,  matchit2, matchit2, shisen2,  0,        ROT0, "Tamtex", "Shisensho II", GAME_NO_COCKTAIL )
+//GAME( 1993, shisen2,  matchit2, matchit2, shisen2,  0,        ROT0, "Tamtex", "Shisensho II", GAME_NO_COCKTAIL )
 

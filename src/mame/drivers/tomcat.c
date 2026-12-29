@@ -21,6 +21,7 @@
     - hook up tms5220 - it is currently not used at all
 
 */
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -422,5 +423,7 @@ static MACHINE_DRIVER_START(tomcat)
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.60)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.60)
 MACHINE_DRIVER_END
+#endif
 
-GAME( 1985, tomcat, 0,        tomcat, tomcat, 0, ROT0, "Atari", "TomCat (prototype)", GAME_SUPPORTS_SAVE )
+
+//GAME( 1985, tomcat, 0,        tomcat, tomcat, 0, ROT0, "Atari", "TomCat (prototype)", GAME_SUPPORTS_SAVE )

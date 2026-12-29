@@ -22,11 +22,11 @@ FILE2STR = $(BUILDOUT)/file2str$(CCEXE)
 PNG2BDC = $(BUILDOUT)/png2bdc$(CCEXE)
 VERINFO = $(BUILDOUT)/verinfo$(CCEXE)
 
-ifneq ($(CROSS_BUILD),1)
-BUILD += \
-	$(FILE2STR) \
-	$(PNG2BDC) \
-	$(VERINFO) \
+#ifneq ($(CROSS_BUILD),1)
+#BUILD += \
+#	$(FILE2STR)\
+#	$(PNG2BDC) \
+#	$(VERINFO) \
 
 
 
@@ -67,4 +67,4 @@ BUILD += \
 #	@echo Linking $@...
 #	$(LD) $(LDFLAGS) $^ $(LIBS) -o $@
 
-endif
+#endif

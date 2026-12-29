@@ -38,6 +38,7 @@ COR_x are LN60G resitor packs
 Note: this is quite clearly a 'Korean bootleg' of Shisensho - Joshiryo-Hen / Match-It
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -344,6 +345,8 @@ ROM_START( onetwoe )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "sample", 0x000000, 0x40000, CRC(b10d3132) SHA1(42613e17b6a1300063b8355596a2dc7bcd903777) )
 ROM_END
+#endif
 
-GAME( 1997, onetwo,       0, onetwo, onetwo, 0, ROT0, "Barko", "One + Two", 0 )
-GAME( 1997, onetwoe, onetwo, onetwo, onetwo, 0, ROT0, "Barko", "One + Two (earlier)", 0 )
+
+//GAME( 1997, onetwo,       0, onetwo, onetwo, 0, ROT0, "Barko", "One + Two", 0 )
+//GAME( 1997, onetwoe, onetwo, onetwo, onetwo, 0, ROT0, "Barko", "One + Two (earlier)", 0 )

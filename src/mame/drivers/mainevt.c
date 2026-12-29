@@ -337,13 +337,13 @@ static INPUT_PORTS_START( devstors )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_MODIFY("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )		// factory default
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x00, "7" )
 	PORT_DIPUNUSED_DIPLOC( 0x04, 0x04, "SW2:3" )		/* Listed as "Unused" */
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:4,5")
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:4,5")
 	PORT_DIPSETTING(    0x18, "150 and every 200" )
 	PORT_DIPSETTING(    0x10, "150 and every 250" )	// factory default
 	PORT_DIPSETTING(    0x08, "150 Only" )
@@ -351,6 +351,7 @@ static INPUT_PORTS_START( devstors )
 INPUT_PORTS_END
 
 /* Same as 'devstors', but additional "Cocktail" Dip Switch (even if I don't see the use) */
+#if 0
 static INPUT_PORTS_START( devstor2 )
 	PORT_INCLUDE( devstors )
 
@@ -359,7 +360,7 @@ static INPUT_PORTS_START( devstor2 )
 	PORT_DIPSETTING(    0x00, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
-
+#endif
 /*****************************************************************************/
 
 static void volume_callback(const device_config *device, int v)
@@ -491,7 +492,7 @@ ROM_END
 
 
 /* 4 players - English title screen - No "Warning" message in the ROM */
-
+#if 0
 ROM_START( mainevto )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "799_02.k11",   0x10000, 0x08000, CRC(c143596b) SHA1(5da7efaf0f7c7a493cc242eae115f278bc9c134b) )
@@ -519,10 +520,10 @@ ROM_START( mainevto )
 	ROM_REGION( 0x80000, "upd", 0 )	/* 512k for the UPD7759C samples */
 	ROM_LOAD( "799b06.c22",   0x00000, 0x80000, CRC(2c8c47d7) SHA1(18a899767177ddfd870df9ed156d8bbc04b58a19) )
 ROM_END
-
+#endif
 
 /* 2 players - English title screen - "Warning" message in the ROM (not displayed) */
-
+#if 0
 ROM_START( mainevt2p )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "799x02.k11",   0x10000, 0x08000, CRC(42cfc650) SHA1(2d1918ebc0d93a2356ad995a6854dbde7c3b8daf) )
@@ -550,10 +551,10 @@ ROM_START( mainevt2p )
 	ROM_REGION( 0x80000, "upd", 0 )	/* 512k for the UPD7759C samples */
 	ROM_LOAD( "799b06.c22",   0x00000, 0x80000, CRC(2c8c47d7) SHA1(18a899767177ddfd870df9ed156d8bbc04b58a19) )
 ROM_END
-
+#endif
 
 /* 2 players - Japan title screen - "Warning" message in the ROM (displayed) */
-
+#if 0
 ROM_START( ringohja )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "799n02.k11",   0x10000, 0x08000, CRC(f9305dd0) SHA1(7135053be9d46ac9c09ab63eca1eb71825a71a13) )
@@ -581,6 +582,7 @@ ROM_START( ringohja )
 	ROM_REGION( 0x80000, "upd", 0 )	/* 512k for the UPD7759C samples */
 	ROM_LOAD( "799b06.c22",   0x00000, 0x80000, CRC(2c8c47d7) SHA1(18a899767177ddfd870df9ed156d8bbc04b58a19) )
 ROM_END
+#endif
 
 ROM_START( devstors )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -607,6 +609,7 @@ ROM_START( devstors )
  	ROM_LOAD( "890f03.d4",  0x00000, 0x80000, CRC(19065031) SHA1(12c47fbe28f85fa2f901fe52601188a5e9633f22) )
 ROM_END
 
+#if 0
 ROM_START( devstors2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "890x02.k11",  0x10000, 0x08000, CRC(e58ebb35) SHA1(4253b6a7128534cc0866bc910a271d91ac8b40fd) )
@@ -631,7 +634,8 @@ ROM_START( devstors2 )
 	ROM_REGION( 0x80000, "konami", 0 )	/* 512k for 007232 samples */
  	ROM_LOAD( "890f03.d4",  0x00000, 0x80000, CRC(19065031) SHA1(12c47fbe28f85fa2f901fe52601188a5e9633f22) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( devstors3 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "890k02.k11",   0x10000, 0x08000, CRC(52f4ccdd) SHA1(074e526ed170a5f2083c8c0808734291a2ea7403) )
@@ -656,7 +660,8 @@ ROM_START( devstors3 )
 	ROM_REGION( 0x80000, "konami", 0 )	/* 512k for 007232 samples */
  	ROM_LOAD( "890f03.d4",  0x00000, 0x80000, CRC(19065031) SHA1(12c47fbe28f85fa2f901fe52601188a5e9633f22) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( garuka )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "890w02.k11",   0x10000, 0x08000, CRC(b2f6f538) SHA1(95dad3258a2e4c5648d0fc22c06fa3e2da3b5ed1) )
@@ -681,8 +686,7 @@ ROM_START( garuka )
 	ROM_REGION( 0x80000, "konami", 0 )	/* 512k for 007232 samples */
  	ROM_LOAD( "890f03.d4",  0x00000, 0x80000, CRC(19065031) SHA1(12c47fbe28f85fa2f901fe52601188a5e9633f22) )
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT( mainevt )
 {
@@ -693,10 +697,10 @@ static DRIVER_INIT( mainevt )
 
 
 GAME( 1988, mainevt,  0,        mainevt,  mainevt,  mainevt, ROT0,  "Konami", "The Main Event (4 Players ver. Y)", 0 )
-GAME( 1988, mainevto, mainevt,  mainevt,  mainevt,  mainevt, ROT0,  "Konami", "The Main Event (4 Players ver. F)", 0 )
-GAME( 1988, mainevt2p,mainevt,  mainevt,  mainev2p, mainevt, ROT0,  "Konami", "The Main Event (2 Players ver. X)", 0 )
-GAME( 1988, ringohja, mainevt,  mainevt,  mainev2p, mainevt, ROT0,  "Konami", "Ring no Ohja (Japan 2 Players ver. N)", 0 )
+//GAME( 1988, mainevto, mainevt,  mainevt,  mainevt,  mainevt, ROT0,  "Konami", "The Main Event (4 Players ver. F)", 0 )
+//GAME( 1988, mainevt2p,mainevt,  mainevt,  mainev2p, mainevt, ROT0,  "Konami", "The Main Event (2 Players ver. X)", 0 )
+//GAME( 1988, ringohja, mainevt,  mainevt,  mainev2p, mainevt, ROT0,  "Konami", "Ring no Ohja (Japan 2 Players ver. N)", 0 )
 GAME( 1988, devstors, 0,        devstors, devstors, mainevt, ROT90, "Konami", "Devastators (ver. Z)", 0 )
-GAME( 1988, devstors2,devstors, devstors, devstor2, mainevt, ROT90, "Konami", "Devastators (ver. X)", 0 )
-GAME( 1988, devstors3,devstors, devstors, devstors, mainevt, ROT90, "Konami", "Devastators (ver. V)", 0 )
-GAME( 1988, garuka,   devstors, devstors, devstor2, mainevt, ROT90, "Konami", "Garuka (Japan ver. W)", 0 )
+//GAME( 1988, devstors2,devstors, devstors, devstor2, mainevt, ROT90, "Konami", "Devastators (ver. X)", 0 )
+//GAME( 1988, devstors3,devstors, devstors, devstors, mainevt, ROT90, "Konami", "Devastators (ver. V)", 0 )
+//GAME( 1988, garuka,   devstors, devstors, devstor2, mainevt, ROT90, "Konami", "Garuka (Japan ver. W)", 0 )

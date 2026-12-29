@@ -107,7 +107,7 @@ Few words about protection:
      000A72: 4E75                       rts
 
 */
-
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -648,6 +648,8 @@ ROM_START( ddealer )
 	ROM_LOAD( "5.ic67", 0x000, 0x100, NO_DUMP )
 	ROM_LOAD( "6.ic86", 0x100, 0x100, NO_DUMP )
 ROM_END
+#endif
 
-GAME( 1991, ddealer,  0, ddealer, ddealer, ddealer,  ROT0, "NMK", "Double Dealer", 0 )
+
+//GAME( 1991, ddealer,  0, ddealer, ddealer, ddealer,  ROT0, "NMK", "Double Dealer", 0 )
 

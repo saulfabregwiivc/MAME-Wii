@@ -682,7 +682,7 @@ static READ32_HANDLER( cojagr3k_main_speedup_r )
 */
 
 #if ENABLE_SPEEDUP_HACKS
-
+#if 0
 static UINT32 *main_gpu_wait;
 
 static READ32_HANDLER( main_gpu_wait_r )
@@ -691,7 +691,7 @@ static READ32_HANDLER( main_gpu_wait_r )
 		cpu_spinuntil_int(space->cpu);
 	return *main_gpu_wait;
 }
-
+#endif
 #endif
 
 
@@ -710,7 +710,7 @@ static READ32_HANDLER( main_gpu_wait_r )
 */
 
 #if ENABLE_SPEEDUP_HACKS
-
+#if 0
 static WRITE32_HANDLER( area51_main_speedup_w )
 {
 	UINT64 curcycles = cpu_get_total_cycles(space->cpu);
@@ -736,7 +736,7 @@ static WRITE32_HANDLER( area51_main_speedup_w )
 	/* remember the last cycle count */
 	main_speedup_last_cycles = curcycles;
 }
-
+#endif
 
 /*
     Explanation:
@@ -744,7 +744,7 @@ static WRITE32_HANDLER( area51_main_speedup_w )
     The Area 51/Maximum Force duo writes to a non-aligned address, so our check
     against 0 must handle that explicitly.
 */
-
+#if 0
 static WRITE32_HANDLER( area51mx_main_speedup_w )
 {
 	UINT64 curcycles = cpu_get_total_cycles(space->cpu);
@@ -770,7 +770,7 @@ static WRITE32_HANDLER( area51mx_main_speedup_w )
 	/* remember the last cycle count */
 	main_speedup_last_cycles = curcycles;
 }
-
+#endif
 #endif
 
 
@@ -809,7 +809,7 @@ static ADDRESS_MAP_START( r3000_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x1fc00000, 0x1fdfffff) AM_ROM AM_REGION("user1", 0) AM_BASE(&rom_base)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( m68020_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x000000, 0x7fffff) AM_RAM AM_BASE(&jaguar_shared_ram) AM_SHARE(1)
 	AM_RANGE(0x800000, 0x9fffff) AM_ROM AM_REGION("user1", 0) AM_BASE(&rom_base)
@@ -834,7 +834,7 @@ static ADDRESS_MAP_START( m68020_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xf1a140, 0xf1a17f) AM_READWRITE(jaguar_serial_r, jaguar_serial_w)
 	AM_RANGE(0xf1b000, 0xf1cfff) AM_RAM AM_BASE(&jaguar_dsp_ram) AM_SHARE(4)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -892,6 +892,7 @@ ADDRESS_MAP_END
     D4     = /VOLUMEDOWN
     D3-D0  = ACTC4-1
 */
+#if 0
 static INPUT_PORTS_START( area51 )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x000000ff, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -936,8 +937,8 @@ static INPUT_PORTS_START( area51 )
 	PORT_BIT( 0x00080000, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(1)
 	PORT_BIT( 0xfff00000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( freezeat )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x000000ff, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -980,7 +981,7 @@ static INPUT_PORTS_START( freezeat )
 	PORT_BIT( 0x00f00000, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0xff000000, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( fishfren )
 	PORT_START("P1_P2")
@@ -1025,7 +1026,7 @@ static INPUT_PORTS_START( fishfren )
 	PORT_BIT( 0xff000000, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( vcircle )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x00000001, IP_ACTIVE_LOW, IPT_BUTTON4 ) PORT_PLAYER(2)
@@ -1074,7 +1075,7 @@ static INPUT_PORTS_START( vcircle )
 	PORT_BIT( 0x00f00000, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0xff000000, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -1143,7 +1144,7 @@ static MACHINE_DRIVER_START( cojagr3k )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( cojag68k )
 	MDRV_IMPORT_FROM(cojagr3k)
 
@@ -1151,7 +1152,7 @@ static MACHINE_DRIVER_START( cojag68k )
 	MDRV_CPU_REPLACE("maincpu", M68EC020, M68K_CLOCK/2)
 	MDRV_CPU_PROGRAM_MAP(m68020_map)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1169,7 +1170,7 @@ MACHINE_DRIVER_END
        ROM & Hard Disk based games
 
 ****************************************/
-
+#if 0
 ROM_START( area51t ) /* 68020 based, Area51 Time Warner License  Date: Nov 15, 1995 */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for 68020 code */
 	ROM_LOAD32_BYTE( "3h.bin", 0x00000, 0x80000, CRC(e70a97c4) SHA1(39dabf6bf3dc6f717a587f362d040bfb332be9e1) )
@@ -1180,7 +1181,8 @@ ROM_START( area51t ) /* 68020 based, Area51 Time Warner License  Date: Nov 15, 1
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "area51t", 0, SHA1(d2865cc7b1bb08a4393a72013a90e18d8a8f9860) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( area51a ) /* 68020 based, Area51 Atari Games License  Date: Oct 25, 1995 */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for 68020 code */
 	ROM_LOAD32_BYTE( "3h", 0x00000, 0x80000, CRC(116d37e6) SHA1(5d36cae792dd349faa77cd2d8018722a28ee55c1) )
@@ -1191,7 +1193,8 @@ ROM_START( area51a ) /* 68020 based, Area51 Atari Games License  Date: Oct 25, 1
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "area51", 0, SHA1(3b303bc37e206a6d7339352c869f050d04186f11) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( area51 ) /* R3000 based, labeled as "Area51 2-C"  Date: Nov 11 1996 */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for IDT 79R3041 code */
 	ROM_LOAD32_BYTE( "a51_2-c.hh", 0x00000, 0x80000, CRC(13af6a1e) SHA1(69da54ed6886e825156bbcc256e8d7abd4dc1ff8) )
@@ -1202,7 +1205,8 @@ ROM_START( area51 ) /* R3000 based, labeled as "Area51 2-C"  Date: Nov 11 1996 *
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "area51", 0, SHA1(3b303bc37e206a6d7339352c869f050d04186f11) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( maxforce ) /* R3000 based, labeled as "Maximum Force 5-23-97 v1.05" */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for IDT 79R3041 code */
 	ROM_LOAD32_BYTE( "maxf_105.hh", 0x00000, 0x80000, CRC(ec7f8167) SHA1(0cf057bfb1f30c2c9621d3ed25021e7ba7bdd46e) )
@@ -1213,8 +1217,8 @@ ROM_START( maxforce ) /* R3000 based, labeled as "Maximum Force 5-23-97 v1.05" *
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "maxforce", 0, SHA1(d54e7a8f3866bb2a1d28ae637e7c92ffa4dbe558) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( maxf_102 ) /* R3000 based, labeled as "Maximum Force 2-27-97 v1.02" */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for IDT 79R3041 code */
 	ROM_LOAD32_BYTE( "maxf_102.hh", 0x00000, 0x80000, CRC(8ff7009d) SHA1(da22eae298a6e0e36f503fa091ac3913423dcd0f) )
@@ -1225,8 +1229,8 @@ ROM_START( maxf_102 ) /* R3000 based, labeled as "Maximum Force 2-27-97 v1.02" *
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "maxforce", 0, SHA1(d54e7a8f3866bb2a1d28ae637e7c92ffa4dbe558) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( maxf_ng ) /* R3000 based, stickers say 'NO GORE' */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for IDT 79R3041 code */
 	ROM_LOAD32_BYTE( "mf_ng_hh.21v", 0x00000, 0x80000, CRC(08791c02) SHA1(9befbff3201c7d345109b26c296fd8548dbfc95b) )
@@ -1240,8 +1244,8 @@ ROM_START( maxf_ng ) /* R3000 based, stickers say 'NO GORE' */
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "maxforce", 0, SHA1(d54e7a8f3866bb2a1d28ae637e7c92ffa4dbe558) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( area51mx )	/* 68020 based, Labeled as "68020 MAX/A51 KIT 2.0" Date: Apr 22, 1998 */
 	ROM_REGION32_BE( 0x200000, "user1", 0 ) /* 2MB for 68020 code */
 	ROM_LOAD32_BYTE( "area51mx.3h", 0x00000, 0x80000, CRC(47cbf30b) SHA1(23377bcc65c0fc330d5bc7e76e233bae043ac364) )
@@ -1252,8 +1256,8 @@ ROM_START( area51mx )	/* 68020 based, Labeled as "68020 MAX/A51 KIT 2.0" Date: A
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "area51mx", 0, SHA1(5ff10f4e87094d4449eabf3de7549564ca568c7e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( a51mxr3k ) /* R3000 based, Labeled as "R3K Max/A51 Kit Ver 1.0" */
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for IDT 79R3041 code */
 	ROM_LOAD32_BYTE( "a51mxr3k.hh", 0x00000, 0x80000, CRC(a984dab2) SHA1(debb3bc11ff49e87a52e89a69533a1bab7db700e) )
@@ -1264,8 +1268,8 @@ ROM_START( a51mxr3k ) /* R3000 based, Labeled as "R3K Max/A51 Kit Ver 1.0" */
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "area51mx", 0, SHA1(5ff10f4e87094d4449eabf3de7549564ca568c7e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( vcircle )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "hh", 0x00000, 0x80000, CRC(7276f5f5) SHA1(716287e370a4f300b1743103f8031afc82de38ca) )
@@ -1276,7 +1280,7 @@ ROM_START( vcircle )
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "vcircle", 0, SHA1(bfa79c4cacdc9c2cd6362f62a23056b3e35a2034) )
 ROM_END
-
+#endif
 
 
 /****************************************
@@ -1313,6 +1317,7 @@ ROM_START( fishfren )
 	ROM_COPY( "user2", 0x800000, 0xc00000, 0x400000 )
 ROM_END
 
+#if 0
 ROM_START( freezeat )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog_eng.hh",          0x000000, 0x040000, CRC(f7cffafd) SHA1(62369de4cf0a5abab86f6bcf9621028b9e171ec3) )
@@ -1338,7 +1343,8 @@ ROM_START( freezeat )
 	ROMX_LOAD( "fish_eng.15-08", 0x800006, 0x100000, CRC(65bec279) SHA1(5e99972279ee9ad32e67866fc63799579a10f2dd), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_eng.07-00", 0x800007, 0x100000, CRC(13fa20ad) SHA1(0a04fdea025109c0e604ef2a6d58cfb3adce9bd1), ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( freezejp )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog_jpn.hh",          0x000000, 0x040000, CRC(989302bf) SHA1(232927ec0a52b8bb587a3c206af8e1c6cde67860) )
@@ -1364,7 +1370,8 @@ ROM_START( freezejp )
 	ROMX_LOAD( "fish_jpn.15-08", 0x800006, 0x100000, CRC(f8d998ec) SHA1(ffce4a16fbb2fff3dc0a29c0cede4dfe6316e97b), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_jpn.07-00", 0x800007, 0x100000, CRC(e7e0daa5) SHA1(108da84cc6b4df7ae88cfdacd27c1728e59cdb81), ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( freezea2 )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog.hh",              0x000000, 0x040000, CRC(a8aefa52) SHA1(ba95da93035520de4b15245f68217c59dfb69dbd) )
@@ -1390,7 +1397,8 @@ ROM_START( freezea2 )
 	ROMX_LOAD( "fish_gr1.15-08", 0x800006, 0x100000, CRC(c90080e6) SHA1(a764bdd6b4e9e727f7468a53424a9211ec5fd5a8), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_gr1.07-00", 0x800007, 0x100000, CRC(1f20c020) SHA1(71b32386dc0444264f2f1e2a81899e0e9260994c), ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( freezea3 )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog.hh",              0x000000, 0x040000, CRC(863942e6) SHA1(c7429c8a5c86ff93c64950e201cffca83dd7b7b0) )
@@ -1416,7 +1424,8 @@ ROM_START( freezea3 )
 	ROMX_LOAD( "fish_gr1.15-08", 0x800006, 0x100000, CRC(122248af) SHA1(80dd5486106d475bd9f6d78919ebeb176e7becff), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_gr1.07-00", 0x800007, 0x100000, CRC(5ae08327) SHA1(822d8292793509ebfbfce27e92a74c78c4328bda), ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( freezea4 )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog.hh",              0x000000, 0x040000, CRC(80336f5e) SHA1(9946e8eebec2cd68db059f40f535ea212f41913d) )
@@ -1442,7 +1451,8 @@ ROM_START( freezea4 )
 	ROMX_LOAD( "fish_gr1.15-08", 0x800006, 0x100000, CRC(0b00c816) SHA1(879b0e9d92fe737d740c348dc1cc376c8abfbdb8), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_gr1.07-00", 0x800007, 0x100000, CRC(a84335c3) SHA1(340f5ddb9bff1ecd469eab8be36cc0ede84f1f5e), ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( freezea5 )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog.hh",              0x000000, 0x040000, CRC(95c4fc64) SHA1(cd00efe7f760ef1e4cdc4bc8a3b368427cb15d8a) )
@@ -1468,7 +1478,8 @@ ROM_START( freezea5 )
 	ROMX_LOAD( "fish_gr1.15-08", 0x800006, 0x100000, CRC(8daf6995) SHA1(2f44031378b5fb1ba1f80a966dbe902316dc6fe8), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_gr1.07-00", 0x800007, 0x100000, CRC(3676ac70) SHA1(640c4d4f53ca2bcae2009e402fd6ad70e40defa4), ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( freezea6 )
 	ROM_REGION32_BE( 0x200000, "user1", 0 )	/* 2MB for R3000 code */
 	ROM_LOAD32_BYTE( "prog.hh",              0x000000, 0x040000, CRC(120711fe) SHA1(387e3cc8a1a9ea7d65c528387891d09ed9889fe3) )
@@ -1494,7 +1505,7 @@ ROM_START( freezea6 )
 	ROMX_LOAD( "fish_gr1.15-08", 0x800006, 0x100000, CRC(7d4e2d9e) SHA1(4cb9b754b7585df4cae6bdd7085a57729d53e643), ROM_SKIP(7) )
 	ROMX_LOAD( "fish_gr1.07-00", 0x800007, 0x100000, CRC(8ea036af) SHA1(1f9baec6712e0ba0e8a744529e41799217760194), ROM_SKIP(7) )
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -1520,7 +1531,7 @@ static void cojag_common_init(running_machine *machine, UINT16 gpu_jump_offs, UI
 	cojag_sound_init(machine);
 }
 
-
+#if 0
 static DRIVER_INIT( area51a )
 {
 	cojag_common_init(machine, 0x5c4, 0x5a0);
@@ -1530,8 +1541,8 @@ static DRIVER_INIT( area51a )
 	main_speedup = memory_install_write32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa02030, 0xa02033, 0, 0, area51_main_speedup_w);
 #endif
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( area51 )
 {
 	cojag_common_init(machine, 0x0c0, 0x09e);
@@ -1542,7 +1553,8 @@ static DRIVER_INIT( area51 )
 	main_speedup = memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x100062e8, 0x100062eb, 0, 0, cojagr3k_main_speedup_r);
 #endif
 }
-
+#endif
+#if 0
 static DRIVER_INIT( maxforce )
 {
 	cojag_common_init(machine, 0x0c0, 0x09e);
@@ -1556,8 +1568,8 @@ static DRIVER_INIT( maxforce )
 	main_speedup = memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x1000865c, 0x1000865f, 0, 0, cojagr3k_main_speedup_r);
 #endif
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( area51mx )
 {
 	cojag_common_init(machine, 0x0c0, 0x09e);
@@ -1570,8 +1582,8 @@ static DRIVER_INIT( area51mx )
 	main_speedup = memory_install_write32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa19550, 0xa19557, 0, 0, area51mx_main_speedup_w);
 #endif
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( a51mxr3k )
 {
 	cojag_common_init(machine, 0x0c0, 0x09e);
@@ -1585,7 +1597,7 @@ static DRIVER_INIT( a51mxr3k )
 	main_speedup = memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x10006f0c, 0x10006f0f, 0, 0, cojagr3k_main_speedup_r);
 #endif
 }
-
+#endif
 
 static DRIVER_INIT( fishfren )
 {
@@ -1598,7 +1610,7 @@ static DRIVER_INIT( fishfren )
 #endif
 }
 
-
+#if 0
 static void init_freeze_common(running_machine *machine, offs_t main_speedup_addr)
 {
 	cojag_common_init(machine, 0x0bc, 0x09c);
@@ -1611,15 +1623,17 @@ static void init_freeze_common(running_machine *machine, offs_t main_speedup_add
 	main_gpu_wait = memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0400d900, 0x0400d900 + 3, 0, 0, main_gpu_wait_r);
 #endif
 }
-
+#endif
+#if 0
 static DRIVER_INIT( freezeat ) { init_freeze_common(machine, 0x1001a9f4); }
 static DRIVER_INIT( freezea2 ) { init_freeze_common(machine, 0x1001a8c4); }
 static DRIVER_INIT( freezea3 ) { init_freeze_common(machine, 0x1001a134); }
 static DRIVER_INIT( freezea4 ) { init_freeze_common(machine, 0x1001a134); }
 static DRIVER_INIT( freezea5 ) { init_freeze_common(machine, 0x10019b34); }
 static DRIVER_INIT( freezea6 ) { init_freeze_common(machine, 0x10019684); }
+#endif
 
-
+#if 0
 static DRIVER_INIT( vcircle )
 {
 	cojag_common_init(machine, 0x5c0, 0x5a0);
@@ -1630,7 +1644,7 @@ static DRIVER_INIT( vcircle )
 	main_speedup = memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x12005b34, 0x12005b37, 0, 0, cojagr3k_main_speedup_r);
 #endif
 }
-
+#endif
 
 
 /*************************************
@@ -1639,20 +1653,20 @@ static DRIVER_INIT( vcircle )
  *
  *************************************/
 
-GAME( 1996, area51,   0,        cojagr3k,  area51,   area51,   ROT0, "Atari Games", "Area 51 (R3000)", 0 )
-GAME( 1995, area51t,  area51,   cojag68k,  area51,   area51a,  ROT0, "Time Warner", "Area 51 (Time Warner License)", 0 )
-GAME( 1995, area51a,  area51,   cojag68k,  area51,   area51a,  ROT0, "Atari Games", "Area 51 (Atari Games License)", 0 )
+//GAME( 1996, area51,   0,        cojagr3k,  area51,   area51,   ROT0, "Atari Games", "Area 51 (R3000)", 0 )
+//GAME( 1995, area51t,  area51,   cojag68k,  area51,   area51a,  ROT0, "Time Warner", "Area 51 (Time Warner License)", 0 )
+//GAME( 1995, area51a,  area51,   cojag68k,  area51,   area51a,  ROT0, "Atari Games", "Area 51 (Atari Games License)", 0 )
 GAME( 1995, fishfren, 0,        cojagr3k,  fishfren, fishfren, ROT0, "Time Warner Interactive", "Fishin' Frenzy (prototype)", 0 )
-GAME( 1996, freezeat, 0,        cojagr3k,  freezeat, freezeat, ROT0, "Atari Games", "Freeze (Atari) (prototype, English voice, 96/10/25)", 0 )
-GAME( 1996, freezejp, freezeat, cojagr3k,  freezeat, freezeat, ROT0, "Atari Games", "Freeze (Atari) (prototype, Japanese voice, 96/10/25)", 0 )
-GAME( 1996, freezea2, freezeat, cojagr3k,  freezeat, freezea2, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/10/18)", 0 )
-GAME( 1996, freezea3, freezeat, cojagr3k,  freezeat, freezea3, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/10/07)", 0 )
-GAME( 1996, freezea4, freezeat, cojagr3k,  freezeat, freezea4, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/10/03)", 0 )
-GAME( 1996, freezea5, freezeat, cojagr3k,  freezeat, freezea5, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/09/20, AMOA-96)", 0 )
-GAME( 1996, freezea6, freezeat, cojagr3k,  freezeat, freezea6, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/09/07, Jamma-96)", 0 )
-GAME( 1996, maxforce, 0,        cojagr3k,  area51,   maxforce, ROT0, "Atari Games", "Maximum Force v1.05", 0 )
-GAME( 1996, maxf_102, maxforce, cojagr3k,  area51,   maxforce, ROT0, "Atari Games", "Maximum Force v1.02", 0 )
-GAME( 1996, maxf_ng,  maxforce, cojagr3k,  area51,   maxforce, ROT0, "Atari Games", "Maximum Force (No Gore version)", 0 )
-GAME( 1998, area51mx, 0,        cojag68k,  area51,   area51mx, ROT0, "Atari Games", "Area 51 / Maximum Force Duo v2.0", 0 )
-GAME( 1998, a51mxr3k, area51mx, cojagr3k,  area51,   a51mxr3k, ROT0, "Atari Games", "Area 51 / Maximum Force Duo (R3000)", 0 )
-GAME( 1996, vcircle,  0,        cojagr3k,  vcircle,  vcircle,  ROT0, "Atari Games", "Vicious Circle (prototype)", 0 )
+//GAME( 1996, freezeat, 0,        cojagr3k,  freezeat, freezeat, ROT0, "Atari Games", "Freeze (Atari) (prototype, English voice, 96/10/25)", 0 )
+//GAME( 1996, freezejp, freezeat, cojagr3k,  freezeat, freezeat, ROT0, "Atari Games", "Freeze (Atari) (prototype, Japanese voice, 96/10/25)", 0 )
+//GAME( 1996, freezea2, freezeat, cojagr3k,  freezeat, freezea2, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/10/18)", 0 )
+//GAME( 1996, freezea3, freezeat, cojagr3k,  freezeat, freezea3, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/10/07)", 0 )
+//GAME( 1996, freezea4, freezeat, cojagr3k,  freezeat, freezea4, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/10/03)", 0 )
+//GAME( 1996, freezea5, freezeat, cojagr3k,  freezeat, freezea5, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/09/20, AMOA-96)", 0 )
+//GAME( 1996, freezea6, freezeat, cojagr3k,  freezeat, freezea6, ROT0, "Atari Games", "Freeze (Atari) (prototype, 96/09/07, Jamma-96)", 0 )
+//GAME( 1996, maxforce, 0,        cojagr3k,  area51,   maxforce, ROT0, "Atari Games", "Maximum Force v1.05", 0 )
+//GAME( 1996, maxf_102, maxforce, cojagr3k,  area51,   maxforce, ROT0, "Atari Games", "Maximum Force v1.02", 0 )
+//GAME( 1996, maxf_ng,  maxforce, cojagr3k,  area51,   maxforce, ROT0, "Atari Games", "Maximum Force (No Gore version)", 0 )
+//GAME( 1998, area51mx, 0,        cojag68k,  area51,   area51mx, ROT0, "Atari Games", "Area 51 / Maximum Force Duo v2.0", 0 )
+//GAME( 1998, a51mxr3k, area51mx, cojagr3k,  area51,   a51mxr3k, ROT0, "Atari Games", "Area 51 / Maximum Force Duo (R3000)", 0 )
+//GAME( 1996, vcircle,  0,        cojagr3k,  vcircle,  vcircle,  ROT0, "Atari Games", "Vicious Circle (prototype)", 0 )

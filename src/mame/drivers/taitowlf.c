@@ -2,6 +2,7 @@
 
     Driver by Ville Linde
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -729,7 +730,8 @@ ROM_START(pf2012)
 	ROM_REGION(0x20000, "user5", 0)			// bootscreen
 	ROM_LOAD("e58-04.u71", 0x000000, 0x20000, CRC(500e6113) SHA1(93226706517c02e336f96bdf9443785158e7becf) )
 ROM_END
-
+#endif
 /*****************************************************************************/
 
-GAME(1997, pf2012, 0,	taitowlf, taitowlf, taitowlf,	ROT0,   "Taito",  "Psychic Force 2012", GAME_NOT_WORKING | GAME_NO_SOUND)
+
+//GAME(1997, pf2012, 0,	taitowlf, taitowlf, taitowlf,	ROT0,   "Taito",  "Psychic Force 2012", GAME_NOT_WORKING | GAME_NO_SOUND)

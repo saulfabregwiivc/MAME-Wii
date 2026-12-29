@@ -611,11 +611,13 @@ static READ8_HANDLER( in2 )		{ return input_port_read(space->machine, "DSW0"); }
 static READ8_HANDLER( dipA_l )	{ return input_port_read(space->machine, "DSW1"); }		// dips A
 static READ8_HANDLER( dipA_h )	{ return input_port_read(space->machine, "DSW1") >> 4; }	// dips A
 static READ8_HANDLER( dipB_mux )	{ return input_port_read(space->machine, "DSW2") >> (4*mux); }	// dips B
+#if 0
 static READ8_HANDLER( dipB_muxi )	// dips B
 {
 	// bits are interleaved in Phozon
 	return BITSWAP8(input_port_read(space->machine, "DSW2"),6,4,2,0,7,5,3,1) >> (4*mux);
 }
+#endif
 static WRITE8_HANDLER( out_mux )	{ mux = data & 1; }
 static WRITE8_HANDLER( out_lamps )
 {
@@ -642,11 +644,14 @@ static const struct namcoio_interface intf1 =
 	{ dipB_mux, dipA_l, dipA_h, in2 },	/* port read handlers */
 	{ out_mux, NULL }					/* port write handlers */
 };
+
+#if 0
 static const struct namcoio_interface intf1_interleave =
 {
 	{ dipB_muxi, dipA_l, dipA_h, in2 },	/* port read handlers */
 	{ out_mux, NULL }					/* port write handlers */
 };
+#endif
 
 static DRIVER_INIT( 56_56 )
 {
@@ -654,11 +659,13 @@ static DRIVER_INIT( 56_56 )
 	namcoio_init(machine, 1, NAMCOIO_56XX, &intf1, NULL);
 }
 
+#if 0
 static DRIVER_INIT( 58_56i )
 {
 	namcoio_init(machine, 0, NAMCOIO_58XX, &intf0, NULL);
 	namcoio_init(machine, 1, NAMCOIO_56XX, &intf1_interleave, NULL);
 }
+#endif
 
 static DRIVER_INIT( 56out_56 )
 {
@@ -737,6 +744,7 @@ static WRITE8_HANDLER( superpac_latch_w )
 	}
 }
 
+#if 0
 static WRITE8_HANDLER( phozon_latch_w )
 {
 	int bit = offset & 1;
@@ -782,6 +790,7 @@ static WRITE8_HANDLER( phozon_latch_w )
 			break;
 	}
 }
+#endif
 
 static WRITE8_HANDLER( mappy_latch_w )
 {
@@ -837,6 +846,7 @@ static MACHINE_RESET( superpac )
 		superpac_latch_w(space,i,0);
 }
 
+#if 0
 static MACHINE_RESET( phozon )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -846,6 +856,7 @@ static MACHINE_RESET( phozon )
 	for (i = 0;i < 0x10;i += 2)
 		phozon_latch_w(space,i,0);
 }
+#endif
 
 static MACHINE_RESET( mappy )
 {
@@ -879,6 +890,7 @@ static ADDRESS_MAP_START( superpac_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( phozon_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x07ff) AM_RAM_WRITE(superpac_videoram_w) AM_SHARE(2) AM_BASE(&mappy_videoram)	/* video RAM */
 	AM_RANGE(0x0800, 0x1fff) AM_RAM AM_BASE(&mappy_spriteram) AM_SHARE(3) /* shared RAM with CPU #2/sprite RAM*/
@@ -888,6 +900,7 @@ static ADDRESS_MAP_START( phozon_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x7000, 0x7000) AM_WRITE(watchdog_reset_w)		 		/* watchdog reset */
 	AM_RANGE(0x8000, 0xffff) AM_ROM									/* ROM */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( mappy_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_RAM_WRITE(mappy_videoram_w) AM_BASE(&mappy_videoram)		/* video RAM */
@@ -907,10 +920,12 @@ static ADDRESS_MAP_START( superpac_cpu2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( phozon_cpu2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_RAM AM_DEVWRITE("namco", mappy_snd_sharedram_w) AM_SHARE(1) AM_BASE(&namco_soundregs) /* shared RAM with the main CPU + sound registers */
 	AM_RANGE(0xe000, 0xffff) AM_ROM											/* ROM */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( mappy_cpu2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_RAM AM_DEVWRITE("namco", mappy_snd_sharedram_w) AM_SHARE(1) AM_BASE(&namco_soundregs) /* shared RAM with the main CPU (also sound registers) */
@@ -920,6 +935,7 @@ ADDRESS_MAP_END
 
 
 /* extra CPU only present in Phozon */
+#if 0
 static ADDRESS_MAP_START( phozon_cpu3_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x07ff) AM_RAM_WRITE(superpac_videoram_w) AM_SHARE(2)	/* video RAM */
 	AM_RANGE(0x0800, 0x1fff) AM_RAM AM_SHARE(3) 			/* shared RAM with CPU #2/sprite RAM*/
@@ -927,7 +943,7 @@ static ADDRESS_MAP_START( phozon_cpu3_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa7ff) AM_RAM							/* RAM */
 	AM_RANGE(0xe000, 0xffff) AM_ROM							/* ROM */
 ADDRESS_MAP_END
-
+#endif
 
 
 #define NAMCO_56IN0\
@@ -1033,7 +1049,7 @@ NAMCO_56DSW0
 	PORT_DIPSETTING(    0x08, "40k Only" )			PORT_CONDITION("DSW2",0xc0,PORTCOND_EQUALS,0x00)
 	PORT_DIPSETTING(    0x28, "40k & 120k Only" )		PORT_CONDITION("DSW2",0xc0,PORTCOND_EQUALS,0x00)
 	PORT_DIPSETTING(    0x18, "40k, 120k & Every 120k" )	PORT_CONDITION("DSW2",0xc0,PORTCOND_EQUALS,0x00)
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:7,8")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:7,8")
 	PORT_DIPSETTING(    0x80, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -1072,7 +1088,7 @@ NAMCO_56DSW0
 	PORT_DIPSETTING(    0x10, "40k & 120k Only" )		PORT_CONDITION("DSW1",0xc0,PORTCOND_EQUALS,0x00)
 	PORT_DIPSETTING(    0x28, "40k, 100k & Every 100k" )	PORT_CONDITION("DSW1",0xc0,PORTCOND_EQUALS,0x00)
 	PORT_DIPSETTING(    0x38, DEF_STR( None ) )
-	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:7,8")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:7,8")
 	PORT_DIPSETTING(    0xc0, "1" )
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
@@ -1133,7 +1149,7 @@ NAMCO_56IN1
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW2")	/* 56XX #1 pins 38-41 multiplexed */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x02, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -1156,11 +1172,11 @@ NAMCO_56IN1
 	PORT_DIPSETTING(    0x80, DEF_STR( None ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( phozon )
-NAMCO_5XIN0
-NAMCO_56IN1
-NAMCO_56DSW0
+	NAMCO_5XIN0
+	NAMCO_56IN1
+	NAMCO_56DSW0
 
 	PORT_START("DSW1")	/* 56XX #1 pins 22-29 */
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )		PORT_DIPLOCATION("SW1:1")
@@ -1190,7 +1206,7 @@ NAMCO_56DSW0
 	PORT_DIPSETTING(    0x80, DEF_STR( 1C_2C ) )
 
 	PORT_START("DSW2")	/* 56XX #1 pins 38-41 multiplexed */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x02, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -1221,7 +1237,7 @@ NAMCO_56DSW0
 	PORT_DIPSETTING(    0x80, DEF_STR( 1C_6C ) )
 	PORT_DIPSETTING(    0x60, DEF_STR( 1C_7C ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( mappy )
 	PORT_START("IN0")	/* 58XX #0 pins 22-29 */
@@ -1289,7 +1305,7 @@ NAMCO_56DSW0
 	PORT_DIPSETTING(    0x18, "40k Only" )			PORT_CONDITION("DSW2",0xc0,PORTCOND_EQUALS,0x80)
 	PORT_DIPSETTING(    0x08, "40k, 120k & Every 120k" )	PORT_CONDITION("DSW2",0xc0,PORTCOND_EQUALS,0x80)
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:7,8")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:7,8")
 	PORT_DIPSETTING(    0x40, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -1310,7 +1326,7 @@ NAMCO_56IN1
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_SERVICE )	// service mode again
 
 	PORT_START("DSW1")	/* 56XX #1 pins 22-29 */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -1356,7 +1372,7 @@ NAMCO_56IN1
 
 	PORT_START("DSW1")	/* 56XX #1 pins 22-29 */
 	PORT_SERVICE_DIPLOC(  0x01, IP_ACTIVE_LOW, "SW1:1" )
-	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2")
+	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2")
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Coinage ) )		PORT_DIPLOCATION("SW1:3,4")
@@ -1407,7 +1423,7 @@ NAMCO_56IN1
 	PORT_DIPSETTING(    0x02, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x06, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:4")
+	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Difficulty ) )	PORT_DIPLOCATION("SW1:5")
@@ -1459,6 +1475,7 @@ static const gfx_layout spritelayout_2bpp =
 	64*8
 };
 
+#if 0
 static const gfx_layout spritelayout_8x8 =
 {
 	8,8,
@@ -1469,6 +1486,7 @@ static const gfx_layout spritelayout_8x8 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8
 };
+#endif
 
 static const gfx_layout spritelayout_4bpp =
 {
@@ -1484,16 +1502,17 @@ static const gfx_layout spritelayout_4bpp =
 };
 
 
-
 static GFXDECODE_START( superpac )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,           0, 64 )
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout_2bpp, 64*4, 64 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( phozon )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,          0, 64 )
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout_8x8, 64*4, 64 )
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( mappy )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,           0, 64 )
@@ -1561,7 +1580,7 @@ static MACHINE_DRIVER_START( grobda )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.55)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( phozon )
 
 	/* basic machine hardware */
@@ -1601,7 +1620,7 @@ static MACHINE_DRIVER_START( phozon )
 	MDRV_SOUND_CONFIG(namco_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( mappy )
 
@@ -1681,6 +1700,7 @@ ROM_START( superpac )
 	ROM_LOAD( "superpac.3m",  0x0000, 0x0100, CRC(ad43688f) SHA1(072f427453efb1dda8147da61804fff06e1bc4d5) )
 ROM_END
 
+#if 0
 ROM_START( superpacm )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "spc-2.1c",     0xc000, 0x2000, CRC(1a38c30e) SHA1(ae0ee9f3df0991a80698fe745a7a853a4bb60710) )
@@ -1703,6 +1723,7 @@ ROM_START( superpacm )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "superpac.3m",  0x0000, 0x0100, CRC(ad43688f) SHA1(072f427453efb1dda8147da61804fff06e1bc4d5) )
 ROM_END
+#endif
 
 ROM_START( pacnpal )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1728,6 +1749,7 @@ ROM_START( pacnpal )
 	ROM_LOAD( "pap1-3.3m",     0x0000, 0x0100, CRC(94782db5) SHA1(ac0114f0611c81dfac9469253048ae0214d570ee) )
 ROM_END
 
+#if 0
 ROM_START( pacnpal2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pap1-3.1d",    0xa000, 0x2000, CRC(d7ec2719) SHA1(b633a5360a199d528bcef209c06a21f266525769) )
@@ -1751,9 +1773,10 @@ ROM_START( pacnpal2 )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "pap1-3.3m",     0x0000, 0x0100, CRC(94782db5) SHA1(ac0114f0611c81dfac9469253048ae0214d570ee) )
 ROM_END
+#endif
 
 /* should there be a pacnchmp set with pap2-x program roms? */
-
+#if 0
 ROM_START( pacnchmp )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pap3-3.1d",      0xa000, 0x2000, CRC(20a07d3d) SHA1(2135ad154b575a73cfb1b0f0f282dfc013672aec) )
@@ -1777,6 +1800,7 @@ ROM_START( pacnchmp )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "pap1-3.3m",     0x0000, 0x0100, CRC(94782db5) SHA1(ac0114f0611c81dfac9469253048ae0214d570ee) )
 ROM_END
+#endif
 
 ROM_START( grobda )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
@@ -1803,6 +1827,7 @@ ROM_START( grobda )
 	ROM_LOAD( "gr1-3.3m",  0x0000, 0x0100, CRC(66eb1467) SHA1(02b99ced4afd9ac139f634739769f7bf353274f9) )
 ROM_END
 
+#if 0
 ROM_START( grobda2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
 	ROM_LOAD( "gr1-3.1d",  0xa000, 0x2000, CRC(4ef4a7c1) SHA1(33367e63531601c3d4f4a7b2170cb1c87f6d72a7) )
@@ -1827,7 +1852,8 @@ ROM_START( grobda2 )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "gr1-3.3m",  0x0000, 0x0100, CRC(66eb1467) SHA1(02b99ced4afd9ac139f634739769f7bf353274f9) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( grobda3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
 	ROM_LOAD( "gr1-3.1d",  0xa000, 0x2000, CRC(4ef4a7c1) SHA1(33367e63531601c3d4f4a7b2170cb1c87f6d72a7) )
@@ -1852,8 +1878,8 @@ ROM_START( grobda3 )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "gr1-3.3m",  0x0000, 0x0100, CRC(66eb1467) SHA1(02b99ced4afd9ac139f634739769f7bf353274f9) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( phozon )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the MAIN CPU  */
 	ROM_LOAD( "6e.rom", 0x8000, 0x2000, CRC(a6686af1) SHA1(87a948b289356675d0418c87c3c0ae36ceba3ee0) )
@@ -1885,7 +1911,7 @@ ROM_START( phozon )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound PROMs */
 	ROM_LOAD( "sound.prm", 0x0000, 0x0100, CRC(ad43688f) SHA1(072f427453efb1dda8147da61804fff06e1bc4d5) )
 ROM_END
-
+#endif
 
 ROM_START( mappy )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
@@ -1912,6 +1938,7 @@ ROM_START( mappy )
 	ROM_LOAD( "mp1-3.3m",	0x0000, 0x0100, CRC(16a9166a) SHA1(847cbaf7c88616576c410177e066ae1d792ac0ba) )
 ROM_END
 
+#if 0
 ROM_START( mappyj )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
 	ROM_LOAD( "mp1_3.1d",	0xa000, 0x2000, CRC(db9d5ab5) SHA1(32a0190f96f9c00c541b24dd17d6ad487938a8bf) )
@@ -1936,6 +1963,7 @@ ROM_START( mappyj )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "mp1-3.3m",	0x0000, 0x0100, CRC(16a9166a) SHA1(847cbaf7c88616576c410177e066ae1d792ac0ba) )
 ROM_END
+#endif
 
 ROM_START( todruaga )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
@@ -1961,6 +1989,7 @@ ROM_START( todruaga )
 	ROM_LOAD( "td1-3.3m",	0x0000, 0x0100, CRC(07104c40) SHA1(16db55525034bacb71e7dc8bd2a7c3c4464d4808) )
 ROM_END
 
+#if 0
 ROM_START( todruagao )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
 	ROM_LOAD( "td1_3.1d",	0x8000, 0x4000, CRC(7ab4f5b2) SHA1(65035a5ecdff14bf23e01fe0f5e0935d156d94ff) )
@@ -1984,6 +2013,7 @@ ROM_START( todruagao )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "td1-3.3m",	0x0000, 0x0100, CRC(07104c40) SHA1(16db55525034bacb71e7dc8bd2a7c3c4464d4808) )
 ROM_END
+#endif
 
 ROM_START( digdug2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
@@ -2009,6 +2039,7 @@ ROM_START( digdug2 )
 	ROM_LOAD( "d21-3.3m",	0x0000, 0x0100, CRC(e0074ee2) SHA1(f4f02977130110be52f4dd82fc3c0d02f45778b9) )
 ROM_END
 
+#if 0
 ROM_START( digdug2o )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
 	ROM_LOAD( "d21_3.1d",	0x8000, 0x4000, CRC(be7ec80b) SHA1(a053274ffbf3200e9b89a8be1bd91744acb4a823) )
@@ -2033,6 +2064,7 @@ ROM_START( digdug2o )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "d21-3.3m",	0x0000, 0x0100, CRC(e0074ee2) SHA1(f4f02977130110be52f4dd82fc3c0d02f45778b9) )
 ROM_END
+#endif
 
 ROM_START( motos )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code for the first CPU  */
@@ -2091,22 +2123,22 @@ static DRIVER_INIT( digdug2 )
 
 /* 2x6809, static tilemap, 2bpp sprites (Super Pacman type)  */
 GAME( 1982, superpac, 0,        superpac, superpac, 56_56,    ROT90, "Namco", "Super Pac-Man", GAME_SUPPORTS_SAVE )
-GAME( 1982, superpacm,superpac, superpac, superpac, 56_56,    ROT90, "[Namco] (Bally Midway license)", "Super Pac-Man (Midway)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, superpacm,superpac, superpac, superpac, 56_56,    ROT90, "[Namco] (Bally Midway license)", "Super Pac-Man (Midway)", GAME_SUPPORTS_SAVE )
 GAME( 1983, pacnpal,  0,        superpac, pacnpal,  56out_59, ROT90, "Namco", "Pac & Pal", GAME_SUPPORTS_SAVE )
-GAME( 1983, pacnpal2, pacnpal,  superpac, pacnpal,  56out_59, ROT90, "Namco", "Pac & Pal (older)", GAME_SUPPORTS_SAVE )
-GAME( 1983, pacnchmp, pacnpal,  superpac, pacnpal,  56out_59, ROT90, "Namco", "Pac-Man & Chomp Chomp", GAME_SUPPORTS_SAVE )
+//GAME( 1983, pacnpal2, pacnpal,  superpac, pacnpal,  56out_59, ROT90, "Namco", "Pac & Pal (older)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, pacnchmp, pacnpal,  superpac, pacnpal,  56out_59, ROT90, "Namco", "Pac-Man & Chomp Chomp", GAME_SUPPORTS_SAVE )
 GAME( 1984, grobda,   0,        grobda,   grobda,   grobda,   ROT90, "Namco", "Grobda (New Ver.)", GAME_SUPPORTS_SAVE )
-GAME( 1984, grobda2,  grobda,   grobda,   grobda,   grobda,   ROT90, "Namco", "Grobda (Old Ver. set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1984, grobda3,  grobda,   grobda,   grobda,   grobda,   ROT90, "Namco", "Grobda (Old Ver. set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, grobda2,  grobda,   grobda,   grobda,   grobda,   ROT90, "Namco", "Grobda (Old Ver. set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, grobda3,  grobda,   grobda,   grobda,   grobda,   ROT90, "Namco", "Grobda (Old Ver. set 2)", GAME_SUPPORTS_SAVE )
 
 /* 3x6809, static tilemap, 2bpp sprites (Gaplus type) */
-GAME( 1983, phozon,   0,        phozon,   phozon,   58_56i,   ROT90, "Namco", "Phozon (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, phozon,   0,        phozon,   phozon,   58_56i,   ROT90, "Namco", "Phozon (Japan)", GAME_SUPPORTS_SAVE )
 
 /* 2x6809, scroling tilemap, 4bpp sprites (Super Pacman type) */
 GAME( 1983, mappy,    0,        mappy,    mappy,    58_58,    ROT90, "Namco", "Mappy (US)", GAME_SUPPORTS_SAVE )
-GAME( 1983, mappyj,   mappy,    mappy,    mappy,    58_58,    ROT90, "Namco", "Mappy (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, mappyj,   mappy,    mappy,    mappy,    58_58,    ROT90, "Namco", "Mappy (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1984, todruaga, 0,        todruaga, todruaga, 58_56,    ROT90, "Namco", "Tower of Druaga (New Ver.)", GAME_SUPPORTS_SAVE )
-GAME( 1984, todruagao,todruaga, todruaga, todruaga, 58_56,    ROT90, "Namco", "Tower of Druaga (Old Ver.)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, todruagao,todruaga, todruaga, todruaga, 58_56,    ROT90, "Namco", "Tower of Druaga (Old Ver.)", GAME_SUPPORTS_SAVE )
 GAME( 1985, digdug2,  0,        digdug2,  digdug2,  digdug2,  ROT90, "Namco", "Dig Dug II (New Ver.)", GAME_SUPPORTS_SAVE )
-GAME( 1985, digdug2o, digdug2,  digdug2,  digdug2,  digdug2,  ROT90, "Namco", "Dig Dug II (Old Ver.)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, digdug2o, digdug2,  digdug2,  digdug2,  digdug2,  ROT90, "Namco", "Dig Dug II (Old Ver.)", GAME_SUPPORTS_SAVE )
 GAME( 1985, motos,    0,        mappy,    motos,    56out_56, ROT90, "Namco", "Motos", GAME_SUPPORTS_SAVE )

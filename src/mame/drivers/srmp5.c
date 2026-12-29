@@ -32,7 +32,7 @@ Note:
 attract sound ON/OFF of DIPSW doesn't work.
 This is not a bug (real machine behaves the same).
 */
-
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -583,5 +583,7 @@ static DRIVER_INIT(srmp5)
 	memset(tileduty, 1, 0x2000);
 #endif
 }
+#endif
 
-GAME( 1994, srmp5,	0,	  srmp5,    srmp5,    srmp5,    ROT0, "Seta",  "Super Real Mahjong P5", GAME_IMPERFECT_GRAPHICS)
+
+//GAME( 1994, srmp5,	0,	  srmp5,    srmp5,    srmp5,    ROT0, "Seta",  "Super Real Mahjong P5", GAME_IMPERFECT_GRAPHICS)

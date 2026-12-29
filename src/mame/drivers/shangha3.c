@@ -18,6 +18,7 @@ blocken:
 - incomplete zoom support, and missing rotation support.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -665,8 +666,6 @@ ROM_START( blocken )
 	ROM_COPY( "samples", 0x060000, 0x0e0000, 0x020000)
 ROM_END
 
-
-
 static DRIVER_INIT( shangha3 )
 {
 	shangha3_do_shadows = 1;
@@ -676,8 +675,10 @@ static DRIVER_INIT( heberpop )
 {
 	shangha3_do_shadows = 0;
 }
+#endif
 
-GAME( 1993, shangha3, 0, shangha3, shangha3, shangha3, ROT0, "Sunsoft", "Shanghai III (Japan)", 0 )
-GAME( 1994, heberpop, 0, heberpop, heberpop, heberpop, ROT0, "Sunsoft / Atlus", "Hebereke no Popoon (Japan)", 0 )
-GAME( 1994, blocken,  0, blocken,  blocken,  heberpop, ROT0, "KID / Visco", "Blocken (Japan)", 0 )
+
+//GAME( 1993, shangha3, 0, shangha3, shangha3, shangha3, ROT0, "Sunsoft", "Shanghai III (Japan)", 0 )
+//GAME( 1994, heberpop, 0, heberpop, heberpop, heberpop, ROT0, "Sunsoft / Atlus", "Hebereke no Popoon (Japan)", 0 )
+//GAME( 1994, blocken,  0, blocken,  blocken,  heberpop, ROT0, "KID / Visco", "Blocken (Japan)", 0 )
 

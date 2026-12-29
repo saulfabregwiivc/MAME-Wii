@@ -123,6 +123,7 @@ static WRITE8_HANDLER( gberet_flipscreen_w )
 	flip_screen_set(space->machine, data & 0x08);
 }
 
+#if 0
 static WRITE8_HANDLER( mrgoemon_coin_counter_w )
 {
 	int offs;
@@ -135,7 +136,8 @@ static WRITE8_HANDLER( mrgoemon_coin_counter_w )
 	offs = 0x10000 + ((data & 0xe0) >> 5) * 0x800;
 	memory_set_bankptr(space->machine, 1, &memory_region(space->machine, "maincpu")[offs]);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( mrgoemon_flipscreen_w )
 {
 	nmi_enable = data & 0x01;
@@ -143,7 +145,7 @@ static WRITE8_HANDLER( mrgoemon_flipscreen_w )
 
 	flip_screen_set(space->machine, data & 0x08);
 }
-
+#endif
 /* Memory Maps */
 
 static ADDRESS_MAP_START( gberet_map, ADDRESS_SPACE_PROGRAM, 8 )
@@ -167,6 +169,7 @@ static ADDRESS_MAP_START( gberet_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf600, 0xf600) AM_WRITE(watchdog_reset_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( gberetb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xc7ff) AM_RAM_WRITE(gberet_colorram_w) AM_BASE(&colorram)
@@ -187,7 +190,8 @@ static ADDRESS_MAP_START( gberetb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf800, 0xf800) AM_NOP						// IRQ/NMI acknowledge
 	AM_RANGE(0xf900, 0xf901) AM_WRITE(gberetb_scroll_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mrgoemon_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xc7ff) AM_RAM_WRITE(gberet_colorram_w) AM_BASE(&colorram)
@@ -208,7 +212,7 @@ static ADDRESS_MAP_START( mrgoemon_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf603, 0xf603) AM_READ_PORT("SYSTEM")
 	AM_RANGE(0xf800, 0xffff) AM_ROMBANK(1)
 ADDRESS_MAP_END
-
+#endif
 /* Input Ports */
 
 static INPUT_PORTS_START( gberet )
@@ -226,7 +230,7 @@ static INPUT_PORTS_START( gberet )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )		// factory default
 	PORT_DIPSETTING(    0x01, "5" )
@@ -234,7 +238,7 @@ static INPUT_PORTS_START( gberet )
 	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Cabinet ) )		PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(    0x00, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Cocktail ) )
-	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:4,5")
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:4,5")
 	PORT_DIPSETTING(    0x18, "30K, 70K, Every 70K" )
 	PORT_DIPSETTING(    0x10, "40K, 80K, Every 80K" )		// Japanese default
 	PORT_DIPSETTING(    0x08, "50K, 100K, Every 100K" )		// US default
@@ -259,6 +263,7 @@ static INPUT_PORTS_START( gberet )
 	PORT_DIPUNUSED_DIPLOC( 0x08, 0x08, "SW3:4" )		/* Listed as "Unused" */
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( gberetb )
 	PORT_INCLUDE(gberet)
 
@@ -275,7 +280,8 @@ static INPUT_PORTS_START( gberetb )
 	PORT_MODIFY("DSW3")
 	PORT_BIT( 0x0f, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( mrgoemon )
 	PORT_INCLUDE(gberet)
 
@@ -289,6 +295,7 @@ static INPUT_PORTS_START( mrgoemon )
 	PORT_MODIFY("DSW3")
 	PORT_SERVICE_DIPLOC(   0x04, IP_ACTIVE_LOW, "SW3:3" )
 INPUT_PORTS_END
+#endif
 
 /* Graphics Layouts */
 
@@ -316,6 +323,7 @@ static const gfx_layout spritelayout =
 	128*8	/* every sprite takes 128 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout gberetb_charlayout =
 {
 	8,8,	/* 8*8 characters */
@@ -326,7 +334,8 @@ static const gfx_layout gberetb_charlayout =
 	{ 0*32, 1*32, 2*32, 3*32, 4*32, 5*32, 6*32, 7*32 },
 	32*8	/* every char takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout gberetb_spritelayout =
 {
 	16,16,	/* 16*16 sprites */
@@ -339,7 +348,7 @@ static const gfx_layout gberetb_spritelayout =
 		8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
 /* Graphics Decode Information */
 
 static GFXDECODE_START( gberet )
@@ -347,11 +356,12 @@ static GFXDECODE_START( gberet )
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout, 16*16, 16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( gberetb )
 	GFXDECODE_ENTRY( "gfx1", 0, gberetb_charlayout,       0, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, gberetb_spritelayout, 16*16, 16 )
 GFXDECODE_END
-
+#endif
 /* Machine Drivers */
 
 static MACHINE_DRIVER_START( gberet )
@@ -383,6 +393,7 @@ static MACHINE_DRIVER_START( gberet )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( gberetb )
 	MDRV_IMPORT_FROM(gberet)
 
@@ -400,7 +411,8 @@ static MACHINE_DRIVER_START( gberetb )
 
 	MDRV_VIDEO_UPDATE(gberetb)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mrgoemon )
 	MDRV_IMPORT_FROM(gberet)
 
@@ -413,7 +425,7 @@ static MACHINE_DRIVER_START( mrgoemon )
 	MDRV_SCREEN_REFRESH_RATE(60)
 	MDRV_SCREEN_VBLANK_TIME(ATTOSECONDS_IN_USEC(0))
 MACHINE_DRIVER_END
-
+#endif
 /* ROMs */
 
 ROM_START( gberet )
@@ -437,6 +449,7 @@ ROM_START( gberet )
 	ROM_LOAD( "577h10.5f",    0x0120, 0x0100, CRC(e9de1e53) SHA1(406b8dfe54e6176082005cc5545e79c098672547) ) // sprites
 ROM_END
 
+#if 0
 ROM_START( rushatck )
 	ROM_REGION( 0x10000, "maincpu", 0 )	// 64k for code
 	ROM_LOAD( "577h03.10c",   0x0000, 0x4000, CRC(4d276b52) SHA1(ba5d61c89fd2db4b303b81deccc887561156cbe3) )
@@ -457,7 +470,8 @@ ROM_START( rushatck )
 	ROM_LOAD( "577h11.6f",    0x0020, 0x0100, CRC(2a1a992b) SHA1(77cff7c9c8433f999a87776021935864cf9dccb4) ) // characters
 	ROM_LOAD( "577h10.5f",    0x0120, 0x0100, CRC(e9de1e53) SHA1(406b8dfe54e6176082005cc5545e79c098672547) ) // sprites
 ROM_END
-
+#endif
+#if 0
 ROM_START( gberetb )
 	ROM_REGION( 0x10000, "maincpu", 0 )	// 64k for code
 	ROM_LOAD( "2-ic82.10g",   0x0000, 0x8000, CRC(6d6fb494) SHA1(0d01c86ed7a8962ee3e1056a8d41584ad1406f0f) )
@@ -477,7 +491,8 @@ ROM_START( gberetb )
 	ROM_LOAD( "577h11.6f",    0x0020, 0x0100, CRC(2a1a992b) SHA1(77cff7c9c8433f999a87776021935864cf9dccb4) ) // characters
 	ROM_LOAD( "577h10.5f",    0x0120, 0x0100, CRC(e9de1e53) SHA1(406b8dfe54e6176082005cc5545e79c098672547) ) // sprites
 ROM_END
-
+#endif
+#if 0
 ROM_START( mrgoemon )
 	ROM_REGION( 0x14000, "maincpu", 0 )	// 64k for code + banked ROM
 	ROM_LOAD( "621d01.10c",   0x00000, 0x8000, CRC(b2219c56) SHA1(274160be5dabbbfa61af71d92bddffbb56eadab6) )
@@ -496,10 +511,11 @@ ROM_START( mrgoemon )
 	ROM_LOAD( "621a08.7f",    0x0020, 0x0100, CRC(2fb244dd) SHA1(ceb909ad96c0dabc8684e69b028f4287e227c351) ) // characters
 	ROM_LOAD( "621a07.6f",    0x0120, 0x0100, CRC(3980acdc) SHA1(f4e0bd74bccd77b84096c38bc70cf488a42d9562) ) // sprites
 ROM_END
+#endif
 
 /* Game Drivers */
 
 GAME( 1985, gberet,   0,      gberet,   gberet,   0, ROT0, "Konami",  "Green Beret", 0 )
-GAME( 1985, rushatck, gberet, gberet,   gberet,   0, ROT0, "Konami",  "Rush'n Attack (US)", 0 )
-GAME( 1985, gberetb,  gberet, gberetb,  gberetb,  0, ROT0, "bootleg", "Green Beret (bootleg)", 0 )
-GAME( 1986, mrgoemon, 0,      mrgoemon, mrgoemon, 0, ROT0, "Konami",  "Mr. Goemon (Japan)", 0 )
+//GAME( 1985, rushatck, gberet, gberet,   gberet,   0, ROT0, "Konami",  "Rush'n Attack (US)", 0 )
+//GAME( 1985, gberetb,  gberet, gberetb,  gberetb,  0, ROT0, "bootleg", "Green Beret (bootleg)", 0 )
+//GAME( 1986, mrgoemon, 0,      mrgoemon, mrgoemon, 0, ROT0, "Konami",  "Mr. Goemon (Japan)", 0 )

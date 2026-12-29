@@ -18,6 +18,7 @@ todo:
 - Couldn't figure out oneshot sound playback parameter. so I adjusted it manually.
 
 ******************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -80,7 +81,7 @@ static INPUT_PORTS_START( gomoku )
 
 	PORT_START("DSW")
 	PORT_SERVICE( 0x01, IP_ACTIVE_HIGH )
-	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x04, "3" )
@@ -176,7 +177,8 @@ ROM_START( gomoku )
 	ROM_REGION( 0x0020, "user4", 0 )	// unknown
 	ROM_LOAD( "rj_prom.9k", 0x0000, 0x0020, CRC(cff72923) SHA1(4f61375028ab62da46ed119bc81052f5f98c28d4) )
 ROM_END
+#endif
 
 
 //    YEAR,     NAME,   PARENT,  MACHINE,    INPUT,     INIT,    MONITOR,      COMPANY, FULLNAME
-GAME( 1981,   gomoku,        0,   gomoku,   gomoku,        0,      ROT90, "Nichibutsu", "Gomoku Narabe Renju", 0 )
+//GAME( 1981,   gomoku,        0,   gomoku,   gomoku,        0,      ROT90, "Nichibutsu", "Gomoku Narabe Renju", 0 )

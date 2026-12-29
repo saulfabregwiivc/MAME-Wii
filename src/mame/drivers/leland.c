@@ -206,7 +206,7 @@ static INPUT_PORTS_START( mayhem )		/* complete, verified from code */
 	PORT_START("AN5")
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( wseries )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0x80 */
 	PORT_BIT( 0x3f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -242,7 +242,7 @@ static INPUT_PORTS_START( wseries )		/* complete, verified from code */
 	PORT_START("AN5")
 	PORT_BIT( 0xff, 0x80, IPT_AD_STICK_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( alleymas )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0xC0 */
@@ -280,7 +280,7 @@ static INPUT_PORTS_START( alleymas )		/* complete, verified from code */
 	PORT_START("AN5")
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( upyoural )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0xC0 */
 	PORT_BIT( 0x3f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -315,7 +315,7 @@ static INPUT_PORTS_START( upyoural )		/* complete, verified from code */
 	PORT_START("AN4")	/* Analog joystick 3 */
 	PORT_START("AN5")
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( dangerz )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0x80 */
@@ -347,7 +347,7 @@ static INPUT_PORTS_START( dangerz )		/* complete, verified from code */
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_X ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_PLAYER(1)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( basebal2 )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0x40/C0 */
 	PORT_BIT( 0x0f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -387,7 +387,7 @@ static INPUT_PORTS_START( basebal2 )		/* complete, verified from code */
 	PORT_START("AN5")
 	PORT_BIT( 0xff, 0x80, IPT_AD_STICK_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( redline )		/* complete, verified in code */
 	PORT_START("IN0")	/* 0xC0 */
@@ -419,7 +419,7 @@ static INPUT_PORTS_START( redline )		/* complete, verified in code */
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( quarterb )		/* complete, verified in code */
 	PORT_START("IN0")	/* 0x80 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
@@ -460,8 +460,8 @@ static INPUT_PORTS_START( quarterb )		/* complete, verified in code */
 	PORT_START("AN4")	/* Analog spring stick 5 */
 	PORT_START("AN5")	/* Analog spring stick 6 */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( teamqb )		/* complete, verified in code */
 	PORT_START("IN0")	/* 0x80 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
@@ -522,8 +522,8 @@ static INPUT_PORTS_START( teamqb )		/* complete, verified in code */
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_PLAYER(3)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_PLAYER(3)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( aafb2p )		/* complete, verified in code */
 	PORT_START("IN0")	/* 0x80 */
 	PORT_BIT( 0x0f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -576,7 +576,7 @@ static INPUT_PORTS_START( aafb2p )		/* complete, verified in code */
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( offroad )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0xC0 */
@@ -620,7 +620,7 @@ static INPUT_PORTS_START( offroad )		/* complete, verified from code */
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_PLAYER(3)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( offrdtp2 )
 	PORT_INCLUDE( offroad )
 
@@ -629,7 +629,7 @@ static INPUT_PORTS_START( offrdtp2 )
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_START2 )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_START3 )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( pigout )		/* complete, verified from code */
 	PORT_START("IN0")	/* 0x40 */
@@ -921,7 +921,7 @@ ROM_START( powrplay )
 	/* U89 = Empty */
 ROM_END
 
-
+#if 0
 ROM_START( wseries )
 	ROM_REGION( 0x28000, "master", 0 )
 	ROM_LOAD( "13409-01.101",   0x00000, 0x02000, CRC(b5eccf5c) SHA1(1ca781245292399d1b573e6be2edbb79daf9b5d6) )
@@ -968,7 +968,7 @@ ROM_START( wseries )
 	ROM_LOAD( "13408-00.u67",  0x18000, 0x4000, CRC(be637305) SHA1(a13cbc1644dc06ec52faa0a18340b679c03dc902) )
 	/* 89 = Empty */
 ROM_END
-
+#endif
 
 ROM_START( alleymas )
 	ROM_REGION( 0x28000, "master", 0 )
@@ -1017,7 +1017,7 @@ ROM_START( alleymas )
 	/* U89 = Empty */
 ROM_END
 
-
+#if 0
 ROM_START( upyoural )
 	ROM_REGION( 0x28000, "master", 0 )
 	ROM_LOAD( "uya-u101.bin", 0x00000, 0x02000, CRC(82bf3b7a) SHA1(1a23da0535c736fa2f49a83fe5e33b8d60117bd1) )
@@ -1064,7 +1064,7 @@ ROM_START( upyoural )
 	ROM_LOAD( "uya-u67.bin",  0x18000, 0x4000, CRC(d30a385d) SHA1(a1e83d360acef6087c24235c5a56457d25ccd937) )
 	ROM_LOAD( "uya-u89.bin",  0x1c000, 0x4000, CRC(5c17401e) SHA1(2759b1d336ee43116cc4e34db36bd9c56762cca9) )
 ROM_END
-
+#endif
 
 ROM_START( dangerz )
 	ROM_REGION( 0x20000, "master", 0 )
@@ -1100,7 +1100,7 @@ ROM_START( dangerz )
 	ROM_LOAD( "13810.89",  0x1c000, 0x4000, CRC(4f645973) SHA1(94bf12db53dc08eb917c17f1ba0d5a40922ff22c) )
 ROM_END
 
-
+#if 0
 ROM_START( basebal2 )
 	ROM_REGION( 0x38000, "master", 0 )
 	ROM_LOAD( "14115-00.101",   0x00000, 0x02000, CRC(05231fee) SHA1(d2f4f81309d344576aadb39c209240b901476ac2) )
@@ -1152,8 +1152,8 @@ ROM_START( basebal2 )
 	ROM_LOAD( "14107-00.u67",  0x18000, 0x4000, CRC(976334e6) SHA1(5b2534f5ba697bd5bad0aef9cefbb7d1c421c06b) )
 	/* 89 = Empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( dblplay )
 	ROM_REGION( 0x38000, "master", 0 )
 	ROM_LOAD( "15018-01.101",   0x00000, 0x02000, CRC(17b6af29) SHA1(00865927d74f735ed9bbe635bb554d408bf7f856) )
@@ -1207,8 +1207,8 @@ ROM_START( dblplay )
 	ROM_LOAD( "15007-01.u67",  0x18000, 0x4000, CRC(976334e6) SHA1(5b2534f5ba697bd5bad0aef9cefbb7d1c421c06b) )
 	/* 89 = Empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( strkzone )
 	ROM_REGION( 0x38000, "master", 0 )
 	ROM_LOAD( "strkzone.101",   0x00000, 0x04000, CRC(8d83a611) SHA1(d17114559c8d60e3107895bdcb1886cc843b624c) )
@@ -1262,7 +1262,7 @@ ROM_START( strkzone )
 	ROM_LOAD( "strkzone.u67",  0x18000, 0x4000, CRC(976334e6) SHA1(5b2534f5ba697bd5bad0aef9cefbb7d1c421c06b) )
 	/* 89 = Empty */
 ROM_END
-
+#endif
 
 ROM_START( redlin2p )
 	ROM_REGION( 0x20000, "master", 0 )
@@ -1308,7 +1308,7 @@ ROM_START( redlin2p )
 	ROM_LOAD( "pl20x10-0501.u21", 0x0200, 0x00cc, CRC(09ef7a46) SHA1(c37b10d268bf730a68748eee085b9d3757ee45b3) )
 ROM_END
 
-
+#if 0
 ROM_START( quarterb )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "15219-05.49t", 0x00000, 0x10000, CRC(ff653e4f) SHA1(761e18ccbdc1c559648c47d06ee21a8a4710c5a0) )
@@ -1352,8 +1352,8 @@ ROM_START( quarterb )
 	ROM_LOAD( "15207-01.u67",  0x18000, 0x4000, CRC(5ff86aad) SHA1(6c2704dc4a934270e7080c610181018c9c5e10c5) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( quarterba )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "15219-02.49t",   0x00000, 0x10000, CRC(7fbe1e5a) SHA1(a4af54328935e348f2903fe7f7dea8612660b899) )
@@ -1397,7 +1397,7 @@ ROM_START( quarterba )
 	ROM_LOAD( "15207-01.u67",  0x18000, 0x4000, CRC(5ff86aad) SHA1(6c2704dc4a934270e7080c610181018c9c5e10c5) )
 	/* 89 = empty */
 ROM_END
-
+#endif
 
 ROM_START( viper )
 	ROM_REGION( 0x20000, "master", 0 )
@@ -1434,7 +1434,7 @@ ROM_START( viper )
 	ROM_LOAD( "15605-01.u89",  0x1c000, 0x4000, CRC(4aa9c788) SHA1(77095d7ce4949db3c39c19d131d2902e4099b6d4) )
 ROM_END
 
-
+#if 0
 ROM_START( teamqb )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "15618-03.58t",   0x00000, 0x10000, CRC(b32568dc) SHA1(92fb8dd89cc7838129e7b106bc0e35107372904f) )
@@ -1473,8 +1473,8 @@ ROM_START( teamqb )
 	ROM_LOAD( "15608-01.u67",  0x18000, 0x4000, CRC(78f0fd2b) SHA1(e83b1106411bb03c64a985a08c5f20c2eb397140) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( teamqb2 )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "15618-03.58t",   0x00000, 0x10000, CRC(b32568dc) SHA1(92fb8dd89cc7838129e7b106bc0e35107372904f) )
@@ -1513,8 +1513,8 @@ ROM_START( teamqb2 )
 	ROM_LOAD( "15608-01.u67",  0x18000, 0x4000, CRC(78f0fd2b) SHA1(e83b1106411bb03c64a985a08c5f20c2eb397140) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( aafb )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "03-28011.u58",   0x00000, 0x10000, CRC(fa75a4a0) SHA1(ff37d71d8f2776a8ae9b15f95f105f282b079c5b) )
@@ -1553,8 +1553,8 @@ ROM_START( aafb )
 	ROM_LOAD( "03-28003.u67",  0x18000, 0x4000, CRC(c92f6357) SHA1(07fa8f9e07aafbe844e11cd6f9a0cbe65625dc53) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( aafbb )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "24014-02.u58",   0x00000, 0x10000, CRC(5db4a3d0) SHA1(f759ab16de48562db1640bc5df68be188725aecf) )
@@ -1593,8 +1593,8 @@ ROM_START( aafbb )
 	ROM_LOAD( "24004-02.u67",  0x18000, 0x4000, CRC(cd7a3338) SHA1(c91d277578ad9d039f2febdd15d977d7259e5fc8) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( aafbc )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "u58t.bin",   0x00000, 0x10000, CRC(25cc4ccc) SHA1(0fe02e23942a10bb9a46524e75705f10fbb0a79a) )
@@ -1633,8 +1633,8 @@ ROM_START( aafbc )
 	ROM_LOAD( "24004-02.u67",  0x18000, 0x4000, CRC(cd7a3338) SHA1(c91d277578ad9d039f2febdd15d977d7259e5fc8) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( aafbd2p )
 	ROM_REGION( 0x20000, "master", 0 )
 	ROM_LOAD( "26014-01.58t", 0x00000, 0x10000, CRC(79fd14cd) SHA1(1dd75bcecd51d414194ca19381bee0b9f70a8007) )
@@ -1673,7 +1673,7 @@ ROM_START( aafbd2p )
 	ROM_LOAD( "24004-02.u67",  0x18000, 0x4000, CRC(cd7a3338) SHA1(c91d277578ad9d039f2febdd15d977d7259e5fc8) )
 	/* 89 = empty */
 ROM_END
-
+#endif
 
 ROM_START( offroad )
 	ROM_REGION( 0x40000, "master", 0 )
@@ -1714,7 +1714,7 @@ ROM_START( offroad )
 	/* 89 = empty */
 ROM_END
 
-
+#if 0
 ROM_START( offroadt )
 	ROM_REGION( 0x040000, "master", 0 )
 	ROM_LOAD( "ortpu58.bin",   0x00000, 0x10000, CRC(adbc6211) SHA1(cb3181a0dd64754d9a65a7a557e4a183b8d539a2) )
@@ -1755,8 +1755,8 @@ ROM_START( offroadt )
 	ROM_LOAD( "ortpu67b.bin",  0x18000, 0x4000, CRC(38c9bf29) SHA1(aa681f0a3eb5d31f2b01116939162d296e113428) )
 	/* 89 = empty */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( offrdtp2 )
 	ROM_REGION( 0x040000, "master", 0 )
 	ROM_LOAD( "ortp2u58.bin", 0x00000, 0x10000, CRC(8a785b66) SHA1(a9e369d446eec658294c81223399acc99e4198c2) )
@@ -1797,7 +1797,7 @@ ROM_START( offrdtp2 )
 	ROM_LOAD( "ortpu67b.bin",  0x18000, 0x4000, CRC(38c9bf29) SHA1(aa681f0a3eb5d31f2b01116939162d296e113428) )
 	/* 89 = empty */
 ROM_END
-
+#endif
 
 ROM_START( pigout )
 	ROM_REGION( 0x040000, "master", 0 )
@@ -1839,7 +1839,7 @@ ROM_START( pigout )
 	ROM_LOAD( "poutu89.bin",  0x1c000, 0x4000, CRC(6c874a05) SHA1(a931ba5ac41facfaf32c5e940eb011e780ab234a) )
 ROM_END
 
-
+#if 0
 ROM_START( pigouta )
 	ROM_REGION( 0x040000, "master", 0 )
 	ROM_LOAD( "03-29020.01", 0x00000, 0x10000, CRC(6c815982) SHA1(0720b22afd16e9bdc5d4a9e9a0071674ea46d038) )
@@ -1879,8 +1879,7 @@ ROM_START( pigouta )
 	ROM_LOAD( "poutu67.bin",  0x18000, 0x4000, CRC(af85ce79) SHA1(76e421772dfdf4d27e36aa51993a987883e015b0) )
 	ROM_LOAD( "poutu89.bin",  0x1c000, 0x4000, CRC(6c874a05) SHA1(a931ba5ac41facfaf32c5e940eb011e780ab234a) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -2004,7 +2003,7 @@ static DRIVER_INIT( powrplay )
 	init_master_ports(machine, 0x40, 0x80);
 }
 
-
+#if 0
 static DRIVER_INIT( wseries )
 {
 	/* initialize the default EEPROM state */
@@ -2024,7 +2023,7 @@ static DRIVER_INIT( wseries )
 	/* set up the master CPU I/O ports */
 	init_master_ports(machine, 0x40, 0x80);
 }
-
+#endif
 
 static DRIVER_INIT( alleymas )
 {
@@ -2053,7 +2052,7 @@ static DRIVER_INIT( alleymas )
 	alleymas_kludge_mem = memory_install_write8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_PROGRAM), 0xe0ca, 0xe0ca, 0, 0, alleymas_joystick_kludge);
 }
 
-
+#if 0
 static DRIVER_INIT( upyoural )
 {
 	/* initialize the default EEPROM state */
@@ -2077,7 +2076,7 @@ static DRIVER_INIT( upyoural )
 	/* set up the master CPU I/O ports */
 	init_master_ports(machine, 0x00, 0xc0);
 }
-
+#endif
 
 static DRIVER_INIT( dangerz )
 {
@@ -2108,7 +2107,7 @@ static DRIVER_INIT( dangerz )
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0xfc, 0xfc, 0, 0, dangerz_input_x_r);
 }
 
-
+#if 0
 static DRIVER_INIT( basebal2 )
 {
 	/* initialize the default EEPROM state */
@@ -2128,8 +2127,8 @@ static DRIVER_INIT( basebal2 )
 	/* set up the master CPU I/O ports */
 	init_master_ports(machine, 0x00, 0xc0);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( dblplay )
 {
 	/* initialize the default EEPROM state */
@@ -2150,8 +2149,8 @@ static DRIVER_INIT( dblplay )
 	/* set up the master CPU I/O ports */
 	init_master_ports(machine, 0x80, 0x40);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( strkzone )
 {
 	/* initialize the default EEPROM state */
@@ -2172,7 +2171,7 @@ static DRIVER_INIT( strkzone )
 	/* set up the master CPU I/O ports */
 	init_master_ports(machine, 0x00, 0x40);
 }
-
+#endif
 
 static DRIVER_INIT( redlin2p )
 {
@@ -2202,7 +2201,7 @@ static DRIVER_INIT( redlin2p )
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0xfb, 0xfb, 0, 0, redline_wheel_1_r);
 }
 
-
+#if 0
 static DRIVER_INIT( quarterb )
 {
 	/* initialize the default EEPROM state */
@@ -2226,7 +2225,7 @@ static DRIVER_INIT( quarterb )
 	/* set up the master CPU I/O ports */
 	init_master_ports(machine, 0x40, 0x80);
 }
-
+#endif
 
 static DRIVER_INIT( viper )
 {
@@ -2259,7 +2258,7 @@ static DRIVER_INIT( viper )
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0xbc, 0xbc, 0, 0, dangerz_input_x_r);
 }
 
-
+#if 0
 static DRIVER_INIT( teamqb )
 {
 	/* initialize the default EEPROM state */
@@ -2288,8 +2287,8 @@ static DRIVER_INIT( teamqb )
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7c, 0x7c, 0, 0, "IN4");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7f, 0x7f, 0, 0, "IN5");
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( aafb )
 {
 	/* initialize the default EEPROM state */
@@ -2318,8 +2317,8 @@ static DRIVER_INIT( aafb )
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7c, 0x7c, 0, 0, "IN4");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7f, 0x7f, 0, 0, "IN5");
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( aafbb )
 {
 	/* initialize the default EEPROM state */
@@ -2348,8 +2347,8 @@ static DRIVER_INIT( aafbb )
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7c, 0x7c, 0, 0, "IN4");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7f, 0x7f, 0, 0, "IN5");
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( aafbd2p )
 {
 	/* initialize the default EEPROM state */
@@ -2378,7 +2377,7 @@ static DRIVER_INIT( aafbd2p )
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7c, 0x7c, 0, 0, "IN4");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x7f, 0x7f, 0, 0, "IN5");
 }
-
+#endif
 
 static DRIVER_INIT( offroad )
 {
@@ -2416,7 +2415,7 @@ static DRIVER_INIT( offroad )
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0xfb, 0xfb, 0, 0, offroad_wheel_2_r);
 }
 
-
+#if 0
 static DRIVER_INIT( offroadt )
 {
 	/* initialize the default EEPROM state */
@@ -2451,7 +2450,7 @@ static DRIVER_INIT( offroadt )
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0xf9, 0xf9, 0, 0, offroad_wheel_1_r);
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0xfb, 0xfb, 0, 0, offroad_wheel_2_r);
 }
-
+#endif
 
 static DRIVER_INIT( pigout )
 {
@@ -2496,35 +2495,35 @@ static DRIVER_INIT( pigout )
 GAME( 1985, cerberus, 0,       leland,   cerberus, cerberus, ROT0,   "Cinematronics", "Cerberus", 0 )
 GAME( 1985, mayhem,   0,       leland,   mayhem,   mayhem,   ROT0,   "Cinematronics", "Mayhem 2002", 0 )
 GAME( 1985, powrplay, 0,       leland,   mayhem,   powrplay, ROT0,   "Cinematronics", "Power Play", 0 )
-GAME( 1985, wseries,  0,       leland,   wseries,  wseries,  ROT0,   "Cinematronics", "World Series: The Season", 0 )
+//GAME( 1985, wseries,  0,       leland,   wseries,  wseries,  ROT0,   "Cinematronics", "World Series: The Season", 0 )
 GAME( 1986, alleymas, 0,       leland,   alleymas, alleymas, ROT270, "Cinematronics", "Alley Master", 0 )
-GAME( 1987, upyoural, 0,       leland,   upyoural, upyoural, ROT270, "Cinematronics", "Up Your Alley", 0 )
+//GAME( 1987, upyoural, 0,       leland,   upyoural, upyoural, ROT270, "Cinematronics", "Up Your Alley", 0 )
 
 /* odd master banks, small slave banks */
 GAME( 1986, dangerz,  0,       leland,   dangerz,  dangerz,  ROT0,   "Cinematronics", "Danger Zone", 0 )
 
 /* small master banks + extra top board, small slave banks */
-GAME( 1987, basebal2, 0,       leland,   basebal2, basebal2, ROT0,   "Cinematronics", "Baseball: The Season II", 0 )
-GAME( 1987, dblplay,  0,       leland,   basebal2, dblplay,  ROT0,   "Leland Corp. / Tradewest", "Super Baseball Double Play Home Run Derby", 0 )
-GAME( 1988, strkzone, 0,       leland,   basebal2, strkzone, ROT0,   "Leland Corp.", "Strike Zone Baseball", 0 )
+//GAME( 1987, basebal2, 0,       leland,   basebal2, basebal2, ROT0,   "Cinematronics", "Baseball: The Season II", 0 )
+//GAME( 1987, dblplay,  0,       leland,   basebal2, dblplay,  ROT0,   "Leland Corp. / Tradewest", "Super Baseball Double Play Home Run Derby", 0 )
+//GAME( 1988, strkzone, 0,       leland,   basebal2, strkzone, ROT0,   "Leland Corp.", "Strike Zone Baseball", 0 )
 
 /* large master banks, small slave banks, 80186 sound */
 GAME( 1987, redlin2p, 0,       redline,  redline,  redlin2p, ROT270, "Cinematronics (Tradewest license)", "Redline Racer (2 players)", 0 )
-GAME( 1987, quarterb, 0,       quarterb, quarterb, quarterb, ROT270, "Leland Corp.", "Quarterback (set 1)", 0 )
-GAME( 1987, quarterba,quarterb,quarterb, quarterb, quarterb, ROT270, "Leland Corp.", "Quarterback (set 2)", 0 )
+//GAME( 1987, quarterb, 0,       quarterb, quarterb, quarterb, ROT270, "Leland Corp.", "Quarterback (set 1)", 0 )
+//GAME( 1987, quarterba,quarterb,quarterb, quarterb, quarterb, ROT270, "Leland Corp.", "Quarterback (set 2)", 0 )
 
 /* large master banks, large slave banks, 80186 sound */
 GAME( 1988, viper,    0,       lelandi,  dangerz,  viper,    ROT0,   "Leland Corp.", "Viper", 0 )
-GAME( 1988, teamqb,   0,       lelandi,  teamqb,   teamqb,   ROT270, "Leland Corp.", "John Elway's Team Quarterback (set 1)", 0 )
-GAME( 1988, teamqb2,  teamqb,  lelandi,  teamqb,   teamqb,   ROT270, "Leland Corp.", "John Elway's Team Quarterback (set 2)", 0 )
-GAME( 1989, aafb,     0,       lelandi,  teamqb,   aafb,     ROT270, "Leland Corp.", "All American Football (rev E)", 0 )
-GAME( 1989, aafbd2p,  aafb,    lelandi,  aafb2p,   aafbd2p,  ROT270, "Leland Corp.", "All American Football (rev D, 2 Players)", 0 )
-GAME( 1989, aafbc,    aafb,    lelandi,  teamqb,   aafbb,    ROT270, "Leland Corp.", "All American Football (rev C)", 0 )
-GAME( 1989, aafbb,    aafb,    lelandi,  teamqb,   aafbb,    ROT270, "Leland Corp.", "All American Football (rev B)", 0 )
+//GAME( 1988, teamqb,   0,       lelandi,  teamqb,   teamqb,   ROT270, "Leland Corp.", "John Elway's Team Quarterback (set 1)", 0 )
+//GAME( 1988, teamqb2,  teamqb,  lelandi,  teamqb,   teamqb,   ROT270, "Leland Corp.", "John Elway's Team Quarterback (set 2)", 0 )
+//GAME( 1989, aafb,     0,       lelandi,  teamqb,   aafb,     ROT270, "Leland Corp.", "All American Football (rev E)", 0 )
+//GAME( 1989, aafbd2p,  aafb,    lelandi,  aafb2p,   aafbd2p,  ROT270, "Leland Corp.", "All American Football (rev D, 2 Players)", 0 )
+//GAME( 1989, aafbc,    aafb,    lelandi,  teamqb,   aafbb,    ROT270, "Leland Corp.", "All American Football (rev C)", 0 )
+//GAME( 1989, aafbb,    aafb,    lelandi,  teamqb,   aafbb,    ROT270, "Leland Corp.", "All American Football (rev B)", 0 )
 
 /* huge master banks, large slave banks, 80186 sound */
 GAME( 1989, offroad,  0,       lelandi,  offroad,  offroad,  ROT0,   "Leland Corp.", "Ironman Ivan Stewart's Super Off-Road", 0 )
-GAME( 1989, offroadt, 0,       lelandi,  offroad,  offroadt, ROT0,   "Leland Corp.", "Ironman Ivan Stewart's Super Off-Road Track-Pak", 0 )
-GAME( 1989, offrdtp2, offroadt,lelandi,  offrdtp2, offroadt, ROT0,   "Leland Corp.", "Ironman Ivan Stewart's Super Off-Road Track-Pak (2 Players)", 0 )
+//GAME( 1989, offroadt, 0,       lelandi,  offroad,  offroadt, ROT0,   "Leland Corp.", "Ironman Ivan Stewart's Super Off-Road Track-Pak", 0 )
+//GAME( 1989, offrdtp2, offroadt,lelandi,  offrdtp2, offroadt, ROT0,   "Leland Corp.", "Ironman Ivan Stewart's Super Off-Road Track-Pak (2 Players)", 0 )
 GAME( 1990, pigout,   0,       lelandi,  pigout,   pigout,   ROT0,   "Leland Corp.", "Pig Out: Dine Like a Swine! (set 1)", 0 )
-GAME( 1990, pigouta,  pigout,  lelandi,  pigout,   pigout,   ROT0,   "Leland Corp.", "Pig Out: Dine Like a Swine! (set 2)", 0 )
+//GAME( 1990, pigouta,  pigout,  lelandi,  pigout,   pigout,   ROT0,   "Leland Corp.", "Pig Out: Dine Like a Swine! (set 2)", 0 )

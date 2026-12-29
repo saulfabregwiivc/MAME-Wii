@@ -183,7 +183,7 @@ static INPUT_PORTS_START( jailbrek )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_START("DSW2")		/* $3100 */
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )       PORT_DIPLOCATION( "SW2:1,2" )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )       PORT_DIPLOCATION( "SW2:1,2" )
 	PORT_DIPSETTING(    0x03, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
@@ -317,6 +317,7 @@ ROM_START( jailbrek )
     ROM_LOAD( "507l01.8c",  0x0000, 0x4000, CRC(0c8a3605) SHA1(d886b66d3861c3a90a1825ccf5bf0011831ca366) )
 ROM_END
 
+#if 0
 ROM_START( manhatan )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "507n03.11d", 0x8000, 0x4000, CRC(e5039f7e) SHA1(0f12484ed40444d978e0405c27bdd027ae2e2a0b) )
@@ -341,7 +342,7 @@ ROM_START( manhatan )
     ROM_REGION( 0x4000, "vlm", 0 ) /* speech rom */
     ROM_LOAD( "507p01.8c",  0x0000, 0x4000, CRC(973fa351) SHA1(ac360d05ed4d03334e00c80e70d5ae939d93af5f) )
 ROM_END
-
+#endif
 /*
     Jail Break Bootleg Chip Locations Map (Not to scale)
 
@@ -377,7 +378,7 @@ ROM_END
          1  2  3  4  5  6  7  8  9  1  1  1  1  1
                                     0  1  2  3  4
 */
-
+#if 0
 ROM_START( jailbrekb )
     ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1.k6",    0x8000, 0x8000, CRC(df0e8fc7) SHA1(62e59dbb3941ed8af365e96906315318d9aee060) )
@@ -404,6 +405,7 @@ ROM_START( jailbrekb )
 	ROM_LOAD( "g9.bin",  0x0000, 0x0001, NO_DUMP ) /* PAL16R6 */
 	ROM_LOAD( "k8.bin",  0x0000, 0x0001, NO_DUMP ) /* PAL16L8 */
 ROM_END
+#endif
 
 static DRIVER_INIT( jailbrek )
 {
@@ -431,5 +433,5 @@ static DRIVER_INIT( jailbrek )
 }
 
 GAME( 1986, jailbrek, 0,        jailbrek, jailbrek, jailbrek, ROT0, "Konami", "Jail Break", GAME_SUPPORTS_SAVE )
-GAME( 1986, jailbrekb,jailbrek, jailbrek, jailbrek, jailbrek, ROT0, "Konami", "Jail Break (Bootleg)", GAME_SUPPORTS_SAVE )
-GAME( 1986, manhatan, jailbrek, jailbrek, jailbrek, jailbrek, ROT0, "Konami", "Manhattan 24 Bunsyo (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, jailbrekb,jailbrek, jailbrek, jailbrek, jailbrek, ROT0, "Konami", "Jail Break (Bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, manhatan, jailbrek, jailbrek, jailbrek, jailbrek, ROT0, "Konami", "Manhattan 24 Bunsyo (Japan)", GAME_SUPPORTS_SAVE )

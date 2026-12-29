@@ -127,7 +127,7 @@ static INPUT_PORTS_START( scotrsht )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_START("DSW2")		/* $3100 -> $196f */
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "4" )

@@ -741,7 +741,6 @@ MACHINE_DRIVER_END
 static void dcs_boot(void)
 {
 	UINT8 buffer[0x1000];
-	UINT32 max_banks;
 	UINT16 *base;
 	int i;
 
@@ -751,7 +750,6 @@ static void dcs_boot(void)
 		case 1:
 
 			/* determine the base */
-			max_banks = dcs.bootrom_words / 0x1000;
 			base = dcs.bootrom + ((dcs.sounddata_bank * 0x1000) % dcs.bootrom_words);
 
 			/* convert from 16-bit data to 8-bit data and boot */

@@ -46,13 +46,17 @@
 int cli_execute(int argc, char **argv, const options_entry *osd_options);
 
 /* informational functions */
+#ifndef __WII__
 int cli_info_listxml(core_options *options, const char *gamename);
+#endif
 int cli_info_listfull(core_options *options, const char *gamename);
+#ifndef __WII__
 int cli_info_listsource(core_options *options, const char *gamename);
 int cli_info_listclones(core_options *options, const char *gamename);
 int cli_info_listbrothers(core_options *options, const char *gamename);
 int cli_info_listcrc(core_options *options, const char *gamename);
 int cli_info_listroms(core_options *options, const char *gamename);
 int cli_info_listsamples(core_options *options, const char *gamename);
+#endif
 
 #endif	/* __CLIFRONT_H__ */

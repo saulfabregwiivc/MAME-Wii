@@ -707,12 +707,10 @@ INLINE void write_qword_generic(const address_space *space, offs_t byteaddress, 
 
 void memory_init(running_machine *machine)
 {
-	memory_private *memdata;
-
 	add_exit_callback(machine, memory_exit);
 
 	/* allocate our private data */
-	memdata = machine->memory_data = auto_alloc_clear(machine, memory_private);
+	machine->memory_data = auto_alloc_clear(machine, memory_private);
 
 	/* build up the list of address spaces */
 	memory_init_spaces(machine);
@@ -1020,9 +1018,11 @@ void memory_configure_bank(running_machine *machine, int banknum, int startentry
 		fatalerror("memory_configure_bank called with dynamic bank %d", banknum);
 	if (startentry < 0 || startentry + numentries > MAX_BANK_ENTRIES)
 		fatalerror("memory_configure_bank called with out-of-range entries %d-%d", startentry, startentry + numentries - 1);
-	if (!base)
+/*	This test is useless because argument is marked with the nonnull function attribute
+	in memory.h
+	if (base == NULL)
 		fatalerror("memory_configure_bank called NULL base");
-
+*/
 	/* fill in the requested bank entries */
 	for (entrynum = startentry; entrynum < startentry + numentries; entrynum++)
 		bank->entry[entrynum] = (UINT8 *)base + (entrynum - startentry) * stride;
@@ -1051,9 +1051,11 @@ void memory_configure_bank_decrypted(running_machine *machine, int banknum, int 
 		fatalerror("memory_configure_bank called with dynamic bank %d", banknum);
 	if (startentry < 0 || startentry + numentries > MAX_BANK_ENTRIES)
 		fatalerror("memory_configure_bank called with out-of-range entries %d-%d", startentry, startentry + numentries - 1);
-	if (!base)
+/*	This test is useless because argument is marked with the nonnull function attribute
+	in memory.h
+	if (base == NULL)
 		fatalerror("memory_configure_bank_decrypted called NULL base");
-
+*/
 	/* fill in the requested bank entries */
 	for (entrynum = startentry; entrynum < startentry + numentries; entrynum++)
 		bank->entryd[entrynum] = (UINT8 *)base + (entrynum - startentry) * stride;
@@ -1130,8 +1132,11 @@ void memory_set_bankptr(running_machine *machine, int banknum, void *base)
 		fatalerror("memory_set_bankptr called with invalid bank %d", banknum);
 	if (bank->dynamic)
 		fatalerror("memory_set_bankptr called with dynamic bank %d", banknum);
+/*	This test is useless because argument is marked with the nonnull function attribute
+	in memory.h
 	if (base == NULL)
-		fatalerror("memory_set_bankptr called NULL base");
+		fatalerror("memory_set_bankptr called NULL base"); 
+*/
 	if (ALLOW_ONLY_AUTO_MALLOC_BANKS)
 		validate_auto_malloc_memory(base, bank->byteend - bank->bytestart + 1);
 

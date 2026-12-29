@@ -43,6 +43,7 @@ static WRITE8_HANDLER( coin_w )
 	coin_counter_w(offset,data & 1);
 }
 
+#if 0
 static WRITE8_HANDLER( questions_bank_w )
 {
 	if (!(data & 0x01))
@@ -62,17 +63,20 @@ static WRITE8_HANDLER( questions_bank_w )
 	else if (!(data & 0x80))
 		memory_set_bank(space->machine, 1, 7);
 }
+#endif
 
-static WRITE8_HANDLER( hyprolyb_adpcm_w )
+WRITE8_HANDLER( hyprolyb_adpcm_w )
 {
 	soundlatch2_w(space, offset, data);
 	hyprolyb_adpcm_ready = 0x80;
 }
 
+#if 0
 static READ8_HANDLER( hyprolyb_adpcm_busy_r )
 {
 	return hyprolyb_adpcm_busy ? 0x10 : 0x00;
 }
+#endif
 
 static WRITE8_DEVICE_HANDLER( hyprolyb_msm_data_w )
 {
@@ -163,6 +167,7 @@ static ADDRESS_MAP_START( reaktor_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x03, 0x03) AM_WRITENOP
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( mastkin_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1000, 0x1000) AM_WRITE(watchdog_reset_w)
 	AM_RANGE(0x10b0, 0x10b0) AM_WRITE(trackfld_flipscreen_w)
@@ -187,7 +192,8 @@ static ADDRESS_MAP_START( mastkin_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x3800, 0x3fff) AM_RAM_WRITE(trackfld_colorram_w) AM_BASE(&colorram)
 	AM_RANGE(0x6000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( wizzquiz_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x007f) AM_RAM
 	AM_RANGE(0x1000, 0x1000) AM_READWRITE(watchdog_reset_r, watchdog_reset_w)
@@ -215,6 +221,7 @@ static ADDRESS_MAP_START( wizzquiz_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6000, 0xdfff) AM_READ(SMH_BANK(1))
 	AM_RANGE(0xe000, 0xffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -230,6 +237,7 @@ static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe004, 0xe004) AM_MIRROR(0x1ff8) AM_DEVWRITE("vlm", vlm5030_data_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( hyprolyb_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x43ff) AM_MIRROR(0x1c00) AM_RAM
@@ -243,8 +251,9 @@ static ADDRESS_MAP_START( hyprolyb_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe003, 0xe003) AM_MIRROR(0x1ff8) AM_WRITENOP
 	AM_RANGE(0xe004, 0xe004) AM_MIRROR(0x1ff8) AM_WRITE(hyprolyb_adpcm_w)
 ADDRESS_MAP_END
+#endif
 
-static ADDRESS_MAP_START( hyprolyb_adpcm_map, ADDRESS_SPACE_PROGRAM, 8 )
+ADDRESS_MAP_START( hyprolyb_adpcm_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x007f) AM_RAM
 	AM_RANGE(0x1000, 0x1000) AM_READ(hyprolyb_adpcm_data_r)
 	AM_RANGE(0x1001, 0x1001) AM_READ(hyprolyb_adpcm_ready_r)
@@ -337,7 +346,7 @@ static INPUT_PORTS_START( trackfld )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPNAME( 0x02, 0x00, "After Last Event" )
@@ -362,6 +371,7 @@ static INPUT_PORTS_START( trackfld )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( atlantol )
 	PORT_INCLUDE( trackfld )
 
@@ -393,7 +403,8 @@ static INPUT_PORTS_START( atlantol )
 	PORT_DIPSETTING(    0x00, DEF_STR( English ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Italian ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( mastkin )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -427,7 +438,7 @@ static INPUT_PORTS_START( mastkin )
 	PORT_DIPSETTING(    0x04, DEF_STR( Normal ) )			//   0x07
 	PORT_DIPSETTING(    0x08, DEF_STR( Hard ) )				//   0x0b
 	PORT_DIPSETTING(    0x00, DEF_STR( Very_Hard ) )			//   0x0f
-	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x20, 0x00, "Internal speed" )		// Check code at 0x8576
@@ -472,7 +483,8 @@ static INPUT_PORTS_START( mastkin )
 //  PORT_DIPSETTING(    0xe0, DEF_STR( 1C_1C ) )
 //  PORT_DIPSETTING(    0xf0, DEF_STR( 1C_1C ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( wizzquiz )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -544,12 +556,12 @@ static INPUT_PORTS_START( wizzquiz )
 	/* No Coin X = coin slot X open (coins produce sound), but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x00, "6" )
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:3")
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(    0x00, "8,000 Points" )
 	PORT_DIPSETTING(    0x04, "10,000 Points" )
 	PORT_DIPUNUSED_DIPLOC( 0x0008, 0x0008, "SW2:4" ) /* Listed as "not used" */
@@ -562,6 +574,7 @@ static INPUT_PORTS_START( wizzquiz )
 	PORT_DIPSETTING(    0x80, "99 Credits" )
 	PORT_DIPSETTING(    0x00, "9 Credits" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( reaktor )
 	PORT_START("SYSTEM")
@@ -611,7 +624,7 @@ static INPUT_PORTS_START( reaktor )
     PORT_DIPNAME( 0x10,   0x10, "Coinage Type" )
     PORT_DIPSETTING(      0x10, "English (10p / 20p)" )
     PORT_DIPSETTING(      0x00, "American (25c / 50c)" )
-    PORT_DIPNAME( 0x60,   0x20, DEF_STR( Lives ) )
+    PORT_DIPNAME( 0x60,   0x00, DEF_STR( Lives ) )
     PORT_DIPSETTING(      0x60, "2" )
     PORT_DIPSETTING(      0x40, "3" )
     PORT_DIPSETTING(      0x20, "4" )
@@ -682,7 +695,7 @@ static void adpcm_vck_callback(const device_config *device)
 	hyprolyb_vck_ready = 0x80;
 }
 
-static const msm5205_interface msm5205_config =
+const msm5205_interface hyprolyb_msm5205_config =
 {
 	adpcm_vck_callback,	/* VCK function */
 	MSM5205_S96_4B		/* 4 kHz */
@@ -732,6 +745,7 @@ MACHINE_DRIVER_END
 
 /* same as the original, but uses ADPCM instead of VLM5030 */
 /* also different memory handlers do handle that */
+#if 0
 static MACHINE_DRIVER_START( hyprolyb )
 	MDRV_IMPORT_FROM(trackfld)
 
@@ -745,11 +759,11 @@ static MACHINE_DRIVER_START( hyprolyb )
 	MDRV_DEVICE_REMOVE("vlm")
 
 	MDRV_SOUND_ADD("msm", MSM5205, 384000)
-	MDRV_SOUND_CONFIG(msm5205_config)
+	MDRV_SOUND_CONFIG(hyprolyb_msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mastkin )
 
 	/* basic machine hardware */
@@ -757,7 +771,8 @@ static MACHINE_DRIVER_START( mastkin )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(mastkin_map)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( wizzquiz )
 
 	/* basic machine hardware */
@@ -767,6 +782,7 @@ static MACHINE_DRIVER_START( wizzquiz )
 	MDRV_CPU_PROGRAM_MAP(wizzquiz_map)
 	MDRV_CPU_VBLANK_INT("screen", nmi_line_pulse)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( reaktor )
 
@@ -816,6 +832,7 @@ ROM_START( trackfld )
 	ROM_LOAD( "c9_d15.bin",   0x0000, 0x2000, CRC(f546a56b) SHA1(caee3d8546eb7a75ce2a578c6a1a630246aec6b8) )
 ROM_END
 
+#if 0
 ROM_START( trackfldc )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "f01.1a",       0x6000, 0x2000, CRC(4e32b360) SHA1(cafd4b9ef5548d31d894610dfd2288425d29ed58) )
@@ -846,7 +863,8 @@ ROM_START( trackfldc )
 	ROM_REGION( 0x10000, "vlm", 0 )	/* 64k for speech rom */
 	ROM_LOAD( "c9_d15.bin",   0x0000, 0x2000, CRC(f546a56b) SHA1(caee3d8546eb7a75ce2a578c6a1a630246aec6b8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hyprolym ) /* GX361 */
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "361-d01.a01", 0x6000, 0x2000, CRC(82257fb7) SHA1(4a5038292e582d5c3b5f2d82b01c57ccb24f3095) )
@@ -877,7 +895,8 @@ ROM_START( hyprolym ) /* GX361 */
 	ROM_REGION( 0x10000, "vlm", 0 )	/* 64k for speech rom */
 	ROM_LOAD( "c9_d15.bin",   0x0000, 0x2000, CRC(f546a56b) SHA1(caee3d8546eb7a75ce2a578c6a1a630246aec6b8) ) /* 361-d15.c09 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( hyprolymb )
     /* These ROM's are located on the CPU/Video Board */
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code + 64k for decrypted opcodes */
@@ -922,7 +941,8 @@ ROM_START( hyprolymb )
     ROM_LOAD( "pal16l8.bin", 0x0000, 0x0001, NO_DUMP ) /* Located at 4E. */
     ROM_LOAD( "pal16l8.bin", 0x0000, 0x0001, NO_DUMP ) /* Located at 6E. */
 ROM_END
-
+#endif
+#if 0
 ROM_START( atlantol )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "atl37", 0x00000, 0x10000, CRC(aca8da51) SHA1(50e96fd8496ed32e11eb43bcbfd468ce566caa47) )
@@ -948,7 +968,8 @@ ROM_START( atlantol )
 	ROM_LOAD( "361b17.b16",   0x0020, 0x0100, CRC(d2ba4d32) SHA1(894b5cedf01ba9225a0d6215291857e455b84903) ) /* sprite lookup table */
 	ROM_LOAD( "361b18.e15",   0x0120, 0x0100, CRC(053e5861) SHA1(6740a62cf7b6938a4f936a2fed429704612060a5) ) /* char lookup table */
 ROM_END
-
+#endif
+#if 0
 ROM_START( mastkin )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mk3",          0x8000, 0x2000, CRC(9f80d6ae) SHA1(724321d8c3e32d679f8170dfef6555d0179f9d20) )
@@ -977,7 +998,8 @@ ROM_START( mastkin )
 	ROM_REGION( 0x10000, "vlm", 0 )	/* 64k for speech rom */
 	ROM_LOAD( "mk2",          0x0000, 0x2000, CRC(f546a56b) SHA1(caee3d8546eb7a75ce2a578c6a1a630246aec6b8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wizzquiz )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pros.rom",     0xe000, 0x2000, CRC(4c858841) SHA1(78858bd4021d19415cd5f0db21b508880b298c1d) )
@@ -1020,7 +1042,8 @@ ROM_START( wizzquiz )
 	ROM_REGION( 0x10000, "vlm", ROMREGION_ERASE00 )	/* 64k for speech rom */
 	/* not used */
 ROM_END
-
+#endif
+#if 0
 ROM_START( wizzquiza )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ic9_a1.bin",   0xe000, 0x2000, CRC(608e1ff3) SHA1(f3350a3367df59ec1780bb22c7a6a227e7b10d5e) )
@@ -1063,6 +1086,7 @@ ROM_START( wizzquiza )
 	ROM_REGION( 0x10000, "vlm", ROMREGION_ERASE00 )	/* 64k for speech rom */
 	/* not used */
 ROM_END
+#endif
 
 ROM_START( reaktor )
 	ROM_REGION( 0x10000, "maincpu", 0 )     /* 64k for code + 64k for decrypted opcodes */
@@ -1109,6 +1133,7 @@ static DRIVER_INIT( trackfld )
 	konami1_decode(machine, "maincpu");
 }
 
+#if 0
 static DRIVER_INIT( atlantol )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1138,7 +1163,8 @@ static DRIVER_INIT( atlantol )
 	memory_set_bankptr(machine, 12, &rom[0x2000]);
 	memory_set_bankptr(machine, 13, &rom[0x4000]);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( mastkin )
 {
 	UINT8 *prom = memory_region(machine, "proms");
@@ -1159,7 +1185,8 @@ static DRIVER_INIT( mastkin )
 			prom[i + 0x20] = (i + i / 16) & 0x0f;
 	}
 }
-
+#endif
+#if 0
 static DRIVER_INIT( wizzquiz )
 {
 	UINT8 *ROM = memory_region(machine, "maincpu") + 0xe000;
@@ -1177,14 +1204,14 @@ static DRIVER_INIT( wizzquiz )
 
 	memory_configure_bank(machine, 1, 0, 8, ROM, 0x8000);
 }
-
+#endif
 
 GAME( 1983, trackfld, 0,        trackfld, trackfld, trackfld, ROT0,  "Konami", "Track & Field", 0 )
-GAME( 1983, trackfldc,trackfld, trackfld, trackfld, trackfld, ROT0,  "Konami (Centuri license)", "Track & Field (Centuri)", 0 )
-GAME( 1983, hyprolym, trackfld, trackfld, trackfld, trackfld, ROT0,  "Konami", "Hyper Olympic", 0 )
-GAME( 1983, hyprolymb,trackfld, hyprolyb, trackfld, trackfld, ROT0,  "bootleg", "Hyper Olympic (bootleg)", GAME_IMPERFECT_SOUND )
-GAME( 1996, atlantol, trackfld, hyprolyb, atlantol,	atlantol, ROT0,  "bootleg", "Atlant Olimpic", 0 )
-GAME( 1988, mastkin,  0,        mastkin,  mastkin,  mastkin,  ROT0,  "Du Tech", "The Masters of Kin", GAME_WRONG_COLORS )
-GAME( 1985, wizzquiz, 0,        wizzquiz, wizzquiz, wizzquiz, ROT0,  "Konami", "Wizz Quiz (Konami version)", 0 )
-GAME( 1985, wizzquiza,wizzquiz, wizzquiz, wizzquiz, wizzquiz, ROT0,  "Zilec - Zenitone", "Wizz Quiz (version 4)", 0 )
+//GAME( 1983, trackfldc,trackfld, trackfld, trackfld, trackfld, ROT0,  "Konami (Centuri license)", "Track & Field (Centuri)", 0 )
+//GAME( 1983, hyprolym, trackfld, trackfld, trackfld, trackfld, ROT0,  "Konami", "Hyper Olympic", 0 )
+//GAME( 1983, hyprolymb,trackfld, hyprolyb, trackfld, trackfld, ROT0,  "bootleg", "Hyper Olympic (bootleg)", GAME_IMPERFECT_SOUND )
+//GAME( 1996, atlantol, trackfld, hyprolyb, atlantol,	atlantol, ROT0,  "bootleg", "Atlant Olimpic", 0 )
+//GAME( 1988, mastkin,  0,        mastkin,  mastkin,  mastkin,  ROT0,  "Du Tech", "The Masters of Kin", GAME_WRONG_COLORS )
+//GAME( 1985, wizzquiz, 0,        wizzquiz, wizzquiz, wizzquiz, ROT0,  "Konami", "Wizz Quiz (Konami version)", 0 )
+//GAME( 1985, wizzquiza,wizzquiz, wizzquiz, wizzquiz, wizzquiz, ROT0,  "Zilec - Zenitone", "Wizz Quiz (version 4)", 0 )
 GAME( 1987, reaktor,  0,        reaktor,  reaktor,  0,        ROT90, "Zilec", "Reaktor (Track & Field conversion)", 0 )

@@ -774,6 +774,7 @@ MACHINE_DRIVER_END
 /*
     Top blade screen is 32 pixels wider
 */
+#if 0
 static MACHINE_DRIVER_START( topbladv )
 	MDRV_IMPORT_FROM(crystal)
 
@@ -782,6 +783,7 @@ static MACHINE_DRIVER_START( topbladv )
 	MDRV_SCREEN_VISIBLE_AREA(0, 319+32, 0, 239)
 
 MACHINE_DRIVER_END
+#endif
 
 ROM_START( crysbios )
 	ROM_REGION( 0x20000, "maincpu", 0 ) // bios
@@ -816,6 +818,7 @@ ROM_START( evosocc )
 	ROM_REGION( 0x10000, "user2",	ROMREGION_ERASEFF )	//Unmapped flash
 ROM_END
 
+#if 0
 ROM_START( topbladv )
 	ROM_REGION( 0x20000, "maincpu", 0 ) // bios
 	ROM_LOAD("mx27l1000.u14",  0x000000, 0x020000, CRC(BEFF39A9) SHA1(b6f6dda58d9c82273f9422c1bd623411e58982cb))
@@ -825,8 +828,8 @@ ROM_START( topbladv )
 
 	ROM_REGION( 0x10000, "user2",	ROMREGION_ERASEFF )	//Unmapped flash
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( officeye )
 	ROM_REGION( 0x20000, "maincpu", 0 ) // bios (not the standard one)
 	ROM_LOAD("bios.u14",  0x000000, 0x020000, CRC(ffc57e90) SHA1(6b6a17fd4798dea9c7b880f3063be8494e7db302) )
@@ -837,7 +840,7 @@ ROM_START( officeye )
 
 	ROM_REGION( 0x10000, "user2",	ROMREGION_ERASEFF )	//Unmapped flash
 ROM_END
-
+#endif
 
 static DRIVER_INIT(crysking)
 {
@@ -876,6 +879,7 @@ static DRIVER_INIT(evosocc)
 	Rom[WORD_XOR_LE(0x974ED2/2)]=0x9001;	//PUSH R0
 }
 
+#if 0
 static DRIVER_INIT(topbladv)
 {
 	UINT16 *Rom=(UINT16*) memory_region(machine, "user1");
@@ -893,7 +897,8 @@ static DRIVER_INIT(topbladv)
 	Rom[WORD_XOR_LE(0xDAD0/2)]=0x9001;	//PUSH R0
 
 }
-
+#endif
+#if 0
 static DRIVER_INIT(officeye)
 {
 	UINT16 *Rom=(UINT16*) memory_region(machine, "user1");
@@ -912,11 +917,12 @@ static DRIVER_INIT(officeye)
     Rom[WORD_XOR_LE(0x18882/2)]=0x9200; //PUSH SR
  */
 }
+#endif
 
 
 
 GAME( 2001, crysbios,        0, crystal, crystal,        0, ROT0, "Brezzasoft", "Crystal System BIOS", GAME_IS_BIOS_ROOT )
 GAME( 2001, crysking, crysbios, crystal, crystal, crysking, ROT0, "Brezzasoft", "The Crystal of Kings", 0 )
 GAME( 2001, evosocc,  crysbios, crystal, crystal,  evosocc, ROT0, "Evoga", "Evolution Soccer", 0 )
-GAME( 2003, topbladv, crysbios, topbladv,crystal, topbladv, ROT0, "SonoKong / Expotato", "Top Blade V", GAME_NOT_WORKING ) // protection
-GAME( 2001, officeye,        0, crystal, crystal, officeye, ROT0, "Danbi", "Office Yeo In Cheon Ha (version 1.2)", GAME_NOT_WORKING ) // protection
+//GAME( 2003, topbladv, crysbios, topbladv,crystal, topbladv, ROT0, "SonoKong / Expotato", "Top Blade V", GAME_NOT_WORKING ) // protection
+//GAME( 2001, officeye,        0, crystal, crystal, officeye, ROT0, "Danbi", "Office Yeo In Cheon Ha (version 1.2)", GAME_NOT_WORKING ) // protection

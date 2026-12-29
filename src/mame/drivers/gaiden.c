@@ -175,15 +175,15 @@ static WRITE16_HANDLER( drgnbowl_sound_command_w )
 	}
 }
 
-
-
 /* Wild Fang / Tecmo Knight has a simple protection. It writes codes to 0x07a804, */
 /* and reads the answer from 0x07a007. The returned values contain the address of */
 /* a function to jump to. */
 
+#if 0
 static int prot;
 static int jumpcode;
-
+#endif
+#if 0
 static WRITE16_HANDLER( wildfang_protection_w )
 {
 	if (ACCESSING_BITS_8_15)
@@ -232,14 +232,14 @@ static WRITE16_HANDLER( wildfang_protection_w )
 		}
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( wildfang_protection_r )
 {
 //  logerror("PC %06x: read prot %02x\n",cpu_get_pc(space->cpu),prot);
 	return prot;
 }
-
-
+#endif
 
 /*
 
@@ -298,6 +298,7 @@ static const int jumppoints_00[0x100] =
 };
 
 /* these are used the rest of the time */
+#if 0
 static const int jumppoints_other[0x100] =
 {
 	0x5457,0x494e,0x5f4b,0x4149,0x5345,0x525f,0x4d49,0x5941,
@@ -309,6 +310,7 @@ static const int jumppoints_other[0x100] =
 	    -1,    -2,    -1,    -1,    -1,    -1,    -1,    -1,
 	    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1
 };
+#endif
 
 static const int *raiga_jumppoints;
 
@@ -317,6 +319,7 @@ static MACHINE_RESET ( raiga )
 	raiga_jumppoints = jumppoints_00;
 }
 
+#if 0
 static WRITE16_HANDLER( raiga_protection_w )
 {
 	if (ACCESSING_BITS_8_15)
@@ -366,12 +369,14 @@ static WRITE16_HANDLER( raiga_protection_w )
 		}
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( raiga_protection_r )
 {
 //  logerror("PC %06x: read prot %02x\n",cpu_get_pc(space->cpu),prot);
 	return prot;
 }
+#endif
 
 static ADDRESS_MAP_START( gaiden_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
@@ -499,7 +504,7 @@ static INPUT_PORTS_START( shadoww )
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SWA:8")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
+	PORT_DIPNAME( 0xc000, 0x8000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0xc000, "2" )
 	PORT_DIPSETTING(      0x4000, "3" )
@@ -515,6 +520,7 @@ static INPUT_PORTS_START( shadoww )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0100, 0x0100, "SWB:8" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( wildfang )
 	PORT_INCLUDE(  common )
 
@@ -544,7 +550,7 @@ static INPUT_PORTS_START( wildfang )
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SWA:8")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
+	PORT_DIPNAME( 0xc000, 0x4000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
 	PORT_DIPSETTING(      0x8000, "1" )
 	PORT_DIPSETTING(      0xc000, "2" )
 	PORT_DIPSETTING(      0x4000, "3" )
@@ -566,7 +572,8 @@ static INPUT_PORTS_START( wildfang )
 	PORT_DIPSETTING(      0x0100, "Wild Fang" )
 	PORT_DIPSETTING(      0x0000, "Tecmo Knight" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( tknight )
 	PORT_INCLUDE(  common )
 
@@ -596,7 +603,7 @@ static INPUT_PORTS_START( tknight )
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SWA:8")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
+	PORT_DIPNAME( 0xc000, 0x4000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
 	PORT_DIPSETTING(      0x8000, "1" )
 	PORT_DIPSETTING(      0xc000, "2" )
 	PORT_DIPSETTING(      0x4000, "3" )
@@ -611,7 +618,8 @@ static INPUT_PORTS_START( tknight )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0200, 0x0200, "SWB:7" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0100, 0x0100, "SWB:8" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( raiga )
 	PORT_INCLUDE(  common )
 
@@ -664,7 +672,7 @@ static INPUT_PORTS_START( raiga )
 	PORT_DIPSETTING(      0x1000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x2000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:6,5")
+	PORT_DIPNAME( 0x0c00, 0x0800, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:6,5")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0c00, "3" )
 	PORT_DIPSETTING(      0x0400, "4" )
@@ -675,6 +683,7 @@ static INPUT_PORTS_START( raiga )
 	PORT_DIPSETTING(      0x0200, "50k only" )
 	PORT_DIPSETTING(      0x0000, DEF_STR( None ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( drgnbowl )
 	PORT_INCLUDE(  common )
@@ -703,7 +712,7 @@ static INPUT_PORTS_START( drgnbowl )
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SWA:8")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
+	PORT_DIPNAME( 0xc000, 0x8000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0xc000, "2" )
 	PORT_DIPSETTING(      0x4000, "3" )
@@ -764,13 +773,15 @@ static GFXDECODE_START( gaiden )
 	GFXDECODE_ENTRY( "gfx4", 0, spritelayout,      0x000, 16 )	/* sprites 8x8 */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( raiga )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout,        0x100, 16 )	/* tiles 8x8  */
 	GFXDECODE_ENTRY( "gfx2", 0, tile2layout,       0x300, 16 )	/* tiles 16x16 */
 	GFXDECODE_ENTRY( "gfx3", 0, tile2layout,       0x200, 16 + 128 ) /* tiles 16x16 (only colors 0x00-x0f and 0x80-0x8f are used) */
 	GFXDECODE_ENTRY( "gfx4", 0, spritelayout,      0x000, 16 + 128 ) /* sprites 8x8 (only colors 0x00-x0f and 0x80-0x8f are used) */
 GFXDECODE_END
-
+#endif
+#if 0
 static const gfx_layout mastninj_tile2layout =
 {
 	16,16,
@@ -781,7 +792,8 @@ static const gfx_layout mastninj_tile2layout =
 	{ 0*32, 1*32, 2*32, 3*32, 4*32, 5*32, 6*32, 7*32, 512+0*32, 512+1*32, 512+2*32, 512+3*32, 512+4*32, 512+5*32, 512+6*32, 512+7*32},
 	32*32
 };
-
+#endif
+#if 0
 static const gfx_layout mastninj_spritelayout =
 {
 	8,8,	/* tile size */
@@ -792,13 +804,15 @@ static const gfx_layout mastninj_spritelayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8	/* offset to next tile */
 };
-
+#endif
+#if 0
 static GFXDECODE_START( mastninj )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout,        0x000, 16 )	/* tiles 8x8  */
 	GFXDECODE_ENTRY( "gfx2", 0, mastninj_tile2layout,       0x300, 16 )	/* tiles 16x16 */
 	GFXDECODE_ENTRY( "gfx3", 0, mastninj_tile2layout,       0x200, 16 )	/* tiles 16x16 */
 	GFXDECODE_ENTRY( "gfx4", 0, mastninj_spritelayout,      0x100, 16 )	/* sprites 8x8 */
 GFXDECODE_END
+#endif
 
 static const gfx_layout drgnbowl_tile2layout =
 {
@@ -893,6 +907,7 @@ static MACHINE_DRIVER_START( shadoww )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( raiga )
 	MDRV_IMPORT_FROM(shadoww)
 
@@ -903,6 +918,7 @@ static MACHINE_DRIVER_START( raiga )
 	MDRV_VIDEO_UPDATE(raiga)
 	MDRV_GFXDECODE(raiga)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( drgnbowl )
 
@@ -985,7 +1001,7 @@ Others
 1x      trimmer (volume)
 2x      8x2 switches DIP
 */
-
+#if 0
 static ADDRESS_MAP_START( mastninj_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xdfff) AM_ROM
 	AM_RANGE(0xf000, 0xf7ff) AM_RAM
@@ -994,7 +1010,8 @@ static ADDRESS_MAP_START( mastninj_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 //  AM_RANGE(0xfc00, 0xfc00) AM_NOP /* ?? */
 //  AM_RANGE(0xfc20, 0xfc20) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mastninj_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x060000, 0x063fff) AM_RAM
@@ -1018,7 +1035,8 @@ static ADDRESS_MAP_START( mastninj_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  AM_RANGE(0x07a806, 0x07a807) AM_WRITENOP
 //  AM_RANGE(0x07a808, 0x07a809) AM_WRITE(gaiden_flip_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mastninj )
 
 	/* basic machine hardware */
@@ -1067,6 +1085,7 @@ static MACHINE_DRIVER_START( mastninj )
 //  MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 //  MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
+#endif
 
 /***************************************************************************
 
@@ -1115,6 +1134,7 @@ ROM_START( shadoww )
 	ROM_LOAD( "4.4a",     0x0000, 0x20000, CRC(b0e0faf9) SHA1(2275d2ef5eee356ccf80b9e9644d16fc30a4d107) ) /* samples */
 ROM_END
 
+#if 0
 ROM_START( shadowwa )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "shadoww_1.3s",    0x00000, 0x20000, CRC(fefba387) SHA1(20ce28da5877009494c3f3f67488bbe805d91340) )
@@ -1155,7 +1175,8 @@ ROM_START( shadowwa )
 	ROM_REGION( 0x40000, "oki", 0 )	/* 128k for ADPCM samples - sound chip is OKIM6295 */
 	ROM_LOAD( "4.4a",     0x0000, 0x20000, CRC(b0e0faf9) SHA1(2275d2ef5eee356ccf80b9e9644d16fc30a4d107) ) /* samples */
 ROM_END
-
+#endif
+#if 0
 ROM_START( gaiden )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "gaiden_1.3s",     0x00000, 0x20000, CRC(e037ff7c) SHA1(5418bcb80d4c52f05e3c26668193452fd51f1283) )
@@ -1193,7 +1214,8 @@ ROM_START( gaiden )
 	ROM_REGION( 0x40000, "oki", 0 )	/* 128k for ADPCM samples - sound chip is OKIM6295 */
 	ROM_LOAD( "4.4a",     0x0000, 0x20000, CRC(b0e0faf9) SHA1(2275d2ef5eee356ccf80b9e9644d16fc30a4d107) ) /* samples */
 ROM_END
-
+#endif
+#if 0
 ROM_START( ryukendn )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "ryukendn_1.3s",  0x00000, 0x20000, CRC(6203a5e2) SHA1(8cfe05c483a351e938b067ffa642d515e28605a3) )
@@ -1234,7 +1256,7 @@ ROM_START( ryukendn )
 	ROM_REGION( 0x40000, "oki", 0 )	/* 128k for ADPCM samples - sound chip is OKIM6295 */
 	ROM_LOAD( "4.4a",     0x0000, 0x20000, CRC(b0e0faf9) SHA1(2275d2ef5eee356ccf80b9e9644d16fc30a4d107) ) /* samples */
 ROM_END
-
+#endif
 /*
 
 Ninja Ryukenden (Japan) (Tecmo 1989)
@@ -1243,7 +1265,7 @@ Dumped from an original Tecmo board. Board No. 6215-A. Serial A-59488.
 -------------------------------------------------------------------------------------
 
 */
-
+#if 0
 ROM_START( ryukendna )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "1.3s",  0x00000, 0x20000, CRC(0ed5464c) SHA1(2eab6650ad1c38cd560ec3d084f47156756c97a4) )
@@ -1281,7 +1303,8 @@ ROM_START( ryukendna )
 	ROM_REGION( 0x40000, "oki", 0 )	/* 128k for ADPCM samples - sound chip is OKIM6295 */
 	ROM_LOAD( "4.4a",     0x0000, 0x20000, CRC(b0e0faf9) SHA1(2275d2ef5eee356ccf80b9e9644d16fc30a4d107) ) /* samples */
 ROM_END
-
+#endif
+#if 0
 ROM_START( mastninj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "3.ic27",    0x00000, 0x10000, CRC(41fedeb3) SHA1(7e95f8e5b0c38b578eedbce9afbd10dbb14cdddf) )
@@ -1338,8 +1361,8 @@ ROM_START( mastninj )
 	ROM_LOAD( "tibpal16l8.ic15.bad.dump", 0x000, 0x104, BAD_DUMP CRC(e9cd78fb) SHA1(557d3e7ef3b25c1338b24722cac91bca788c02b8) )
 	ROM_LOAD( "tibpal16l8.ic54.bad.dump", 0x000, 0x104, BAD_DUMP CRC(e9cd78fb) SHA1(557d3e7ef3b25c1338b24722cac91bca788c02b8) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( tknight )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "tkni1.bin",    0x00000, 0x20000, CRC(9121daa8) SHA1(06ba7779602df8fae32e859371d27c0dbb8d3430) )
@@ -1367,7 +1390,8 @@ ROM_START( tknight )
 	ROM_REGION( 0x40000, "oki", 0 )	/* 128k for ADPCM samples - sound chip is OKIM6295 */
 	ROM_LOAD( "tkni4.bin",    0x0000, 0x20000, CRC(a7a1dbcf) SHA1(2fee1d9745ce2ab54b0b9cbb6ab2e66ba9677245) ) /* samples */
 ROM_END
-
+#endif
+#if 0
 ROM_START( wildfang )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "1.3st",    0x00000, 0x20000, CRC(ab876c9b) SHA1(b02c822f107df4c9c4f0024998f225c1ddbbd496) )
@@ -1398,7 +1422,8 @@ ROM_START( wildfang )
 	ROM_REGION( 0x40000, "oki", 0 )	/* 128k for ADPCM samples - sound chip is OKIM6295 */
 	ROM_LOAD( "tkni4.bin",    0x0000, 0x20000, CRC(a7a1dbcf) SHA1(2fee1d9745ce2ab54b0b9cbb6ab2e66ba9677245) ) /* samples */
 ROM_END
-
+#endif
+#if 0
 ROM_START( stratof )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "1.3s",        0x00000, 0x20000, CRC(060822a4) SHA1(82abf6ea64695d2f7b5934ad2487e857648aeecf) )
@@ -1426,7 +1451,8 @@ ROM_START( stratof )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "a-4a.4", 0x00000, 0x20000, CRC(ef9acdcf) SHA1(8d62a666843f0cb22e8926ae18a961052d4f9ed5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( raiga )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "a-3s.1",      0x00000, 0x20000, CRC(303c2a6c) SHA1(cd825329fd1f7d87661114f07cc87e43fd34e251) )
@@ -1454,7 +1480,7 @@ ROM_START( raiga )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "a-4a.4", 0x00000, 0x20000, CRC(ef9acdcf) SHA1(8d62a666843f0cb22e8926ae18a961052d4f9ed5) )
 ROM_END
-
+#endif
 /*
 Dragon Bowl
 Nics, 1992
@@ -1545,6 +1571,7 @@ static DRIVER_INIT( shadoww )
 	raiga_jumppoints = jumppoints_00;
 }
 
+#if 0
 static DRIVER_INIT( wildfang )
 {
 	/* sprite size Y = sprite size X */
@@ -1556,7 +1583,8 @@ static DRIVER_INIT( wildfang )
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x07a006, 0x07a007, 0, 0, wildfang_protection_r);
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x07a804, 0x07a805, 0, 0, wildfang_protection_w);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( raiga )
 {
 	/* sprite size Y independent from sprite size X */
@@ -1568,6 +1596,7 @@ static DRIVER_INIT( raiga )
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x07a006, 0x07a007, 0, 0, raiga_protection_r);
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x07a804, 0x07a805, 0, 0, raiga_protection_w);
 }
+#endif
 
 static void descramble_drgnbowl_gfx(running_machine *machine)
 {
@@ -1615,6 +1644,7 @@ static DRIVER_INIT( drgnbowl )
 	descramble_drgnbowl_gfx(machine);
 }
 
+#if 0
 static void descramble_mastninj_gfx(UINT8* src)
 {
 	UINT8 *buffer;
@@ -1655,7 +1685,8 @@ static void descramble_mastninj_gfx(UINT8* src)
 		free(buffer);
 	}
 }
-
+#endif
+#if 0
 static DRIVER_INIT(mastninj)
 {
 	// rearrange the graphic roms into a format that MAME can decode
@@ -1663,15 +1694,17 @@ static DRIVER_INIT(mastninj)
 	descramble_mastninj_gfx(memory_region(machine,"gfx3"));
 	DRIVER_INIT_CALL(shadoww);
 }
+#endif
+
 
 GAME( 1988, shadoww,  0,        shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Shadow Warriors (World, set 1)", 0 )
-GAME( 1988, shadowwa, shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Shadow Warriors (World, set 2)", 0 )
-GAME( 1988, gaiden,   shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Ninja Gaiden (US)", 0 )
-GAME( 1989, ryukendn, shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Ninja Ryukenden (Japan, set 1)", 0 )
-GAME( 1989, ryukendna,shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Ninja Ryukenden (Japan, set 2)", 0 )
-GAME( 1989, mastninj, shadoww,  mastninj,shadoww,  mastninj, ROT0, "bootleg", "Master Ninja (bootleg of Shadow Warriors / Ninja Gaiden)", GAME_NOT_WORKING ) // sprites need fixing, sound and yscroll too.
-GAME( 1989, wildfang, 0,        shadoww, wildfang, wildfang, ROT0, "Tecmo", "Wild Fang / Tecmo Knight", 0 )
-GAME( 1989, tknight,  wildfang, shadoww, tknight,  wildfang, ROT0, "Tecmo", "Tecmo Knight", 0 )
-GAME( 1991, stratof,  0,        raiga,	 raiga,    raiga,    ROT0, "Tecmo", "Raiga - Strato Fighter (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, raiga,    stratof,  raiga,	 raiga,    raiga,    ROT0, "Tecmo", "Raiga - Strato Fighter (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1988, shadowwa, shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Shadow Warriors (World, set 2)", 0 )
+//GAME( 1988, gaiden,   shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Ninja Gaiden (US)", 0 )
+//GAME( 1989, ryukendn, shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Ninja Ryukenden (Japan, set 1)", 0 )
+//GAME( 1989, ryukendna,shadoww,  shadoww, shadoww,  shadoww,  ROT0, "Tecmo", "Ninja Ryukenden (Japan, set 2)", 0 )
+//GAME( 1989, mastninj, shadoww,  mastninj,shadoww,  mastninj, ROT0, "bootleg", "Master Ninja (bootleg of Shadow Warriors / Ninja Gaiden)", GAME_NOT_WORKING ) // sprites need fixing, sound and yscroll too.
+//GAME( 1989, wildfang, 0,        shadoww, wildfang, wildfang, ROT0, "Tecmo", "Wild Fang / Tecmo Knight", 0 )
+//GAME( 1989, tknight,  wildfang, shadoww, tknight,  wildfang, ROT0, "Tecmo", "Tecmo Knight", 0 )
+//GAME( 1991, stratof,  0,        raiga,	 raiga,    raiga,    ROT0, "Tecmo", "Raiga - Strato Fighter (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, raiga,    stratof,  raiga,	 raiga,    raiga,    ROT0, "Tecmo", "Raiga - Strato Fighter (Japan)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1992, drgnbowl, 0,        drgnbowl,drgnbowl, drgnbowl, ROT0, "Nics",  "Dragon Bowl", 0 )

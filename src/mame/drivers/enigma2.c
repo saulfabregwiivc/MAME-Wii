@@ -253,7 +253,7 @@ static VIDEO_UPDATE( enigma2 )
 	return 0;
 }
 
-
+#if 0
 static VIDEO_UPDATE( enigma2a )
 {
 	UINT8 x = 0;
@@ -312,8 +312,7 @@ static VIDEO_UPDATE( enigma2a )
 
 	return 0;
 }
-
-
+#endif
 
 static READ8_HANDLER( dip_switch_r )
 {
@@ -419,7 +418,7 @@ static ADDRESS_MAP_START( engima2_main_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x5806, 0x5807) AM_MIRROR(0x07f8) AM_NOP
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( engima2a_main_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM AM_WRITENOP
 	AM_RANGE(0x2000, 0x3fff) AM_MIRROR(0x4000) AM_RAM AM_BASE(&enigma2_ram)
@@ -427,8 +426,8 @@ static ADDRESS_MAP_START( engima2a_main_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x5000, 0x57ff) AM_READWRITE(dip_switch_r, SMH_NOP)
 	AM_RANGE(0x5800, 0x5fff) AM_NOP
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( engima2a_main_cpu_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7)
 	AM_RANGE(0x00, 0x00) AM_NOP
@@ -439,7 +438,7 @@ static ADDRESS_MAP_START( engima2a_main_cpu_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x05, 0x05) AM_READWRITE(SMH_NOP, enigma2_flip_screen_w)
 	AM_RANGE(0x06, 0x07) AM_NOP
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( engima2_audio_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_MIRROR(0x1000) AM_ROM AM_WRITENOP
@@ -469,7 +468,7 @@ static INPUT_PORTS_START( enigma2 )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNUSED )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -506,7 +505,7 @@ static INPUT_PORTS_START( enigma2 )
 	PORT_BIT( 0xf0, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( enigma2a )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -525,7 +524,7 @@ static INPUT_PORTS_START( enigma2a )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNUSED )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -559,7 +558,7 @@ static INPUT_PORTS_START( enigma2a )
 	PORT_BIT( 0x04, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_2WAY PORT_PLAYER(2)
 	PORT_BIT( 0xf8, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static MACHINE_DRIVER_START( enigma2 )
 
@@ -589,7 +588,7 @@ static MACHINE_DRIVER_START( enigma2 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( enigma2a )
 
 	/* basic machine hardware */
@@ -618,8 +617,7 @@ static MACHINE_DRIVER_START( enigma2a )
 	MDRV_SOUND_CONFIG(ay8910_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
 
 ROM_START( enigma2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -638,7 +636,7 @@ ROM_START( enigma2 )
 	ROM_LOAD( "8.13f",        0x0800, 0x0800, CRC(e9cb116d) SHA1(41da4f46c5614ec3345c233467ebad022c6b0bf5) )
 ROM_END
 
-
+#if 0
 ROM_START( enigma2a )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "36_en1.bin",   0x0000, 0x0800, CRC(15f44806) SHA1(4a2f7bc91d4edf7a069e0865d964371c97af0a0a) )
@@ -651,8 +649,7 @@ ROM_START( enigma2a )
 	ROM_REGION( 0x10000, "audiocpu", 0 )
 	ROM_LOAD( "sound.bin",    0x0000, 0x0800, BAD_DUMP CRC(5f092d3c) SHA1(17c70f6af1b5560a45e6b1bdb330a98b27570fe9) )
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT(enigma2)
 {
@@ -668,4 +665,4 @@ static DRIVER_INIT(enigma2)
 
 
 GAME( 1981, enigma2,  0,	   enigma2,  enigma2,  enigma2, ROT270, "GamePlan (Zilec Electronics license)", "Enigma II", 0 )
-GAME( 1984, enigma2a, enigma2, enigma2a, enigma2a, enigma2, ROT270, "Zilec Electronics", "Enigma II (Space Invaders hardware)", 0 )
+//GAME( 1984, enigma2a, enigma2, enigma2a, enigma2a, enigma2, ROT270, "Zilec Electronics", "Enigma II (Space Invaders hardware)", 0 )

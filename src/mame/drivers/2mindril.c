@@ -51,6 +51,7 @@ DAC               -26.6860Mhz
                         -32.0000Mhz
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -465,5 +466,7 @@ static DRIVER_INIT( drill )
 //  rom[0x7fffd]=0;
 //  rom[0x7fffe]=0;
 }
+#endif
 
-GAME( 1993, 2mindril,    0,        drill,    drill,    drill, ROT0,  "Taito", "Two Minute Drill", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1993, 2mindril,    0,        drill,    drill,    drill, ROT0,  "Taito", "Two Minute Drill", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )

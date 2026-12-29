@@ -278,7 +278,7 @@ static INPUT_PORTS_START( thepit )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Cabinet ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( Cocktail ) )
-	PORT_DIPNAME( 0x40, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x40, 0x40, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
 	PORT_DIPNAME( 0x80, 0x00, DEF_STR( Unknown ) ) /* Manual states "Always On" */
@@ -310,7 +310,7 @@ static INPUT_PORTS_START( roundup )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -331,7 +331,7 @@ static INPUT_PORTS_START( roundup )
 	IN2_FAKE
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( fitter )
 	IN0_REAL
 
@@ -351,7 +351,7 @@ static INPUT_PORTS_START( fitter )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -373,7 +373,7 @@ static INPUT_PORTS_START( fitter )
        to read the 2nd player controls when the screen is flipped */
 	IN2_FAKE
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( intrepid )
 	IN0_REAL
@@ -439,7 +439,7 @@ static INPUT_PORTS_START( dockman )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -486,12 +486,12 @@ static INPUT_PORTS_START( suprmous )
 	PORT_DIPSETTING(    0x05, DEF_STR( 1C_5C ) )
 	PORT_DIPSETTING(    0x06, DEF_STR( 1C_6C ) )
 	PORT_DIPSETTING(    0x07, DEF_STR( 1C_7C ) )
-	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )  /* The game reads these together */
+	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )  /* The game reads these together */
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x08, "5" )
   //PORT_DIPSETTING(    0x10, "5" )
   //PORT_DIPSETTING(    0x18, "5" )
-	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x20, 0x10, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x10, "5000" )
 	PORT_DIPSETTING(    0x00, "10000" )
 	PORT_DIPNAME( 0x40, 0x00, DEF_STR( Cabinet ) )
@@ -506,7 +506,7 @@ static INPUT_PORTS_START( suprmous )
 	IN2_FAKE
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( rtriv )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 )
@@ -569,7 +569,7 @@ static INPUT_PORTS_START( rtriv )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout thepit_charlayout =
 {
@@ -734,6 +734,7 @@ ROM_START( thepit )
 	ROM_LOAD( "82s123.ic4",   0x0000, 0x0020, CRC(a758b567) SHA1(d188c90dba10fe3abaae92488786b555b35218c5) ) /* Color prom */
 ROM_END
 
+#if 0
 ROM_START( thepitc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "p38b",         0x0000, 0x1000, CRC(7315e1bc) SHA1(a07f252efcc81b40ef273007e9ce74db140b1bee) )
@@ -752,7 +753,8 @@ ROM_START( thepitc )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.ic4",   0x0000, 0x0020, CRC(a758b567) SHA1(d188c90dba10fe3abaae92488786b555b35218c5) ) /* Color prom */
 ROM_END
-
+#endif
+#if 0
 ROM_START( thepitb ) /* Bootleg based on the Centuri version by AW Zilec Elc Ltd */
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pit1.bin",     0x0000, 0x1000, CRC(71affecc) SHA1(e64cb2f8d546f5d44dc10a4178f3d211882c45a9) )
@@ -771,6 +773,7 @@ ROM_START( thepitb ) /* Bootleg based on the Centuri version by AW Zilec Elc Ltd
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.ic4",   0x0000, 0x0020, CRC(a758b567) SHA1(d188c90dba10fe3abaae92488786b555b35218c5) ) /* Color prom was a MMI6331 and is compatible with the 82s123 prom type */
 ROM_END
+#endif
 
 ROM_START( roundup )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -792,6 +795,7 @@ ROM_START( roundup )
 	ROM_LOAD( "roundup.clr",  0x0000, 0x0020, CRC(a758b567) SHA1(d188c90dba10fe3abaae92488786b555b35218c5) )
 ROM_END
 
+#if 0
 ROM_START( fitter )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ic38.bin",     0x0000, 0x1000, CRC(6bf6cca4) SHA1(230864155c323c3e40aed0beaece8ff6d6005bb4) )
@@ -811,6 +815,7 @@ ROM_START( fitter )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "roundup.clr",  0x0000, 0x0020, CRC(a758b567) SHA1(d188c90dba10fe3abaae92488786b555b35218c5) )
 ROM_END
+#endif
 
 ROM_START( intrepid )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -832,6 +837,7 @@ ROM_START( intrepid )
 	ROM_LOAD( "ic3.prm",      0x0000, 0x0020, CRC(927ff40a) SHA1(3d699d981851989e9190505b0dede5202d688f2b) )
 ROM_END
 
+#if 0
 ROM_START( intrepid2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "intrepid.001", 0x0000, 0x1000, CRC(9505df1e) SHA1(83ad91e92038231c9351d11e5471e6ef6bb4b743) )
@@ -851,7 +857,8 @@ ROM_START( intrepid2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "ic3.prm",      0x0000, 0x0020, CRC(927ff40a) SHA1(3d699d981851989e9190505b0dede5202d688f2b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( zaryavos )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "zv1.rom",      0x0000, 0x1000, CRC(b7eec75d) SHA1(cf7ab3a411cf126f01b8ed96c3bd4dfb3d76886a) )
@@ -874,6 +881,7 @@ ROM_START( zaryavos )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "zvprom.rom",   0x0000, 0x0020, CRC(364e5700) SHA1(d47f7acf2bbb348dec3e26528d6c56f962e08c09) )
 ROM_END
+#endif
 
 ROM_START( dockman )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -895,6 +903,7 @@ ROM_START( dockman )
 	ROM_LOAD( "mb7051.3",          0x0000, 0x0020, CRC(6440dc61) SHA1(cf0e794626ad7d9d58095485b782f007436fd446) )
 ROM_END
 
+#if 0
 ROM_START( portman )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pe1",          0x0000, 0x1000, CRC(a5cf6083) SHA1(0daa5ff2931c56241fdeb4c48511b9508440554f) )
@@ -914,6 +923,7 @@ ROM_START( portman )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "mb7051.3",          0x0000, 0x0020, CRC(6440dc61) SHA1(cf0e794626ad7d9d58095485b782f007436fd446) )
 ROM_END
+#endif
 
 ROM_START( funnymou )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -936,6 +946,7 @@ ROM_START( funnymou )
 	ROM_LOAD( "smouse1.clr",  0x0020, 0x0020, CRC(d815504b) SHA1(5d11a650a885c7035e303c6758702baa8f0e7615) )
 ROM_END
 
+#if 0
 ROM_START( suprmous )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "sm.1",         0x0000, 0x1000, CRC(9db2b786) SHA1(ece6c267e45e0bfd430b94539737a7f8498273ea) )
@@ -956,6 +967,7 @@ ROM_START( suprmous )
 	ROM_LOAD( "smouse2.clr",  0x0000, 0x0020, CRC(8c295553) SHA1(7b43a4f023a163c233f6d9cf13fa4beee95d19d6) )
 	ROM_LOAD( "smouse1.clr",  0x0020, 0x0020, CRC(d815504b) SHA1(5d11a650a885c7035e303c6758702baa8f0e7615) )
 ROM_END
+#endif
 
 ROM_START( machomou )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -978,6 +990,7 @@ ROM_START( machomou )
 	ROM_LOAD( "mm-pr2.2",  0x0020, 0x0020, CRC(9a4919ed) SHA1(09d59b3943a52868fceef9571ca48b7b2e3b24a4) )
 ROM_END
 
+#if 0
 ROM_START( rtriv )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rtriv-e.p1",   0x0000, 0x1000, CRC(f3c74f58) SHA1(015715689e25864a38f21075e30491590741c100) )
@@ -1007,15 +1020,16 @@ ROM_START( rtriv )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "rtriv.ic3",    0x0000, 0x0020, CRC(927ff40a) SHA1(3d699d981851989e9190505b0dede5202d688f2b) )
 ROM_END
-
+#endif
 /*
     Romar Triv questions read handler
 */
-
+#if 0
 static int question_address = 0;
 static int question_rom = 0;
 static int remap_address[16];
-
+#endif
+#if 0
 static READ8_HANDLER( rtriv_question_r )
 {
 	// Set-up the remap table for every 16 bytes
@@ -1042,25 +1056,27 @@ static READ8_HANDLER( rtriv_question_r )
 
 	return 0; // the value read from the configuration reads is discarded
 }
-
+#endif
+#if 0
 static DRIVER_INIT( rtriv )
 {
 	// Set-up the weirdest questions read ever done
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x4000, 0x4fff, 0, 0, rtriv_question_r);
 }
+#endif
 
 
 GAME( 1981, roundup,  0,        thepit,   roundup,  0,     ROT90, "Amenip/Centuri", "Round-Up", 0 )
-GAME( 1981, fitter,   roundup,  thepit,   fitter,   0,     ROT90, "Taito Corporation", "Fitter", 0 )
+//GAME( 1981, fitter,   roundup,  thepit,   fitter,   0,     ROT90, "Taito Corporation", "Fitter", 0 )
 GAME( 1982, thepit,   0,        thepit,   thepit,   0,     ROT90, "Taito", "The Pit", 0 )
-GAME( 1982, thepitc,  thepit,   thepit,   thepit,   0,     ROT90, "Centuri", "The Pit (Centuri)", 0 )
-GAME( 1982, thepitb,  thepit,   thepit,   thepit,   0,     ROT90, "bootleg", "The Pit (bootleg)", 0 ) /* based off the Centuri version */
+//GAME( 1982, thepitc,  thepit,   thepit,   thepit,   0,     ROT90, "Centuri", "The Pit (Centuri)", 0 )
+//GAME( 1982, thepitb,  thepit,   thepit,   thepit,   0,     ROT90, "bootleg", "The Pit (bootleg)", 0 ) /* based off the Centuri version */
 GAME( 1982, dockman,  0,        intrepid, dockman,  0,     ROT90, "Taito Corporation", "Dock Man", 0 )
-GAME( 1982, portman,  dockman,  intrepid, dockman,  0,     ROT90, "Nova Games Ltd.", "Port Man", 0 )
+//GAME( 1982, portman,  dockman,  intrepid, dockman,  0,     ROT90, "Nova Games Ltd.", "Port Man", 0 )
 GAME( 1982, funnymou, 0,        suprmous, suprmous, 0,     ROT90, "Chuo Co. Ltd", "Funny Mouse", 0 )
-GAME( 1982, suprmous, funnymou, suprmous, suprmous, 0,     ROT90, "Taito Corporation", "Super Mouse", 0 )
+//GAME( 1982, suprmous, funnymou, suprmous, suprmous, 0,     ROT90, "Taito Corporation", "Super Mouse", 0 )
 GAME( 1982, machomou, 0,        suprmous, suprmous, 0,     ROT90, "Techstar", "Macho Mouse", 0 )
 GAME( 1983, intrepid, 0,        intrepid, intrepid, 0,     ROT90, "Nova Games Ltd.", "Intrepid (set 1)", 0 )
-GAME( 1983, intrepid2,intrepid, intrepid, intrepid, 0,     ROT90, "Nova Games Ltd.", "Intrepid (set 2)", 0 )
-GAME( 1984, zaryavos, 0,        intrepid, intrepid, 0,     ROT90, "Nova Games of Canada", "Zarya Vostoka", GAME_NOT_WORKING )
-GAME( 198?, rtriv,    0,        intrepid, rtriv,    rtriv, ROT90, "Romar", "Romar Triv", GAME_WRONG_COLORS )
+//GAME( 1983, intrepid2,intrepid, intrepid, intrepid, 0,     ROT90, "Nova Games Ltd.", "Intrepid (set 2)", 0 )
+//GAME( 1984, zaryavos, 0,        intrepid, intrepid, 0,     ROT90, "Nova Games of Canada", "Zarya Vostoka", GAME_NOT_WORKING )
+//GAME( 198?, rtriv,    0,        intrepid, rtriv,    rtriv, ROT90, "Romar", "Romar Triv", GAME_WRONG_COLORS )

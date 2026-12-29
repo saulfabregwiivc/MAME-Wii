@@ -1558,8 +1558,9 @@ void stvcd_exit(running_machine* machine)
 
 static void cd_readTOC(void)
 {
-	int i, ntrks, toclen, tocptr, fad;
-
+	int i, ntrks, tocptr, fad;
+//	int toclen;
+	
 	xfertype = XFERTYPE_TOC;
 	xfercount = 0;
 
@@ -1572,7 +1573,7 @@ static void cd_readTOC(void)
 		ntrks = 0;
 	}
 
-	toclen = (4 * ntrks);	// toclen header entry
+//	toclen = (4 * ntrks);	// toclen header entry
 
 	// data format for Saturn TOC:
 	// no header.
@@ -1826,23 +1827,25 @@ static void cd_playdata(void)
 				partitionT *playpart;
 
 				playpart = cd_read_filtered_sector(cd_curfad);
-
-				cd_curfad++;
-				fadstoplay--;
-
-				hirqreg |= CSCT;
-
-				if (!fadstoplay)
+				if (playpart != NULL) 
 				{
-					CDROM_LOG(("cd_playdata: playback ended\n"))
-					cd_stat = CD_STAT_PAUSE;
+					cd_curfad++;
+					fadstoplay--;
 
-					hirqreg |= PEND;
+					hirqreg |= CSCT;
 
-					if (playtype == 1)
+					if (!fadstoplay)
 					{
-						CDROM_LOG(("cd_playdata: setting EFLS\n"))
-						hirqreg |= EFLS;
+						CDROM_LOG(("cd_playdata: playback ended\n"))
+						cd_stat = CD_STAT_PAUSE;
+
+						hirqreg |= PEND;
+
+						if (playtype == 1)
+						{
+							CDROM_LOG(("cd_playdata: setting EFLS\n"))
+							hirqreg |= EFLS;
+						}
 					}
 				}
 			}

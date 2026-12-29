@@ -379,8 +379,8 @@ static void recalc_m3(void)
     }
 }
 
-
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 WRITE8_HANDLER( atari_gtia_w )
 {
 	/* used for mixing hue/lum of different colors */
@@ -756,7 +756,7 @@ WRITE8_HANDLER( atari_gtia_w )
 		break;
     }
 }
-
+#pragma GCC diagnostic pop
 
 
 static STATE_POSTLOAD( gtia_state_postload )

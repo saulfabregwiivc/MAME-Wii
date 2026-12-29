@@ -45,6 +45,7 @@ with a write in reg[2] the command is executed
 
 not handled commands with reg[3] & 0xc0 == 0x00
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -285,5 +286,7 @@ ROM_START(roul)
 	ROM_LOAD( "roul.u53",	0x0000, 0x0020, CRC(1965dfaa) SHA1(114eccd3e478902ac7dbb10b9425784231ff581e) )
 	ROM_LOAD( "roul.u38",	0x0020, 0x0020, CRC(23ae22c1) SHA1(bf0383462976ec6341ffa8a173264ce820bc654a) )
 ROM_END
+#endif
 
-GAMEL( 1990, roul,  0,   roul, roul, 0, ROT0, "bootleg", "Super Lucky Roulette", GAME_IMPERFECT_GRAPHICS, layout_roul )
+
+//GAMEL( 1990, roul,  0,   roul, roul, 0, ROT0, "bootleg", "Super Lucky Roulette", GAME_IMPERFECT_GRAPHICS, layout_roul )

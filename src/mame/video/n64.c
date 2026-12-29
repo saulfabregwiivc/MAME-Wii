@@ -2645,7 +2645,9 @@ static void render_spans_32(int start, int end, int tilenum, int shade, int text
                     sst = st;
                 }
 
-                if (sr > 0xff) sr = 0xff;   if (sg > 0xff) sg = 0xff;   if (sb > 0xff) sb = 0xff;
+                if (sr > 0xff) sr = 0xff;
+				if (sg > 0xff) sg = 0xff;
+				if (sb > 0xff) sb = 0xff;
 
                 shade_color.r = sr; shade_color.g = sg; shade_color.b = sb; shade_color.a = sa;
 
@@ -2883,7 +2885,9 @@ static void render_spans_16(int start, int end, int tilenum, int shade, int text
                     sst = st;
                 }
 
-                if (sr > 0xff) sr = 0xff;   if (sg > 0xff) sg = 0xff;   if (sb > 0xff) sb = 0xff;
+                if (sr > 0xff) sr = 0xff;
+				if (sg > 0xff) sg = 0xff;
+				if (sb > 0xff) sb = 0xff;
 
                 shade_color.r = sr; shade_color.g = sg; shade_color.b = sb; shade_color.a = sa;
 
@@ -3178,22 +3182,22 @@ static void fill_span_buffer_2x2( triangle_data* tri, int* span_start, int* span
 
             if( (j & 3) == 3 )
             {
-                int cvg_start = 0;
-                int cvg_end = 0;
+//				int cvg_start = 0;
+//				int cvg_end = 0;
                 int cvg_iter = 0;
 
                 for( cvg_iter = 0; cvg_iter < (RDP_CVG_SPAN_MAX - 1); cvg_iter++ )
                 {
-                    if( span[j >> 2].cvg[cvg_iter] == 0 && span[j >> 2].cvg[cvg_iter + 1] > 0 )
-                    {
-                        cvg_start = cvg_iter + 1;
-                    }
+//					if( span[j >> 2].cvg[cvg_iter] == 0 && span[j >> 2].cvg[cvg_iter + 1] > 0 )
+//					{
+//						cvg_start = cvg_iter + 1;
+//					}
                     if( span[j >> 2].cvg[cvg_iter] > 0 && span[j >> 2].cvg[cvg_iter + 1] == 0 )
                     {
                         break;
                     }
                 }
-                cvg_end = cvg_iter;
+//				cvg_end = cvg_iter;
 
                 span[j >> 2].lx = xstart >> 2;
                 span[j >> 2].rx = xend >> 2;

@@ -15,12 +15,12 @@ TODO:
 #include "sound/ay8910.h"
 
 /* video */
-
+#if 0
 static UINT8 *hanaroku_spriteram1;
 static UINT8 *hanaroku_spriteram2;
 static UINT8 *hanaroku_spriteram3;
-
-
+#endif
+#if 0
 static PALETTE_INIT( hanaroku )
 {
 	int i;
@@ -35,12 +35,13 @@ static PALETTE_INIT( hanaroku )
 		palette_set_color_rgb(machine,i,pal5bit(r),pal5bit(g),pal5bit(b));
 	}
 }
-
-
+#endif
+#if 0
 static VIDEO_START(hanaroku)
 {
 }
-
+#endif
+#if 0
 static void draw_sprites(running_machine *machine, bitmap_t *bitmap, const rectangle *cliprect)
 {
 	int i;
@@ -65,14 +66,16 @@ static void draw_sprites(running_machine *machine, bitmap_t *bitmap, const recta
 			sx, sy, 0);
 	}
 }
-
+#endif
+#if 0
 static VIDEO_UPDATE(hanaroku)
 {
 	bitmap_fill(bitmap, cliprect, 0x1f0);	// ???
 	draw_sprites(screen->machine, bitmap, cliprect);
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( hanaroku_out_0_w )
 {
 	/*
@@ -94,7 +97,8 @@ static WRITE8_HANDLER( hanaroku_out_0_w )
 	coin_counter_w(3, data & 0x08);
 	coin_counter_w(4, data & 0x80);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( hanaroku_out_1_w )
 {
 	/*
@@ -110,14 +114,15 @@ static WRITE8_HANDLER( hanaroku_out_1_w )
          7      ?
     */
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( hanaroku_out_2_w )
 {
 	// unused
 }
-
+#endif
 /* main cpu */
-
+#if 0
 static ADDRESS_MAP_START( hanaroku_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM AM_BASE(&hanaroku_spriteram1)
@@ -135,8 +140,8 @@ static ADDRESS_MAP_START( hanaroku_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe002, 0xe002) AM_READ_PORT("IN2") AM_WRITE(hanaroku_out_1_w)
 	AM_RANGE(0xe004, 0xe004) AM_READ_PORT("DSW3") AM_WRITE(hanaroku_out_2_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( hanaroku )
 	PORT_START("IN0")	/* 0xe000 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )		// adds n credits depending on "Coinage" Dip Switch
@@ -193,8 +198,8 @@ static INPUT_PORTS_START( hanaroku )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_SERVICE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static const gfx_layout hanaroku_charlayout =
 {
 	16,16,
@@ -207,14 +212,13 @@ static const gfx_layout hanaroku_charlayout =
 		128+0*8,128+1*8,128+2*8,128+3*8,128+4*8,128+5*8,128+6*8,128+7*8 },
 	16*16
 };
-
-
-
+#endif
+#if 0
 static GFXDECODE_START( hanaroku )
 	GFXDECODE_ENTRY( "gfx1", 0, hanaroku_charlayout,   0, 32  )
 GFXDECODE_END
-
-
+#endif
+#if 0
 static const ay8910_interface ay8910_config =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -224,8 +228,8 @@ static const ay8910_interface ay8910_config =
 	DEVCB_NULL,
 	DEVCB_NULL
 };
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hanaroku )
 	MDRV_CPU_ADD("maincpu", Z80,6000000)		 /* ? MHz */
 	MDRV_CPU_PROGRAM_MAP(hanaroku_map)
@@ -253,8 +257,8 @@ static MACHINE_DRIVER_START( hanaroku )
 	MDRV_SOUND_CONFIG(ay8910_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 ROM_START( hanaroku )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* z80 code */
 	ROM_LOAD( "zc5_1a.u02",  0x00000, 0x08000, CRC(9e3b62ce) SHA1(81aee570b67950c21ab3c8f9235dd383529b34d5) )
@@ -269,6 +273,6 @@ ROM_START( hanaroku )
 	ROM_LOAD16_BYTE( "zc0_006.u21",  0x0000, 0x0200, CRC(8e8fbc30) SHA1(7075521bbd790c46c58d9e408b0d7d6a42ed00bc) )
 	ROM_LOAD16_BYTE( "zc0_007.u22",  0x0001, 0x0200, CRC(67225de1) SHA1(98322e71d93d247a67fb4e52edad6c6c32a603d8) )
 ROM_END
+#endif
 
-
-GAME( 1988, hanaroku, 0,        hanaroku, hanaroku, 0, ROT0, "Alba", "Hanaroku", GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_COLORS )
+//GAME( 1988, hanaroku, 0,        hanaroku, hanaroku, 0, ROT0, "Alba", "Hanaroku", GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_COLORS )

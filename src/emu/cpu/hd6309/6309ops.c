@@ -485,11 +485,14 @@ OP_HANDLER( bra )
 }
 
 /* $21 BRN relative ----- */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 OP_HANDLER( brn )
 {
 	UINT8 t;
 	IMMBYTE(t);
 }
+#pragma GCC diagnostic pop
 
 /* $1021 LBRN relative ----- */
 OP_HANDLER( lbrn )

@@ -17,6 +17,7 @@ TODO:
 - clean-ups!
 
 ************************************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -800,5 +801,7 @@ static DRIVER_INIT(mlanding)
 //  rom[0x88b]=0x4e;
 //  rom[0x88a]=0x71;
 }
+#endif
 
-GAME( 1987, mlanding, 0,        mlanding,   mlanding, mlanding,        ROT0,    "Taito America Corporation", "Midnight Landing (Germany)", GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS|GAME_IMPERFECT_SOUND )
+
+//GAME( 1987, mlanding, 0,        mlanding,   mlanding, mlanding,        ROT0,    "Taito America Corporation", "Midnight Landing (Germany)", GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS|GAME_IMPERFECT_SOUND )

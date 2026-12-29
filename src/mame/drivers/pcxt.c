@@ -86,8 +86,9 @@ static UINT8 *vga_vram,*work_ram;
 static UINT8 video_regs[0x19];
 static UINT8 *vga_mode;
 static UINT8 hv_blank;
+#if 0
 static UINT8 *vga_bg_bank;
-
+#endif
 static int bank;
 static int lastvalue;
 
@@ -103,9 +104,11 @@ static VIDEO_START( filetto )
 {
 }
 
+#if 0
 static VIDEO_START( tetriskr )
 {
 }
+#endif
 
 static READ8_HANDLER( vga_hvretrace_r )
 {
@@ -236,6 +239,7 @@ static VIDEO_UPDATE( filetto )
 	return 0;
 }
 
+#if 0
 static void vga_bitmap_layer(running_machine *machine, bitmap_t *bitmap,const rectangle *cliprect)
 {
 	int x,y,z;
@@ -254,8 +258,9 @@ static void vga_bitmap_layer(running_machine *machine, bitmap_t *bitmap,const re
 		}
 	}
 }
-
+#endif
 /*S3 Video card,VGA*/
+#if 0
 static VIDEO_UPDATE( tetriskr )
 {
 	bitmap_fill(bitmap, cliprect, 0);
@@ -282,6 +287,7 @@ static VIDEO_UPDATE( tetriskr )
 
 	return 0;
 }
+#endif
 
 static READ8_HANDLER( vga_regs_r )
 {
@@ -704,6 +710,7 @@ static ADDRESS_MAP_START( filetto_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x03f8, 0x03ff) AM_RAM //rs232c (serial) port
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( tetriskr_io, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x3ff)
 	AM_RANGE(0x0000, 0x000f) AM_DEVREADWRITE("dma8237_1", dma8237_r, dma8237_w ) //8237 DMA Controller
@@ -736,6 +743,7 @@ static ADDRESS_MAP_START( tetriskr_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x03f5, 0x03f5) AM_READWRITE(fdc765_data_r,fdc765_data_w)//FDC Data
 	AM_RANGE(0x03f8, 0x03ff) AM_RAM //rs232c (serial) port
 ADDRESS_MAP_END
+#endif
 
 static INPUT_PORTS_START( filetto )
 	PORT_START("IN0")
@@ -771,6 +779,7 @@ static INPUT_PORTS_START( filetto )
 	PORT_BIT( 0xe0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tetriskr )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -809,7 +818,7 @@ static INPUT_PORTS_START( tetriskr )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout dos_chars =
 {
@@ -840,10 +849,11 @@ static GFXDECODE_START( filetto )
 	GFXDECODE_ENTRY( "gfx1", 0x1800, dos_chars2,   0, 0x100 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( tetriskr )
 	GFXDECODE_ENTRY( "gfx1", 0x0000, dos_chars2,   0, 0x100 )
 GFXDECODE_END
-
+#endif
 
 /*
 BLACK = 0
@@ -960,6 +970,7 @@ static MACHINE_DRIVER_START( filetto )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( tetriskr )
 	MDRV_CPU_ADD("maincpu", I8088, 14318180/3)
 	MDRV_CPU_PROGRAM_MAP(filetto_map)
@@ -1001,6 +1012,7 @@ static MACHINE_DRIVER_START( tetriskr )
 	MDRV_SOUND_ADD("beep", BEEP, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33)
 MACHINE_DRIVER_END
+#endif
 
 ROM_START( filetto )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1027,6 +1039,7 @@ ROM_START( filetto )
 	ROM_LOAD16_BYTE("v2.u14",  0x00001, 0x20000, CRC(427e012e) SHA1(50514a6307e63078fe7444a96e39d834684db7df) )
 ROM_END
 
+#if 0
 ROM_START( tetriskr )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* code */
 	ROM_LOAD( "b-10.u10", 0xf0000, 0x10000, CRC(efc2a0f6) SHA1(5f0f1e90237bee9b78184035a32055b059a91eb3) )
@@ -1047,6 +1060,7 @@ ROM_START( tetriskr )
 	ROM_REGION( 0x180000, "user1", ROMREGION_ERASEFF )
 	// copy for the gfx2,to be made with the DRIVER_INIT
 ROM_END
+#endif
 
 static DRIVER_INIT( filetto )
 {
@@ -1054,6 +1068,7 @@ static DRIVER_INIT( filetto )
 }
 
 /*Descramble the background gfx data.*/
+#if 0
 static DRIVER_INIT( tetriskr )
 {
 	int i,j,k;
@@ -1079,6 +1094,8 @@ static DRIVER_INIT( tetriskr )
 		}
 	}
 }
+#endif
+
 
 GAME( 1990, filetto,  0, filetto,  filetto,  filetto,  ROT0,  "Novarmatic", "Filetto (v1.05 901009)",GAME_NO_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1988?,tetriskr, 0, tetriskr, tetriskr, tetriskr, ROT0,  "bootleg",    "Tetris (bootleg of Mirrorsoft PC-XT Tetris version)", GAME_NO_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )
+//GAME( 1988?,tetriskr, 0, tetriskr, tetriskr, tetriskr, ROT0,  "bootleg",    "Tetris (bootleg of Mirrorsoft PC-XT Tetris version)", GAME_NO_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )

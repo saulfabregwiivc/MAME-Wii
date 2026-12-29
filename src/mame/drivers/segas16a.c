@@ -524,7 +524,7 @@ static INTERRUPT_GEN( i8751_main_cpu_vblank )
  *  Per-game I8751 workarounds
  *
  *************************************/
-
+#if 0
 static void dumpmtmt_i8751_sim(running_machine *machine)
 {
 	UINT8 flag = workram[0x200/2] >> 8;
@@ -568,8 +568,8 @@ static void dumpmtmt_i8751_sim(running_machine *machine)
 	workram[0x200/2] = (flag << 8) + tick;
 	workram[0x202/2] = (sec << 8) + min;
 }
-
-
+#endif
+#if 0
 static void quartet_i8751_sim(running_machine *machine)
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -585,8 +585,7 @@ static void quartet_i8751_sim(running_machine *machine)
 	segaic16_textram_0_w(space, 0xe9e/2, workram[0x0d1c/2], 0xffff);
 	segaic16_textram_0_w(space, 0xe9c/2, workram[0x0d1e/2], 0xffff);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -641,7 +640,7 @@ static READ16_HANDLER( aceattaa_custom_io_r )
  *  Major League custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( mjleague_custom_io_r )
 {
 	switch (offset & (0x3000/2))
@@ -717,15 +716,14 @@ static READ16_HANDLER( mjleague_custom_io_r )
 	}
 	return standard_io_r(space, offset, mem_mask);
 }
-
-
+#endif
 
 /*************************************
  *
  *  Passing Shot custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( passsht16a_custom_io_r )
 {
 	static int read_port = 0;
@@ -753,8 +751,7 @@ static READ16_HANDLER( passsht16a_custom_io_r )
 	}
 	return standard_io_r(space, offset, mem_mask);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -784,7 +781,7 @@ static READ16_HANDLER( sdi_custom_io_r )
  *  Sukeban Jansi Ryuko custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( sjryuko_custom_io_r )
 {
 	static const char *const portname[] = { "MJ0", "MJ1", "MJ2", "MJ3", "MJ4", "MJ5" };
@@ -805,14 +802,14 @@ static READ16_HANDLER( sjryuko_custom_io_r )
 	}
 	return standard_io_r(space, offset, mem_mask);
 }
-
-
+#endif
+#if 0
 static void sjryuko_lamp_changed_w(UINT8 changed, UINT8 newval)
 {
 	if ((changed & 4) && (newval & 4))
 		mj_input_num = (mj_input_num + 1) % 6;
 }
-
+#endif
 
 
 /*************************************
@@ -1277,7 +1274,7 @@ static INPUT_PORTS_START( alexkidd )
 	PORT_DIPSETTING(    0x00, "40" )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( aliensyn )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1301,8 +1298,8 @@ static INPUT_PORTS_START( aliensyn )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( aliensynj )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1326,7 +1323,7 @@ static INPUT_PORTS_START( aliensynj )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( bodyslam )
 	PORT_INCLUDE( system16a_generic )
@@ -1375,7 +1372,7 @@ static INPUT_PORTS_START( fantzone )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( mjleague )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1446,8 +1443,8 @@ static INPUT_PORTS_START( mjleague )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_BUTTON5 ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( passsht16a )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1519,8 +1516,8 @@ static INPUT_PORTS_START( passsht16a )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( quartet )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1586,7 +1583,7 @@ static INPUT_PORTS_START( quartet )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 	PORT_SERVICE_DIPLOC(0x80, IP_ACTIVE_LOW, "SW2:8" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( quart2 )
 	PORT_INCLUDE( system16a_generic )
@@ -1696,7 +1693,7 @@ static INPUT_PORTS_START( shinobi )
 	PORT_DIPSETTING(    0x00, DEF_STR( English ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( sjryuko )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1750,7 +1747,7 @@ static INPUT_PORTS_START( sjryuko )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_MAHJONG_RON )
 	PORT_BIT( 0xf8, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( tetris )
 	PORT_INCLUDE( system16a_generic )
@@ -1775,7 +1772,7 @@ static INPUT_PORTS_START( tetris )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( timescan )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1840,8 +1837,8 @@ static INPUT_PORTS_START( timescan )
 	PORT_DIPSETTING(    0x80, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( wb3 )
 	PORT_INCLUDE( system16a_generic )
 
@@ -1865,7 +1862,7 @@ static INPUT_PORTS_START( wb3 )
 	PORT_DIPSETTING(    0x00, DEF_STR( Yes ) )	/* Levels are selectable / Player is Invincible */
 	/* Swtches 1 & 8 are listed as "Always off" */
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -2120,6 +2117,7 @@ ROM_END
     Alex Kidd, Sega System 16A
     CPU: FD1089A 317-0021
  */
+#if 0
 ROM_START( alexkidd1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10429.43", 0x000000, 0x10000, CRC(bdf49eca) SHA1(899bc2d346544e4a33de51b60e02ebf7ee82cea8) )
@@ -2155,14 +2153,14 @@ ROM_START( alexkidd1 )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0021.key", 0x0000, 0x2000, BAD_DUMP CRC(85be8eac) SHA1(3857bf43b3b0ab60c04223e2393d99504a730d73) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
     Alien Syndrome, System 16A
     CPU: FD1089B 317-0037
  */
-
+#if 0
 ROM_START( aliensyn5 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10804.43", 0x00000, 0x8000, CRC(23f78b83) SHA1(76538663e8f7ffffeea4928e3ebe091dac954dc7) )
@@ -2209,7 +2207,7 @@ ROM_START( aliensyn5 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0037.key", 0x0000, 0x2000, CRC(49e882e5) SHA1(29d87af8fc775b22a9a546c112f8f5e7f700ac1a) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2217,6 +2215,7 @@ ROM_END
     Alien Syndrome, pre-System 16
     CPU: FD1089A 317-0033
  */
+#if 0
 ROM_START( aliensyn2 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10808", 0x00000, 0x8000, CRC(e669929f) SHA1(b5ab41d6f31f0369f8c5f5eb6fc08e8c23312b96) )
@@ -2263,11 +2262,12 @@ ROM_START( aliensyn2 )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0033.key", 0x0000, 0x2000, CRC(49e882e5) SHA1(29d87af8fc775b22a9a546c112f8f5e7f700ac1a) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Alien Syndrome (Japan, old), System 16
     CPU: FD1089A 317-0033
  */
+#if 0
 ROM_START( aliensynjo )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* Custom 68000 code */
 	ROM_LOAD16_BYTE( "epr-10699.43", 0x00000, 0x8000, CRC(3fd38d17) SHA1(538c1246121051a1af9ba2a4259eb1fe7e4952e1) )
@@ -2314,7 +2314,7 @@ ROM_START( aliensynjo )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0033.key", 0x0000, 0x2000, CRC(49e882e5) SHA1(29d87af8fc775b22a9a546c112f8f5e7f700ac1a) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2368,6 +2368,7 @@ ROM_END
     CPU: 68000
     i8751 317-0011A
  */
+#if 0
 ROM_START( dumpmtmt )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7704a.b9",  0x000000, 0x8000, CRC(96de6c7b) SHA1(f23edf86c5044c151a8502957af7ca0de420d55e) )
@@ -2407,7 +2408,7 @@ ROM_START( dumpmtmt )
 	ROM_REGION( 0x1000, "mcu", 0 )	/* protection MCU */
 	ROM_LOAD( "317-0011a.mcu", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2445,6 +2446,7 @@ ROM_END
     Fantasy Zone, Sega System 16A
     CPU: 68000
  */
+#if 0
 ROM_START( fantzone1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7385.43",  0x000000, 0x8000, CRC(5cb64450) SHA1(5831405359975dd7d8c6614b20fd9b18a5d6410d) )
@@ -2470,7 +2472,7 @@ ROM_START( fantzone1 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-7535.12",  0x0000, 0x8000, CRC(0cb2126a) SHA1(42b18a81bed58ef59eaad929007eef89ad273dbb) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2478,6 +2480,7 @@ ROM_END
     Major League, pre-System 16
     CPU: 68000 (version uses i8751(315-5158C) known to be exist)
  */
+#if 0
 ROM_START( mjleague )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7404.9b",   0x000000, 0x8000, CRC(ec1655b5) SHA1(5c1df364fa9733daa4478c5f88298089e4963c33) )
@@ -2514,7 +2517,7 @@ ROM_START( mjleague )
 	ROM_LOAD( "epr-7064.3a", 0x10000, 0x8000, CRC(159f6636) SHA1(66fa3f3e95a6ef3d3ff4ded09c05ab1131d9fbbb) )
 	ROM_LOAD( "epr-7066.4a", 0x18000, 0x8000, CRC(f5cfa91f) SHA1(c85d68cbcd03fe1436bed12235c033610acc11ee) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2522,7 +2525,7 @@ ROM_END
     Passing Shot (Japan, 4 Players), Sega System 16A
     CPU: FD1094 (317-0071)
  */
-
+#if 0
 ROM_START( passsht16a )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11833.43", 0x000000, 0x10000, CRC(5eb1405c) SHA1(0a68d3fcc074475d38f999c93082d4a9dff0f19a) )
@@ -2562,7 +2565,7 @@ ROM_START( passsht16a )
 	ROM_LOAD( "epr-11840.4",  0x10000, 0x8000, CRC(9854e8b3) SHA1(bc9d8a17ff96cf03f9a955223c11d9f1fb0309c5) )
 	ROM_LOAD( "epr-11841.5",  0x18000, 0x8000, CRC(1e89877e) SHA1(bbceb4f3cafae40d1e256f4336d3ee0bcdf8d077) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2571,6 +2574,7 @@ ROM_END
     CPU: 68000
     i8751 315-5194
  */
+#if 0
 ROM_START( quartet )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7458a.9b",  0x000000, 0x8000, CRC(42e7b23e) SHA1(9df3b1b915723f9a927ef03d80ae7983a8c91a21) )
@@ -2615,12 +2619,13 @@ ROM_START( quartet )
 	ROM_LOAD( "pal16r6a.23g", 0x0200, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pls153.8j",    0x0400, 0x00eb, CRC(0fe1eefd) SHA1(38ba6f57006af8c0d4d7f74aa4778ac1ee2a21fc) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Quartet, pre-System 16
     CPU: 68000
     i8751 315-5194
  */
+#if 0
 ROM_START( quarteta )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7458.9b",  0x000000, 0x8000, CRC(0096499f) SHA1(dcf8e33513ce7c6660ea546c8e1c574fde629a22) )
@@ -2665,7 +2670,7 @@ ROM_START( quarteta )
 	ROM_LOAD( "pal16r6a.23g", 0x0200, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pls153.8j",    0x0400, 0x00eb, CRC(0fe1eefd) SHA1(38ba6f57006af8c0d4d7f74aa4778ac1ee2a21fc) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2677,6 +2682,7 @@ ROM_END
     CPU/Video/Sound Board: 171-5335
     ROM Board:             171-5336
  */
+#if 0
 ROM_START( quartet2 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7695.b9",  0x000000, 0x8000, CRC(67177cd8) SHA1(c4ea001dfbeeb29a09d597fb50d71f54e4e9572a) )
@@ -2716,7 +2722,7 @@ ROM_START( quartet2 )
 	ROM_REGION( 0x1000, "mcu", 0 )	/* Intel i8751 protection MCU */
 	ROM_LOAD( "317-0010.bin", 0x00000, 0x1000, CRC(8c2033ea) SHA1(4a60d141517a5d5d065f40f71be4d2ee3be18384) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Quartet 2, pre-System 16
     CPU: 68000
@@ -2847,6 +2853,7 @@ ROM_START( shinobi )
 ROM_END
 
 /* Shinobi bootleg by 'Star' (decrypted version on original HW?, has the 7751 samples etc.) */
+#if 0
 ROM_START( shinobls )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "b3", 0x000000, 0x10000, CRC(38e59646) SHA1(6a13015a93260ab99811b95950bb122eade01c27) )
@@ -2889,9 +2896,10 @@ ROM_START( shinobls )
 	ROM_REGION( 0x08000, "n7751data", 0 ) /* 7751 sound data */
 	ROM_LOAD( "b9", 0x0000, 0x8000, CRC(6d7966da) SHA1(90f55a99f784c21d7c135e630f4e8b1d4d043d66) )
 ROM_END
-
+#endif
 /* Shinobi bootleg by 'Beta' (7751 replaced by what? Sample rom is different, but no extra sound CPU rom present, missing?) */
 /* otherwise it seems to run fine on System 16A */
+#if 0
 ROM_START( shinoblb )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "4.3k", 0x000000, 0x10000, CRC(c178a39c) SHA1(05ff1679cdfc3618df8b3fabdeab64b1f2299aa3) )
@@ -2937,11 +2945,12 @@ ROM_START( shinoblb )
 	/* marked as 'bad dump' pending investigation, we might actually be missing a cpu rom to play them */
 	ROM_LOAD( "17.6u", 0x0000, 0x8000, BAD_DUMP CRC(b7a6890c) SHA1(6431df82c7dbe454cabc6084c1a677ebb42ae4b3) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Shinobi, Sega System 16A
     CPU: FD1094 (317-0050)
  */
+#if 0
 ROM_START( shinobi1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11262.42", 0x000000, 0x10000, CRC(d4b8df12) SHA1(64bfa2dd8a3d99728d9eeb114887272d9590d0b8) )
@@ -2984,7 +2993,7 @@ ROM_START( shinobi1 )
 	ROM_REGION( 0x08000, "n7751data", 0 ) /* 7751 sound data */
 	ROM_LOAD( "epr-11268.1",  0x0000, 0x8000, CRC(6d7966da) SHA1(90f55a99f784c21d7c135e630f4e8b1d4d043d66) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3002,6 +3011,7 @@ ROM_END
 
     CPU:    317-5021 (16A/16B)
 */
+#if 0
 ROM_START( sjryuko1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12251.43",  0x000000, 0x08000, CRC(1af3cd0b) SHA1(a14907bf8da8010bacaf35893037310f1bb8d375) )
@@ -3049,7 +3059,7 @@ ROM_START( sjryuko1 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-5021.key", 0x0000, 0x2000, BAD_DUMP CRC(4a3422e4) SHA1(69a32a6987ff2481f6d6cbbe399269a2461b8bad) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3110,6 +3120,7 @@ ROM_END
     Tetris, Sega System 16A
     CPU: FD1094 (317-0093a)
 */
+#if 0
 ROM_START( tetris3 )
 	ROM_REGION( 0x40000, "maincpu", ROMREGION_ERASEFF ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12201a.43", 0x000000, 0x8000, CRC(9250e5cf) SHA1(e848a8279ce35f516754eec33b3b443d2e819eaa) )
@@ -3130,7 +3141,7 @@ ROM_START( tetris3 )
 	ROM_REGION( 0x40000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12205.rom", 0x0000, 0x8000, CRC(6695dc99) SHA1(08123aa24c302bc9243329384bd9c2545a4d50c3) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3182,6 +3193,7 @@ ROM_END
     -   A5  EPR10854    "
     -   A6  EPR10855    "
 */
+#if 0
 ROM_START( timescan1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10540a.43", 0x00000, 0x8000, CRC(76848b0b) SHA1(a7755898c2b3212d80034c47760440db6dcde83c) )
@@ -3218,7 +3230,7 @@ ROM_START( timescan1 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0024.key", 0x0000, 0x2000, BAD_DUMP CRC(ee42ec18) SHA1(cb65dd681f38ce20440ddcb01a935c2c8eecc77f) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3226,6 +3238,7 @@ ROM_END
     Wonder Boy III, Sega System 16A
     CPU: FD1094 (317-0084)
  */
+#if 0
 ROM_START( wb31 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12084.bin", 0x000000, 0x10000, CRC(b6deb654) SHA1(37066cc63902233bb8b56d3171c42bf8a8f82e58) )
@@ -3262,13 +3275,14 @@ ROM_START( wb31 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12089.bin", 0x0000, 0x8000, CRC(8321eb0b) SHA1(61cf95833c0aa38e35fc18db39d4ec74e4aaf01e) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
     Wonder Boy III, Sega System 16A
     CPU: FD1089A (317-0086)
  */
+ #if 0
 ROM_START( wb35 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12120.43", 0x000000, 0x10000, CRC(cf41adf1) SHA1(aab2146d990d6698d73edf8d8699e98a1f01d534) )
@@ -3305,7 +3319,7 @@ ROM_START( wb35 )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-wb35.key", 0x0000, 0x2000, BAD_DUMP CRC(8a2e0575) SHA1(e43a2c8ca102ec38871067685a860da53d748765) )
 ROM_END
-
+#endif
 /*************************************
  *
  *  Generic driver initialization
@@ -3331,39 +3345,41 @@ static DRIVER_INIT( fd1089a_16a )
 	fd1089a_decrypt(machine);
 }
 
-
+#if 0
 static DRIVER_INIT( fd1089b_16a )
 {
 	system16a_generic_init(machine);
 	fd1089b_decrypt(machine);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( dumpmtmt )
 {
 	system16a_generic_init(machine);
 	i8751_vblank_hook = dumpmtmt_i8751_sim;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( mjleague )
 {
 	system16a_generic_init(machine);
 	custom_io_r = mjleague_custom_io_r;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( passsht16a )
 {
 	system16a_generic_init(machine);
 	custom_io_r = passsht16a_custom_io_r;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( quartet )
 {
 	system16a_generic_init(machine);
 	i8751_vblank_hook = quartet_i8751_sim;
 }
-
+#endif
 
 static DRIVER_INIT( sdi )
 {
@@ -3372,7 +3388,7 @@ static DRIVER_INIT( sdi )
 	custom_io_r = sdi_custom_io_r;
 }
 
-
+#if 0
 static DRIVER_INIT( sjryukoa )
 {
 	system16a_generic_init(machine);
@@ -3380,7 +3396,7 @@ static DRIVER_INIT( sjryukoa )
 	custom_io_r = sjryuko_custom_io_r;
 	lamp_changed_w = sjryuko_lamp_changed_w;
 }
-
+#endif
 
 
 /*************************************
@@ -3391,32 +3407,32 @@ static DRIVER_INIT( sjryukoa )
 
 /* "Pre-System 16" */
 GAME( 1986, bodyslam,   0,        system16a_8751,   bodyslam,   generic_16a, ROT0,   "Sega",          "Body Slam (8751 317-0015)", 0 )
-GAME( 1986, dumpmtmt,   bodyslam, system16a_8751,   bodyslam,   dumpmtmt,    ROT0,   "Sega",          "Dump Matsumoto (Japan, 8751 317-0011a)", GAME_UNEMULATED_PROTECTION )
-GAME( 1985, mjleague,   0,        system16a,        mjleague,   mjleague,    ROT270, "Sega",          "Major League", 0 )
-GAME( 1986, quartet,    0,        system16a_8751,   quartet,    quartet,     ROT0,   "Sega",          "Quartet (Rev A, 8751 315-5194)", GAME_UNEMULATED_PROTECTION )
-GAME( 1986, quarteta,   quartet,  system16a_8751,   quartet,    quartet,     ROT0,   "Sega",          "Quartet (8751 315-5194)", GAME_UNEMULATED_PROTECTION )
-GAME( 1986, quartet2,   quartet,  system16a_8751,   quart2,     generic_16a, ROT0,   "Sega",          "Quartet 2 (8751 317-0010)", 0 )
+//GAME( 1986, dumpmtmt,   bodyslam, system16a_8751,   bodyslam,   dumpmtmt,    ROT0,   "Sega",          "Dump Matsumoto (Japan, 8751 317-0011a)", GAME_UNEMULATED_PROTECTION )
+//GAME( 1985, mjleague,   0,        system16a,        mjleague,   mjleague,    ROT270, "Sega",          "Major League", 0 )
+//GAME( 1986, quartet,    0,        system16a_8751,   quartet,    quartet,     ROT0,   "Sega",          "Quartet (Rev A, 8751 315-5194)", GAME_UNEMULATED_PROTECTION )
+//GAME( 1986, quarteta,   quartet,  system16a_8751,   quartet,    quartet,     ROT0,   "Sega",          "Quartet (8751 315-5194)", GAME_UNEMULATED_PROTECTION )
+//GAME( 1986, quartet2,   quartet,  system16a_8751,   quart2,     generic_16a, ROT0,   "Sega",          "Quartet 2 (8751 317-0010)", 0 )
 GAME( 1986, quartet2a,  quartet,  system16a,        quart2,     generic_16a, ROT0,   "Sega",          "Quartet 2 (unprotected)", 0 )
 
 /* System 16A */
-GAME( 1987, aliensyn5,  aliensyn, system16a,        aliensyn,   fd1089b_16a, ROT0,   "Sega",           "Alien Syndrome (set 5, System 16A, FD1089B 317-0037)", 0 )
-GAME( 1987, aliensyn2,  aliensyn, system16a,        aliensyn,   fd1089a_16a, ROT0,   "Sega",           "Alien Syndrome (set 2, System 16A, FD1089A 317-0033)", 0 )
-GAME( 1987, aliensynjo, aliensyn, system16a,        aliensynj,  fd1089a_16a, ROT0,   "Sega",           "Alien Syndrome (set 1, Japan, old, System 16A, FD1089A 317-0033)", 0 )
+//GAME( 1987, aliensyn5,  aliensyn, system16a,        aliensyn,   fd1089b_16a, ROT0,   "Sega",           "Alien Syndrome (set 5, System 16A, FD1089B 317-0037)", 0 )
+//GAME( 1987, aliensyn2,  aliensyn, system16a,        aliensyn,   fd1089a_16a, ROT0,   "Sega",           "Alien Syndrome (set 2, System 16A, FD1089A 317-0033)", 0 )
+//GAME( 1987, aliensynjo, aliensyn, system16a,        aliensynj,  fd1089a_16a, ROT0,   "Sega",           "Alien Syndrome (set 1, Japan, old, System 16A, FD1089A 317-0033)", 0 )
 GAME( 1988, aceattaca,  aceattac, system16a       , aceattaa,   aceattaa,    ROT270, "Sega",           "Ace Attacker (Japan, System 16A, FD1094 317-0060)", 0 )
 GAME( 1986, afighter,   0,        system16a_no7751, afighter,   fd1089a_16a, ROT270, "Sega",           "Action Fighter (FD1089A 317-0018)", 0 )
 GAME( 1986, alexkidd,   0,        system16a,        alexkidd,   generic_16a, ROT0,   "Sega",           "Alex Kidd: The Lost Stars (set 2, unprotected)", 0 )
-GAME( 1986, alexkidd1,  alexkidd, system16a,        alexkidd,   fd1089a_16a, ROT0,   "Sega",           "Alex Kidd: The Lost Stars (set 1, FD1089A 317-0021)", 0 )
+//GAME( 1986, alexkidd1,  alexkidd, system16a,        alexkidd,   fd1089a_16a, ROT0,   "Sega",           "Alex Kidd: The Lost Stars (set 1, FD1089A 317-0021)", 0 )
 GAME( 1986, fantzone,   0,        system16a_no7751, fantzone,   generic_16a, ROT0,   "Sega",           "Fantasy Zone (set 2, unprotected)", 0 )
-GAME( 1986, fantzone1,  fantzone, system16a_no7751, fantzone,   generic_16a, ROT0,   "Sega",           "Fantasy Zone (set 1, unprotected)", 0 )
-GAME( 1988, passsht16a, passsht,  system16a,        passsht16a, passsht16a,  ROT270, "Sega",           "Passing Shot (Japan, 4 Players, System 16A, FD1094 317-0071)", 0 )
+//GAME( 1986, fantzone1,  fantzone, system16a_no7751, fantzone,   generic_16a, ROT0,   "Sega",           "Fantasy Zone (set 1, unprotected)", 0 )
+//GAME( 1988, passsht16a, passsht,  system16a,        passsht16a, passsht16a,  ROT270, "Sega",           "Passing Shot (Japan, 4 Players, System 16A, FD1094 317-0071)", 0 )
 GAME( 1987, sdi,        0,        system16a_no7751, sdi,        sdi,         ROT0,   "Sega",           "SDI - Strategic Defense Initiative (Japan, old, System 16A, FD1089B 317-0027)", 0 )
 GAME( 1987, shinobi,    0,        system16a,        shinobi,    generic_16a, ROT0,   "Sega",           "Shinobi (set 6, System 16A, unprotected)", 0 )
-GAME( 1987, shinobi1,   shinobi,  system16a,        shinobi,    generic_16a, ROT0,   "Sega",           "Shinobi (set 1, System 16A, FD1094 317-0050)", 0 )
-GAME( 1987, shinobls,   shinobi,  system16a,        shinobi,    generic_16a, ROT0,   "[Sega] (Star bootleg)", "Shinobi (Star bootleg, System 16A)", 0 )
-GAME( 1987, shinoblb,   shinobi,  system16a,        shinobi,    generic_16a, ROT0,   "[Sega] (Beta bootleg)", "Shinobi (Beta bootleg)", 0 ) // should have different sound hw? using original ATM
-GAME( 1987, sjryuko1,   sjryuko,  system16a,        sjryuko,    sjryukoa,    ROT0,   "White Board",    "Sukeban Jansi Ryuko (set 1, System 16A, FD1089B 317-5021)", 0 )
+//GAME( 1987, shinobi1,   shinobi,  system16a,        shinobi,    generic_16a, ROT0,   "Sega",           "Shinobi (set 1, System 16A, FD1094 317-0050)", 0 )
+//GAME( 1987, shinobls,   shinobi,  system16a,        shinobi,    generic_16a, ROT0,   "[Sega] (Star bootleg)", "Shinobi (Star bootleg, System 16A)", 0 )
+//GAME( 1987, shinoblb,   shinobi,  system16a,        shinobi,    generic_16a, ROT0,   "[Sega] (Beta bootleg)", "Shinobi (Beta bootleg)", 0 ) // should have different sound hw? using original ATM
+//GAME( 1987, sjryuko1,   sjryuko,  system16a,        sjryuko,    sjryukoa,    ROT0,   "White Board",    "Sukeban Jansi Ryuko (set 1, System 16A, FD1089B 317-5021)", 0 )
 GAME( 1988, tetris,     0,        system16a_no7751, tetris,     generic_16a, ROT0,   "Sega",           "Tetris (set 4, Japan, System 16A, FD1094 317-0093)", 0 )
-GAME( 1988, tetris3,    tetris,   system16a_no7751, tetris,     generic_16a, ROT0,   "Sega",           "Tetris (set 3, Japan, System 16A, FD1094 317-0093a)", 0 )
-GAME( 1987, timescan1,  timescan, system16a,        timescan,   fd1089b_16a, ROT270, "Sega",           "Time Scanner (set 1, System 16A, FD1089B 317-0024)", 0 )
-GAME( 1988, wb31,       wb3,      system16a_no7751, wb3,        generic_16a, ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 1, System 16A, FD1094 317-0084)", 0 )
-GAME( 1988, wb35,       wb3,      system16a_no7751, wb3,        fd1089a_16a, ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 5, System 16A, FD1089A 317-xxxx)", GAME_NOT_WORKING )
+//GAME( 1988, tetris3,    tetris,   system16a_no7751, tetris,     generic_16a, ROT0,   "Sega",           "Tetris (set 3, Japan, System 16A, FD1094 317-0093a)", 0 )
+//GAME( 1987, timescan1,  timescan, system16a,        timescan,   fd1089b_16a, ROT270, "Sega",           "Time Scanner (set 1, System 16A, FD1089B 317-0024)", 0 )
+//GAME( 1988, wb31,       wb3,      system16a_no7751, wb3,        generic_16a, ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 1, System 16A, FD1094 317-0084)", 0 )
+//GAME( 1988, wb35,       wb3,      system16a_no7751, wb3,        fd1089a_16a, ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 5, System 16A, FD1089A 317-xxxx)", GAME_NOT_WORKING )

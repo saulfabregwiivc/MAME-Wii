@@ -11,6 +11,7 @@
     PIC18c442 protection chip (not readable)
 
 ****************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/mips/mips3.h"
@@ -82,6 +83,8 @@ ROM_START(jnero)
 	DISK_REGION( "ide" )
 	DISK_IMAGE_READONLY("jn010108", 0, SHA1(4f3e9c6349c9be59213df1236dba7d79e7cd704e) )
 ROM_END
+#endif
 
-GAME( 2004, jnero, 0, vp101, vp101, 0, ROT0, "ICE/Play Mechanix", "Johnny Nero Action Hero", GAME_NOT_WORKING|GAME_NO_SOUND )
+
+//GAME( 2004, jnero, 0, vp101, vp101, 0, ROT0, "ICE/Play Mechanix", "Johnny Nero Action Hero", GAME_NOT_WORKING|GAME_NO_SOUND )
 

@@ -602,7 +602,7 @@ ADDRESS_MAP_END
 
 static INPUT_PORTS_START( headon )
 	PORT_START("IN0")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -626,7 +626,7 @@ static INPUT_PORTS_START( headon )
 	PORT_COIN
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( supcrash )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_4WAY
@@ -656,7 +656,7 @@ static INPUT_PORTS_START( supcrash )
 
 	PORT_COIN
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( sspaceat )
 	PORT_START("IN0")
@@ -673,7 +673,7 @@ static INPUT_PORTS_START( sspaceat )
 	PORT_DIPNAME( 0x01, 0x00, "Bonus Life For Final UFO" )
 	PORT_DIPSETTING(    0x01, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0e, 0x0e, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0e, 0x06, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x0e, "3" )
 	PORT_DIPSETTING(    0x0c, "4" )
 	PORT_DIPSETTING(    0x0a, "5" )
@@ -823,7 +823,7 @@ static INPUT_PORTS_START( headon2 )
 
 	PORT_START("IN1")
 	PORT_BIT( 0x07, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
 	PORT_DIPSETTING(    0x00, "6" )
@@ -842,6 +842,7 @@ static INPUT_PORTS_START( headon2 )
 INPUT_PORTS_END
 
 /* this actually seems to ignore the dipswitches and is hardcoded to 2 coins 1 credit, and 2 lives */
+#if 0
 static INPUT_PORTS_START( car2 )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )
@@ -856,7 +857,7 @@ static INPUT_PORTS_START( car2 )
 
 	PORT_START("IN1")
 	PORT_BIT( 0x07, IP_ACTIVE_HIGH, IPT_UNKNOWN )	/* probably unused */
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
 	PORT_DIPSETTING(    0x00, "6" )
@@ -873,6 +874,7 @@ static INPUT_PORTS_START( car2 )
 
 	PORT_COIN
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( digger )
 	PORT_START("IN0")
@@ -886,7 +888,7 @@ static INPUT_PORTS_START( digger )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_4WAY
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -979,7 +981,7 @@ static WRITE8_HANDLER( invds_io_w )
 	if (offset & 0x40)  vicdual_palette_bank_w(space, 0, data);
 }
 
-
+#if 0
 static WRITE8_HANDLER( sspacaho_io_w )
 {
 	if (offset & 0x01)  invho2_audio_w(space, 0, data);
@@ -987,7 +989,7 @@ static WRITE8_HANDLER( sspacaho_io_w )
 	if (offset & 0x08)  assert_coin_status();
 	if (offset & 0x40)  vicdual_palette_bank_w(space, 0, data);
 }
-
+#endif
 
 static WRITE8_HANDLER( tranqgun_io_w )
 {
@@ -1045,7 +1047,7 @@ static WRITE8_HANDLER( heiankyo_io_w )
 	if (offset & 0x08)  assert_coin_status();
 }
 
-
+#if 0
 static WRITE8_HANDLER( alphaho_io_w )
 {
 	if (offset & 0x01) { /* headon_audio_w(0, data) */ }
@@ -1053,7 +1055,7 @@ static WRITE8_HANDLER( alphaho_io_w )
 	if (offset & 0x08)  assert_coin_status();
 	if (offset & 0x40)  vicdual_palette_bank_w(space, 0, data);
 }
-
+#endif
 
 static ADDRESS_MAP_START( vicdual_dualgame_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_MIRROR(0x4000) AM_ROM
@@ -1090,7 +1092,7 @@ static ADDRESS_MAP_START( invds_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x7f) AM_WRITE(invds_io_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( sspacaho_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7f)
 
@@ -1103,7 +1105,7 @@ static ADDRESS_MAP_START( sspacaho_io_map, ADDRESS_SPACE_IO, 8 )
        game can write to multiple locations at once */
 	AM_RANGE(0x00, 0x7f) AM_WRITE(sspacaho_io_w)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( tranqgun_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xf)
@@ -1188,7 +1190,7 @@ static ADDRESS_MAP_START( heiankyo_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x0f) AM_WRITE(heiankyo_io_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( alphaho_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7f)
 
@@ -1201,7 +1203,7 @@ static ADDRESS_MAP_START( alphaho_io_map, ADDRESS_SPACE_IO, 8 )
        game can write to multiple locations at once */
 	AM_RANGE(0x00, 0x7f) AM_WRITE(alphaho_io_w)
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( invho2 )
 	PORT_START("IN0")
@@ -1231,7 +1233,7 @@ static INPUT_PORTS_START( invho2 )
 	PORT_START("IN2")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
-	PORT_DIPNAME( 0x04, 0x00, "Invinco Lives" )
+	PORT_DIPNAME( 0x04, 0x04, "Invinco Lives" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPSETTING(    0x04, "6" )
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(vicdual_get_timer_value, NULL)
@@ -1308,7 +1310,7 @@ static INPUT_PORTS_START( invds )
 	PORT_COIN
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( sspacaho )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_4WAY PORT_COCKTAIL
@@ -1358,7 +1360,7 @@ static INPUT_PORTS_START( sspacaho )
 
 	PORT_COIN
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( tranqgun )
 	PORT_START("IN0")
@@ -1415,7 +1417,7 @@ static INPUT_PORTS_START( spacetrk )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Unused ) )
@@ -1461,12 +1463,12 @@ static INPUT_PORTS_START( spacetrk )
 	PORT_COIN
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( sptrekct )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_8WAY PORT_COCKTAIL
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_COCKTAIL
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Unused ) )
@@ -1511,7 +1513,7 @@ static INPUT_PORTS_START( sptrekct )
 
 	PORT_COIN
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( carnival )
 	PORT_START("IN0")
@@ -1565,7 +1567,7 @@ static INPUT_PORTS_START( carnival )
 	PORT_COIN
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( carnvckt )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
@@ -1617,7 +1619,7 @@ static INPUT_PORTS_START( carnvckt )
 
 	PORT_COIN
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( brdrline )
 	PORT_START("IN0")
@@ -1641,7 +1643,7 @@ static INPUT_PORTS_START( brdrline )
 	PORT_START("IN1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_4WAY PORT_COCKTAIL
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_UNKNOWN ) /* probably unused */
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(vicdual_get_vblank_comp, NULL)
@@ -1652,7 +1654,7 @@ static INPUT_PORTS_START( brdrline )
 	PORT_START("IN2")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_4WAY PORT_COCKTAIL
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(vicdual_get_64v, NULL)	/* yes, this is different */
@@ -1765,7 +1767,7 @@ static INPUT_PORTS_START( heiankyo )
 	PORT_START("IN3")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_4WAY PORT_COCKTAIL
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_START2 )
-	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "5" )
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(vicdual_read_coin_status, NULL)
@@ -1776,7 +1778,7 @@ static INPUT_PORTS_START( heiankyo )
 	PORT_COIN
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( alphaho )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_4WAY PORT_COCKTAIL
@@ -1824,7 +1826,7 @@ static INPUT_PORTS_START( alphaho )
 
 	PORT_COIN
 INPUT_PORTS_END
-
+#endif
 
 static MACHINE_DRIVER_START( vicdual_dualgame_root )
 
@@ -1867,7 +1869,7 @@ static MACHINE_DRIVER_START( invds )
 
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( sspacaho )
 
 	/* basic machine hardware */
@@ -1879,7 +1881,7 @@ static MACHINE_DRIVER_START( sspacaho )
 	MDRV_SPEAKER_STANDARD_MONO("mono")
 	MDRV_IMPORT_FROM(headon_audio)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( spacetrk )
 
@@ -1948,7 +1950,7 @@ static MACHINE_DRIVER_START( heiankyo )
 
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( alphaho )
 
 	/* basic machine hardware */
@@ -1957,7 +1959,7 @@ static MACHINE_DRIVER_START( alphaho )
 	MDRV_CPU_IO_MAP(alphaho_io_map)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1965,15 +1967,13 @@ MACHINE_DRIVER_END
  *  Samurai
  *
  *************************************/
-
+#if 0
 static UINT8 samurai_protection_data;
-
 
 static WRITE8_HANDLER( samurai_protection_w )
 {
 	samurai_protection_data = data;
 }
-
 
 static CUSTOM_INPUT( samurai_protection_r )
 {
@@ -1987,25 +1987,26 @@ static CUSTOM_INPUT( samurai_protection_r )
 
 	return (answer >> offset) & 0x01;
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( samurai_io_w )
 {
 	if (offset & 0x02) { /* samurai_audio_w(0, data) */ }
 	if (offset & 0x08)  assert_coin_status();
 	if (offset & 0x40)  vicdual_palette_bank_w(space, 0, data);
 }
-
+#endif
 
 /* dual game hardware */
+#if 0
 static ADDRESS_MAP_START( samurai_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_MIRROR(0x4000) AM_READWRITE(SMH_ROM, samurai_protection_w)
 	AM_RANGE(0x8000, 0x83ff) AM_MIRROR(0x7000) AM_RAM_WRITE(vicdual_videoram_w) AM_BASE(&vicdual_videoram)
 	AM_RANGE(0x8400, 0x87ff) AM_MIRROR(0x7000) AM_RAM
 	AM_RANGE(0x8800, 0x8fff) AM_MIRROR(0x7000) AM_RAM_WRITE(vicdual_characterram_w) AM_BASE(&vicdual_characterram)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( samurai_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7f)
 
@@ -2018,13 +2019,13 @@ static ADDRESS_MAP_START( samurai_io_map, ADDRESS_SPACE_IO, 8 )
        game can write to multiple locations at once */
 	AM_RANGE(0x00, 0x7f) AM_WRITE(samurai_io_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( samurai )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN ) /* probably unused */
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_UNKNOWN ) /* probably unused */
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 	PORT_DIPNAME( 0x08, 0x08, "Infinite Lives" )
@@ -2069,8 +2070,8 @@ static INPUT_PORTS_START( samurai )
 
 	PORT_COIN
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( samurai )
 
 	/* basic machine hardware */
@@ -2083,7 +2084,7 @@ static MACHINE_DRIVER_START( samurai )
 	MDRV_VIDEO_UPDATE(vicdual_color)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -2241,7 +2242,7 @@ static INPUT_PORTS_START( invinco )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN ) /* probably unused */
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -2308,6 +2309,7 @@ ROM_START( depthch )
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
 
+#if 0
 ROM_START( depthcho )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD_NIB_LOW ( "316-0025.u63", 0x0000, 0x0400, CRC(bec75b9c) SHA1(8abe8b63be892e6abb7a886222b9eab40c5fcda0) )
@@ -2327,7 +2329,8 @@ ROM_START( depthcho )
 	ROM_LOAD( "316-0013.u27", 0x0000, 0x0020, CRC(690ef530) SHA1(6c0de3fa87a341cd378fefb8e06bf7918db9a074) )	/* control PROM */
 	ROM_LOAD( "316-0014.u28", 0x0020, 0x0020, CRC(7b7a8492) SHA1(6ba8d891cc6eb0dd80051377b6b832e8894655e7) )	/* sequence PROM */
 ROM_END
-
+#endif
+#if 0
 ROM_START( subhunt )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD_NIB_LOW ( "dp04",         0x0000, 0x0400, CRC(0ace1aef) SHA1(071256dd63e2e449093a65a4c9b006be5e17b786) )
@@ -2347,7 +2350,7 @@ ROM_START( subhunt )
 	ROM_LOAD( "316-0013.u27", 0x0000, 0x0020, CRC(690ef530) SHA1(6c0de3fa87a341cd378fefb8e06bf7918db9a074) )	/* control PROM */
 	ROM_LOAD( "316-0014.u28", 0x0020, 0x0020, CRC(7b7a8492) SHA1(6ba8d891cc6eb0dd80051377b6b832e8894655e7) )	/* sequence PROM */
 ROM_END
-
+#endif
 
 ROM_START( safari )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2451,6 +2454,7 @@ ROM_START( sspaceat )
 	ROM_LOAD( "316-0042.u66", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
 
+#if 0
 ROM_START( sspaceat2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "81.u48",       0x0000, 0x0400, CRC(3e4b29f6) SHA1(ec99b7e156bad1f9f900fdebb289f0c9abf08647) )
@@ -2469,7 +2473,8 @@ ROM_START( sspaceat2 )
 	ROM_LOAD( "316-0043.u65", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u66", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
-
+#endif
+#if 0
 ROM_START( sspaceat3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "epr115.u48",   0x0000, 0x0400, CRC(9bc36d80) SHA1(519b3f810b133ac82f066851626b73460956a807) )
@@ -2488,7 +2493,8 @@ ROM_START( sspaceat3 )
 	ROM_LOAD( "316-0043.u65", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u66", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
-
+#endif
+#if 0
 ROM_START( sspaceatc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "139.u27",      0x0000, 0x0400, CRC(9f2112fc) SHA1(89c129ef1a95c5934a7c775994aafc91911b0051) )
@@ -2507,7 +2513,7 @@ ROM_START( sspaceatc )
 	ROM_LOAD( "316-0043.u65", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u66", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
-
+#endif
 
 /*
 Head On
@@ -2602,6 +2608,7 @@ ROM_START( headon )
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
 
+#if 0
 ROM_START( headonb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "316-163a.u27", 0x0000, 0x0400, CRC(4bb51259) SHA1(43411ffda3fe03b1d694f70791b0bab5786759c0) )
@@ -2619,7 +2626,7 @@ ROM_START( headonb )
 	ROM_LOAD( "316-0043.u87", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
-
+#endif
 
 /*
 Head On (Sidam) Notes
@@ -2641,7 +2648,7 @@ Board made by Sidam, but no Sidam copyright notice
 1x 22x2 edge connector
 1x trimmer (volume)
 */
-
+#if 0
 ROM_START( headons )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "0.1a",         0x0000, 0x0400, CRC(4bb51259) SHA1(43411ffda3fe03b1d694f70791b0bab5786759c0) )
@@ -2659,7 +2666,7 @@ ROM_START( headons )
 	ROM_LOAD( "316-0043.u87", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
-
+#endif
 
 /*
 Super Crash notes
@@ -2681,7 +2688,7 @@ Super Crash notes
 1x 4 switches dip
 1x trimmer (volume)
 */
-
+#if 0
 ROM_START( supcrash )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1-2-scrash.bin", 0x0000, 0x0800, CRC(789a8b73) SHA1(ce0b844729fc4d46ddc82635c8d5a49aa88a3797) )
@@ -2696,7 +2703,7 @@ ROM_START( supcrash )
 	ROM_LOAD( "316-0043.u87",   0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u88",   0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
-
+#endif
 
 ROM_START( headon2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2724,7 +2731,7 @@ ROM_END
     2x NE556A (sound)
     1x oscillator 15468.48
 */
-
+#if 0
 ROM_START( car2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "car2.0",      0x0000, 0x0400, CRC(37e031f9) SHA1(b8aee0db50507410e5be70d3a8574b7e9dd4a959) )
@@ -2742,6 +2749,7 @@ ROM_START( car2 )
 	ROM_REGION( 0x0020, "user1", 0 )	/* timing PROM */
 	ROM_LOAD( "316-0206.u65", 0x0000, 0x0020, CRC(9617d796) SHA1(7cff2741866095ff42eadd8022bea349ec8d2f39) )	/* control PROM */
 ROM_END
+#endif
 
 ROM_START( invho2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2769,6 +2777,7 @@ ROM_START( invho2 )
 	ROM_LOAD( "316-0206.u14", 0x0000, 0x0020, CRC(9617d796) SHA1(7cff2741866095ff42eadd8022bea349ec8d2f39) )	/* control PROM */
 ROM_END
 
+#if 0
 ROM_START( sspacaho )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "epr00001.bin", 0x0000, 0x0800, CRC(ba62f57a) SHA1(7cfc079c6afe317b6c389c06802fdf1f83858510) )
@@ -2786,7 +2795,8 @@ ROM_START( sspacaho )
 	ROM_REGION( 0x0020, "user1", 0 )	/* timing PROM */
 	ROM_LOAD( "316-0206.u14", 0x0000, 0x0020, CRC(9617d796) SHA1(7cff2741866095ff42eadd8022bea349ec8d2f39) )	/* control PROM */
 ROM_END
-
+#endif
+#if 0
 ROM_START( samurai )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "epr289.u33",   0x0000, 0x0400, CRC(a1a9cb03) SHA1(1875a86ad5938295dd5db6bb045be46eba8638ba) )
@@ -2811,6 +2821,7 @@ ROM_START( samurai )
 	ROM_LOAD( "316-0043.u87", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
+#endif
 
 ROM_START( invinco )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2908,6 +2919,7 @@ ROM_START( spacetrk )
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
 
+#if 0
 ROM_START( spacetrkc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "u33c.bin",     0x0000, 0x0400, CRC(b056b928) SHA1(1bbf5c30b226c5ca3c09fcff36a1b21132a524b6) )
@@ -2934,6 +2946,7 @@ ROM_START( spacetrkc )
 	ROM_LOAD( "316-0043.u87", 0x0000, 0x0020, CRC(e60a7960) SHA1(b8b8716e859c57c35310efc4594262afedb84823) )	/* control PROM */
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
+#endif
 
 ROM_START( carnival )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2964,6 +2977,7 @@ ROM_START( carnival )
 	ROM_LOAD( "316-0206.u14", 0x0000, 0x0020, CRC(9617d796) SHA1(7cff2741866095ff42eadd8022bea349ec8d2f39) )	/* control PROM */
 ROM_END
 
+#if 0
 ROM_START( carnivalc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "epr501",       0x0000, 0x0400, CRC(688503d2) SHA1(a1fe03c23276d458ba74f7473524918eb9b7c7e5) )
@@ -2992,6 +3006,7 @@ ROM_START( carnivalc )
 	ROM_REGION( 0x0020, "user1", 0 )	/* timing PROM */
 	ROM_LOAD( "316-0206.u14", 0x0000, 0x0020, CRC(9617d796) SHA1(7cff2741866095ff42eadd8022bea349ec8d2f39) )	/* control PROM */
 ROM_END
+#endif
 
 ROM_START( brdrline )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -3061,7 +3076,7 @@ Lower board (label "BLC200681"):
 Upper board (label "BLC300681 MADE IN ITALY"):
 7x trimmer
 */
-
+#if 0
 ROM_START( brdrlins )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1.33",       0x0000, 0x0400, CRC(df182769) SHA1(2b1b70c6282b32e0a4ed80ab4e6b20f90630e910) )
@@ -3095,7 +3110,8 @@ ROM_START( brdrlins )
 	ROM_LOAD( "93427.1", 0x0000, 0x0100, CRC(64b98dc7) SHA1(f0bb7d0b4b56cc2936ce4cbec165394f3026ed6d) )
 	ROM_LOAD( "93427.2", 0x0000, 0x0100, CRC(bda82367) SHA1(1c96453c2ae372892c39b5657cf2b252a90a10a9) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( brdrlinb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "border1.33",   0x0000, 0x0800, CRC(48387706) SHA1(b4db2f05e722812370b0b24cd15061d6fc578560) ) // karateco
@@ -3118,6 +3134,7 @@ ROM_START( brdrlinb )
 	ROM_LOAD( "bordera.15",  0x0000, 0x0020, CRC(6449e678) SHA1(421c45c8fba3c2bc2a7ebbea2c837c8fa1a5a2f3) )
 	ROM_LOAD( "borderb.14",  0x0000, 0x0020, CRC(55dcdef1) SHA1(6fbd041edc258b7e1b99bbe9526612cfb1b541f8) )
 ROM_END
+#endif
 
 ROM_START( digger )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -3189,6 +3206,7 @@ ROM_START( heiankyo )
 	ROM_LOAD( "316-0042.u88", 0x0020, 0x0020, CRC(a1506b9d) SHA1(037c3db2ea40eca459e8acba9d1506dd28d72d10) )	/* sequence PROM */
 ROM_END
 
+#if 0
 ROM_START( alphaho )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "c0.bin",       0x0000, 0x0400, CRC(db774c23) SHA1(c5042872110ae8d0c5c7629892a16b87e8f19d96) )
@@ -3211,7 +3229,7 @@ ROM_START( alphaho )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "alphaho.col",  0x0000, 0x0020, NO_DUMP )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -3221,35 +3239,35 @@ ROM_END
  *************************************/
 
 GAMEL(1977, depthch,  0,        depthch,  depthch,  0, ROT0,   "Gremlin", "Depthcharge", GAME_IMPERFECT_SOUND, layout_depthch )
-GAMEL(1977, depthcho, depthch,  depthch,  depthch,  0, ROT0,   "Gremlin", "Depthcharge (older)", GAME_IMPERFECT_SOUND, layout_depthch )
-GAME( 1977, subhunt,  depthch,  depthch,  depthch,  0, ROT0,   "Taito", "Sub Hunter", GAME_IMPERFECT_SOUND )
+//GAMEL(1977, depthcho, depthch,  depthch,  depthch,  0, ROT0,   "Gremlin", "Depthcharge (older)", GAME_IMPERFECT_SOUND, layout_depthch )
+//GAME( 1977, subhunt,  depthch,  depthch,  depthch,  0, ROT0,   "Taito", "Sub Hunter", GAME_IMPERFECT_SOUND )
 GAME( 1977, safari,   0,        safari,   safari,   0, ROT0,   "Gremlin", "Safari", GAME_NO_SOUND )
 GAME( 1978, frogs,    0,        frogs,    frogs,    0, ROT0,   "Gremlin", "Frogs", GAME_IMPERFECT_SOUND )
 GAME( 1979, sspaceat, 0,        sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (upright set 1)", GAME_NO_SOUND )
-GAME( 1979, sspaceat2,sspaceat, sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (upright set 2)", GAME_NO_SOUND )
-GAME( 1979, sspaceat3,sspaceat, sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (upright set 3)", GAME_NO_SOUND )
-GAME( 1979, sspaceatc,sspaceat, sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (cocktail)", GAME_NO_SOUND )
-GAME( 1979, sspacaho, 0,        sspacaho, sspacaho, 0, ROT270, "Sega", "Space Attack / Head On", GAME_NO_SOUND )
+//GAME( 1979, sspaceat2,sspaceat, sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (upright set 2)", GAME_NO_SOUND )
+//GAME( 1979, sspaceat3,sspaceat, sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (upright set 3)", GAME_NO_SOUND )
+//GAME( 1979, sspaceatc,sspaceat, sspaceat, sspaceat, 0, ROT270, "Sega", "Space Attack (cocktail)", GAME_NO_SOUND )
+//GAME( 1979, sspacaho, 0,        sspacaho, sspacaho, 0, ROT270, "Sega", "Space Attack / Head On", GAME_NO_SOUND )
 GAME( 1979, headon,   0,        headon,   headon,   0, ROT0,   "Gremlin", "Head On (2 players)",  GAME_IMPERFECT_SOUND )
-GAME( 1979, headonb,  headon,   headon,   headon,   0, ROT0,   "Gremlin", "Head On (1 player)",  GAME_IMPERFECT_SOUND )
-GAME( 1979, headons,  headon,   headon,   headon,   0, ROT0,   "[Gremlin] (Sidam bootleg)", "Head On (Sidam bootleg)",  GAME_IMPERFECT_SOUND )
-GAME( 1979, supcrash, headon,   headon,   supcrash, 0, ROT0,   "[Gremlim] (Video G Electronic Games bootleg)", "Super Crash (bootleg of Head On)", GAME_NO_SOUND )
+//GAME( 1979, headonb,  headon,   headon,   headon,   0, ROT0,   "Gremlin", "Head On (1 player)",  GAME_IMPERFECT_SOUND )
+//GAME( 1979, headons,  headon,   headon,   headon,   0, ROT0,   "[Gremlin] (Sidam bootleg)", "Head On (Sidam bootleg)",  GAME_IMPERFECT_SOUND )
+//GAME( 1979, supcrash, headon,   headon,   supcrash, 0, ROT0,   "[Gremlim] (Video G Electronic Games bootleg)", "Super Crash (bootleg of Head On)", GAME_NO_SOUND )
 GAME( 1979, headon2,  0,        headon2,  headon2,  0, ROT0,   "Sega", "Head On 2",  GAME_IMPERFECT_SOUND )
-GAME( 1979, car2,     headon2,  headon2,  car2,     0, ROT0,   "[Sega] (RZ Bologna bootleg)", "Car 2 (bootleg of Head On 2)",  GAME_IMPERFECT_SOUND ) // title still says 'HeadOn 2'
+//GAME( 1979, car2,     headon2,  headon2,  car2,     0, ROT0,   "[Sega] (RZ Bologna bootleg)", "Car 2 (bootleg of Head On 2)",  GAME_IMPERFECT_SOUND ) // title still says 'HeadOn 2'
 GAME( 1979, invho2,   0,        invho2,   invho2,   0, ROT270, "Sega", "Invinco / Head On 2", GAME_IMPERFECT_SOUND )
 GAME( 1980, nsub,     0,        nsub,     nsub,     0, ROT270, "Sega", "N-Sub (upright)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND )
-GAME( 1980, samurai,  0,        samurai,  samurai,  0, ROT270, "Sega", "Samurai", GAME_NO_SOUND )
+//GAME( 1980, samurai,  0,        samurai,  samurai,  0, ROT270, "Sega", "Samurai", GAME_NO_SOUND )
 GAME( 1979, invinco,  0,        invinco,  invinco,  0, ROT270, "Sega", "Invinco", GAME_IMPERFECT_SOUND )
 GAME( 1979, invds,    0,        invds,    invds,    0, ROT270, "Sega", "Invinco / Deep Scan", GAME_IMPERFECT_SOUND )
 GAME( 1980, tranqgun, 0,        tranqgun, tranqgun, 0, ROT270, "Sega", "Tranquillizer Gun", GAME_NO_SOUND )
 GAME( 1980, spacetrk, 0,        spacetrk, spacetrk, 0, ROT270, "Sega", "Space Trek (upright)", GAME_NO_SOUND )
-GAME( 1980, spacetrkc,spacetrk, spacetrk, sptrekct, 0, ROT270, "Sega", "Space Trek (cocktail)", GAME_NO_SOUND )
+//GAME( 1980, spacetrkc,spacetrk, spacetrk, sptrekct, 0, ROT270, "Sega", "Space Trek (cocktail)", GAME_NO_SOUND )
 GAME( 1980, carnival, 0,        carnival, carnival, 0, ROT270, "Sega", "Carnival (upright)", GAME_IMPERFECT_SOUND )
-GAME( 1980, carnivalc,carnival, carnival, carnvckt, 0, ROT270, "Sega", "Carnival (cocktail)",  GAME_IMPERFECT_SOUND )
+//GAME( 1980, carnivalc,carnival, carnival, carnvckt, 0, ROT270, "Sega", "Carnival (cocktail)",  GAME_IMPERFECT_SOUND )
 GAME( 1981, brdrline, 0,        brdrline, brdrline, 0, ROT270, "Sega", "Borderline", GAME_NO_SOUND )
-GAME( 1981, brdrlins, brdrline, brdrline, brdrline, 0, ROT270, "[Sega] (Sidam bootleg)", "Borderline (Sidam bootleg)", GAME_NO_SOUND )
-GAME( 1981, brdrlinb, brdrline, brdrline, brdrline, 0, ROT270, "[Sega] (Karateco bootleg)", "Borderline (Karateco bootleg)", GAME_NO_SOUND )
+//GAME( 1981, brdrlins, brdrline, brdrline, brdrline, 0, ROT270, "[Sega] (Sidam bootleg)", "Borderline (Sidam bootleg)", GAME_NO_SOUND )
+//GAME( 1981, brdrlinb, brdrline, brdrline, brdrline, 0, ROT270, "[Sega] (Karateco bootleg)", "Borderline (Karateco bootleg)", GAME_NO_SOUND )
 GAME( 1980, digger,   0,        digger,   digger,   0, ROT270, "Sega", "Digger", GAME_NO_SOUND )
 GAME( 1981, pulsar,   0,        pulsar,   pulsar,   0, ROT270, "Sega", "Pulsar", GAME_IMPERFECT_SOUND )
 GAME( 1979, heiankyo, 0,        heiankyo, heiankyo, 0, ROT270, "Denki Onkyo", "Heiankyo Alien", GAME_NO_SOUND )
-GAME( 19??, alphaho,  0,        alphaho,  alphaho,  0, ROT270, "Data East Corporation", "Alpha Fighter / Head On", GAME_WRONG_COLORS | GAME_NO_SOUND )
+//GAME( 19??, alphaho,  0,        alphaho,  alphaho,  0, ROT270, "Data East Corporation", "Alpha Fighter / Head On", GAME_WRONG_COLORS | GAME_NO_SOUND )

@@ -37,7 +37,7 @@ Dumping Notes:
     DMPAL16R6JC     315-5072.ic9, 315-5071.ic10
     DMPAL12H6JC     315-5070.ic97
 */
-
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -512,7 +512,7 @@ static DRIVER_INIT( gpworld )
 	brake_gas = 0;
 	ldp_write_latch = ldp_read_latch = 0;
 }
-
+#endif
 
 /*    YEAR  NAME      PARENT   MACHINE  INPUT    INIT     MONITOR  COMPANY  FULLNAME    FLAGS) */
-GAME( 1984, gpworld,  0,       gpworld, gpworld, gpworld, ROT0,    "SEGA",  "GP World",	GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1984, gpworld,  0,       gpworld, gpworld, gpworld, ROT0,    "SEGA",  "GP World",	GAME_NOT_WORKING|GAME_NO_SOUND)

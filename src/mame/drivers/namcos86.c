@@ -402,11 +402,14 @@ ADDRESS_MAP_END
 CPU2_MEMORY( hopmappy, UNUSED, UNUSED, UNUSED, UNUSED, UNUSED, 0x9000, UNUSED )
 CPU2_MEMORY( skykiddx, UNUSED, UNUSED, UNUSED, UNUSED, UNUSED, 0x9000, 0x9400 )
 CPU2_MEMORY( roishtar, 0x0000, 0x6000, 0x4000, UNUSED, UNUSED, 0xa000, 0xb000 )
+#if 0
 CPU2_MEMORY( genpeitd, 0x4000, 0x0000, 0x2000, UNUSED, UNUSED, 0xb000, 0x8800 )
+#endif
 CPU2_MEMORY( rthunder, 0x0000, 0x2000, 0x4000, 0x6000, 0xd800, 0x8000, 0x8800 )
+#if 0
 CPU2_MEMORY( wndrmomo, 0x2000, 0x4000, 0x6000, UNUSED, UNUSED, 0xc000, 0xc800 )
+#endif
 #undef UNUSED
-
 
 #define MCU_MEMORY(NAME,ADDR_LOWROM,ADDR_INPUT,ADDR_UNK1,ADDR_UNK2)			\
 static ADDRESS_MAP_START( NAME##_mcu_map, ADDRESS_SPACE_PROGRAM, 8 )					\
@@ -426,14 +429,19 @@ static ADDRESS_MAP_START( NAME##_mcu_map, ADDRESS_SPACE_PROGRAM, 8 )					\
 	AM_RANGE(ADDR_UNK2, ADDR_UNK2) AM_WRITENOP /* ??? written (not always) at end of interrupt */	\
 ADDRESS_MAP_END
 
+
 #define UNUSED 0x4000
 /*                    LOWROM   INPUT    UNK1    UNK2 */
 MCU_MEMORY( hopmappy, UNUSED, 0x2000, 0x8000, 0x8800 )
 MCU_MEMORY( skykiddx, UNUSED, 0x2000, 0x8000, 0x8800 )
 MCU_MEMORY( roishtar, 0x0000, 0x6000, 0x8000, 0x9800 )
+#if 0
 MCU_MEMORY( genpeitd, 0x4000, 0x2800, 0xa000, 0xa800 )
+#endif
 MCU_MEMORY( rthunder, 0x4000, 0x2000, 0xb000, 0xb800 )
+#if 0
 MCU_MEMORY( wndrmomo, 0x4000, 0x3800, 0xc000, 0xc800 )
+#endif
 #undef UNUSED
 
 
@@ -492,7 +500,7 @@ static INPUT_PORTS_START( hopmappy )
 	PORT_DIPSETTING(    0x20, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x60, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x40, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:5,4")
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:5,4")
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x18, "3" )
@@ -581,7 +589,7 @@ static INPUT_PORTS_START( skykiddx )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 
 	PORT_START("DSWB")
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
 	PORT_DIPSETTING(    0x80, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -669,6 +677,7 @@ static INPUT_PORTS_START( roishtar )
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_6C ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( genpeitd )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* button 3 player 2 */
@@ -742,6 +751,7 @@ static INPUT_PORTS_START( genpeitd )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( rthunder )
 	PORT_START("IN0")
@@ -797,7 +807,7 @@ static INPUT_PORTS_START( rthunder )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 
 	PORT_START("DSWB")
-	PORT_DIPNAME( 0x80, 0x80, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:1")
+	PORT_DIPNAME( 0x80, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:1")
 	PORT_DIPSETTING(    0x80, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x40, 0x40, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SWB:2")
@@ -824,6 +834,7 @@ static INPUT_PORTS_START( rthunder )
 	PORT_DIPSETTING(    0x01, "6" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( rthundro )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* button 3 player 2 */
@@ -878,7 +889,7 @@ static INPUT_PORTS_START( rthundro )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_2C ) )
 
 	PORT_START("DSWB")
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:2,1")
 	PORT_DIPSETTING(    0x80, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -896,7 +907,8 @@ static INPUT_PORTS_START( rthundro )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( wndrmomo )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* button 3 player 2 */
@@ -967,7 +979,7 @@ static INPUT_PORTS_START( wndrmomo )
 	PORT_DIPSETTING(    0x01, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /*******************************************************************/
 
@@ -1086,7 +1098,7 @@ static MACHINE_DRIVER_START( roishtar )
 	MDRV_CPU_PROGRAM_MAP(roishtar_mcu_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( genpeitd )
 
 	/* basic machine hardware */
@@ -1101,7 +1113,7 @@ static MACHINE_DRIVER_START( genpeitd )
 	MDRV_SOUND_ADD("namco2", NAMCO_63701X, 6000000)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( rthunder )
 
@@ -1118,7 +1130,7 @@ static MACHINE_DRIVER_START( rthunder )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( wndrmomo )
 
 	/* basic machine hardware */
@@ -1133,7 +1145,7 @@ static MACHINE_DRIVER_START( wndrmomo )
 	MDRV_SOUND_ADD("namco2", NAMCO_63701X, 6000000)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /***************************************************************************
@@ -1178,6 +1190,7 @@ ROM_START( skykiddx )
 	/* the ROM/voice expansion board is not present in this game */
 ROM_END
 
+#if 0
 ROM_START( skykiddxo )
 	ROM_REGION( 0x18000, "cpu1", 0 )
 	ROM_LOAD( "sk3_1.9c",     0x08000, 0x8000, CRC(5722a291) SHA1(0b3ca2585bf5c18214c1337dce8f92027e9d78c2) )
@@ -1213,6 +1226,7 @@ ROM_START( skykiddxo )
 
 	/* the ROM/voice expansion board is not present in this game */
 ROM_END
+#endif
 
 ROM_START( hopmappy )
 	ROM_REGION( 0x18000, "cpu1", 0 )
@@ -1291,6 +1305,7 @@ ROM_START( roishtar )
 	/* the ROM/voice expansion board is not present in this game */
 ROM_END
 
+#if 0
 ROM_START( genpeitd )
 	ROM_REGION( 0x18000, "cpu1", 0 )
 	ROM_LOAD( "gt1_1b.9c",    0x08000, 0x8000, CRC(75396194) SHA1(2a526064fb91b2796c913f3050867352ac63e643) )
@@ -1341,6 +1356,7 @@ ROM_START( genpeitd )
 	ROM_LOAD( "gt1_19.k3",    0x40000, 0x20000, CRC(38e11f6c) SHA1(52dea9d444d5a0421db4a8bf5c79a9d901b6f005) )
 	/* m3 empty */
 ROM_END
+#endif
 
 ROM_START( rthunder )
 	ROM_REGION( 0x18000, "cpu1", 0 )
@@ -1393,6 +1409,7 @@ ROM_START( rthunder )
 	/* m3 empty */
 ROM_END
 
+#if 0
 ROM_START( rthundero )
 	ROM_REGION( 0x18000, "cpu1", 0 )
 	ROM_LOAD( "r1",           0x8000, 0x8000, CRC(6f8c1252) SHA1(586f2e33dd16f31131e4ae9423d639fdc6555c9c) )
@@ -1443,7 +1460,8 @@ ROM_START( rthundero )
 	/* k3 empty */
 	/* m3 empty */
 ROM_END
-
+#endif
+#if 0
 ROM_START( wndrmomo )
 	ROM_REGION( 0x18000, "cpu1", 0 )
 	ROM_LOAD( "wm1_1.9c",     0x8000, 0x8000, CRC(34b50bf0) SHA1(112c8c8a0a16382008cacd2e484f91fa9338d10a) )
@@ -1494,8 +1512,7 @@ ROM_START( wndrmomo )
 	ROM_LOAD( "wm1_19.k3",    0x40000, 0x10000, CRC(d288e912) SHA1(d0db58d7ed3d8cf895e031901f91f810f0e18709) )
 	ROM_LOAD( "wm1_20.m3",    0x60000, 0x10000, CRC(076a72cb) SHA1(0d0d74a6b11b07a2d768567e7bc06cf08bbcd68f) )
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT( namco86 )
 {
@@ -1558,10 +1575,10 @@ static DRIVER_INIT( namco86 )
 
 
 GAME( 1986, skykiddx, 0,        skykiddx, skykiddx, namco86, ROT180, "Namco", "Sky Kid Deluxe (set 1)", 0 )
-GAME( 1986, skykiddxo,skykiddx, skykiddx, skykiddx, namco86, ROT180, "Namco", "Sky Kid Deluxe (set 2)", 0 )
+//GAME( 1986, skykiddxo,skykiddx, skykiddx, skykiddx, namco86, ROT180, "Namco", "Sky Kid Deluxe (set 2)", 0 )
 GAME( 1986, hopmappy, 0,        hopmappy, hopmappy, namco86, ROT0,   "Namco", "Hopping Mappy", 0 )
 GAME( 1986, roishtar, 0,        roishtar, roishtar, namco86, ROT0,   "Namco", "The Return of Ishtar", 0 )
-GAME( 1986, genpeitd, 0,        genpeitd, genpeitd, namco86, ROT0,   "Namco", "Genpei ToumaDen", 0 )
+//GAME( 1986, genpeitd, 0,        genpeitd, genpeitd, namco86, ROT0,   "Namco", "Genpei ToumaDen", 0 )
 GAME( 1986, rthunder, 0,        rthunder, rthunder, namco86, ROT0,   "Namco", "Rolling Thunder (new version)", 0 )
-GAME( 1986, rthundero,rthunder, rthunder, rthundro, namco86, ROT0,   "Namco", "Rolling Thunder (old version)", 0 )
-GAME( 1987, wndrmomo, 0,        wndrmomo, wndrmomo, namco86, ROT0,   "Namco", "Wonder Momo", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1986, rthundero,rthunder, rthunder, rthundro, namco86, ROT0,   "Namco", "Rolling Thunder (old version)", 0 )
+//GAME( 1987, wndrmomo, 0,        wndrmomo, wndrmomo, namco86, ROT0,   "Namco", "Wonder Momo", GAME_IMPERFECT_GRAPHICS )

@@ -152,6 +152,7 @@ static ADDRESS_MAP_START( bloodbro_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0e0004, 0x0e0005) AM_READ_PORT("IN1")
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( weststry_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x080000, 0x08afff) AM_RAM
@@ -169,7 +170,7 @@ static ADDRESS_MAP_START( weststry_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x128000, 0x1287ff) AM_RAM_WRITE(paletteram16_xxxxBBBBGGGGRRRR_word_w) AM_BASE(&paletteram16)
 	AM_RANGE(0x120000, 0x128fff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 /* Input Ports */
 
 #define BLOODBRO_COINAGE \
@@ -232,7 +233,7 @@ static INPUT_PORTS_START( weststry_base )
     */
 	PORT_DIPUNKNOWN_DIPLOC( 0x0040, IP_ACTIVE_LOW, "SW1:7" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0080, IP_ACTIVE_LOW, "SW1:8" )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )             PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0100, DEF_STR( Lives ) )             PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
@@ -282,14 +283,14 @@ static INPUT_PORTS_START( weststry_base )
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( weststry )
 	PORT_INCLUDE( weststry_base )
 
 	PORT_START("COIN")	/* referenced by seibu sound board */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( bloodbro )
 	PORT_INCLUDE( weststry_base )
@@ -312,7 +313,7 @@ static INPUT_PORTS_START( skysmash )
 	BLOODBRO_COINAGE
 	PORT_DIPUNUSED_DIPLOC( 0x0040, IP_ACTIVE_LOW, "SW1:7" )      /* see notes */
 	PORT_DIPUNUSED_DIPLOC( 0x0080, IP_ACTIVE_LOW, "SW1:8" )      /* see notes */
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )             PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0100, DEF_STR( Lives ) )             PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0100, "5" )
@@ -405,6 +406,7 @@ static const gfx_layout spritelayout =
 	128*8	/* every sprite takes 128 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout weststry_textlayout =
 {
 	8,8,	/* 8*8 sprites */
@@ -415,7 +417,8 @@ static const gfx_layout weststry_textlayout =
         { 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8	/* every sprite takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout weststry_backlayout =
 {
 	16,16,	/* 16*16 sprites */
@@ -428,7 +431,8 @@ static const gfx_layout weststry_backlayout =
 			8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout weststry_spritelayout =
 {
 	16,16,	/* 16*16 sprites */
@@ -441,7 +445,7 @@ static const gfx_layout weststry_spritelayout =
 			8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
 /* Graphics Decode Info */
 
 static GFXDECODE_START( bloodbro )
@@ -451,13 +455,14 @@ static GFXDECODE_START( bloodbro )
 	GFXDECODE_ENTRY( "gfx3", 0x00000, spritelayout, 0x00*16,  0x10 ) /* Sprites */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( weststry )
 	GFXDECODE_ENTRY( "gfx1", 0x00000, weststry_textlayout,     16*16,  0x10 )
 	GFXDECODE_ENTRY( "gfx2", 0x00000, weststry_backlayout,     48*16,  0x10 )
 	GFXDECODE_ENTRY( "gfx2", 0x80000, weststry_backlayout,     32*16,  0x10 )
 	GFXDECODE_ENTRY( "gfx3", 0x00000, weststry_spritelayout,    0*16,  0x10 )
 GFXDECODE_END
-
+#endif
 
 /* Machine Drivers */
 
@@ -490,6 +495,7 @@ static MACHINE_DRIVER_START( bloodbro )
 	SEIBU_SOUND_SYSTEM_YM3812_RAIDEN_INTERFACE(XTAL_7_15909MHz/2, XTAL_12MHz/12)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( weststry )
 	MDRV_IMPORT_FROM(bloodbro)
 
@@ -502,6 +508,7 @@ static MACHINE_DRIVER_START( weststry )
 
 	MDRV_VIDEO_UPDATE(weststry)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( skysmash )
 	MDRV_IMPORT_FROM(bloodbro)
@@ -540,6 +547,7 @@ ROM_START( bloodbro )
 	ROM_LOAD( "bb_08.bin",    0x00000, 0x20000, CRC(deb1b975) SHA1(08f2e9a0a23171201b71d381d091edcd3787c287) )
 ROM_END
 
+#if 0
 ROM_START( bloodbroa )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "2j.21",    0x00001, 0x20000, CRC(e8ca21b8) SHA1(65330368c29ec64ca03124d28a7f8b49d7a15566) )
@@ -565,7 +573,8 @@ ROM_START( bloodbroa )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
 	ROM_LOAD( "bb_08.bin",    0x00000, 0x20000, CRC(deb1b975) SHA1(08f2e9a0a23171201b71d381d091edcd3787c287) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( weststry )
 	ROM_REGION( 0x80000, "maincpu", 0 )	/* 64k for cpu code */
 	ROM_LOAD16_BYTE( "ws13.bin",    0x00001, 0x20000, CRC(158e302a) SHA1(52cc1bf526424ff025a6b79f3fc7bba4b9bbfcbb) )
@@ -611,6 +620,7 @@ ROM_START( weststry )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
 	ROM_LOAD( "bb_08.bin",    0x00000, 0x20000, CRC(deb1b975) SHA1(08f2e9a0a23171201b71d381d091edcd3787c287) )
 ROM_END
+#endif
 
 ROM_START( skysmash )
 	ROM_REGION( 0x80000, "maincpu", 0 )
@@ -639,7 +649,7 @@ ROM_START( skysmash )
 ROM_END
 
 /* Driver Initialization */
-
+#if 0
 static DRIVER_INIT( weststry )
 {
 	UINT8 *gfx = memory_region(machine, "gfx3");
@@ -650,10 +660,12 @@ static DRIVER_INIT( weststry )
 	for (i = 0; i < len; i++)
 		gfx[i] = ~gfx[i];
 }
+#endif
+
 
 /* Game Drivers */
 
 GAME( 1990, bloodbro, 0,        bloodbro, bloodbro, 0,        ROT0,   "Tad", "Blood Bros. (set 1)", GAME_NO_COCKTAIL )
-GAME( 1990, bloodbroa,bloodbro, bloodbro, bloodbro, 0,        ROT0,   "Tad", "Blood Bros. (set 2)", GAME_NO_COCKTAIL )
-GAME( 1990, weststry, bloodbro, weststry, weststry, weststry, ROT0,   "bootleg", "West Story", GAME_NO_COCKTAIL | GAME_NO_SOUND )
+//GAME( 1990, bloodbroa,bloodbro, bloodbro, bloodbro, 0,        ROT0,   "Tad", "Blood Bros. (set 2)", GAME_NO_COCKTAIL )
+//GAME( 1990, weststry, bloodbro, weststry, weststry, weststry, ROT0,   "bootleg", "West Story", GAME_NO_COCKTAIL | GAME_NO_SOUND )
 GAME( 1990, skysmash, 0,        skysmash, skysmash, 0,        ROT270, "Nihon System", "Sky Smasher", 0 )

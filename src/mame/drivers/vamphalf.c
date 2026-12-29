@@ -41,9 +41,10 @@ static int palshift;
 static int semicom_prot_idx;
 static int semicom_prot_which = 0;
 static UINT16 semicom_prot_data[2];
-
+#if 0
 static UINT16 finalgdr_backupram_bank;
 static UINT8 *finalgdr_backupram;
+#endif
 
 static READ16_DEVICE_HANDLER( oki_r )
 {
@@ -91,12 +92,14 @@ static WRITE32_HANDLER( eeprom32_w )
 	eeprom_set_clock_line((data & 0x02) ? ASSERT_LINE : CLEAR_LINE );
 }
 
+#if 0
 static WRITE32_HANDLER( finalgdr_eeprom_w )
 {
 	eeprom_write_bit(data & 0x4000);
 	eeprom_set_cs_line((data & 0x1000) ? CLEAR_LINE : ASSERT_LINE );
 	eeprom_set_clock_line((data & 0x2000) ? ASSERT_LINE : CLEAR_LINE );
 }
+#endif
 
 static WRITE16_HANDLER( flipscreen_w )
 {
@@ -143,12 +146,14 @@ static WRITE32_HANDLER( wyvernwg_prot_w )
 	semicom_prot_idx = 8;
 }
 
+#if 0
 static READ32_HANDLER( finalgdr_prot_r )
 {
 	semicom_prot_idx--;
 	return (semicom_prot_data[semicom_prot_which] & (1 << semicom_prot_idx)) ? 0x8000 : 0;
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( finalgdr_prot_w )
 {
 /*
@@ -164,27 +169,32 @@ F94B
 
 	semicom_prot_idx = 8;
 }
-
+#endif
+#if 0
 static WRITE32_DEVICE_HANDLER( finalgdr_oki_bank_w )
 {
 	okim6295_set_bank_base(device, 0x40000 * ((data & 0x300) >> 8));
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( finalgdr_backupram_bank_w )
 {
 	finalgdr_backupram_bank = (data & 0xff000000) >> 24;
 }
-
+#endif
+#if 0
 static READ32_HANDLER( finalgdr_backupram_r )
 {
 	return finalgdr_backupram[offset + finalgdr_backupram_bank * 0x80] << 24;
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( finalgdr_backupram_w )
 {
 	finalgdr_backupram[offset + finalgdr_backupram_bank * 0x80] = data >> 24;
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( finalgdr_prize_w )
 {
 	if(data & 0x1000000)
@@ -202,6 +212,7 @@ static WRITE32_HANDLER( finalgdr_prize_w )
 		// prize 3
 	}
 }
+#endif
 
 static WRITE32_DEVICE_HANDLER( aoh_oki_bank_w )
 {
@@ -241,6 +252,7 @@ static ADDRESS_MAP_START( misncrft_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x580, 0x583) AM_READ(eeprom_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( coolmini_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x200, 0x203) AM_WRITE(flipscreen_w)
 	AM_RANGE(0x300, 0x303) AM_READ_PORT("SYSTEM")
@@ -251,6 +263,7 @@ static ADDRESS_MAP_START( coolmini_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x546, 0x547) AM_DEVREADWRITE8("ym", ym2151_status_port_r, ym2151_data_port_w, 0x00ff)
 	AM_RANGE(0x7c0, 0x7c3) AM_READ(eeprom_r)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( suplup_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x020, 0x023) AM_WRITE(eeprom_w)
@@ -272,6 +285,7 @@ static ADDRESS_MAP_START( wyvernwg_io, ADDRESS_SPACE_IO, 32 )
 	AM_RANGE(0x7c00, 0x7c03) AM_READ(eeprom32_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( finalgdr_io, ADDRESS_SPACE_IO, 32 )
 	AM_RANGE(0x2400, 0x2403) AM_READ(finalgdr_prot_r)
 	AM_RANGE(0x2800, 0x2803) AM_WRITE(finalgdr_backupram_bank_w)
@@ -288,6 +302,7 @@ static ADDRESS_MAP_START( finalgdr_io, ADDRESS_SPACE_IO, 32 )
 	AM_RANGE(0x6060, 0x6063) AM_WRITE(finalgdr_prize_w)
 	AM_RANGE(0x60a0, 0x60a3) AM_DEVWRITE("oki", finalgdr_oki_bank_w)
 ADDRESS_MAP_END
+#endif 
 
 static ADDRESS_MAP_START( jmpbreak_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x0c0, 0x0c3) AM_NOP // ?
@@ -512,6 +527,7 @@ static INPUT_PORTS_START( common )
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( finalgdr )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x00010000, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_PLAYER(1)
@@ -541,6 +557,7 @@ static INPUT_PORTS_START( finalgdr )
 	PORT_BIT( 0x00400000, IP_ACTIVE_LOW, IPT_SERVICE1 )
 	PORT_SERVICE_NO_TOGGLE( 0x00800000, IP_ACTIVE_LOW )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( aoh )
 	PORT_START("P1_P2")
@@ -641,6 +658,7 @@ static NVRAM_HANDLER( 93C46_vamphalf )
 	}
 }
 
+#if 0
 static NVRAM_HANDLER( finalgdr )
 {
 	if (read_or_write)
@@ -658,6 +676,7 @@ static NVRAM_HANDLER( finalgdr )
 		}
 	}
 }
+#endif
 
 static ADDRESS_MAP_START( qs1000_prg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE( 0x0000, 0xffff) AM_ROM
@@ -737,6 +756,7 @@ static MACHINE_DRIVER_START( misncrft )
 	MDRV_IMPORT_FROM(sound_qs1000)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( coolmini )
 	MDRV_IMPORT_FROM(common)
 	MDRV_CPU_MODIFY("maincpu")
@@ -744,6 +764,7 @@ static MACHINE_DRIVER_START( coolmini )
 
 	MDRV_IMPORT_FROM(sound_ym_oki)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( suplup )
 	MDRV_IMPORT_FROM(common)
@@ -770,6 +791,7 @@ static MACHINE_DRIVER_START( wyvernwg )
 	MDRV_IMPORT_FROM(sound_qs1000)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( finalgdr )
 	MDRV_IMPORT_FROM(common)
 	MDRV_CPU_REPLACE("maincpu", E132T, 50000000)	/* 50 MHz */
@@ -780,6 +802,7 @@ static MACHINE_DRIVER_START( finalgdr )
 
 	MDRV_IMPORT_FROM(sound_ym_oki)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( aoh )
 	MDRV_CPU_ADD("maincpu", E132XN, 20000000*4)	/* 4x internal multiplier */
@@ -880,7 +903,7 @@ ROM_START( vamphalf )
 	ROM_LOAD( "snd.vrom1", 0x00000, 0x40000, CRC(ee9e371e) SHA1(3ead5333121a77d76e4e40a0e0bf0dbc75f261eb) )
 ROM_END
 
-
+#if 0
 ROM_START( vamphalfk )
 	ROM_REGION16_BE( 0x100000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code */
 	/* 0 - 0x80000 empty */
@@ -895,7 +918,7 @@ ROM_START( vamphalfk )
 	ROM_REGION( 0x40000, "oki", 0 ) /* Oki Samples */
 	ROM_LOAD( "snd.vrom1", 0x00000, 0x40000, CRC(ee9e371e) SHA1(3ead5333121a77d76e4e40a0e0bf0dbc75f261eb) )
 ROM_END
-
+#endif
 /*
 
 Super Lup Lup Puzzle / Lup Lup Puzzle
@@ -955,6 +978,7 @@ ROM_START( suplup ) /* version 4.0 / 990518 - also has 'Puzzle Bang Bang' title 
 	ROM_LOAD( "vrom1.bin", 0x00000, 0x40000, CRC(34a56987) SHA1(4d8983648a7f0acf43ff4c9c8aa6c8640ee2bbfe) )
 ROM_END
 
+#if 0
 ROM_START( luplup ) /* version 3.0 / 990128 */
 	ROM_REGION16_BE( 0x100000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "luplup-rom1.v30", 0x00000, 0x80000, CRC(9ea67f87) SHA1(73d16c056a8d64743181069a01559a43fee529a3) )
@@ -972,8 +996,8 @@ ROM_START( luplup ) /* version 3.0 / 990128 */
 	ROM_REGION( 0x0400, "plds", 0 )
 	ROM_LOAD( "gal22v10b.gal1", 0x0000, 0x02e5, NO_DUMP ) /* GAL is read protected */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( luplup29 ) /* version 2.9 / 990108 */
 	ROM_REGION16_BE( 0x100000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "luplup-rom1.v29", 0x00000, 0x80000, CRC(36a8b8c1) SHA1(fed3eb2d83adc1b071a12ce5d49d4cab0ca20cc7) )
@@ -988,8 +1012,8 @@ ROM_START( luplup29 ) /* version 2.9 / 990108 */
 	ROM_REGION( 0x40000, "oki", 0 ) /* Oki Samples */
 	ROM_LOAD( "vrom1.bin", 0x00000, 0x40000, CRC(34a56987) SHA1(4d8983648a7f0acf43ff4c9c8aa6c8640ee2bbfe) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( puzlbang ) /* version 2.8 / 990106 - Korea only, cannot select title or language */
 	ROM_REGION16_BE( 0x100000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "pbb-rom1.v28", 0x00000, 0x80000, CRC(fd21c5ff) SHA1(bc6314bbb2495c140788025153c893d5fd00bdc1) )
@@ -1004,7 +1028,7 @@ ROM_START( puzlbang ) /* version 2.8 / 990106 - Korea only, cannot select title 
 	ROM_REGION( 0x40000, "oki", 0 ) /* Oki Samples */
 	ROM_LOAD( "vrom1.bin", 0x00000, 0x40000, CRC(34a56987) SHA1(4d8983648a7f0acf43ff4c9c8aa6c8640ee2bbfe) )
 ROM_END
-
+#endif
 /*
 
 Jumping Break
@@ -1102,7 +1126,7 @@ F-E1-16-008
 |-------------------------------------------------------|
 
 */
-
+#if 0
 ROM_START( coolmini )
 	ROM_REGION16_BE( 0x100000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "cm-rom1.040", 0x00000, 0x80000, CRC(9688fa98) SHA1(d5ebeb1407980072f689c3b3a5161263c7082e9a) )
@@ -1121,7 +1145,7 @@ ROM_START( coolmini )
 	ROM_REGION( 0x40000, "oki", 0 ) /* Oki Samples */
 	ROM_LOAD( "cm-vrom1.020", 0x00000, 0x40000, CRC(fcc28081) SHA1(44031df0ee28ca49df12bcb73c83299fac205e21) )
 ROM_END
-
+#endif
 /*
 
 Date Quiz Go Go Episode 2
@@ -1130,7 +1154,7 @@ SemiCom, 2000
 F-E1-16-010
 
 */
-
+#if 0
 ROM_START( dquizgo2 )
 	ROM_REGION16_BE( 0x100000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "rom1",         0x00000, 0x080000, CRC(81eef038) SHA1(9c925d1ef261ea85069925ccd1a5aeb939f55d5a) )
@@ -1149,7 +1173,7 @@ ROM_START( dquizgo2 )
 	ROM_REGION( 0x40000, "oki", 0 ) /* Oki Samples */
 	ROM_LOAD( "vrom1", 0x00000, 0x40000, CRC(24d5b55f) SHA1(cb4d3a22440831e37df0a7fe5433bea708d60f31) )
 ROM_END
-
+#endif
 /*
 
 Wyvern Wings (c) 2001 SemiCom, Game Vision License
@@ -1344,7 +1368,7 @@ SW1 is the reset button
 SW2 is the setup button
 
 */
-
+#if 0
 ROM_START( finalgdr ) /* version 2.20.5915, Korea only */
 	ROM_REGION32_BE( 0x100000, "user1", 0 ) /* Hyperstone CPU Code */
 	/* rom0 empty */
@@ -1371,7 +1395,7 @@ ROM_START( finalgdr ) /* version 2.20.5915, Korea only */
 	ROM_COPY( "user2", 0x000000, 0x0c0000, 0x020000)
 	ROM_COPY( "user2", 0x060000, 0x0e0000, 0x020000)
 ROM_END
-
+#endif
 /*
 Age Of Heroes - Silkroad 2
 Unico, 2001
@@ -1472,6 +1496,7 @@ static READ16_HANDLER( vamphalf_speedup_r )
 	return wram[(0x4a840/2)+offset];
 }
 
+#if 0
 static READ16_HANDLER( vamphafk_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0x82de)
@@ -1484,6 +1509,7 @@ static READ16_HANDLER( vamphafk_speedup_r )
 
 	return wram[(0x4a6d0/2)+offset];
 }
+#endif
 
 static READ16_HANDLER( misncrft_speedup_r )
 {
@@ -1498,6 +1524,7 @@ static READ16_HANDLER( misncrft_speedup_r )
 	return wram[(0x72eb4/2)+offset];
 }
 
+#if 0
 static READ16_HANDLER( coolmini_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0x75f7a)
@@ -1510,6 +1537,7 @@ static READ16_HANDLER( coolmini_speedup_r )
 
 	return wram[(0xd2e80/2)+offset];
 }
+#endif
 
 static READ16_HANDLER( suplup_speedup_r )
 {
@@ -1524,6 +1552,7 @@ static READ16_HANDLER( suplup_speedup_r )
 	return wram[(0x11605c/2)+offset];
 }
 
+#if 0
 static READ16_HANDLER( luplup_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0xaefac )
@@ -1536,7 +1565,8 @@ static READ16_HANDLER( luplup_speedup_r )
 
 	return wram[(0x115e84/2)+offset];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( luplup29_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0xae6c0 )
@@ -1549,7 +1579,8 @@ static READ16_HANDLER( luplup29_speedup_r )
 
 	return wram[(0x113f08/2)+offset];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( puzlbang_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0xae6d2 )
@@ -1562,6 +1593,7 @@ static READ16_HANDLER( puzlbang_speedup_r )
 
 	return wram[(0x113ecc/2)+offset];
 }
+#endif
 
 static READ32_HANDLER( wyvernwg_speedup_r )
 {
@@ -1576,6 +1608,7 @@ static READ32_HANDLER( wyvernwg_speedup_r )
 	return wram32[0x00b56fc/4];
 }
 
+#if 0
 static READ32_HANDLER( finalgdr_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0x1c212 )
@@ -1588,7 +1621,8 @@ static READ32_HANDLER( finalgdr_speedup_r )
 
 	return wram32[0x005e874/4];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( dquizgo2_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0xaa622)
@@ -1601,6 +1635,7 @@ static READ16_HANDLER( dquizgo2_speedup_r )
 
 	return wram[(0xcde70/2)+offset];
 }
+#endif
 
 static READ32_HANDLER( aoh_speedup_r )
 {
@@ -1638,6 +1673,7 @@ static DRIVER_INIT( vamphalf )
 	flip_bit = 0x80;
 }
 
+#if 0
 static DRIVER_INIT( vamphafk )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0004a6d0, 0x0004a6d3, 0, 0, vamphafk_speedup_r );
@@ -1645,6 +1681,7 @@ static DRIVER_INIT( vamphafk )
 	palshift = 0;
 	flip_bit = 0x80;
 }
+#endif
 
 static DRIVER_INIT( misncrft )
 {
@@ -1654,6 +1691,7 @@ static DRIVER_INIT( misncrft )
 	flip_bit = 1;
 }
 
+#if 0
 static DRIVER_INIT( coolmini )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x000d2e80, 0x000d2e83, 0, 0, coolmini_speedup_r );
@@ -1661,6 +1699,7 @@ static DRIVER_INIT( coolmini )
 	palshift = 0;
 	flip_bit = 1;
 }
+#endif
 
 static DRIVER_INIT( suplup )
 {
@@ -1670,6 +1709,7 @@ static DRIVER_INIT( suplup )
 	/* no flipscreen */
 }
 
+#if 0
 static DRIVER_INIT( luplup )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x00115e84, 0x00115e87, 0, 0, luplup_speedup_r );
@@ -1677,7 +1717,8 @@ static DRIVER_INIT( luplup )
 	palshift = 8;
 	/* no flipscreen */
 }
-
+#endif
+#if 0
 static DRIVER_INIT( luplup29 )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x00113f08, 0x00113f0b, 0, 0, luplup29_speedup_r );
@@ -1685,7 +1726,8 @@ static DRIVER_INIT( luplup29 )
 	palshift = 8;
 	/* no flipscreen */
 }
-
+#endif
+#if 0
 static DRIVER_INIT( puzlbang )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x00113ecc, 0x00113ecf, 0, 0, puzlbang_speedup_r );
@@ -1693,6 +1735,7 @@ static DRIVER_INIT( puzlbang )
 	palshift = 8;
 	/* no flipscreen */
 }
+#endif
 
 static DRIVER_INIT( wyvernwg )
 {
@@ -1706,6 +1749,7 @@ static DRIVER_INIT( wyvernwg )
 	semicom_prot_data[1] = 1;
 }
 
+#if 0
 static DRIVER_INIT( finalgdr )
 {
 	finalgdr_backupram_bank = 1;
@@ -1719,7 +1763,8 @@ static DRIVER_INIT( finalgdr )
 	semicom_prot_data[0] = 2;
 	semicom_prot_data[1] = 3;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( dquizgo2 )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x00cde70, 0x00cde73, 0, 0, dquizgo2_speedup_r );
@@ -1727,6 +1772,7 @@ static DRIVER_INIT( dquizgo2 )
 	palshift = 0;
 	flip_bit = 1;
 }
+#endif
 
 static DRIVER_INIT( aoh )
 {
@@ -1744,16 +1790,16 @@ static DRIVER_INIT( jmpbreak )
 	palshift = 0;
 }
 
-GAME( 1999, coolmini, 0,        coolmini, common,   coolmini, ROT0,   "SemiCom",           "Cool Minigame Collection", 0 )
+//GAME( 1999, coolmini, 0,        coolmini, common,   coolmini, ROT0,   "SemiCom",           "Cool Minigame Collection", 0 )
 GAME( 1999, jmpbreak, 0,        jmpbreak, common,   jmpbreak, ROT0,   "F2 System",         "Jumping Break" , 0 )
 GAME( 1999, suplup,   0,        suplup,   common,   suplup,   ROT0,   "Omega System",      "Super Lup Lup Puzzle / Zhuan Zhuan Puzzle (version 4.0 / 990518)" , 0 )
-GAME( 1999, luplup,   suplup,   suplup,   common,   luplup,   ROT0,   "Omega System",      "Lup Lup Puzzle / Zhuan Zhuan Puzzle (version 3.0 / 990128)", 0 )
-GAME( 1999, luplup29, suplup,   suplup,   common,   luplup29, ROT0,   "Omega System",      "Lup Lup Puzzle / Zhuan Zhuan Puzzle (version 2.9 / 990108)", 0 )
-GAME( 1999, puzlbang, suplup,   suplup,   common,   puzlbang, ROT0,   "Omega System",      "Puzzle Bang Bang (version 2.8 / 990106)", 0 )
+//GAME( 1999, luplup,   suplup,   suplup,   common,   luplup,   ROT0,   "Omega System",      "Lup Lup Puzzle / Zhuan Zhuan Puzzle (version 3.0 / 990128)", 0 )
+//GAME( 1999, luplup29, suplup,   suplup,   common,   luplup29, ROT0,   "Omega System",      "Lup Lup Puzzle / Zhuan Zhuan Puzzle (version 2.9 / 990108)", 0 )
+//GAME( 1999, puzlbang, suplup,   suplup,   common,   puzlbang, ROT0,   "Omega System",      "Puzzle Bang Bang (version 2.8 / 990106)", 0 )
 GAME( 1999, vamphalf, 0,        vamphalf, common,   vamphalf, ROT0,   "Danbi & F2 System", "Vamf x1/2 (Europe)", 0 )
-GAME( 1999, vamphalfk,vamphalf, vamphalf, common,   vamphafk, ROT0,   "Danbi & F2 System", "Vamp x1/2 (Korea)", 0 )
-GAME( 2000, dquizgo2, 0,        coolmini, common,   dquizgo2, ROT0,   "SemiCom",           "Date Quiz Go Go Episode 2" , 0)
+//GAME( 1999, vamphalfk,vamphalf, vamphalf, common,   vamphafk, ROT0,   "Danbi & F2 System", "Vamp x1/2 (Korea)", 0 )
+//GAME( 2000, dquizgo2, 0,        coolmini, common,   dquizgo2, ROT0,   "SemiCom",           "Date Quiz Go Go Episode 2" , 0)
 GAME( 2000, misncrft, 0,        misncrft, common,   misncrft, ROT90,  "Sun",               "Mission Craft (version 2.4)", GAME_NO_SOUND )
-GAME( 2001, finalgdr, 0,        finalgdr, finalgdr, finalgdr, ROT0,   "SemiCom",           "Final Godori (Korea, version 2.20.5915)", 0 )
+//GAME( 2001, finalgdr, 0,        finalgdr, finalgdr, finalgdr, ROT0,   "SemiCom",           "Final Godori (Korea, version 2.20.5915)", 0 )
 GAME( 2001, wyvernwg, 0,        wyvernwg, common,   wyvernwg, ROT270, "SemiCom (Game Vision License)", "Wyvern Wings", GAME_NO_SOUND )
 GAME( 2001, aoh,      0,        aoh,      aoh,      aoh,      ROT0,   "Unico",             "Age Of Heroes - Silkroad 2 (v0.63 - 2001/02/07)", 0 )

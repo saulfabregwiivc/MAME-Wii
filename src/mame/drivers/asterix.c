@@ -8,7 +8,7 @@ delay of 1 or 2 seconds, then it fills from the top to the bottom with the
 colour, including the word "Konami"
 
 ***************************************************************************/
-
+#if 0
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
 #include "video/konamiic.h"
@@ -29,7 +29,7 @@ static const eeprom_interface eeprom_intf =
 {
 	7,				/* address bits */
 	8,				/* data bits */
-	"111000",		/*  read command */
+	"111000",		/* read command */
 	"111100",		/* write command */
 	"1100100000000",/* erase command */
 	"1100000000000",/* lock command */
@@ -364,9 +364,9 @@ static DRIVER_INIT( asterix )
 	*(UINT16 *)(memory_region(machine, "maincpu") + 0x00008) = 0x0400;
 #endif
 }
+#endif
 
-
-GAME( 1992, asterix,    0,       asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver EAD)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, asterixeac, asterix, asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver EAC)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, asterixeaa, asterix, asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver EAA)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, asterixj,   asterix, asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver JAD)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, asterix,    0,       asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver EAD)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, asterixeac, asterix, asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver EAC)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, asterixeaa, asterix, asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver EAA)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, asterixj,   asterix, asterix, asterix, asterix, ROT0, "Konami", "Asterix (ver JAD)", GAME_IMPERFECT_GRAPHICS )

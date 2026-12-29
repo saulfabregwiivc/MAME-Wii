@@ -22,6 +22,7 @@ TS 2008.08.12:
 - added preliminary video emulation
 
 */
+#if 0
 
 #include "driver.h"
 #include "video/s2636.h"
@@ -197,7 +198,7 @@ static INPUT_PORTS_START( galaxia )
 	PORT_DIPSETTING(    0x05, "A 1C_2C B 1C_1C" )
 	PORT_DIPSETTING(    0x06, "A 1C_3C B 1C_1C" )
 	PORT_DIPSETTING(    0x07, "A 1C_5C B 1C_1C" )
-	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x08, "5" )
 	PORT_BIT( 0xf0, IP_ACTIVE_HIGH, IPT_UNKNOWN )
@@ -315,11 +316,12 @@ ROM_START( astrowar )
 	ROM_LOAD( "11o.rom", 0x00000, 0x0200, NO_DUMP ) /* a rom is missing */
 ROM_END
 
-
 static DRIVER_INIT(galaxia)
 {
 	galaxia_color=auto_alloc_array(machine, UINT8, 0x400);
 }
+#endif
 
-GAME( 1979, galaxia, 0, galaxia, galaxia, galaxia, ROT90, "Zaccaria", "Galaxia", GAME_NOT_WORKING|GAME_NO_SOUND )
-GAME( 1980, astrowar, 0, astrowar, galaxia, galaxia, ROT90, "Zaccaria", "Astro Wars", GAME_NOT_WORKING|GAME_NO_SOUND|GAME_WRONG_COLORS )
+
+//GAME( 1979, galaxia, 0, galaxia, galaxia, galaxia, ROT90, "Zaccaria", "Galaxia", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1980, astrowar, 0, astrowar, galaxia, galaxia, ROT90, "Zaccaria", "Astro Wars", GAME_NOT_WORKING|GAME_NO_SOUND|GAME_WRONG_COLORS )

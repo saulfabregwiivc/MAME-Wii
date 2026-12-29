@@ -43,6 +43,7 @@
         was a prototype version without proper coin handling?
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -421,5 +422,7 @@ static DRIVER_INIT( gunbustr )
 	/* Speedup handler */
 	memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x203acc, 0x203acf, 0, 0, main_cycle_r);
 }
+#endif
 
-GAME( 1992, gunbustr, 0,      gunbustr, gunbustr, gunbustr, ORIENTATION_FLIP_X, "Taito Corporation", "Gunbuster (Japan)", 0 )
+
+//GAME( 1992, gunbustr, 0,      gunbustr, gunbustr, gunbustr, ORIENTATION_FLIP_X, "Taito Corporation", "Gunbuster (Japan)", 0 )

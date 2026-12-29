@@ -9,6 +9,7 @@ This is a test board sold together with the cabinet (as required by law in
 Japan). It has no sound.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -98,6 +99,7 @@ ROM_START( minivadr )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "d26-01.bin",	0x0000, 0x2000, CRC(a96c823d) SHA1(aa9969ff80e94b0fff0f3530863f6b300510162e) )
 ROM_END
+#endif
 
 
-GAME( 1990, minivadr, 0, minivadr, minivadr, 0, ROT0, "Taito Corporation", "Minivader", GAME_SUPPORTS_SAVE )
+//GAME( 1990, minivadr, 0, minivadr, minivadr, 0, ROT0, "Taito Corporation", "Minivader", GAME_SUPPORTS_SAVE )

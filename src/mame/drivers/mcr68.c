@@ -86,7 +86,7 @@ READ8_DEVICE_HANDLER( zwackery_port_2_r )
 	return result | ((wheel >> 2) & 0x3e);
 }
 
-
+#if 0
 static READ16_HANDLER( zwackery_6840_r )
 {
 	/* Zwackery does a timer test:                          */
@@ -100,45 +100,42 @@ static READ16_HANDLER( zwackery_6840_r )
 	cpu_adjust_icount(space->cpu, -14);
 	return mcr68_6840_upper_r(space,offset,0xffff);
 }
-
-
+#endif
 
 /*************************************
  *
  *  Xenophobe-specific handlers
  *
  *************************************/
-
+#if 0
 static WRITE16_HANDLER( xenophobe_control_w )
 {
 	COMBINE_DATA(&control_word);
 /*  soundsgood_reset_w(~control_word & 0x0020);*/
 	soundsgood_data_w(space, offset, ((control_word & 0x000f) << 1) | ((control_word & 0x0010) >> 4));
 }
-
-
+#endif
 
 /*************************************
  *
  *  Blasted-specific handlers
  *
  *************************************/
-
+#if 0
 static WRITE16_HANDLER( blasted_control_w )
 {
 	COMBINE_DATA(&control_word);
 /*  soundsgood_reset_w(~control_word & 0x0020);*/
 	soundsgood_data_w(space, offset, (control_word >> 8) & 0x1f);
 }
-
-
+#endif
 
 /*************************************
  *
  *  Spy Hunter 2-specific handlers
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( spyhunt2_port_0_r )
 {
 	static const char *const portnames[] = { "AN1", "AN2", "AN3", "AN4" };
@@ -148,15 +145,15 @@ static READ16_HANDLER( spyhunt2_port_0_r )
 
 	return result | ((soundsgood_status_r(space, 0) & 1) << 5) | (analog << 8);
 }
-
-
+#endif
+#if 0
 static READ16_HANDLER( spyhunt2_port_1_r )
 {
 	int result = input_port_read(space->machine, "IN1");
 	return result | ((turbocs_status_r(space, 0) & 1) << 7);
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( spyhunt2_control_w )
 {
 	COMBINE_DATA(&control_word);
@@ -167,8 +164,7 @@ static WRITE16_HANDLER( spyhunt2_control_w )
 	soundsgood_reset_w(space->machine, ~control_word & 0x2000);
 	soundsgood_data_w(space, offset, (control_word >> 8) & 0x001f);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -203,6 +199,7 @@ static WRITE16_HANDLER( spyhunt2_control_w )
 
 static const UINT8 translate49[7] = { 0x7, 0x3, 0x1, 0x0, 0xc, 0xe, 0xf };
 
+#if 0
 static READ16_HANDLER( archrivl_port_1_r )
 {
 	return (translate49[input_port_read(space->machine, "49WAYY2") >> 4] << 12) |
@@ -210,7 +207,7 @@ static READ16_HANDLER( archrivl_port_1_r )
 			(translate49[input_port_read(space->machine, "49WAYY1") >> 4] << 4) |
 			(translate49[input_port_read(space->machine, "49WAYX1") >> 4] << 0);
 }
-
+#endif
 
 static WRITE16_HANDLER( archrivl_control_w )
 {
@@ -288,7 +285,7 @@ static READ16_HANDLER( pigskin_port_2_r )
  *  Tri-Sports-specific handlers
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( trisport_port_1_r )
 {
 	int xaxis = (INT8)input_port_read(space->machine, "AN1");
@@ -300,8 +297,7 @@ static READ16_HANDLER( trisport_port_1_r )
 
 	return result;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -332,7 +328,7 @@ ADDRESS_MAP_END
  *  Zwackery main CPU memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( zwackery_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000000, 0x037fff) AM_ROM
@@ -346,8 +342,7 @@ static ADDRESS_MAP_START( zwackery_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x802000, 0x803fff) AM_RAM_WRITE(zwackery_paletteram_w) AM_BASE(&paletteram16)
 	AM_RANGE(0xc00000, 0xc00fff) AM_RAM_WRITE(zwackery_spriteram_w) AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
@@ -379,7 +374,7 @@ ADDRESS_MAP_END
  *  Tri-Sports CPU memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( trisport_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	ADDRESS_MAP_GLOBAL_MASK(0x1fffff)
@@ -395,15 +390,14 @@ static ADDRESS_MAP_START( trisport_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x1c0000, 0x1cffff) AM_WRITE(watchdog_reset16_w)
 	AM_RANGE(0x1e0000, 0x1effff) AM_READ_PORT("IN0")
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
  *  Port definitions
  *
  *************************************/
-
+#if 0
 static INPUT_PORTS_START( zwackery )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )
@@ -459,8 +453,8 @@ static INPUT_PORTS_START( zwackery )
 	PORT_START("IN5")
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(50) PORT_KEYDELTA(10) PORT_CODE_DEC(KEYCODE_Z) PORT_CODE_INC(KEYCODE_X) PORT_REVERSE
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( xenophob )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -518,8 +512,8 @@ static INPUT_PORTS_START( xenophob )
 /*  PORT_DIPSETTING(      0x00c0, DEF_STR( Medium ) )*/
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( spyhunt2 )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -586,8 +580,8 @@ static INPUT_PORTS_START( spyhunt2 )
 	PORT_START("AN4")
 	PORT_BIT( 0xff, 0x80, IPT_PADDLE ) PORT_MINMAX(0x10,0xf0) PORT_SENSITIVITY(80) PORT_KEYDELTA(10) PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( blasted )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -637,8 +631,8 @@ static INPUT_PORTS_START( blasted )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( archrivl )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -697,7 +691,7 @@ static INPUT_PORTS_START( archrivl )
 	PORT_START("49WAYY2")	/* converted to standard 49-way inputs */
 	PORT_BIT( 0xff, 0x38, IPT_AD_STICK_Y ) PORT_PLAYER(2) PORT_MINMAX(0x00,0x6f) PORT_SENSITIVITY(100) PORT_KEYDELTA(10)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( pigskin )
 	PORT_START("IN0")
@@ -764,7 +758,7 @@ static INPUT_PORTS_START( pigskin )
 	PORT_BIT( 0xff, 0x38, IPT_AD_STICK_Y ) PORT_PLAYER(2) PORT_MINMAX(0x00,0x6f) PORT_SENSITIVITY(100) PORT_KEYDELTA(10)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( trisport )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -815,15 +809,14 @@ static INPUT_PORTS_START( trisport )
 	PORT_START("AN2")
     PORT_BIT( 0xff, 0, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(20) PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
  *  Graphics definitions
  *
  *************************************/
-
+#if 0
 static const gfx_layout zwackery_layout =
 {
 	16,16,
@@ -835,19 +828,20 @@ static const gfx_layout zwackery_layout =
 	  68, RGN_FRAC(1,2)+68, 64, RGN_FRAC(1,2)+64, 100, RGN_FRAC(1,2)+100, 96, RGN_FRAC(1,2)+96 },
 	128
 };
+#endif
 
 static GFXDECODE_START( mcr68 )
 	GFXDECODE_SCALE( "gfx1", 0, mcr_bg_layout,     0, 4, 2, 2 )
 	GFXDECODE_ENTRY( "gfx2", 0, mcr_sprite_layout, 0, 4 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( zwackery )
 	GFXDECODE_ENTRY( "gfx1", 0, zwackery_layout,       0, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, mcr_sprite_layout, 0x800, 32 )
 	GFXDECODE_ENTRY( "gfx1", 0, zwackery_layout,       0, 16 )	/* yes, an extra copy */
 GFXDECODE_END
-
-
+#endif
 
 /*************************************
  *
@@ -882,7 +876,7 @@ GFXDECODE_END
     until we spot problems.
 
 =================================================================*/
-
+#if 0
 static MACHINE_DRIVER_START( zwackery )
 
 	/* basic machine hardware */
@@ -915,7 +909,7 @@ static MACHINE_DRIVER_START( zwackery )
 	/* sound hardware */
 	MDRV_IMPORT_FROM(chip_squeak_deluxe)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( mcr68 )
 
@@ -945,15 +939,15 @@ static MACHINE_DRIVER_START( mcr68 )
 	/* sound hardware -- determined by specific machine */
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( xenophob )
 
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(mcr68)
 	MDRV_IMPORT_FROM(sounds_good)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( spyhunt2 )
 
 	/* basic machine hardware */
@@ -962,15 +956,15 @@ static MACHINE_DRIVER_START( spyhunt2 )
 	MDRV_DEVICE_REMOVE("mono")
 	MDRV_IMPORT_FROM(turbo_chip_squeak)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( archrivl )
 
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(mcr68)
 	MDRV_IMPORT_FROM(williams_cvsd_sound)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( pigskin )
 
@@ -982,7 +976,7 @@ static MACHINE_DRIVER_START( pigskin )
 	MDRV_CPU_PROGRAM_MAP(pigskin_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( trisport )
 
 	/* basic machine hardware */
@@ -994,15 +988,14 @@ static MACHINE_DRIVER_START( trisport )
 
 	MDRV_NVRAM_HANDLER(generic_0fill)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( zwackery )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "pro0.bin",   0x00000, 0x4000, CRC(6fb9731c) SHA1(ee5b297ef2b4cf20df5e776f1c585b51f174bfa7) )
@@ -1063,14 +1056,14 @@ ROM_START( zwackery )
     /* According to the manual this pal is located on the "Artificial Artist" board */
 	ROM_LOAD( "pal20.u15", 0x000c, 0x00001, NO_DUMP ) /* marked CSD002R0 in manual, pal type not specified */
 ROM_END
-
+#endif
 /*
     Xenophobe
 
     CPU/Video Board: A080-91871-E000
     Sound Board:     A080-91863-B000
 */
-
+#if 0
 ROM_START( xenophob )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "xeno_pro.3c",  0x00000, 0x10000, CRC(f44c2e60) SHA1(9130b26eb1e0e0a75f9fdec898e1f0976de8a766) )
@@ -1113,8 +1106,8 @@ ROM_START( xenophob )
 	ROM_REGION( 0x0001, "snd_pld", 0 )
 	ROM_LOAD( "e36a31axnax00.bin",   0x00000, 0x00001, NO_DUMP ) /* PAL20L10 at U15 */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( spyhunt2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "sh23c.bin",  0x00000, 0x10000, CRC(30b91c90) SHA1(5b76f4e512b17ee80de2694807aa4e2499c2ef8b) )
@@ -1150,8 +1143,8 @@ ROM_START( spyhunt2 )
     /* According to the manual this pal is located on the "Sounds Good" board */
 	ROM_LOAD( "pal20.u15",    0x00005, 0x00001, NO_DUMP ) /* marked SG01R0 in manual, pal type not specified */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( spyhunt2a )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "3c",  0x00000, 0x10000, CRC(5b92aadf) SHA1(0d0e2606fc5346e396f0a7b8ceb190ee42e485c3) )
@@ -1187,8 +1180,8 @@ ROM_START( spyhunt2a )
     /* According to the manual this pal is located on the "Sounds Good" board */
 	ROM_LOAD( "pal20.u15",    0x00005, 0x00001, NO_DUMP ) /* marked SG01R0 in manual, pal type not specified */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( blasted )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "3c",  0x00000, 0x10000, CRC(b243b7df) SHA1(b44179c30e5286362b0be4e2e9b0742e7e27f7c9) )
@@ -1222,8 +1215,8 @@ ROM_START( blasted )
     /* According to the manual this pal is located on the "Sounds Good" board */
 	ROM_LOAD( "pal20.u15",    0x00005, 0x00001, NO_DUMP ) /* marked SG01R0 in manual, pal type not specified */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( archrivl )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "3c-rev2",  0x00000, 0x10000, CRC(60d4b760) SHA1(9c24c72f62310475b0dade85299cb661904f8f41) )
@@ -1269,8 +1262,8 @@ ROM_START( archrivl )
 	ROM_LOAD( "pl20x10a.14f", 0x1000, 0x00cc, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pl20x10a.15f", 0x1100, 0x00cc, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( archrivl2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "archrivl.4",  0x00000, 0x10000, CRC(3c545740) SHA1(84a467756c959385a3ec3b97026823470bbab7ab) )
@@ -1316,7 +1309,7 @@ ROM_START( archrivl2 )
 	ROM_LOAD( "pl20x10a.14f", 0x1000, 0x00cc, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pl20x10a.15f", 0x1100, 0x00cc, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
 
 ROM_START( pigskin )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -1344,7 +1337,7 @@ ROM_START( pigskin )
 	ROM_LOAD( "pigskin.h14", 0x60000, 0x20000, CRC(09c87104) SHA1(34ac22bdcd8218b9d6a0b4219c67b9b0cc000375) )
 ROM_END
 
-
+#if 0
 ROM_START( trisport )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "la3.a5",  0x00000, 0x10000, CRC(fe1e9e37) SHA1(583f18531583e038ca57a592b6a6c305896bf2c5) )
@@ -1386,7 +1379,7 @@ ROM_START( trisport )
 	ROM_LOAD( "pal16l8.f8",   0x1000, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16r6a.e11", 0x1200, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -1405,7 +1398,7 @@ static void mcr68_common_init(running_machine *machine, int sound_board, int cli
 	state_save_register_global(machine, control_word);
 }
 
-
+#if 0
 static DRIVER_INIT( zwackery )
 {
 	mcr68_common_init(machine, MCR_CHIP_SQUEAK_DELUXE, 0, 0);
@@ -1413,8 +1406,8 @@ static DRIVER_INIT( zwackery )
 	/* Zwackery doesn't care too much about this value; currently taken from Blasted */
 	mcr68_timing_factor = attotime_make(0, HZ_TO_ATTOSECONDS(cputag_get_clock(machine, "maincpu") / 10) * (256 + 16));
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( xenophob )
 {
 	mcr68_common_init(machine, MCR_SOUNDS_GOOD, 0, -4);
@@ -1425,8 +1418,8 @@ static DRIVER_INIT( xenophob )
 	/* install control port handler */
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0c0000, 0x0cffff, 0, 0, xenophobe_control_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( spyhunt2 )
 {
 	mcr68_common_init(machine, MCR_TURBO_CHIP_SQUEAK | MCR_SOUNDS_GOOD, 0, -6);
@@ -1439,8 +1432,8 @@ static DRIVER_INIT( spyhunt2 )
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0d0000, 0x0dffff, 0, 0, spyhunt2_port_0_r);
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0e0000, 0x0effff, 0, 0, spyhunt2_port_1_r);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( blasted )
 {
 	mcr68_common_init(machine, MCR_SOUNDS_GOOD, 0, 0);
@@ -1456,8 +1449,8 @@ static DRIVER_INIT( blasted )
 	/* 6840 is mapped to the lower 8 bits */
 	memory_install_readwrite16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0a0000, 0x0a000f, 0, 0, mcr68_6840_lower_r, mcr68_6840_lower_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( archrivl )
 {
 	mcr68_common_init(machine, MCR_WILLIAMS_SOUND, 16, 0);
@@ -1474,7 +1467,7 @@ static DRIVER_INIT( archrivl )
 	/* 6840 is mapped to the lower 8 bits */
 	memory_install_readwrite16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0a0000, 0x0a000f, 0, 0, mcr68_6840_lower_r, mcr68_6840_lower_w);
 }
-
+#endif
 
 static DRIVER_INIT( pigskin )
 {
@@ -1486,7 +1479,7 @@ static DRIVER_INIT( pigskin )
 	state_save_register_global_array(machine, protection_data);
 }
 
-
+#if 0
 static DRIVER_INIT( trisport )
 {
 	mcr68_common_init(machine, MCR_WILLIAMS_SOUND, 0, 0);
@@ -1496,7 +1489,7 @@ static DRIVER_INIT( trisport )
 	/* after the 493 */
 	mcr68_timing_factor = attotime_make(0, HZ_TO_ATTOSECONDS(cputag_get_clock(machine, "maincpu") / 10) * 115);
 }
-
+#endif
 
 
 /*************************************
@@ -1505,12 +1498,12 @@ static DRIVER_INIT( trisport )
  *
  *************************************/
 
-GAME( 1984, zwackery, 0,        zwackery, zwackery, zwackery, ROT0,   "Bally Midway", "Zwackery", GAME_SUPPORTS_SAVE )
-GAME( 1987, xenophob, 0,        xenophob, xenophob, xenophob, ROT0,   "Bally Midway", "Xenophobe", GAME_SUPPORTS_SAVE )
-GAME( 1987, spyhunt2, 0,        spyhunt2, spyhunt2, spyhunt2, ROT0,   "Bally Midway", "Spy Hunter 2 (rev 2)", GAME_SUPPORTS_SAVE )
-GAME( 1987, spyhunt2a,spyhunt2, spyhunt2, spyhunt2, spyhunt2, ROT0,   "Bally Midway", "Spy Hunter 2 (rev 1)", GAME_SUPPORTS_SAVE )
-GAME( 1988, blasted,  0,        xenophob, blasted,  blasted,  ROT0,   "Bally Midway", "Blasted", GAME_SUPPORTS_SAVE )
-GAME( 1989, archrivl, 0,        archrivl, archrivl, archrivl, ROT0,   "Bally Midway", "Arch Rivals (rev 4.0)", GAME_SUPPORTS_SAVE )
-GAME( 1989, archrivl2,archrivl, archrivl, archrivl, archrivl, ROT0,   "Bally Midway", "Arch Rivals (rev 2.0)", GAME_SUPPORTS_SAVE )
-GAME( 1989, trisport, 0,        trisport, trisport, trisport, ROT270, "Bally Midway", "Tri-Sports", GAME_SUPPORTS_SAVE )
+//GAME( 1984, zwackery, 0,        zwackery, zwackery, zwackery, ROT0,   "Bally Midway", "Zwackery", GAME_SUPPORTS_SAVE )
+//GAME( 1987, xenophob, 0,        xenophob, xenophob, xenophob, ROT0,   "Bally Midway", "Xenophobe", GAME_SUPPORTS_SAVE )
+//GAME( 1987, spyhunt2, 0,        spyhunt2, spyhunt2, spyhunt2, ROT0,   "Bally Midway", "Spy Hunter 2 (rev 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, spyhunt2a,spyhunt2, spyhunt2, spyhunt2, spyhunt2, ROT0,   "Bally Midway", "Spy Hunter 2 (rev 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, blasted,  0,        xenophob, blasted,  blasted,  ROT0,   "Bally Midway", "Blasted", GAME_SUPPORTS_SAVE )
+//GAME( 1989, archrivl, 0,        archrivl, archrivl, archrivl, ROT0,   "Bally Midway", "Arch Rivals (rev 4.0)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, archrivl2,archrivl, archrivl, archrivl, archrivl, ROT0,   "Bally Midway", "Arch Rivals (rev 2.0)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, trisport, 0,        trisport, trisport, trisport, ROT270, "Bally Midway", "Tri-Sports", GAME_SUPPORTS_SAVE )
 GAME( 1990, pigskin,  0,        pigskin,  pigskin,  pigskin,  ROT0,   "Midway", "Pigskin 621AD", GAME_SUPPORTS_SAVE )

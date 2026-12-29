@@ -335,6 +335,7 @@ static ADDRESS_MAP_START( vandyke_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0f0000, 0x0fffff) AM_RAM AM_BASE(&nmk16_mainram)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( vandykeb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x080000, 0x080001) AM_READ_PORT("IN0")
@@ -353,6 +354,7 @@ static ADDRESS_MAP_START( vandykeb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x09d000, 0x09d7ff) AM_RAM_WRITE(nmk_txvideoram_w) AM_BASE(&nmk_txvideoram)
 	AM_RANGE(0x0f0000, 0x0fffff) AM_RAM AM_BASE(&nmk16_mainram)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( manybloc_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
@@ -602,7 +604,7 @@ f0 - player bombs (8c36)
 80 - <unused>
 
 */
-
+#if 0
 static WRITE16_HANDLER( hachamf_mainram_w )
 {
 	COMBINE_DATA(&nmk16_mainram[offset]);
@@ -657,7 +659,8 @@ static WRITE16_HANDLER( hachamf_mainram_w )
 			break;
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hachamf_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	/* I/O Region */
@@ -677,8 +680,7 @@ static ADDRESS_MAP_START( hachamf_map, ADDRESS_SPACE_PROGRAM, 16 )
 	/* Main RAM, inc sprites, shared with MCU */
 	AM_RANGE(0x0f0000, 0x0fffff) AM_RAM_WRITE(hachamf_mainram_w) AM_BASE(&nmk16_mainram) // ram is shared with MCU
 ADDRESS_MAP_END
-
-
+#endif
 
 static WRITE16_HANDLER( tdragon_mainram_w )
 {
@@ -882,10 +884,12 @@ static TIMER_DEVICE_CALLBACK( tdragon_mcu_sim )
 	mcu_run(timer->machine,1);
 }
 
+#if 0
 static TIMER_DEVICE_CALLBACK( hachamf_mcu_sim )
 {
 	mcu_run(timer->machine,0);
 }
+#endif
 
 static ADDRESS_MAP_START( tdragon_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
@@ -951,6 +955,7 @@ static ADDRESS_MAP_START( ssmissin_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa000) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( strahl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x3ffff) AM_ROM
 	AM_RANGE(0x80000, 0x80001) AM_READ_PORT("IN0")
@@ -969,6 +974,7 @@ static ADDRESS_MAP_START( strahl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x9c000, 0x9c7ff) AM_RAM_WRITE(nmk_txvideoram_w) AM_BASE(&nmk_txvideoram)
 	AM_RANGE(0xf0000, 0xfffff) AM_RAM AM_BASE(&nmk16_mainram)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( macross_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -1207,12 +1213,14 @@ static INPUT_PORTS_START( vandyke )
 	PORT_DIPSETTING(    0x20, DEF_STR( 1C_4C ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( vandykeb )
 	PORT_INCLUDE( vandyke )
 
 	PORT_MODIFY("IN0")
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_UNKNOWN )	/* Tested on boot */
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( blkheart )
 	PORT_START("IN0")
@@ -1259,7 +1267,7 @@ static INPUT_PORTS_START( blkheart )
 	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Unknown ) )		PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(    0x20, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x40,  "2" )
 	PORT_DIPSETTING(    0xc0,  "3" )
 	PORT_DIPSETTING(    0x80,  "4" )
@@ -1440,7 +1448,7 @@ static INPUT_PORTS_START( tharrier )
 	PORT_DIPSETTING(      0x2000, "200k and 1 Mil" )
 	PORT_DIPSETTING(      0x0000, "200k, 500k & 1,2,3,5 Mil" )
 	PORT_DIPSETTING(      0x1000, DEF_STR( None ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc000, 0x0000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x4000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
 	PORT_DIPSETTING(      0x8000, "4" )
@@ -1538,7 +1546,7 @@ static INPUT_PORTS_START( mustang )
 	PORT_DIPNAME( 0x2000, 0x2000, DEF_STR( Unknown ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x2000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc000, 0x0000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x4000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
 	PORT_DIPSETTING(      0x8000, "4" )
@@ -1548,6 +1556,7 @@ static INPUT_PORTS_START( mustang )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hachamf )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1619,7 +1628,7 @@ static INPUT_PORTS_START( hachamf )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Unknown ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(    0x0020, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0080, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x0000, "1" )
 	PORT_DIPSETTING(    0x0040, "2" )
 	PORT_DIPSETTING(    0x00c0, "3" )
@@ -1627,7 +1636,8 @@ static INPUT_PORTS_START( hachamf )
 
 	PORT_START("UNK")
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( strahl )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1684,7 +1694,7 @@ static INPUT_PORTS_START( strahl )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -1704,6 +1714,7 @@ static INPUT_PORTS_START( strahl )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
 	PORT_SERVICE_DIPLOC( 0x80, IP_ACTIVE_LOW, "SW2:8" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( acrobatm )
 	PORT_START("IN0")
@@ -1775,7 +1786,7 @@ static INPUT_PORTS_START( acrobatm )
 	PORT_DIPSETTING(    0x10, DEF_STR( Easy ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x30, DEF_STR( Normal ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x80, "4" )
@@ -1827,7 +1838,7 @@ static INPUT_PORTS_START( bioship )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Demo_Sounds ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0020, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00C0, 0x00C0, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00C0, 0x0040, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x00C0, "3" )
 	PORT_DIPSETTING(      0x0080, "4" )
@@ -1907,7 +1918,7 @@ static INPUT_PORTS_START( tdragon )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Unused ) )	PORT_DIPLOCATION("SW1:3") /* The manual states this dip is "Unused" */
 	PORT_DIPSETTING(      0x0020, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0080, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0040, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -1970,7 +1981,7 @@ static INPUT_PORTS_START( tdragonb )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
@@ -2070,7 +2081,7 @@ static INPUT_PORTS_START( ssmissin )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Unused ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x0020, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0080, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0040, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -2160,7 +2171,7 @@ static INPUT_PORTS_START( airattck )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Unknown ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x0020, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0080, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0040, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -2236,7 +2247,7 @@ static INPUT_PORTS_START( macross )
 	PORT_DIPSETTING(    0x30, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -2413,7 +2424,7 @@ static INPUT_PORTS_START( tdragon2 )
 	PORT_DIPSETTING(    0x30, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -2582,7 +2593,7 @@ static INPUT_PORTS_START( raphero )
 	PORT_DIPSETTING(    0x30, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -2662,7 +2673,7 @@ static INPUT_PORTS_START( sabotenb )
 	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Unused ) )		PORT_DIPLOCATION("SW1:3") /* The manual states this dip is "Unused" */
 	PORT_DIPSETTING(    0x20, DEF_STR( Off) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -2742,7 +2753,7 @@ static INPUT_PORTS_START( bjtwin )
 	PORT_DIPSETTING(    0x30, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
@@ -2775,6 +2786,7 @@ static INPUT_PORTS_START( bjtwin )
 	PORT_DIPSETTING(    0x00, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( nouryoku )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -2852,9 +2864,7 @@ static INPUT_PORTS_START( nouryoku )
 	PORT_DIPSETTING(    0x40, DEF_STR( On ) )
 	PORT_SERVICE_DIPLOC( 0x80, IP_ACTIVE_LOW, "SW2:1" )
 INPUT_PORTS_END
-
-
-
+#endif
 
 /***************************************************************************
 
@@ -2920,7 +2930,7 @@ static INPUT_PORTS_START( stagger1 )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Unused ) )		PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(      0x0020, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0040, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0080, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -2950,6 +2960,7 @@ static INPUT_PORTS_START( stagger1 )
 INPUT_PORTS_END
 
 /* everything seems active high.. not low */
+#if 0
 static INPUT_PORTS_START( redhawkb )
 	PORT_START("IN0")	// $080000.w
 	PORT_BIT(  0x0001, IP_ACTIVE_HIGH, IPT_COIN1    )
@@ -2999,7 +3010,7 @@ static INPUT_PORTS_START( redhawkb )
 	PORT_DIPNAME( 0x0020, 0x0000, DEF_STR( Unused ) )		PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0020, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0080, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
 	PORT_DIPSETTING(      0x00c0, "1" )
 	PORT_DIPSETTING(      0x0040, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
@@ -3027,7 +3038,7 @@ static INPUT_PORTS_START( redhawkb )
 	PORT_DIPSETTING(      0x8000, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(      0x4000, DEF_STR( 1C_3C ) )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                             Sen Jin - Guardian Storm
 ***************************************************************************/
@@ -3048,7 +3059,7 @@ static INPUT_PORTS_START( grdnstrm )
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPUNUSED_DIPLOC( 0x10, 0x10, "SW1:4" )			/* Listed as "Unused" & doesn't show in test mode */
 	PORT_DIPUNUSED_DIPLOC( 0x20, 0x20, "SW1:3" )			/* Listed as "Unused" & doesn't show in test mode */
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0040, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0080, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -3078,6 +3089,7 @@ static INPUT_PORTS_START( grdnstrm )
 	PORT_DIPSETTING(      0xa000, DEF_STR( 1C_3C ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( grdnstrk )
 	PORT_INCLUDE( grdnstrm )
 
@@ -3089,11 +3101,11 @@ static INPUT_PORTS_START( grdnstrk )
 	PORT_DIPSETTING(      0x0100, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                             Pop's Pop's
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( popspops )
 	PORT_INCLUDE( afega_common )
 
@@ -3145,7 +3157,7 @@ static INPUT_PORTS_START( popspops )
 	PORT_DIPSETTING(      0xc000, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(      0xa000, DEF_STR( 1C_3C ) )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                                 Bubble 2000
 ***************************************************************************/
@@ -3283,7 +3295,7 @@ static INPUT_PORTS_START( firehawk )
 	PORT_DIPNAME( 0x0020, 0x0020, "Number of Bombs" )		PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x0020, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0040, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0080, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -3338,7 +3350,7 @@ static INPUT_PORTS_START( spec2k )
 	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Unknown ) )		PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x0020, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0x00c0, 0x0040, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0080, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
@@ -3425,7 +3437,7 @@ static INPUT_PORTS_START( twinactn )
 	PORT_DIPNAME( 0x2000, 0x2000, DEF_STR( Unknown ) )	PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x2000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc000, 0x0000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(      0x4000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
 	PORT_DIPSETTING(      0x8000, "4" )
@@ -3489,14 +3501,14 @@ static GFXDECODE_START( bioship )
 	GFXDECODE_ENTRY( "gfx4", 0, tilelayout, 0x000, 16 )	/* color 0x000-0x0ff */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( strahl )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout, 0x000, 16 )	/* color 0x000-0x0ff */
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout, 0x300, 16 )	/* color 0x300-0x3ff */
 	GFXDECODE_ENTRY( "gfx3", 0, tilelayout, 0x100, 16 )	/* color 0x100-0x1ff */
 	GFXDECODE_ENTRY( "gfx4", 0, tilelayout, 0x200, 16 )	/* color 0x200-0x2ff */
 GFXDECODE_END
-
-
+#endif
 
 static const ym2203_interface ym2203_nmk004_interface =
 {
@@ -3793,6 +3805,7 @@ static MACHINE_DRIVER_START( vandyke )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( vandykeb )
 
 	/* basic machine hardware */
@@ -3828,6 +3841,7 @@ static MACHINE_DRIVER_START( vandykeb )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7low)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( acrobatm )
 
@@ -3988,6 +4002,7 @@ static MACHINE_DRIVER_START( ssmissin )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( strahl )
 
 	/* basic machine hardware */
@@ -4031,7 +4046,8 @@ static MACHINE_DRIVER_START( strahl )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7low)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hachamf )
 
 	/* basic machine hardware */
@@ -4076,6 +4092,7 @@ static MACHINE_DRIVER_START( hachamf )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7low)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.20)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( macross )
 
@@ -4545,6 +4562,7 @@ static DRIVER_INIT( nmk )
 	decode_gfx(machine);
 }
 
+#if 0
 static DRIVER_INIT( hachamf )
 {
 	UINT16 *rom = (UINT16 *)memory_region(machine, "maincpu");
@@ -4555,6 +4573,7 @@ static DRIVER_INIT( hachamf )
 	rom[0x048a/2] = 0x4e71;
 	rom[0x04aa/2] = 0x4e71;
 }
+#endif
 
 static DRIVER_INIT( tdragonb )
 {
@@ -4613,13 +4632,16 @@ static DRIVER_INIT( bjtwin )
 }
 
 /* NO NMK004, it has a PIC instead */
+#if 0
 static READ16_HANDLER( vandykeb_r ) { return 0x0000; }
+#endif
+#if 0
 static DRIVER_INIT (vandykeb)
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x08000e, 0x08000f, 0, 0, vandykeb_r );
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x08001e, 0x08001f, 0, 0, (write16_space_func)SMH_NOP );
 }
-
+#endif
 
 /***************************************************************************
 
@@ -4801,7 +4823,7 @@ static const gfx_layout layout_16x16x8 =
 	16*16*4
 };
 
-
+#if 0
 static const gfx_layout layout_16x16x4_swapped =
 {
 	16,16,
@@ -4812,6 +4834,7 @@ static const gfx_layout layout_16x16x4_swapped =
 	{ STEP8(0,8*4), STEP8(8*8*4*1,8*4)	},
 	16*16*4
 };
+#endif
 
 static GFXDECODE_START( grdnstrm )
 	GFXDECODE_ENTRY( "gfx3", 0, layout_8x8x4,	256*2, 16 ) // [2] Layer 1
@@ -4825,12 +4848,13 @@ static GFXDECODE_START( stagger1 )
 	GFXDECODE_ENTRY( "gfx1", 0, layout_16x16x4,	256*1, 16 ) // [0] Sprites
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( redhawkb )
 	GFXDECODE_ENTRY( "gfx3", 0, layout_8x8x4,			256*2, 16 ) // [2] Layer 1
 	GFXDECODE_ENTRY( "gfx2", 0, layout_16x16x4_swapped,	256*0, 16 ) // [1] Layer 0
 	GFXDECODE_ENTRY( "gfx1", 0, layout_16x16x4_swapped,	256*1, 16 ) // [0] Sprites
 GFXDECODE_END
-
+#endif
 
 /***************************************************************************
 
@@ -4890,13 +4914,15 @@ static MACHINE_DRIVER_START( stagger1 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.70)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( redhawki )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(stagger1)
 	/* video hardware */
 	MDRV_VIDEO_UPDATE(redhawki)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( redhawkb )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(stagger1)
@@ -4904,6 +4930,7 @@ static MACHINE_DRIVER_START( redhawkb )
 	MDRV_GFXDECODE(redhawkb)
 	MDRV_VIDEO_UPDATE(redhawkb)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( grdnstrm )
 
@@ -4916,6 +4943,7 @@ static MACHINE_DRIVER_START( grdnstrm )
 	MDRV_VIDEO_UPDATE(firehawk)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( grdnstrmk )
 
 	/* basic machine hardware */
@@ -4925,7 +4953,7 @@ static MACHINE_DRIVER_START( grdnstrmk )
 	MDRV_GFXDECODE(grdnstrm)
 	MDRV_VIDEO_START(grdnstrm)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( popspops )
 
@@ -5071,6 +5099,7 @@ ROM_START( vandyke )
 	ROM_LOAD( "ic101.bpr", 0x0100, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* H-sync hw (unused) */
 ROM_END
 
+#if 0
 ROM_START( vandykejal )
 	ROM_REGION( 0x40000, "maincpu", 0 )  /* 68000 code */
 	ROM_LOAD16_BYTE( "vdk-1.16",   0x00000, 0x20000, CRC(c1d01c59) SHA1(04a7fd31ca4d87d078070390660edf08bf1d96b5) )
@@ -5103,7 +5132,8 @@ ROM_START( vandykejal )
 	ROM_LOAD( "ic100.bpr", 0x0000, 0x0100, CRC(98ed1c97) SHA1(f125ad05c3cbd1b1ab356161f9b1d814781d4c3b) )	/* V-sync hw (unused) */
 	ROM_LOAD( "ic101.bpr", 0x0100, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* H-sync hw (unused) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( vandykejal2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "vdk-even.16",  0x00000, 0x20000, CRC(cde05a84) SHA1(dab5981d7dad9abe86cfe011da8ca0b11d484a3f) ) /* Hand written labels, dated 2/12 */
@@ -5136,7 +5166,8 @@ ROM_START( vandykejal2 )
 	ROM_LOAD( "ic100.bpr", 0x0000, 0x0100, CRC(98ed1c97) SHA1(f125ad05c3cbd1b1ab356161f9b1d814781d4c3b) )	/* V-sync hw (unused) */
 	ROM_LOAD( "ic101.bpr", 0x0100, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* H-sync hw (unused) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( vandykeb )
 	ROM_REGION( 0x40000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "2.bin",  0x00000, 0x20000, CRC(9c269702) SHA1(831ff9d499aa94d85f62b8613477a95f00f62b34) )
@@ -5168,6 +5199,7 @@ ROM_START( vandykeb )
 	ROM_LOAD( "7.bin",		0x000000, 0x020000, CRC(d7bf0f6a) SHA1(413713576692676a831949e0d4dc5574da338380) )
 	ROM_LOAD( "6.bin",		0x000000, 0x020000, CRC(a7fcf709) SHA1(dc6298b43a472e92e99b8286bd4d26f7e72fd278) )
 ROM_END
+#endif
 
 ROM_START( tharrier )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -5204,6 +5236,7 @@ ROM_START( tharrier )
 	ROM_LOAD( "26.bpr",  0x00120, 0x020, CRC(0cbfb33e) SHA1(5dfee031a0a14bcd667fe2af2fa9cdfac3941d22) )
 ROM_END
 
+#if 0
 ROM_START( tharrierj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "2.bin" ,   0x00000, 0x20000, CRC(f3887a44) SHA1(4e5b660d33ba1d1e00263030efa67e2db376a234) )
@@ -5238,6 +5271,7 @@ ROM_START( tharrierj )
 	ROM_LOAD( "25.bpr",  0x00000, 0x100, CRC(e0a009fe) SHA1(a66a27bb405d4ff8e4c0062273ee9b11e76ee520) ) /* same as 24.bin */
 	ROM_LOAD( "26.bpr",  0x00120, 0x020, CRC(0cbfb33e) SHA1(5dfee031a0a14bcd667fe2af2fa9cdfac3941d22) )
 ROM_END
+#endif
 
 ROM_START( mustang )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -5270,6 +5304,7 @@ ROM_START( mustang )
 	ROM_LOAD( "90058-11",  0x00100, 0x100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) ) /* unknown */
 ROM_END
 
+#if 0
 ROM_START( mustangs )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "90058-2",    0x00000, 0x20000, CRC(833aa458) SHA1(a9924f7044397e3a36c674b064173ffae80a79ec) )
@@ -5300,6 +5335,7 @@ ROM_START( mustangs )
 	ROM_LOAD( "90058-10",  0x00000, 0x100, CRC(de156d99) SHA1(07b70deca74e23bab7c13e5e9aee32d0dbb06509) ) /* unknown */
 	ROM_LOAD( "90058-11",  0x00100, 0x100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) ) /* unknown */
 ROM_END
+#endif
 
 ROM_START( mustangb )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -5325,6 +5361,7 @@ ROM_START( mustangb )
 	ROM_LOAD( "mustang.17",    0x00000, 0x10000, CRC(f6f6c4bf) SHA1(ea4cf74d968e254ae47c16c2f4c2f4bc1a528808) )
 ROM_END
 
+#if 0
 ROM_START( mustangb2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "05.bin",    0x00000, 0x20000, CRC(13c6363b) SHA1(e2c1985d1c8ec9751c47cd7e1b85e007f3aeb6fd) )	/* bootleg manufacturered by TAB AUSTRIA */
@@ -5357,6 +5394,7 @@ ROM_START( mustangb2 )
 	ROM_REGION( 0x040000, "oki", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "02.bin",    0x00000, 0x10000, CRC(f6f6c4bf) SHA1(ea4cf74d968e254ae47c16c2f4c2f4bc1a528808) )
 ROM_END
+#endif
 
 ROM_START( acrobatm )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -5474,6 +5512,7 @@ ROM_START( bioship )
 	ROM_LOAD( "82s123.ic154",0x0200, 0x0020, CRC(0f789fc7) SHA1(31936c21720802da20e39b4cb030e448353e7f19) )	/* ?? */
 ROM_END
 
+#if 0
 ROM_START( sbsgomo )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "11.ic14",    0x00000, 0x20000, CRC(7916150b) SHA1(cbcc8918f35ded5130058860a7af6f1d3ecdbdd8) )
@@ -5511,6 +5550,7 @@ ROM_START( sbsgomo )
 	ROM_LOAD( "82s129.ic69", 0x0100, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* H-sync hw (unused) */
 	ROM_LOAD( "82s123.ic154",0x0200, 0x0020, CRC(0f789fc7) SHA1(31936c21720802da20e39b4cb030e448353e7f19) )	/* ?? */
 ROM_END
+#endif
 
 ROM_START( blkheart )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
@@ -5542,6 +5582,7 @@ ROM_START( blkheart )
 	ROM_LOAD( "10.bpr",     0x0100, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* unknown */
 ROM_END
 
+#if 0
 ROM_START( blkheartj )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "7.bin",  0x00000, 0x20000, CRC(e0a5c667) SHA1(3ef39b2dc1f7ffdddf586f0b3080ecd1f362ec37) )
@@ -5571,6 +5612,7 @@ ROM_START( blkheartj )
 	ROM_LOAD( "9.bpr",      0x0000, 0x0100, CRC(98ed1c97) SHA1(f125ad05c3cbd1b1ab356161f9b1d814781d4c3b) )	/* unknown */
 	ROM_LOAD( "10.bpr",     0x0100, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* unknown */
 ROM_END
+#endif
 
 ROM_START( tdragon )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code -bitswapped- */
@@ -5602,6 +5644,7 @@ ROM_START( tdragon )
 	ROM_LOAD( "91070.10", 0x0100, 0x0100, CRC(e6ead349) SHA1(6d81b1c0233580aa48f9718bade42d640e5ef3dd) )	/* unknown */
 ROM_END
 
+#if 0
 ROM_START( tdragon1 )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code -bitswapped- */
 	ROM_LOAD16_BYTE( "thund.8",  0x00000, 0x20000, CRC(edd02831) SHA1(d6bc8d2c37707768a8bf666090f33eea12dda336) )
@@ -5631,6 +5674,7 @@ ROM_START( tdragon1 )
 	ROM_LOAD( "91070.9",  0x0000, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* unknown */
 	ROM_LOAD( "91070.10", 0x0100, 0x0100, CRC(e6ead349) SHA1(6d81b1c0233580aa48f9718bade42d640e5ef3dd) )	/* unknown */
 ROM_END
+#endif
 
 ROM_START( tdragonb )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code -bitswapped- */
@@ -5735,6 +5779,7 @@ ROM_START( airattck )
 	ROM_LOAD( "82s147.uh6",  0x0100, 0x0200, CRC(ed0bd072) SHA1(66a6d435d8587c82ae96dd09c39ed5749fe00e24) )	/* unknown */
 ROM_END
 
+#if 0
 ROM_START( airattcka )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 68000 Code */
 	ROM_LOAD16_BYTE( "6.uc10",     0x000000, 0x20000, CRC(3572baf0) SHA1(0a2fe3be16d95896dc757ef231b3708093fc7ffa) )
@@ -5762,7 +5807,8 @@ ROM_START( airattcka )
 	ROM_LOAD( "82s129.ug6",  0x0000, 0x0100, CRC(cfdbb86c) SHA1(588822f6308a860937349c9106c2b4b1a75823ec) )	/* unknown */
 	ROM_LOAD( "82s147.uh6",  0x0100, 0x0200, CRC(ed0bd072) SHA1(66a6d435d8587c82ae96dd09c39ed5749fe00e24) )	/* unknown */
 ROM_END
-
+#endif
+#if 0
 ROM_START( strahl )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "strahl-2.82", 0x00000, 0x20000, CRC(c9d008ae) SHA1(e9218a3143d5887e702df051354a9083a806c69c) )
@@ -5793,7 +5839,8 @@ ROM_START( strahl )
 	ROM_LOAD( "str9pew1.639", 0x00000, 0x20000, CRC(6bb3eb9f) SHA1(9c1394df4f8a08f9098c85eb3d38fb862d6eabbb) )
 	ROM_CONTINUE(             0x40000, 0x60000 )	/* banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( strahla )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "rom2", 0x00000, 0x20000, CRC(f80a22ef) SHA1(22099eb0bbb445702e0276713c3e48d60de60c30) )
@@ -5824,7 +5871,8 @@ ROM_START( strahla )
 	ROM_LOAD( "str9pew1.639", 0x00000, 0x20000, CRC(6bb3eb9f) SHA1(9c1394df4f8a08f9098c85eb3d38fb862d6eabbb) )
 	ROM_CONTINUE(             0x40000, 0x60000 )	/* banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( hachamf )
 	ROM_REGION( 0x40000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "7.93",  0x00000, 0x20000, CRC(9d847c31) SHA1(1d370d8db9cadadb9c2cb213e32f681947d81b7f) )
@@ -5850,6 +5898,7 @@ ROM_START( hachamf )
 	ROM_LOAD( "91076-3.45",   0x00000, 0x20000, CRC(b25ed93b) SHA1(d7bc686bbccf982f40420a11158aa8e5dd4207c5) )
 	ROM_CONTINUE(             0x40000, 0x60000 )	/* banked */
 ROM_END
+#endif
 
 ROM_START( macross )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
@@ -6039,6 +6088,7 @@ ROM_START( tdragon2 )
 	ROM_LOAD( "10.bpr", 0x0100, 0x0100, CRC(e6ead349) SHA1(6d81b1c0233580aa48f9718bade42d640e5ef3dd) )	/* unknown */
 ROM_END
 
+#if 0
 ROM_START( tdragon2a )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "6.bin",      0x00000, 0x80000, CRC(310d6bca) SHA1(f46ad1d13cf5014aef1f0e8862b369ab31c22866) )
@@ -6067,7 +6117,8 @@ ROM_START( tdragon2a )
 	ROM_LOAD( "9.bpr",  0x0000, 0x0100, CRC(435653a2) SHA1(575b4a46ea65179de3042614da438d2f6d8b572e) )	/* unknown */
 	ROM_LOAD( "10.bpr", 0x0100, 0x0100, CRC(e6ead349) SHA1(6d81b1c0233580aa48f9718bade42d640e5ef3dd) )	/* unknown */
 ROM_END
-
+#endif
+#if 0
 ROM_START( bigbang )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "eprom.3",      0x00000, 0x80000, CRC(28e5957a) SHA1(fe4f870a9c2235cc02b4e036a2a4116f071d59ad) )
@@ -6096,7 +6147,7 @@ ROM_START( bigbang )
 	ROM_LOAD( "9.bpr",  0x0000, 0x0100, CRC(435653a2) SHA1(575b4a46ea65179de3042614da438d2f6d8b572e) )	/* unknown */
 	ROM_LOAD( "10.bpr", 0x0100, 0x0100, CRC(e6ead349) SHA1(6d81b1c0233580aa48f9718bade42d640e5ef3dd) )	/* unknown */
 ROM_END
-
+#endif
 /*
 
 Rapid Hero
@@ -6215,6 +6266,7 @@ ROM_START( sabotenb )
 	ROM_LOAD( "ic27.sb7",    0x040000, 0x100000, CRC(43e33a7e) SHA1(51068b63f4415712eaa25dcf1ee6b0cc2850974e) )	/* all banked */
 ROM_END
 
+#if 0
 ROM_START( sabotenba )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "sb1.76",  0x00000, 0x40000, CRC(df6f65e2) SHA1(6ad9e9f13539310646895c5e7992c6546e75684b) )
@@ -6235,7 +6287,8 @@ ROM_START( sabotenba )
 	ROM_REGION( 0x140000, "oki2", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "ic27.sb7",    0x040000, 0x100000, CRC(43e33a7e) SHA1(51068b63f4415712eaa25dcf1ee6b0cc2850974e) )	/* all banked */
 ROM_END
-
+#endif
+#if 0
 ROM_START( cactus )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "02.bin",  0x00000, 0x40000, CRC(15b2ff2f) SHA1(432cfd58daa0fdbe62157b36ca73eb9af6ce91e9) ) /* PCB is marked 'Cactus', actual game has no title screen */
@@ -6258,6 +6311,7 @@ ROM_START( cactus )
 	ROM_REGION( 0x140000, "oki2", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "s-02.bin",    0x040000, 0x100000, CRC(43e33a7e) SHA1(51068b63f4415712eaa25dcf1ee6b0cc2850974e) )	/* all banked */
 ROM_END
+#endif
 
 ROM_START( bjtwin )
 	ROM_REGION( 0x80000, "maincpu", 0 )  /* 68000 code */
@@ -6284,6 +6338,7 @@ ROM_START( bjtwin )
 	ROM_LOAD( "9.bpr",      0x0000, 0x0100, CRC(435653a2) SHA1(575b4a46ea65179de3042614da438d2f6d8b572e) ) /* unknown */
 ROM_END
 
+#if 0
 ROM_START( bjtwina )
 	ROM_REGION( 0x80000, "maincpu", 0 )  /* 68000 code */
 	ROM_LOAD16_BYTE( "93087.1",  0x00000, 0x20000, CRC(c82b3d8e) SHA1(74435ba7842f1be9968006894cfa5eef05c47395) )
@@ -6308,7 +6363,8 @@ ROM_START( bjtwina )
 	ROM_LOAD( "8.bpr",      0x0000, 0x0100, CRC(633ab1c9) SHA1(acd99fcca41eaab7948ca84988352f1d7d519c61) ) /* unknown */
 	ROM_LOAD( "9.bpr",      0x0000, 0x0100, CRC(435653a2) SHA1(575b4a46ea65179de3042614da438d2f6d8b572e) ) /* unknown */
 ROM_END
-
+#endif
+#if 0
 ROM_START( nouryoku )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "ic76.1",  0x00000, 0x40000, CRC(26075988) SHA1(c3d0eef0417be3f78008c026915fd7e2fd589563) )
@@ -6329,6 +6385,7 @@ ROM_START( nouryoku )
 	ROM_REGION( 0x140000, "oki2", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "ic27.7",     0x040000, 0x100000, CRC(8a69fded) SHA1(ee73f1789bcc672232606a4b3b28087fea1c5c69) )	/* all banked */
 ROM_END
+#endif
 
 ROM_START( manybloc )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* 68000 code */
@@ -6434,12 +6491,13 @@ Other: Lattice pLSI 1032 x 2
 +-----------------------------------------+
 
 ***************************************************************************/
-
+#if 0
 static DRIVER_INIT( redhawk )
 {
 	decryptcode( machine, 23, 22, 21, 20, 19, 18, 16, 15, 14, 17, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 );
 }
-
+#endif
+#if 0
 ROM_START( redhawk ) /* U.S.A., Canada & South America, (c) 1997 */
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "2", 0x000000, 0x020000, CRC(3ef5f326) SHA1(e89c7c24a05886a14995d7c399958dc00ad35d63) )
@@ -6461,7 +6519,8 @@ ROM_START( redhawk ) /* U.S.A., Canada & South America, (c) 1997 */
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "5", 0x00000, 0x40000, CRC(e911ce33) SHA1(a29c4dea98a22235122303325c63c15fadd3431d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( redhawke ) /* Excellent Co., Ldt license (no code scramble), (c) 1997 */
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rhawk2.bin", 0x000000, 0x020000, CRC(6d2e23b4) SHA1(54579d460844e022ab61f32bfec28f00f2d27140) )
@@ -6483,7 +6542,8 @@ ROM_START( redhawke ) /* Excellent Co., Ldt license (no code scramble), (c) 1997
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "5", 0x00000, 0x40000, CRC(e911ce33) SHA1(a29c4dea98a22235122303325c63c15fadd3431d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( redhawki )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rhit-2.bin", 0x000000, 0x004000, CRC(30cade0e) SHA1(2123ca858bcaed5165739107ccc2830561af0b38) )
@@ -6520,7 +6580,8 @@ ROM_START( redhawki )
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "5", 0x00000, 0x40000, CRC(e911ce33) SHA1(a29c4dea98a22235122303325c63c15fadd3431d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( redhawkb )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rhb-1.bin", 0x000000, 0x020000, CRC(e733ea07) SHA1(b1ffeda633d5e701f0e97c79930a54d7b89a85c5) )
@@ -6541,7 +6602,7 @@ ROM_START( redhawkb )
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "5", 0x00000, 0x40000, CRC(e911ce33) SHA1(a29c4dea98a22235122303325c63c15fadd3431d) )
 ROM_END
-
+#endif
 /***************************************************************************
 
                   Guardian Storm / Sen Jin - Guardian Storm
@@ -6607,11 +6668,12 @@ AF1-B2.UC8   MASK ROM read as 27C160  - Backgrounds
 AF1-B1.UC3   MASK ROM read as 27C160  - Backgrounds
 
 ***************************************************************************/
-
+#if 0
 static DRIVER_INIT( grdnstrm )
 {
 	decryptcode( machine, 23, 22, 21, 20, 19, 18, 16, 17, 14, 15, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 );
 }
+#endif
 
 ROM_START( grdnstrm )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
@@ -6635,6 +6697,7 @@ ROM_START( grdnstrm )
 	ROM_LOAD( "afega1.u95", 0x00000, 0x40000, CRC(e911ce33) SHA1(a29c4dea98a22235122303325c63c15fadd3431d) )
 ROM_END
 
+#if 0
 ROM_START( grdnstrmk )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "gst-04.u112", 0x000000, 0x040000, CRC(922c931a) SHA1(1d1511033c8c424535a73f5c5bf58560a8b1842e) )
@@ -6656,7 +6719,7 @@ ROM_START( grdnstrmk )
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "afega1.u95", 0x00000, 0x40000, CRC(e911ce33) SHA1(a29c4dea98a22235122303325c63c15fadd3431d) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Pop's Pop's by Afega (1999)
@@ -6675,7 +6738,7 @@ The pcb might be missing an eprom in a socket
 2x dipswitch banks
 
 ****************************************************************************/
-
+#if 0
 ROM_START( popspops )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "afega4.u112", 0x000000, 0x040000, CRC(db191762) SHA1(901fdc20374473127d694513d4291e29e65eafe8) )
@@ -6697,7 +6760,7 @@ ROM_START( popspops )
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "afega2.u95", 0x00000, 0x40000, CRC(ecd8eeac) SHA1(849beba8f04cc322bb8435fa4c26551a6d0dec64) )
 ROM_END
-
+#endif
 /****************************************************************************
 Mang-chi by Afega
 
@@ -6875,7 +6938,7 @@ Notes:
       + - Not populated
 
 ***************************************************************************/
-
+#if 0
 ROM_START( hotbubl )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "c1.uc1",  0x00001, 0x40000, CRC(7bb240e9) SHA1(99048fa275182c3da3bfb0dedd790f4b5858bd92) )
@@ -6903,7 +6966,7 @@ ROM_START( hotbubl )
 	ROM_REGION( 0x40000, "oki1", 0 )	/* Samples */
 	ROM_LOAD( "s2.uc18", 0x00000, 0x40000, CRC(401c980f) SHA1(e47710c47cfeecce3ccf87f845b219a9c9f21ee3) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Fire Hawk - ESD, 2001
@@ -7110,75 +7173,75 @@ ROM_END
 
 
 GAME( 1989, tharrier, 0,        tharrier, tharrier, 0,        ROT270, "UPL (American Sammy license)", "Task Force Harrier", 0  )
-GAME( 1989, tharrierj,tharrier, tharrier, tharrier, 0,        ROT270, "UPL",                          "Task Force Harrier (Japan)", 0 )
+//GAME( 1989, tharrierj,tharrier, tharrier, tharrier, 0,        ROT270, "UPL",                          "Task Force Harrier (Japan)", 0 )
 
 GAME( 1990, mustang,  0,        mustang,  mustang,  0,        ROT0,   "UPL",                          "US AAF Mustang (25th May. 1990)", GAME_IMPERFECT_SOUND)
-GAME( 1990, mustangs, mustang,  mustang,  mustang,  0,        ROT0,   "UPL (Seoul Trading license)",  "US AAF Mustang (25th May. 1990 / Seoul Trading)", GAME_IMPERFECT_SOUND )
+//GAME( 1990, mustangs, mustang,  mustang,  mustang,  0,        ROT0,   "UPL (Seoul Trading license)",  "US AAF Mustang (25th May. 1990 / Seoul Trading)", GAME_IMPERFECT_SOUND )
 
 GAME( 1990, bioship,  0,        bioship,  bioship,  0,        ROT0,   "UPL (American Sammy license)", "Bio-ship Paladin", GAME_IMPERFECT_SOUND )
-GAME( 1990, sbsgomo,  bioship,  bioship,  bioship,  0,        ROT0,   "UPL",                          "Space Battle Ship Gomorrah", GAME_IMPERFECT_SOUND )
+//GAME( 1990, sbsgomo,  bioship,  bioship,  bioship,  0,        ROT0,   "UPL",                          "Space Battle Ship Gomorrah", GAME_IMPERFECT_SOUND )
 
 GAME( 1990, vandyke,    0,       vandyke,  vandyke, 0,        ROT270, "UPL",                          "Vandyke (Japan)",  GAME_IMPERFECT_SOUND )
-GAME( 1990, vandykejal, vandyke, vandyke,  vandyke, 0,        ROT270, "UPL (Jaleco license)",         "Vandyke (Jaleco, Set 1)",  GAME_IMPERFECT_SOUND )
-GAME( 1990, vandykejal2,vandyke, vandyke,  vandyke, 0,        ROT270, "UPL (Jaleco license)",         "Vandyke (Jaleco, Set 2)",  GAME_IMPERFECT_SOUND )
-GAME( 1990, vandykeb,  vandyke, vandykeb, vandykeb, vandykeb, ROT270, "[UPL] (bootleg)",              "Vandyke (bootleg with PIC16c57)",  GAME_NO_SOUND )
+//GAME( 1990, vandykejal, vandyke, vandyke,  vandyke, 0,        ROT270, "UPL (Jaleco license)",         "Vandyke (Jaleco, Set 1)",  GAME_IMPERFECT_SOUND )
+//GAME( 1990, vandykejal2,vandyke, vandyke,  vandyke, 0,        ROT270, "UPL (Jaleco license)",         "Vandyke (Jaleco, Set 2)",  GAME_IMPERFECT_SOUND )
+//GAME( 1990, vandykeb,  vandyke, vandykeb, vandykeb, vandykeb, ROT270, "[UPL] (bootleg)",              "Vandyke (bootleg with PIC16c57)",  GAME_NO_SOUND )
 
 GAME( 1991, blkheart, 0,        blkheart,  blkheart, 0,       ROT0,   "UPL",                          "Black Heart", GAME_IMPERFECT_SOUND  )
-GAME( 1991, blkheartj,blkheart, blkheart,  blkheart, 0,       ROT0,   "UPL",                          "Black Heart (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1991, blkheartj,blkheart, blkheart,  blkheart, 0,       ROT0,   "UPL",                          "Black Heart (Japan)", GAME_IMPERFECT_SOUND )
 
 GAME( 1991, acrobatm, 0,        acrobatm, acrobatm, 0,        ROT270, "UPL (Taito license)",          "Acrobat Mission", GAME_IMPERFECT_SOUND )
 
-GAME( 1992, strahl,   0,        strahl,   strahl,   0,        ROT0,   "UPL",                          "Koutetsu Yousai Strahl (Japan set 1)", GAME_IMPERFECT_SOUND )
-GAME( 1992, strahla,  strahl,   strahl,   strahl,   0,        ROT0,   "UPL",                          "Koutetsu Yousai Strahl (Japan set 2)", GAME_IMPERFECT_SOUND )
+//GAME( 1992, strahl,   0,        strahl,   strahl,   0,        ROT0,   "UPL",                          "Koutetsu Yousai Strahl (Japan set 1)", GAME_IMPERFECT_SOUND )
+//GAME( 1992, strahla,  strahl,   strahl,   strahl,   0,        ROT0,   "UPL",                          "Koutetsu Yousai Strahl (Japan set 2)", GAME_IMPERFECT_SOUND )
 
 GAME( 1991, tdragon,  0,        tdragon,  tdragon,  tdragon,  ROT270, "NMK (Tecmo license)",          "Thunder Dragon (9th Jan. 1992)", GAME_IMPERFECT_SOUND )
-GAME( 1991, tdragon1, tdragon,  tdragon,  tdragon,  tdragon,  ROT270, "NMK (Tecmo license)",          "Thunder Dragon (4th Jun. 1991)", GAME_IMPERFECT_SOUND )
+//GAME( 1991, tdragon1, tdragon,  tdragon,  tdragon,  tdragon,  ROT270, "NMK (Tecmo license)",          "Thunder Dragon (4th Jun. 1991)", GAME_IMPERFECT_SOUND )
 
-GAME( 1991, hachamf,  0,        hachamf,  hachamf,  hachamf,  ROT0,   "NMK",                          "Hacha Mecha Fighter (19th Sep. 1991)", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1991, hachamf,  0,        hachamf,  hachamf,  hachamf,  ROT0,   "NMK",                          "Hacha Mecha Fighter (19th Sep. 1991)", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
 GAME( 1992, macross,  0,        macross,  macross,  nmk,      ROT270, "Banpresto",                    "Super Spacefortress Macross / Chou-Jikuu Yousai Macross", GAME_IMPERFECT_SOUND )
 GAME( 1993, gunnail,  0,        gunnail,  gunnail,  nmk,      ROT270, "NMK / Tecmo",                  "GunNail (28th May. 1992)", GAME_IMPERFECT_SOUND )
 GAME( 1993, macross2, 0,        macross2, macross2, 0,        ROT0,   "Banpresto",                    "Super Spacefortress Macross II / Chou-Jikuu Yousai Macross II", GAME_NO_COCKTAIL )
 
 GAME( 1993, tdragon2, 0,        tdragon2, tdragon2, 0,        ROT270, "NMK",                          "Thunder Dragon 2 (9th Nov. 1993)", GAME_NO_COCKTAIL )
-GAME( 1993, tdragon2a,tdragon2, tdragon2, tdragon2, 0,        ROT270, "NMK",                          "Thunder Dragon 2 (1st Oct. 1993)", GAME_NO_COCKTAIL )
-GAME( 1993, bigbang,  tdragon2, tdragon2, tdragon2, 0,        ROT270, "NMK",                          "Big Bang (9th Nov. 1993)", GAME_NO_COCKTAIL )
+//GAME( 1993, tdragon2a,tdragon2, tdragon2, tdragon2, 0,        ROT270, "NMK",                          "Thunder Dragon 2 (1st Oct. 1993)", GAME_NO_COCKTAIL )
+//GAME( 1993, bigbang,  tdragon2, tdragon2, tdragon2, 0,        ROT270, "NMK",                          "Big Bang (9th Nov. 1993)", GAME_NO_COCKTAIL )
 
 GAME( 1994, raphero,  0,        raphero,  raphero,  0,        ROT270, "Media Trading Corp",           "Rapid Hero", GAME_IMPERFECT_SOUND ) // 23rd July 1993 in test mode, (c)1994 on title screen
 
 /* both sets of both these games show a date of 9th Mar 1992 in the test mode, they look like different revisions so I doubt this is accurate */
 GAME( 1992, sabotenb, 0,        bjtwin,   sabotenb, nmk,      ROT0,   "NMK / Tecmo",                  "Saboten Bombers (set 1)", GAME_NO_COCKTAIL )
-GAME( 1992, sabotenba,sabotenb, bjtwin,   sabotenb, nmk,      ROT0,   "NMK / Tecmo",                  "Saboten Bombers (set 2)", GAME_NO_COCKTAIL )
-GAME( 1992, cactus,   sabotenb, bjtwin,   sabotenb, nmk,      ROT0,   "bootleg",                      "Cactus (bootleg of Saboten Bombers)", GAME_NO_COCKTAIL ) // PCB marked 'Cactus', no title screen
+//GAME( 1992, sabotenba,sabotenb, bjtwin,   sabotenb, nmk,      ROT0,   "NMK / Tecmo",                  "Saboten Bombers (set 2)", GAME_NO_COCKTAIL )
+//GAME( 1992, cactus,   sabotenb, bjtwin,   sabotenb, nmk,      ROT0,   "bootleg",                      "Cactus (bootleg of Saboten Bombers)", GAME_NO_COCKTAIL ) // PCB marked 'Cactus', no title screen
 GAME( 1993, bjtwin,   0,        bjtwin,   bjtwin,   bjtwin,   ROT270, "NMK",                          "Bombjack Twin (set 1)", GAME_NO_COCKTAIL )
-GAME( 1993, bjtwina,  bjtwin,   bjtwin,   bjtwin,   bjtwin,   ROT270, "NMK",                          "Bombjack Twin (set 2)", GAME_NO_COCKTAIL )
+//GAME( 1993, bjtwina,  bjtwin,   bjtwin,   bjtwin,   bjtwin,   ROT270, "NMK",                          "Bombjack Twin (set 2)", GAME_NO_COCKTAIL )
 
 
-GAME( 1995, nouryoku, 0,        bjtwin,   nouryoku, nmk,      ROT0,   "Tecmo",                        "Nouryoku Koujou Iinkai", GAME_NO_COCKTAIL )
+//GAME( 1995, nouryoku, 0,        bjtwin,   nouryoku, nmk,      ROT0,   "Tecmo",                        "Nouryoku Koujou Iinkai", GAME_NO_COCKTAIL )
 
 /* Non NMK boards */
 
 // these use the seibu sound system (sound / music stolen from Raiden) rather than the bootleggers copying the nmk004
 GAME( 1990, mustangb, mustang,  mustangb, mustang,  0,        ROT0,   "bootleg",                       "US AAF Mustang (bootleg)", 0 )
-GAME( 1990, mustangb2,mustang,  mustangb, mustang,  0,        ROT0,   "bootleg",                       "US AAF Mustang (TAB Austria bootleg)", 0 ) // PCB and roms have TAB Austria stickers
+//GAME( 1990, mustangb2,mustang,  mustangb, mustang,  0,        ROT0,   "bootleg",                       "US AAF Mustang (TAB Austria bootleg)", 0 ) // PCB and roms have TAB Austria stickers
 GAME( 1991, tdragonb, tdragon,  tdragonb, tdragonb, tdragonb, ROT270, "bootleg",	               "Thunder Dragon (bootleg)", 0 )
 
 // these are from Comad, based on the Thunder Dragon code?
 GAME( 1992, ssmissin, 0,        ssmissin, ssmissin, ssmissin, ROT270, "Comad",                         "S.S. Mission", GAME_NO_COCKTAIL )
 GAME( 1996, airattck, 0,        ssmissin, airattck, ssmissin, ROT270, "Comad",                         "Air Attack (set 1)", GAME_NO_COCKTAIL )
-GAME( 1996, airattcka,airattck, ssmissin, airattck, ssmissin, ROT270, "Comad",                         "Air Attack (set 2)", GAME_NO_COCKTAIL )
+//GAME( 1996, airattcka,airattck, ssmissin, airattck, ssmissin, ROT270, "Comad",                         "Air Attack (set 2)", GAME_NO_COCKTAIL )
 
 // afega & clones
 GAME( 1995, twinactn, 0,        twinactn, twinactn, 0,        ROT0,   "Afega",                             "Twin Action", 0 )
 GAME( 1998, stagger1, 0,        stagger1, stagger1, 0,        ROT270, "Afega",                             "Stagger I (Japan)", 0 )
-GAME( 1997, redhawk,  stagger1, stagger1, stagger1, redhawk,  ROT270, "Afega (New Vision Ent. license)",   "Red Hawk (US)", 0 )
-GAME( 1997, redhawki, stagger1, redhawki, stagger1, 0,        ROT0,   "Afega (Hea Dong Corp license)",     "Red Hawk (Italy)", 0 ) // bootleg? strange scroll regs
-GAME( 1997, redhawke, stagger1, stagger1, stagger1, 0,        ROT270, "Afega (Excellent Co. license)",     "Red Hawk (Excellent Co., Ltd)", 0 )
-GAME( 1997, redhawkb, stagger1, redhawkb, redhawkb, 0,        ROT0,   "bootleg",                           "Red Hawk (bootleg)", 0 )
+//GAME( 1997, redhawk,  stagger1, stagger1, stagger1, redhawk,  ROT270, "Afega (New Vision Ent. license)",   "Red Hawk (US)", 0 )
+//GAME( 1997, redhawki, stagger1, redhawki, stagger1, 0,        ROT0,   "Afega (Hea Dong Corp license)",     "Red Hawk (Italy)", 0 ) // bootleg? strange scroll regs
+//GAME( 1997, redhawke, stagger1, stagger1, stagger1, 0,        ROT270, "Afega (Excellent Co. license)",     "Red Hawk (Excellent Co., Ltd)", 0 )
+//GAME( 1997, redhawkb, stagger1, redhawkb, redhawkb, 0,        ROT0,   "bootleg",                           "Red Hawk (bootleg)", 0 )
 GAME( 1998, grdnstrm, 0,        grdnstrm, grdnstrm, 0,        ORIENTATION_FLIP_Y,   "Afega (Apples Industries license)", "Guardian Storm", 0 )
-GAME( 1998, grdnstrmk,grdnstrm, grdnstrmk,grdnstrk, grdnstrm, ROT270, "Afega",                             "Sen Jin - Guardian Storm (Korea)", 0 )
+//GAME( 1998, grdnstrmk,grdnstrm, grdnstrmk,grdnstrk, grdnstrm, ROT270, "Afega",                             "Sen Jin - Guardian Storm (Korea)", 0 )
 GAME( 1998, bubl2000, 0,        popspops, bubl2000, bubl2000, ROT0,   "Tuning",                            "Bubble 2000", 0 ) // on a tuning board (bootleg?)
-GAME( 1998, hotbubl,  bubl2000, popspops, bubl2000, bubl2000, ROT0,   "Pandora",                           "Hot Bubble" , 0 ) // on an afega board ..
-GAME( 1999, popspops, 0,        popspops, popspops, grdnstrm, ROT0,   "Afega",                             "Pop's Pop's", 0 )
+//GAME( 1998, hotbubl,  bubl2000, popspops, bubl2000, bubl2000, ROT0,   "Pandora",                           "Hot Bubble" , 0 ) // on an afega board ..
+//GAME( 1999, popspops, 0,        popspops, popspops, grdnstrm, ROT0,   "Afega",                             "Pop's Pop's", 0 )
 GAME( 2000, mangchi,  0,        popspops, mangchi,  bubl2000, ROT0,   "Afega",                             "Mang-Chi", 0 )
 GAME( 2000, spec2k,   0,        firehawk, spec2k,   spec2k,   ORIENTATION_FLIP_Y, "YONA Tech",             "Spectrum 2000 (Euro)", 0 )
 GAME( 2001, firehawk, 0,        firehawk, firehawk, 0,        ORIENTATION_FLIP_Y, "ESD",                   "Fire Hawk", 0 )

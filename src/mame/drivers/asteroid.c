@@ -339,7 +339,7 @@ static INPUT_PORTS_START( asteroid )
 	PORT_DIPSETTING (	0x01, DEF_STR( German ) )
 	PORT_DIPSETTING (	0x02, DEF_STR( French ) )
 	PORT_DIPSETTING (	0x03, DEF_STR( Spanish ) )
-	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW:3")
+	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW:3")
 	PORT_DIPSETTING (	0x04, "3" )
 	PORT_DIPSETTING (	0x00, "4" )
 	PORT_DIPNAME( 0x08, 0x00, "Center Mech" )		PORT_DIPLOCATION("SW:4") /* Left/Center for 3-door mech */
@@ -357,7 +357,7 @@ static INPUT_PORTS_START( asteroid )
 	PORT_DIPSETTING (	0x00, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( asteroib )
 	PORT_INCLUDE( asteroid )
 
@@ -388,8 +388,8 @@ static INPUT_PORTS_START( asteroib )
 	PORT_BIT( 0x7f, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON5 ) PORT_CODE(KEYCODE_SPACE) PORT_CODE(JOYCODE_BUTTON3)			/* hyperspace */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( asterock )
 	PORT_INCLUDE( asteroid )
 
@@ -410,7 +410,7 @@ static INPUT_PORTS_START( asterock )
 	PORT_DIPSETTING(    0x01, DEF_STR( French ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( German ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( Italian ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )					PORT_DIPLOCATION("SW:3,4")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )					PORT_DIPLOCATION("SW:3,4")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -431,7 +431,7 @@ static INPUT_PORTS_START( asterock )
 	PORT_DIPSETTING (	0x40, "Coin A 1/2 Coin B 1/2 Coin C 1/4" )	PORT_CONDITION("DSW1",0x20,PORTCOND_NOTEQUALS,0x00)
 //  PORT_DIPSETTING (   0x00, "Coin A 1/1 Coin B 1/1 Coin C 1/2" )  PORT_CONDITION("DSW1",0x20,PORTCOND_NOTEQUALS,0x00)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( astdelux )
 	PORT_START("IN0")
@@ -463,7 +463,7 @@ static INPUT_PORTS_START( astdelux )
 	PORT_DIPSETTING (	0x03, DEF_STR( Spanish ) )
 	/*  Default lives is 2,3,4,5. Values incremented by 1 if Bonus Life set to None or Coinage set to 2C_1C.
         Incremented by 2 if both are set at the same time. PORT_CONDITION() can only test for 1 switch at a time. */
-	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("R5:3,4") /* Default is 2 or 3 depending on manual version */
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )		PORT_DIPLOCATION("R5:3,4") /* Default is 2 or 3 depending on manual version */
 	PORT_DIPSETTING (	0x00, "2-4" )
 	PORT_DIPSETTING (	0x04, "3-5" )
 	PORT_DIPSETTING (	0x08, "4-6" )
@@ -571,7 +571,7 @@ static INPUT_PORTS_START( llander )
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL ) PORT_MINMAX(0,254) PORT_SENSITIVITY(100) PORT_KEYDELTA(10)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( llander1 )
 	PORT_INCLUDE( llander )
 
@@ -586,7 +586,7 @@ static INPUT_PORTS_START( llander1 )
 	PORT_DIPSETTING (	0x80, "750" )
 	PORT_DIPSETTING (	0xc0, "900" )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -635,6 +635,7 @@ static MACHINE_DRIVER_START( asteroid )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.4)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( asterock )
 
 	/* basic machine hardware */
@@ -642,7 +643,7 @@ static MACHINE_DRIVER_START( asterock )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PERIODIC_INT(asterock_interrupt, (double)MASTER_CLOCK/4096/12)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( astdelux )
 
@@ -707,6 +708,7 @@ ROM_START( asteroid )
 	ROM_LOAD( "034602-01.c8",   0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
 
+#if 0
 ROM_START( asteroid2 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "035145-02.ef2",  0x6800, 0x0800, CRC(0cc75459) SHA1(2af85c9689b878155004da47fedbde5853a18723) )
@@ -719,7 +721,8 @@ ROM_START( asteroid2 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",   0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( asteroid1 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "035145-01.ef2",  0x6800, 0x0800, CRC(e9bfda64) SHA1(291dc567ebb31b35df83d9fb87f4080f251ff9c8) )
@@ -732,7 +735,8 @@ ROM_START( asteroid1 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",   0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( asteroidb )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "035145ll.de1",  0x6800, 0x0800, CRC(605fc0f2) SHA1(8d897a3b75bd1f2537470f0a34a97a8c0853ee08) )
@@ -745,7 +749,8 @@ ROM_START( asteroidb )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",  0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( asterock )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "sidamas.2",    0x6800, 0x0400, CRC(cdf720c6) SHA1(85fe748096478e28a06bd98ff3aad73ab21b22a4) )
@@ -762,7 +767,8 @@ ROM_START( asterock )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",    0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( meteorts )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "m0_c1.bin",    0x6800, 0x0800, CRC(dff88688) SHA1(7f4148a580fb6f605499c99e7dde7068eca1651a) )
@@ -775,7 +781,8 @@ ROM_START( meteorts )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",    0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( meteorho )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "g.bin",    0x6800, 0x0400, CRC(7420421b) SHA1(e84a340c0cbc8816bbe43120bc8e692d2a3db0ab) )
@@ -792,7 +799,7 @@ ROM_START( meteorho )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "prom.bin",	0x0000, 0x0100, CRC(9e237193) SHA1(f663e12d5db0fa50ea49d03591475ae0a7168bc0) )
 ROM_END
-
+#endif
 
 ROM_START( astdelux )
 	ROM_REGION( 0x8000, "maincpu", 0 )
@@ -809,6 +816,7 @@ ROM_START( astdelux )
 	ROM_LOAD( "034602-01.c8",  0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
 
+#if 0
 ROM_START( astdelux2 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "036430-01.d1",  0x6000, 0x0800, CRC(8f5dabc6) SHA1(5d7543e19acab99ddb63c0ffd60f54d7a0f267f5) )
@@ -823,7 +831,7 @@ ROM_START( astdelux2 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",  0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Asteroids Deluxe revision 1 romset
@@ -862,6 +870,7 @@ Dumped 24/08/05
 by Andy Welburn
 www.andys-arcade.com
 */
+#if 0
 ROM_START( astdelux1 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "036430-01.d1",  0x6000, 0x0800, CRC(8f5dabc6) SHA1(5d7543e19acab99ddb63c0ffd60f54d7a0f267f5) )
@@ -876,7 +885,7 @@ ROM_START( astdelux1 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",  0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
 
 ROM_START( llander )
 	ROM_REGION( 0x8000, "maincpu", 0 )
@@ -895,6 +904,7 @@ ROM_START( llander )
 	ROM_LOAD( "034602-01.c8",  0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
 
+#if 0
 ROM_START( llander1 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "034572-01.f1",  0x6000, 0x0800, CRC(2aff3140) SHA1(4fc8aae640ce655417c11d9a3121aae9a1238e7c) )
@@ -911,7 +921,7 @@ ROM_START( llander1 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "034602-01.c8",  0x0000, 0x0100, CRC(97953db8) SHA1(8cbded64d1dd35b18c4d5cece00f77e7b2cab2ad) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -919,19 +929,19 @@ ROM_END
  *  Driver initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( asteroib )
 {
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x2000, 0x2000, 0, 0, "IN0");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x2003, 0x2003, 0, 0, "HS");
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( asterock )
 {
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x2000, 0x2007, 0, 0, asterock_IN0_r);
 }
-
+#endif
 
 
 /*************************************
@@ -941,14 +951,14 @@ static DRIVER_INIT( asterock )
  *************************************/
 
 GAME( 1979, asteroid, 0,        asteroid, asteroid, 0,        ROT0, "Atari",   "Asteroids (rev 4)",        GAME_SUPPORTS_SAVE )
-GAME( 1979, asteroid2,asteroid, asteroid, asteroid, 0,        ROT0, "Atari",   "Asteroids (rev 2)",        GAME_SUPPORTS_SAVE )
-GAME( 1979, asteroid1,asteroid, asteroid, asteroid, 0,        ROT0, "Atari",   "Asteroids (rev 1)",        GAME_SUPPORTS_SAVE )
-GAME( 1979, asteroidb,asteroid, asteroid, asteroib, asteroib, ROT0, "bootleg", "Asteroids (bootleg on Lunar Lander hardware)", GAME_SUPPORTS_SAVE )
-GAME( 1979, asterock, asteroid, asterock, asterock, asterock, ROT0, "Sidam",   "Asterock",                 GAME_SUPPORTS_SAVE )
-GAME( 1979, meteorts, asteroid, asteroid, asteroid, 0,        ROT0, "VGG",     "Meteorites",               GAME_SUPPORTS_SAVE )
-GAME( 1980, meteorho, asteroid, asteroid, asteroid, 0,        ROT0, "Hoei",    "Meteor",                   GAME_SUPPORTS_SAVE )
+//GAME( 1979, asteroid2,asteroid, asteroid, asteroid, 0,        ROT0, "Atari",   "Asteroids (rev 2)",        GAME_SUPPORTS_SAVE )
+//GAME( 1979, asteroid1,asteroid, asteroid, asteroid, 0,        ROT0, "Atari",   "Asteroids (rev 1)",        GAME_SUPPORTS_SAVE )
+//GAME( 1979, asteroidb,asteroid, asteroid, asteroib, asteroib, ROT0, "bootleg", "Asteroids (bootleg on Lunar Lander hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1979, asterock, asteroid, asterock, asterock, asterock, ROT0, "Sidam",   "Asterock",                 GAME_SUPPORTS_SAVE )
+//GAME( 1979, meteorts, asteroid, asteroid, asteroid, 0,        ROT0, "VGG",     "Meteorites",               GAME_SUPPORTS_SAVE )
+//GAME( 1980, meteorho, asteroid, asteroid, asteroid, 0,        ROT0, "Hoei",    "Meteor",                   GAME_SUPPORTS_SAVE )
 GAMEL(1980, astdelux, 0,        astdelux, astdelux, 0,        ROT0, "Atari",   "Asteroids Deluxe (rev 3)", GAME_SUPPORTS_SAVE, layout_ho88ffff )
-GAMEL(1980, astdelux2,astdelux, astdelux, astdelux, 0,        ROT0, "Atari",   "Asteroids Deluxe (rev 2)", GAME_SUPPORTS_SAVE, layout_ho88ffff )
-GAMEL(1980, astdelux1,astdelux, astdelux, astdelux, 0,        ROT0, "Atari",   "Asteroids Deluxe (rev 1)", GAME_SUPPORTS_SAVE, layout_ho88ffff )
+//GAMEL(1980, astdelux2,astdelux, astdelux, astdelux, 0,        ROT0, "Atari",   "Asteroids Deluxe (rev 2)", GAME_SUPPORTS_SAVE, layout_ho88ffff )
+//GAMEL(1980, astdelux1,astdelux, astdelux, astdelux, 0,        ROT0, "Atari",   "Asteroids Deluxe (rev 1)", GAME_SUPPORTS_SAVE, layout_ho88ffff )
 GAME( 1979, llander,  0,        llander,  llander,  0,        ROT0, "Atari",   "Lunar Lander (rev 2)",     GAME_SUPPORTS_SAVE )
-GAME( 1979, llander1, llander,  llander,  llander1, 0,        ROT0, "Atari",   "Lunar Lander (rev 1)",     GAME_SUPPORTS_SAVE )
+//GAME( 1979, llander1, llander,  llander,  llander1, 0,        ROT0, "Atari",   "Lunar Lander (rev 1)",     GAME_SUPPORTS_SAVE )

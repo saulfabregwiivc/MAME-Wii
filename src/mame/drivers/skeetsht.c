@@ -3,6 +3,7 @@
     Dynamo Skeet Shot
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/mc68hc11/mc68hc11.h"
@@ -268,7 +269,7 @@ ROM_START( skeetsht )
 	ROM_LOAD16_BYTE( "even_v1.2.u14", 0x000000, 0x40000, CRC(c7c9515e) SHA1(ce3e813c15085790d5335d9fc751b3cc5b617b20) )
 	ROM_LOAD16_BYTE( "odd_v1.2.u13",  0x000001, 0x40000, CRC(ea4402fb) SHA1(b0b6b191a8b48bead660a385c638363943a6ffe2) )
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -276,4 +277,4 @@ ROM_END
  *
  *************************************/
 
-GAME( 1991, skeetsht, 0, skeetsht, skeetsht, 0, ROT0, "Dynamo", "Skeet Shot", GAME_NOT_WORKING )
+//GAME( 1991, skeetsht, 0, skeetsht, skeetsht, 0, ROT0, "Dynamo", "Skeet Shot", GAME_NOT_WORKING )

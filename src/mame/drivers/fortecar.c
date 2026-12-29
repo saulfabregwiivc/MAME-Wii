@@ -22,6 +22,7 @@ RAM 6116 + GOLDSTAR GM76C256ALL-70
 dip 1X8
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -317,5 +318,7 @@ ROM_END
 static DRIVER_INIT( fortecar )
 {
 }
+#endif
 
-GAME( 19??, fortecar, 0, fortecar, fortecar, fortecar, ROT0, "Fortex LTD", "Forte Card",GAME_NOT_WORKING | GAME_WRONG_COLORS)
+
+//GAME( 19??, fortecar, 0, fortecar, fortecar, fortecar, ROT0, "Fortex LTD", "Forte Card",GAME_NOT_WORKING | GAME_WRONG_COLORS)

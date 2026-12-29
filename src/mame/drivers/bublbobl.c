@@ -323,6 +323,7 @@ static ADDRESS_MAP_START( mcu_map, ADDRESS_SPACE_PROGRAM, 8 )
 ADDRESS_MAP_END
 
 // The 68705 is from a bootleg, the original MCU is a 6801U4
+#if 0
 static ADDRESS_MAP_START( bootlegmcu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7ff)
 	AM_RANGE(0x000, 0x000) AM_READWRITE(bublbobl_68705_portA_r, bublbobl_68705_portA_w)
@@ -334,7 +335,8 @@ static ADDRESS_MAP_START( bootlegmcu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x010, 0x07f) AM_RAM
 	AM_RANGE(0x080, 0x7ff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bootleg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)
@@ -357,7 +359,7 @@ static ADDRESS_MAP_START( bootleg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xff94, 0xff94) AM_WRITENOP // ???
 	AM_RANGE(0xff98, 0xff98) AM_WRITENOP // ???
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( tokio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -443,7 +445,7 @@ static INPUT_PORTS_START( bublbobl )
 	PORT_DIPSETTING(    0x04, "40K 200K 500K" )
 	PORT_DIPSETTING(    0x00, "50K 250K 500K" )
 	// then more bonus lives at 1M 2M 3M 4M 5M - for all dip switch settings
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )			PORT_DIPLOCATION("DSW-B:5,6")
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )			PORT_DIPLOCATION("DSW-B:5,6")
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -476,6 +478,7 @@ static INPUT_PORTS_START( bublbobl )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( boblbobl )
 	PORT_START("DSW0")
 	PORT_DIPNAME( 0x05, 0x04, "Mode" )
@@ -512,7 +515,7 @@ static INPUT_PORTS_START( boblbobl )
 	PORT_DIPSETTING(    0x04, "40K 200K 500K" )
 	PORT_DIPSETTING(    0x00, "50K 250K 500K" )
 	// then more bonus lives at 1M 2M 3M 4M 5M - for all dip switch settings
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -543,7 +546,8 @@ static INPUT_PORTS_START( boblbobl )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_START2 )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( sboblbob )
 	PORT_INCLUDE( boblbobl )
 
@@ -560,8 +564,10 @@ static INPUT_PORTS_START( sboblbob )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "100 (Cheat)")
 INPUT_PORTS_END
+#endif
 
 // default to 'Dream Land' not 'Super Dream Land'
+#if 0
 static INPUT_PORTS_START( dland )
 	PORT_INCLUDE( boblbobl )
 
@@ -578,6 +584,7 @@ static INPUT_PORTS_START( dland )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "100 (Cheat)")
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( tokio )
 	PORT_START("DSW0")
@@ -614,7 +621,7 @@ static INPUT_PORTS_START( tokio )
 	PORT_DIPSETTING(    0x08, "200K 400K" )
 	PORT_DIPSETTING(    0x04, "300K 400K" )
 	PORT_DIPSETTING(    0x00, "400K 400K" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW B:5,6")
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW B:5,6")
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -769,7 +776,7 @@ static MACHINE_DRIVER_START( bublbobl )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( boblbobl )
 	MDRV_IMPORT_FROM(bublbobl)
 
@@ -780,8 +787,8 @@ static MACHINE_DRIVER_START( boblbobl )
 
 	MDRV_DEVICE_REMOVE("mcu")
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( bub68705 )
 	MDRV_IMPORT_FROM(bublbobl)
 	MDRV_DEVICE_REMOVE("mcu")
@@ -790,8 +797,7 @@ static MACHINE_DRIVER_START( bub68705 )
 	MDRV_CPU_PROGRAM_MAP(bootlegmcu_map)
 	MDRV_CPU_VBLANK_INT_HACK(bublbobl_m68705_interrupt, 2) // ??? should come from the same clock which latches the INT pin on the second Z80
 MACHINE_DRIVER_END
-
-
+#endif
 
 ROM_START( tokio )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* main CPU */
@@ -836,6 +842,7 @@ ROM_START( tokio )
 	ROM_LOAD( "a71-26.bin", 0x0000, 0x0117, CRC(4e1f119c) SHA1(0ac8eb2fdb202951e5f7145f92dfd10fe96b294b) )
 ROM_END
 
+#if 0
 ROM_START( tokiou )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "a71-27-1.4",   0x00000, 0x8000, CRC(8c180896) SHA1(bc8aeb42da4bae7db6f65b9874224f60a9bc4500) )
@@ -878,6 +885,7 @@ ROM_START( tokiou )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "a71-26.bin", 0x0000, 0x0117, CRC(4e1f119c) SHA1(0ac8eb2fdb202951e5f7145f92dfd10fe96b294b) )
 ROM_END
+#endif
 
 ROM_START( tokiob )
 	ROM_REGION( 0x30000, "maincpu", 0 ) /* main CPU */
@@ -979,7 +987,7 @@ TAITO CORPORATION 1986
 ALL RIGHTS RESERVED
 VER 0.018.AUG,1986 SUMMER
 */
-
+#if 0
 ROM_START( bublbobl1 )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "a78-06.51",    0x00000, 0x08000, CRC(32c8305b) SHA1(6bf69b3edfbefd33cd670a762b4bf0b39629a220) )
@@ -1021,14 +1029,14 @@ ROM_START( bublbobl1 )
 	ROM_LOAD( "pal16l8.bin",  0x0000, 0x0001, NO_DUMP ) /* Located at IC43 */
 	ROM_LOAD( "pal16r4.bin",  0x0000, 0x0001, NO_DUMP ) /* Located at IC12 */
 ROM_END
-
+#endif
 /*
 bublbobr.zip - a78-24.52
 1986 TAITO AMERICA CORP.
 LICENSED TO ROMSTAR FOR U.S.A.
 VER 5.1 8.NOV,1986 SUMMER
 */
-
+#if 0
 ROM_START( bublboblr )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "a78-25.51",    0x00000, 0x08000, CRC(2d901c9d) SHA1(72504225d3a26212e8f35508a79200eeb91138b6) )
@@ -1070,14 +1078,14 @@ ROM_START( bublboblr )
 	ROM_LOAD( "pal16l8.bin",  0x0000, 0x0001, NO_DUMP ) /* Located at IC43 */
 	ROM_LOAD( "pal16r4.bin",  0x0000, 0x0001, NO_DUMP ) /* Located at IC12 */
 ROM_END
-
+#endif
 /*
 bubbobr1.zip - a78-21.52
 1986 TAITO AMERICA CORP.
 LICENSED TO ROMSTAR FOR U.S.A.
 VER 1.0 26.AUG,1986 SUMMER
 */
-
+#if 0
 ROM_START( bublboblr1 )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "a78-06.51",    0x00000, 0x08000, CRC(32c8305b) SHA1(6bf69b3edfbefd33cd670a762b4bf0b39629a220) )
@@ -1119,7 +1127,8 @@ ROM_START( bublboblr1 )
 	ROM_LOAD( "pal16l8.bin",  0x0000, 0x0001, NO_DUMP ) /* Located at IC43 */
 	ROM_LOAD( "pal16r4.bin",  0x0000, 0x0001, NO_DUMP ) /* Located at IC12 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( boblbobl )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "bb3",          0x00000, 0x08000, CRC(01f81936) SHA1(a48489a13bfd01949e7fd273029d9cb8bfd7be48) )
@@ -1158,8 +1167,8 @@ ROM_START( boblbobl )
 	ROM_LOAD( "pal16l8.u38", 0x0200, 0x0104, CRC(c02d9663) SHA1(5d23cfd96f072981fd5fcf0dd7e98459da58b662) )
 	ROM_LOAD( "pal16l8.u4",  0x0400, 0x0104, CRC(077d20a8) SHA1(8e568ffd6f66c3dd61708dd0f3be9c2ed488ae4b) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( sboblboa )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "1c.bin",    0x00000, 0x08000, CRC(f304152a) SHA1(103d9beddccef289ed739d28ebda69bbad3d42f9) )
@@ -1193,7 +1202,8 @@ ROM_START( sboblboa )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "a71-25.41",    0x0000, 0x0100, CRC(2d0f8545) SHA1(089c31e2f614145ef2743164f7b52ae35bc06808) )	/* video timing */
 ROM_END
-
+#endif
+#if 0
 ROM_START( sboblbob )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "bbb-3.rom",    0x00000, 0x08000, CRC(f304152a) SHA1(103d9beddccef289ed739d28ebda69bbad3d42f9) )
@@ -1227,9 +1237,8 @@ ROM_START( sboblbob )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "a71-25.41",    0x0000, 0x0100, CRC(2d0f8545) SHA1(089c31e2f614145ef2743164f7b52ae35bc06808) )	/* video timing */
 ROM_END
-
-
-
+#endif
+#if 0
 ROM_START( bub68705 )
 	ROM_REGION( 0x30000, "maincpu", 0 ) /* Program roms match Bubble Bobble (older) */
 	ROM_LOAD( "2.bin",    0x00000, 0x08000, CRC(32c8305b) SHA1(6bf69b3edfbefd33cd670a762b4bf0b39629a220) )
@@ -1266,8 +1275,8 @@ ROM_START( bub68705 )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "a71-25.41",    0x0000, 0x0100, CRC(2d0f8545) SHA1(089c31e2f614145ef2743164f7b52ae35bc06808) )	/* video timing */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( dland )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "dl_3.u69",    0x00000, 0x08000, CRC(01eb3e4f) SHA1(8edc0f2e98b928b1d9d508948bcff947df697b6f) )
@@ -1295,8 +1304,7 @@ ROM_START( dland )
 	ROM_REGION( 0x0100, "proms", 0 ) // not on this? (but needed for the bublbobl video driver to work)
 	ROM_LOAD( "a71-25.41",    0x0000, 0x0100, CRC(2d0f8545) SHA1(089c31e2f614145ef2743164f7b52ae35bc06808) )	/* video timing */
 ROM_END
-
-
+#endif
 
 static void configure_banks(running_machine* machine)
 {
@@ -1325,6 +1333,7 @@ static DRIVER_INIT( tokiob )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xfe00, 0xfe00, 0, 0, tokiob_mcu_r );
 }
 
+#if 0
 static DRIVER_INIT( dland )
 {
 	// rearrange gfx to original format
@@ -1338,20 +1347,21 @@ static DRIVER_INIT( dland )
 
 	DRIVER_INIT_CALL(bublbobl);
 }
+#endif
 
 
 GAME( 1986, tokio,    0,        tokio,    tokio,    tokio,    ROT90, "Taito Corporation", "Tokio / Scramble Formation", GAME_NOT_WORKING )
-GAME( 1986, tokiou,   tokio,    tokio,    tokio,    tokio,    ROT90, "Taito America Corporation (Romstar license)", "Tokio / Scramble Formation (US)", GAME_NOT_WORKING )
+//GAME( 1986, tokiou,   tokio,    tokio,    tokio,    tokio,    ROT90, "Taito America Corporation (Romstar license)", "Tokio / Scramble Formation (US)", GAME_NOT_WORKING )
 GAME( 1986, tokiob,   tokio,    tokio,    tokio,    tokiob,   ROT90, "bootleg", "Tokio / Scramble Formation (bootleg)", 0 )
 
 GAME( 1986, bublbobl,  0,        bublbobl, bublbobl, bublbobl, ROT0,  "Taito Corporation", "Bubble Bobble", 0 )
-GAME( 1986, bublbobl1, bublbobl, bublbobl, bublbobl, bublbobl, ROT0,  "Taito Corporation", "Bubble Bobble (older)", 0 )
-GAME( 1986, bublboblr, bublbobl, bublbobl, bublbobl, bublbobl, ROT0,  "Taito America Corporation (Romstar license)", "Bubble Bobble (US with mode select)", 0 )
-GAME( 1986, bublboblr1,bublbobl, bublbobl, bublbobl, bublbobl, ROT0,  "Taito America Corporation (Romstar license)", "Bubble Bobble (US)", 0 )
+//GAME( 1986, bublbobl1, bublbobl, bublbobl, bublbobl, bublbobl, ROT0,  "Taito Corporation", "Bubble Bobble (older)", 0 )
+//GAME( 1986, bublboblr, bublbobl, bublbobl, bublbobl, bublbobl, ROT0,  "Taito America Corporation (Romstar license)", "Bubble Bobble (US with mode select)", 0 )
+//GAME( 1986, bublboblr1,bublbobl, bublbobl, bublbobl, bublbobl, ROT0,  "Taito America Corporation (Romstar license)", "Bubble Bobble (US)", 0 )
 
-GAME( 1986, boblbobl, bublbobl, boblbobl, boblbobl, bublbobl, ROT0,  "bootleg", "Bobble Bobble", 0 )
-GAME( 1986, sboblboa, bublbobl, boblbobl, boblbobl, bublbobl, ROT0,  "bootleg", "Super Bobble Bobble (set 1)", 0 )
-GAME( 1986, sboblbob, bublbobl, boblbobl, sboblbob, bublbobl, ROT0,  "bootleg", "Super Bobble Bobble (set 2)", 0 )
-GAME( 1986, bub68705, bublbobl, bub68705, bublbobl, bublbobl, ROT0,  "bootleg", "Bubble Bobble (bootleg with 68705)", 0 )
+//GAME( 1986, boblbobl, bublbobl, boblbobl, boblbobl, bublbobl, ROT0,  "bootleg", "Bobble Bobble", 0 )
+//GAME( 1986, sboblboa, bublbobl, boblbobl, boblbobl, bublbobl, ROT0,  "bootleg", "Super Bobble Bobble (set 1)", 0 )
+//GAME( 1986, sboblbob, bublbobl, boblbobl, sboblbob, bublbobl, ROT0,  "bootleg", "Super Bobble Bobble (set 2)", 0 )
+//GAME( 1986, bub68705, bublbobl, bub68705, bublbobl, bublbobl, ROT0,  "bootleg", "Bubble Bobble (bootleg with 68705)", 0 )
 
-GAME( 1987, dland,    bublbobl, boblbobl, dland,    dland,    ROT0,  "bootleg", "Dream Land / Super Dream Land (bootleg of Bubble Bobble)", 0 )
+//GAME( 1987, dland,    bublbobl, boblbobl, dland,    dland,    ROT0,  "bootleg", "Dream Land / Super Dream Land (bootleg of Bubble Bobble)", 0 )

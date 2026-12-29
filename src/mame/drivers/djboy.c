@@ -653,11 +653,13 @@ static DRIVER_INIT( djboy )
 	bankxor = 0x00;
 }
 
+#if 0
 static DRIVER_INIT( djboyj )
 {
 	DRIVER_INIT_CALL( djboy );
 	bankxor = 0x1f;
 }
+#endif
 
 static WRITE8_HANDLER( trigger_nmi_on_cpu0 )
 {
@@ -863,7 +865,7 @@ static INPUT_PORTS_START( djboy )
 	PORT_DIPSETTING(    0x04, "10,20,30,40,50,60,70,80,90" )
 	PORT_DIPSETTING(    0x08, "20,50" )
 	PORT_DIPSETTING(    0x0c, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPSETTING(    0x20, "7" )
@@ -990,6 +992,7 @@ ROM_START( djboy )
 	ROM_LOAD( "bs203.5j", 0x000000, 0x40000, CRC(805341fb) SHA1(fb94e400e2283aaa806814d5a39d6196457dc822) )
 ROM_END
 
+#if 0
 ROM_START( djboya )
 	ROM_REGION( 0x48000, "maincpu", 0 )
 	ROM_LOAD( "bs19s.rom",  0x00000, 0x08000, CRC(17ce9f6c) SHA1(a0c1832b05dc46991e8949067ca0278f5498835f) )
@@ -1025,7 +1028,8 @@ ROM_START( djboya )
 	ROM_REGION( 0x40000, "oki2", 0 ) /* OKI-M6295 samples */
 	ROM_LOAD( "bs203.5j", 0x000000, 0x40000, CRC(805341fb) SHA1(fb94e400e2283aaa806814d5a39d6196457dc822) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( djboyj )
 	ROM_REGION( 0x48000, "maincpu", 0 )
 	ROM_LOAD( "bs12.4b",  0x00000, 0x08000, CRC(0971523e) SHA1(f90cd02cedf8632f4b651de7ea75dc8c0e682f6e) )
@@ -1061,10 +1065,10 @@ ROM_START( djboyj )
 	ROM_REGION( 0x40000, "oki2", 0 ) /* OKI-M6295 samples */
 	ROM_LOAD( "bs-204.5j", 0x000000, 0x40000, CRC(510244f0) SHA1(afb502d46d268ad9cd209ae1da72c50e4e785626) )
 ROM_END
-
+#endif
 
 
 /*     YEAR, NAME,  PARENT, MACHINE, INPUT, INIT, MNTR,  COMPANY, FULLNAME, FLAGS */
 GAME( 1989, djboy,  0,      djboy,   djboy, djboy,    ROT0, "Kaneko (American Sammy license)", "DJ Boy (set 1)", 0) // Sammy & Williams logos in FG ROM
-GAME( 1989, djboya, djboy,  djboy,   djboy, djboy,    ROT0, "Kaneko (American Sammy license)", "DJ Boy (set 2)", 0) // Sammy & Williams logos in FG ROM
-GAME( 1989, djboyj, djboy,  djboy,   djboy, djboyj,   ROT0, "Kaneko (Sega license)", "DJ Boy (Japan)", 0 ) // Sega logo in FG ROM
+//GAME( 1989, djboya, djboy,  djboy,   djboy, djboy,    ROT0, "Kaneko (American Sammy license)", "DJ Boy (set 2)", 0) // Sammy & Williams logos in FG ROM
+//GAME( 1989, djboyj, djboy,  djboy,   djboy, djboyj,   ROT0, "Kaneko (Sega license)", "DJ Boy (Japan)", 0 ) // Sega logo in FG ROM

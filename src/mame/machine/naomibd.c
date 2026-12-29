@@ -795,7 +795,8 @@ WRITE64_DEVICE_HANDLER( naomibd_w )
  *  Load rom file from gdrom
  *
  *************************************/
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #define FILENAME_LENGTH 16
 
 static void load_rom_gdrom(running_machine* machine, naomibd_state *v)
@@ -965,7 +966,7 @@ static void load_rom_gdrom(running_machine* machine, naomibd_state *v)
 	naomi_game_decrypt(machine, key, v->memory, size);
 	cdrom_close(gdromfile);
 }
-
+#pragma GCC diagnostic pop
 
 
 /***************************************************************************
@@ -1025,7 +1026,8 @@ static DEVICE_START( naomibd )
 			v->memory = (UINT8 *)memory_region(device->machine, config->regiontag);
 			v->gdromchd = get_disk_handle(device->machine, config->gdromregiontag);
 			v->picdata = (UINT8 *)memory_region(device->machine, config->picregiontag);
-			load_rom_gdrom(device->machine, v);
+			if (v->memory != NULL && v->gdromchd != NULL && v->picdata != NULL)
+				load_rom_gdrom(device->machine, v);
 			break;
 
 		default:

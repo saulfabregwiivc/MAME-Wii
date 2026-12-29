@@ -441,6 +441,7 @@ static MACHINE_START( radarscp )
     state->hardware_type = HARDWARE_TRS02;
 }
 
+#if 0
 static MACHINE_START( radarsc1 )
 {
     dkong_state *state = (dkong_state *)machine->driver_data;
@@ -448,6 +449,7 @@ static MACHINE_START( radarsc1 )
     MACHINE_START_CALL(dkong2b);
     state->hardware_type = HARDWARE_TRS01;
 }
+#endif
 
 static MACHINE_START( dkong3 )
 {
@@ -981,7 +983,7 @@ INPUT_PORTS_END
 
 static INPUT_PORTS_START( dkong_dsw0 )
     PORT_START("DSW0")      /* DSW0 */
-    PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!1,!2" )
+    PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!1,!2" )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x01, "4" )
     PORT_DIPSETTING(    0x02, "5" )
@@ -1024,6 +1026,7 @@ static INPUT_PORTS_START( dkong )
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( dkongf )
     PORT_INCLUDE( dkong )
 
@@ -1038,6 +1041,7 @@ static INPUT_PORTS_START( dkongf )
     PORT_DIPSETTING(    0x40, DEF_STR( 1C_3C ) )
     PORT_DIPSETTING(    0x60, DEF_STR( 1C_4C ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( radarscp )
     PORT_INCLUDE( radarscp_in0_2 )
@@ -1092,7 +1096,7 @@ static INPUT_PORTS_START( dkong3 )
     PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
     PORT_START("DSW1")      /* DSW1 */
-    PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW1:!1,!2")
+    PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW1:!1,!2")
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x01, "4" )
     PORT_DIPSETTING(    0x02, "5" )
@@ -1114,6 +1118,7 @@ static INPUT_PORTS_START( dkong3 )
     PORT_DIPSETTING(    0xc0, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( dkong3b )
     PORT_INCLUDE( dkong_in0_4 )
     PORT_INCLUDE( dkong_in1_4 )
@@ -1138,6 +1143,7 @@ static INPUT_PORTS_START( dkong3b )
     PORT_DIPUNKNOWN_DIPLOC( 0x40, 0x00, "SW1:!7" )
     PORT_DIPUNKNOWN_DIPLOC( 0x80, 0x00, "SW1:!8" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( dkongjr )
     PORT_INCLUDE( dkong_in0_4 )
@@ -1152,6 +1158,7 @@ static INPUT_PORTS_START( dkongjr )
 #endif
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hunchbkd )
 
     PORT_INCLUDE( dkong_in0_8 )
@@ -1168,7 +1175,7 @@ static INPUT_PORTS_START( hunchbkd )
     PORT_DIPNAME( 0x01, 0x00, DEF_STR( Unknown ) )      PORT_DIPLOCATION( "SW1:!1" )
     PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
     PORT_DIPSETTING(    0x01, DEF_STR( On ) )
-    PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!2" )
+    PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!2" )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x02, "5" )
     PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Bonus_Life ) )   PORT_DIPLOCATION( "SW1:!3,!4" )
@@ -1182,7 +1189,8 @@ static INPUT_PORTS_START( hunchbkd )
 
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( shootgal )
     PORT_START("IN0")      /* IN0 */
     PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_X ) PORT_CROSSHAIR(X, 1.0, 0.0, 0) PORT_SENSITIVITY(50) PORT_KEYDELTA(4) PORT_REVERSE
@@ -1226,7 +1234,8 @@ static INPUT_PORTS_START( shootgal )
 
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( sbdk )
     PORT_INCLUDE( dkong_in0_8 )
     PORT_MODIFY("IN0")
@@ -1248,7 +1257,7 @@ static INPUT_PORTS_START( sbdk )
     PORT_INCLUDE( dkong_dsw0 )
     PORT_MODIFY("DSW0")
     PORT_DIPUNKNOWN_DIPLOC( 0x01, 0x00, "SW1:!1" )
-    PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!2" )
+    PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!2" )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x02, "5" )
     PORT_DIPUNKNOWN_DIPLOC( 0x04, 0x00, "SW1:!3" )
@@ -1259,6 +1268,7 @@ static INPUT_PORTS_START( sbdk )
 
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( herbiedk )
     PORT_INCLUDE( dkong_in0_8 )
@@ -1298,7 +1308,7 @@ static INPUT_PORTS_START( herodk )
     PORT_INCLUDE( dkong_dsw0 )
     PORT_MODIFY("DSW0")
     PORT_DIPUNUSED_DIPLOC( 0x01, 0x01, "SW1:!1" )
-    PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!2" )
+    PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )        PORT_DIPLOCATION( "SW1:!2" )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x02, "5" )
     PORT_DIPNAME( 0x0c, 0x00, "Difficulty?" )           PORT_DIPLOCATION( "SW1:!3,!4" ) /* Stored at 0x1c99 */
@@ -1313,7 +1323,7 @@ static INPUT_PORTS_START( herodk )
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( pestplce )
     PORT_START("IN0")      /* IN0 */
     PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_4WAY PORT_PLAYER(1)
@@ -1338,7 +1348,7 @@ static INPUT_PORTS_START( pestplce )
     PORT_INCLUDE( dkong_in2 )
 
     PORT_START("DSW0")      /* DSW0 */
-    PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+    PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x01, "4" )
     PORT_DIPSETTING(    0x02, "5" )
@@ -1363,7 +1373,7 @@ static INPUT_PORTS_START( pestplce )
 
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spclforc )
     PORT_INCLUDE( dkong_in0_8 )
@@ -1411,7 +1421,7 @@ static INPUT_PORTS_START( spclforc )
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( 8ballact )
     PORT_INCLUDE( dkong_in0_8 )
     PORT_INCLUDE( dkong_in1_8 )
@@ -1443,6 +1453,7 @@ static INPUT_PORTS_START( 8ballact )
 
     PORT_INCLUDE( dkong_config )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( drakton )
     PORT_INCLUDE( dkong_in0_4 )
@@ -1454,7 +1465,7 @@ static INPUT_PORTS_START( drakton )
     PORT_DIPNAME( 0x01, 0x01, DEF_STR( Demo_Sounds ) )
     PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
     PORT_DIPSETTING(    0x01, DEF_STR( On ) )
-    PORT_DIPNAME( 0x06, 0x04, DEF_STR( Lives ) )
+    PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ) )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x02, "4" )
     PORT_DIPSETTING(    0x04, "5" )
@@ -1506,7 +1517,7 @@ static INPUT_PORTS_START( strtheat )
     PORT_DIPNAME( 0x01, 0x01, DEF_STR( Demo_Sounds ) )
     PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
     PORT_DIPSETTING(    0x01, DEF_STR( On ) )
-    PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ) )
+    PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ) )
     PORT_DIPSETTING(    0x00, "3" )
     PORT_DIPSETTING(    0x02, "4" )
     PORT_DIPSETTING(    0x04, "5" )
@@ -1553,6 +1564,7 @@ static const gfx_layout spritelayout =
     16*8                                    /* every sprite takes 16 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout pestplce_spritelayout =
 {
     16,16,                                  /* 16*16 sprites */
@@ -1563,17 +1575,19 @@ static const gfx_layout pestplce_spritelayout =
     { STEP16(0,8) },
     16*8                                    /* every sprite takes 16 consecutive bytes */
 };
+#endif
 
 static GFXDECODE_START( dkong )
     GFXDECODE_ENTRY( "gfx1", 0x0000, gfx_8x8x2_planar,   0, 64 )
     GFXDECODE_ENTRY( "gfx2", 0x0000, spritelayout,       0, 64 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( pestplce )
     GFXDECODE_ENTRY( "gfx1", 0x0000, gfx_8x8x2_planar,         0, 64 )
     GFXDECODE_ENTRY( "gfx2", 0x0000, pestplce_spritelayout,   0, 64 )
 GFXDECODE_END
-
+#endif
 
 /*************************************
  *
@@ -1623,6 +1637,7 @@ static MACHINE_DRIVER_START( radarscp )
 
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( radarsc1 )
 
     MDRV_IMPORT_FROM(dkong_base)
@@ -1635,7 +1650,7 @@ static MACHINE_DRIVER_START( radarsc1 )
     MDRV_IMPORT_FROM(radarsc1_audio)
 
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( dkong2b )
 
@@ -1692,6 +1707,7 @@ static MACHINE_DRIVER_START( dkongjr )
 
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( pestplce )
 
     MDRV_IMPORT_FROM(dkongjr)
@@ -1702,14 +1718,15 @@ static MACHINE_DRIVER_START( pestplce )
     MDRV_VIDEO_UPDATE(pestplce)
 
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dkong3b )
 
     /* basic machine hardware */
     MDRV_IMPORT_FROM(dkongjr)
     MDRV_PALETTE_INIT(dkong3)
 MACHINE_DRIVER_END
-
+#endif
 /*************************************
  *
  * S2650 Machine drivers
@@ -1770,6 +1787,7 @@ static MACHINE_DRIVER_START( drakton )
     MDRV_MACHINE_RESET(drakton)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( drktnjr )
     /* basic machine hardware */
     MDRV_IMPORT_FROM(dkongjr)
@@ -1779,7 +1797,7 @@ static MACHINE_DRIVER_START( drktnjr )
 
     MDRV_MACHINE_RESET(drakton)
 MACHINE_DRIVER_END
-
+#endif
 /*************************************
  *
  *  ROM definitions
@@ -1819,6 +1837,7 @@ ROM_START( radarscp )
     ROM_LOAD( "rs2-v.1hc",    0x0200, 0x0100, CRC(1b828315) SHA1(00c9f8c5ae86b68d38c66f9071b5f1ef421c1005) ) /* character color codes on a per-column basis */
 ROM_END
 
+#if 0
 ROM_START( radarscp1 )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "trs01_5f",     0x0000, 0x1000, CRC(40949e0d) SHA1(94717b9d027600e25b863e89900df41325875961) )
@@ -1861,6 +1880,7 @@ ROM_START( radarscp1 )
      */
     ROM_LOAD( "trs01v1d.bin",    0x0300, 0x0100, BAD_DUMP CRC(1b828315) SHA1(00c9f8c5ae86b68d38c66f9071b5f1ef421c1005) ) /* character color codes on a per-column basis */
 ROM_END
+#endif
 
 ROM_START( dkong )
     ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1891,6 +1911,7 @@ ROM_START( dkong )
     ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) ) /* character color codes on a per-column basis */
 ROM_END
 
+#if 0
 ROM_START( dkongo )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "c_5f_b.bin",   0x0000, 0x1000, CRC(424f2b11) SHA1(e4f096f2bbd37281f42a5f8e083738f55c07f3dd) )    /* tkg3c.5f */
@@ -1919,7 +1940,8 @@ ROM_START( dkongo )
     ROM_LOAD( "c-2j.bpr",     0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) ) /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) ) /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongj )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "c_5f_b.bin",   0x0000, 0x1000, CRC(424f2b11) SHA1(e4f096f2bbd37281f42a5f8e083738f55c07f3dd) )
@@ -1947,7 +1969,8 @@ ROM_START( dkongj )
     ROM_LOAD( "c-2j.bpr",     0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) ) /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) ) /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongjo )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "c_5f_b.bin",   0x0000, 0x1000, CRC(424f2b11) SHA1(e4f096f2bbd37281f42a5f8e083738f55c07f3dd) )
@@ -1975,7 +1998,8 @@ ROM_START( dkongjo )
     ROM_LOAD( "c-2j.bpr",     0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) ) /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) ) /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongjo1 )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "c_5f_b.bin",   0x0000, 0x1000, CRC(424f2b11) SHA1(e4f096f2bbd37281f42a5f8e083738f55c07f3dd) )
@@ -2003,7 +2027,8 @@ ROM_START( dkongjo1 )
     ROM_LOAD( "c-2j.bpr",     0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) ) /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) ) /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongf ) /* Donkey Kong Foundry (hack) from Jeff's Romhack */
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "dk_f.5et",  0x0000, 0x1000, CRC(00b7efaf) SHA1(97ed5930eb5d0cb98a9008b1d329ba7f3b8b8dbf) )
@@ -2032,6 +2057,7 @@ ROM_START( dkongf ) /* Donkey Kong Foundry (hack) from Jeff's Romhack */
     ROM_LOAD( "c-2j.bpr",     0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) ) /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) ) /* character color codes on a per-column basis */
 ROM_END
+#endif
 
 ROM_START( dkongjr )
     ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2065,6 +2091,7 @@ ROM_START( dkongjr )
     ROM_LOAD( "v-2n.bpr",  0x0200, 0x0100, CRC(dbf185bf) SHA1(2697a991a4afdf079dd0b7e732f71c7618f43b70) )   /* character color codes on a per-column basis */
 ROM_END
 
+#if 0
 ROM_START( dkongjrj )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "c_5ba.bin",    0x0000, 0x1000, CRC(50a015ce) SHA1(edcafdf8f989dd25bb142817084d270a6942577a) )
@@ -2096,7 +2123,8 @@ ROM_START( dkongjrj )
     ROM_LOAD( "c-2f.bpr",  0x0100, 0x0100, CRC(47ba0042) SHA1(dbec3f4b8013628c5b8f83162e5f8b1f82f6ee5f) )   /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-2n.bpr",  0x0200, 0x0100, CRC(dbf185bf) SHA1(2697a991a4afdf079dd0b7e732f71c7618f43b70) )   /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongjnrj )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "dkjp.5b",      0x0000, 0x1000, CRC(7b48870b) SHA1(4f737559e2bf5cc28824220417d7a2827361221f) )
@@ -2128,7 +2156,8 @@ ROM_START( dkongjnrj )
     ROM_LOAD( "c-2f.bpr",  0x0100, 0x0100, CRC(47ba0042) SHA1(dbec3f4b8013628c5b8f83162e5f8b1f82f6ee5f) )   /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-2n.bpr",  0x0200, 0x0100, CRC(dbf185bf) SHA1(2697a991a4afdf079dd0b7e732f71c7618f43b70) )   /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongjrb )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "dkjr1",        0x0000, 0x1000, CRC(ec7e097f) SHA1(c10885d8724434030094a106c5b6de7fa6976d0f) )
@@ -2160,8 +2189,9 @@ ROM_START( dkongjrb )
     ROM_LOAD( "c-2f.bpr",  0x0100, 0x0100, CRC(47ba0042) SHA1(dbec3f4b8013628c5b8f83162e5f8b1f82f6ee5f) )   /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-2n.bpr",  0x0200, 0x0100, CRC(dbf185bf) SHA1(2697a991a4afdf079dd0b7e732f71c7618f43b70) )   /* character color codes on a per-column basis */
 ROM_END
-
+#endif
 /* only the graphic roms differ from dkongjrb but it's a common bootleg */
+#if 0
 ROM_START( jrking )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "b5.bin",    0x0000, 0x1000, CRC(ec7e097f) SHA1(c10885d8724434030094a106c5b6de7fa6976d0f) )
@@ -2193,7 +2223,8 @@ ROM_START( jrking )
     ROM_LOAD( "c-2f.bpr",  0x0100, 0x0100, CRC(47ba0042) SHA1(dbec3f4b8013628c5b8f83162e5f8b1f82f6ee5f) )   /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-2n.bpr",  0x0200, 0x0100, CRC(dbf185bf) SHA1(2697a991a4afdf079dd0b7e732f71c7618f43b70) )   /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongjre )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "djr1-c.5b",    0x0000, 0x1000, CRC(ffe9e1a5) SHA1(715dc79d85169b4c1faf43458592e69b434afefd) )
@@ -2226,7 +2257,8 @@ ROM_START( dkongjre )
     ROM_LOAD( "c-2f.bpr",  0x0100, 0x0100, CRC(47ba0042) SHA1(dbec3f4b8013628c5b8f83162e5f8b1f82f6ee5f) )   /* palette high 4 bits (inverted) */
     ROM_LOAD( "v-2n.bpr",  0x0200, 0x0100, CRC(dbf185bf) SHA1(2697a991a4afdf079dd0b7e732f71c7618f43b70) )   /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( pestplce )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "pest.1p",      0x0000, 0x1000, CRC(80d50721) SHA1(9c0e7571b1664dce741595a2d13dc9d7709b35a9) )
@@ -2260,6 +2292,7 @@ ROM_START( pestplce )
     ROM_LOAD( "n82s129b.bin",  0x0100, 0x0100, CRC(ba88311b) SHA1(b4388ebd3984bdb966d850cfb7d34c3ebce230b7) )
     ROM_LOAD( "sn74s288n.bin", 0x0200, 0x0020, CRC(a5a6f2ca) SHA1(5507fb6f5c8845c4421c2996e9f76c818d987623) )
 ROM_END
+#endif
 
 ROM_START( dkong3 )
     ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2294,6 +2327,7 @@ ROM_START( dkong3 )
     ROM_LOAD( "dkc1-v.5e",    0x0000, 0x0020, CRC(d3e2eaf8) SHA1(87bb298137c26570dafb4ac495c87e82441e70e5) )
 ROM_END
 
+#if 0
 ROM_START( dkong3j )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "dk3c.7b",      0x0000, 0x2000, CRC(38d5f38e) SHA1(5a6bb0e5070211515e3d56bd7d4c2d1655ac1621) )
@@ -2326,7 +2360,8 @@ ROM_START( dkong3j )
     /* address decode prom 18s030 - this has inverted outputs. The dump does not reflect this. */
     ROM_LOAD( "dkc1-v.5e",    0x0000, 0x0020, CRC(d3e2eaf8) SHA1(87bb298137c26570dafb4ac495c87e82441e70e5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkong3b )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "5b.bin",       0x0000, 0x1000, CRC(549979bc) SHA1(58532f39285db0b081089e54a23041d83bec49aa) )
@@ -2360,7 +2395,8 @@ ROM_START( dkong3b )
     ROM_LOAD( "dk3b-c.1c",    0x0200, 0x0200, CRC(66a77f40) SHA1(c408d65990f0edd78c4590c447426f383fcd2d88) ) /* palette blue component */
     ROM_LOAD( "dk3b-v.2n",    0x0400, 0x0100, CRC(50e33434) SHA1(b63da9bed9dc4c7da78e4c26d4ba14b65f2b7e72) ) /* character color codes on a per-column basis */
 ROM_END
-
+#endif
+#if 0
 ROM_START( hunchbkd )
     ROM_REGION( 0x8000, "maincpu", 0 )
     ROM_LOAD( "hb.5e",        0x0000, 0x1000, CRC(4c3ac070) SHA1(636843b33f1b7e994b112fa29e65038098528b8c) )
@@ -2394,7 +2430,8 @@ ROM_START( hunchbkd )
     ROM_REGION( 0x0100, "plds", 0 )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( sbdk )
     ROM_REGION( 0x8000, "maincpu", 0 )
     ROM_LOAD( "sb-dk.ap",     0x0000, 0x1000, CRC(fef0ef9c) SHA1(8d3de7f96354672d906b2e124f3fb355f3201ed2) )
@@ -2428,6 +2465,7 @@ ROM_START( sbdk )
     ROM_REGION( 0x0100, "plds", 0 )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
+#endif
 
 ROM_START( herbiedk )
     ROM_REGION( 0x8000, "maincpu", 0 )
@@ -2502,6 +2540,7 @@ ROM_START( herodk )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
 
+#if 0
 ROM_START( herodku )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD( "2764.8h",      0x0c00, 0x0400, CRC(989ce053) SHA1(852401856a2d91118d1bd0b3db892b57d0ac949c) )
@@ -2538,6 +2577,7 @@ ROM_START( herodku )
     ROM_REGION( 0x0100, "plds", 0 )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
+#endif
 
 ROM_START( spclforc )
     ROM_REGION( 0x8000, "maincpu", 0 )
@@ -2597,6 +2637,7 @@ ROM_START( spcfrcii )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
 
+#if 0
 ROM_START( 8ballact )
     ROM_REGION( 0x8000, "maincpu", 0 )
     ROM_LOAD( "8b-dk.5e",     0x0400, 0x0400, CRC(166c1c9b) SHA1(fd5661dbb4617a1daff7949ef030b8572bdebb85) )
@@ -2633,7 +2674,8 @@ ROM_START( 8ballact )
     ROM_REGION( 0x0100, "plds", 0 )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( 8ballact2 )
     ROM_REGION( 0x8000, "maincpu", 0 )
     ROM_LOAD( "8b-jr.5b",     0x0400, 0x0400, CRC(579cd634) SHA1(93d81539459f7198d8cbf05b3e66a40466aee2d9) )
@@ -2668,6 +2710,7 @@ ROM_START( 8ballact2 )
     ROM_REGION( 0x0100, "plds", 0 )
     ROM_LOAD( "pls153h.bin", 0x0000, 0x00eb, NO_DUMP ) /* missing - pls153 ??? */
 ROM_END
+#endif
 
 /* encrypted */
 ROM_START( drakton )
@@ -2698,6 +2741,7 @@ ROM_START( drakton )
 ROM_END
 
 /* encrypted */
+#if 0
 ROM_START( drktnjr )
     ROM_REGION( 0x20000, "maincpu", 0 ) /* 64k for code + 4*16k for decrypted code */
     ROM_LOAD( "2764.u2",      0x0000, 0x2000, CRC(d9a33205) SHA1(06dc96412e7162fd8a4f6ef4d14d1510c06b1d00) )
@@ -2722,7 +2766,7 @@ ROM_START( drktnjr )
     ROM_LOAD( "82s126.2f",    0x0100, 0x0100, CRC(38f905be) SHA1(a963aea9a92ac95850c90c43085376cb4e06696b) )
     ROM_LOAD( "82s126.2n",    0x0200, 0x0100, CRC(3c343b9b) SHA1(f84f5fddcccc8499a2511877f5d706b37ddc7db8) )
 ROM_END
-
+#endif
 /* encrypted */
 ROM_START( strtheat )
     ROM_REGION( 0x20000, "maincpu", 0 ) /* 64k for code + 4*16k for decrypted code */
@@ -2810,7 +2854,7 @@ Speech PCB:    2x 2650A  (8-bit CPU)
                   TMS5100ANL (Speech)
                   ROM SG-01-0
 */
-
+#if 0
 ROM_START( shootgal )
     ROM_REGION( 0x8000, "maincpu", 0 )
     ROM_LOAD( "cpu.5e",       0x0000, 0x1000, CRC(c6d61b9c) SHA1(de3f4cf559313c4e5c5f7019aa6f68b3334e05c1) )
@@ -2848,7 +2892,7 @@ ROM_START( shootgal )
     ROM_REGION( 0x0200, "user1", 0 )
     ROM_LOAD( "82s147.prm",  0x0000, 0x0200, BAD_DUMP CRC(46e5bc92) SHA1(f4171f8650818c017d58ad7131a7aff100b1b99c) )    /* no dump - taken from hunchbkd */
 ROM_END
-
+#endif
 /*************************************
  *
  *  Decryption code
@@ -2956,41 +3000,41 @@ static DRIVER_INIT( strtheat )
  *************************************/
 
 GAME( 1980, radarscp, 0,        radarscp, radarscp,       0, ROT90, "Nintendo", "Radar Scope", GAME_SUPPORTS_SAVE )
-GAME( 1980, radarscp1,radarscp, radarsc1, radarscp,       0, ROT90, "Nintendo", "Radar Scope (TRS01)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, radarscp1,radarscp, radarsc1, radarscp,       0, ROT90, "Nintendo", "Radar Scope (TRS01)", GAME_SUPPORTS_SAVE )
 
 GAME( 1981, dkong,    0,        dkong2b,  dkong,          0,  ROT90, "Nintendo of America", "Donkey Kong (US set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1981, dkongo,   dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (US set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1981, dkongj,   dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (Japan set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1981, dkongjo,  dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (Japan set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1981, dkongjo1, dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (Japan set 3) (bad dump?)", GAME_SUPPORTS_SAVE )
-GAME( 2004, dkongf,   dkong,    dkong2b,  dkongf,         0,  ROT90, "hack", "Donkey Kong Foundry (hack)", GAME_SUPPORTS_SAVE ) /* from Jeff's Romhack */
+//GAME( 1981, dkongo,   dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (US set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, dkongj,   dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (Japan set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, dkongjo,  dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (Japan set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, dkongjo1, dkong,    dkong2b,  dkong,          0,  ROT90, "Nintendo", "Donkey Kong (Japan set 3) (bad dump?)", GAME_SUPPORTS_SAVE )
+//GAME( 2004, dkongf,   dkong,    dkong2b,  dkongf,         0,  ROT90, "hack", "Donkey Kong Foundry (hack)", GAME_SUPPORTS_SAVE ) /* from Jeff's Romhack */
 
 GAME( 1982, dkongjr,  0,        dkongjr,  dkongjr,        0,  ROT90, "Nintendo of America", "Donkey Kong Junior (US)", GAME_SUPPORTS_SAVE )
-GAME( 1982, dkongjrj, dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "Nintendo", "Donkey Kong Jr. (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1982, dkongjnrj,dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "Nintendo", "Donkey Kong Junior (Japan?)", GAME_SUPPORTS_SAVE )
-GAME( 1982, dkongjrb, dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "bootleg", "Donkey Kong Jr. (bootleg)", GAME_SUPPORTS_SAVE )
-GAME( 1982, dkongjre, dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "Nintendo of America", "Donkey Kong Junior (Easy)", GAME_SUPPORTS_SAVE )
-GAME( 1982, jrking,   dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "bootleg", "Junior King (bootleg of Donkey Kong Jr.)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, dkongjrj, dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "Nintendo", "Donkey Kong Jr. (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, dkongjnrj,dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "Nintendo", "Donkey Kong Junior (Japan?)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, dkongjrb, dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "bootleg", "Donkey Kong Jr. (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, dkongjre, dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "Nintendo of America", "Donkey Kong Junior (Easy)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, jrking,   dkongjr,  dkongjr,  dkongjr,        0,  ROT90, "bootleg", "Junior King (bootleg of Donkey Kong Jr.)", GAME_SUPPORTS_SAVE )
 
 GAME( 1983, dkong3,   0,        dkong3,   dkong3,         0,  ROT90, "Nintendo of America", "Donkey Kong 3 (US)", GAME_SUPPORTS_SAVE )
-GAME( 1983, dkong3j,  dkong3,   dkong3,   dkong3,         0,  ROT90, "Nintendo", "Donkey Kong 3 (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1984, dkong3b,  dkong3,   dkong3b,  dkong3b,        0,  ROT90, "bootleg", "Donkey Kong 3 (bootleg on Donkey Kong Jr. hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, dkong3j,  dkong3,   dkong3,   dkong3,         0,  ROT90, "Nintendo", "Donkey Kong 3 (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, dkong3b,  dkong3,   dkong3b,  dkong3b,        0,  ROT90, "bootleg", "Donkey Kong 3 (bootleg on Donkey Kong Jr. hardware)", GAME_SUPPORTS_SAVE )
 
-GAME( 1983, pestplce, mario,    pestplce, pestplce,       0,  ROT180, "bootleg", "Pest Place", GAME_WRONG_COLORS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1983, pestplce, mario,    pestplce, pestplce,       0,  ROT180, "bootleg", "Pest Place", GAME_WRONG_COLORS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 
 /* 2650 based */
 GAME( 1984, herbiedk, huncholy, s2650,    herbiedk,       0,  ROT90, "CVS", "Herbie at the Olympics (DK conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1983, hunchbkd, hunchbak, s2650,    hunchbkd,       0,  ROT90, "Century Electronics", "Hunchback (DK conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1984, sbdk,     superbik, s2650,    sbdk,           0,  ROT90, "Century Electronics", "Super Bike (DK conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, hunchbkd, hunchbak, s2650,    hunchbkd,       0,  ROT90, "Century Electronics", "Hunchback (DK conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, sbdk,     superbik, s2650,    sbdk,           0,  ROT90, "Century Electronics", "Super Bike (DK conversion)", GAME_SUPPORTS_SAVE )
 GAME( 1984, herodk,   hero,     s2650,    herodk,    herodk,  ROT90, "Seatongrove Ltd (Crown license)", "Hero in the Castle of Doom (DK conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1984, herodku,  hero,     s2650,    herodk,         0,  ROT90, "Seatongrove Ltd (Crown license)", "Hero in the Castle of Doom (DK conversion not encrypted)", GAME_SUPPORTS_SAVE )
-GAME( 1984, 8ballact, 0,        s2650,    8ballact,       0,  ROT90, "Seatongrove Ltd (Magic Eletronics USA licence)", "Eight Ball Action (DK conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1984, 8ballact2,8ballact, s2650,    8ballact,       0,  ROT90, "Seatongrove Ltd (Magic Eletronics USA licence)", "Eight Ball Action (DKJr conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1984, shootgal, 0,        s2650,    shootgal,       0,  ROT180, "Seatongrove Ltd (Zaccaria licence)", "Shooting Gallery", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1984, herodku,  hero,     s2650,    herodk,         0,  ROT90, "Seatongrove Ltd (Crown license)", "Hero in the Castle of Doom (DK conversion not encrypted)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, 8ballact, 0,        s2650,    8ballact,       0,  ROT90, "Seatongrove Ltd (Magic Eletronics USA licence)", "Eight Ball Action (DK conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, 8ballact2,8ballact, s2650,    8ballact,       0,  ROT90, "Seatongrove Ltd (Magic Eletronics USA licence)", "Eight Ball Action (DKJr conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, shootgal, 0,        s2650,    shootgal,       0,  ROT180, "Seatongrove Ltd (Zaccaria licence)", "Shooting Gallery", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1985, spclforc, 0,        spclforc, spclforc,       0,  ROT90, "Senko Industries (Magic Eletronics Inc. licence)", "Special Forces", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1985, spcfrcii, 0,        spclforc, spclforc,       0,  ROT90, "Senko Industries (Magic Eletronics Inc. licence)", "Special Forces II", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 
 /* EPOS */
 GAME( 1984, drakton,  0,        drakton,  drakton,  drakton,  ROT90, "Epos Corporation", "Drakton (DK conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1984, drktnjr,  drakton,  drktnjr,  drakton,  drakton,  ROT90, "Epos Corporation", "Drakton (DKJr conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, drktnjr,  drakton,  drktnjr,  drakton,  drakton,  ROT90, "Epos Corporation", "Drakton (DKJr conversion)", GAME_SUPPORTS_SAVE )
 GAME( 1985, strtheat, 0,        strtheat, strtheat, strtheat, ROT90, "Epos Corporation", "Street Heat - Cardinal Amusements", GAME_SUPPORTS_SAVE )

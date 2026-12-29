@@ -87,6 +87,7 @@ static ADDRESS_MAP_START( shootout_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( shootouj_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_RAM
 	AM_RANGE(0x1000, 0x1000) AM_READ_PORT("DSW1")
@@ -101,6 +102,7 @@ static ADDRESS_MAP_START( shootouj_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x7fff) AM_ROMBANK(1)
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 /*******************************************************************************/
 
@@ -163,7 +165,7 @@ static INPUT_PORTS_START( shootout )
 	PORT_DIPSETTING(	0x00, DEF_STR( On ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x01, "1" )
 	PORT_DIPSETTING(	0x03, "3" )
 	PORT_DIPSETTING(	0x02, "5" )
@@ -182,6 +184,7 @@ static INPUT_PORTS_START( shootout )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( shootouj )
 	PORT_INCLUDE(shootout)
 
@@ -197,7 +200,7 @@ static INPUT_PORTS_START( shootouj )
 	PORT_DIPSETTING(	0x04, "50K 70K" )
 	PORT_DIPSETTING(	0x00, "70K" )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout char_layout =
 {
@@ -241,10 +244,12 @@ static void shootout_snd_irq(const device_config *device, int linestate)
 	cputag_set_input_line(device->machine, "audiocpu", 0, linestate);
 }
 
+#if 0
 static void shootout_snd2_irq(const device_config *device, int linestate)
 {
 	cputag_set_input_line(device->machine, "maincpu", 0, linestate);
 }
+#endif
 
 static const ym2203_interface ym2203_config =
 {
@@ -256,6 +261,7 @@ static const ym2203_interface ym2203_config =
 	shootout_snd_irq
 };
 
+#if 0
 static const ym2203_interface ym2203_interface2 =
 {
 	{
@@ -268,6 +274,7 @@ static const ym2203_interface ym2203_interface2 =
 	},
 	shootout_snd2_irq
 };
+#endif
 
 static MACHINE_DRIVER_START( shootout )
 
@@ -301,7 +308,7 @@ static MACHINE_DRIVER_START( shootout )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( shootouj )
 
 	/* basic machine hardware */
@@ -330,7 +337,7 @@ static MACHINE_DRIVER_START( shootouj )
 	MDRV_SOUND_CONFIG(ym2203_interface2)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 ROM_START( shootout )
 	ROM_REGION( 2*0x20000, "maincpu", 0 )	/* 128k for code + 128k for decrypted opcodes */
@@ -364,6 +371,7 @@ ROM_START( shootout )
 	ROM_LOAD( "gb09.k6",        0x0100, 0x0100, CRC(aa090565) SHA1(e289e77ec3402e86d93b873c0fa064f3e6277a62) )	/* priority encoder? (not used) */
 ROM_END
 
+#if 0
 ROM_START( shootoutj )
 	ROM_REGION( 0x20000, "maincpu", 0 )	/* 128k for code  */
 	ROM_LOAD( "cg02.bin",    0x08000, 0x8000, CRC(8fc5d632) SHA1(809ac4eba09972229fe741c96fa8036d7139b6a8) )
@@ -388,7 +396,8 @@ ROM_START( shootoutj )
 	ROM_LOAD( "gb08.k10",       0x0000, 0x0100, CRC(509c65b6) SHA1(4cec37065a799ced4e7b6552f267aacc7f54ffe3) )
 	ROM_LOAD( "gb09.k6",        0x0100, 0x0100, CRC(aa090565) SHA1(e289e77ec3402e86d93b873c0fa064f3e6277a62) )	/* priority encoder? (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( shootoutb )
 	ROM_REGION( 2*0x20000, "maincpu", 0 )	/* 128k for code + 128k for decrypted opcodes */
 	ROM_LOAD( "shootout.006", 0x08000, 0x8000, CRC(2c054888) SHA1(cb0de2f7d743506789626304e6bcbbc292fbe8bc) )
@@ -414,7 +423,7 @@ ROM_START( shootoutb )
 	ROM_LOAD( "gb09.k6",        0x0100, 0x0100, CRC(aa090565) SHA1(e289e77ec3402e86d93b873c0fa064f3e6277a62) )	/* priority encoder? (not used) */
 	ROM_LOAD( "shootclr.003",   0x0200, 0x0020, CRC(6b0c2942) SHA1(7d25acc753923b265792fc78f8fc70175c0e0ec2) )	/* opcode decrypt table (bootleg only) */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( shootout )
 {
@@ -433,12 +442,14 @@ static DRIVER_INIT( shootout )
 	memory_configure_bank_decrypted(machine, 1, 0, 16, decrypt + 0x8000, 0x4000);
 }
 
+#if 0
 static DRIVER_INIT( shootouj )
 {
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
+#endif
 
 
 GAME( 1985, shootout, 0,        shootout, shootout, shootout, ROT0, "Data East USA", "Shoot Out (US)", 0)
-GAME( 1985, shootoutj, shootout, shootouj, shootouj, shootouj, ROT0, "Data East USA", "Shoot Out (Japan)", 0 )
-GAME( 1985, shootoutb, shootout, shootouj, shootout, shootout, ROT0, "bootleg", "Shoot Out (Korean Bootleg)", 0 )
+//GAME( 1985, shootoutj, shootout, shootouj, shootouj, shootouj, ROT0, "Data East USA", "Shoot Out (Japan)", 0 )
+//GAME( 1985, shootoutb, shootout, shootouj, shootout, shootout, ROT0, "bootleg", "Shoot Out (Korean Bootleg)", 0 )

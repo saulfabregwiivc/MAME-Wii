@@ -13,7 +13,7 @@
 INLINE UINT32 pmmu_translate_addr(m68ki_cpu_core *m68k, UINT32 addr_in)
 {
 	UINT32 addr_out, tbl_entry = 0, tbl_entry2, tamode = 0, tbmode = 0;
-	UINT32 root_aptr, root_limit, tofs, is, abits, bbits, cbits;
+	UINT32 root_aptr, root_limit, tofs, is, abits, bbits;	// cbits;
 	UINT32 resolved, tptr, shift;
 
 	resolved = 0;
@@ -35,7 +35,7 @@ INLINE UINT32 pmmu_translate_addr(m68ki_cpu_core *m68k, UINT32 addr_in)
 	is = (m68k->mmu_tc>>16) & 0xf;
 	abits = (m68k->mmu_tc>>12)&0xf;
 	bbits = (m68k->mmu_tc>>8)&0xf;
-	cbits = (m68k->mmu_tc>>4)&0xf;
+//	cbits = (m68k->mmu_tc>>4)&0xf;
 
 //  logerror("PMMU: tcr %08x limit %08x aptr %08x is %x abits %d bbits %d cbits %d\n", m68k->mmu_tc, root_limit, root_aptr, is, abits, bbits, cbits);
 

@@ -663,7 +663,7 @@ static WRITE16_HANDLER( aburner2_iochip_0_D_w )
  *  Line of Fire Custom I/O
  *
  *************************************/
-
+#if 0
 static UINT16 *loffire_sync;
 
 static WRITE16_HANDLER( loffire_sync0_w )
@@ -671,7 +671,7 @@ static WRITE16_HANDLER( loffire_sync0_w )
 	COMBINE_DATA(&loffire_sync[offset]);
 	cpuexec_boost_interleave(space->machine, attotime_zero, ATTOTIME_IN_USEC(10));
 }
-
+#endif
 
 
 /*************************************
@@ -985,7 +985,7 @@ static INPUT_PORTS_START( aburner2 )
 	PORT_DIPNAME( 0x04, 0x04, "Throttle Lever" ) PORT_DIPLOCATION("SWB:3")
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:4,5")
+	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:4,5")
 	PORT_DIPSETTING(    0x18, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x08, "3x Credits" )
@@ -1018,7 +1018,7 @@ static INPUT_PORTS_START( thndrbld )
 	PORT_DIPNAME( 0x04, 0x04, "Time" ) PORT_DIPLOCATION("SWB:3")
 	PORT_DIPSETTING(    0x04, "30 sec" )
 	PORT_DIPSETTING(    0x00, "0 sec" )
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:4,5")
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:4,5")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x18, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -1046,7 +1046,7 @@ static INPUT_PORTS_START( thndrbld )
 	PORT_BIT( 0xff, 0x80, IPT_AD_STICK_Y ) PORT_MINMAX(0x01,0xff) PORT_SENSITIVITY(100) PORT_KEYDELTA(4)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( thndrbd1 )
 	PORT_INCLUDE( thndrbld )
 
@@ -1060,7 +1060,7 @@ static INPUT_PORTS_START( thndrbd1 )
 	PORT_DIPNAME( 0x04, 0x04, "Time" ) PORT_DIPLOCATION("SWB:3")
 	PORT_DIPSETTING(    0x04, "30 sec" )
 	PORT_DIPSETTING(    0x00, "0 sec" )
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:4,5")
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:4,5")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x18, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -1074,8 +1074,8 @@ static INPUT_PORTS_START( thndrbd1 )
 	PORT_DIPSETTING(    0x80, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( loffire )
 	PORT_INCLUDE( xboard_generic )
 
@@ -1130,7 +1130,7 @@ static INPUT_PORTS_START( loffire )
 	PORT_START("ADC3")
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, 1.0, 0.0, 0) PORT_SENSITIVITY(50) PORT_KEYDELTA(5) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( rachero )
 	PORT_INCLUDE( xboard_generic )
@@ -1402,6 +1402,7 @@ MACHINE_DRIVER_END
 
     Missing the Deluxe version rom set
 */
+#if 0
 ROM_START( aburner )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr10940.bin", 0x00000, 0x20000, CRC(4d132c4e) SHA1(007af52167c369177b86fc0f8b007ebceba2a30c) )
@@ -1445,7 +1446,7 @@ ROM_START( aburner )
 	ROM_LOAD( "10930.12",    0x20000, 0x20000, CRC(6493368b) SHA1(328aff19ff1d1344e9115f519d3962390c4e5ba4) )
 	ROM_LOAD( "11102.13",    0x40000, 0x20000, CRC(6c07c78d) SHA1(3868b1824f43e4f2b4fbcd9274bfb3000c889d12) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1504,6 +1505,7 @@ ROM_END
     Line of Fire, Sega X-board
     CPU: FD1094 (317-0136)
 */
+#if 0
 ROM_START( loffire )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12849.rom", 0x000000, 0x20000, CRC(61cfd2fe) SHA1(b47ae9cdf741574ab9128dd3556b1ef35e81a149) )
@@ -1562,11 +1564,12 @@ ROM_START( loffire )
 	ROM_LOAD( "epr12800.rom",    0x20000, 0x20000, CRC(1158c1a3) SHA1(e1d664a203eed5a0130b39ced7bea8328f06f107) )
 	ROM_LOAD( "epr12801.rom",    0x40000, 0x20000, CRC(2d6567c4) SHA1(542be9d8e91cf2df18d95f4e259cfda0560697cb) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Line of Fire, Sega X-board
     CPU: FD1094 (317-0135)
 */
+#if 0
 ROM_START( loffireu )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12847a.bin", 0x000000, 0x20000, CRC(c50eb4ed) SHA1(18a46c97aec2fefd160338c1760b6ee367dcb57f) )
@@ -1615,11 +1618,12 @@ ROM_START( loffireu )
 	ROM_LOAD( "epr12800.rom",    0x20000, 0x20000, CRC(1158c1a3) SHA1(e1d664a203eed5a0130b39ced7bea8328f06f107) )
 	ROM_LOAD( "epr12801.rom",    0x40000, 0x20000, CRC(2d6567c4) SHA1(542be9d8e91cf2df18d95f4e259cfda0560697cb) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Line of Fire, Sega X-board
     CPU: FD1094 (317-0134)
 */
+#if 0
 ROM_START( loffirej )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	/* repaired using data from the loffire set since they are mostly identical
@@ -1671,7 +1675,7 @@ ROM_START( loffirej )
 	ROM_LOAD( "epr12800.rom",    0x20000, 0x20000, CRC(1158c1a3) SHA1(e1d664a203eed5a0130b39ced7bea8328f06f107) )
 	ROM_LOAD( "epr12801.rom",    0x40000, 0x20000, CRC(2d6567c4) SHA1(542be9d8e91cf2df18d95f4e259cfda0560697cb) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1738,6 +1742,7 @@ ROM_END
 
     GAME BD NO. 834-6493-03 (Uses "MPR" mask roms) or 834-6493-05 (Uses "EPR" eproms)
 */
+#if 0
 ROM_START( thndrbld1 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11304.ic58", 0x000000, 0x20000, CRC(a90630ef) SHA1(8f29e020119b2243b1c95e15546af1773327ae85) ) // patched?
@@ -1785,7 +1790,7 @@ ROM_START( thndrbld1 )
 	ROM_LOAD( "epr-11318.ic12", 0x20000, 0x20000, CRC(70d3f02c) SHA1(391aac2bc5673e06150de27e19c7c6359da8ca82) )
 	ROM_LOAD( "epr-11319.ic13", 0x40000, 0x20000, CRC(50d9242e) SHA1(a106371bf680c3088ec61f07fc5c4ce467973c15) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2126,6 +2131,7 @@ ROM_END
     CPU: FD1094 (317-0126a)
 */
 /* this set contained only prg roms */
+#if 0
 ROM_START( smgp6 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12563a.58", 0x00000, 0x20000, CRC(2e64b10e) SHA1(2be1ffb3120e4af6a61880e2a2602db07a73f373) )
@@ -2175,7 +2181,7 @@ ROM_START( smgp6 )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0126)
@@ -2230,6 +2236,7 @@ ROM_END
 
     Ep12505.8
 */
+#if 0
 ROM_START( smgp5 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12563.58", 0x00000, 0x20000, CRC(6d7325ae) SHA1(bf88ceddc49dab5b439080d5bf0e7e084a79546c) )
@@ -2290,11 +2297,12 @@ ROM_START( smgp5 )
 	ROM_REGION( 0x10000, "cpu5", 0 ) /* z80 on air board */
 	ROM_LOAD( "epr12505.8",    0x00000, 0x8000, CRC(5020788a) SHA1(ed6d1dfb8b6a62d17469e3d09a5b5b864c6b486c) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0125a)
 */
+#if 0
 ROM_START( smgpu )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12561c.58", 0x00000, 0x20000, CRC(a5b0f3fe) SHA1(17103e56f822fdb52e72f597c01415ed375aa102) )
@@ -2344,11 +2352,12 @@ ROM_START( smgpu )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0125a)
 */
+#if 0
 ROM_START( smgpu1 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12561b.58", 0x00000, 0x20000, CRC(80a32655) SHA1(fe1ffa8af9f1ca175ba90b24a0853329b08d19af) )
@@ -2398,11 +2407,12 @@ ROM_START( smgpu1 )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0125a)
 */
+#if 0
 ROM_START( smgpu2 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12561a.58", 0x00000, 0x20000, CRC(e505eb89) SHA1(bfb9a7a8b13ae454a92349e57215562477cd2cd2) )
@@ -2452,12 +2462,13 @@ ROM_START( smgpu2 )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0125a)
 */
 /* very first US version with demo sound on by default */
+#if 0
 ROM_START( smgpu3 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12561.58", 0x00000, 0x20000, CRC(80a32655) SHA1(fe1ffa8af9f1ca175ba90b24a0853329b08d19af) )
@@ -2507,11 +2518,12 @@ ROM_START( smgpu3 )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0124a)
 */
+#if 0
 ROM_START( smgpj )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12432b.58", 0x00000, 0x20000, CRC(c1a29db1) SHA1(0122d366899f98f7a60b0c9bddeece7995cebf83) )
@@ -2561,11 +2573,12 @@ ROM_START( smgpj )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Monaco GP, Sega X-board
     CPU: FD1094 (317-0124a)
 */
+#if 0
 ROM_START( smgpja )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12432a.58", 0x00000, 0x20000, CRC(22517672) SHA1(db9ac40e83e9786bc9dad70f62c2080d3df694ee) )
@@ -2615,7 +2628,7 @@ ROM_START( smgpja )
 	ROM_REGION( 0x10000, "comm", 0 ) /* comms */
 	ROM_LOAD( "epr12587.14",    0x00000, 0x8000, CRC(2afe648b) SHA1(b5bf86f3acbcc23c136185110acecf2c971294fa) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2814,14 +2827,14 @@ static DRIVER_INIT( aburner2 )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x140006, 0x140007, 0, 0x00fff0, aburner2_iochip_0_D_w);
 }
 
-
+#if 0
 static DRIVER_INIT( aburner )
 {
 	xboard_generic_init(machine);
 	xboard_set_road_priority(0);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( loffire )
 {
 	xboard_generic_init(machine);
@@ -2830,7 +2843,7 @@ static DRIVER_INIT( loffire )
 	/* install extra synchronization on core shared memory */
 	loffire_sync = memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x29c000, 0x29c011, 0, 0, loffire_sync0_w);
 }
-
+#endif
 
 static DRIVER_INIT( smgp )
 {
@@ -2854,22 +2867,22 @@ static DRIVER_INIT( gprider )
  *************************************/
 
 GAME( 1987, aburner2, 0,        xboard,  aburner2, aburner2,       ROT0, "Sega", "After Burner II", 0 )
-GAME( 1987, aburner,  aburner2, xboard,  aburner,  aburner,        ROT0, "Sega", "After Burner (Japan)", 0 )
+//GAME( 1987, aburner,  aburner2, xboard,  aburner,  aburner,        ROT0, "Sega", "After Burner (Japan)", 0 )
 GAME( 1987, thndrbld, 0,        xboard,  thndrbld, generic_xboard, ROT0, "Sega", "Thunder Blade (upright, FD1094 317-0056)", 0 )
-GAME( 1987, thndrbld1,thndrbld, xboard,  thndrbd1, generic_xboard, ROT0, "Sega", "Thunder Blade (deluxe/standing, unprotected)", 0 )
-GAME( 1989, loffire,  0,        xboard,  loffire,  loffire,        ROT0, "Sega", "Line of Fire / Bakudan Yarou (World, FD1094 317-0136)", 0 )
-GAME( 1989, loffireu, loffire,  xboard,  loffire,  loffire,        ROT0, "Sega", "Line of Fire / Bakudan Yarou (US, FD1094 317-0135)", 0 )
-GAME( 1989, loffirej, loffire,  xboard,  loffire,  loffire,        ROT0, "Sega", "Line of Fire / Bakudan Yarou (Japan, FD1094 317-0134)", 0 )
+//GAME( 1987, thndrbld1,thndrbld, xboard,  thndrbd1, generic_xboard, ROT0, "Sega", "Thunder Blade (deluxe/standing, unprotected)", 0 )
+//GAME( 1989, loffire,  0,        xboard,  loffire,  loffire,        ROT0, "Sega", "Line of Fire / Bakudan Yarou (World, FD1094 317-0136)", 0 )
+//GAME( 1989, loffireu, loffire,  xboard,  loffire,  loffire,        ROT0, "Sega", "Line of Fire / Bakudan Yarou (US, FD1094 317-0135)", 0 )
+//GAME( 1989, loffirej, loffire,  xboard,  loffire,  loffire,        ROT0, "Sega", "Line of Fire / Bakudan Yarou (Japan, FD1094 317-0134)", 0 )
 GAME( 1989, rachero,  0,        xboard,  rachero,  generic_xboard, ROT0, "Sega", "Racing Hero (FD1094 317-0144)", 0 )
 GAME( 1989, smgp,     0,        smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 9, World, Rev B, 'Twin', FD1094 317-0126a)", 0 )
-GAME( 1989, smgp6,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 8, World, Rev A, FD1094 317-0126a)", 0 )
-GAME( 1989, smgp5,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 7, World, 'Air Drive Cabinet', FD1094 317-0126)", 0 )
-GAME( 1989, smgpu,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 6, US, Rev C, FD1094 317-0125a)", 0 )
-GAME( 1989, smgpu1,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 5, US, Rev B, FD1094 317-0125a)", 0 )
-GAME( 1989, smgpu2,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 4, US, Rev A, FD1094 317-0125a)", 0 )
-GAME( 1989, smgpu3,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 3, US, FD1094 317-0125a)", 0 )
-GAME( 1989, smgpj,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 2, Japan, Rev B, FD1094 317-0124a)", 0 )
-GAME( 1989, smgpja,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 1, Japan, Rev A, FD1094 317-0124a)", 0 )
+//GAME( 1989, smgp6,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 8, World, Rev A, FD1094 317-0126a)", 0 )
+//GAME( 1989, smgp5,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 7, World, 'Air Drive Cabinet', FD1094 317-0126)", 0 )
+//GAME( 1989, smgpu,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 6, US, Rev C, FD1094 317-0125a)", 0 )
+//GAME( 1989, smgpu1,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 5, US, Rev B, FD1094 317-0125a)", 0 )
+//GAME( 1989, smgpu2,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 4, US, Rev A, FD1094 317-0125a)", 0 )
+//GAME( 1989, smgpu3,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 3, US, FD1094 317-0125a)", 0 )
+//GAME( 1989, smgpj,    smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 2, Japan, Rev B, FD1094 317-0124a)", 0 )
+//GAME( 1989, smgpja,   smgp,     smgp,    smgp,     smgp,           ROT0, "Sega", "Super Monaco GP (set 1, Japan, Rev A, FD1094 317-0124a)", 0 )
 GAME( 1990, abcop,    0,        xboard,  abcop,    generic_xboard, ROT0, "Sega", "A.B. Cop (FD1094 317-0169b)", 0 )
 GAME( 1990, gprider,  0,        xboard,  gprider,  gprider,        ROT0, "Sega", "GP Rider (set 2, World, FD1094 317-0163)", GAME_NOT_WORKING ) // no prg roms
 GAME( 1990, gprider1, gprider,  xboard,  gprider,  gprider,        ROT0, "Sega", "GP Rider (set 1, US, FD1094 317-0162)", 0 )

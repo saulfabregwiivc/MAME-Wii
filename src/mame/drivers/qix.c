@@ -291,10 +291,10 @@ ADDRESS_MAP_END
  *************************************/
 
 #define COIN_PORT \
-	PORT_BIT(0x01, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Advance") PORT_CODE(KEYCODE_F1) \
-	PORT_BIT(0x02, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Next line") PORT_CODE(KEYCODE_F2) \
-	PORT_BIT(0x04, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Slew Up") PORT_CODE(KEYCODE_F5) \
-	PORT_BIT(0x08, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Slew Down") PORT_CODE(KEYCODE_F6) \
+	PORT_BIT(0x01, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Advance") PORT_CODE(JOYCODE_BUTTON4) \
+	PORT_BIT(0x02, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Next line") PORT_CODE(JOYCODE_BUTTON2) \
+	PORT_BIT(0x04, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Slew Up") PORT_CODE(JOYCODE_BUTTON8) \
+	PORT_BIT(0x08, IP_ACTIVE_LOW, IPT_SERVICE ) PORT_NAME("Test Slew Down") PORT_CODE(JOYCODE_BUTTON5) \
 	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_COIN1 ) \
 	PORT_BIT( 0x20, IP_ACTIVE_LOW, IPT_COIN2 ) \
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN3 ) \
@@ -658,6 +658,7 @@ ROM_START( qix )
 ROM_END
 
 // original taito board 08-00003-001
+#if 0
 ROM_START( qixa )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "u12_", 0xc000, 0x0800, CRC(5adc046d) SHA1(aafd3ae7139a83fe64fc69c771a57fe7ee271469) )
@@ -682,8 +683,9 @@ ROM_START( qixa )
 	ROM_REGION( 0x10000, "audiocpu", 0 )
 	ROM_LOAD( "u27",     0xf800, 0x0800, CRC(f3782bd0) SHA1(bfc6d29f9668e02857453e96c005c81568ae931d) )
 ROM_END
-
+#endif
 // same set as above, but with larger roms
+#if 0
 ROM_START( qixb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "lk14.bin", 0xc000, 0x1000, CRC(6d164986) SHA1(c805abe1a441e10080ceca8ba547835bafb61bcc) )
@@ -700,8 +702,8 @@ ROM_START( qixb )
 	ROM_REGION( 0x10000, "audiocpu", 0 )
 	ROM_LOAD( "u27",      0xf800, 0x0800, CRC(f3782bd0) SHA1(bfc6d29f9668e02857453e96c005c81568ae931d) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( qixo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "qu12", 0xc000, 0x0800, CRC(1c55b44d) SHA1(6385e5e484e24cf396c14de86344170639c3cc65) )
@@ -726,9 +728,8 @@ ROM_START( qixo )
 	ROM_REGION( 0x10000, "audiocpu", 0 )
 	ROM_LOAD( "u27",  0xf800, 0x0800, CRC(f3782bd0) SHA1(bfc6d29f9668e02857453e96c005c81568ae931d) )
 ROM_END
-
-
-
+#endif
+#if 0
 ROM_START( qix2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "u12.rmb", 0xc000, 0x0800, CRC(484280fd) SHA1(a60c1a278e519721294b2486dc817d248d19c3be) )
@@ -753,7 +754,7 @@ ROM_START( qix2 )
 	ROM_REGION( 0x10000, "audiocpu", 0 )
 	ROM_LOAD( "u27",     0xf800, 0x0800, CRC(f3782bd0) SHA1(bfc6d29f9668e02857453e96c005c81568ae931d) )
 ROM_END
-
+#endif
 
 ROM_START( sdungeon )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -805,7 +806,7 @@ ROM_START( elecyoyo )
 	ROM_LOAD( "yy101",  0x0000, 0x0800, CRC(3cf13038) SHA1(29c1b309d9046087a50ca78a5f7cba694271af26) )
 ROM_END
 
-
+#if 0
 ROM_START( elecyoyo2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "yy14",  0xa000, 0x1000, CRC(0d2edcb9) SHA1(36e1a1aa81111f38e1c06a8174e7de406478cc67) )
@@ -829,7 +830,7 @@ ROM_START( elecyoyo2 )
 	ROM_REGION( 0x0800, "mcu", 0 )
 	ROM_LOAD( "yy101", 0x0000, 0x0800, CRC(3cf13038) SHA1(29c1b309d9046087a50ca78a5f7cba694271af26) )
 ROM_END
-
+#endif
 
 ROM_START( kram )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -855,7 +856,7 @@ ROM_START( kram )
 	ROM_LOAD( "ks101.dat", 0x0000, 0x0800, CRC(e53d97b7) SHA1(acfc3a5c5e73bd2d37e04ac357043b708d1982de) )
 ROM_END
 
-
+#if 0
 ROM_START( kram2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ks14", 0xa000, 0x1000, CRC(a2eac1ff) SHA1(128f83b1760492cbb272828ad8c67ea9a5db862a) )
@@ -879,8 +880,8 @@ ROM_START( kram2 )
 	ROM_REGION( 0x0800, "mcu", 0 )
 	ROM_LOAD( "ks101.dat", 0x0000, 0x0800, CRC(e53d97b7) SHA1(acfc3a5c5e73bd2d37e04ac357043b708d1982de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( kram3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* encrypted */
 	ROM_LOAD( "kr-u14", 0xa000, 0x1000, CRC(02c1bd1e) SHA1(5f13f32ca2da0e93ed43b052c8c33af9ac67cb6c) )
@@ -901,7 +902,7 @@ ROM_START( kram3 )
 	ROM_REGION( 0x10000, "audiocpu", 0 )
 	ROM_LOAD( "ks27",   0xf800, 0x0800, CRC(c46530c8) SHA1(d2df3f2228a5cff7d7b04b5bbbc4820d2fe84d8d) )
 ROM_END
-
+#endif
 
 ROM_START( zookeep )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -934,7 +935,7 @@ ROM_START( zookeep )
 	ROM_LOAD( "za_coin.bin", 0x0000, 0x0800, CRC(364d3557) SHA1(049d0759750c576187053306e07984b1e5877df7) )
 ROM_END
 
-
+#if 0
 ROM_START( zookeep2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "za12",     0x8000, 0x1000, CRC(4e40d8dc) SHA1(dd7923dcb55a2a1ae0f2029caf5a8904a9ebe8b1) )
@@ -965,8 +966,8 @@ ROM_START( zookeep2 )
 	ROM_REGION( 0x0800, "mcu", 0 )
 	ROM_LOAD( "za_coin.bin", 0x0000, 0x0800, CRC(364d3557) SHA1(049d0759750c576187053306e07984b1e5877df7) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( zookeep3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "za12",    0x8000, 0x1000, CRC(4e40d8dc) SHA1(dd7923dcb55a2a1ae0f2029caf5a8904a9ebe8b1) )
@@ -997,7 +998,7 @@ ROM_START( zookeep3 )
 	ROM_REGION( 0x0800, "mcu", 0 )
 	ROM_LOAD( "za_coin.bin", 0x0000, 0x0800, CRC(364d3557) SHA1(049d0759750c576187053306e07984b1e5877df7) )
 ROM_END
-
+#endif
 
 ROM_START( slither )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1016,7 +1017,7 @@ ROM_START( slither )
 	ROM_LOAD( "u36.cpu", 0xf800, 0x0800, CRC(d5ffc013) SHA1(d278c0a6be86010cdf4b18afc5099dfd39f26523) )
 ROM_END
 
-
+#if 0
 ROM_START( slithera )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "u31.cpu", 0xd800, 0x0800, CRC(3dfff970) SHA1(ee50840e26aa7be226dbe9a32a8344bb75b8de07) )
@@ -1033,6 +1034,7 @@ ROM_START( slithera )
 	ROM_LOAD( "u37.cpu", 0xf000, 0x0800, CRC(55d31c96) SHA1(cf04b30369407dd9a8f0ef5850fdc13d13a7d56d) )
 	ROM_LOAD( "u36a.cpu",0xf800, 0x0800, CRC(5ac4e244) SHA1(077bf6f3cb98c3f7845393fb57a080d5bdfc2920) )
 ROM_END
+#endif
 
 ROM_START( complexx )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1065,6 +1067,7 @@ ROM_END
  *************************************/
 
 // 99 means the value is unknown
+#if 0
 static const UINT8 xor1_table[] =
 {
 	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,
@@ -1132,7 +1135,8 @@ static const UINT8 xor1_table[] =
 	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,
 	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,
 };
-
+#endif
+#if 0
 static const UINT8 xor2_table[] =
 {
 	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,
@@ -1200,7 +1204,8 @@ static const UINT8 xor2_table[] =
 	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,
 	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,11, 6,99,
 };
-
+#endif
+#if 0
 static int kram3_permut1(int idx, int value)
 {
 	switch (idx)
@@ -1212,7 +1217,8 @@ static int kram3_permut1(int idx, int value)
 		case 3:	return BITSWAP8(value, 7,6,5,4, 2,3,0,1);
 	}
 }
-
+#endif
+#if 0
 static int kram3_permut2(int tbl_index, int idx, const UINT8 *xor_table)
 {
 	int xorval = 0;
@@ -1233,7 +1239,8 @@ static int kram3_permut2(int tbl_index, int idx, const UINT8 *xor_table)
 
 	return xorval;
 }
-
+#endif
+#if 0
 static int kram3_decrypt(int address, int value)
 {
 	int indx1 = (BIT(address,1) << 1) | BIT(address,5);
@@ -1259,14 +1266,15 @@ static int kram3_decrypt(int address, int value)
 
 	return ((bits2 & 0xe) << 4) | ((bits1 & 0x8) << 1) | ((bits2 & 0x1) << 3) | ((bits1 & 0x7) << 0);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( kram3 )
 {
 	const address_space *mainspace = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
 	const address_space *videospace = cputag_get_address_space(machine, "videocpu", ADDRESS_SPACE_PROGRAM);
-	const UINT8 *patch;
+//	const UINT8 *patch;
 	UINT8 *rom, *decrypted;
-	int i, size;
+	int i;	// size;
 
 	/********************************
 
@@ -1282,8 +1290,7 @@ static DRIVER_INIT( kram3 )
 
      ********************************/
 
-	i = 0;
-	patch = memory_region(machine, "user1");
+//	patch = memory_region(machine, "user1");
 	rom = memory_region(machine, "maincpu");
 	decrypted = auto_alloc_array(machine, UINT8, 0x6000);
 
@@ -1296,8 +1303,8 @@ static DRIVER_INIT( kram3 )
 	}
 
 	i = 0;
-	patch = memory_region(machine, "user2");
-	size = memory_region_length(machine, "user2");
+//	patch = memory_region(machine, "user2");
+//	size = memory_region_length(machine, "user2");
 	rom = memory_region(machine, "videocpu");
 	decrypted = auto_alloc_array(machine, UINT8, 0x6000);
 
@@ -1309,7 +1316,7 @@ static DRIVER_INIT( kram3 )
 		decrypted[i-0xa000] = kram3_decrypt(i, rom[i]);
 	}
 }
-
+#endif
 
 static DRIVER_INIT( zookeep )
 {
@@ -1333,19 +1340,19 @@ static DRIVER_INIT( slither )
  *************************************/
 
 GAME( 1981, qix,      0,        qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 1)", GAME_SUPPORTS_SAVE ) // newest set?  closest to 'qix2'
-GAME( 1981, qixa,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 2, smaller roms)", GAME_SUPPORTS_SAVE )
-GAME( 1981, qixb,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 2, larger roms)", GAME_SUPPORTS_SAVE )
-GAME( 1981, qixo,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 3, earlier)", GAME_SUPPORTS_SAVE ) // oldest set / prototype? has incorrect spelling 'deutch' and doesn't allow language selection to be changed
-GAME( 1981, qix2,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix II (Tournament)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, qixa,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 2, smaller roms)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, qixb,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 2, larger roms)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, qixo,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix (set 3, earlier)", GAME_SUPPORTS_SAVE ) // oldest set / prototype? has incorrect spelling 'deutch' and doesn't allow language selection to be changed
+//GAME( 1981, qix2,     qix,      qix,      qix,      0,       ROT270, "Taito America Corporation", "Qix II (Tournament)", GAME_SUPPORTS_SAVE )
 GAME( 1981, sdungeon, 0,        mcu,      sdungeon, 0,       ROT270, "Taito America Corporation", "Space Dungeon", GAME_SUPPORTS_SAVE )
 GAMEL(1982, elecyoyo, 0,        mcu,      elecyoyo, 0,       ROT270, "Taito America Corporation", "The Electric Yo-Yo (set 1)", GAME_SUPPORTS_SAVE, layout_elecyoyo )
-GAMEL(1982, elecyoyo2,elecyoyo, mcu,      elecyoyo, 0,       ROT270, "Taito America Corporation", "The Electric Yo-Yo (set 2)", GAME_SUPPORTS_SAVE, layout_elecyoyo )
+//GAMEL(1982, elecyoyo2,elecyoyo, mcu,      elecyoyo, 0,       ROT270, "Taito America Corporation", "The Electric Yo-Yo (set 2)", GAME_SUPPORTS_SAVE, layout_elecyoyo )
 GAME( 1982, kram,     0,        mcu,      kram,     0,       ROT0,   "Taito America Corporation", "Kram (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1982, kram2,    kram,     mcu,      kram,     0,       ROT0,   "Taito America Corporation", "Kram (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1982, kram3,    kram,     qix,      kram,     kram3,   ROT0,   "Taito America Corporation", "Kram (encrypted)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, kram2,    kram,     mcu,      kram,     0,       ROT0,   "Taito America Corporation", "Kram (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, kram3,    kram,     qix,      kram,     kram3,   ROT0,   "Taito America Corporation", "Kram (encrypted)", GAME_SUPPORTS_SAVE )
 GAME( 1982, zookeep,  0,        zookeep,  zookeep,  zookeep, ROT0,   "Taito America Corporation", "Zoo Keeper (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1982, zookeep2, zookeep,  zookeep,  zookeep,  zookeep, ROT0,   "Taito America Corporation", "Zoo Keeper (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1982, zookeep3, zookeep,  zookeep,  zookeep,  zookeep, ROT0,   "Taito America Corporation", "Zoo Keeper (set 3)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, zookeep2, zookeep,  zookeep,  zookeep,  zookeep, ROT0,   "Taito America Corporation", "Zoo Keeper (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, zookeep3, zookeep,  zookeep,  zookeep,  zookeep, ROT0,   "Taito America Corporation", "Zoo Keeper (set 3)", GAME_SUPPORTS_SAVE )
 GAME( 1982, slither,  0,        slither,  slither,  slither, ROT270, "Century II",                "Slither (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1982, slithera, slither,  slither,  slither,  slither, ROT270, "Century II",                "Slither (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, slithera, slither,  slither,  slither,  slither, ROT270, "Century II",                "Slither (set 2)", GAME_SUPPORTS_SAVE )
 GAME( 1984, complexx, 0,        qix,      complexx, 0,       ROT270, "Taito America Corporation", "Complex X", GAME_SUPPORTS_SAVE )

@@ -26,6 +26,7 @@ CYC1399
 
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6502/m6502.h"
@@ -311,5 +312,6 @@ ROM_START( cmmb162 )
 
 	ROM_REGION( 0x1000, "gfx", ROMREGION_ERASE00 )
 ROM_END
+#endif
 
-GAME( 199?, cmmb162,  0,       cmmb,  cmmb,  0, ROT270, "Infogrames / Cosmodog", "Multipede (V1.00)", GAME_NO_SOUND|GAME_NOT_WORKING )
+//GAME( 199?, cmmb162,  0,       cmmb,  cmmb,  0, ROT270, "Infogrames / Cosmodog", "Multipede (V1.00)", GAME_NO_SOUND|GAME_NOT_WORKING )

@@ -10,6 +10,7 @@ I've not had a chance to wire up the board yet, but it might be possible to writ
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -127,5 +128,7 @@ static DRIVER_INIT( intrscti )
 		cpu[i]=0xc9; // ret
 	}
 }
+#endif
 
-GAME( 19??, intrscti,  0,    intrscti, intrscti, intrscti, ROT0, "<unknown>", "Intersecti", GAME_NO_SOUND|GAME_NOT_WORKING )
+
+//GAME( 19??, intrscti,  0,    intrscti, intrscti, intrscti, ROT0, "<unknown>", "Intersecti", GAME_NO_SOUND|GAME_NOT_WORKING )

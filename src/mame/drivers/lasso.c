@@ -54,11 +54,13 @@ static WRITE8_HANDLER( sound_command_w )
 	generic_pulse_irq_line(cputag_get_cpu(space->machine, "audiocpu"), 0);
 }
 
+#if 0
 static WRITE8_HANDLER( pinbo_sound_command_w )
 {
 	soundlatch_w(space,offset,data);
 	cputag_set_input_line(space->machine, "audiocpu", 0, HOLD_LINE);
 }
+#endif
 
 static READ8_HANDLER( sound_status_r )
 {
@@ -143,7 +145,7 @@ static ADDRESS_MAP_START( chameleo_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf000, 0xffff) AM_ROM AM_REGION("audiocpu", 0x7000)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( wwjgtin_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x07ff) AM_RAM
 	AM_RANGE(0x0800, 0x0bff) AM_RAM_WRITE(lasso_videoram_w) AM_BASE(&lasso_videoram)
@@ -161,8 +163,8 @@ static ADDRESS_MAP_START( wwjgtin_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xffff) AM_ROM AM_REGION("maincpu", 0x8000)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( wwjgtin_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x01ff) AM_RAM
 	AM_RANGE(0x4000, 0x7fff) AM_MIRROR(0x8000) AM_ROM
@@ -172,8 +174,8 @@ static ADDRESS_MAP_START( wwjgtin_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb004, 0xb004) AM_READ(sound_status_r)
 	AM_RANGE(0xb005, 0xb005) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( pinbo_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_RAM
 	AM_RANGE(0x0400, 0x07ff) AM_RAM_WRITE(lasso_videoram_w) AM_BASE(&lasso_videoram)
@@ -189,14 +191,14 @@ static ADDRESS_MAP_START( pinbo_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6000, 0xbfff) AM_ROM
 	AM_RANGE(0xe000, 0xffff) AM_ROM AM_REGION("maincpu", 0xa000)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( pinbo_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
 	AM_RANGE(0xf000, 0xffff) AM_RAM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( pinbo_audio_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x01) AM_DEVWRITE("ay1", ay8910_address_data_w)
@@ -206,8 +208,7 @@ static ADDRESS_MAP_START( pinbo_audio_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x08, 0x08) AM_READWRITE(soundlatch_r, SMH_NOP) /* ??? */
 	AM_RANGE(0x14, 0x14) AM_WRITENOP	/* ??? */
 ADDRESS_MAP_END
-
-
+#endif
 
 static INPUT_PORTS_START( lasso )
 	PORT_START("1804")
@@ -243,7 +244,7 @@ static INPUT_PORTS_START( lasso )
 //  PORT_DIPSETTING(    0x06, DEF_STR( 1C_1C ) )        /* Not documented */
 //  PORT_DIPSETTING(    0x0a, DEF_STR( 1C_1C ) )        /* Not documented */
 //  PORT_DIPSETTING(    0x0e, DEF_STR( 1C_1C ) )        /* Not documented */
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -282,7 +283,7 @@ static INPUT_PORTS_START( chameleo )
 	PORT_BIT( 0x20, IP_ACTIVE_HIGH, IPT_UNUSED )
 
 	PORT_MODIFY("1806")
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x30, "5" )
 //  PORT_DIPSETTING(    0x10, "5" )
@@ -298,6 +299,7 @@ static INPUT_PORTS_START( chameleo )
 	PORT_DIPSETTING(    0x08, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( wwjgtin )
 	PORT_INCLUDE( lasso )
 
@@ -329,7 +331,8 @@ static INPUT_PORTS_START( wwjgtin )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_START1  )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_START2  )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pinbo )
 	PORT_INCLUDE( lasso )
 
@@ -354,7 +357,7 @@ static INPUT_PORTS_START( pinbo )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 
 	PORT_MODIFY("1806")
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -373,18 +376,19 @@ static INPUT_PORTS_START( pinbo )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pinboa )
 	PORT_INCLUDE( pinbo )
 
 	PORT_MODIFY("1806")
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:!5,!6")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x20, "3" )
 	PORT_DIPSETTING(    0x30, "70 (Cheat)")
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout lasso_charlayout =
 {
@@ -408,6 +412,7 @@ static const gfx_layout lasso_spritelayout =
 	16*16
 };
 
+#if 0
 static const gfx_layout wwjgtin_tracklayout =
 {
 	16,16,
@@ -418,8 +423,9 @@ static const gfx_layout wwjgtin_tracklayout =
 	{ STEP8(0,8), STEP8(8*8*2,8) },
 	16*16
 };
-
+#endif
 /* Pinbo is 3bpp, otherwise the same */
+#if 0
 static const gfx_layout pinbo_charlayout =
 {
 	8,8,
@@ -430,7 +436,8 @@ static const gfx_layout pinbo_charlayout =
 	{ STEP8(0,8) },
 	8*8
 };
-
+#endif
+#if 0
 static const gfx_layout pinbo_spritelayout =
 {
 	16,16,
@@ -441,25 +448,26 @@ static const gfx_layout pinbo_spritelayout =
 	{ STEP8(0,8), STEP8(8*8*2,8) },
 	16*16
 };
-
+#endif
 
 static GFXDECODE_START( lasso )
 	GFXDECODE_ENTRY( "gfx1", 0, lasso_charlayout,   0, 16 )
 	GFXDECODE_ENTRY( "gfx1", 0, lasso_spritelayout, 0, 16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( wwjgtin )
 	GFXDECODE_ENTRY( "gfx1", 0, lasso_charlayout,       0, 16 )
 	GFXDECODE_ENTRY( "gfx1", 0, lasso_spritelayout,     0, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, wwjgtin_tracklayout, 4*16, 16 )
 GFXDECODE_END
-
+#endif
+#if 0
 static GFXDECODE_START( pinbo )
 	GFXDECODE_ENTRY( "gfx1", 0, pinbo_charlayout,   0, 16 )
 	GFXDECODE_ENTRY( "gfx1", 0, pinbo_spritelayout, 0, 16 )
 GFXDECODE_END
-
-
+#endif
 
 static MACHINE_DRIVER_START( base )
 
@@ -521,6 +529,7 @@ static MACHINE_DRIVER_START( chameleo )
 	MDRV_VIDEO_UPDATE(chameleo)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( wwjgtin )
 
 	/* basic machine hardware */
@@ -545,7 +554,8 @@ static MACHINE_DRIVER_START( wwjgtin )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( pinbo )
 
 	/* basic machine hardware */
@@ -575,7 +585,7 @@ static MACHINE_DRIVER_START( pinbo )
 	MDRV_SOUND_ADD("ay2", AY8910, 1250000)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.55)
 MACHINE_DRIVER_END
-
+#endif
 
 ROM_START( lasso )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -632,6 +642,7 @@ ROM_START( chameleo )
 	ROM_LOAD( "chamaprm.bin", 0x0020, 0x0020, CRC(c7063b54) SHA1(53baed3806848207ab3a8fafd182cabec3be4b04) )
 ROM_END
 
+#if 0
 ROM_START( wwjgtin )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ic2.6", 0x4000, 0x4000, CRC(744ba45b) SHA1(cccf3e2dd3c27bf54d2abd366cd9a044311aa031) )
@@ -670,7 +681,8 @@ ROM_START( wwjgtin )
 	ROM_LOAD( "2.bpr",  0x0000, 0x0020, CRC(79adda5d) SHA1(e54de3eb02f744d49f524cd81e1cf993338916e3) )
 	ROM_LOAD( "1.bpr",  0x0020, 0x0020, CRC(c1a93cc8) SHA1(805641ea2ce86589b968f1ff44e5d3ab9377769d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( photof )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ic2.bin", 0x4000, 0x4000, CRC(4d960b54) SHA1(fe6c4943cbf9a9c79a2fd1dd86bb6e1f414b3c8d) )
@@ -709,7 +721,8 @@ ROM_START( photof )
 	ROM_LOAD( "2.bpr",  0x0000, 0x0020, CRC(79adda5d) SHA1(e54de3eb02f744d49f524cd81e1cf993338916e3) )
 	ROM_LOAD( "1.bpr",  0x0020, 0x0020, CRC(c1a93cc8) SHA1(805641ea2ce86589b968f1ff44e5d3ab9377769d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pinbo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rom2.b7",     0x2000, 0x2000, CRC(9a185338) SHA1(4029cf927686b5e14ef7600b17ea3056cc58b15b) )
@@ -751,7 +764,8 @@ ROM_START( pinbo )
 	ROM_LOAD( "green.k10",   0x0100, 0x0100, CRC(1bf2d335) SHA1(dcb074d3de939dfc652743e25bc66bd6fbdc3289) )
 	ROM_LOAD( "blue.n10",    0x0200, 0x0100, CRC(e41250ad) SHA1(2e9a2babbacb1753057d46cf1dd6dc183611747e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pinboa )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rom2.b7",     0x2000, 0x2000, CRC(9a185338) SHA1(4029cf927686b5e14ef7600b17ea3056cc58b15b) )
@@ -793,7 +807,8 @@ ROM_START( pinboa )
 	ROM_LOAD( "green.k10",   0x0100, 0x0100, CRC(1bf2d335) SHA1(dcb074d3de939dfc652743e25bc66bd6fbdc3289) )
 	ROM_LOAD( "blue.n10",    0x0200, 0x0100, CRC(e41250ad) SHA1(2e9a2babbacb1753057d46cf1dd6dc183611747e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pinbos )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b4.bin",      0x2000, 0x2000, CRC(d9452d4f) SHA1(c744ee037275b880c0ddc2fd83b3c05eb0a53621) )
@@ -835,8 +850,7 @@ ROM_START( pinbos )
 	ROM_LOAD( "green.k10",   0x0100, 0x0100, CRC(1bf2d335) SHA1(dcb074d3de939dfc652743e25bc66bd6fbdc3289) )
 	ROM_LOAD( "blue.n10",    0x0200, 0x0100, CRC(e41250ad) SHA1(2e9a2babbacb1753057d46cf1dd6dc183611747e) )
 ROM_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -846,8 +860,8 @@ ROM_END
 
 GAME( 1982, lasso,    0,       lasso,    lasso,    0, ROT90, "SNK",            "Lasso", GAME_SUPPORTS_SAVE )
 GAME( 1983, chameleo, 0,       chameleo, chameleo, 0, ROT0,  "Jaleco",         "Chameleon", GAME_SUPPORTS_SAVE )
-GAME( 1984, wwjgtin,  0,       wwjgtin,  wwjgtin,  0, ROT0,  "Jaleco / Casio", "Wai Wai Jockey Gate-In!", GAME_SUPPORTS_SAVE )
-GAME( 1991, photof,   wwjgtin, wwjgtin,  wwjgtin,  0, ROT0,  "bootleg?",	   "Photo Finish", GAME_SUPPORTS_SAVE )
-GAME( 1984, pinbo,    0,       pinbo,    pinbo,    0, ROT90, "Jaleco",         "Pinbo (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1984, pinboa,   pinbo,   pinbo,    pinboa,   0, ROT90, "Jaleco",         "Pinbo (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1985, pinbos,   pinbo,   pinbo,    pinboa,   0, ROT90, "bootleg?",       "Pinbo (Strike)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, wwjgtin,  0,       wwjgtin,  wwjgtin,  0, ROT0,  "Jaleco / Casio", "Wai Wai Jockey Gate-In!", GAME_SUPPORTS_SAVE )
+//GAME( 1991, photof,   wwjgtin, wwjgtin,  wwjgtin,  0, ROT0,  "bootleg?",	   "Photo Finish", GAME_SUPPORTS_SAVE )
+//GAME( 1984, pinbo,    0,       pinbo,    pinbo,    0, ROT90, "Jaleco",         "Pinbo (set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, pinboa,   pinbo,   pinbo,    pinboa,   0, ROT90, "Jaleco",         "Pinbo (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, pinbos,   pinbo,   pinbo,    pinboa,   0, ROT90, "bootleg?",       "Pinbo (Strike)", GAME_SUPPORTS_SAVE )

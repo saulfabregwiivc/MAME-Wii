@@ -13,6 +13,7 @@
     - Brightness effect could be a bit darker / lighter
 
 *****************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -337,5 +338,7 @@ ROM_START( pzletime )
 	ROM_REGION( 0x80000, "gfx3", 0 )
 	ROM_LOAD( "9.bin",   0x000000, 0x80000, CRC(a8144a7e) SHA1(9dfdd6c17a91cad6b56c622671042ac2ee2c9ec8) )
 ROM_END
+#endif
 
-GAME( 199?, pzletime, 0, pzletime,  pzletime,  0, ROT0, "Elettronica Video-Games S.R.L.", "Puzzle Time (Prototype)", 0 )
+
+//GAME( 199?, pzletime, 0, pzletime,  pzletime,  0, ROT0, "Elettronica Video-Games S.R.L.", "Puzzle Time (Prototype)", 0 )

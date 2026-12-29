@@ -83,7 +83,7 @@ void awp_draw_reel(int rno)
 	int rsymbols = symbols[rno];
 	int m;
 	int x = rno + 1;
-	char rg[16], rga[16], rgb[16];
+	char rg[32], rga[32], rgb[32];
 
 	sprintf(rg,"reel%d", x);
 	reelpos[rno] = stepper_get_position(rno);

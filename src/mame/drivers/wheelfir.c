@@ -47,7 +47,7 @@ level 1 interrupt = blitter interrupt
 something is missing, currently needs a hack to boot
 
 */
-
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -681,5 +681,7 @@ static DRIVER_INIT(wheelfir)
 	UINT16 *RAM = (UINT16 *)memory_region(machine, "maincpu");
 	RAM[0xdd3da/2] = 0x4e71; // hack!
 }
+#endif
 
-GAME( 199?, wheelfir,    0, wheelfir,    wheelfir,    wheelfir, ROT0,  "TCH", "Wheels & Fire", GAME_NOT_WORKING|GAME_NO_SOUND )
+
+//GAME( 199?, wheelfir,    0, wheelfir,    wheelfir,    wheelfir, ROT0,  "TCH", "Wheels & Fire", GAME_NOT_WORKING|GAME_NO_SOUND )

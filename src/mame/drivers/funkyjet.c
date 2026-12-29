@@ -201,13 +201,14 @@ static INPUT_PORTS_START( funkyjet )
 	PORT_DIPSETTING(      0x3000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x2000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x8000, "1" )
 	PORT_DIPSETTING(      0xc000, "2" )
 	PORT_DIPSETTING(      0x4000, "3" )
 	PORT_DIPSETTING(      0x0000, "4" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( funkyjej )
 	PORT_INCLUDE(funkyjet)
 
@@ -216,7 +217,8 @@ static INPUT_PORTS_START( funkyjej )
 	PORT_DIPSETTING(      0x0100, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( sotsugyo )
 	PORT_INCLUDE(funkyjet)
 
@@ -225,7 +227,7 @@ static INPUT_PORTS_START( sotsugyo )
 	PORT_DIPNAME( 0x0200, 0x0000, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(      0x0200, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0400, "1" )
 	PORT_DIPSETTING(      0x0800, "2" )
 	PORT_DIPSETTING(      0x0c00, "3" )
@@ -242,7 +244,7 @@ static INPUT_PORTS_START( sotsugyo )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /******************************************************************************/
 
 static const gfx_layout charlayout =
@@ -346,6 +348,7 @@ ROM_START( funkyjet )
   	ROM_LOAD( "jk03.15h",    0x00000, 0x20000, CRC(69a0eaf7) SHA1(05038e82ee03106625f05082fe9912e16be181ee) )
 ROM_END
 
+#if 0
 ROM_START( funkyjetj )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "jh00-2.11f", 0x00000, 0x40000, CRC(5b98b700) SHA1(604bd04f4031b0a3b53db2fab4a0e160dff6936d) )
@@ -364,7 +367,8 @@ ROM_START( funkyjetj )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
   	ROM_LOAD( "jk03.15h",    0x00000, 0x20000, CRC(69a0eaf7) SHA1(05038e82ee03106625f05082fe9912e16be181ee) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( sotsugyo )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "03.12f", 0x00000, 0x40000, CRC(d175dfd1) SHA1(61c91d5e20b0492e6ac3b19fe9639eb4f169ae77) )
@@ -383,6 +387,7 @@ ROM_START( sotsugyo )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
   	ROM_LOAD( "sb030.15h",    0x00000, 0x20000, CRC(1ea43f48) SHA1(74cc8c740f1c7fa94c2cb460ea4ee7aa0c490ed7) )
 ROM_END
+#endif
 
 static DRIVER_INIT( funkyjet )
 {
@@ -392,5 +397,5 @@ static DRIVER_INIT( funkyjet )
 /******************************************************************************/
 
 GAME( 1992, funkyjet, 0,        funkyjet, funkyjet, funkyjet, ROT0, "[Data East] (Mitchell license)", "Funky Jet (World)", GAME_SUPPORTS_SAVE )
-GAME( 1992, funkyjetj,funkyjet, funkyjet, funkyjej, funkyjet, ROT0, "Data East Corporation", "Funky Jet (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1995, sotsugyo, 0,        funkyjet, sotsugyo, funkyjet, ROT0, "Mitchell (Atlus license)", "Sotsugyo Shousho", GAME_SUPPORTS_SAVE )
+//GAME( 1992, funkyjetj,funkyjet, funkyjet, funkyjej, funkyjet, ROT0, "Data East Corporation", "Funky Jet (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1995, sotsugyo, 0,        funkyjet, sotsugyo, funkyjet, ROT0, "Mitchell (Atlus license)", "Sotsugyo Shousho", GAME_SUPPORTS_SAVE )

@@ -228,7 +228,7 @@ static CPU_EXECUTE( sm8500 )
 {
 	sm8500_state *cpustate = get_safe_token(device);
 	UINT8	op;
-	UINT16 oldpc;
+//	UINT16 oldpc;
 	int	mycycles;
 
 	cpustate->icount = cycles;
@@ -241,7 +241,7 @@ static CPU_EXECUTE( sm8500 )
 		UINT32	res;
 
 		debugger_instruction_hook(device, cpustate->PC);
-		oldpc = cpustate->PC;
+//		oldpc = cpustate->PC;
 		mycycles = 0;
 		sm8500_process_interrupts(cpustate);
 		if ( !cpustate->halted ) {

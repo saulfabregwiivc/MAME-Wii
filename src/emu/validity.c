@@ -506,7 +506,11 @@ static int validate_driver(int drivnum, const machine_config *config, const quar
 
 	/* if we have at least 100 drivers, validate the clone */
 	/* (100 is arbitrary, but tries to avoid tiny.mak dependencies) */
+#ifdef __WII__
+	if (driver_list_get_count(drivers) > 500 && !clone_of && is_clone)
+#else
 	if (driver_list_get_count(drivers) > 100 && !clone_of && is_clone)
+#endif
 	{
 		mame_printf_error("%s: %s is a non-existant clone\n", driver->source_file, driver->parent);
 		error = TRUE;
@@ -1676,42 +1680,58 @@ int mame_validitychecks(const game_driver *curdriver)
 
 		/* validate the driver entry */
 		driver_checks -= get_profile_ticks();
-		error = validate_driver(drivnum, config, &tables) || error;
+		if(validate_driver(drivnum, config, &tables) != 0) {
+			error |= 010;
+		}
 		driver_checks += get_profile_ticks();
 
 		/* validate the ROM information */
 		rom_checks -= get_profile_ticks();
-		error = validate_roms(drivnum, config, &rgninfo) || error;
+		if(validate_roms(drivnum, config, &rgninfo) != 0) {
+			error |= 020;
+		}
 		rom_checks += get_profile_ticks();
 
 		/* validate input ports */
 		input_checks -= get_profile_ticks();
-		error = validate_inputs(drivnum, config, tables.defstr, &portlist) || error;
+		if(validate_inputs(drivnum, config, tables.defstr, &portlist) != 0) {
+			error |= 040;
+		}	
 		input_checks += get_profile_ticks();
 
 		/* validate the CPU information */
 		cpu_checks -= get_profile_ticks();
-		error = validate_cpu(drivnum, config) || error;
+		if(validate_cpu(drivnum, config) != 0) {
+			error |= 0100;	
+		}
 		cpu_checks += get_profile_ticks();
 
 		/* validate the display */
 		display_checks -= get_profile_ticks();
-		error = validate_display(drivnum, config) || error;
+		if(validate_display(drivnum, config) != 0) {
+			error |= 0200;
+		}
 		display_checks += get_profile_ticks();
 
 		/* validate the graphics decoding */
 		gfx_checks -= get_profile_ticks();
-		error = validate_gfx(drivnum, config, &rgninfo) || error;
+		if(validate_gfx(drivnum, config, &rgninfo) != 0) {
+			error |= 0400;
+		}
 		gfx_checks += get_profile_ticks();
 
 		/* validate sounds and speakers */
 		sound_checks -= get_profile_ticks();
-		error = validate_sound(drivnum, config) || error;
+		if(validate_sound(drivnum, config) != 0) {
+			error |= 01000;
+		}
 		sound_checks += get_profile_ticks();
 
 		/* validate devices */
 		device_checks -= get_profile_ticks();
-		error = validate_devices(drivnum, config, portlist, &rgninfo) || error;
+		if(validate_devices(drivnum, config, portlist, &rgninfo) != 0) {
+			error |= 02000;
+		}
 		device_checks += get_profile_ticks();
 
 		for (rgnnum = 0; rgnnum < ARRAY_LENGTH(rgninfo.entries); rgnnum++)
@@ -1724,8 +1744,8 @@ int mame_validitychecks(const game_driver *curdriver)
 
 #ifdef MESS
 	mess_checks -= get_profile_ticks();
-	if (mess_validitychecks())
-		error = TRUE;
+	if (mess_validitychecks()) {
+		error != 04000;
 	mess_checks += get_profile_ticks();
 #endif /* MESS */
 
@@ -1748,5 +1768,8 @@ int mame_validitychecks(const game_driver *curdriver)
 	exit_resource_tracking();
 	quark_tables_free(&tables);
 
+	if(error != 0) {
+		mame_printf_error("%s: error 0%o\n",__FUNCTION__, error);	
+	}
 	return error;
 }

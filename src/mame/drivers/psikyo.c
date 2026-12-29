@@ -199,17 +199,20 @@ static const UINT8 s1945_table[256] = {
 	0x00, 0x00, 0x32, 0x90, 0x00, 0x00, 0xac, 0x5c, 0x00, 0x00, 0x2b, 0xc0
 };
 
+#if 0
 static const UINT8 s1945a_table[256] = {
 	0x00, 0x00, 0x64, 0xbe, 0x00, 0x00, 0x26, 0x2c, 0x00, 0x00, 0x2c, 0xda, 0x00, 0x00, 0x2c, 0xbc,
 	0x00, 0x00, 0x2c, 0x9e, 0x00, 0x00, 0x2f, 0x0e, 0x00, 0x00, 0x31, 0x10, 0x00, 0x00, 0xc7, 0x2a,
 	0x00, 0x00, 0x32, 0x90, 0x00, 0x00, 0xad, 0x4c, 0x00, 0x00, 0x2b, 0xc0
 };
-
+#endif
+#if 0
 static const UINT8 s1945j_table[256] = {
 	0x00, 0x00, 0x64, 0xb6, 0x00, 0x00, 0x26, 0x2c, 0x00, 0x00, 0x2c, 0xda, 0x00, 0x00, 0x2c, 0xbc,
 	0x00, 0x00, 0x2c, 0x9e, 0x00, 0x00, 0x2f, 0x0e, 0x00, 0x00, 0x31, 0x10, 0x00, 0x00, 0xc5, 0x92,
 	0x00, 0x00, 0x32, 0x90, 0x00, 0x00, 0xac, 0x64, 0x00, 0x00, 0x2b, 0xc0
 };
+#endif
 
 static UINT8 s1945_mcu_direction, s1945_mcu_latch1, s1945_mcu_latch2, s1945_mcu_inlatch, s1945_mcu_index;
 static UINT8 s1945_mcu_latching, s1945_mcu_mode, s1945_mcu_control, s1945_mcu_bctrl;
@@ -566,7 +569,7 @@ static INPUT_PORTS_START( samuraia )
 	PORT_DIPSETTING(          0x000c0000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(          0x00040000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x00300000, 0x00300000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x00300000, 0x00000000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(          0x00200000, "1" )
 	PORT_DIPSETTING(          0x00100000, "2" )
 	PORT_DIPSETTING(          0x00300000, "3" )
@@ -601,6 +604,7 @@ static INPUT_PORTS_START( samuraia )
 	PORT_DIPSETTING(          0x00000000, "On [Free Play]" ) // Forces 1C_1C
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( sngkace )
 	PORT_INCLUDE( samuraia )
 
@@ -628,7 +632,7 @@ static INPUT_PORTS_START( sngkace )
 #endif
 	PORT_BIT( 0x000000ff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Battle K-Road
@@ -828,7 +832,7 @@ static INPUT_PORTS_START( gunbird )
 	PORT_DIPSETTING(          0x000c0000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(          0x00040000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x00300000, 0x00300000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x00300000, 0x00000000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(          0x00200000, "1" )
 	PORT_DIPSETTING(          0x00100000, "2" )
 	PORT_DIPSETTING(          0x00300000, "3" )
@@ -863,6 +867,7 @@ static INPUT_PORTS_START( gunbird )
 	PORT_DIPSETTING(          0x00000000, "On [Free Play]" ) // Forces 1C_1C
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( gunbirdj )
 	PORT_INCLUDE( gunbird )
 
@@ -872,7 +877,7 @@ static INPUT_PORTS_START( gunbirdj )
 	PORT_BIT( 0x00000004, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x00000008, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Strikers 1945
@@ -950,7 +955,7 @@ static INPUT_PORTS_START( s1945 )
 	PORT_DIPSETTING(          0x000c0000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(          0x00040000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x00300000, 0x00300000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x00300000, 0x00000000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(          0x00200000, "1" )
 	PORT_DIPSETTING(          0x00100000, "2" )
 	PORT_DIPSETTING(          0x00300000, "3" )
@@ -985,6 +990,7 @@ static INPUT_PORTS_START( s1945 )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( On ) ) // Forces 1C_1C
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( s1945a )
 	PORT_INCLUDE( s1945 )
 
@@ -1000,7 +1006,8 @@ static INPUT_PORTS_START( s1945a )
 	PORT_DIPSETTING(          0x0000000f, DEF_STR( Japan ) )
 	PORT_DIPSETTING(          0x0000000e, DEF_STR( World ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( s1945j )
 	PORT_INCLUDE( s1945 )
 
@@ -1011,7 +1018,7 @@ static INPUT_PORTS_START( s1945j )
 	PORT_BIT( 0x00000008, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x00000010, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Tengai
@@ -1081,7 +1088,7 @@ static INPUT_PORTS_START( tengai )
 	PORT_DIPSETTING(          0x000c0000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(          0x00040000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x00300000, 0x00300000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x00300000, 0x00000000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(          0x00200000, "1" )
 	PORT_DIPSETTING(          0x00100000, "2" )
 	PORT_DIPSETTING(          0x00300000, "3" )
@@ -1116,6 +1123,7 @@ static INPUT_PORTS_START( tengai )
 	PORT_DIPSETTING(          0x00000000, "On [Free Play]" ) // Forces 1C_1C
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tengaij )
 	PORT_INCLUDE( tengai )
 
@@ -1134,7 +1142,7 @@ static INPUT_PORTS_START( tengaij )
 	PORT_DIPSETTING(          0x0000000f, DEF_STR( Japan ) )
 	PORT_DIPSETTING(          0x0000000e, DEF_STR( World ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
 
@@ -1385,6 +1393,7 @@ ROM_START( samuraia )
 
 ROM_END
 
+#if 0
 ROM_START( sngkace )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1409,6 +1418,7 @@ ROM_START( sngkace )
 	ROM_LOAD( "u11.bin",  0x000000, 0x040000, CRC(11a04d91) SHA1(5d146a9a39a70f2ee212ceab9a5469598432449e) ) // x1xxxxxxxxxxxxxxxx = 0xFF
 
 ROM_END
+#endif
 
 static DRIVER_INIT( sngkace )
 {
@@ -1496,6 +1506,7 @@ ROM_START( gunbird )
 
 ROM_END
 
+#if 0
 ROM_START( gunbirdk )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1525,7 +1536,8 @@ ROM_START( gunbirdk )
 	ROM_LOAD( "u3.bin",  0x000000, 0x040000, CRC(0905aeb2) SHA1(8cca09f7dfe3f804e77515f7b1b1bdbeb7bb3d80) )
 
 ROM_END
-
+#endif
+#if 0
 ROM_START( gunbirdj )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1555,7 +1567,7 @@ ROM_START( gunbirdj )
 	ROM_LOAD( "u3.bin",  0x000000, 0x040000, CRC(0905aeb2) SHA1(8cca09f7dfe3f804e77515f7b1b1bdbeb7bb3d80) )
 
 ROM_END
-
+#endif
 
 ROM_START( btlkroad )
 
@@ -1620,7 +1632,7 @@ Chips:  PS2001B
         PS3305
 
 ***************************************************************************/
-
+#if 0
 ROM_START( s1945jn )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1650,7 +1662,8 @@ ROM_START( s1945jn )
 	ROM_LOAD( "u1.bin",  0x000000, 0x040000, CRC(dee22654) SHA1(5df05b0029ff7b1f7f04b41da7823d2aa8034bd2) )
 
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( s1945jn )
 {
 	/* input ports */
@@ -1661,7 +1674,7 @@ static DRIVER_INIT( s1945jn )
 
 	psikyo_ka302c_banking = 1;
 }
-
+#endif
 
 /***************************************************************************
 
@@ -1768,6 +1781,7 @@ ROM_START( s1945 )
 
 ROM_END
 
+#if 0
 ROM_START( s1945a )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1797,7 +1811,8 @@ ROM_START( s1945a )
 	ROM_LOAD( "u1.bin",  0x000000, 0x040000, CRC(dee22654) SHA1(5df05b0029ff7b1f7f04b41da7823d2aa8034bd2) )
 
 ROM_END
-
+#endif
+#if 0
 ROM_START( s1945j )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1827,7 +1842,8 @@ ROM_START( s1945j )
 	ROM_LOAD( "u1.bin",  0x000000, 0x040000, CRC(dee22654) SHA1(5df05b0029ff7b1f7f04b41da7823d2aa8034bd2) )
 
 ROM_END
-
+#endif
+#if 0
 ROM_START( s1945k ) /* Same MCU as the current parent set, region dip has no effect on this set */
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1857,6 +1873,7 @@ ROM_START( s1945k ) /* Same MCU as the current parent set, region dip has no eff
 	ROM_LOAD( "u1.bin",  0x000000, 0x040000, CRC(dee22654) SHA1(5df05b0029ff7b1f7f04b41da7823d2aa8034bd2) )
 
 ROM_END
+#endif
 
 static DRIVER_INIT( s1945 )
 {
@@ -1873,6 +1890,7 @@ static DRIVER_INIT( s1945 )
 	psikyo_ka302c_banking = 0; // Banking is controlled by mcu
 }
 
+#if 0
 static DRIVER_INIT( s1945a )
 {
 	/* input ports */
@@ -1887,7 +1905,8 @@ static DRIVER_INIT( s1945a )
 
 	psikyo_ka302c_banking = 0; // Banking is controlled by mcu
 }
-
+#endif
+#if 0
 static DRIVER_INIT( s1945j )
 {
 	/* input ports*/
@@ -1902,7 +1921,7 @@ static DRIVER_INIT( s1945j )
 
 	psikyo_ka302c_banking = 0; // Banking is controlled by mcu
 }
-
+#endif
 
 /***************************************************************************
 
@@ -1955,6 +1974,7 @@ ROM_START( tengai )
 
 ROM_END
 
+#if 0
 ROM_START( tengaij )
 
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* Main CPU Code */
@@ -1984,6 +2004,7 @@ ROM_START( tengaij )
 	ROM_LOAD( "u1.bin",  0x000000, 0x040000, CRC(681d7d55) SHA1(b0b28471440d747adbc4d22d1918f89f6ede1615) )
 
 ROM_END
+#endif
 
 static DRIVER_INIT( tengai )
 {
@@ -2011,15 +2032,15 @@ static DRIVER_INIT( tengai )
 
 /* Working Games */
 GAME( 1993, samuraia, 0,        sngkace,  samuraia, sngkace,  ROT270, "Psikyo", "Samurai Aces (World)", 0) // Banpresto?
-GAME( 1993, sngkace,  samuraia, sngkace,  sngkace,  sngkace,  ROT270, "Psikyo", "Sengoku Ace (Japan)", 0) // Banpresto?
+//GAME( 1993, sngkace,  samuraia, sngkace,  sngkace,  sngkace,  ROT270, "Psikyo", "Sengoku Ace (Japan)", 0) // Banpresto?
 GAME( 1994, gunbird,  0,        gunbird,  gunbird,  gunbird,  ROT270, "Psikyo", "Gunbird (World)", 0 )
-GAME( 1994, gunbirdk, gunbird,  gunbird,  gunbirdj, gunbird,  ROT270, "Psikyo", "Gunbird (Korea)", 0 )
-GAME( 1994, gunbirdj, gunbird,  gunbird,  gunbirdj, gunbird,  ROT270, "Psikyo", "Gunbird (Japan)", 0 )
+//GAME( 1994, gunbirdk, gunbird,  gunbird,  gunbirdj, gunbird,  ROT270, "Psikyo", "Gunbird (Korea)", 0 )
+//GAME( 1994, gunbirdj, gunbird,  gunbird,  gunbirdj, gunbird,  ROT270, "Psikyo", "Gunbird (Japan)", 0 )
 GAME( 1994, btlkroad, 0,        gunbird,  btlkroad, gunbird,  ROT0,   "Psikyo", "Battle K-Road", 0 )
 GAME( 1995, s1945,    0,        s1945,    s1945,    s1945,    ROT270, "Psikyo", "Strikers 1945 (World)", 0 )
-GAME( 1995, s1945a,   s1945,    s1945,    s1945a,   s1945a,   ROT270, "Psikyo", "Strikers 1945 (Japan / World)", 0) // Region dip - 0x0f=Japan, anything else=World
-GAME( 1995, s1945j,   s1945,    s1945,    s1945j,   s1945j,   ROT270, "Psikyo", "Strikers 1945 (Japan)", 0 )
-GAME( 1995, s1945jn,  s1945,    gunbird,  s1945j,   s1945jn,  ROT270, "Psikyo", "Strikers 1945 (Japan, unprotected)", 0 )
-GAME( 1995, s1945k,   s1945,    s1945,    s1945j,   s1945,    ROT270, "Psikyo", "Strikers 1945 (Korea)", 0 )
+//GAME( 1995, s1945a,   s1945,    s1945,    s1945a,   s1945a,   ROT270, "Psikyo", "Strikers 1945 (Japan / World)", 0) // Region dip - 0x0f=Japan, anything else=World
+//GAME( 1995, s1945j,   s1945,    s1945,    s1945j,   s1945j,   ROT270, "Psikyo", "Strikers 1945 (Japan)", 0 )
+//GAME( 1995, s1945jn,  s1945,    gunbird,  s1945j,   s1945jn,  ROT270, "Psikyo", "Strikers 1945 (Japan, unprotected)", 0 )
+//GAME( 1995, s1945k,   s1945,    s1945,    s1945j,   s1945,    ROT270, "Psikyo", "Strikers 1945 (Korea)", 0 )
 GAME( 1996, tengai,   0,        s1945,    tengai,   tengai,   ROT0,   "Psikyo", "Tengai (World)", 0 )
-GAME( 1996, tengaij,  tengai,   s1945,    tengaij,  tengai,   ROT0,   "Psikyo", "Sengoku Blade: Sengoku Ace Episode II / Tengai", 0 ) // Region dip - 0x0f=Japan, anything else=World
+//GAME( 1996, tengaij,  tengai,   s1945,    tengaij,  tengai,   ROT0,   "Psikyo", "Sengoku Blade: Sengoku Ace Episode II / Tengai", 0 ) // Region dip - 0x0f=Japan, anything else=World

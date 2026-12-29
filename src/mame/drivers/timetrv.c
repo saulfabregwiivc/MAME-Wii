@@ -22,6 +22,7 @@ ROM sticker says 6/18/91
 CPU is an Intel 80188
 
 *************************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/i86/i86.h"
@@ -162,5 +163,7 @@ ROM_START( timetrv )
 	DISK_REGION( "laserdisc" )
 	DISK_IMAGE_READONLY( "timetrv", 0, NO_DUMP )
 ROM_END
+#endif
 
-GAME( 1991, timetrv,  0,       timetrv,  timetrv,  0, ROT0, "Virtual Image Productions (Sega license)", "Time Traveler", GAME_NO_SOUND | GAME_NOT_WORKING )
+
+//GAME( 1991, timetrv,  0,       timetrv,  timetrv,  0, ROT0, "Virtual Image Productions (Sega license)", "Time Traveler", GAME_NO_SOUND | GAME_NOT_WORKING )

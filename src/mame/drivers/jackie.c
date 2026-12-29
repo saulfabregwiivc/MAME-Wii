@@ -1,3 +1,5 @@
+#if 0
+
 #include "driver.h"
 #include "deprecat.h"
 #include "cpu/z80/z80.h"
@@ -567,5 +569,7 @@ static DRIVER_INIT( jackie )
 	// Patch trap
 	rom[0x7e86] = 0xc3;
 }
+#endif
 
-GAME( 1993,  jackie,   0,        jackie,   jackie, jackie,  ROT0, "IGS",    "Happy Jackie (v110U)",       0 )
+
+//GAME( 1993,  jackie,   0,        jackie,   jackie, jackie,  ROT0, "IGS",    "Happy Jackie (v110U)",       0 )

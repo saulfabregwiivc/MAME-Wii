@@ -723,13 +723,13 @@ static WRITE8_HANDLER( hotchase_sound_control_w )
 {
 	const device_config *sound[3];
 
-	int reg[8];
+//	int reg[8];
 
 	sound[0] = devtag_get_device(space->machine, "konami1");
 	sound[1] = devtag_get_device(space->machine, "konami2");
 	sound[2] = devtag_get_device(space->machine, "konami3");
 
-	reg[offset] = data;
+//	reg[offset] = data;
 
 	switch (offset)
 	{

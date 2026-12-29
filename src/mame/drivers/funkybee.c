@@ -157,7 +157,7 @@ static INPUT_PORTS_START( funkybee )
 	PORT_DIPSETTING(	0x0c, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(	0x04, DEF_STR( 2C_3C ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( 1C_6C ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x30, "3" )
 	PORT_DIPSETTING(	0x20, "4" )
 	PORT_DIPSETTING(	0x10, "5" )
@@ -170,16 +170,18 @@ static INPUT_PORTS_START( funkybee )
 	PORT_DIPSETTING(	0x80, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( funkbeeb )
 	PORT_INCLUDE(funkybee)
 
 	PORT_MODIFY("DSW")
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x30, "1" )
 	PORT_DIPSETTING(	0x20, "2" )
 	PORT_DIPSETTING(	0x10, "3" )
 	PORT_DIPSETTING(	0x00, "4" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( skylancr )
 	PORT_START("IN0")
@@ -218,7 +220,7 @@ static INPUT_PORTS_START( skylancr )
 	PORT_DIPSETTING(	0x0c, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(	0x04, DEF_STR( 2C_3C ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( 1C_6C ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )        /* Also affects bonus life */
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )        /* Also affects bonus life */
 	PORT_DIPSETTING(	0x30, "1" )                     /* Bonus life at 20000 and 50000 */
 	PORT_DIPSETTING(	0x20, "2" )                     /* Bonus life at 20000 and 50000 */
 	PORT_DIPSETTING(	0x10, "3" )                     /* Bonus life at 40000 and 70000 */
@@ -229,11 +231,12 @@ static INPUT_PORTS_START( skylancr )
 	PORT_DIPSETTING(	0x80, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( skylance )
 	PORT_INCLUDE(skylancr)
 
 	PORT_MODIFY("DSW")
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x30, "3" )
 	PORT_DIPSETTING(	0x20, "4" )
 	PORT_DIPSETTING(	0x10, "5" )
@@ -242,7 +245,7 @@ static INPUT_PORTS_START( skylance )
 	PORT_DIPSETTING(	0x40, "20000 50000" )
 	PORT_DIPSETTING(	0x00, "40000 70000" )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -346,6 +349,7 @@ ROM_END
 /* This is a bootleg of "Funky Bee", where ORCA copyright has been removed and difficulty is harder,
    there are 2 lives less then in the original game
    TODO: insert correct DIPSWITCH, where lives is "1,2,3,4" instead of "3,4,5,6" */
+#if 0
 ROM_START( funkybeeb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "senza_orca.fb1", 0x0000, 0x1000, CRC(7f2e7f85) SHA1(d4b63add3a97fc80aeafcd72a261302ab52d60a7) )
@@ -362,7 +366,7 @@ ROM_START( funkybeeb )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "funkybee.clr",   0x0000, 0x0020, CRC(e2cf5fe2) SHA1(50b293f48f078cbcebccb045aa779ced2fb298c8) )
 ROM_END
-
+#endif
 
 /*
 Sky Lancer PCB Layout
@@ -409,6 +413,7 @@ ROM_START( skylancr )
 	ROM_LOAD( "18s030.1a",     0x0000, 0x0020, CRC(e645bacb) SHA1(5f4c299c4cf165fd229731c0e5799a34892bf28e) )
 ROM_END
 
+#if 0
 ROM_START( skylancre )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1.5a",          0x0000, 0x2000, CRC(82d55824) SHA1(5c457e720ac8611bea4bc7e63ba4ee1c11200471) )
@@ -424,9 +429,11 @@ ROM_START( skylancre )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "18s030.1a",     0x0000, 0x0020, CRC(e645bacb) SHA1(5f4c299c4cf165fd229731c0e5799a34892bf28e) )
 ROM_END
+#endif
+
 
 GAME( 1982, funkybee, 0,        funkybee, funkybee, 0, ROT90, "Orca",                           "Funky Bee",                            0 )
-GAME( 1982, funkybeeb,funkybee, funkybee, funkbeeb, 0, ROT90, "bootleg",                        "Funky Bee (bootleg, harder)",          0 )
+//GAME( 1982, funkybeeb,funkybee, funkybee, funkbeeb, 0, ROT90, "bootleg",                        "Funky Bee (bootleg, harder)",          0 )
 GAME( 1983, skylancr, 0,        funkybee, skylancr, 0, ROT90, "Orca",                           "Sky Lancer",                           0 )
-GAME( 1983, skylancre,skylancr, funkybee, skylance, 0, ROT90, "Orca (Esco Trading Co license)", "Sky Lancer (Esco Trading Co license)", 0 )
+//GAME( 1983, skylancre,skylancr, funkybee, skylance, 0, ROT90, "Orca (Esco Trading Co license)", "Sky Lancer (Esco Trading Co license)", 0 )
 

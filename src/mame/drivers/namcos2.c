@@ -669,7 +669,7 @@ static ADDRESS_MAP_START( slave_sgunner_am, ADDRESS_SPACE_PROGRAM, 16 )
 ADDRESS_MAP_END
 
 /*************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( common_metlhawk_am, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00000, 0xc03fff) AM_READWRITE(namcos2_sprite_ram_r,namcos2_sprite_ram_w) AM_BASE(&namcos2_sprite_ram) \
 	AM_RANGE(0xc40000, 0xc4ffff) AM_READWRITE(namco_rozvideoram16_r,namco_rozvideoram16_w) \
@@ -677,7 +677,8 @@ static ADDRESS_MAP_START( common_metlhawk_am, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe00000, 0xe00001) AM_READWRITE(namcos2_gfx_ctrl_r,namcos2_gfx_ctrl_w) /* ??? */ \
 	AM_IMPORT_FROM( namcos2_68k_default_cpu_board_am )
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( master_metlhawk_am, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_READWRITE(NAMCOS2_68K_MASTER_RAM_R,NAMCOS2_68K_MASTER_RAM_W)
@@ -685,14 +686,15 @@ static ADDRESS_MAP_START( master_metlhawk_am, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x1c0000, 0x1fffff) AM_READWRITE(namcos2_68k_master_C148_r,namcos2_68k_master_C148_w)
 	AM_IMPORT_FROM( common_metlhawk_am )
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( slave_metlhawk_am, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x13ffff) AM_READWRITE(NAMCOS2_68K_SLAVE_RAM_R,NAMCOS2_68K_SLAVE_RAM_W)
 	AM_RANGE(0x1c0000, 0x1fffff) AM_READWRITE(namcos2_68k_slave_C148_r,namcos2_68k_slave_C148_w)
 	AM_IMPORT_FROM( common_metlhawk_am )
 ADDRESS_MAP_END
-
+#endif
 /*************************************************************/
 
 static ADDRESS_MAP_START( common_luckywld_am, ADDRESS_SPACE_PROGRAM, 16 )
@@ -935,6 +937,7 @@ static INPUT_PORTS_START( gollygho )
 	NAMCOS2_MCU_DIAL_DEFAULT
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( bubbletr )
 	PORT_START("MCUB")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -972,6 +975,7 @@ static INPUT_PORTS_START( bubbletr )
 	NAMCOS2_MCU_DIPSW_DEFAULT
 	NAMCOS2_MCU_DIAL_DEFAULT
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( finallap )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
@@ -1042,6 +1046,7 @@ static INPUT_PORTS_START( finallap )
 	NAMCOS2_MCU_DIAL_DEFAULT  /* 63B05Z0 - $3000 */
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( finalap3 )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
 	PORT_DIPNAME( 0x01, 0x01, "PortB 0x01")
@@ -1104,6 +1109,7 @@ static INPUT_PORTS_START( finalap3 )
 
 	NAMCOS2_MCU_DIAL_DEFAULT  /* 63B05Z0 - $3000 */
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( fourtrax )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
@@ -1231,6 +1237,7 @@ static INPUT_PORTS_START( assault )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( suzuka )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_START2 )
@@ -1284,6 +1291,7 @@ static INPUT_PORTS_START( suzuka )
 
 	NAMCOS2_MCU_DIAL_DEFAULT
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( luckywld )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
@@ -1357,6 +1365,7 @@ static INPUT_PORTS_START( sgunner )
 	NAMCOS2_MCU_DIAL_DEFAULT
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( dirtfox )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
 	PORT_BIT( 0x20, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_NAME("Gear Shift Up")	/* Gear shift up */
@@ -1387,7 +1396,8 @@ static INPUT_PORTS_START( dirtfox )
 	NAMCOS2_MCU_DIPSW_DEFAULT
 	NAMCOS2_MCU_DIAL_DEFAULT
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( metlhawk )
 	PORT_START("MCUB")		/* 63B05Z0 - PORT B */
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_START2 )
@@ -1419,7 +1429,7 @@ static INPUT_PORTS_START( metlhawk )
 	NAMCOS2_MCU_DIPSW_DEFAULT
 	NAMCOS2_MCU_DIAL_DEFAULT
 INPUT_PORTS_END
-
+#endif
 
 /*************************************************************/
 /* Namco System II - Graphics Declarations                   */
@@ -1502,6 +1512,7 @@ static const gfx_layout luckywld_roz_layout =
 	16*128
 };
 
+#if 0
 static const gfx_layout metlhawk_sprite_layout = {
 	32,32,
 	0x1000,	/* number of sprites */
@@ -1511,12 +1522,14 @@ static const gfx_layout metlhawk_sprite_layout = {
 	{ 0, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4352, 4608, 4864, 5120, 5376, 5632, 5888, 6144, 6400, 6656, 6912, 7168, 7424, 7680, 7936 },
 	32*32*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( metlhawk )
 	GFXDECODE_ENTRY( "gfx1", 0x000000, metlhawk_sprite_layout,	 0*256, 16 )
 	GFXDECODE_ENTRY( "gfx3", 0x000000, luckywld_roz_layout,		 0*256, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0x000000, chr_layout,				16*256, 16 )
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( namcos2 )
 	GFXDECODE_ENTRY( "gfx1", 0x000000, obj_layout,  0*256, 16 )
@@ -1854,6 +1867,7 @@ static MACHINE_DRIVER_START( luckywld )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.80)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( metlhawk )
 	MDRV_CPU_ADD("maincpu", M68000, M68K_CPU_CLOCK) /* 12.288MHz (49.152MHz OSC/4) */
 	MDRV_CPU_PROGRAM_MAP(master_metlhawk_am)
@@ -1903,7 +1917,7 @@ static MACHINE_DRIVER_START( metlhawk )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.80)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.80)
 MACHINE_DRIVER_END
-
+#endif
 
 /*************************************************************/
 /* Namco System II - ROM Declarations                        */
@@ -2001,6 +2015,7 @@ ROM_START( assault )
 ROM_END
 
 /* ASSAULT (JAPAN) */
+#if 0
 ROM_START( assaultj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "at1_mp0.bin",  0x000000, 0x010000, CRC(2d3e5c8c) SHA1(e43081a94c0d35fcb9ef48e248be59f0dd390b9b) )
@@ -2053,8 +2068,10 @@ ROM_START( assaultj )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "atvoi1.bin",  0x000000, 0x080000, CRC(d36a649e) SHA1(30173f32c6ec9dda6b8946baa14266e828b0324e) )
 ROM_END
+#endif
 
 /* ASSAULT PLUS (NAMCO) */
+#if 0
 ROM_START( assaultp )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "mpr0.bin",	0x000000, 0x010000, CRC(97519f9f) SHA1(760580c0865931f18f4b0b4f609379c0dbeff977) )
@@ -2107,6 +2124,7 @@ ROM_START( assaultp )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "atvoi1.bin",  0x000000, 0x080000, CRC(d36a649e) SHA1(30173f32c6ec9dda6b8946baa14266e828b0324e) )
 ROM_END
+#endif
 
 /* BURNING FORCE */
 ROM_START( burnforc )
@@ -2161,6 +2179,7 @@ ROM_START( burnforc )
 	ROM_LOAD( "bu_voi-1.bin",  0x000000, 0x080000, CRC(99d8a239) SHA1(1ebc586048e757ac0ac68dc9cc171f4849e67cef) )
 ROM_END
 
+#if 0
 ROM_START( burnforco )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "bu1_mpr0.bin",  0x000000, 0x020000, CRC(096B73E2) SHA1(ED96CA336DD0CE368F6B07CF1A80C55CF16919C9) )
@@ -2212,6 +2231,7 @@ ROM_START( burnforco )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "bu_voi-1.bin",  0x000000, 0x080000, CRC(99d8a239) SHA1(1ebc586048e757ac0ac68dc9cc171f4849e67cef) )
 ROM_END
+#endif
 
 /* COSMO GANG THE VIDEO (USA) */
 ROM_START( cosmogng )
@@ -2260,6 +2280,7 @@ ROM_START( cosmogng )
 ROM_END
 
 /* COSMO GANG THE VIDEO (JAPAN) */
+#if 0
 ROM_START( cosmogngj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "co1mpr0.bin",  0x000000, 0x020000, CRC(d1b4c8db) SHA1(d14974edc458b95cca02defef073804f1af0f5de) )
@@ -2304,8 +2325,10 @@ ROM_START( cosmogngj )
 	ROM_LOAD( "co1voi1.bin",  0x000000, 0x080000, CRC(b5ba8f15) SHA1(9e54b9ba1cd44353782adf337376dff9eec4e937) )
 	ROM_LOAD( "co1voi2.bin",  0x080000, 0x080000, CRC(b566b105) SHA1(b5530b0f3dea0135f28419044aee923d855f382c) )
 ROM_END
+#endif
 
 /* DIRT FOX (JAPAN) */
+#if 0
 ROM_START( dirtfoxj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "df1_mpr0.bin",  0x000000, 0x020000, CRC(8386c820) SHA1(a30f4e1b34d3a8294b42960fee6753c4a157e0a0) )
@@ -2356,6 +2379,7 @@ ROM_START( dirtfoxj )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "df1_voi1.bin",  0x000000, 0x080000, CRC(15053904) SHA1(b8ca7e5e53249dbee8284ce1e5c0e6438e64b2cf) )
 ROM_END
+#endif
 
 /* DRAGON SABER */
 ROM_START( dsaber )
@@ -2408,6 +2432,7 @@ ROM_START( dsaber )
 ROM_END
 
 /* DRAGON SABER (JAPAN) */
+#if 0
 ROM_START( dsaberj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "do1mpr0b.bin",  0x000000, 0x020000, CRC(2898e791) SHA1(9f4fd4899897cfb7c8f918abc2070e1ac4169f5d) )
@@ -2451,6 +2476,7 @@ ROM_START( dsaberj )
 	ROM_LOAD( "voi1.bin",  0x000000, 0x080000, CRC(dadf6a57) SHA1(caba21fc6b62d140f6d8231411ce82ae0ad2837a) )
 	ROM_LOAD( "voi2.bin",  0x080000, 0x080000, CRC(81078e01) SHA1(adc70506b21b9a12eadd2f3fd1e920c2eb27c36e) )
 ROM_END
+#endif
 
 /* FINAL LAP (REV E) */
 ROM_START( finallap )
@@ -2508,6 +2534,7 @@ ROM_START( finallap )
 ROM_END
 
 /* FINAL LAP (revision D) */
+#if 0
 ROM_START( finallapd )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fl2-mp0d",  0x000000, 0x010000, CRC(3576d3aa) SHA1(4928cfc5c929de8cc5ec12ea87c678188d314c39) )
@@ -2561,8 +2588,9 @@ ROM_START( finallapd )
 	ROM_RELOAD(  0x0c0000, 0x020000 )
 	ROM_RELOAD(  0x0e0000, 0x020000 )
 ROM_END
-
+#endif
 /* FINAL LAP (revision C) */
+#if 0
 ROM_START( finallapc )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fl2-mp0c",  0x000000, 0x010000, CRC(f667f2c9) SHA1(79096bd600c001b21020ddf468e55c34dad9f1eb) )
@@ -2616,8 +2644,9 @@ ROM_START( finallapc )
 	ROM_RELOAD(  0x0c0000, 0x020000 )
 	ROM_RELOAD(  0x0e0000, 0x020000 )
 ROM_END
-
+#endif
 /* FINAL LAP (Rev C - Japan) */
+#if 0
 ROM_START( finallapjc )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fl1_mp0c.bin",  0x000000, 0x010000, CRC(63cd7304) SHA1(f9342a03b6e3c599946fec1690f34be2d0fe0307) )
@@ -2671,8 +2700,9 @@ ROM_START( finallapjc )
 	ROM_RELOAD(  0x0c0000, 0x020000 )
 	ROM_RELOAD(  0x0e0000, 0x020000 )
 ROM_END
-
+#endif
 /* FINAL LAP  (REV B - JAPAN) */
+#if 0
 ROM_START( finallapjb )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fl1_mp0b.bin",  0x000000, 0x010000, CRC(870a482a) SHA1(776afe0206385732f9bcad4a75399ad7cc8fcda1) )
@@ -2726,6 +2756,7 @@ ROM_START( finallapjb )
 	ROM_RELOAD(  0x0c0000, 0x020000 )
 	ROM_RELOAD(  0x0e0000, 0x020000 )
 ROM_END
+#endif
 
 ROM_START( finalap2 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
@@ -2781,6 +2812,7 @@ ROM_START( finalap2 )
 ROM_END
 
 /* FINAL LAP 2 (Japan) */
+#if 0
 ROM_START( finalap2j )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fls1_mp0.bin",  0x000000, 0x020000, CRC(05ea8090) SHA1(edd3d8780e9f849f45fff1593821aed6b7711a57) )
@@ -2833,8 +2865,9 @@ ROM_START( finalap2j )
 	ROM_LOAD( "flsvoi1",  0x000000, 0x080000, CRC(590be52f) SHA1(9ef2728dd533979b6019b422fc4961a6085428b4) )
 	ROM_LOAD( "flsvoi2",  0x080000, 0x080000, CRC(204b3c27) SHA1(80cd13bfe2a4b3039b4a120b905674e46b8b3b9c) )
 ROM_END
-
+#endif
 /* FINAL LAP 3 (WORLD) */
+#if 0
 ROM_START( finalap3 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fl3mpr0.bin",  0x000000, 0x020000, CRC(9ff361ff) SHA1(0a197f5a3e9a03455cd5afe6979587baf757973f) )
@@ -2890,8 +2923,9 @@ ROM_START( finalap3 )
 	ROM_REGION( 8*1024, "user2", 0 ) /* zoom */
 	ROM_LOAD( "04544191.6r", 0, 8*1024, CRC(90db1bf6) SHA1(dbb9e50a8efc3b4012fcf587cc87da9ef42a1b80) )
 ROM_END
-
+#endif
 /* FINAL LAP 3 JAPAN */
+#if 0
 ROM_START( finalap3j )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "fltmp0",  0x000000, 0x020000, CRC(2f2a997a) SHA1(02c805b0727d55bd7782d3352d3563c490694fdb) )
@@ -2947,7 +2981,7 @@ ROM_START( finalap3j )
 	ROM_REGION( 8*1024, "user2", 0 ) /* zoom */
 	ROM_LOAD( "04544191.6r", 0, 8*1024, CRC(90db1bf6) SHA1(dbb9e50a8efc3b4012fcf587cc87da9ef42a1b80) )
 ROM_END
-
+#endif
 /* FINEST HOUR */
 ROM_START( finehour )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
@@ -3280,6 +3314,7 @@ ROM_START( marvland )
 ROM_END
 
 /* MARVEL LAND (JAPAN) */
+#if 0
 ROM_START( marvlandj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "mv1-mpr0.bin",  0x000000, 0x010000, CRC(8369120f) SHA1(58cf481bf97f74a91ecc5ff77696528441b41b04) )
@@ -3327,8 +3362,10 @@ ROM_START( marvlandj )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "mv1-voi1.bin",  0x000000, 0x080000, CRC(de5cac09) SHA1(2d73e54c4f159e52db2c403a59d6c137cce6f53e) )
 ROM_END
+#endif
 
 /* METAL HAWK */
+#if 0
 ROM_START( metlhawk )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "mh2mp0c.11d",  0x000000, 0x020000, CRC(cd7dae6e) SHA1(73600e44923446ce5a6aa692aebfc1ba5a6491bc) )
@@ -3395,8 +3432,10 @@ ROM_START( metlhawk )
 	ROM_LOAD( "ampal16l8a-sys87b-2.5e", 0x0200, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal12l10-sys87b-3.8d",   0x0400, 0x0040, CRC(d3ae64a6) SHA1(8e56f447908246e84d5a79df1a1cd3d5c8a040fb) )
 ROM_END
+#endif
 
 /* METAL HAWK (Japan) */
+#if 0
 ROM_START( metlhawkj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "mh1mpr0f.11d",  0x000000, 0x020000, CRC(e22dfb6e) SHA1(41a8d30081bc7206aae655626dcef01e8f744905) )
@@ -3463,8 +3502,10 @@ ROM_START( metlhawkj )
 	ROM_LOAD( "ampal16l8a-sys87b-2.5e", 0x0200, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal12l10-sys87b-3.8d",   0x0400, 0x0040, CRC(d3ae64a6) SHA1(8e56f447908246e84d5a79df1a1cd3d5c8a040fb) )
 ROM_END
+#endif
 
 /* MIRAI NINJA */
+#if 0
 ROM_START( mirninja )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "mn_mpr0e.bin",  0x000000, 0x010000, CRC(fa75f977) SHA1(15f8ce9417d663ea659e2c35d5b318c5e275f997) )
@@ -3518,6 +3559,7 @@ ROM_START( mirninja )
 	ROM_LOAD( "mn_voi1.bin",  0x000000, 0x080000, CRC(2ca3573c) SHA1(b2af101730de4ccc68acc1ed143c21a8c81f64db) )
 	ROM_LOAD( "mn_voi2.bin",  0x080000, 0x080000, CRC(466c3b47) SHA1(9c282ffda8b0620ae60789c81c6e36c086a9a335) )
 ROM_END
+#endif
 
 /* ORDYNE */
 ROM_START( ordyne )
@@ -3576,6 +3618,7 @@ ROM_START( ordyne )
 ROM_END
 
 /* ORDYNE */
+#if 0
 ROM_START( ordynej )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "or1_mp0.bin",  0x000000, 0x020000, CRC(f5929ed3) SHA1(7926c736904646e2918a708e33c7f9b4aa75d929) )
@@ -3630,7 +3673,7 @@ ROM_START( ordynej )
 	ROM_LOAD( "or1_vo1.bin",  0x000000, 0x080000, CRC(369e0bca) SHA1(2a921bb373dd043bd7b2a30e5e46ec3b8b3b5c8d) )
 	ROM_LOAD( "or1_vo2.bin",  0x080000, 0x080000, CRC(9f4cd7b5) SHA1(10941dd5ab3846c0cb2543655944eaec742f8f21) )
 ROM_END
-
+#endif
 
 /* PHELIOS */
 ROM_START( phelios )
@@ -3737,6 +3780,7 @@ ROM_START( rthun2 )
 ROM_END
 
 /* ROLLING THUNDER 2 (Japan) */
+#if 0
 ROM_START( rthun2j )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "mpr0j.bin",  0x000000, 0x020000, CRC(2563b9ee) SHA1(c6a4305f88ca5d796f3ba4f36af54fed51c16b75) )
@@ -3781,6 +3825,7 @@ ROM_START( rthun2j )
 	ROM_LOAD( "voi1.bin",  0x000000, 0x080000, CRC(e42027cd) SHA1(fa3a81118c7f112289c27023236dec2e9cbc78b5) )
 	ROM_LOAD( "voi2.bin",  0x080000, 0x080000, CRC(0c4c2b66) SHA1(7723cbef755439a66d026015596fe1547ccd65b1) )
 ROM_END
+#endif
 
 /* STEEL GUNNER */
 ROM_START( sgunner )
@@ -3831,6 +3876,7 @@ ROM_START( sgunner )
 ROM_END
 
 /* STEEL GUNNER (Japan) */
+#if 0
 ROM_START( sgunnerj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "sn1mpr0.11d",	0x000000, 0x020000, CRC(f60116d7) SHA1(40357b469157c23f0f9d7feaa6a28617e65c0a30) )
@@ -3877,6 +3923,7 @@ ROM_START( sgunnerj )
 	ROM_LOAD( "sn_voi1.3m",  0x000000, 0x080000, CRC(464e616d) SHA1(7279a2af64bdf76972bcf326611e6bff57a9cd39) )
 	ROM_LOAD( "sn_voi2.3l",  0x080000, 0x080000, CRC(8c3251b5) SHA1(fa364c8462f490c636605262c5492a6a9b00e5b1) )
 ROM_END
+#endif
 
 /* STEEL GUNNER 2 */
 ROM_START( sgunner2 )
@@ -3931,6 +3978,7 @@ ROM_START( sgunner2 )
 ROM_END
 
 /* STEEL GUNNER 2 (Japan) */
+#if 0
 ROM_START( sgunner2j )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "sns1mpr0.a",  0x000000, 0x020000, CRC(e7216ad7) SHA1(ebc8e31ee6909d89bc4f40889e80f3c8b46dcd85) )
@@ -3981,8 +4029,10 @@ ROM_START( sgunner2j )
 	ROM_LOAD( "sns_voi1.bin",  0x000000, 0x080000, CRC(219c97f7) SHA1(d4b1d81e3d0e2585bc2fa305c0d80beef15b2a9f) )
 	ROM_LOAD( "sns_voi2.bin",  0x080000, 0x080000, CRC(562ec86b) SHA1(c9874c7e1f38c5b38d21f45a82028651cf9089a5) )
 ROM_END
+#endif
 
 /* SUPER WORLD STADIUM */
+#if 0
 ROM_START( sws )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "ss1_mpr0.11d",  0x000000, 0x020000, CRC(d12bd020) SHA1(bae6250746ab1dbfffbf06a6099fa6aaa1680e98) )
@@ -4025,8 +4075,10 @@ ROM_START( sws )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "ss_voi1.bin",  0x000000, 0x080000, CRC(503e51b7) SHA1(2e159fcc9bb0bef9a3476ae233bc8d61fabbb4bd) )
 ROM_END
+#endif
 
 /* SUPER WORLD STADIUM 92 */
+#if 0
 ROM_START( sws92 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "sss1mpr0.bin",  0x000000, 0x020000, CRC(dbea0210) SHA1(573c170cb2b32ed9c0c711d5b7484850d860bf88) )
@@ -4071,8 +4123,10 @@ ROM_START( sws92 )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "ss_voi1.bin",  0x000000, 0x080000, CRC(503e51b7) SHA1(2e159fcc9bb0bef9a3476ae233bc8d61fabbb4bd) )
 ROM_END
+#endif
 
 /* SUPER WORLD STADIUM 92 */
+#if 0
 ROM_START( sws92g )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "ssg1mpr0.bin",  0x000000, 0x020000, CRC(5596c535) SHA1(e2fd8e158662058636b804d6ce7caba8658675c2) )
@@ -4119,8 +4173,10 @@ ROM_START( sws92g )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "ss_voi1.bin",  0x000000, 0x080000, CRC(503e51b7) SHA1(2e159fcc9bb0bef9a3476ae233bc8d61fabbb4bd) )
 ROM_END
+#endif
 
 /* SUPER WORLD STADIUM 93 */
+#if 0
 ROM_START( sws93 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "sst1mpr0.bin",  0x000000, 0x020000, CRC(bd2679bc) SHA1(6916d2bdeb99aea5779697c825acf9a5ade9cb08) )
@@ -4165,8 +4221,10 @@ ROM_START( sws93 )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "ss_voi1.bin",  0x000000, 0x080000, CRC(503e51b7) SHA1(2e159fcc9bb0bef9a3476ae233bc8d61fabbb4bd) )
 ROM_END
+#endif
 
 /* SUZUKA 8 HOURS (World?) */
+#if 0
 ROM_START( suzuka8h )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "eh2-mp0c.bin",  0x000000, 0x020000, CRC(9B9271AC) SHA1(92BB911A4F4705E5EE6962010B16E74AEEB78943) )
@@ -4217,8 +4275,10 @@ ROM_START( suzuka8h )
 	ROM_LOAD( "eh1-voi1.bin",  0x000000, 0x080000, CRC(71e534d3) SHA1(2981de315e660b878673b5d3816886e96f0556d6) )
 	ROM_LOAD( "eh1-voi2.bin",  0x080000, 0x080000, CRC(3e20df8e) SHA1(7f1d57a5a73c45c69f0afd137a630bf07c4e7a9c) )
 ROM_END /* suzuka8h */
+#endif
 
 /* SUZUKA 8 HOURS (Japan) */
+#if 0
 ROM_START( suzuka8hj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "eh1-mp0b.bin",  0x000000, 0x020000, CRC(2850f469) SHA1(65142451db8ddbd1500f4bb5d5a6b2ede5871dd5) )
@@ -4269,8 +4329,10 @@ ROM_START( suzuka8hj )
 	ROM_LOAD( "eh1-voi1.bin",  0x000000, 0x080000, CRC(71e534d3) SHA1(2981de315e660b878673b5d3816886e96f0556d6) )
 	ROM_LOAD( "eh1-voi2.bin",  0x080000, 0x080000, CRC(3e20df8e) SHA1(7f1d57a5a73c45c69f0afd137a630bf07c4e7a9c) )
 ROM_END /* suzuk8hj */
+#endif
 
 /* SUZUKA 8 HOURS 2 */
+#if 0
 ROM_START( suzuk8h2 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "ehs2-mp0b.11d",  0x000000, 0x020000, CRC(ade97f90) SHA1(8674da5b72d9c9dc09004cb5458b4e87a2b33459) )
@@ -4329,8 +4391,10 @@ ROM_START( suzuk8h2 )
 	ROM_LOAD( "ehs1-voi1.3m",  0x000000, 0x080000, CRC(bf94eb42) SHA1(61bb36550a58ffb8ad0ab8f5b51eddd7824ae8bc) )
 	ROM_LOAD( "ehs1-voi2.3l",  0x080000, 0x080000, CRC(0e427604) SHA1(ebb15f53713c24731f6ebdc37ece88587cce5616) )
 ROM_END /* suzuk8h2 */
+#endif
 
 /* LEGEND OF THE VALKYRIE */
+#if 0
 ROM_START( valkyrie )
 	ROM_REGION( 0x040000, "maincpu", 0 ) 	 /* Master CPU */
 	ROM_LOAD16_BYTE( "wd1mpr0.bin",  0x000000, 0x020000, CRC(94111a2e) SHA1(bd0dfe362fc98c1e94422a898b4daf6a08ef7982) )
@@ -4388,6 +4452,7 @@ ROM_START( valkyrie )
 	ROM_RELOAD(  0x0c0000, 0x020000 )
 	ROM_RELOAD(  0x0e0000, 0x020000 )
 ROM_END
+#endif
 
 /* KYUUKAI DOUCHUUKI */
 ROM_START( kyukaidk )
@@ -4440,6 +4505,7 @@ ROM_START( kyukaidk )
 ROM_END
 
 /* KYUUKAI DOUCHUUKI (OLD) */
+#if 0
 ROM_START( kyukaidko )
 	ROM_REGION( 0x040000, "maincpu", 0 ) 	 /* Master CPU */
 	ROM_LOAD16_BYTE( "ky1_mp0.bin",  0x000000, 0x010000, CRC(01978a19) SHA1(dac40f6629ee025733ac160d83523488c99794c7) )
@@ -4488,6 +4554,7 @@ ROM_START( kyukaidko )
 	ROM_REGION( 0x100000, "c140", 0 )	 /* Sound voices */
 	ROM_LOAD( "ky1_v1.bin", 0x000000, 0x080000, CRC(5ff81aec) SHA1(0535eda474de0a4aa3b48649b04afe2b7a8619c9) )
 ROM_END
+#endif
 
 /* GOLLY GHOST */
 ROM_START( gollygho )
@@ -4536,6 +4603,7 @@ ROM_START( gollygho )
 ROM_END
 
 /* BUBBLE TROUBLE */
+#if 0
 ROM_START( bubbletr )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "bt1-mpr0c.bin",	0x000000, 0x020000, CRC(64eb3496) SHA1(30cdc116e350270f0303e5d9dddf6c3c8bccbc04) )
@@ -4581,7 +4649,7 @@ ROM_START( bubbletr )
 	ROM_REGION( 0x100000, "c140", 0 ) /* Sound voices */
 	ROM_LOAD( "bt1-voi1.bin",  0x000000, 0x080000,  CRC(08b3a089) SHA1(5023c2c0d0a94f0a2f98605d9b93d2d6ce626aa8) )
 ROM_END
-
+#endif
 
 /*
 Lucky & Wild
@@ -4754,6 +4822,7 @@ ROM_START( luckywld )
 ROM_END
 
 /* LUCKY & WILD (Japan) */
+#if 0
 ROM_START( luckywldj )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* Master CPU */
 	ROM_LOAD16_BYTE( "lw1mpr0.11d",	0x000000, 0x020000, CRC(7dce8ba6) SHA1(6cd307e5d88038eda6e061113d7ef2c059da915e) )
@@ -4815,19 +4884,22 @@ ROM_START( luckywldj )
 	ROM_REGION( 0x100, "user3", 0 ) /* prom for road colors */
 	ROM_LOAD( "lw1ld8.10w", 0, 0x100, CRC(29058c73) SHA1(4916d6bdb7f78e6803698cab32d1586ea457dfc8) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( assault ){
 	namcos2_gametype=NAMCOS2_ASSAULT;
 }
 
+#if 0
 static DRIVER_INIT( assaultj ){
 	namcos2_gametype=NAMCOS2_ASSAULT_JP;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( assaultp ){
 	namcos2_gametype=NAMCOS2_ASSAULT_PLUS;
 }
+#endif
 
 static DRIVER_INIT( burnforc ){
     namcos2_gametype=NAMCOS2_BURNING_FORCE;
@@ -4841,13 +4913,16 @@ static DRIVER_INIT( dsaber ){
 	namcos2_gametype=NAMCOS2_DRAGON_SABER;
 }
 
+#if 0
 static DRIVER_INIT( dsaberj ){
 	namcos2_gametype=NAMCOS2_DRAGON_SABER;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( dirtfoxj ){
 	namcos2_gametype=NAMCOS2_DIRT_FOX_JP;
 }
+#endif
 
 static DRIVER_INIT( finallap ){
 	namcos2_gametype=NAMCOS2_FINAL_LAP;
@@ -4857,9 +4932,11 @@ static DRIVER_INIT( finalap2 ){
 	namcos2_gametype=NAMCOS2_FINAL_LAP_2;
 }
 
+#if 0
 static DRIVER_INIT( finalap3 ){
 	namcos2_gametype=NAMCOS2_FINAL_LAP_3;
 }
+#endif
 
 static DRIVER_INIT( finehour ){
 	namcos2_gametype=NAMCOS2_FINEST_HOUR;
@@ -4873,14 +4950,17 @@ static DRIVER_INIT( kyukaidk ){
 	namcos2_gametype=NAMCOS2_KYUUKAI_DOUCHUUKI;
 }
 
+#if 0
 static DRIVER_INIT( marvlanj ){
 	namcos2_gametype=NAMCOS2_MARVEL_LAND;
 }
+#endif
 
 static DRIVER_INIT( marvland ){
 	namcos2_gametype=NAMCOS2_MARVEL_LAND;
 }
 
+#if 0
 static DRIVER_INIT( metlhawk )
 {
 	/* unscramble sprites */
@@ -4938,10 +5018,12 @@ static DRIVER_INIT( metlhawk )
 	} /* next i */
 	namcos2_gametype=NAMCOS2_METAL_HAWK;
 } /* metlhawk */
-
+#endif
+#if 0
 static DRIVER_INIT( mirninja ){
 	namcos2_gametype=NAMCOS2_MIRAI_NINJA;
 }
+#endif
 
 static DRIVER_INIT( ordyne ){
 	namcos2_gametype=NAMCOS2_ORDYNE;
@@ -4955,51 +5037,61 @@ static DRIVER_INIT( rthun2 ){
 	namcos2_gametype=NAMCOS2_ROLLING_THUNDER_2;
 }
 
+#if 0
 static DRIVER_INIT( rthun2j ){
 	namcos2_gametype=NAMCOS2_ROLLING_THUNDER_2;
 }
+#endif
 
 static DRIVER_INIT( sgunner2 ){
 	namcos2_gametype=NAMCOS2_STEEL_GUNNER_2;
 }
 
+#if 0
 static DRIVER_INIT( sws ){
 	namcos2_gametype=NAMCOS2_SUPER_WSTADIUM;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( sws92 ){
 	namcos2_gametype=NAMCOS2_SUPER_WSTADIUM_92;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( sws92g ){
 	namcos2_gametype=NAMCOS2_SUPER_WSTADIUM_92T;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( sws93 ){
 	namcos2_gametype=NAMCOS2_SUPER_WSTADIUM_93;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( suzuka8h ){
         namcos2_gametype=NAMCOS2_SUZUKA_8_HOURS;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( suzuk8h2 ){
 	namcos2_gametype=NAMCOS2_SUZUKA_8_HOURS_2;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( valkyrie ){
 	namcos2_gametype=NAMCOS2_VALKYRIE;
 }
+#endif
 
 static DRIVER_INIT( gollygho ){
 	namcos2_gametype=NAMCOS2_GOLLY_GHOST;
 }
 
+#if 0
 static DRIVER_INIT( bubbletr ){
 	namcos2_gametype=NAMCOS2_BUBBLE_TROUBLE;
 }
-
-
+#endif
 
 static DRIVER_INIT( luckywld ){
 	UINT8 *pData = (UINT8 *)memory_region( machine, "gfx5" );
@@ -5027,51 +5119,51 @@ static DRIVER_INIT( luckywld ){
 
 /*    YEAR, NAME,     PARENT,   MACHINE,  INPUT,    INIT,     MONITOR, COMPANY, FULLNAME */
 GAMEL(1987, finallap,  0,        finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Rev E)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
-GAMEL(1987, finallapd, finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Rev D)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
-GAMEL(1987, finallapc, finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Rev C)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
-GAMEL(1987, finallapjc,finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Japan - Rev C)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
-GAMEL(1987, finallapjb,finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Japan - Rev B)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
+//GAMEL(1987, finallapd, finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Rev D)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
+//GAMEL(1987, finallapc, finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Rev C)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
+//GAMEL(1987, finallapjc,finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Japan - Rev C)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
+//GAMEL(1987, finallapjb,finallap, finallap, finallap, finallap, ROT0,   "Namco", "Final Lap (Japan - Rev B)", GAME_IMPERFECT_GRAPHICS, layout_finallap )
 GAME( 1988, assault,   0,        default2, assault,  assault , ROT90,  "Namco", "Assault" , 0)
-GAME( 1988, assaultj,  assault,  default2, assault,  assaultj, ROT90,  "Namco", "Assault (Japan)" , 0)
-GAME( 1988, assaultp,  assault,  default2, assault,  assaultp, ROT90,  "Namco", "Assault Plus (Japan)" , 0)
-GAME( 1988, metlhawk,  0,        metlhawk, metlhawk, metlhawk, ROT90,  "Namco", "Metal Hawk", 0)
-GAME( 1988, metlhawkj, metlhawk, metlhawk, metlhawk, metlhawk, ROT90,  "Namco", "Metal Hawk (Japan)", 0)
+//GAME( 1988, assaultj,  assault,  default2, assault,  assaultj, ROT90,  "Namco", "Assault (Japan)" , 0)
+//GAME( 1988, assaultp,  assault,  default2, assault,  assaultp, ROT90,  "Namco", "Assault Plus (Japan)" , 0)
+//GAME( 1988, metlhawk,  0,        metlhawk, metlhawk, metlhawk, ROT90,  "Namco", "Metal Hawk", 0)
+//GAME( 1988, metlhawkj, metlhawk, metlhawk, metlhawk, metlhawk, ROT90,  "Namco", "Metal Hawk (Japan)", 0)
 GAME( 1988, ordyne,    0,        default,  default,  ordyne,   ROT180, "Namco", "Ordyne (Japan, English Version)", 0 )
-GAME( 1988, ordynej,   ordyne,   default,  default,  ordyne,   ROT180, "Namco", "Ordyne (Japan)", 0 )
-GAME( 1988, mirninja,  0,        default,  default,  mirninja, ROT0,   "Namco", "Mirai Ninja (Japan)", 0 )
+//GAME( 1988, ordynej,   ordyne,   default,  default,  ordyne,   ROT180, "Namco", "Ordyne (Japan)", 0 )
+//GAME( 1988, mirninja,  0,        default,  default,  mirninja, ROT0,   "Namco", "Mirai Ninja (Japan)", 0 )
 GAME( 1988, phelios,   0,        default2, default,  phelios , ROT90,  "Namco", "Phelios (Japan)" , 0)
-GAME( 1989, dirtfoxj,  0,        default2, dirtfox,  dirtfoxj, ROT90,  "Namco", "Dirt Fox (Japan)" , 0 )
+//GAME( 1989, dirtfoxj,  0,        default2, dirtfox,  dirtfoxj, ROT90,  "Namco", "Dirt Fox (Japan)" , 0 )
 GAME( 1989, fourtrax,  0,        finallap, fourtrax, fourtrax, ROT0,   "Namco", "Four Trax", GAME_IMPERFECT_GRAPHICS )
-GAME( 1989, valkyrie,  0,        default3, default,  valkyrie, ROT90,  "Namco", "Valkyrie No Densetsu (Japan)", 0 )
+//GAME( 1989, valkyrie,  0,        default3, default,  valkyrie, ROT90,  "Namco", "Valkyrie No Densetsu (Japan)", 0 )
 GAME( 1989, finehour,  0,        default2, default,  finehour, ROT0,   "Namco", "Finest Hour (Japan)" , 0)
 GAME( 1989, burnforc,  0,        default3, default,  burnforc, ROT0,   "Namco", "Burning Force (Japan new version)", 0 )
-GAME( 1989, burnforco, burnforc, default3, default,  burnforc, ROT0,   "Namco", "Burning Force (Japan old version)", 0 )
+//GAME( 1989, burnforco, burnforc, default3, default,  burnforc, ROT0,   "Namco", "Burning Force (Japan old version)", 0 )
 GAME( 1989, marvland,  0,        default,  default,  marvland, ROT0,   "Namco", "Marvel Land (US)", 0 )
-GAME( 1989, marvlandj, marvland, default,  default,  marvlanj, ROT0,   "Namco", "Marvel Land (Japan)", 0 )
+//GAME( 1989, marvlandj, marvland, default,  default,  marvlanj, ROT0,   "Namco", "Marvel Land (Japan)", 0 )
 GAME( 1990, kyukaidk,  0,        default,  kyukaidk, kyukaidk, ROT0,   "Namco", "Kyuukai Douchuuki (Japan new version)", 0 )
-GAME( 1990, kyukaidko, kyukaidk, default,  kyukaidk, kyukaidk, ROT0,   "Namco", "Kyuukai Douchuuki (Japan old version)", 0 )
+//GAME( 1990, kyukaidko, kyukaidk, default,  kyukaidk, kyukaidk, ROT0,   "Namco", "Kyuukai Douchuuki (Japan old version)", 0 )
 GAME( 1990, dsaber,    0,        default3, default,  dsaber,   ROT90,  "Namco", "Dragon Saber", 0 )
-GAME( 1990, dsaberj,   dsaber,   default3, default,  dsaberj,  ROT90,  "Namco", "Dragon Saber (Japan)", 0 )
+//GAME( 1990, dsaberj,   dsaber,   default3, default,  dsaberj,  ROT90,  "Namco", "Dragon Saber (Japan)", 0 )
 GAMEL(1990, finalap2,  0,        finallap, finallap, finalap2, ROT0,   "Namco", "Final Lap 2", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
-GAMEL(1990, finalap2j, finalap2, finallap, finallap, finalap2, ROT0,   "Namco", "Final Lap 2 (Japan)", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
+//GAMEL(1990, finalap2j, finalap2, finallap, finallap, finalap2, ROT0,   "Namco", "Final Lap 2 (Japan)", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
 GAME( 1990, gollygho,  0,        gollygho, gollygho, gollygho, ROT180, "Namco", "Golly! Ghost!", 0 )
 GAME( 1990, rthun2,    0,        default3, default,  rthun2,   ROT0,   "Namco", "Rolling Thunder 2", 0 )
-GAME( 1990, rthun2j,   rthun2,   default3, default,  rthun2j,  ROT0,   "Namco", "Rolling Thunder 2 (Japan)", 0 )
+//GAME( 1990, rthun2j,   rthun2,   default3, default,  rthun2j,  ROT0,   "Namco", "Rolling Thunder 2 (Japan)", 0 )
 GAME( 1990, sgunner,   0,        sgunner,  sgunner,  sgunner2, ROT0,   "Namco", "Steel Gunner", 0 )
-GAME( 1990, sgunnerj,  sgunner,  sgunner,  sgunner,  sgunner2, ROT0,   "Namco", "Steel Gunner (Japan)", 0 )
+//GAME( 1990, sgunnerj,  sgunner,  sgunner,  sgunner,  sgunner2, ROT0,   "Namco", "Steel Gunner (Japan)", 0 )
 GAME( 1991, sgunner2,  0,        sgunner,  sgunner,  sgunner2, ROT0,   "Namco", "Steel Gunner 2 (US)", 0 )
-GAME( 1991, sgunner2j, sgunner2, sgunner,  sgunner,  sgunner2, ROT0,   "Namco", "Steel Gunner 2 (Japan)", 0 )
+//GAME( 1991, sgunner2j, sgunner2, sgunner,  sgunner,  sgunner2, ROT0,   "Namco", "Steel Gunner 2 (Japan)", 0 )
 GAME( 1991, cosmogng,  0,        default,  default,  cosmogng, ROT90,  "Namco", "Cosmo Gang the Video (US)", 0 )
-GAME( 1991, cosmogngj, cosmogng, default,  default,  cosmogng, ROT90,  "Namco", "Cosmo Gang the Video (Japan)", 0 )
-GAME( 1992, bubbletr,  0,        gollygho, bubbletr, bubbletr, ROT180, "Namco", "Bubble Trouble (Japan)", GAME_IMPERFECT_GRAPHICS )	/* missing external artwork */
-GAMEL(1992, finalap3,  0,        finallap, finalap3, finalap3, ROT0,   "Namco", "Final Lap 3 (World)", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
-GAMEL(1992, finalap3j, finalap3, finallap, finalap3, finalap3, ROT0,   "Namco", "Final Lap 3 (Japan)", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
+//GAME( 1991, cosmogngj, cosmogng, default,  default,  cosmogng, ROT90,  "Namco", "Cosmo Gang the Video (Japan)", 0 )
+//GAME( 1992, bubbletr,  0,        gollygho, bubbletr, bubbletr, ROT180, "Namco", "Bubble Trouble (Japan)", GAME_IMPERFECT_GRAPHICS )	/* missing external artwork */
+//GAMEL(1992, finalap3,  0,        finallap, finalap3, finalap3, ROT0,   "Namco", "Final Lap 3 (World)", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
+//GAMEL(1992, finalap3j, finalap3, finallap, finalap3, finalap3, ROT0,   "Namco", "Final Lap 3 (Japan)", GAME_IMPERFECT_GRAPHICS, layout_finallap  )
 GAME( 1992, luckywld,  0,        luckywld, luckywld, luckywld, ROT0,   "Namco", "Lucky & Wild", 0 )
-GAME( 1992, luckywldj, luckywld, luckywld, luckywld, luckywld, ROT0,   "Namco", "Lucky & Wild (Japan)", 0 )
-GAME( 1992, suzuka8h,  0,        luckywld, suzuka,   suzuka8h, ROT0,   "Namco", "Suzuka 8 Hours (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, suzuka8hj, suzuka8h, luckywld, suzuka,   suzuka8h, ROT0,   "Namco", "Suzuka 8 Hours (Japan)", GAME_IMPERFECT_GRAPHICS  )
-GAME( 1992, sws,       0,        default,  default,  sws,      ROT0,   "Namco", "Super World Stadium (Japan)", 0 )
-GAME( 1992, sws92,     0,        default,  default,  sws92,    ROT0,   "Namco", "Super World Stadium '92 (Japan)", 0 )
-GAME( 1992, sws92g,    sws92,    default,  default,  sws92g,   ROT0,   "Namco", "Super World Stadium '92 Gekitouban (Japan)", 0 )
-GAME( 1993, suzuk8h2,  0,        luckywld, suzuka,   suzuk8h2, ROT0,   "Namco", "Suzuka 8 Hours 2 (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, sws93,     0,        default,  default,  sws93,    ROT0,   "Namco", "Super World Stadium '93 (Japan)", 0 )
+//GAME( 1992, luckywldj, luckywld, luckywld, luckywld, luckywld, ROT0,   "Namco", "Lucky & Wild (Japan)", 0 )
+//GAME( 1992, suzuka8h,  0,        luckywld, suzuka,   suzuka8h, ROT0,   "Namco", "Suzuka 8 Hours (World)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, suzuka8hj, suzuka8h, luckywld, suzuka,   suzuka8h, ROT0,   "Namco", "Suzuka 8 Hours (Japan)", GAME_IMPERFECT_GRAPHICS  )
+//GAME( 1992, sws,       0,        default,  default,  sws,      ROT0,   "Namco", "Super World Stadium (Japan)", 0 )
+//GAME( 1992, sws92,     0,        default,  default,  sws92,    ROT0,   "Namco", "Super World Stadium '92 (Japan)", 0 )
+//GAME( 1992, sws92g,    sws92,    default,  default,  sws92g,   ROT0,   "Namco", "Super World Stadium '92 Gekitouban (Japan)", 0 )
+//GAME( 1993, suzuk8h2,  0,        luckywld, suzuka,   suzuk8h2, ROT0,   "Namco", "Suzuka 8 Hours 2 (World)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, sws93,     0,        default,  default,  sws93,    ROT0,   "Namco", "Super World Stadium '93 (Japan)", 0 )

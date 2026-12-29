@@ -37,6 +37,7 @@
 
 
 ************************************************************************/
+#if 0
 
 #define MAIN_CLOCK	XTAL_16MHz
 
@@ -423,7 +424,7 @@ ROM_START( supjolly )	/* CPU and clock should be changed for this game */
 	ROM_REGION( 0x80000, "oki", 0 ) /* M6295 samples, identical halves */
 	ROM_LOAD( "saws.u29", 0x00000, 0x20000, CRC(e8612586) SHA1(bf536597a4cf1af5e9f701f2ecd1718320c06edd) )
 ROM_END
-
+#endif
 
 
 /*************************
@@ -431,6 +432,6 @@ ROM_END
 *************************/
 
 /*    YEAR  NAME      PARENT  MACHINE   INPUT     INIT ROT    COMPANY        FULLNAME        FLAGS  */
-GAME( 200?, ejollyx5, 0,      itgambl3, itgambl3, 0,   ROT0, "Solar Games", "Euro Jolly X5", GAME_NOT_WORKING )
-GAME( 200?, grandprx, 0,      itgambl3, itgambl3, 0,   ROT0, "4fun",        "Grand Prix",    GAME_NOT_WORKING )
-GAME( 200?, supjolly, 0,      itgambl3, itgambl3, 0,   ROT0, "<unknown>",   "Super Jolly",   GAME_NOT_WORKING )
+//GAME( 200?, ejollyx5, 0,      itgambl3, itgambl3, 0,   ROT0, "Solar Games", "Euro Jolly X5", GAME_NOT_WORKING )
+//GAME( 200?, grandprx, 0,      itgambl3, itgambl3, 0,   ROT0, "4fun",        "Grand Prix",    GAME_NOT_WORKING )
+//GAME( 200?, supjolly, 0,      itgambl3, itgambl3, 0,   ROT0, "<unknown>",   "Super Jolly",   GAME_NOT_WORKING )

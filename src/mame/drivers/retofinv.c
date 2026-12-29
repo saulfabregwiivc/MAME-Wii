@@ -202,7 +202,7 @@ static INPUT_PORTS_START( retofinv )
 	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Free_Play ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x08, "3" )
@@ -280,18 +280,18 @@ static INPUT_PORTS_START( retofinv )
 	PORT_DIPSETTING(    0x00, "A only" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( retofin2 )
 	PORT_INCLUDE( retofinv )
 
 	PORT_MODIFY( "DSW1" )
-	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -381,15 +381,15 @@ static MACHINE_DRIVER_START( retofinv )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.80)
 MACHINE_DRIVER_END
 
-
 /* bootleg has no mcu */
+#if 0
 static MACHINE_DRIVER_START( retofinb )
 
 	MDRV_IMPORT_FROM(retofinv)
 	MDRV_DEVICE_REMOVE("68705")
 
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -433,6 +433,7 @@ ROM_START( retofinv )
 	ROM_LOAD( "82s191n",   0x0300, 0x0800, CRC(93c891e3) SHA1(643a0107717b6a434432dda73a0102e6e8adbca7) )	/* lookup table */
 ROM_END
 
+#if 0
 ROM_START( retofinv1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "roi.02",  0x0000, 0x2000, CRC(d98fd462) SHA1(fd35e13b7dee58639a01b040b8f84d42bb40b633) )
@@ -464,7 +465,8 @@ ROM_START( retofinv1 )
 	ROM_LOAD( "a37-08.3",  0x0200, 0x0100, CRC(50030af0) SHA1(e748ae0b8702b7d20fb65c254dceee23246b3d13) )	/* palette blue bits   */
 	ROM_LOAD( "82s191n",   0x0300, 0x0800, CRC(93c891e3) SHA1(643a0107717b6a434432dda73a0102e6e8adbca7) )	/* lookup table */
 ROM_END
-
+#endif
+#if 0
 ROM_START( retofinv2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ri-c.1e", 0x0000, 0x2000, CRC(e3c31260) SHA1(cc8774251c567da2e4a54091223927c95f497fe8) )
@@ -496,9 +498,9 @@ ROM_START( retofinv2 )
 	ROM_LOAD( "a37-08.3",  0x0200, 0x0100, CRC(50030af0) SHA1(e748ae0b8702b7d20fb65c254dceee23246b3d13) )	/* palette blue bits   */
 	ROM_LOAD( "82s191n",   0x0300, 0x0800, CRC(93c891e3) SHA1(643a0107717b6a434432dda73a0102e6e8adbca7) )	/* lookup table */
 ROM_END
-
+#endif
 
 
 GAME( 1985, retofinv, 0,        retofinv, retofinv, 0, ROT90, "Taito Corporation", "Return of the Invaders", 0 )
-GAME( 1985, retofinv1,retofinv, retofinb, retofinv, 0, ROT90, "bootleg", "Return of the Invaders (bootleg set 1)", 0 )
-GAME( 1985, retofinv2,retofinv, retofinb, retofin2, 0, ROT90, "bootleg", "Return of the Invaders (bootleg set 2)", 0 )
+//GAME( 1985, retofinv1,retofinv, retofinb, retofinv, 0, ROT90, "bootleg", "Return of the Invaders (bootleg set 1)", 0 )
+//GAME( 1985, retofinv2,retofinv, retofinb, retofin2, 0, ROT90, "bootleg", "Return of the Invaders (bootleg set 2)", 0 )

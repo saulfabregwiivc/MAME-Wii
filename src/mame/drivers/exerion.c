@@ -151,7 +151,7 @@ static INPUT_PORTS_START( exerion )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START2 )
 
 	PORT_START("DSW0")      /* dip switches (0xa800) */
-	PORT_DIPNAME( 0x07, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x07, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
@@ -344,7 +344,7 @@ ROM_START( exerion )
 	ROM_LOAD( "exerion.k4",   0x0320, 0x0100, CRC(ffc2ba43) SHA1(03be1c41d6ac3fc11439caef04ef5ffa60d6aec4) ) /* bg char mixer */
 ROM_END
 
-
+#if 0
 ROM_START( exeriont )
 	ROM_REGION( 0x6000, "maincpu", 0 )
 	ROM_LOAD( "prom5.4p",     0x0000, 0x4000, CRC(58b4dc1b) SHA1(3e34d1eda0b0537dac1062e96259d4cc7c64049c) )
@@ -373,8 +373,8 @@ ROM_START( exeriont )
 	ROM_LOAD( "exerion.i3",   0x0220, 0x0100, CRC(fe72ab79) SHA1(048a72e6db4768df687df927acaa70ef906b3dc0) ) /* bg char lookup table */
 	ROM_LOAD( "exerion.k4",   0x0320, 0x0100, CRC(ffc2ba43) SHA1(03be1c41d6ac3fc11439caef04ef5ffa60d6aec4) ) /* bg char mixer */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( exerionb )
 	ROM_REGION( 0x6000, "maincpu", 0 )
 	ROM_LOAD( "eb5.bin",      0x0000, 0x4000, CRC(da175855) SHA1(11ea46fd1d504e16e5ffc604d74c1ce210d6be1c) )
@@ -403,7 +403,7 @@ ROM_START( exerionb )
 	ROM_LOAD( "exerion.i3",   0x0220, 0x0100, CRC(fe72ab79) SHA1(048a72e6db4768df687df927acaa70ef906b3dc0) ) /* bg char lookup table */
 	ROM_LOAD( "exerion.k4",   0x0320, 0x0100, CRC(ffc2ba43) SHA1(03be1c41d6ac3fc11439caef04ef5ffa60d6aec4) ) /* bg char mixer */
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -459,7 +459,7 @@ static DRIVER_INIT( exerion )
 	free(temp);
 }
 
-
+#if 0
 static DRIVER_INIT( exerionb )
 {
 	UINT8 *ram = memory_region(machine, "maincpu");
@@ -472,7 +472,7 @@ static DRIVER_INIT( exerionb )
 	/* also convert the gfx as in Exerion */
 	DRIVER_INIT_CALL(exerion);
 }
-
+#endif
 
 
 /*************************************
@@ -482,5 +482,5 @@ static DRIVER_INIT( exerionb )
  *************************************/
 
 GAME( 1983, exerion,  0,       exerion, exerion, exerion,  ROT90, "Jaleco", "Exerion", 0 )
-GAME( 1983, exeriont, exerion, exerion, exerion, exerion,  ROT90, "Jaleco (Taito America license)", "Exerion (Taito)", 0 )
-GAME( 1983, exerionb, exerion, exerion, exerion, exerionb, ROT90, "bootleg", "Exerion (bootleg)", 0 )
+//GAME( 1983, exeriont, exerion, exerion, exerion, exerion,  ROT90, "Jaleco (Taito America license)", "Exerion (Taito)", 0 )
+//GAME( 1983, exerionb, exerion, exerion, exerion, exerionb, ROT90, "bootleg", "Exerion (bootleg)", 0 )

@@ -43,6 +43,7 @@ ROM 11 = Main CPU code?
 ClawGrip, Jul 2006
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m6502/m6502.h"
@@ -188,7 +189,7 @@ static INPUT_PORTS_START( pokechmp )
  	PORT_DIPNAME( 0x20, 0x20, "Time" )
 	PORT_DIPSETTING(	0x00, "100" )
 	PORT_DIPSETTING(	0x20, "120" )
-	PORT_DIPNAME( 0x40, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x40, 0x40, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x40, "4" )
 	PORT_DIPNAME( 0x80, 0x80, DEF_STR( Unknown ) )
@@ -300,5 +301,7 @@ ROM_START( pokechmp )
 	ROM_REGION( 0x80000, "oki", 0 )
 	ROM_LOAD( "pokechamp_10_27c040.bin",	   0x00000, 0x80000, CRC(b54806ed) SHA1(c6e1485c263ebd9102ff1e8c09b4c4ca5f63c3da) )
 ROM_END
+#endif
 
-GAME( 1995, pokechmp, 0, pokechmp, pokechmp, pokechmp, ROT0, "DGRM", "Poke Champ", GAME_WRONG_COLORS | GAME_IMPERFECT_SOUND )
+
+//GAME( 1995, pokechmp, 0, pokechmp, pokechmp, pokechmp, ROT0, "DGRM", "Poke Champ", GAME_WRONG_COLORS | GAME_IMPERFECT_SOUND )

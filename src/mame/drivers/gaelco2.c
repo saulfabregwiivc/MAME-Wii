@@ -385,8 +385,7 @@ ROM_START( bang )
 	ROM_FILL(                0x0900000, 0x0100000, 0x0 )			/* Empty */
 ROM_END
 
-
-
+#if 0
 ROM_START( bangj )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "bang-a.ic53",	0x000000, 0x080000, CRC(5ee514e9) SHA1(b78b507d18de41be58049f5c597acd107ec1273f) )
@@ -413,7 +412,7 @@ ROM_START( bangj )
 	ROM_LOAD( "bang-a.ic14", 0x0880000, 0x0080000, CRC(f8e1cf84) SHA1(559c08584094e605635c5ef3a25534ea0bcfa199) )	/* GFX only */
 	ROM_FILL(                0x0900000, 0x0100000, 0x0 )			/* Empty */
 ROM_END
-
+#endif
 
 /*============================================================================
                             ALLIGATOR HUNT
@@ -486,7 +485,7 @@ static INPUT_PORTS_START( alighunt )
 	PORT_DIPSETTING(      0x0300, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0100, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(      0x0800, "1" )
 	PORT_DIPSETTING(      0x0c00, "2" )
 	PORT_DIPSETTING(      0x0400, "3" )
@@ -627,11 +626,13 @@ ROM_END
   ============================================================================*/
 
 /* the game expects this value each frame to know that the DS5002FP is alive */
+#if 0
 static READ16_HANDLER ( dallas_kludge_r )
 {
 	return 0x0200;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( touchgo_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM																					/* ROM */
 	AM_RANGE(0x202890, 0x2028ff) AM_DEVREADWRITE("gaelco", gaelcosnd_r, gaelcosnd_w) AM_BASE(&gaelco_sndregs)			/* Sound Registers */
@@ -646,8 +647,8 @@ static ADDRESS_MAP_START( touchgo_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfefffa, 0xfefffb) AM_READWRITE(dallas_kludge_r, SMH_RAM)													/* DS5002FP related patch */
 	AM_RANGE(0xfe0000, 0xfeffff) AM_RAM																					/* Work RAM */
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( touchgo )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -754,13 +755,15 @@ static INPUT_PORTS_START( touchgo )
 	PORT_START("FAKE")	/* To switch between monitors at run time */
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SERVICE4 ) PORT_TOGGLE
 INPUT_PORTS_END
-
+#endif
+#if 0
 static const gaelcosnd_interface touchgo_snd_interface =
 {
 	"gfx1",		 							/* memory region */
 	{ 0*0x0400000, 1*0x0400000, 0, 0 }		/* start of each ROM bank */
 };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( touchgo )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", M68000, 32000000/2)			/* 16 MHz */
@@ -800,7 +803,7 @@ static MACHINE_DRIVER_START( touchgo )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 /*
 PCB Layout:
 
@@ -842,8 +845,7 @@ REF: 950510-1
 | CONN4    CONN2    CONN3                                                    |
 -----------------------------------------------------------------------------|
 */
-
-
+#if 0
 ROM_START( touchgo ) /* REF: 950906 */
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "tg_56", 0x000000, 0x080000, CRC(8ab065f3) SHA1(7664abd7e5f66ffca4a2865bba56ac36bd04f4e9) )
@@ -859,7 +861,8 @@ ROM_START( touchgo ) /* REF: 950906 */
 	ROM_FILL(          0x0600000, 0x0200000, 0x0 )			/* Empty */
 	ROM_LOAD( "ic67",  0x0800000, 0x0400000, CRC(c0a2ce5b) SHA1(94b024373c7c546c0f4fe9737639f02e9c7ebbdb) )	/* GFX only */
 ROM_END
-
+#endif
+#if 0
 ROM_START( touchgon ) /* REF 950906, no plug-in daughterboard, Non North America Notice */
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "tg56.bin", 0x000000, 0x080000, CRC(fd3b4642) SHA1(3cab42aecad5ee641711763c6047b56784c2bcf3) )
@@ -875,7 +878,8 @@ ROM_START( touchgon ) /* REF 950906, no plug-in daughterboard, Non North America
 	ROM_FILL(          0x0600000, 0x0200000, 0x0 )			/* Empty */
 	ROM_LOAD( "ic67",  0x0800000, 0x0400000, CRC(c0a2ce5b) SHA1(94b024373c7c546c0f4fe9737639f02e9c7ebbdb) )	/* GFX only */
 ROM_END
-
+#endif
+#if 0
 ROM_START( touchgoe ) /* REF: 950510-1 */
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "tg56", 0x000000, 0x080000, CRC(6d0f5c65) SHA1(00db7a7da3ec1676169aa78fe4f08a7746c3accf) )
@@ -891,12 +895,12 @@ ROM_START( touchgoe ) /* REF: 950510-1 */
 	ROM_FILL(          0x0600000, 0x0200000, 0x0 )			/* Empty */
 	ROM_LOAD( "ic67",  0x0800000, 0x0400000, CRC(c0a2ce5b) SHA1(94b024373c7c546c0f4fe9737639f02e9c7ebbdb) )	/* GFX only */
 ROM_END
-
+#endif
 
 /*============================================================================
                             SNOW BOARD
   ============================================================================*/
-
+#if 0
 static ADDRESS_MAP_START( snowboar_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM																						/* ROM */
 	AM_RANGE(0x202890, 0x2028ff) AM_DEVREADWRITE("gaelco", gaelcosnd_r, gaelcosnd_w) AM_BASE(&gaelco_sndregs)				/* Sound Registers */
@@ -914,8 +918,8 @@ static ADDRESS_MAP_START( snowboar_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x310000, 0x31ffff) AM_READWRITE(snowboar_protection_r,snowboar_protection_w) AM_BASE(&snowboar_protection)	/* Protection */
 	AM_RANGE(0xfe0000, 0xfeffff) AM_RAM																						/* Work RAM */
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( snowboar )
 	PORT_START("P1")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -947,13 +951,15 @@ static INPUT_PORTS_START( snowboar )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(eeprom_bit_r, NULL)	/* bit 6 is EEPROM data (DOUT) */
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_SPECIAL )	/* bit 7 is EEPROM ready */
 INPUT_PORTS_END
-
+#endif
+#if 0
 static const gaelcosnd_interface snowboar_snd_interface =
 {
 	"gfx1",		 							/* memory region */
 	{ 0*0x0400000, 1*0x0400000, 0, 0 }		/* start of each ROM bank */
 };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( snowboar )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", M68000, 30000000/2)			/* 15 MHz */
@@ -987,7 +993,7 @@ static MACHINE_DRIVER_START( snowboar )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /*
 PCB Layout:
@@ -1023,7 +1029,7 @@ REF: 960419/1
 |                                           |------------|                   |
 -----------------------------------------------------------------------------|
 */
-
+#if 0
 ROM_START( snowboar )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE(	"sb53",	0x000000, 0x080000, CRC(e4eaefd4) SHA1(c7de2ae3a4a919fbe16d4997e3f9e2303b8c96b1) )
@@ -1039,7 +1045,8 @@ ROM_START( snowboar )
 	ROM_LOAD( "sb45",		0x0400000, 0x0400000, CRC(373983d9) SHA1(05e35a8b27cab469885f0ec2a5df200a366b50a1) )	/* Sound only */
 	ROM_LOAD( "sb46",		0x0800000, 0x0400000, CRC(22e7c648) SHA1(baddb9bc13accd83bea61533d7286cf61cd89279) )	/* GFX only */
 ROM_END
-
+#endif
+#if 0
 ROM_START( snowboara )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE(	"sb.53",	0x000000, 0x080000, CRC(4742749e) SHA1(933e39893ab74895ae4a99a932f8245a03ea0b5d) )
@@ -1076,13 +1083,12 @@ ROM_START( snowboara )
 	ROM_LOAD( "sb.e3",		0x1180000, 0x0080000, CRC(4baa678f) SHA1(a7fbbd687e2d8d7e96207c8ace0799a3cc9c3272) )	/* GFX only */
 	ROM_FILL(				0x1200000, 0x0200000, 0x0 )			/* Empty */
 ROM_END
-
-
+#endif
 
 /*============================================================================
                             WORLD RALLY 2
   ============================================================================*/
-
+#if 0
 static ADDRESS_MAP_START( wrally2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM																			/* ROM */
 	AM_RANGE(0x202890, 0x2028ff) AM_DEVREADWRITE("gaelco", gaelcosnd_r, gaelcosnd_w) AM_BASE(&gaelco_sndregs)	/* Sound Registers */
@@ -1099,8 +1105,8 @@ static ADDRESS_MAP_START( wrally2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x400030, 0x400031) AM_WRITE(wrally2_adc_cs)														/* ADCs chip select line */
 	AM_RANGE(0xfe0000, 0xfeffff) AM_RAM																			/* Work RAM */
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( wrally2 )
 	PORT_START("IN0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -1189,13 +1195,15 @@ static INPUT_PORTS_START( wrally2 )
 	PORT_START("ANALOG1")	/* steering wheel player 2 */
 	PORT_BIT( 0xff, 0x8A, IPT_PADDLE_V ) PORT_MINMAX(0x00,0xff) PORT_SENSITIVITY(25) PORT_KEYDELTA(25) PORT_REVERSE PORT_NAME("P2 Wheel")
 INPUT_PORTS_END
-
+#endif
+#if 0
 static const gaelcosnd_interface wrally2_snd_interface =
 {
 	"gfx1", 							/* memory region */
 	{ 0*0x0200000, 1*0x0200000, 0, 0 }	/* start of each ROM bank */
 };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( wrally2 )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", M68000, 26000000/2)			/* 13 MHz */
@@ -1238,7 +1246,7 @@ static MACHINE_DRIVER_START( wrally2 )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 /*
 PCB Layout:
 
@@ -1339,7 +1347,7 @@ TI F20L8 is a Texas Ins. DIP24 (may be a PAL). Is marked as F 406 XF 21869 F20L8
 TLC569 (IC2 and IC7) is a 8-bit serial ADC
 
 */
-
+#if 0
 ROM_START( wrally2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "wr2.64",	0x000000, 0x080000, CRC(4cdf4e1e) SHA1(a3b3ff4a70336b61c7bba5d518527bf4bd901867) )
@@ -1364,7 +1372,7 @@ ROM_START( wrally2 )
 	ROM_LOAD( "wr2.14d",	0x0880000, 0x0080000, CRC(6eb781d5) SHA1(d5c13db88e6de606b34805391cef9f3fbf09fac4) ) 	/* GFX only */
 	ROM_FILL(				0x0900000, 0x0100000, 0x0 )			/* Empty */
 ROM_END
-
+#endif
 /*
 CPU 1x MC68HC000FN12 (main)(u18)
 1x CG-1V-149 (u42)(sound/gfx? maybe the same as Gaelco)
@@ -1398,7 +1406,7 @@ there are also some gfxs that says "Gran Tesoro" all over the place.
 I don't know what's the correct title for this one...
 
 */
-
+#if 0
 ROM_START( grtesoro )
 	/*at least 1.u40 is bad, on every 0x40 bytes the first four are always 0xff.*/
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
@@ -1415,16 +1423,18 @@ ROM_START( grtesoro )
 	ROM_REGION( 0x0600, "plds", 0 )
 	ROM_LOAD( "palce16v8h.u29",  0x0000, 0x0117, BAD_DUMP CRC(4a0a6f39) SHA1(57351e471649391c9abf110828fe2f128fe84eee) )
 ROM_END
+#endif
+
 
 GAME( 1994, aligator,   0,        alighunt, alighunt, alighunt, ROT0, "Gaelco", "Alligator Hunt", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1994, aligatorun, aligator, alighunt, alighunt, alighunt, ROT0, "Gaelco", "Alligator Hunt (unprotected)", 0 )
-GAME( 1995, touchgo,  0,        touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (World)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1995, touchgon, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (Non North America)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1995, touchgoe, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (earlier revision)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1995, wrally2,  0,        wrally2,  wrally2,  0,        ROT0, "Gaelco", "World Rally 2: Twin Racing", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1995, touchgo,  0,        touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (World)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1995, touchgon, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (Non North America)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1995, touchgoe, touchgo,  touchgo,  touchgo,  touchgo,  ROT0, "Gaelco", "Touch & Go (earlier revision)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1995, wrally2,  0,        wrally2,  wrally2,  0,        ROT0, "Gaelco", "World Rally 2: Twin Racing", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1996, maniacsq, 0,        maniacsq, maniacsq, 0,        ROT0, "Gaelco", "Maniac Square (unprotected)", 0 )
-GAME( 1996, snowboar, 0,        snowboar, snowboar, snowboar, ROT0, "Gaelco", "Snow Board Championship (set 1)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1996, snowboara,snowboar, snowboar, snowboar, 0,        ROT0, "Gaelco", "Snow Board Championship (Version 2.1)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1996, snowboar, 0,        snowboar, snowboar, snowboar, ROT0, "Gaelco", "Snow Board Championship (set 1)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1996, snowboara,snowboar, snowboar, snowboar, 0,        ROT0, "Gaelco", "Snow Board Championship (Version 2.1)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1998, bang,     0,        bang,     bang,     bang,     ROT0, "Gaelco", "Bang!", 0 )
-GAME( 1998, bangj,    bang,     bang,     bang,     bang,     ROT0, "Gaelco", "Gun Gabacho (Japan)", 0 )
-GAME( 1999, grtesoro, 0,        maniacsq, maniacsq, 0,        ROT0, "Nova Desitec", "Gran Tesoro? / Play 2000 (v5.01) (Italy)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1998, bangj,    bang,     bang,     bang,     bang,     ROT0, "Gaelco", "Gun Gabacho (Japan)", 0 )
+//GAME( 1999, grtesoro, 0,        maniacsq, maniacsq, 0,        ROT0, "Nova Desitec", "Gran Tesoro? / Play 2000 (v5.01) (Italy)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )

@@ -936,18 +936,21 @@ static void push_object(running_machine *machine, UINT32 tex_adr, UINT32 poly_ad
 	}
 }
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static UINT16 *push_direct(UINT16 *list)
 {
 	UINT32 flags;
-	UINT32 tex_adr, lum, v1, v2;
+	UINT32 tex_adr, lum;
+	UINT32 skip;
 	struct point *old_p0, *old_p1, *p0, *p1;
 	int link, type;
 	float z;
 	struct quad cquad;
 
 	tex_adr = readi(list);
-	v1      = readi(list+2);
-	v2      = readi(list+10);
+	skip	= readi(list+2);
+	skip	= readi(list+10);
 
 	old_p0 = pointpt++;
 	old_p1 = pointpt++;
@@ -995,7 +998,7 @@ static UINT16 *push_direct(UINT16 *list)
 		p1 = pointpt++;
 
 		lum   = readi(list+2);
-		v1    = readi(list+4);
+		skip  = readi(list+4);
 
 		if(type == 2) {
 			p0->x = readf(list+6);
@@ -1092,6 +1095,7 @@ static UINT16 *push_direct(UINT16 *list)
 	}
 	return list+2;
 }
+#pragma GCC diagnostic pop
 
 static UINT16 *skip_direct(UINT16 *list)
 {

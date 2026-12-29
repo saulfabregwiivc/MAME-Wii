@@ -198,6 +198,7 @@ static WRITE16_HANDLER( terraf_io_w )
 
 }
 
+#if 0
 static WRITE16_HANDLER( kodure_io_w )
 {
 	COMBINE_DATA(&armedf_vreg);
@@ -215,6 +216,7 @@ static WRITE16_HANDLER( kodure_io_w )
 		}
 	}
 }
+#endif
 
 static WRITE16_HANDLER( sound_command_w )
 {
@@ -258,6 +260,7 @@ static ADDRESS_MAP_START( terraf_map, ADDRESS_SPACE_PROGRAM, 16 )
 ADDRESS_MAP_END
 
 /* the same for now */
+#if 0
 static ADDRESS_MAP_START( terrafb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x04ffff) AM_ROM
 	AM_RANGE(0x060000, 0x0603ff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)
@@ -282,7 +285,8 @@ static ADDRESS_MAP_START( terrafb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x07c00e, 0x07c00f) AM_WRITE(armedf_mcu_cmd)				/* MCU Command ? */
 	AM_RANGE(0x0c0000, 0x0c0001) AM_WRITE(terraf_fg_scroll_msb_arm_w)	/* written between two consecutive writes to 7c008 */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( kodure_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x05ffff) AM_ROM
 	AM_RANGE(0x060000, 0x060fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)
@@ -304,6 +308,7 @@ static ADDRESS_MAP_START( kodure_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0c0000, 0x0c0001) AM_WRITENOP /* watchdog? */
 	AM_RANGE(0xffd000, 0xffd001) AM_WRITENOP /* ? */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( cclimbr2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x05ffff) AM_ROM
@@ -351,6 +356,7 @@ static ADDRESS_MAP_START( legion_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x07c00c, 0x07c00d) AM_WRITENOP		/* Watchdog ? cycle 0000 -> 0100 -> 0200 back to 0000 */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( legiono_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x040000, 0x04003f) AM_WRITEONLY AM_BASE(&legion_cmd)
@@ -375,6 +381,7 @@ static ADDRESS_MAP_START( legiono_map, ADDRESS_SPACE_PROGRAM, 16 )
 	//AM_RANGE(0x07c00e, 0x07c00f) AM_WRITE(armedf_mcu_cmd) /* MCU Command ? */
 	//AM_RANGE(0x07c00c, 0x07c00d) AM_WRITENOP      /* Watchdog ? cycle 0000 -> 0100 -> 0200 back to 0000 */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( armedf_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x05ffff) AM_ROM
@@ -409,15 +416,16 @@ static ADDRESS_MAP_START( cclimbr2_soundmap, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xffff) AM_RAM
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( terrafb_extraz80_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( terrafb_extraz80_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 ADDRESS_MAP_END
-
+#endif
 
 static READ8_HANDLER( soundlatch_clear_r )
 {
@@ -466,7 +474,7 @@ static INPUT_PORTS_START( armedf )
 	PORT_BIT( 0xf800, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )				PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )				PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -593,6 +601,7 @@ static INPUT_PORTS_START( terraf )
 	PORT_DIPSETTING(    0x00, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( kodure )
 	PORT_INCLUDE( terraf )
 
@@ -624,6 +633,7 @@ static INPUT_PORTS_START( kodure )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x40, DEF_STR( Yes ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( cclimbr2 )
 	PORT_INCLUDE( armedf )
@@ -768,6 +778,7 @@ static MACHINE_DRIVER_START( terraf )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( terrafb )
 
 	/* basic machine hardware */
@@ -814,7 +825,8 @@ static MACHINE_DRIVER_START( terrafb )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( kodure )
 
 	/* basic machine hardware */
@@ -855,6 +867,7 @@ static MACHINE_DRIVER_START( kodure )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.40)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( armedf )
 
@@ -979,6 +992,7 @@ static MACHINE_DRIVER_START( legion )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.40)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( legiono )
 
 	/* basic machine hardware */
@@ -1019,7 +1033,7 @@ static MACHINE_DRIVER_START( legiono )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.40)
 MACHINE_DRIVER_END
-
+#endif
 
 ROM_START( legion )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 64K*8 for 68000 code */
@@ -1052,6 +1066,7 @@ ROM_START( legion )
 	ROM_LOAD( "legion.1i",        0x0000, 0x8000, CRC(79f4a827) SHA1(25e4c1b5b8466627244b7226310e67e4261333b6) ) // lg10
 ROM_END
 
+#if 0
 ROM_START( legiono )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 64K*8 for 68000 code */
 	ROM_LOAD16_BYTE( "legion.1a", 0x000001, 0x010000, CRC(8c0cda1d) SHA1(14b93d4fb4381ebc6a4ccdb480089bf69c6f474b) )
@@ -1081,6 +1096,7 @@ ROM_START( legiono )
 	ROM_REGION( 0x8000, "user1", 0 )	/* ? */
 	ROM_LOAD( "legion.1i",        0x0000, 0x8000, CRC(79f4a827) SHA1(25e4c1b5b8466627244b7226310e67e4261333b6) )
 ROM_END
+#endif
 
 ROM_START( terraf )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64K*8 for 68000 code */
@@ -1144,8 +1160,7 @@ This romset comes from a bootleg/hacked pcb.Game differences from original are:
 Company logo and copyright string removed.
 
 */
-
-
+#if 0
 ROM_START( terrafb )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64K*8 for 68000 code */
 	ROM_LOAD16_BYTE( "tfb-8.bin", 0x00000, 0x10000, CRC(b11a6fa7) SHA1(7bb2b98be02d8913796a6d4fa20eed16226ce6b9) )
@@ -1180,8 +1195,8 @@ ROM_START( terrafb )
 	ROM_REGION( 0x0100, "proms", 0 )	/* Unknown use */
 	ROM_LOAD( "n82s129an.11j", 0x0000, 0x0100, CRC(81244757) SHA1(6324f63e571f0f7a0bb9eb97f9994809db79493f) ) /* N82S129AN or compatible labled "TF" */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( terrafu )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64K*8 for 68000 code */
 	ROM_LOAD16_BYTE( "tf-8.6e", 0x00000, 0x10000, CRC(fea6dd64) SHA1(682eae338ce14808f134897f594fae1c69e75a1a) )
@@ -1215,7 +1230,8 @@ ROM_START( terrafu )
 	ROM_REGION( 0x0100, "proms", 0 )	/* Unknown use */
 	ROM_LOAD( "n82s129an.11j", 0x0000, 0x0100, CRC(81244757) SHA1(6324f63e571f0f7a0bb9eb97f9994809db79493f) ) /* N82S129AN or compatible labled "TF" */
 ROM_END
-
+#endif
+#if 0
 ROM_START( terrafa )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 64K*8 for 68000 code */
 	ROM_LOAD16_BYTE( "8.6e", 0x00000, 0x10000, CRC(fd58fa06) SHA1(f1f5fbd153be5fd5669aada66134baedfeac5d32) )
@@ -1249,7 +1265,8 @@ ROM_START( terrafa )
 	ROM_REGION( 0x0100, "proms", 0 )	/* Unknown use */
 	ROM_LOAD( "n82s129an.11j", 0x0000, 0x0100, CRC(81244757) SHA1(6324f63e571f0f7a0bb9eb97f9994809db79493f) ) /* N82S129AN or compatible labled "TF" */
 ROM_END
-
+#endif
+#if 0
 ROM_START( kodure )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 64K*8 for 68000 code */
 	ROM_LOAD16_BYTE( "kodure8.6e", 0x00000, 0x10000, CRC(6bbfb1e6) SHA1(ffc8f835e28ff5f5b11f826b74ac2712c3018178) )
@@ -1282,6 +1299,7 @@ ROM_START( kodure )
 	ROM_REGION( 0x0100, "proms", 0 )	/* Unknown use */
 	ROM_LOAD( "n82s129an.11j", 0x0000, 0x0100, CRC(81244757) SHA1(6324f63e571f0f7a0bb9eb97f9994809db79493f) ) /* N82S129AN or compatible labled "TF" */
 ROM_END
+#endif
 
 ROM_START( cclimbr2 )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 64K*8 for 68000 code */
@@ -1317,6 +1335,7 @@ ROM_START( cclimbr2 )
 	ROM_LOAD( "9.bin",  0x0000, 0x4000, CRC(740d260f) SHA1(5b4487930c7a1fb0a796aec2243bec631b1b5104) )
 ROM_END
 
+#if 0
 ROM_START( cclimbr2a )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 64K*8 for 68000 code */
 	ROM_LOAD16_BYTE( "4a.bin", 0x00000, 0x10000, CRC(e1d3192c) SHA1(6e0e6d731af401147f3c2566ddef3e169223eccd) )
@@ -1350,6 +1369,7 @@ ROM_START( cclimbr2a )
 	ROM_REGION( 0x4000, "gfx5", 0 )	/* data for mcu/blitter */
 	ROM_LOAD( "9.bin",  0x0000, 0x4000, CRC(740d260f) SHA1(5b4487930c7a1fb0a796aec2243bec631b1b5104) )
 ROM_END
+#endif
 
 ROM_START( armedf )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 68000 code */
@@ -1385,21 +1405,24 @@ static DRIVER_INIT( terraf )
 	armedf_setgfxtype(0);
 }
 
+#if 0
 static DRIVER_INIT( terrafu )
 {
 	armedf_setgfxtype(5);
 }
+#endif
 
 static DRIVER_INIT( armedf )
 {
 	armedf_setgfxtype(1);
 }
 
-
+#if 0
 static DRIVER_INIT( kodure )
 {
 	armedf_setgfxtype(2);
 }
+#endif
 
 static DRIVER_INIT( legion )
 {
@@ -1415,6 +1438,7 @@ static DRIVER_INIT( legion )
 	armedf_setgfxtype(3);
 }
 
+#if 0
 static DRIVER_INIT( legiono )
 {
 #if LEGION_HACK
@@ -1427,6 +1451,7 @@ static DRIVER_INIT( legiono )
 
 	armedf_setgfxtype(6);
 }
+#endif
 
 static DRIVER_INIT( cclimbr2 )
 {
@@ -1436,12 +1461,12 @@ static DRIVER_INIT( cclimbr2 )
 
 /*     YEAR, NAME,    PARENT,   MACHINE,  INPUT,    INIT,     MONITOR, COMPANY,         FULLNAME,                          FLAGS */
 GAME( 1987, legion,   0,        legion,   legion,   legion,   ROT270, "Nichibutsu",     "Chouji Meikyuu Legion (ver 2.03)",               GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
-GAME( 1987, legiono,  legion,   legiono,  legion,   legiono,  ROT270, "Nichibutsu",     "Chouji Meikyuu Legion (ver 1.05)",               GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
+//GAME( 1987, legiono,  legion,   legiono,  legion,   legiono,  ROT270, "Nichibutsu",     "Chouji Meikyuu Legion (ver 1.05)",               GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
 GAME( 1987, terraf,   0,        terraf,   terraf,   terraf,   ROT0,   "Nichibutsu",     "Terra Force (set 1)",             GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
-GAME( 1987, terrafb,  terraf,   terrafb,  terraf,   terrafu,  ROT0,   "bootleg",     "Terra Force (bootleg with additional Z80)",GAME_NOT_WORKING )
-GAME( 1987, terrafa,  terraf,   terraf,   terraf,   terrafu,  ROT0,   "Nichibutsu",     "Terra Force (set 2)",             GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
-GAME( 1987, terrafu,  terraf,   terraf,   terraf,   terrafu,  ROT0,   "Nichibutsu USA", "Terra Force (US)",                GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
-GAME( 1987, kodure,   0,        kodure,   kodure,   kodure,   ROT0,   "Nichibutsu",     "Kodure Ookami (Japan)",           GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
+//GAME( 1987, terrafb,  terraf,   terrafb,  terraf,   terrafu,  ROT0,   "bootleg",     "Terra Force (bootleg with additional Z80)",GAME_NOT_WORKING )
+//GAME( 1987, terrafa,  terraf,   terraf,   terraf,   terrafu,  ROT0,   "Nichibutsu",     "Terra Force (set 2)",             GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
+//GAME( 1987, terrafu,  terraf,   terraf,   terraf,   terrafu,  ROT0,   "Nichibutsu USA", "Terra Force (US)",                GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
+//GAME( 1987, kodure,   0,        kodure,   kodure,   kodure,   ROT0,   "Nichibutsu",     "Kodure Ookami (Japan)",           GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION )
 GAME( 1988, cclimbr2, 0,        cclimbr2, cclimbr2, cclimbr2, ROT0,   "Nichibutsu",     "Crazy Climber 2 (Japan)",         0													)
-GAME( 1988, cclimbr2a,cclimbr2, cclimbr2, cclimbr2, cclimbr2, ROT0,   "Nichibutsu",     "Crazy Climber 2 (Japan, Harder)", 0													)
+//GAME( 1988, cclimbr2a,cclimbr2, cclimbr2, cclimbr2, cclimbr2, ROT0,   "Nichibutsu",     "Crazy Climber 2 (Japan, Harder)", 0													)
 GAME( 1988, armedf,   0,        armedf,   armedf,   armedf,   ROT270, "Nichibutsu",     "Armed Formation",                 0													)

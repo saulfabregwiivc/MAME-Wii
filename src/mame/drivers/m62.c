@@ -158,17 +158,19 @@ static WRITE8_HANDLER( spelunkr_bankswitch_w )
 	memory_set_bank(space->machine, 1, data & 0x03);
 }
 
+#if 0
 static WRITE8_HANDLER( spelunk2_bankswitch_w )
 {
 	memory_set_bank(space->machine, 1, (data & 0xc0)>>6);
 	memory_set_bank(space->machine, 2, (data & 0x3c)>>2);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( youjyudn_bankswitch_w )
 {
 	memory_set_bank(space->machine, 1, data & 0x01);
 }
-
+#endif
 
 static ADDRESS_MAP_START( kungfum_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -279,6 +281,7 @@ static ADDRESS_MAP_START( ldrun4_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x83, 0x83) AM_WRITE(m62_hscroll_low_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( lotlot_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0xa000, 0xafff) AM_RAM_WRITE(m62_textram_w) AM_BASE(&m62_textram)
@@ -286,6 +289,7 @@ static ADDRESS_MAP_START( lotlot_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd000, 0xdfff) AM_RAM_WRITE(m62_tileram_w) AM_BASE(&m62_tileram)
 	AM_RANGE(0xe000, 0xefff) AM_RAM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( kidniki_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -326,6 +330,7 @@ static ADDRESS_MAP_START( spelunkr_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xefff) AM_RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( spelunk2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x8fff) AM_ROMBANK(1)
@@ -339,7 +344,8 @@ static ADDRESS_MAP_START( spelunk2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd003, 0xd003) AM_WRITE(spelunk2_bankswitch_w)
 	AM_RANGE(0xe000, 0xefff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( youjyudn_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)
@@ -348,7 +354,8 @@ static ADDRESS_MAP_START( youjyudn_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd000, 0xd7ff) AM_RAM_WRITE(m62_tileram_w) AM_BASE(&m62_tileram)
 	AM_RANGE(0xe000, 0xefff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( youjyudn_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READ_PORT("SYSTEM") AM_WRITE(irem_sound_cmd_w)
@@ -360,6 +367,7 @@ static ADDRESS_MAP_START( youjyudn_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x81, 0x81) AM_WRITE(m62_hscroll_low_w)
 	AM_RANGE(0x83, 0x83) AM_WRITE(youjyudn_bankswitch_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( horizon_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
@@ -464,7 +472,7 @@ static INPUT_PORTS_START( kungfum )
 	PORT_DIPNAME( 0x02, 0x02, "Energy Loss" ) PORT_DIPLOCATION("SW1:2")
 	PORT_DIPSETTING(    0x02, "Slow" )
 	PORT_DIPSETTING(    0x00, "Fast" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -520,7 +528,7 @@ static INPUT_PORTS_START( ldrun )
 	PORT_DIPSETTING(    0x02, DEF_STR( Medium ) )
 	PORT_DIPSETTING(    0x01, "Fast" )
 	PORT_DIPSETTING(    0x00, "Fastest" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -549,7 +557,7 @@ static INPUT_PORTS_START( ldrun2 )
 	PORT_DIPNAME( 0x02, 0x02, "Game Speed" ) PORT_DIPLOCATION("SW1:2")
 	PORT_DIPSETTING(    0x00, DEF_STR( Low ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( High ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -578,7 +586,7 @@ static INPUT_PORTS_START( ldrun3 )
 	PORT_DIPNAME( 0x02, 0x02, "Game Speed" ) PORT_DIPLOCATION("SW1:2")
 	PORT_DIPSETTING(    0x00, DEF_STR( Low ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( High ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -590,7 +598,7 @@ static INPUT_PORTS_START( ldrun4 )
 	PORT_INCLUDE( common )
 
 	PORT_MODIFY("DSW2")
-	PORT_DIPNAME( 0x02, 0x02, "2 Players Lives" ) PORT_DIPLOCATION("SW2:2")
+	PORT_DIPNAME( 0x02, 0x00, "2 Players Lives" ) PORT_DIPLOCATION("SW2:2")
 	PORT_DIPSETTING(    0x02, "5" )
 	PORT_DIPSETTING(    0x00, "6" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x08, 0x08, "SW2:4" )
@@ -612,7 +620,7 @@ static INPUT_PORTS_START( ldrun4 )
 	PORT_DIPNAME( 0x02, 0x02, "2 Players Game" ) PORT_DIPLOCATION("SW1:2")
 	PORT_DIPSETTING(    0x00, "1 Credit" )
 	PORT_DIPSETTING(    0x02, "2 Credits" )
-	PORT_DIPNAME( 0x0c, 0x0c, "1 Player Lives" ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, "1 Player Lives" ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -620,6 +628,7 @@ static INPUT_PORTS_START( ldrun4 )
 	IREM_Z80_COINAGE_TYPE_3_LOC(SW1)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( lotlot )
 	PORT_INCLUDE( common )
 
@@ -639,13 +648,14 @@ static INPUT_PORTS_START( lotlot )
 	PORT_DIPSETTING(    0x02, "Slow" )
 	PORT_DIPSETTING(    0x01, "Fast" )
 	PORT_DIPSETTING(    0x00, "Very Fast" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "1" )
 	PORT_DIPSETTING(    0x04, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 	IREM_Z80_COINAGE_TYPE_4_LOC(SW1)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( kidniki )
 	PORT_INCLUDE( common )
@@ -663,7 +673,7 @@ static INPUT_PORTS_START( kidniki )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -699,7 +709,7 @@ static INPUT_PORTS_START( spelunkr )
 	PORT_DIPSETTING(    0x02, DEF_STR( Medium ) )
 	PORT_DIPSETTING(    0x01, "Fast" )
 	PORT_DIPSETTING(    0x00, "Fastest" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -707,6 +717,7 @@ static INPUT_PORTS_START( spelunkr )
 	IREM_Z80_COINAGE_TYPE_4_LOC(SW1)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spelunk2 )
 	PORT_INCLUDE( common )
 
@@ -729,14 +740,15 @@ static INPUT_PORTS_START( spelunk2 )
 	PORT_DIPSETTING(    0x02, DEF_STR( Medium ) )
 	PORT_DIPSETTING(    0x01, "Fast" )
 	PORT_DIPSETTING(    0x00, "Fastest" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPSETTING(    0x00, "5" )
 	IREM_Z80_COINAGE_TYPE_4_LOC(SW1)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( youjyudn )
 	PORT_INCLUDE( common )
 
@@ -753,7 +765,7 @@ static INPUT_PORTS_START( youjyudn )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -762,6 +774,7 @@ static INPUT_PORTS_START( youjyudn )
 	PORT_DIPUNKNOWN_DIPLOC( 0x08, 0x08, "SW1:4" )
 	IREM_Z80_COINAGE_TYPE_4_LOC(SW1)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( horizon )
 	PORT_INCLUDE( common )
@@ -778,7 +791,7 @@ static INPUT_PORTS_START( horizon )
 	PORT_DIPUNKNOWN_DIPLOC( 0x20, 0x20, "SW2:6" )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -819,6 +832,7 @@ static const gfx_layout battroad_charlayout =
 	8*8	/* every char takes 8 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout lotlot_charlayout =
 {
 	12,10, /* character size */
@@ -829,6 +843,7 @@ static const gfx_layout lotlot_charlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8, 8*8, 9*8 },
 	32*8	/* every char takes 32 consecutive bytes */
 };
+#endif
 
 static const gfx_layout kidniki_charlayout =
 {
@@ -856,6 +871,7 @@ static const gfx_layout spelunk2_charlayout =
 	8*8	/* every char takes 8 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout youjyudn_tilelayout =
 {
 	8,16,
@@ -867,6 +883,7 @@ static const gfx_layout youjyudn_tilelayout =
 			8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	16*8
 };
+#endif
 
 static const gfx_layout spritelayout =
 {
@@ -897,11 +914,13 @@ static GFXDECODE_START( ldrun3 )
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,       256, 32 )	/* use colors 256-511 */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( lotlot )
 	GFXDECODE_ENTRY( "gfx1", 0, lotlot_charlayout,    0, 32 )	/* use colors   0-255 */
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,       256, 32 )	/* use colors 256-511 */
 	GFXDECODE_ENTRY( "gfx3", 0, lotlot_charlayout,  512, 32 )	/* use colors 512-767 */
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( kidniki )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout_4096,      0, 32 )	/* use colors   0-255 */
@@ -915,20 +934,20 @@ static GFXDECODE_START( spelunkr )
 	GFXDECODE_ENTRY( "gfx3", 0, spelunk2_charlayout,  0, 32 )	/* use colors   0-255 */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( spelunk2 )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout_4096,	     0, 64 )	/* use colors   0-511 */
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,       512, 32 )	/* use colors 512-767 */
 	GFXDECODE_ENTRY( "gfx3", 0, spelunk2_charlayout,  0, 64 )	/* use colors   0-511 */
 GFXDECODE_END
-
+#endif
+#if 0
 static GFXDECODE_START( youjyudn )
 	GFXDECODE_ENTRY( "gfx1", 0, youjyudn_tilelayout,  0, 32 )	/* use colors   0-255 */
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,       256, 32 )	/* use colors 256-511 */
 	GFXDECODE_ENTRY( "gfx3", 0, kidniki_charlayout, 128, 16 )	/* use colors 128-255 */
 GFXDECODE_END
-
-
-
+#endif
 
 static MACHINE_DRIVER_START( ldrun )
 
@@ -1037,7 +1056,7 @@ static MACHINE_DRIVER_START( ldrun4 )
 	MDRV_VIDEO_UPDATE(ldrun4)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( lotlot )
 
 	/* basic machine hardware */
@@ -1053,7 +1072,7 @@ static MACHINE_DRIVER_START( lotlot )
 	MDRV_VIDEO_START(lotlot)
 	MDRV_VIDEO_UPDATE(lotlot)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( kidniki )
 
@@ -1085,7 +1104,7 @@ static MACHINE_DRIVER_START( spelunkr )
 	MDRV_VIDEO_UPDATE(spelunkr)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( spelunk2 )
 
 	/* basic machine hardware */
@@ -1101,8 +1120,8 @@ static MACHINE_DRIVER_START( spelunk2 )
 	MDRV_VIDEO_START(spelunk2)
 	MDRV_VIDEO_UPDATE(spelunk2)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( youjyudn )
 
 	/* basic machine hardware */
@@ -1119,7 +1138,7 @@ static MACHINE_DRIVER_START( youjyudn )
 	MDRV_VIDEO_START(youjyudn)
 	MDRV_VIDEO_UPDATE(youjyudn)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( horizon )
 
@@ -1184,6 +1203,7 @@ ROM_START( kungfum )
 	ROM_LOAD( "b-6f-.bin",    0x0620, 0x0100, CRC(82c20d12) SHA1(268903f7d9be58a70d030b02bf31a2d6b5b6e249) )	/* video timing - same as battroad */
 ROM_END
 
+#if 0
 ROM_START( kungfumd )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "snx_a-4e-d", 0x0000, 0x4000, CRC(fc330a46) SHA1(50edbd6131310afa17d476e278a7098ab1cfae73) )
@@ -1217,7 +1237,8 @@ ROM_START( kungfumd )
 														/* sprites. Used at run time! */
 	ROM_LOAD( "b-6f-.bin", 0x0620, 0x0100, CRC(82c20d12) SHA1(268903f7d9be58a70d030b02bf31a2d6b5b6e249) )	/* video timing - same as battroad */
 ROM_END
-
+#endif
+#if 0
 ROM_START( spartanx )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a-4e-c-j.bin", 0x0000, 0x4000, CRC(32a0a9a6) SHA1(fbb601a4c98a131013ea49a6877f2cd8139434fa) )
@@ -1258,7 +1279,8 @@ ROM_START( spartanx )
 															/* sprites. Used at run time! */
 	ROM_LOAD( "b-6f-.bin",    0x0620, 0x0100, CRC(82c20d12) SHA1(268903f7d9be58a70d030b02bf31a2d6b5b6e249) )	/* video timing - same as battroad */
 ROM_END
-
+#endif
+#if 0
 ROM_START( kungfub )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "c5.5h",        0x0000, 0x4000, CRC(5d8e791d) SHA1(90cd911f715a50a90427abd89b38272a6df08d69) )
@@ -1316,7 +1338,8 @@ ROM_START( kungfub )
 	ROM_LOAD( "tbp24s10-main-8c.bin", 0x12a0, 0x0100, CRC(3bb32e5a) SHA1(b666e48cb7526b9a38e151cdcc56d298c640bc3f) )
 	ROM_LOAD( "tbp24s10-main-8d.bin", 0x13a0, 0x0100, CRC(599c319f) SHA1(1e52e30f3beb2718fc382e3b85af6b6911863a08) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kungfub2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "kf4",          0x0000, 0x4000, CRC(3f65313f) SHA1(bd584896f558440a0f7bf8e1ca49bf478fe77553) )
@@ -1357,6 +1380,7 @@ ROM_START( kungfub2 )
 															/* sprites. Used at run time! */
 	ROM_LOAD( "b-6f-.bin",    0x0620, 0x0100, CRC(82c20d12) SHA1(268903f7d9be58a70d030b02bf31a2d6b5b6e249) )	/* video timing - same as battroad */
 ROM_END
+#endif
 
 ROM_START( battroad )
 	ROM_REGION( 0x1e000, "maincpu", 0 )
@@ -1439,6 +1463,7 @@ ROM_START( ldrun )
 	ROM_LOAD( "lr-b-6f",      0x0620, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
 
+#if 0
 ROM_START( ldruna )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "roma4c",       0x0000, 0x2000, CRC(279421e1) SHA1(051e103b2ade4a332053ba05aa7f126dd9b97c2c) )
@@ -1471,6 +1496,7 @@ ROM_START( ldruna )
 	                                                        /* sprites. Used at run time! */
 	ROM_LOAD( "lr-b-6f",      0x0620, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
+#endif
 
 ROM_START( ldrun2 )
 	ROM_REGION( 0x14000, "maincpu", 0 )	/* 64k for code + 16k for banks */
@@ -1547,6 +1573,7 @@ ROM_START( ldrun3 )
 	ROM_LOAD( "lr3-b-6f",     0x0720, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
 
+#if 0
 ROM_START( ldrun3j )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "lr3-a-4e",     0x0000, 0x4000, CRC(5b334e8e) SHA1(018ee450f88feaf5da025e01d2d839b29d5f1559) )
@@ -1579,6 +1606,7 @@ ROM_START( ldrun3j )
 	ROM_LOAD( "lr3-n-4f",     0x0620, 0x0100, CRC(df674be9) SHA1(4d8c5378234bc24fac62dc227d8cd72f1ab7a35c) )	/* unknown */
 	ROM_LOAD( "lr3-b-6f",     0x0720, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
+#endif
 
 ROM_START( ldrun4 )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* 64k for code + 32k for banked ROM */
@@ -1616,6 +1644,7 @@ ROM_START( ldrun4 )
 	ROM_LOAD( "lr4-b-6f",     0x0720, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
 
+#if 0
 ROM_START( lotlot )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "lot-a-4e",     0x0000, 0x4000, CRC(2913d08f) SHA1(829115333825a9483322a910efee9ee470d85a0e) )
@@ -1655,6 +1684,7 @@ ROM_START( lotlot )
 	ROM_LOAD( "lot-k-7h",     0x0b20, 0x0200, CRC(04442bee) SHA1(37d10b605830b9355b00256af479c06cd4b97950) )	/* unknown */
 	ROM_LOAD( "lot-b-6f",     0x0d20, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
+#endif
 
 ROM_START( kidniki )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* main CPU */
@@ -1706,6 +1736,7 @@ ROM_START( kidniki )
 	ROM_LOAD( "dr33.6f",      0x0820, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
 
+#if 0
 ROM_START( kidnikiu )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "dr04.4e",      0x00000, 0x04000, CRC(80431858) SHA1(3a387f63ce0c7601264f91ae1f6fe604f2ef8ef1) )
@@ -1755,8 +1786,8 @@ ROM_START( kidnikiu )
 	ROM_LOAD( "dr28.8f",      0x0620, 0x0200, CRC(6cef0fbd) SHA1(0c5c63a203e7bd852a3574c18f212487caf529ca) )	/* unknown */
 	ROM_LOAD( "dr33.6f",      0x0820, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( yanchamr )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "ky_a-4e-.bin", 0x00000, 0x04000, CRC(c73ad2d6) SHA1(2e5d100e043f77c056b0d5bb80f310a6866fd2b1) )
@@ -1806,7 +1837,8 @@ ROM_START( yanchamr )
 	ROM_LOAD( "dr28.8f",      0x0620, 0x0200, CRC(6cef0fbd) SHA1(0c5c63a203e7bd852a3574c18f212487caf529ca) )	/* unknown */
 	ROM_LOAD( "dr33.6f",      0x0820, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
-
+#endif
+#if 0
 ROM_START( lithero )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "4.bin",        0x00000, 0x08000, CRC(80903766) SHA1(f16d603798f8a9ad62df8d89334758326257201a) )
@@ -1849,6 +1881,7 @@ ROM_START( lithero )
 	ROM_LOAD( "dr28.8f",      0x0620, 0x0200, CRC(6cef0fbd) SHA1(0c5c63a203e7bd852a3574c18f212487caf529ca) )	/* unknown */
 	ROM_LOAD( "dr33.6f",      0x0820, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
+#endif
 
 ROM_START( spelunkr )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main CPU */
@@ -1916,6 +1949,7 @@ ROM_START( spelunkr )
 	ROM_LOAD( "sprb.6f",      0x0820, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
 
+#if 0
 ROM_START( spelunkrj )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "spr_a4ec.bin", 0x00000, 0x4000, CRC(4e94a80c) SHA1(591ec5aa3fb508eedd120d9f7fb9454c3547148a) )
@@ -1981,7 +2015,8 @@ ROM_START( spelunkrj )
 	ROM_LOAD( "sprm.8h",      0x0620, 0x0200, CRC(875cc442) SHA1(1117b6ae516c361b4cc4d0b7146ca98472ce2b21) )	/* unknown */
 	ROM_LOAD( "sprb.6f",      0x0820, 0x0100, CRC(34d88d3c) SHA1(727f4c5cfff33538886fa0a29fd119aa085d7008) )	/* video timing - common to the other games */
 ROM_END
-
+#endif
+#if 0
 ROM_START( spelunk2 )
 	ROM_REGION( 0x24000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "sp2-a.4e",     0x00000, 0x4000, CRC(96c04bbb) SHA1(5d7ee2d21d30e3ccbb428c2f9771568dbf3cfdb4) )
@@ -2048,7 +2083,8 @@ ROM_START( spelunk2 )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "ampal16r4a-sp2-r-3h.bin", 0x0000, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
+#if 0
 ROM_START( youjyudn )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main CPU */
 	ROM_LOAD( "yju_a4eb.bin", 0x00000, 0x4000, CRC(0d356bdc) SHA1(20ddd68720d733791fb3cf791b26e100af12d609) )
@@ -2095,6 +2131,7 @@ ROM_START( youjyudn )
 	ROM_REGION( 0x200, "plds", 0 )
 	ROM_LOAD( "yju_b-pal16r4a-8m.pal", 0x0000, 0x0104, CRC(3ece8e61) SHA1(f7b04b80455068123e171a46e79d4b940bc4033d) )
 ROM_END
+#endif
 
 ROM_START( horizon )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2167,38 +2204,42 @@ static DRIVER_INIT( spelunkr )
 	memory_configure_bank(machine, 1, 0, 4, memory_region(machine, "maincpu") + 0x10000, 0x2000);
 }
 
+#if 0
 static DRIVER_INIT( spelunk2 )
 {
 	/* configure memory banks */
 	memory_configure_bank(machine, 1, 0,  4, memory_region(machine, "maincpu") + 0x20000, 0x1000);
 	memory_configure_bank(machine, 2, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x1000);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( youjyudn )
 {
 	/* configure memory banks */
 	memory_configure_bank(machine, 1, 0, 2, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
+#endif
+
 
 GAME( 1984, kungfum,  0,        kungfum,  kungfum,  0,        ROT0,   "Irem", "Kung-Fu Master", 0 )
-GAME( 1984, kungfumd, kungfum,  kungfum,  kungfum,  0,        ROT0,   "Irem (Data East license)", "Kung-Fu Master (Data East)", 0 )
-GAME( 1984, spartanx, kungfum,  kungfum,  kungfum,  0,        ROT0,   "Irem", "Spartan X (Japan)", 0 )
-GAME( 1984, kungfub,  kungfum,  kungfum,  kungfum,  0,        ROT0,   "bootleg", "Kung-Fu Master (bootleg set 1)", 0 )
-GAME( 1984, kungfub2, kungfum,  kungfum,  kungfum,  0,        ROT0,   "bootleg", "Kung-Fu Master (bootleg set 2)", 0 )
+//GAME( 1984, kungfumd, kungfum,  kungfum,  kungfum,  0,        ROT0,   "Irem (Data East license)", "Kung-Fu Master (Data East)", 0 )
+//GAME( 1984, spartanx, kungfum,  kungfum,  kungfum,  0,        ROT0,   "Irem", "Spartan X (Japan)", 0 )
+//GAME( 1984, kungfub,  kungfum,  kungfum,  kungfum,  0,        ROT0,   "bootleg", "Kung-Fu Master (bootleg set 1)", 0 )
+//GAME( 1984, kungfub2, kungfum,  kungfum,  kungfum,  0,        ROT0,   "bootleg", "Kung-Fu Master (bootleg set 2)", 0 )
 GAME( 1984, battroad, 0,        battroad, battroad, battroad, ROT90,  "Irem", "The Battle-Road", GAME_IMPERFECT_COLORS )
 GAME( 1984, ldrun,    0,        ldrun,    ldrun,    0,        ROT0,   "Irem (licensed from Broderbund)", "Lode Runner (set 1)", 0 )
-GAME( 1984, ldruna,   ldrun,    ldrun,    ldrun,    0,        ROT0,   "Irem (licensed from Broderbund)", "Lode Runner (set 2)", 0 )
+//GAME( 1984, ldruna,   ldrun,    ldrun,    ldrun,    0,        ROT0,   "Irem (licensed from Broderbund)", "Lode Runner (set 2)", 0 )
 GAME( 1984, ldrun2,   0,        ldrun2,   ldrun2,   ldrun2,   ROT0,   "Irem (licensed from Broderbund)", "Lode Runner II - The Bungeling Strikes Back" , 0)	/* Japanese version is called Bangeringu Teikoku No Gyakushuu */
 GAME( 1985, ldrun3,   0,        ldrun3,   ldrun3,   0,        ROT0,   "Irem (licensed from Broderbund)", "Lode Runner III - The Golden Labyrinth", 0 )
-GAME( 1985, ldrun3j,  ldrun3,   ldrun3,   ldrun3,   0,        ROT0,   "Irem (licensed from Broderbund)", "Lode Runner III - Majin No Fukkatsu", 0 )
+//GAME( 1985, ldrun3j,  ldrun3,   ldrun3,   ldrun3,   0,        ROT0,   "Irem (licensed from Broderbund)", "Lode Runner III - Majin No Fukkatsu", 0 )
 GAME( 1986, ldrun4,   0,        ldrun4,   ldrun4,   ldrun4,   ROT0,   "Irem (licensed from Broderbund)", "Lode Runner IV - Teikoku Karano Dasshutsu", 0 )
-GAME( 1985, lotlot,   0,        lotlot,   lotlot,   0,        ROT0,   "Irem (licensed from Tokuma Shoten)", "Lot Lot", 0 )
+//GAME( 1985, lotlot,   0,        lotlot,   lotlot,   0,        ROT0,   "Irem (licensed from Tokuma Shoten)", "Lot Lot", 0 )
 GAME( 1986, kidniki,  0,        kidniki,  kidniki,  kidniki,  ROT0,   "Irem", "Kid Niki - Radical Ninja (World)", GAME_IMPERFECT_SOUND )
-GAME( 1986, kidnikiu, kidniki,  kidniki,  kidniki,  kidniki,  ROT0,   "Irem (Data East USA license)", "Kid Niki - Radical Ninja (US)", GAME_IMPERFECT_SOUND )
-GAME( 1986, yanchamr, kidniki,  kidniki,  kidniki,  kidniki,  ROT0,   "Irem", "Kaiketsu Yanchamaru (Japan)", GAME_IMPERFECT_SOUND )
-GAME( 1987, lithero,  kidniki,  kidniki,  kidniki,  kidniki,  ROT0,   "bootleg", "Little Hero", GAME_IMPERFECT_SOUND )
+//GAME( 1986, kidnikiu, kidniki,  kidniki,  kidniki,  kidniki,  ROT0,   "Irem (Data East USA license)", "Kid Niki - Radical Ninja (US)", GAME_IMPERFECT_SOUND )
+//GAME( 1986, yanchamr, kidniki,  kidniki,  kidniki,  kidniki,  ROT0,   "Irem", "Kaiketsu Yanchamaru (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1987, lithero,  kidniki,  kidniki,  kidniki,  kidniki,  ROT0,   "bootleg", "Little Hero", GAME_IMPERFECT_SOUND )
 GAME( 1985, spelunkr, 0,        spelunkr, spelunkr, spelunkr, ROT0,   "Irem (licensed from Broderbund)", "Spelunker", 0 )
-GAME( 1985, spelunkrj,spelunkr, spelunkr, spelunkr, spelunkr, ROT0,   "Irem (licensed from Broderbund)", "Spelunker (Japan)", 0 )
-GAME( 1986, spelunk2, 0,        spelunk2, spelunk2, spelunk2, ROT0,   "Irem (licensed from Broderbund)", "Spelunker II", GAME_IMPERFECT_SOUND )
-GAME( 1986, youjyudn, 0,        youjyudn, youjyudn, youjyudn, ROT270, "Irem", "Youjyuden (Japan)", 0 )
+//GAME( 1985, spelunkrj,spelunkr, spelunkr, spelunkr, spelunkr, ROT0,   "Irem (licensed from Broderbund)", "Spelunker (Japan)", 0 )
+//GAME( 1986, spelunk2, 0,        spelunk2, spelunk2, spelunk2, ROT0,   "Irem (licensed from Broderbund)", "Spelunker II", GAME_IMPERFECT_SOUND )
+//GAME( 1986, youjyudn, 0,        youjyudn, youjyudn, youjyudn, ROT270, "Irem", "Youjyuden (Japan)", 0 )
 GAME( 1985, horizon,  0,        horizon,  horizon,  0,        ROT0,   "Irem", "Horizon", GAME_IMPERFECT_SOUND )

@@ -553,13 +553,13 @@ UINT8 tornbase_get_cabinet_type(running_machine *machine)
 	return input_port_read(machine, TORNBASE_CAB_TYPE_PORT_TAG);
 }
 
-
+#if 0
 static CUSTOM_INPUT( tornbase_hit_left_input_r )
 {
 	return input_port_read(field->port->machine, TORNBASE_L_HIT_PORT_TAG);
 }
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( tornbase_hit_right_input_r )
 {
 	UINT32 ret;
@@ -579,8 +579,8 @@ static CUSTOM_INPUT( tornbase_hit_right_input_r )
 
 	return ret;
 }
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( tornbase_pitch_left_input_r )
 {
 	UINT32 ret;
@@ -600,21 +600,21 @@ static CUSTOM_INPUT( tornbase_pitch_left_input_r )
 
 	return ret;
 }
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( tornbase_pitch_right_input_r )
 {
 	return input_port_read(field->port->machine, TORNBASE_L_PITCH_PORT_TAG);
 }
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( tornbase_score_input_r )
 {
 	return input_port_read(field->port->machine, TORNBASE_SCORE_SW_PORT_TAG) &
 		   input_port_read(field->port->machine, TORNBASE_SCORE_DIP_PORT_TAG);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( tornbase_io_w )
 {
 	if (offset & 0x01)  tornbase_audio_w(devtag_get_device(space->machine, "discrete"), 0, data);
@@ -623,8 +623,8 @@ static WRITE8_HANDLER( tornbase_io_w )
 
 	if (offset & 0x04)  mb14241_0_shift_data_w(space, 0, data);
 }
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( tornbase_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7)
 	AM_RANGE(0x00, 0x00) AM_MIRROR(0x04) AM_READ_PORT("IN0")
@@ -635,8 +635,8 @@ static ADDRESS_MAP_START( tornbase_io_map, ADDRESS_SPACE_IO, 8 )
 	/* no decoder, just 3 AND gates */
 	AM_RANGE(0x00, 0x07) AM_WRITE(tornbase_io_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( tornbase )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(tornbase_hit_left_input_r, NULL)
@@ -720,8 +720,8 @@ static INPUT_PORTS_START( tornbase )
 	PORT_CONFSETTING( TORNBASE_CAB_TYPE_COCKTAIL, DEF_STR( Cocktail ) )
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( tornbase)
 
 	/* basic machine hardware */
@@ -734,7 +734,7 @@ static MACHINE_DRIVER_START( tornbase)
 	MDRV_IMPORT_FROM(tornbase_audio)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1309,7 +1309,7 @@ MACHINE_DRIVER_END
 #define DPLAY_CAB_TYPE_UPRIGHT		(0)
 #define DPLAY_CAB_TYPE_COCKTAIL		(1)
 
-
+#if 0
 static CUSTOM_INPUT( dplay_pitch_left_input_r )
 {
 	UINT32 ret;
@@ -1321,14 +1321,14 @@ static CUSTOM_INPUT( dplay_pitch_left_input_r )
 
 	return ret;
 }
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( dplay_pitch_right_input_r )
 {
 	return input_port_read(field->port->machine, DPLAY_L_PITCH_PORT_TAG);
 }
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( dplay_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7)
 	AM_RANGE(0x00, 0x00) AM_MIRROR(0x04) AM_READ_PORT("IN0")
@@ -1343,8 +1343,8 @@ static ADDRESS_MAP_START( dplay_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x05, 0x05) AM_DEVWRITE("discrete", midway_tone_generator_lo_w)
 	AM_RANGE(0x06, 0x06) AM_DEVWRITE("discrete", midway_tone_generator_hi_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( dplay )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_NAME("P1 Hit") PORT_PLAYER(1)
@@ -1407,8 +1407,8 @@ static INPUT_PORTS_START( dplay )
 	PORT_START("MUSIC_ADJ")  /* 3 */
 	PORT_ADJUSTER( 60, "Music Volume" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( einning )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_NAME("P1 Hit") PORT_PLAYER(1)
@@ -1471,8 +1471,8 @@ static INPUT_PORTS_START( einning )
 	PORT_START("MUSIC_ADJ")  /* 3 */
 	PORT_ADJUSTER( 60, "Music Volume" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dplay )
 
 	/* basic machine hardware */
@@ -1485,7 +1485,7 @@ static MACHINE_DRIVER_START( dplay )
 	MDRV_IMPORT_FROM(dplay_audio)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1714,7 +1714,7 @@ static CUSTOM_INPUT( clowns_controller_r )
 	return ret;
 }
 
-
+#if 0
 static ADDRESS_MAP_START( clowns_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7)
 	AM_RANGE(0x00, 0x00) AM_MIRROR(0x04) AM_READ_PORT("IN0")
@@ -1730,8 +1730,8 @@ static ADDRESS_MAP_START( clowns_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x06, 0x06) AM_DEVWRITE("discrete", midway_tone_generator_hi_w)
 	AM_RANGE(0x07, 0x07) AM_DEVWRITE("discrete", clowns_audio_2_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( clowns )
 	PORT_START("IN0")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(clowns_controller_r, NULL)
@@ -1763,7 +1763,7 @@ static INPUT_PORTS_START( clowns )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Bonus_Life ) ) PORT_CONDITION("IN2", 0x80, PORTCOND_EQUALS, 0x00) PORT_DIPLOCATION("SW:6")
 	PORT_DIPSETTING(    0x00, "3000" )
 	PORT_DIPSETTING(    0x20, "4000" )
-	PORT_DIPNAME( 0x40, 0x00, DEF_STR( Lives ) ) PORT_CONDITION("IN2", 0x80, PORTCOND_EQUALS, 0x00) PORT_DIPLOCATION("SW:7")
+	PORT_DIPNAME( 0x40, 0x40, DEF_STR( Lives ) ) PORT_CONDITION("IN2", 0x80, PORTCOND_EQUALS, 0x00) PORT_DIPLOCATION("SW:7")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
 	/* test mode - press coin button for input test */
@@ -1779,8 +1779,8 @@ static INPUT_PORTS_START( clowns )
 	PORT_START("R507")
 	PORT_ADJUSTER( 40, "R507 - Music Volume" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( clowns1 )
 	PORT_START("IN0")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(clowns_controller_r, NULL)
@@ -1801,7 +1801,7 @@ static INPUT_PORTS_START( clowns1 )
 	PORT_DIPSETTING(    0x02, DEF_STR( 2C_2C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) ) PORT_CONDITION("IN2", 0x80, PORTCOND_EQUALS, 0x00) PORT_DIPLOCATION("SW:3,4")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_CONDITION("IN2", 0x80, PORTCOND_EQUALS, 0x00) PORT_DIPLOCATION("SW:3,4")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -1826,8 +1826,8 @@ static INPUT_PORTS_START( clowns1 )
 	PORT_START("R507")
 	PORT_ADJUSTER( 40, "R507 - Music Volume" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( clowns )
 
 	/* basic machine hardware */
@@ -1841,7 +1841,7 @@ static MACHINE_DRIVER_START( clowns )
 	MDRV_IMPORT_FROM(clowns_audio)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1941,7 +1941,7 @@ MACHINE_DRIVER_END
  *  Shuffleboard (PCB #643)
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( shuffle_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xf)	/* yes, 4, and no mirroring on the read handlers */
 	AM_RANGE(0x01, 0x01) AM_READ(mb14241_0_shift_result_r)
@@ -1957,8 +1957,8 @@ static ADDRESS_MAP_START( shuffle_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x05, 0x05) AM_MIRROR(0x08) AM_DEVWRITE("discrete", shuffle_audio_1_w)
 	AM_RANGE(0x06, 0x06) AM_MIRROR(0x08) AM_DEVWRITE("discrete", shuffle_audio_2_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( shuffle )
 	PORT_START("IN0")
 	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Language ) ) PORT_CONDITION("IN0", 0x80, PORTCOND_EQUALS, 0x80) PORT_DIPLOCATION("B3:1,2")
@@ -1997,8 +1997,8 @@ static INPUT_PORTS_START( shuffle )
 	PORT_START("IN3")
 	PORT_BIT( 0xff, 0, IPT_TRACKBALL_X ) PORT_SENSITIVITY(10) PORT_KEYDELTA(10) PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( shuffle )
 
 	/* basic machine hardware */
@@ -2011,7 +2011,7 @@ static MACHINE_DRIVER_START( shuffle )
 	MDRV_IMPORT_FROM(shuffle_audio)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -2382,7 +2382,7 @@ MACHINE_DRIVER_END
  *  Bowling Alley (PCB #730)
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( bowler_shift_result_r )
 {
 	/* ZV - not too sure why this is needed, I don't see
@@ -2391,7 +2391,8 @@ static READ8_HANDLER( bowler_shift_result_r )
 
 	return ~mb14241_0_shift_result_r(space,0);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( bowler_lights_1_w )
 {
 	output_set_value("200_LEFT_LIGHT",  (data >> 0) & 0x01);
@@ -2411,8 +2412,8 @@ static WRITE8_HANDLER( bowler_lights_1_w )
 	output_set_value("X_LEFT_LIGHT",    (data >> 7) & 0x01);
 	output_set_value("X_RIGHT_LIGHT",   (data >> 7) & 0x01);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( bowler_lights_2_w )
 {
 	output_set_value("REGULATION_GAME_LIGHT", ( data >> 0) & 0x01);
@@ -2426,8 +2427,8 @@ static WRITE8_HANDLER( bowler_lights_2_w )
 
 	/* D4-D7 are not connected */
 }
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bowler_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xf)  /* no masking on the reads, all 4 bits are decoded */
 	AM_RANGE(0x01, 0x01) AM_READ(bowler_shift_result_r)
@@ -2449,8 +2450,8 @@ static ADDRESS_MAP_START( bowler_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0e, 0x0e) AM_WRITE(bowler_lights_2_w)
 	AM_RANGE(0x0f, 0x0f) AM_WRITE(bowler_audio_6_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( bowler )
 	PORT_START("IN0")
 	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Language ) ) PORT_CONDITION("IN0", 0x80, PORTCOND_EQUALS, 0x00) PORT_DIPLOCATION("B3:1,2")
@@ -2491,8 +2492,8 @@ static INPUT_PORTS_START( bowler )
 	PORT_START("IN3")
 	PORT_BIT( 0xff, 0, IPT_TRACKBALL_X ) PORT_SENSITIVITY(10) PORT_KEYDELTA(10) PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( bowler )
 
 	/* basic machine hardware */
@@ -2505,7 +2506,7 @@ static MACHINE_DRIVER_START( bowler )
 	MDRV_IMPORT_FROM(bowler_audio)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -2662,7 +2663,7 @@ static INPUT_PORTS_START( invaders )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNUSED )
 
 	PORT_START("IN2")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:3,4")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:3,4")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -2934,14 +2935,14 @@ ROM_START( gunfight )
 	ROM_LOAD( "7609e.bin",  0x0c00, 0x0400, CRC(773264e2) SHA1(de3f2e6841122bbe6e2fda5b87d37842c072289a) )
 ROM_END
 
-
+#if 0
 ROM_START( tornbase )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tb.h",       0x0000, 0x0800, CRC(653f4797) SHA1(feb4c802aa3e0c2a66823cd032496cca5742c883) )
 	ROM_LOAD( "tb.g",       0x0800, 0x0800, CRC(b63dcdb3) SHA1(bdaa0985bcb5257204ee10faa11a4e02a38b9ac5) )
 	ROM_LOAD( "tb.f",       0x1000, 0x0800, CRC(215e070c) SHA1(425915b37e5315f9216707de0850290145f69a30) )
 ROM_END
-
+#endif
 
 ROM_START( 280zzzap )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2988,7 +2989,7 @@ ROM_START( desertgu )
 	ROM_LOAD( "desertgu.e", 0x1800, 0x0800, CRC(ac64dc62) SHA1(202433dfb174901bd3b91e843d9d697a8333ef9e) )
 ROM_END
 
-
+#if 0
 ROM_START( roadrunm )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "9316.1h",    0x0000, 0x0800, CRC(c0030d7c) SHA1(4d0a3a59d4f8181c6e30966a6b1d19ba5b29c398) )
@@ -2996,8 +2997,8 @@ ROM_START( roadrunm )
 	ROM_LOAD( "9316.1f",    0x1000, 0x0800, CRC(808e46f1) SHA1(1cc4e9b0aa7e9546c133bd40d40ede6f2fbe93ba) )
 	ROM_LOAD( "9316.1e",    0x1800, 0x0800, CRC(db5996a5) SHA1(cbc784e3ff9c7ad4954f3af8bfd786d3d17d1e0c) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( dplay )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "dplay619.h", 0x0000, 0x0800, CRC(6680669b) SHA1(49ad2333f81613c2f27231de60b415cbc254546a) )
@@ -3005,7 +3006,7 @@ ROM_START( dplay )
 	ROM_LOAD( "dplay619.f", 0x1000, 0x0800, CRC(3af4b719) SHA1(3122138ac36b1a129226836ddf1916d763d73e10) )
 	ROM_LOAD( "dplay619.e", 0x1800, 0x0800, CRC(65cab4fc) SHA1(1ce7cb832e95e4a6d0005bf730eec39225b2e960) )
 ROM_END
-
+#endif
 
 ROM_START( lagunar )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -3033,7 +3034,7 @@ ROM_START( m4 )
 	ROM_LOAD( "m4.e",       0x1800, 0x0800, CRC(b6983238) SHA1(3f3b99b33135e144c111d2ebaac8f9433c269bc5) )
 ROM_END
 
-
+#if 0
 ROM_START( clowns )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "h2.cpu",     0x0000, 0x0400, CRC(ff4432eb) SHA1(997aee1e3669daa1d8169b4e103d04baaab8ea8d) )
@@ -3043,8 +3044,8 @@ ROM_START( clowns )
 	ROM_LOAD( "d2.cpu",     0x1000, 0x0400, CRC(d61b5b47) SHA1(6051c0a2e81d6e975e82c2d48d0e52dc0d4723e3) )
 	ROM_LOAD( "c2.cpu",     0x1400, 0x0400, CRC(154d129a) SHA1(61eebb319ee3a6be598b764b295c18a93a953c1e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( clowns1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "clownsv1.h", 0x0000, 0x0400, CRC(5560c951) SHA1(b6972e1918604263579de577ec58fa6a91e8ff3e) )
@@ -3054,6 +3055,7 @@ ROM_START( clowns1 )
 	ROM_LOAD( "clownsv1.d", 0x1000, 0x0400, CRC(37b6ff0e) SHA1(bf83bebb6c14b3663ca86a180f9ae3cddb84e571) )
 	ROM_LOAD( "clownsv1.c", 0x1400, 0x0400, CRC(12968e52) SHA1(71e4f09d30b992a4ac44b0e88e83b4f8a0f63caa) )
 ROM_END
+#endif
 
 ROM_START( spacwalk )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -3067,7 +3069,7 @@ ROM_START( spacwalk )
 	ROM_LOAD( "sw.a", 0x1c00, 0x0400, CRC(d563da07) SHA1(937b683dddfddbc1c0f2e45571657b569c0c4928) )
 ROM_END
 
-
+#if 0
 ROM_START( einning )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ei.h",       0x0000, 0x0800, CRC(eff9c7af) SHA1(316fffc972bd9935ead5ee4fd629bddc8a8ed5ce) )
@@ -3076,8 +3078,8 @@ ROM_START( einning )
 	ROM_LOAD( "ei.e",       0x1800, 0x0800, CRC(ad096a5d) SHA1(81d48302a0e039b8601a6aed7276e966592af693) )
 	ROM_LOAD( "ei.b",       0x5000, 0x0800, CRC(56b407d4) SHA1(95e4be5b2f28192df85c6118079de2e68838b67c) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( shuffle )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "shuffle.h",  0x0000, 0x0800, CRC(0d422a18) SHA1(909c5b9e3c1194abd101cbf993a2ed7c8fbeb5d0) )
@@ -3085,7 +3087,7 @@ ROM_START( shuffle )
 	ROM_LOAD( "shuffle.f",  0x1000, 0x0800, CRC(cd04d848) SHA1(f0f7e9bc483f08934d5c29568b4a7fe084623031) )
 	ROM_LOAD( "shuffle.e",  0x1800, 0x0800, CRC(2c118357) SHA1(178db02aaa70963dd8dbcb9b8651209913c539af) )
 ROM_END
-
+#endif
 
 ROM_START( dogpatch )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -3120,7 +3122,7 @@ ROM_START( phantom2 )
 	ROM_LOAD( "p2clouds.f2",0x0000, 0x0800, CRC(dcdd2927) SHA1(d8d42c6594e36c12b40ee6342a9ad01a8bbdef75) )
 ROM_END
 
-
+#if 0
 ROM_START( bowler )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "h.cpu",      0x0000, 0x0800, CRC(74c29b93) SHA1(9cbd5b7b8a4c889406b6bc065360f74c036320b2) )
@@ -3129,7 +3131,7 @@ ROM_START( bowler )
 	ROM_LOAD( "e.cpu",      0x1800, 0x0800, CRC(4da65a40) SHA1(7795d59870fa722da89888e72152145662554080) )
 	ROM_LOAD( "d.cpu",      0x4000, 0x0800, CRC(e7dbc9d9) SHA1(05049a69ee588de85db86df188e7670778b77e90) )
 ROM_END
-
+#endif
 
 ROM_START( invaders )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -3168,32 +3170,32 @@ ROM_END
 
 /* PCB #              rom       parent    machine   inp */
 
-/* 596 */ GAME( 1976, seawolf,  0,        seawolf,  seawolf,  0, ROT0,   "Midway", "Sea Wolf", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-/* 597 */ GAMEL(1975, gunfight, 0,        gunfight, gunfight, 0, ROT0,   "Midway", "Gun Fight", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_hoffff20 )
+GAME( 1976, seawolf,  0,        seawolf,  seawolf,  0, ROT0,   "Midway", "Sea Wolf", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+GAMEL(1975, gunfight, 0,        gunfight, gunfight, 0, ROT0,   "Midway", "Gun Fight", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_hoffff20 )
 /* 604 Gun Fight (cocktail, dump does not exist) */
-/* 605 */ GAME( 1976, tornbase, 0,        tornbase, tornbase, 0, ROT0,   "Midway / Taito", "Tornado Baseball / Ball Park", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 610 */ GAMEL(1976, 280zzzap, 0,        zzzap,    zzzap,    0, ROT0,   "Midway", "Datsun 280 Zzzap", GAME_NO_SOUND | GAME_SUPPORTS_SAVE , layout_280zzzap )
-/* 611 */ GAMEL(1976, maze,     0,        maze,     maze,     0, ROT0,   "Midway", "Amazing Maze", GAME_SUPPORTS_SAVE , layout_ho4f893d )
-/* 612 */ GAME( 1977, boothill, 0,        boothill, boothill, 0, ROT0,   "Midway", "Boot Hill" , GAME_SUPPORTS_SAVE  )
-/* 615 */ GAME( 1977, checkmat, 0,        checkmat, checkmat, 0, ROT0,   "Midway", "Checkmate", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 618 */ GAME( 1977, desertgu, 0,        desertgu, desertgu, 0, ROT0,   "Midway", "Desert Gun", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 618 */ GAME( 1977, roadrunm, desertgu, desertgu, desertgu, 0, ROT0,   "Midway", "Road Runner (Midway)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-/* 619 */ GAME( 1977, dplay,    0,        dplay,    dplay,    0, ROT0,   "Midway", "Double Play", GAME_SUPPORTS_SAVE  )
-/* 622 */ GAMEL(1977, lagunar,  0,        zzzap,    lagunar,  0, ROT90,  "Midway", "Laguna Racer", GAME_NO_SOUND | GAME_SUPPORTS_SAVE , layout_lagunar )
-/* 623 */ GAME( 1977, gmissile, 0,        gmissile, gmissile, 0, ROT0,   "Taito / Midway", "Missile X / Guided Missile", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 626 */ GAME( 1977, m4,       0,        m4,       m4,       0, ROT0,   "Midway", "M-4", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 630 */ GAMEL(1978, clowns,   0,        clowns,   clowns,   0, ROT0,   "Midway", "Clowns (rev. 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_clowns )
-/* 630 */ GAMEL(1978, clowns1,  clowns,   clowns,   clowns1,  0, ROT0,   "Midway", "Clowns (rev. 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_clowns )
-/* 640 */ GAMEL(1978, spacwalk, 0,        spacwalk, spacwalk, 0, ROT0,   "Midway", "Space Walk", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_spacwalk )
-/* 642 */ GAME( 1978, einning,  0,        dplay,    einning,  0, ROT0,   "Midway", "Extra Inning", GAME_SUPPORTS_SAVE  )
-/* 643 */ GAME( 1978, shuffle,  0,        shuffle,  shuffle,  0, ROT90,  "Midway", "Shuffleboard", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 644 */ GAME( 1977, dogpatch, 0,        dogpatch, dogpatch, 0, ROT0,   "Midway", "Dog Patch", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 645 */ GAME( 1980, spcenctr, 0,        spcenctr, spcenctr, 0, ROT0,   "Midway", "Space Encounters", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 652 */ GAMEL(1979, phantom2, 0,        phantom2, phantom2, 0, ROT0,   "Midway", "Phantom II", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_hoa0a0ff )
-/* 730 */ GAME( 1978, bowler,   0,        bowler,   bowler,   0, ROT90,  "Midway", "Bowling Alley", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
-/* 739 */ GAMEL(1978, invaders, 0,        invaders, invaders, 0, ROT270, "Midway / Taito", "Space Invaders / Space Invaders M", GAME_SUPPORTS_SAVE , layout_invaders )
-/* 742 */ GAME( 1978, blueshrk, 0,        blueshrk, blueshrk, 0, ROT0,   "Midway", "Blue Shark", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+//GAME( 1976, tornbase, 0,        tornbase, tornbase, 0, ROT0,   "Midway / Taito", "Tornado Baseball / Ball Park", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAMEL(1976, 280zzzap, 0,        zzzap,    zzzap,    0, ROT0,   "Midway", "Datsun 280 Zzzap", GAME_NO_SOUND | GAME_SUPPORTS_SAVE , layout_280zzzap )
+GAMEL(1976, maze,     0,        maze,     maze,     0, ROT0,   "Midway", "Amazing Maze", GAME_SUPPORTS_SAVE , layout_ho4f893d )
+GAME( 1977, boothill, 0,        boothill, boothill, 0, ROT0,   "Midway", "Boot Hill" , GAME_SUPPORTS_SAVE  )
+GAME( 1977, checkmat, 0,        checkmat, checkmat, 0, ROT0,   "Midway", "Checkmate", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAME( 1977, desertgu, 0,        desertgu, desertgu, 0, ROT0,   "Midway", "Desert Gun", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+//GAME( 1977, roadrunm, desertgu, desertgu, desertgu, 0, ROT0,   "Midway", "Road Runner (Midway)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1977, dplay,    0,        dplay,    dplay,    0, ROT0,   "Midway", "Double Play", GAME_SUPPORTS_SAVE  )
+GAMEL(1977, lagunar,  0,        zzzap,    lagunar,  0, ROT90,  "Midway", "Laguna Racer", GAME_NO_SOUND | GAME_SUPPORTS_SAVE , layout_lagunar )
+GAME( 1977, gmissile, 0,        gmissile, gmissile, 0, ROT0,   "Taito / Midway", "Missile X / Guided Missile", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAME( 1977, m4,       0,        m4,       m4,       0, ROT0,   "Midway", "M-4", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+//GAMEL(1978, clowns,   0,        clowns,   clowns,   0, ROT0,   "Midway", "Clowns (rev. 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_clowns )
+//GAMEL(1978, clowns1,  clowns,   clowns,   clowns1,  0, ROT0,   "Midway", "Clowns (rev. 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_clowns )
+GAMEL(1978, spacwalk, 0,        spacwalk, spacwalk, 0, ROT0,   "Midway", "Space Walk", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_spacwalk )
+//GAME( 1978, einning,  0,        dplay,    einning,  0, ROT0,   "Midway", "Extra Inning", GAME_SUPPORTS_SAVE  )
+//GAME( 1978, shuffle,  0,        shuffle,  shuffle,  0, ROT90,  "Midway", "Shuffleboard", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAME( 1977, dogpatch, 0,        dogpatch, dogpatch, 0, ROT0,   "Midway", "Dog Patch", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAME( 1980, spcenctr, 0,        spcenctr, spcenctr, 0, ROT0,   "Midway", "Space Encounters", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAMEL(1979, phantom2, 0,        phantom2, phantom2, 0, ROT0,   "Midway", "Phantom II", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE , layout_hoa0a0ff )
+//GAME( 1978, bowler,   0,        bowler,   bowler,   0, ROT90,  "Midway", "Bowling Alley", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
+GAMEL(1978, invaders, 0,        invaders, invaders, 0, ROT270, "Midway / Taito", "Space Invaders / Space Invaders M", GAME_SUPPORTS_SAVE , layout_invaders )
+GAME( 1978, blueshrk, 0,        blueshrk, blueshrk, 0, ROT0,   "Midway", "Blue Shark", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE  )
 /* 749 4 Player Bowling Alley (cocktail, dump does not exist) */
-/* 851 */ GAMEL(1980, invad2ct, 0,        invad2ct, invad2ct, 0, ROT90,  "Midway", "Space Invaders II (Midway, cocktail)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_invad2ct )
+GAMEL(1980, invad2ct, 0,        invad2ct, invad2ct, 0, ROT90,  "Midway", "Space Invaders II (Midway, cocktail)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_invad2ct )
 /* 852 Space Invaders Deluxe (color hardware, not in this driver) */
 /* 870 Space Invaders Deluxe (cocktail, dump does not exist) */

@@ -28,6 +28,7 @@ Notes:
   the one used in SunA16 driver as well.
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -329,6 +330,7 @@ ROM_START( go2000 )
 	ROM_LOAD16_BYTE( "1.bin", 0x00000, 0x20000, CRC(96e50aba) SHA1(caa1aadab855c3a758378dc8c48eec859e8110a4) )
 	ROM_LOAD16_BYTE( "2.bin", 0x00001, 0x20000, CRC(b0adf1cb) SHA1(2afb30691182dbf46be709f0d5b03b0f8ff52790) )
 ROM_END
+#endif
 
 
-GAME( 2000, go2000,    0, go2000,    go2000,    0, ROT0,  "SA", "Go 2000", 0 )
+//GAME( 2000, go2000,    0, go2000,    go2000,    0, ROT0,  "SA", "Go 2000", 0 )

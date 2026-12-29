@@ -368,6 +368,7 @@ ROM_START( twinbrat )
 	ROM_COPY( "user1", 0x060000, 0x0e0000, 0x020000)
 ROM_END
 
+#if 0
 ROM_START( twinbrata )
 	ROM_REGION( 0x40000, "cpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "2.bin", 0x00000, 0x20000, CRC(5e75f568) SHA1(f42d2a73d737e6b01dd049eea2a10fc8c8096d8f) )
@@ -400,6 +401,7 @@ ROM_START( twinbrata )
 	ROM_COPY( "user1", 0x000000, 0x0c0000, 0x020000)
 	ROM_COPY( "user1", 0x060000, 0x0e0000, 0x020000)
 ROM_END
+#endif
 
 static DRIVER_INIT(stlforce)
 {
@@ -416,4 +418,4 @@ static DRIVER_INIT(twinbrat)
 
 GAME( 1994, stlforce, 0,        stlforce, stlforce, stlforce, ROT0, "Electronic Devices Italy / Ecogames S.L. Spain", "Steel Force", 0 )
 GAME( 1995, twinbrat, 0,        twinbrat, stlforce, twinbrat, ROT0, "Elettronica Video-Games S.R.L.", "Twin Brats (set 1)", 0 )
-GAME( 1995, twinbrata,twinbrat, twinbrat, stlforce, twinbrat, ROT0, "Elettronica Video-Games S.R.L.", "Twin Brats (set 2)", 0 )
+//GAME( 1995, twinbrata,twinbrat, twinbrat, stlforce, twinbrat, ROT0, "Elettronica Video-Games S.R.L.", "Twin Brats (set 2)", 0 )

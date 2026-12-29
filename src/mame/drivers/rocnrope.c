@@ -74,7 +74,7 @@ static INPUT_PORTS_START( rocnrope )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -231,6 +231,7 @@ ROM_START( rocnrope )
     ROM_LOAD( "h100.6g",      0x0000, 0x0001, NO_DUMP ) /* 20 Pin chip.  Appears to be a PAL.  Schematics obsfucated. */
 ROM_END
 
+#if 0
 ROM_START( rocnropek )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rnr_h1.vid",   0x6000, 0x2000, CRC(0fddc1f6) SHA1(a9c6c033799883dc45eaa448387d4f0728b9e47e) )
@@ -261,8 +262,7 @@ ROM_START( rocnropek )
     ROM_REGION( 0x0001, "pal_cpuvidbd", 0 ) /* PAL located on the cpu/video board */
     ROM_LOAD( "h100.6g",      0x0000, 0x0001, NO_DUMP ) /* 20 Pin chip.  Appears to be a PAL.  Schematics obsfucated. */
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT( rocnrope )
 {
@@ -271,11 +271,12 @@ static DRIVER_INIT( rocnrope )
 	decrypted[0x703d] = 0x98;	/* fix one instruction */
 }
 
+#if 0
 static DRIVER_INIT( rocnropk )
 {
 	konami1_decode(machine, "maincpu");
 }
-
+#endif
 
 GAME( 1983, rocnrope, 0,        rocnrope, rocnrope, rocnrope, ROT270, "Konami", "Roc'n Rope", 0 )
-GAME( 1983, rocnropek,rocnrope, rocnrope, rocnrope, rocnropk, ROT270, "Konami + Kosuka", "Roc'n Rope (Kosuka)", 0 )
+//GAME( 1983, rocnropek,rocnrope, rocnrope, rocnrope, rocnropk, ROT270, "Konami + Kosuka", "Roc'n Rope (Kosuka)", 0 )

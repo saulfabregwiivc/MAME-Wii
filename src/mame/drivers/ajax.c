@@ -66,7 +66,7 @@ static INPUT_PORTS_START( ajax )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(	0x03, "2" )
 	PORT_DIPSETTING(	0x02, "3" )
 	PORT_DIPSETTING(	0x01, "5" )
@@ -310,6 +310,7 @@ ROM_START( ajax )
 	ROM_LOAD( "770c11-h.b4",		0x070000, 0x010000, CRC(7300c2e1) SHA1(f9d23074701fb2127aed45d7cff91cc1cf8ce717) )
 ROM_END
 
+#if 0
 ROM_START( typhoon )
 	ROM_REGION( 0x28000, "maincpu", 0 )	/* 052001 code */
 	ROM_LOAD( "770_k01.n11",	0x10000, 0x08000, CRC(5ba74a22) SHA1(897d3309f2efb3bfa56e86581ee4a492e656788c) )	/* banked ROM */
@@ -345,7 +346,8 @@ ROM_START( typhoon )
 	ROM_REGION( 0x080000, "konami2", 0 )	/* 007232 data (chip 2) */
 	ROM_LOAD( "770c11",		0x000000, 0x080000, CRC(299a615a) SHA1(29cdcc21998c72f4cf311792b904b79bde236bab) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ajaxj )
 	ROM_REGION( 0x28000, "maincpu", 0 )	/* 052001 code */
 	ROM_LOAD( "770_l01.n11",	0x10000, 0x08000, CRC(7cea5274) SHA1(8e3b2b11a8189e3a1703b3b4b453fbb386f5537f) )	/* banked ROM */
@@ -381,7 +383,7 @@ ROM_START( ajaxj )
 	ROM_REGION( 0x080000, "konami2", 0 )	/* 007232 data (chip 2) */
 	ROM_LOAD( "770c11",		0x000000, 0x080000, CRC(299a615a) SHA1(29cdcc21998c72f4cf311792b904b79bde236bab) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( ajax )
 {
@@ -391,5 +393,5 @@ static DRIVER_INIT( ajax )
 
 
 GAME( 1987, ajax,    0,    ajax, ajax, ajax, ROT90, "Konami", "Ajax", GAME_SUPPORTS_SAVE )
-GAME( 1987, typhoon, ajax, ajax, ajax, ajax, ROT90, "Konami", "Typhoon", GAME_SUPPORTS_SAVE )
-GAME( 1987, ajaxj,   ajax, ajax, ajax, ajax, ROT90, "Konami", "Ajax (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, typhoon, ajax, ajax, ajax, ajax, ROT90, "Konami", "Typhoon", GAME_SUPPORTS_SAVE )
+//GAME( 1987, ajaxj,   ajax, ajax, ajax, ajax, ROT90, "Konami", "Ajax (Japan)", GAME_SUPPORTS_SAVE )

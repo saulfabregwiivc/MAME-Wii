@@ -19,7 +19,6 @@
 #include <ctype.h>
 
 
-
 /***************************************************************************
     CONSTANTS
 ***************************************************************************/
@@ -56,20 +55,20 @@ struct _debug_command
 /***************************************************************************
     LOCAL VARIABLES
 ***************************************************************************/
-
+#ifndef __WII__
 static text_buffer *console_textbuf;
 static text_buffer *errorlog_textbuf;
 
 static debug_command *commandlist;
-
+#endif
 
 
 /***************************************************************************
     FUNCTION PROTOTYPES
 ***************************************************************************/
-
+#ifndef __WII__
 static void debug_console_exit(running_machine *machine);
-
+#endif
 
 
 /***************************************************************************
@@ -85,6 +84,7 @@ static void debug_console_exit(running_machine *machine);
 
 void debug_console_init(running_machine *machine)
 {
+#ifndef __WII__
 	/* allocate text buffers */
 	console_textbuf = text_buffer_alloc(CONSOLE_BUF_SIZE, CONSOLE_MAX_LINES);
 	if (!console_textbuf)
@@ -100,6 +100,7 @@ void debug_console_init(running_machine *machine)
 
 	/* request callback upon exiting */
 	add_exit_callback(machine, debug_console_exit);
+#endif
 }
 
 
@@ -107,9 +108,10 @@ void debug_console_init(running_machine *machine)
     debug_console_exit - frees the console
     system
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void debug_console_exit(running_machine *machine)
 {
+
 	/* free allocated memory */
 	if (console_textbuf)
 		text_buffer_free(console_textbuf);
@@ -122,7 +124,7 @@ static void debug_console_exit(running_machine *machine)
 	/* free the command list */
 	commandlist = NULL;
 }
-
+#endif
 
 
 /***************************************************************************
@@ -135,7 +137,7 @@ static void debug_console_exit(running_machine *machine)
     trim_parameter - executes a
     command
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void trim_parameter(char **paramptr, int keep_quotes)
 {
 	char *param = *paramptr;
@@ -352,7 +354,7 @@ static CMDERR internal_parse_command(running_machine *machine, const char *origi
 	}
 	return CMDERR_NONE;
 }
-
+#endif
 
 /*-------------------------------------------------
     debug_console_execute_command - execute a
@@ -362,7 +364,7 @@ static CMDERR internal_parse_command(running_machine *machine, const char *origi
 CMDERR debug_console_execute_command(running_machine *machine, const char *command, int echo)
 {
 	CMDERR result;
-
+#ifndef __WII__
 	/* echo if requested */
 	if (echo)
 		debug_console_printf(machine, ">%s\n", command);
@@ -385,6 +387,9 @@ CMDERR debug_console_execute_command(running_machine *machine, const char *comma
 		debug_view_update_all(machine);
 		debugger_refresh_display(machine);
 	}
+#else
+	result = CMDERR_NONE;	
+#endif
 	return result;
 }
 
@@ -396,9 +401,12 @@ CMDERR debug_console_execute_command(running_machine *machine, const char *comma
 
 CMDERR debug_console_validate_command(running_machine *machine, const char *command)
 {
+#ifndef __WII__
 	return internal_parse_command(machine, command, FALSE);
+#else
+	return CMDERR_NONE;
+#endif
 }
-
 
 /*-------------------------------------------------
     debug_console_register_command - register a
@@ -407,6 +415,7 @@ CMDERR debug_console_validate_command(running_machine *machine, const char *comm
 
 void debug_console_register_command(running_machine *machine, const char *command, UINT32 flags, int ref, int minparams, int maxparams, void (*handler)(running_machine *machine, int ref, int params, const char **param))
 {
+#ifndef __WII__
 	debug_command *cmd;
 
 	assert_always(mame_get_phase(machine) == MAME_PHASE_INIT, "Can only call debug_console_register_command() at init time!");
@@ -425,6 +434,7 @@ void debug_console_register_command(running_machine *machine, const char *comman
 	/* link it */
 	cmd->next = commandlist;
 	commandlist = cmd;
+#endif
 }
 
 
@@ -471,16 +481,18 @@ const char *debug_cmderr_to_string(CMDERR error)
 
 void CLIB_DECL debug_console_printf(running_machine *machine, const char *format, ...)
 {
+#ifndef __WII__
 	va_list arg;
 
 	va_start(arg, format);
-	vsprintf(giant_string_buffer, format, arg);
+	vsnprintf(giant_string_buffer, GIANT_STRING_BUFFER_SIZE, format, arg);
 	va_end(arg);
 
 	text_buffer_print(console_textbuf, giant_string_buffer);
 
 	/* force an update of any console views */
 	debug_view_update_type(machine, DVT_CONSOLE);
+#endif
 }
 
 
@@ -492,11 +504,13 @@ void CLIB_DECL debug_console_printf(running_machine *machine, const char *format
 
 void CLIB_DECL debug_console_vprintf(running_machine *machine, const char *format, va_list args)
 {
-	vsprintf(giant_string_buffer, format, args);
+#ifndef __WII__
+	vsnprintf(giant_string_buffer, GIANT_STRING_BUFFER_SIZE, format, args);
 	text_buffer_print(console_textbuf, giant_string_buffer);
 
 	/* force an update of any console views */
 	debug_view_update_type(machine, DVT_CONSOLE);
+#endif
 }
 
 
@@ -508,16 +522,18 @@ void CLIB_DECL debug_console_vprintf(running_machine *machine, const char *forma
 
 void CLIB_DECL debug_console_printf_wrap(running_machine *machine, int wrapcol, const char *format, ...)
 {
+#ifndef __WII__
 	va_list arg;
 
 	va_start(arg, format);
-	vsprintf(giant_string_buffer, format, arg);
+	vsnprintf(giant_string_buffer, GIANT_STRING_BUFFER_SIZE, format, arg);
 	va_end(arg);
 
 	text_buffer_print_wrap(console_textbuf, giant_string_buffer, wrapcol);
 
 	/* force an update of any console views */
 	debug_view_update_type(machine, DVT_CONSOLE);
+#endif
 }
 
 
@@ -528,7 +544,11 @@ void CLIB_DECL debug_console_printf_wrap(running_machine *machine, int wrapcol, 
 
 text_buffer *debug_console_get_textbuf(void)
 {
+#ifndef __WII__
 	return console_textbuf;
+#else
+	return NULL;
+#endif
 }
 
 
@@ -539,11 +559,13 @@ text_buffer *debug_console_get_textbuf(void)
 
 void debug_errorlog_write_line(running_machine *machine, const char *line)
 {
+#ifndef __WII__
 	if (errorlog_textbuf)
 		text_buffer_print(errorlog_textbuf, line);
 
 	/* force an update of any log views */
 	debug_view_update_type(machine, DVT_LOG);
+#endif
 }
 
 
@@ -554,6 +576,9 @@ void debug_errorlog_write_line(running_machine *machine, const char *line)
 
 text_buffer *debug_errorlog_get_textbuf(void)
 {
+#ifndef __WII__
 	return errorlog_textbuf;
+#else
+	return NULL;
+#endif
 }
-

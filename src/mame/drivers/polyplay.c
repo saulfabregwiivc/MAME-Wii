@@ -77,6 +77,7 @@ playing the automaton. Bits 1-5 of PORTB control the organ but it's not
 emulated now. ;)
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -358,6 +359,8 @@ static TIMER_CALLBACK( polyplay_timer_callback )
 {
 	cputag_set_input_line_and_vector(machine, "maincpu", 0, HOLD_LINE, 0x4c);
 }
+#endif
+
 
 /* game driver */
-GAME( 1985, polyplay, 0, polyplay, polyplay, 0, ROT0, "VEB Polytechnik Karl-Marx-Stadt", "Poly-Play", 0 )
+//GAME( 1985, polyplay, 0, polyplay, polyplay, 0, ROT0, "VEB Polytechnik Karl-Marx-Stadt", "Poly-Play", 0 )

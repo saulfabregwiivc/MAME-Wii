@@ -26,7 +26,9 @@
 #include "climess.h"
 #endif /* MESS */
 
-
+#ifdef __WII__
+extern void wii_debug(const char *, ...);
+#endif
 
 /***************************************************************************
     TYPE DEFINITIONS
@@ -46,27 +48,31 @@ struct _romident_status
     FUNCTION PROTOTYPES
 ***************************************************************************/
 
+#ifndef __WII__
 static int execute_simple_commands(core_options *options, const char *exename);
 static int execute_commands(core_options *options, const char *exename, const game_driver *driver);
 static void display_help(void);
+#endif
 
 /* informational functions */
+#ifndef __WII__
 static int info_verifyroms(core_options *options, const char *gamename);
 static int info_verifysamples(core_options *options, const char *gamename);
 static int info_romident(core_options *options, const char *gamename);
-
+#endif
 /* utilities */
+#ifndef __WII__
 static void romident(const char *filename, romident_status *status);
 static void identify_file(const char *name, romident_status *status);
 static void identify_data(const char *name, const UINT8 *data, int length, romident_status *status);
 static void match_roms(const char *hash, int length, int *found);
-
+#endif
 
 
 /***************************************************************************
     COMMAND-LINE OPTIONS
 ***************************************************************************/
-
+#ifndef __WII__
 static const options_entry cli_options[] =
 {
 	/* core commands */
@@ -99,7 +105,7 @@ static const options_entry cli_options[] =
 
 	{ NULL }
 };
-
+#endif
 
 
 /***************************************************************************
@@ -122,8 +128,9 @@ int cli_execute(int argc, char **argv, const options_entry *osd_options)
 
 	/* initialize the options manager and add the CLI-specific options */
 	options = mame_options_init(osd_options);
+#ifndef __WII__
 	options_add_entries(options, cli_options);
-
+#endif
 	/* parse the command line first; if we fail here, we're screwed */
 	if (options_parse_command_line(options, argc, argv, OPTION_PRIORITY_CMDLINE))
 	{
@@ -133,36 +140,45 @@ int cli_execute(int argc, char **argv, const options_entry *osd_options)
 
 	/* parse the simple commmands before we go any further */
 	core_filename_extract_base(exename, argv[0], TRUE);
+#ifndef __WII__
 	result = execute_simple_commands(options, astring_c(exename));
 	if (result != -1)
 		goto error;
-
+#endif
+	for(result=0; result<argc; result++)
+		wii_debug("%s: argv[%d] = %s\n", __FUNCTION__, result, argv[result]);
+	
 	/* find out what game we might be referring to */
 	gamename_option = options_get_string(options, OPTION_GAMENAME);
 	core_filename_extract_base(gamename, gamename_option, TRUE);
 	driver = driver_get_name(astring_c(gamename));
 
 	/* execute any commands specified */
+#ifndef __WII__
 	result = execute_commands(options, astring_c(exename), driver);
 	if (result != -1)
 		goto error;
+#endif
 
 	/* if we don't have a valid driver selected, offer some suggestions */
 	if (strlen(gamename_option) > 0 && driver == NULL)
 	{
+#ifndef __WII__
 		const game_driver *matches[10];
 		int drvnum;
 
 		/* get the top 10 approximate matches */
 		driver_list_get_approx_matches(drivers, gamename_option, ARRAY_LENGTH(matches), matches);
-
 		/* print them out */
 		fprintf(stderr, "\n\"%s\" approximately matches the following\n"
 				"supported " GAMESNOUN " (best match first):\n\n", gamename_option);
-		for (drvnum = 0; drvnum < ARRAY_LENGTH(matches); drvnum++)
-			if (matches[drvnum] != NULL)
-				fprintf(stderr, "%-18s%s\n", matches[drvnum]->name, matches[drvnum]->description);
 
+		for (drvnum = 0; drvnum < ARRAY_LENGTH(matches); drvnum++) {
+			if (matches[drvnum] != NULL) {
+				fprintf(stderr, "%-18s%s\n", matches[drvnum]->name, matches[drvnum]->description);
+			}
+		}
+#endif
 		/* exit with an error */
 		result = MAMERR_NO_SUCH_GAME;
 		goto error;
@@ -184,18 +200,18 @@ error:
     help_output - output callback for printing
     requested help information
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void help_output(const char *s)
 {
 	mame_printf_info("%s", s);
 }
-
+#endif
 
 /*-------------------------------------------------
     execute_simple_commands - execute basic
     commands that don't require any context
 -------------------------------------------------*/
-
+#ifndef __WII__
 static int execute_simple_commands(core_options *options, const char *exename)
 {
 	/* help? */
@@ -222,13 +238,13 @@ static int execute_simple_commands(core_options *options, const char *exename)
 
 	return -1;
 }
-
+#endif
 
 /*-------------------------------------------------
     execute_commands - execute various frontend
     commands
 -------------------------------------------------*/
-
+#ifndef __WII__
 static int execute_commands(core_options *options, const char *exename, const game_driver *driver)
 {
 	static const struct
@@ -289,7 +305,8 @@ static int execute_commands(core_options *options, const char *exename, const ga
 	}
 
 	/* informational commands? */
-	for (i = 0; i < ARRAY_LENGTH(info_commands); i++)
+	for (i = 0; i < ARRAY_LENGTH(info_commands); i++) 
+	{
 		if (options_get_bool(options, info_commands[i].option))
 		{
 			const char *gamename = options_get_string(options, OPTION_GAMENAME);
@@ -298,16 +315,16 @@ static int execute_commands(core_options *options, const char *exename, const ga
 			mame_parse_ini_files(options, driver);
 			return (*info_commands[i].function)(options, (gamename[0] == 0) ? "*" : gamename);
 		}
-
+	}
 	return -1;
 }
-
+#endif
 
 /*-------------------------------------------------
     display_help - display help to standard
     output
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void display_help(void)
 {
 #ifndef MESS
@@ -323,7 +340,7 @@ static void display_help(void)
 	mess_display_help();
 #endif
 }
-
+#endif
 
 
 /***************************************************************************
@@ -334,7 +351,7 @@ static void display_help(void)
     cli_info_listxml - output the XML data for one
     or more games
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listxml(core_options *options, const char *gamename)
 {
 	/* since print_mame_xml expands the machine driver, we need to set things up */
@@ -346,7 +363,7 @@ int cli_info_listxml(core_options *options, const char *gamename)
 	exit_resource_tracking();
 	return MAMERR_NONE;
 }
-
+#endif
 
 /*-------------------------------------------------
     cli_info_listfull - output the name and description
@@ -379,7 +396,7 @@ int cli_info_listfull(core_options *options, const char *gamename)
     cli_info_listsource - output the name and source
     filename of one or more games
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listsource(core_options *options, const char *gamename)
 {
 	astring *filename = astring_alloc();
@@ -398,13 +415,13 @@ int cli_info_listsource(core_options *options, const char *gamename)
 	astring_free(filename);
 	return (count > 0) ? MAMERR_NONE : MAMERR_NO_SUCH_GAME;
 }
-
+#endif
 
 /*-------------------------------------------------
     cli_info_listclones - output the name and source
     filename of one or more games
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listclones(core_options *options, const char *gamename)
 {
 	int drvindex, count = 0;
@@ -431,13 +448,13 @@ int cli_info_listclones(core_options *options, const char *gamename)
 	/* return an error if none found */
 	return (count > 0) ? MAMERR_NONE : MAMERR_NO_SUCH_GAME;
 }
-
+#endif
 
 /*-------------------------------------------------
     cli_info_listbrothers - output the name and
     source filename of one or more games
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listbrothers(core_options *options, const char *gamename)
 {
 	UINT8 *didit = alloc_array_or_die(UINT8, driver_list_get_count(drivers));
@@ -479,13 +496,13 @@ int cli_info_listbrothers(core_options *options, const char *gamename)
 	free(didit);
 	return (count > 0) ? MAMERR_NONE : MAMERR_NO_SUCH_GAME;
 }
-
+#endif
 
 /*-------------------------------------------------
     cli_info_listcrc - output the CRC and name of
     all ROMs referenced by MAME
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listcrc(core_options *options, const char *gamename)
 {
 	int drvindex, count = 0;
@@ -517,13 +534,13 @@ int cli_info_listcrc(core_options *options, const char *gamename)
 	/* return an error if none found */
 	return (count > 0) ? MAMERR_NONE : MAMERR_NO_SUCH_GAME;
 }
-
+#endif
 
 /*-------------------------------------------------
     cli_info_listroms - output the list of ROMs
     referenced by a given game or set of games
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listroms(core_options *options, const char *gamename)
 {
 	int drvindex, count = 0;
@@ -587,13 +604,13 @@ int cli_info_listroms(core_options *options, const char *gamename)
 
 	return (count > 0) ? MAMERR_NONE : MAMERR_NO_SUCH_GAME;
 }
-
+#endif
 
 /*-------------------------------------------------
     cli_info_listsamples - output the list of samples
     referenced by a given game or set of games
 -------------------------------------------------*/
-
+#ifndef __WII__
 int cli_info_listsamples(core_options *options, const char *gamename)
 {
 	int count = 0;
@@ -636,13 +653,13 @@ int cli_info_listsamples(core_options *options, const char *gamename)
 
 	return (count > 0) ? MAMERR_NONE : MAMERR_NO_SUCH_GAME;
 }
-
+#endif
 
 /*-------------------------------------------------
     info_verifyroms - verify the ROM sets of
     one or more games
 -------------------------------------------------*/
-
+#ifndef __WII__
 static int info_verifyroms(core_options *options, const char *gamename)
 {
 	int correct = 0;
@@ -720,13 +737,13 @@ static int info_verifyroms(core_options *options, const char *gamename)
 		return (incorrect > 0) ? MAMERR_MISSING_FILES : MAMERR_NONE;
 	}
 }
-
+#endif
 
 /*-------------------------------------------------
     info_verifysamples - verify the sample sets of
     one or more games
 -------------------------------------------------*/
-
+#ifndef __WII__
 static int info_verifysamples(core_options *options, const char *gamename)
 {
 	int correct = 0;
@@ -801,13 +818,13 @@ static int info_verifysamples(core_options *options, const char *gamename)
 		return (incorrect > 0) ? MAMERR_MISSING_FILES : MAMERR_NONE;
 	}
 }
-
+#endif
 
 /*-------------------------------------------------
     info_romident - identify ROMs by looking for
     matches in our internal database
 -------------------------------------------------*/
-
+#ifndef __WII__
 static int info_romident(core_options *options, const char *gamename)
 {
 	romident_status status;
@@ -832,7 +849,7 @@ static int info_romident(core_options *options, const char *gamename)
 	else
 		return MAMERR_IDENT_NONE;
 }
-
+#endif
 
 
 /***************************************************************************
@@ -842,7 +859,7 @@ static int info_romident(core_options *options, const char *gamename)
 /*-------------------------------------------------
     romident - identify files
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void romident(const char *filename, romident_status *status)
 {
 	osd_directory *directory;
@@ -901,14 +918,14 @@ static void romident(const char *filename, romident_status *status)
 	else
 		identify_file(filename, status);
 }
-
+#endif
 
 /*-------------------------------------------------
     identify_file - identify a file; if it is a
     ZIP file, scan it and identify all enclosed
     files
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void identify_file(const char *name, romident_status *status)
 {
 	file_error filerr;
@@ -933,14 +950,14 @@ static void identify_file(const char *name, romident_status *status)
 		osd_close(file);
 	}
 }
-
+#endif
 
 /*-------------------------------------------------
     identify_data - identify a buffer full of
     data; if it comes from a .JED file, parse the
     fusemap into raw data first
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void identify_data(const char *name, const UINT8 *data, int length, romident_status *status)
 {
 	char hash[HASH_BUF_SIZE];
@@ -999,12 +1016,12 @@ static void identify_data(const char *name, const UINT8 *data, int length, romid
 	if (tempjed != NULL)
 		free(tempjed);
 }
-
+#endif
 
 /*-------------------------------------------------
     match_roms - scan for a matching ROM by hash
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void match_roms(const char *hash, int length, int *found)
 {
 	int drvindex;
@@ -1034,3 +1051,4 @@ static void match_roms(const char *hash, int length, int *found)
 		machine_config_free(config);
 	}
 }
+#endif

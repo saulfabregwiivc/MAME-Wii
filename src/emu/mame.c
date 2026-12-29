@@ -185,6 +185,7 @@ static output_callback_func output_cb[OUTPUT_CHANNEL_COUNT];
 static void *output_cb_param[OUTPUT_CHANNEL_COUNT];
 
 /* the "disclaimer" that should be printed when run with no parameters */
+#ifndef __WII__
 const char mame_disclaimer[] =
 	"MAME is an emulator: it reproduces, more or less faithfully, the behaviour of\n"
 	"several arcade machines. But hardware is useless without software, so an image\n"
@@ -194,7 +195,7 @@ const char mame_disclaimer[] =
 	"are not distributed together with MAME. Distribution of MAME together with ROM\n"
 	"images is a violation of copyright law and should be promptly reported to the\n"
 	"authors so that appropriate legal action can be taken.\n";
-
+#endif
 
 
 /***************************************************************************
@@ -217,7 +218,10 @@ static void handle_load(running_machine *machine);
 
 static void logfile_callback(running_machine *machine, const char *buffer);
 
-
+#ifdef __WII__
+extern void wii_debug(const char *, ...);
+extern void wii_printf(const char *, ...);
+#endif
 
 /***************************************************************************
     CORE IMPLEMENTATION
@@ -302,7 +306,7 @@ int mame_execute(core_options *options)
 		/* use setjmp/longjmp for deep error recovery */
 		mame->fatal_error_jmpbuf_valid = TRUE;
 		error = setjmp(mame->fatal_error_jmpbuf);
-		if (error == 0)
+		if (error == MAMERR_NONE)
 		{
 			int settingsloaded;
 
@@ -372,6 +376,11 @@ int mame_execute(core_options *options)
 			sound_mute(machine, TRUE);
 			nvram_save(machine);
 			config_save_settings(machine);
+		}
+		else {
+#ifdef __WII__
+			wii_debug("%s: return from setjmp: %d\n",__FUNCTION__,error);
+#endif			
 		}
 		mame->fatal_error_jmpbuf_valid = FALSE;
 
@@ -780,10 +789,10 @@ UINT8 *memory_region_alloc(running_machine *machine, const char *name, UINT32 le
 	region_info **infoptr, *info;
 
     /* make sure we don't have a region of the same name; also find the end of the list */
-    for (infoptr = &mame->regions; *infoptr != NULL; infoptr = &(*infoptr)->next)
+    for (infoptr = &mame->regions; *infoptr != NULL; infoptr = &(*infoptr)->next) {
     	if (astring_cmpc((*infoptr)->name, name) == 0)
     		fatalerror("memory_region_alloc called with duplicate region name \"%s\"\n", name);
-
+	}
 	/* allocate the region */
 	info = (region_info *)alloc_array_or_die(UINT8, sizeof(*info) + length);
 	info->next = NULL;
@@ -947,7 +956,6 @@ void mame_set_output_channel(output_channel channel, output_callback_func callba
 	output_cb_param[channel] = param;
 }
 
-
 /*-------------------------------------------------
     mame_file_output_callback - default callback
     for file output
@@ -955,7 +963,14 @@ void mame_set_output_channel(output_channel channel, output_callback_func callba
 
 void mame_file_output_callback(void *param, const char *format, va_list argptr)
 {
+#ifdef __WII__
+	char buf[256];
+
+	vsnprintf(buf, sizeof(buf), format, argptr);
+	wii_printf(buf);
+#else
 	vfprintf((FILE *)param, format, argptr);
+#endif
 }
 
 
@@ -967,7 +982,6 @@ void mame_file_output_callback(void *param, const char *format, va_list argptr)
 void mame_null_output_callback(void *param, const char *format, va_list argptr)
 {
 }
-
 
 /*-------------------------------------------------
     mame_printf_error - output an error to the
@@ -991,7 +1005,6 @@ void mame_printf_error(const char *format, ...)
 	va_end(argptr);
 }
 
-
 /*-------------------------------------------------
     mame_printf_warning - output a warning to the
     appropriate callback
@@ -1004,7 +1017,11 @@ void mame_printf_warning(const char *format, ...)
 	/* by default, we go to stderr */
 	if (output_cb[OUTPUT_CHANNEL_WARNING] == NULL)
 	{
+#ifdef __WII__
+		output_cb[OUTPUT_CHANNEL_WARNING] = mame_null_output_callback;
+#else
 		output_cb[OUTPUT_CHANNEL_WARNING] = mame_file_output_callback;
+#endif
 		output_cb_param[OUTPUT_CHANNEL_WARNING] = stderr;
 	}
 
@@ -1128,12 +1145,26 @@ void mame_printf_log(const char *format, ...)
     to the OSD layer
 -------------------------------------------------*/
 
-DECL_NORETURN static void fatalerror_common(running_machine *machine, int exitcode, const char *buffer) ATTR_NORETURN;
-
-static void fatalerror_common(running_machine *machine, int exitcode, const char *buffer)
+void CLIB_DECL real_fatalerror(const char *src, int line, running_machine *machine, int exitcode, const char *text, ...)
 {
-	/* output and return */
-	mame_printf_error("%s\n", giant_string_buffer);
+	va_list arg;
+	char *p = giant_string_buffer;
+	int len;
+	
+	sprintf(p, "%s(%d):", src, line);
+	len = strlen(p);
+	p += len;
+	
+	/* dump to the buffer; assume no one writes >2k lines this way */
+	va_start(arg, text);
+	vsnprintf(p, GIANT_STRING_BUFFER_SIZE - len, text, arg);
+	va_end(arg);
+
+	if(machine == NULL)
+		machine = global_machine;
+
+	/* output */
+	wii_debug("%s\n", giant_string_buffer);
 
 	/* break into the debugger if attached */
 	osd_break_into_debugger(giant_string_buffer);
@@ -1143,33 +1174,6 @@ static void fatalerror_common(running_machine *machine, int exitcode, const char
   		longjmp(machine->mame_data->fatal_error_jmpbuf, exitcode);
 	else
 		exit(exitcode);
-}
-
-
-void CLIB_DECL fatalerror(const char *text, ...)
-{
-	running_machine *machine = global_machine;
-	va_list arg;
-
-	/* dump to the buffer; assume no one writes >2k lines this way */
-	va_start(arg, text);
-	vsnprintf(giant_string_buffer, GIANT_STRING_BUFFER_SIZE, text, arg);
-	va_end(arg);
-
-	fatalerror_common(machine, MAMERR_FATALERROR, giant_string_buffer);
-}
-
-
-void CLIB_DECL fatalerror_exitcode(running_machine *machine, int exitcode, const char *text, ...)
-{
-	va_list arg;
-
-	/* dump to the buffer; assume no one writes >2k lines this way */
-	va_start(arg, text);
-	vsnprintf(giant_string_buffer, GIANT_STRING_BUFFER_SIZE, text, arg);
-	va_end(arg);
-
-	fatalerror_common(machine, exitcode, giant_string_buffer);
 }
 
 
@@ -1415,8 +1419,10 @@ static running_machine *create_machine(const game_driver *driver)
 	if (machine->config->driver_data_size != 0)
 	{
 		machine->driver_data = malloc(machine->config->driver_data_size);
-		if (machine->driver_data == NULL)
+		if (machine->driver_data == NULL) {
+			wii_debug("%s: cannot alloc driver data (%d bytes)\n", __FUNCTION__, machine->config->driver_data_size);
 			goto error;
+		}
 		memset(machine->driver_data, 0, machine->config->driver_data_size);
 	}
 

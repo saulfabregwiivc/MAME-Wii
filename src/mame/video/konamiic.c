@@ -2096,9 +2096,10 @@ READ8_HANDLER( K052109_r )
 
 		bank |= (K052109_charrombank_2[(color & 0x0c) >> 2] >> 2); // Surprise Attack uses this 2nd bank in the rom test
 
-if (has_extra_video_ram) code |= color << 8;	/* kludge for X-Men */
-else
-		(*K052109_callback)(0,bank,&code,&color,&flags,&priority);
+		if (has_extra_video_ram) 
+			code |= color << 8;	/* kludge for X-Men */
+		else
+			(*K052109_callback)(0,bank,&code,&color,&flags,&priority);
 
 		addr = (code << 5) + (offset & 0x1f);
 		addr &= memory_region_length(space->machine, K052109_memory_region)-1;

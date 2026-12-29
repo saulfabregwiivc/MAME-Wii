@@ -242,12 +242,12 @@ static INPUT_PORTS_START( lsasquad )
 	PORT_DIPSETTING(    0x03, DEF_STR( Medium ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "50000 100000" )
 	PORT_DIPSETTING(    0x0c, "80000 150000" )
 	PORT_DIPSETTING(    0x04, "100000 200000" )
 	PORT_DIPSETTING(    0x00, "150000 300000" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -337,7 +337,7 @@ static INPUT_PORTS_START( lsasquad )
 INPUT_PORTS_END
 
 /* DAIKAIJU */
-
+#if 0
 static ADDRESS_MAP_START( daikaiju_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x9fff) AM_READ(SMH_BANK(1))
@@ -357,7 +357,8 @@ static ADDRESS_MAP_START( daikaiju_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xec01, 0xec01) AM_READ(lsasquad_sound_status_r)
 	AM_RANGE(0xee00, 0xee00) AM_READWRITE(daikaiju_mcu_r, daikaiju_mcu_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( daikaiju_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
@@ -369,7 +370,8 @@ static ADDRESS_MAP_START( daikaiju_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xdc00, 0xdc00) AM_WRITENOP
 	AM_RANGE(0xe000, 0xefff) AM_ROM	/* space for diagnostic ROM? */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( daikaiju )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Cabinet ) )
@@ -404,7 +406,7 @@ static INPUT_PORTS_START( daikaiju )
 	PORT_DIPSETTING(    0x0c, "30000" )
 	PORT_DIPSETTING(    0x04, "50000" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "Infinite (Cheat)" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -470,7 +472,7 @@ static INPUT_PORTS_START( daikaiju )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -573,6 +575,7 @@ static MACHINE_DRIVER_START( lsasquad )
 	MDRV_SOUND_ROUTE(3, "mono", 0.63)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( daikaiju )
 
 	/* basic machine hardware */
@@ -617,7 +620,7 @@ static MACHINE_DRIVER_START( daikaiju )
 	MDRV_SOUND_ROUTE(2, "mono", 0.12)
 	MDRV_SOUND_ROUTE(3, "mono", 0.63)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -660,6 +663,7 @@ ROM_START( lsasquad )
 	ROM_LOAD( "pal16l8a.14", 0x0000, 0x0104, CRC(a7cc157d) SHA1(f06f750636d59a610e0b0eda8cb791780ebc57a5) )
 ROM_END
 
+#if 0
 ROM_START( storming )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "stpartyj.001", 0x00000, 0x8000, CRC(07e6bc61) SHA1(6989a1401868dd93c9466cfd1636ac48a734a5d4) )
@@ -694,7 +698,8 @@ ROM_START( storming )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "pal16l8a.14", 0x0000, 0x0104, CRC(a7cc157d) SHA1(f06f750636d59a610e0b0eda8cb791780ebc57a5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( daikaiju )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "a74_01-1.ic4",   0x00000, 0x8000, CRC(89c13d7f) SHA1(2eaec80d7aa360b700387df00b37a692acc50d74) )
@@ -726,15 +731,16 @@ ROM_START( daikaiju )
 	ROM_LOAD( "a74_09.ic24",    0x0400, 0x0400, CRC(bed6709d) SHA1(ba5435728d6b7847bc86878f6122ce1f86982f0a) )	/* blue  (bottom half unused) */
 	ROM_LOAD( "a74_06.ic9",     0x0600, 0x0400, CRC(cad554e7) SHA1(7890d948bfef198309df810f8401d224224a73a1) )	/* priority */
 ROM_END
-
-
+#endif
 
 /* coin inputs are inverted in storming */
 static DRIVER_INIT( lsasquad ) { lsasquad_invertcoin = 0x00; }
+#if 0
 static DRIVER_INIT( storming ) { lsasquad_invertcoin = 0x0c; }
+#endif
 
 
 GAME( 1986, lsasquad, 0,        lsasquad, lsasquad, lsasquad, ROT270, "Taito", "Land Sea Air Squad / Riku Kai Kuu Saizensen", GAME_IMPERFECT_GRAPHICS )
-GAME( 1986, storming, lsasquad, lsasquad, lsasquad, storming, ROT270, "Taito", "Storming Party / Riku Kai Kuu Saizensen", GAME_IMPERFECT_GRAPHICS )
-GAME( 1986, daikaiju, 0,	daikaiju, daikaiju, 0, ROT270, "Taito", "Daikaiju no Gyakushu", GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION)
+//GAME( 1986, storming, lsasquad, lsasquad, lsasquad, storming, ROT270, "Taito", "Storming Party / Riku Kai Kuu Saizensen", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1986, daikaiju, 0,	daikaiju, daikaiju, 0, ROT270, "Taito", "Daikaiju no Gyakushu", GAME_IMPERFECT_GRAPHICS | GAME_UNEMULATED_PROTECTION)
 

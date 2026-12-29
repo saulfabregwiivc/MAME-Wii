@@ -15,6 +15,7 @@ Differences between these sets include
         set #2: paddle reflects the ball vertically upward
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6800/m6800.h"
@@ -258,7 +259,7 @@ static INPUT_PORTS_START( fgoal )
 	PORT_DIPNAME( 0x40, 0x40, "Display Coinage Settings" )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ))
 	PORT_DIPSETTING(    0x40, DEF_STR( On ))
-	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x20, "5" )
 	PORT_DIPNAME( 0x18, 0x18, "Options" ) /* bit #4 comes from a jumper */
@@ -418,7 +419,8 @@ ROM_START( fgoala )
 	ROM_LOAD_NIB_LOW ( "tf09.m13", 0x0000, 0x0100, CRC(b0fc4b80) SHA1(c6029f6d912275aa65302ca97281e10ccbf63159) )
 	ROM_LOAD_NIB_HIGH( "tf10.m6",  0x0000, 0x0100, CRC(7b30b15d) SHA1(e9826a107b209e18d891ead341eda3d4523ce195) )
 ROM_END
+#endif
 
 
-GAME( 1979, fgoal,  0,     fgoal, fgoal, 0, ROT90, "Taito", "Field Goal", GAME_NO_SOUND )
-GAME( 1979, fgoala, fgoal, fgoal, fgoal, 0, ROT90, "Taito", "Field Goal (different)", GAME_NO_SOUND )
+//GAME( 1979, fgoal,  0,     fgoal, fgoal, 0, ROT90, "Taito", "Field Goal", GAME_NO_SOUND )
+//GAME( 1979, fgoala, fgoal, fgoal, fgoal, 0, ROT90, "Taito", "Field Goal (different)", GAME_NO_SOUND )

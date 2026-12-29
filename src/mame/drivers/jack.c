@@ -100,11 +100,12 @@ static CUSTOM_INPUT( sound_check_r )
 /*
     Super Triv questions read handler
 */
-
+#if 0
 static int question_address = 0;
 static int question_rom = 0;
 static int remap_address[16];
-
+#endif
+#if 0
 static READ8_HANDLER( striv_question_r )
 {
 	// Set-up the remap table for every 16 bytes
@@ -137,6 +138,7 @@ static READ8_HANDLER( striv_question_r )
 
 	return 0; // the value read from the configuration reads is discarded
 }
+#endif
 
 static ADDRESS_MAP_START( jack_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -198,7 +200,7 @@ static INPUT_PORTS_START( jack )
 	PORT_DIPSETTING(    0x04, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 4C_3C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
-	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "5" )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Bonus_Life ) )
@@ -254,6 +256,7 @@ static INPUT_PORTS_START( jack )
 INPUT_PORTS_END
 
 /* Same as 'jack', but different coinage */
+#if 0
 static INPUT_PORTS_START( jack2 )
 	PORT_INCLUDE( jack )
 
@@ -269,8 +272,9 @@ static INPUT_PORTS_START( jack2 )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 4C_3C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 INPUT_PORTS_END
-
+#endif
 /* Same as 'jack', but another different coinage */
+#if 0
 static INPUT_PORTS_START( jack3 )
 	PORT_INCLUDE( jack )
 
@@ -286,8 +290,9 @@ static INPUT_PORTS_START( jack3 )
 	PORT_DIPSETTING(    0x04, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 INPUT_PORTS_END
-
+#endif
 /* Same as 'jack', but different "Bullets per Bean Collected" and "Difficulty" Dip Switches */
+#if 0
 static INPUT_PORTS_START( treahunt )
 	PORT_INCLUDE( jack )
 
@@ -299,6 +304,7 @@ static INPUT_PORTS_START( treahunt )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPSETTING(    0x80, "20" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( zzyzzyxx )
 	PORT_START("DSW1")
@@ -381,7 +387,7 @@ static INPUT_PORTS_START( freeze )
 	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Difficulty ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Easy ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x08, "5" )
 	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Bonus_Life ) )
@@ -440,6 +446,7 @@ static INPUT_PORTS_START( freeze )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( sucasino )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Coinage ) )
@@ -490,7 +497,8 @@ static INPUT_PORTS_START( sucasino )
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 ) PORT_COCKTAIL
 	PORT_BIT( 0xfe, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( tripool )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Unknown ) )
@@ -574,6 +582,7 @@ static INPUT_PORTS_START( tripool )
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_BUTTON2 ) PORT_COCKTAIL  // not needed?
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( joinem )
 	PORT_START("DSW1")
@@ -587,7 +596,7 @@ static INPUT_PORTS_START( joinem )
 	PORT_DIPSETTING(    0x04, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 4C_3C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
-	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x10, "5" )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Unknown ) )
@@ -674,7 +683,7 @@ static INPUT_PORTS_START( loverboy )
 	PORT_DIPNAME( 0x20, 0x00, "Bonus" )
 	PORT_DIPSETTING(    0x00, "20.000" )
 	PORT_DIPSETTING(    0x20, "30.000" )
-	PORT_DIPNAME( 0x40, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x40, 0x40, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x40, "5" )
 	PORT_DIPNAME( 0x80, 0x80, DEF_STR( Cabinet ) )
@@ -738,6 +747,7 @@ static INPUT_PORTS_START( loverboy )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( striv )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x02, 0x00, "Monitor" )
@@ -796,7 +806,7 @@ static INPUT_PORTS_START( striv )
 	PORT_START("IN3")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED ) //?
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -870,6 +880,7 @@ static MACHINE_DRIVER_START( jack )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( tripool )
 
 	/* basic machine hardware */
@@ -877,6 +888,7 @@ static MACHINE_DRIVER_START( tripool )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_VBLANK_INT_HACK(irq0_line_hold,2) /* tripool needs 2 or the palette is broken */
 MACHINE_DRIVER_END
+#endif
 
 static INTERRUPT_GEN( joinem_interrupts )
 {
@@ -955,6 +967,7 @@ ROM_START( jack )
 	ROM_LOAD( "jgk.j10",      0x3000, 0x1000, CRC(eab890b2) SHA1(a5b83dff6bc6fd51f80db136fad8075262720f01) )
 ROM_END
 
+#if 0
 ROM_START( jack2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "jgk.j8",       0x0000, 0x1000, CRC(fe229e20) SHA1(191cfb7bb08d46cab713e23abd69f27db1685346) )
@@ -975,7 +988,8 @@ ROM_START( jack2 )
 	ROM_LOAD( "jgk.j11",      0x2000, 0x1000, CRC(fd14c525) SHA1(5e6a8274d008c5dd276aaf85f7f943810b5ac987) )
 	ROM_LOAD( "jgk.j10",      0x3000, 0x1000, CRC(eab890b2) SHA1(a5b83dff6bc6fd51f80db136fad8075262720f01) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( jack3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "jack8",        0x0000, 0x1000, CRC(632151d2) SHA1(080f29818d537474c821b9920427bda47f5a7254) )
@@ -996,7 +1010,8 @@ ROM_START( jack3 )
 	ROM_LOAD( "jgk.j11",      0x2000, 0x1000, CRC(fd14c525) SHA1(5e6a8274d008c5dd276aaf85f7f943810b5ac987) )
 	ROM_LOAD( "jgk.j10",      0x3000, 0x1000, CRC(eab890b2) SHA1(a5b83dff6bc6fd51f80db136fad8075262720f01) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( treahunt )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "thunt-1.f2",   0x0000, 0x1000, CRC(0b35858c) SHA1(b8f80c69fcbce71e1b85c8f39599f8bebfeb2585) )
@@ -1017,6 +1032,7 @@ ROM_START( treahunt )
 	ROM_LOAD( "thunt-10.a1",  0x2000, 0x1000, CRC(51ec7934) SHA1(f39d99c356d8d9960022fa2c068b5f7206404d85) )
 	ROM_LOAD( "thunt-11.a2",  0x3000, 0x1000, CRC(f9781143) SHA1(f168648a78240fdf02063d39f324838f4dfe9a56) )
 ROM_END
+#endif
 
 ROM_START( zzyzzyxx )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1040,6 +1056,7 @@ ROM_START( zzyzzyxx )
 	ROM_LOAD( "l.1a",         0x3000, 0x1000, CRC(ab421a83) SHA1(1cc3e1bcf9e90ffbf7bfeeb0caa8a4f63b34146a) )
 ROM_END
 
+#if 0
 ROM_START( zzyzzyxx2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a.2f",         0x0000, 0x1000, CRC(a9102e34) SHA1(80d71df7d235980603f35aa3f474aaf58fb39946) )
@@ -1061,7 +1078,8 @@ ROM_START( zzyzzyxx2 )
 	ROM_LOAD( "k.1b",         0x2000, 0x1000, CRC(b8b2b8cc) SHA1(e149fc91043f3233e10c81358b8624a4bc0baf4e) )
 	ROM_LOAD( "l.1a",         0x3000, 0x1000, CRC(ab421a83) SHA1(1cc3e1bcf9e90ffbf7bfeeb0caa8a4f63b34146a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( brix )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a",            0x0000, 0x1000, CRC(050e0d70) SHA1(f5e0ed0845443701233de194d9ce24ec35e03a27) )
@@ -1083,6 +1101,7 @@ ROM_START( brix )
 	ROM_LOAD( "k",            0x2000, 0x1000, CRC(c7d7e2a0) SHA1(9790e78abf4f57ddfcef8e5632699152f9440a67) )
 	ROM_LOAD( "l.1a",         0x3000, 0x1000, CRC(ab421a83) SHA1(1cc3e1bcf9e90ffbf7bfeeb0caa8a4f63b34146a) )
 ROM_END
+#endif
 
 ROM_START( freeze )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1105,6 +1124,7 @@ ROM_START( freeze )
 	ROM_LOAD( "freeze.2a",    0x3000, 0x1000, CRC(dd70ddd6) SHA1(d03cac0b4248da5d49ffac6ee57a3f8dd368731b) )
 ROM_END
 
+#if 0
 ROM_START( sucasino )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1",       	  0x0000, 0x1000, CRC(e116e979) SHA1(99b0c783ace93e643738a1a924cafb690d2c1127) )
@@ -1125,7 +1145,8 @@ ROM_START( sucasino )
 	ROM_LOAD( "10",      	  0x2000, 0x1000, CRC(3b0783ce) SHA1(880f258351a8b0d76abe433cc77d95b991ae1adc) )
 	/* 3000-3fff empty */
 ROM_END
-
+#endif
+#if 0
 ROM_START( tripool )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tri73a.bin",   0x0000, 0x1000, CRC(96893aa7) SHA1(ea1dc5824d89c1bb131850625a65d018a9127179) )
@@ -1143,7 +1164,8 @@ ROM_START( tripool )
 	ROM_LOAD( "tri93a.bin",   0x2000, 0x1000, CRC(35213782) SHA1(05d5a67ffa3d26377c54777917d3ba51677ebd28) )
 	ROM_LOAD( "tri105a.bin",  0x0000, 0x1000, CRC(366a753c) SHA1(30fa8d80e42287e3e8677aefd15beab384265728) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tripoola )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tri73a.bin",   0x0000, 0x1000, CRC(96893aa7) SHA1(ea1dc5824d89c1bb131850625a65d018a9127179) )
@@ -1161,6 +1183,7 @@ ROM_START( tripoola )
 	ROM_LOAD( "tri93a.bin",   0x2000, 0x1000, CRC(35213782) SHA1(05d5a67ffa3d26377c54777917d3ba51677ebd28) )
 	ROM_LOAD( "tri105a.bin",  0x0000, 0x1000, CRC(366a753c) SHA1(30fa8d80e42287e3e8677aefd15beab384265728) )
 ROM_END
+#endif
 
 ROM_START( joinem )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* main z80 cpu */
@@ -1278,7 +1301,7 @@ ROM Daughterboard
 
 
 */
-
+#if 0
 ROM_START( striv )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pr1.f2",       0x0000, 0x1000, CRC(dcf5da6e) SHA1(e88c8226ae4d4a0af717f0760e551e0ce4c79c5e) )
@@ -1315,8 +1338,8 @@ ROM_START( striv )
 	ROM_REGION( 0x2000, "user2", 0 ) // ? probably leftover / unused, it's a program rom from Hyper Olympic
 	ROM_LOAD( "tbfd0.u21",    0x0000, 0x2000, CRC(15b83099) SHA1(79827590d74f20c9a95723e06b05af2b15c34f5f) )
 ROM_END
-
-
+#endif
+#if 0
 static void treahunt_decode(running_machine *machine)
 {
 	int A;
@@ -1361,17 +1384,20 @@ static void treahunt_decode(running_machine *machine)
 		}
 	}
 }
+#endif
 
 static DRIVER_INIT( jack )
 {
 	timer_rate = 128;
 }
 
+#if 0
 static DRIVER_INIT( treahunt )
 {
 	timer_rate = 128;
 	treahunt_decode(machine);
 }
+#endif
 
 static DRIVER_INIT( zzyzzyxx )
 {
@@ -1392,7 +1418,7 @@ static DRIVER_INIT( loverboy )
 	timer_rate = 16;
 }
 
-
+#if 0
 static DRIVER_INIT( striv )
 {
 	UINT8 *ROM = memory_region(machine, "maincpu");
@@ -1429,19 +1455,21 @@ static DRIVER_INIT( striv )
 
 	timer_rate = 128;
 }
+#endif
+
 
 GAME( 1982, jack,     0,        jack,    jack,     jack,     ROT90, "Cinematronics", "Jack the Giantkiller (set 1)", 0 )
-GAME( 1982, jack2,    jack,     jack,    jack2,    jack,     ROT90, "Cinematronics", "Jack the Giantkiller (set 2)", 0 )
-GAME( 1982, jack3,    jack,     jack,    jack3,    jack,     ROT90, "Cinematronics", "Jack the Giantkiller (set 3)", 0 )
-GAME( 1982, treahunt, jack,     jack,    treahunt, treahunt, ROT90, "Hara Industries", "Treasure Hunt (bootleg?)", 0 )
+//GAME( 1982, jack2,    jack,     jack,    jack2,    jack,     ROT90, "Cinematronics", "Jack the Giantkiller (set 2)", 0 )
+//GAME( 1982, jack3,    jack,     jack,    jack3,    jack,     ROT90, "Cinematronics", "Jack the Giantkiller (set 3)", 0 )
+//GAME( 1982, treahunt, jack,     jack,    treahunt, treahunt, ROT90, "Hara Industries", "Treasure Hunt (bootleg?)", 0 )
 GAME( 1982, zzyzzyxx, 0,        jack,    zzyzzyxx, zzyzzyxx, ROT90, "Cinematronics + Advanced Microcomputer Systems", "Zzyzzyxx (set 1)", 0 )
-GAME( 1982, zzyzzyxx2,zzyzzyxx, jack,    zzyzzyxx, zzyzzyxx, ROT90, "Cinematronics + Advanced Microcomputer Systems", "Zzyzzyxx (set 2)", 0 )
-GAME( 1982, brix,     zzyzzyxx, jack,    zzyzzyxx, zzyzzyxx, ROT90, "Cinematronics + Advanced Microcomputer Systems", "Brix", 0 )
+//GAME( 1982, zzyzzyxx2,zzyzzyxx, jack,    zzyzzyxx, zzyzzyxx, ROT90, "Cinematronics + Advanced Microcomputer Systems", "Zzyzzyxx (set 2)", 0 )
+//GAME( 1982, brix,     zzyzzyxx, jack,    zzyzzyxx, zzyzzyxx, ROT90, "Cinematronics + Advanced Microcomputer Systems", "Brix", 0 )
 GAME( 1984, freeze,   0,        jack,    freeze,   jack,     ROT90, "Cinematronics", "Freeze", 0 )
-GAME( 1984, sucasino, 0,        jack,    sucasino, jack,     ROT90, "Data Amusement", "Super Casino", 0 )
-GAME( 1981, tripool,  0,        tripool, tripool,  jack,     ROT90, "Noma (Casino Tech license)", "Tri-Pool (Casino Tech)", 0 )
-GAME( 1981, tripoola, tripool,  tripool, tripool,  jack,     ROT90, "Noma (Costal Games license)", "Tri-Pool (Costal Games)", 0 )
+//GAME( 1984, sucasino, 0,        jack,    sucasino, jack,     ROT90, "Data Amusement", "Super Casino", 0 )
+//GAME( 1981, tripool,  0,        tripool, tripool,  jack,     ROT90, "Noma (Casino Tech license)", "Tri-Pool (Casino Tech)", 0 )
+//GAME( 1981, tripoola, tripool,  tripool, tripool,  jack,     ROT90, "Noma (Costal Games license)", "Tri-Pool (Costal Games)", 0 )
 GAME( 1986, joinem,   0,        joinem,  joinem,   zzyzzyxx, ROT90, "Global Corporation", "Joinem", 0 )
 GAME( 1983, loverboy, 0,        loverboy,loverboy, loverboy, ROT90, "G.T Enterprise Inc", "Lover Boy", 0 )
-GAME( 1985, striv,    0,        jack,    striv,    striv,    ROT270,"Hara Industries", "Super Triv", GAME_IMPERFECT_SOUND )
+//GAME( 1985, striv,    0,        jack,    striv,    striv,    ROT270,"Hara Industries", "Super Triv", GAME_IMPERFECT_SOUND )
 

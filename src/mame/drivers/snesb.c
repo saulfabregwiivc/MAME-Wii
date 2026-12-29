@@ -129,14 +129,15 @@ static READ8_HANDLER(ffight2b_coin_r)
 }
 
 /* Sonic blast man 2 turbo */
-
+#if 0
 static READ8_HANDLER(sb2b_75bd37_r)
 {
 	/* protection check */
 	static UINT8 cnt=0;
  	return ++cnt;
 }
-
+#endif
+#if 0
 static READ8_HANDLER(sb2b_6a6xxx_r)
 {
 	/* protection checks */
@@ -154,21 +155,25 @@ static READ8_HANDLER(sb2b_6a6xxx_r)
 
 	return 0;
 }
-
+#endif
+#if 0
 static READ8_HANDLER(sb2b_770071_r)
 {
  	return input_port_read(space->machine, "DSW");
 }
-
+#endif
+#if 0
 static READ8_HANDLER(sb2b_770079_r)
 {
  	return input_port_read(space->machine, "COIN");
 }
-
+#endif
+#if 0
 static READ8_HANDLER(sb2b_7xxx_r)
 {
 	return snes_ram[0xc07000 + offset];
 }
+#endif
 
 static ADDRESS_MAP_START( snesb_map, ADDRESS_SPACE_PROGRAM, 8)
 	AM_RANGE(0x000000, 0x2fffff) AM_READWRITE(snes_r_bank1, snes_w_bank1)	/* I/O and ROM (repeats for each bank) */
@@ -403,12 +408,12 @@ static INPUT_PORTS_START( ffight2b )
 	PORT_DIPNAME( 0x01, 0x01, "Player Bonus" ) PORT_DIPLOCATION("SW1:1")
 	PORT_DIPSETTING(    0x01, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x06, 0x04, "Game Level" ) PORT_DIPLOCATION("SW1:2,3")
+	PORT_DIPNAME( 0x06, 0x06, "Game Level" ) PORT_DIPLOCATION("SW1:2,3")
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x06, DEF_STR( Easy ) )
-	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:4,5")
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:4,5")
 	PORT_DIPSETTING(    0x00, "4" )
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x10, "2" )
@@ -429,7 +434,7 @@ static INPUT_PORTS_START( ffight2b )
 
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( sblast2b )
 	PORT_START("PAD1L")		/* IN 0 : Joypad 1 - L */
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_BUTTON3 ) PORT_NAME("P1 Button A") PORT_PLAYER(1)
@@ -540,6 +545,7 @@ static INPUT_PORTS_START( sblast2b )
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_COIN2 )
 
 INPUT_PORTS_END
+#endif
 
 static MACHINE_DRIVER_START( kinstb )
 	/* basic machine hardware */
@@ -630,9 +636,13 @@ static DRIVER_INIT( ffight2b )
 	DRIVER_INIT_CALL(snes);
 }
 
-
+#if 0
 static const UINT8 data_substitution0[] = {0x88,0x02,0x2a,0x08,0x28,0xaa,0x8a,0x0a,0xa2,0x00,0x80,0xa0,0x22,0xa8,0x82,0x20,};
+#endif
+#if 0
 static const UINT8 data_substitution1[] = {0x44,0x01,0x51,0x40,0x50,0x55,0x45,0x41,0x15,0x00,0x04,0x14,0x11,0x54,0x05,0x10,};
+#endif
+#if 0
 static const UINT8 address_substitution_low[] =
 {
 	0x32,0x35,0x3a,0x28,0x2a,0x0c,0x36,0x38,0x29,0x39,0x04,0x2c,0x21,0x23,0x3d,0x2d,
@@ -640,14 +650,16 @@ static const UINT8 address_substitution_low[] =
 	0x10,0x11,0x24,0x16,0x1b,0x0d,0x0e,0x12,0x13,0x05,0x22,0x34,0x1c,0x06,0x07,0x37,
 	0x08,0x3b,0x09,0x14,0x15,0x1d,0x0b,0x0f,0x1e,0x1f,0x2b,0x1a,0x03,0x20,0x3f,0x3e,
 };
-
+#endif
+#if 0
 static const UINT8  address_substitution_high[] =
 {
 	0x1b,0x15,0x08,0x1f,0x06,0x02,0x13,0x0a,0x1d,0x04,0x0e,0x00,0x17,0x0c,0x11,0x19,
 	0x16,0x0d,0x1c,0x07,0x10,0x03,0x1a,0x0b,0x12,0x05,0x0f,0x18,0x1e,0x01,0x14,0x09,
 	0x2b,0x25,0x28,0x2f,0x26,0x22,0x23,0x2a,0x2d,0x24,0x2e,0x20,0x27,0x2c,0x21,0x29
 };
-
+#endif
+#if 0
 static DRIVER_INIT( sblast2b )
 {
 	int i, cipherText, plainText, newAddress;
@@ -698,6 +710,7 @@ static DRIVER_INIT( sblast2b )
 
 	DRIVER_INIT_CALL(snes_hirom);
 }
+#endif
 
 ROM_START( kinstb )
 	ROM_REGION( 0x400000, "user3", 0 )
@@ -756,6 +769,7 @@ ROM_START( ffight2b )
 
 ROM_END
 
+#if 0
 ROM_START( sblast2b )
 	ROM_REGION( 0x180000, "user3", ROMREGION_ERASEFF )
 
@@ -770,7 +784,9 @@ ROM_START( sblast2b )
 	ROM_LOAD( "3.bin", 0x100000, 0x0080000, CRC(9e63a5ce) SHA1(1d18606fbb28b55a921fc37e1af1aff4caae9003) )
 
 ROM_END
+#endif
+
 
 GAME( 199?, kinstb,       0,     kinstb,	     kinstb,    kinstb,		ROT0, "bootleg",	"Killer Instinct (SNES bootleg)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
 GAME( 1996, ffight2b,     0,     kinstb,	     ffight2b,  ffight2b,	ROT0, "bootleg",	"Final Fight 2 (SNES bootleg)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1997, sblast2b,     0,     kinstb,	     sblast2b,  sblast2b,	ROT0, "bootleg",	"Sonic Blast Man 2 Special Turbo (SNES bootleg)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS)
+//GAME( 1997, sblast2b,     0,     kinstb,	     sblast2b,  sblast2b,	ROT0, "bootleg",	"Sonic Blast Man 2 Special Turbo (SNES bootleg)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS)

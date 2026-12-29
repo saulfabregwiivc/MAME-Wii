@@ -205,6 +205,7 @@ static READ8_DEVICE_HANDLER( punkshot_sound_r )
 	return k053260_r(device, 2 + offset);
 }
 
+#if 0
 static WRITE8_DEVICE_HANDLER( glfgreat_sound_w )
 {
 	k053260_w(device, offset, data);
@@ -212,12 +213,14 @@ static WRITE8_DEVICE_HANDLER( glfgreat_sound_w )
 	if (offset)
 		cputag_set_input_line_and_vector(device->machine, "audiocpu", 0, HOLD_LINE, 0xff);
 }
-
+#endif
+#if 0
 static READ16_HANDLER( prmrsocr_sound_r )
 {
 	return soundlatch3_r(space,0);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( prmrsocr_sound_cmd_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -227,19 +230,21 @@ static WRITE16_HANDLER( prmrsocr_sound_cmd_w )
 		else soundlatch2_w(space, 0, data);
 	}
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( prmrsocr_sound_irq_w )
 {
 	cputag_set_input_line_and_vector(space->machine, "audiocpu", 0, HOLD_LINE, 0xff);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( prmrsocr_audio_bankswitch_w )
 {
 	UINT8 *rom = memory_region(space->machine, "audiocpu") + 0x10000;
 
 	memory_set_bankptr(space->machine, 1,rom + (data & 7) * 0x4000);
 }
-
+#endif
 
 static READ8_HANDLER( tmnt_sres_r )
 {
@@ -342,6 +347,7 @@ static READ16_HANDLER( punkshot_kludge_r )
 
 
 /* protection simulation derived from a bootleg */
+#if 0
 static READ16_HANDLER( ssriders_protection_r )
 {
     int data = memory_read_word(space, 0x105a0a);
@@ -384,7 +390,8 @@ static READ16_HANDLER( ssriders_protection_r )
 			return 0xffff;
     }
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( ssriders_protection_w )
 {
 	if (offset == 1)
@@ -408,7 +415,7 @@ static WRITE16_HANDLER( ssriders_protection_w )
 		}
 	}
 }
-
+#endif
 
 
 /***************************************************************************
@@ -466,6 +473,7 @@ static READ16_HANDLER( blswhstl_coin_r )
 	return res ^ toggle;
 }
 
+#if 0
 static READ16_HANDLER( ssriders_eeprom_r )
 {
 	int res;
@@ -484,7 +492,8 @@ static READ16_HANDLER( ssriders_eeprom_r )
 	toggle ^= 0x04;
 	return res ^ toggle;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( sunsetbl_eeprom_r )
 {
 	int res;
@@ -503,6 +512,7 @@ static READ16_HANDLER( sunsetbl_eeprom_r )
 	toggle ^= 0x04;
 	return res ^ toggle;
 }
+#endif
 
 static WRITE16_HANDLER( blswhstl_eeprom_w )
 {
@@ -519,7 +529,7 @@ static WRITE16_HANDLER( blswhstl_eeprom_w )
 
 WRITE16_HANDLER( ssriders_eeprom_w );	/* in video/tmnt.c */
 
-
+#if 0
 static const eeprom_interface thndrx2_eeprom_interface =
 {
 	7,				/* address bits */
@@ -530,7 +540,8 @@ static const eeprom_interface thndrx2_eeprom_interface =
 	"0100000000000",/* lock command */
 	"0100110000000" /* unlock command */
 };
-
+#endif
+#if 0
 static NVRAM_HANDLER( thndrx2 )
 {
 	if (read_or_write)
@@ -548,7 +559,8 @@ static NVRAM_HANDLER( thndrx2 )
 			init_eeprom_count = 10;
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( thndrx2_in0_r )
 {
 	int res;
@@ -561,7 +573,8 @@ static READ16_HANDLER( thndrx2_in0_r )
 	}
 	return res;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( thndrx2_eeprom_r )
 {
 	int res;
@@ -575,7 +588,8 @@ static READ16_HANDLER( thndrx2_eeprom_r )
 	toggle ^= 0x0800;
 	return (res ^ toggle);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( thndrx2_eeprom_w )
 {
 	static int last;
@@ -598,8 +612,8 @@ static WRITE16_HANDLER( thndrx2_eeprom_w )
 		K052109_set_RMRD_line((data & 0x40) ? ASSERT_LINE : CLEAR_LINE);
 	}
 }
-
-
+#endif
+#if 0
 static READ16_HANDLER( prmrsocr_IN0_r )
 {
 	/* bit 9 is service button */
@@ -613,7 +627,8 @@ static READ16_HANDLER( prmrsocr_IN0_r )
 	}
 	return res;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( prmrsocr_eeprom_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -631,6 +646,7 @@ static WRITE16_HANDLER( prmrsocr_eeprom_w )
 		eeprom_set_clock_line((data & 0x0400) ? ASSERT_LINE : CLEAR_LINE);
 	}
 }
+#endif
 
 static READ16_HANDLER( cuebrick_nv_r )
 {
@@ -779,7 +795,7 @@ static ADDRESS_MAP_START( blswhstl_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x780700, 0x78071f) AM_WRITE(K053251_lsb_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( glfgreat_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM	/* main RAM */
@@ -801,8 +817,8 @@ static ADDRESS_MAP_START( glfgreat_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x200000, 0x207fff) AM_READWRITE(K052109_word_noA12_r, K052109_word_noA12_w)
 	AM_RANGE(0x300000, 0x3fffff) AM_READ(glfgreat_rom_r)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( prmrsocr_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM	/* main RAM */
@@ -823,12 +839,12 @@ static ADDRESS_MAP_START( prmrsocr_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x280000, 0x280001) AM_WRITE(watchdog_reset16_w)
 	AM_RANGE(0x300000, 0x33ffff) AM_READ(prmrsocr_rom_r)
 ADDRESS_MAP_END
+#endif
+#if 0
+static UINT16 *tmnt2_1c0800;
+#endif
+static UINT16 *tmnt2_rom, *sunset_104000;;
 
-
-static UINT16 *tmnt2_1c0800,*sunset_104000;
-static UINT16 *tmnt2_rom;
-
-#if 1
 INLINE UINT32 tmnt2_get_word(UINT32 addr)
 {
 	if (addr <= 0x07ffff/2) return(tmnt2_rom[addr]); else
@@ -837,6 +853,7 @@ INLINE UINT32 tmnt2_get_word(UINT32 addr)
 	return(0);
 }
 
+#if 0
 static void tmnt2_put_word(const address_space *space, UINT32 addr, UINT16 data)
 {
 	UINT32 offs;
@@ -852,7 +869,8 @@ static void tmnt2_put_word(const address_space *space, UINT32 addr, UINT16 data)
 	}
 	else if (addr >= 0x104000/2 && addr <= 0x107fff/2) sunset_104000[addr-0x104000/2] = data;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( tmnt2_1c0800_w )
 {
 	UINT32 src_addr, dst_addr, mod_addr, attr1, code, attr2, cbase, cmod, color;
@@ -968,7 +986,8 @@ static WRITE16_HANDLER( tmnt2_1c0800_w )
 	tmnt2_put_word(space, dst_addr +  6, (UINT32)xoffs);
 	tmnt2_put_word(space, dst_addr + 12, attr2 | color);
 }
-#else // for reference; do not remove
+#endif
+#ifdef FOR_REFERENCE // for reference; do not remove
 static WRITE16_HANDLER( tmnt2_1c0800_w )
 {
     COMBINE_DATA( tmnt2_1c0800 + offset);
@@ -1055,7 +1074,7 @@ logerror("copy command %04x sprite %08x data %08x: %04x%04x %04x%04x  modifiers 
     }
 }
 #endif
-
+#if 0
 static ADDRESS_MAP_START( tmnt2_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM AM_BASE(&tmnt2_rom)
 	AM_RANGE(0x104000, 0x107fff) AM_RAM AM_BASE(&sunset_104000)	/* main RAM */
@@ -1080,8 +1099,8 @@ static ADDRESS_MAP_START( tmnt2_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x5c0700, 0x5c071f) AM_WRITE(K053251_lsb_w)
 	AM_RANGE(0x600000, 0x603fff) AM_READWRITE(K052109_word_r, K052109_word_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ssriders_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0bffff) AM_ROM
 	AM_RANGE(0x104000, 0x107fff) AM_RAM	/* main RAM */
@@ -1106,8 +1125,8 @@ static ADDRESS_MAP_START( ssriders_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x5c0700, 0x5c071f) AM_WRITE(K053251_lsb_w)
 	AM_RANGE(0x600000, 0x603fff) AM_READWRITE(K052109_word_r, K052109_word_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( sunsetbl_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0bffff) AM_ROM
 	AM_RANGE(0x104000, 0x107fff) AM_RAM	/* main RAM */
@@ -1132,8 +1151,8 @@ static ADDRESS_MAP_START( sunsetbl_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00600, 0xc00601) AM_DEVREADWRITE8("oki", okim6295_r, okim6295_w, 0x00ff)
 	AM_RANGE(0x75d288, 0x75d289) AM_READNOP	// read repeatedly in some test menus (PC=181f2)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( thndrx2_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM	/* main RAM */
@@ -1150,8 +1169,7 @@ static ADDRESS_MAP_START( thndrx2_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x700000, 0x700007) AM_READWRITE(K051937_word_r, K051937_word_w)
 	AM_RANGE(0x700400, 0x7007ff) AM_READWRITE(K051960_word_r, K051960_word_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 static ADDRESS_MAP_START( mia_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -1191,14 +1209,14 @@ static ADDRESS_MAP_START( lgtnfght_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xc02f) AM_DEVREADWRITE("konami", k053260_r, k053260_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( glfgreat_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0xf000, 0xf7ff) AM_RAM
 	AM_RANGE(0xf800, 0xf82f) AM_DEVREADWRITE("konami", k053260_r, k053260_w)
 	AM_RANGE(0xfa00, 0xfa00) AM_WRITE(sound_arm_nmi_w)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( ssriders_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xefff) AM_ROM
@@ -1208,7 +1226,7 @@ static ADDRESS_MAP_START( ssriders_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xfc00, 0xfc00) AM_WRITE(sound_arm_nmi_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( thndrx2_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xefff) AM_ROM
 	AM_RANGE(0xf000, 0xf7ff) AM_RAM
@@ -1216,17 +1234,20 @@ static ADDRESS_MAP_START( thndrx2_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xfa00, 0xfa00) AM_WRITE(sound_arm_nmi_w)
 	AM_RANGE(0xfc00, 0xfc2f) AM_DEVREADWRITE("konami", k053260_r, k053260_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( k054539_ctrl_r )
 {
 	return k054539_r(device,0x200+offset);
 }
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( k054539_ctrl_w )
 {
 	k054539_w(device,0x200+offset,data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( prmrsocr_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_READWRITE(SMH_BANK(1), SMH_ROM)
@@ -1238,7 +1259,7 @@ static ADDRESS_MAP_START( prmrsocr_audio_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf003, 0xf003) AM_READ(soundlatch2_r)
 	AM_RANGE(0xf800, 0xf800) AM_WRITE(prmrsocr_audio_bankswitch_w)
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( cuebrick )
 	PORT_START("COINS")
@@ -1258,13 +1279,13 @@ static INPUT_PORTS_START( cuebrick )
 	KONAMI16_LSB( 2, IPT_BUTTON3, IPT_UNUSED )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x00, "7" )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_UNUSED )
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x18, "30K 80K" )
 	PORT_DIPSETTING(    0x10, "50K 100K" )
 	PORT_DIPSETTING(    0x08, "50K" )
@@ -1315,13 +1336,13 @@ static INPUT_PORTS_START( mia )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x00, "7" )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_UNUSED )
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x18, "30K 80K" )
 	PORT_DIPSETTING(    0x10, "50K 100K" )
 	PORT_DIPSETTING(    0x08, "50K" )
@@ -1389,7 +1410,7 @@ static INPUT_PORTS_START( tmnt )
 	PORT_DIPSETTING(    0x09, DEF_STR( 1C_7C ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
@@ -1426,6 +1447,7 @@ static INPUT_PORTS_START( tmnt )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tmnt2p )
 	PORT_START("COINS")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1454,7 +1476,7 @@ static INPUT_PORTS_START( tmnt2p )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
@@ -1490,6 +1512,7 @@ static INPUT_PORTS_START( tmnt2p )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( punkshot )
 	PORT_START("DSW1/DSW2")
@@ -1577,6 +1600,7 @@ static INPUT_PORTS_START( punkshot )
 	KONAMI16_MSB( 4, IPT_UNKNOWN, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( punksht2 )
 	PORT_START("DSW1/DSW2")
 	PORT_DIPNAME( 0x000f, 0x000f, DEF_STR( Coinage ) )
@@ -1661,6 +1685,7 @@ static INPUT_PORTS_START( punksht2 )
 	PORT_START("P3/P4")
 	PORT_BIT( 0xffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( lgtnfght )
 	PORT_START("COINS")
@@ -1680,7 +1705,7 @@ static INPUT_PORTS_START( lgtnfght )
 	KONAMI16_LSB( 2, IPT_BUTTON3, IPT_UNKNOWN )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -1743,6 +1768,7 @@ static INPUT_PORTS_START( blswhstl )
 	PORT_BIT( 0xfc, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( glfgreat )
 	PORT_START("DSW1/DSW2")
 	KONAMI_COINAGE(DEF_STR( Free_Play ), "No Coin B")
@@ -1804,7 +1830,8 @@ static INPUT_PORTS_START( glfgreat )
 	KONAMI16_LSB( 3, IPT_BUTTON3, IPT_BUTTON4 )
 	KONAMI16_MSB( 4, IPT_BUTTON3, IPT_BUTTON4 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( ssriders )
 	PORT_START("COINS")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1837,7 +1864,8 @@ static INPUT_PORTS_START( ssriders )
 	PORT_BIT( 0x60, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* unused? */
 	PORT_SERVICE_NO_TOGGLE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( ssridr4p )
 	PORT_START("COINS")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1870,9 +1898,10 @@ static INPUT_PORTS_START( ssridr4p )
 	PORT_BIT( 0x60, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* unused? */
 	PORT_SERVICE_NO_TOGGLE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
 /* Same as 'ssridr4p', but additional Start button for each player.
    COIN3, COIN4, SERVICE3 and SERVICE4 only have an effect in the "test mode". */
+#if 0
 static INPUT_PORTS_START( ssrid4ps )
 	PORT_START("COINS")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1905,8 +1934,9 @@ static INPUT_PORTS_START( ssrid4ps )
 	PORT_BIT( 0x60, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* unused? */
 	PORT_SERVICE_NO_TOGGLE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
 /* Version for the bootleg, which has the service switch a little different */
+#if 0
 static INPUT_PORTS_START( sunsetbl )
 	PORT_START("COINS")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1939,7 +1969,8 @@ static INPUT_PORTS_START( sunsetbl )
 	PORT_BIT( 0x60, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* unused? */
 	PORT_SERVICE_NO_TOGGLE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( qgakumon )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_PLAYER(1)	// Joystick control : Left
@@ -1986,7 +2017,8 @@ static INPUT_PORTS_START( qgakumon )
 	PORT_BIT( 0x60, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* unused? */
 	PORT_SERVICE_NO_TOGGLE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( thndrx2 )
 	PORT_START("P1/COINS")
 	KONAMI16_LSB( 1, IPT_UNKNOWN, IPT_START1 )
@@ -2010,7 +2042,8 @@ static INPUT_PORTS_START( thndrx2 )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( prmrsocr )
 	PORT_START("P1/COINS")
 	KONAMI16_LSB( 1, IPT_UNKNOWN, IPT_START1 )
@@ -2042,7 +2075,7 @@ static INPUT_PORTS_START( prmrsocr )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static void cuebrick_irq_handler(const device_config *device, int state)
 {
@@ -2318,7 +2351,7 @@ static MACHINE_DRIVER_START( blswhstl )
 MACHINE_DRIVER_END
 
 
-
+#if 0
 static const gfx_layout zoomlayout =
 {
 	16,16,
@@ -2331,10 +2364,13 @@ static const gfx_layout zoomlayout =
 			8*64, 9*64, 10*64, 11*64, 12*64, 13*64, 14*64, 15*64 },
 	16*64
 };
+#endif
+#if 0
 static GFXDECODE_START( glfgreat )
 	GFXDECODE_ENTRY( "gfx3", 0, zoomlayout, 0x400, 16 )
 GFXDECODE_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( glfgreat )
 
 	/* basic machine hardware */
@@ -2369,20 +2405,22 @@ static MACHINE_DRIVER_START( glfgreat )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static void sound_nmi(const device_config *device)
 {
 	cputag_set_input_line(device->machine, "audiocpu", INPUT_LINE_NMI, PULSE_LINE);
 }
-
+#endif
+#if 0
 static const k054539_interface k054539_config =
 {
 	NULL,
 	NULL,
 	sound_nmi
 };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( prmrsocr )
 
 	/* basic machine hardware */
@@ -2420,8 +2458,8 @@ static MACHINE_DRIVER_START( prmrsocr )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( tmnt2 )
 
 	/* basic machine hardware */
@@ -2465,8 +2503,8 @@ static MACHINE_DRIVER_START( tmnt2 )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.75)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.75)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( ssriders )
 
 	/* basic machine hardware */
@@ -2506,8 +2544,8 @@ static MACHINE_DRIVER_START( ssriders )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.70)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.70)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( sunsetbl )
 
 	/* basic machine hardware */
@@ -2540,7 +2578,8 @@ static MACHINE_DRIVER_START( sunsetbl )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( thndrx2 )
 
 	/* basic machine hardware */
@@ -2580,8 +2619,7 @@ static MACHINE_DRIVER_START( thndrx2 )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.75)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.75)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -2632,6 +2670,7 @@ ROM_START( mia )
 	ROM_LOAD( "808d01.d4",    0x00000, 0x20000, CRC(fd4d37c0) SHA1(ef91c6e7bb57c27a9a51729fffd1bfe3e806fb61) ) /* samples for 007232 */
 ROM_END
 
+#if 0
 ROM_START( mia2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "808s20.h17",   0x00000, 0x20000, CRC(caa2897f) SHA1(58f69586d1cd49acf64cf34a69a9ba88dba0923c) )
@@ -2656,6 +2695,7 @@ ROM_START( mia2 )
 	ROM_REGION( 0x20000, "konami", 0 )	/* 128k for the samples */
 	ROM_LOAD( "808d01.d4",    0x00000, 0x20000, CRC(fd4d37c0) SHA1(ef91c6e7bb57c27a9a51729fffd1bfe3e806fb61) ) /* samples for 007232 */
 ROM_END
+#endif 
 
 ROM_START( tmnt )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
@@ -2691,6 +2731,7 @@ ROM_START( tmnt )
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
 
+#if 0
 ROM_START( tmntu )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963-r23.j17",      0x00000, 0x20000, CRC(a7f61195) SHA1(db231ffb045f512040793b6815bcb998cee04c3d) )
@@ -2724,7 +2765,8 @@ ROM_START( tmntu )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmntua )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963-j23.j17",      0x00000, 0x20000, CRC(f77314e2) SHA1(aeb7a397a17b6ff587e3c536286a4942975e7a20) )
@@ -2758,7 +2800,8 @@ ROM_START( tmntua )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmht )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963-f23.j17",   0x00000, 0x20000, CRC(9cb5e461) SHA1(b693e61070d6ce7ac59ff3f0a824cfefb37b33eb) )
@@ -2792,7 +2835,8 @@ ROM_START( tmht )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmntj )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963_223.j17",  0x00000, 0x20000, CRC(0d34a5ff) SHA1(a387f3e7c727dc66ebb0e1f40e4ab8dc83f647e5) )
@@ -2826,7 +2870,8 @@ ROM_START( tmntj )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmht2p )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963-u23.j17",      0x00000, 0x20000, CRC(58bec748) SHA1(6cf146d6de8ef01c0705394d135abebc3aeaae16) )
@@ -2860,7 +2905,8 @@ ROM_START( tmht2p )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmht2pa )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963-_23.j17",      0x00000, 0x20000, CRC(8698061a) SHA1(f01aa535e8fb63fb57cd06c0ad6bb7720fe14a84) )
@@ -2894,7 +2940,8 @@ ROM_START( tmht2pa )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmnt2pj )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "963-123.j17",      0x00000, 0x20000, CRC(6a3527c9) SHA1(a5a8cbec3fae3f37d4d82a7700cec3c96c6a362f) )
@@ -2928,7 +2975,8 @@ ROM_START( tmnt2pj )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmnt2po )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 2*128k and 2*64k for 68000 code */
 	ROM_LOAD16_BYTE( "tmnt123.j17",  0x00000, 0x20000, CRC(2d905183) SHA1(38c77a08733f9da1dc6f1c510a2c8dac34848787) )
@@ -2962,6 +3010,7 @@ ROM_START( tmnt2po )
 	ROM_REGION( 0x80000, "title", 0 )	/* 512k for the title music sample */
 	ROM_LOAD( "963a25.d5",      0x00000, 0x80000, CRC(fca078c7) SHA1(3e1124d72c9db4cb11d8de6c44b7aeca967f44e1) )
 ROM_END
+#endif
 
 ROM_START( punkshot )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
@@ -2983,6 +3032,7 @@ ROM_START( punkshot )
 	ROM_LOAD( "907d04.d3",    0x0000, 0x80000, CRC(090feb5e) SHA1(2394907b62ff0724c277642caf6375239249e2d7) )
 ROM_END
 
+#if 0
 ROM_START( punkshot2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "907m02.i7",    0x00000, 0x20000, CRC(59e14575) SHA1(249fc98a2d5fa3e4779438c37d22c0256be8d3fa) )
@@ -3002,7 +3052,8 @@ ROM_START( punkshot2 )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "907d04.d3",    0x0000, 0x80000, CRC(090feb5e) SHA1(2394907b62ff0724c277642caf6375239249e2d7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( punkshotj )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "907z02.i7",    0x00000, 0x20000, CRC(7a3a5c89) SHA1(240967b911df8939b048bbcdfcac668455fc82e9) )
@@ -3022,6 +3073,7 @@ ROM_START( punkshotj )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "907d04.d3",    0x0000, 0x80000, CRC(090feb5e) SHA1(2394907b62ff0724c277642caf6375239249e2d7) )
 ROM_END
+#endif
 
 ROM_START( lgtnfght )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
@@ -3043,6 +3095,7 @@ ROM_START( lgtnfght )
 	ROM_LOAD( "939a04.c5",    0x0000, 0x80000, CRC(c24e2b6e) SHA1(affc142883c2383afd08dcf156e48709ceca49fd) )
 ROM_END
 
+#if 0
 ROM_START( lgtnfghtu )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "939m02.e11",   0x00000, 0x20000, CRC(61a12184) SHA1(f6d82aa0a444f885fd1e5d3d1464798b639a1710) )
@@ -3062,7 +3115,8 @@ ROM_START( lgtnfghtu )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "939a04.c5",    0x0000, 0x80000, CRC(c24e2b6e) SHA1(affc142883c2383afd08dcf156e48709ceca49fd) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( lgtnfghta )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "939j_02.e11",   0x00000, 0x20000, CRC(bbbb4a74) SHA1(5ba5bb1a5b48a99aafc2b5b5bafe755566eda0e9) )
@@ -3082,7 +3136,8 @@ ROM_START( lgtnfghta )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "939a04.c5",    0x0000, 0x80000, CRC(c24e2b6e) SHA1(affc142883c2383afd08dcf156e48709ceca49fd) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( trigon )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "939j02.e11",   0x00000, 0x20000, CRC(38381d1b) SHA1(d4ddf883f61e5d48143cf467ba3c9c5b37f7e790) )
@@ -3102,6 +3157,7 @@ ROM_START( trigon )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "939a04.c5",    0x0000, 0x80000, CRC(c24e2b6e) SHA1(affc142883c2383afd08dcf156e48709ceca49fd) )
 ROM_END
+#endif
 
 ROM_START( blswhstl )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 4*128k for 68000 code */
@@ -3125,6 +3181,7 @@ ROM_START( blswhstl )
 	ROM_LOAD( "060e04.d1",  0x0000, 0x100000, CRC(c680395d) SHA1(acde593a5ec501e89c8aaca6c4fbacf707a727e1) )
 ROM_END
 
+#if 0
 ROM_START( detatwin )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 4*128k for 68000 code */
 	ROM_LOAD16_BYTE( "060_j02.e09", 0x000000, 0x20000, CRC(11b761ac) SHA1(1a143b0a43da48bdcfe085a2a9d1a2de0329fafd) )
@@ -3146,7 +3203,8 @@ ROM_START( detatwin )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "060e04.d1",  0x0000, 0x100000, CRC(c680395d) SHA1(acde593a5ec501e89c8aaca6c4fbacf707a727e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( glfgreat )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "061l02.1h",   0x000000, 0x20000, CRC(ac7399f4) SHA1(27f95bd41cb550ea0395a93138066896b834551e) )
@@ -3176,7 +3234,8 @@ ROM_START( glfgreat )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "061e04.1d",    0x0000, 0x100000, CRC(7921d8df) SHA1(19ca4850ec489cca245e90a41bfc22493cd52263) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( glfgreatj )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "061j02.1h",   0x000000, 0x20000, CRC(7f0d95f4) SHA1(20b66cb07ca350dcc11d781511d04988bcff9019) )
@@ -3206,7 +3265,8 @@ ROM_START( glfgreatj )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "061e04.1d",    0x0000, 0x100000, CRC(7921d8df) SHA1(19ca4850ec489cca245e90a41bfc22493cd52263) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmnt2 )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 4*128k for 68000 code */
 	ROM_LOAD16_BYTE( "063uaa02.e8",  0x000000, 0x20000, CRC(58d5c93d) SHA1(6618678ec2da33d2ee6335cca7c9d49e9148b799) )
@@ -3232,7 +3292,8 @@ ROM_START( tmnt2 )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "063b06",  0x0000, 0x200000, CRC(1e510aa5) SHA1(02b9bd6bb6b098026a620e4d671c40a31ad9e318) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmnt22pu )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 4*128k for 68000 code */
 	ROM_LOAD16_BYTE( "063uda02.e8",  0x000000, 0x20000, CRC(aadffe3a) SHA1(f20eaef64f81b91726675006aa45807b0841f046) )
@@ -3258,7 +3319,8 @@ ROM_START( tmnt22pu )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "063b06",  0x0000, 0x200000, CRC(1e510aa5) SHA1(02b9bd6bb6b098026a620e4d671c40a31ad9e318) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmht22pe )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 4*128k for 68000 code */
 	ROM_LOAD16_BYTE( "063eba02.e8",  0x000000, 0x20000, CRC(99409094) SHA1(18059da85c59eb6ce193111bb8c7bd6601b1e698) )
@@ -3284,7 +3346,8 @@ ROM_START( tmht22pe )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "063b06",  0x0000, 0x200000, CRC(1e510aa5) SHA1(02b9bd6bb6b098026a620e4d671c40a31ad9e318) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tmnt2a )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 4*128k for 68000 code */
 	ROM_LOAD16_BYTE( "063ada02.e8",  0x000000, 0x20000, CRC(4f11b587) SHA1(111051da23ce7035405b4d12c0f18dcc1d6c8ddc) )
@@ -3310,7 +3373,8 @@ ROM_START( tmnt2a )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "063b06",  0x0000, 0x200000, CRC(1e510aa5) SHA1(02b9bd6bb6b098026a620e4d671c40a31ad9e318) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( qgakumon )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 4*256k for 68000 code */
 	ROM_LOAD16_BYTE( "248jaa02.8e",  0x000000, 0x40000, CRC(fab79410) SHA1(8b1a8946ee65505608cf026c9fca87365ccef089) )
@@ -3332,7 +3396,8 @@ ROM_START( qgakumon )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "248a06.1d",       0x0000, 0x200000, CRC(0fba1def) SHA1(f2ba23213effd06f14c7a179acea974c78c2198f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssriders )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064eac02.8e",  0x000000, 0x40000, CRC(5a5425f4) SHA1(213226558d772f3ae573ee851b881536ce2faa2a) )
@@ -3354,7 +3419,8 @@ ROM_START( ssriders )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersebd )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064ebd02.8e",  0x000000, 0x40000, CRC(8deef9ac) SHA1(406ef2b022a59ed958674f432ed50f6ed37fd3c4) )
@@ -3376,7 +3442,8 @@ ROM_START( ssridersebd )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersebc )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064ebc02.8e",  0x000000, 0x40000, CRC(9bd7d164) SHA1(492abdaf62fe7cb72b7e53076a05c987503c738a) )
@@ -3398,7 +3465,8 @@ ROM_START( ssridersebc )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssriderseaa )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064eaa02.8e",   0x000000, 0x40000, CRC(4844660f) SHA1(d2ef7a1b20f09cb63564e62dfe09bfed098a0faa) )
@@ -3420,7 +3488,8 @@ ROM_START( ssriderseaa )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersuda )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064uda02.8e",  0x000000, 0x40000, CRC(5129a6b7) SHA1(8892d7043e7b0aee9eaffde9fa9bfd9bbfb7f15f) )
@@ -3442,7 +3511,8 @@ ROM_START( ssridersuda )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersuac )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064uac02.8e",  0x000000, 0x40000, CRC(870473b6) SHA1(2e2fd5c6df3fa8da6655699043e08a8f918ef63c) )
@@ -3464,7 +3534,8 @@ ROM_START( ssridersuac )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersubc )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064ubc02.8e",  0x000000, 0x40000, CRC(aca7fda5) SHA1(318fdefbea70724e95f2537b1915bc3a7abbb644) )
@@ -3486,7 +3557,8 @@ ROM_START( ssridersubc )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersabd )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064abd02.8e",  0x000000, 0x40000, CRC(713406cb) SHA1(23769413bfce6cf7039437d0fa25a7b4b9c86387) )
@@ -3508,7 +3580,8 @@ ROM_START( ssridersabd )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersadd )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064add02.8e",  0x000000, 0x40000, CRC(06b0138e) SHA1(6d8e00a62faae1b87fafed288a920edd5456b660) )
@@ -3530,7 +3603,8 @@ ROM_START( ssridersadd )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersjbd )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 2*256k and 2*128k for 68000 code */
 	ROM_LOAD16_BYTE( "064jbd02.8e",  0x000000, 0x40000, CRC(7acdc1e3) SHA1(09679403abe695758d01fb0161168bc93888f915) )
@@ -3552,7 +3626,8 @@ ROM_START( ssridersjbd )
 	ROM_REGION( 0x100000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "064e06.1d",    0x0000, 0x100000, CRC(59810df9) SHA1(a0affc6330bdbfab1447dc0cf13c20ff708c2c71) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ssridersb )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 2*32k for 68000 code */
 	ROM_LOAD16_WORD_SWAP( "sunsetb.03",   0x000000, 0x080000, CRC(37ffe90b) SHA1(3f8542243f2a0c0718056672a906b70af5894a86) )
@@ -3573,7 +3648,8 @@ ROM_START( ssridersb )
 	ROM_LOAD( "sunsetb.01",   0x000000, 0x080000, CRC(1a8b5ca2) SHA1(4101686c7bf3243273a52fca046b252fc3c78721) )
 	ROM_LOAD( "sunsetb.02",   0x080000, 0x080000, CRC(5d485523) SHA1(478119cb6273d870ca04a66e9b964ca0424f6fbd) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( thndrx2 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 2*32k for 68000 code */
 	ROM_LOAD16_BYTE( "073-ea-l02.11c", 0x000000, 0x20000, CRC(eae02b51) SHA1(ac513919b183d5353792418e6190c484c5cf1bcd) )
@@ -3593,7 +3669,8 @@ ROM_START( thndrx2 )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "073-b04.2d",   0x0000, 0x80000, CRC(05287a0b) SHA1(10784b8be6a93a5ebf22a884f99c116e51ae8743) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( thndrx2a )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 2*32k for 68000 code */
 	ROM_LOAD16_BYTE( "073-aa-m02.11c", 0x000000, 0x20000, CRC(5b5b4cc0) SHA1(9f67169fba4523e2893e5ecf17b1be8cdedba83e) )
@@ -3613,7 +3690,8 @@ ROM_START( thndrx2a )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "073-b04.2d",   0x0000, 0x80000, CRC(05287a0b) SHA1(10784b8be6a93a5ebf22a884f99c116e51ae8743) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( thndrx2j )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 2*32k for 68000 code */
 	ROM_LOAD16_BYTE( "073-ja-k02.11c", 0x000000, 0x20000, CRC(0c8b2d3f) SHA1(44ca5d96d8f85ae2760df4e1c339916e0a76143f) )
@@ -3633,7 +3711,8 @@ ROM_START( thndrx2j )
 	ROM_REGION( 0x80000, "konami", 0 )	/* samples for the 053260 */
 	ROM_LOAD( "073-b04.2d",   0x0000, 0x80000, CRC(05287a0b) SHA1(10784b8be6a93a5ebf22a884f99c116e51ae8743) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( prmrsocr )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 2*256k for 68000 code */
 	ROM_LOAD16_BYTE( "101eab08.1h", 0x000000, 0x40000, CRC(47208de6) SHA1(fe4ef56688d4a50f67a604357e7beea785106cd1) ) // 3.bin
@@ -3661,7 +3740,8 @@ ROM_START( prmrsocr )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 054539 */
 	ROM_LOAD( "101a06.1d",    0x0000, 0x200000, CRC(4f48e043) SHA1(f50e8642d9d3a028c243777640e7cd13da1abf86) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( prmrsocrj )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 2*256k for 68000 code */
 	ROM_LOAD16_BYTE( "101jab08.1h", 0x000000, 0x40000, CRC(c22b528c) SHA1(6c96ba573f7bb5be1d52d9352f57d7a402bc96b4) )
@@ -3689,6 +3769,7 @@ ROM_START( prmrsocrj )
 	ROM_REGION( 0x200000, "konami", 0 )	/* samples for the 054539 */
 	ROM_LOAD( "101a06.1d",    0x0000, 0x200000, CRC(4f48e043) SHA1(f50e8642d9d3a028c243777640e7cd13da1abf86) )
 ROM_END
+#endif
 
 static DRIVER_INIT( gfx )
 {
@@ -3922,12 +4003,14 @@ static void shuffle(UINT8 *buf,int len)
 	shuffle(buf + len,len);
 }
 
+#if 0
 static DRIVER_INIT( glfgreat )
 {
 	/* ROMs are interleaved at byte level */
 	shuffle(memory_region(machine, "gfx1"),memory_region_length(machine, "gfx1"));
 	shuffle(memory_region(machine, "gfx2"),memory_region_length(machine, "gfx2"));
 }
+#endif
 
 static DRIVER_INIT( cuebrick )
 {
@@ -3942,55 +4025,55 @@ static DRIVER_INIT( cuebrick )
 GAME( 1989, cuebrick, 0,        cuebrick, cuebrick, cuebrick, ROT0,  "Konami", "Cue Brick (World version D)", 0 )
 
 GAME( 1989, mia,      0,        mia,      mia,      mia,      ROT0,  "Konami", "M.I.A. - Missing in Action (version T)", 0 )
-GAME( 1989, mia2,     mia,      mia,      mia,      mia,      ROT0,  "Konami", "M.I.A. - Missing in Action (version S)", 0 )
+//GAME( 1989, mia2,     mia,      mia,      mia,      mia,      ROT0,  "Konami", "M.I.A. - Missing in Action (version S)", 0 )
 
 GAME( 1989, tmnt,     0,        tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (World 4 Players)", 0 )
-GAME( 1989, tmntu,    tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (US 4 Players, set 1)", 0 )
-GAME( 1989, tmntua,   tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (US 4 Players, set 2)", 0 )
-GAME( 1989, tmht,     tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Hero Turtles (UK 4 Players)", 0 )
-GAME( 1990, tmntj,    tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (Japan 4 Players)", 0 )
-GAME( 1989, tmht2p,   tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Hero Turtles (UK 2 Players, set 1)", 0 )
-GAME( 1989, tmht2pa,  tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Hero Turtles (UK 2 Players, set 2)", 0 )
-GAME( 1990, tmnt2pj,  tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (Japan 2 Players)", 0 )
-GAME( 1989, tmnt2po,  tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (Oceania 2 Players)", 0 )
+//GAME( 1989, tmntu,    tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (US 4 Players, set 1)", 0 )
+//GAME( 1989, tmntua,   tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (US 4 Players, set 2)", 0 )
+//GAME( 1989, tmht,     tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Hero Turtles (UK 4 Players)", 0 )
+//GAME( 1990, tmntj,    tmnt,     tmnt,     tmnt,     tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (Japan 4 Players)", 0 )
+//GAME( 1989, tmht2p,   tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Hero Turtles (UK 2 Players, set 1)", 0 )
+//GAME( 1989, tmht2pa,  tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Hero Turtles (UK 2 Players, set 2)", 0 )
+//GAME( 1990, tmnt2pj,  tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (Japan 2 Players)", 0 )
+//GAME( 1989, tmnt2po,  tmnt,     tmnt,     tmnt2p,   tmnt,     ROT0,  "Konami", "Teenage Mutant Ninja Turtles (Oceania 2 Players)", 0 )
 
 GAME( 1990, punkshot, 0,        punkshot, punkshot, gfx,      ROT0,  "Konami", "Punk Shot (US 4 Players)", 0 )
-GAME( 1990, punkshot2,punkshot, punkshot, punksht2, gfx,      ROT0,  "Konami", "Punk Shot (US 2 Players)", 0 )
-GAME( 1990, punkshotj,punkshot, punkshot, punksht2, gfx,      ROT0,  "Konami", "Punk Shot (Japan 2 Players)", 0 )
+//GAME( 1990, punkshot2,punkshot, punkshot, punksht2, gfx,      ROT0,  "Konami", "Punk Shot (US 2 Players)", 0 )
+//GAME( 1990, punkshotj,punkshot, punkshot, punksht2, gfx,      ROT0,  "Konami", "Punk Shot (Japan 2 Players)", 0 )
 
 GAME( 1990, lgtnfght, 0,        lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Lightning Fighters (World)", 0 )
-GAME( 1990, lgtnfghta,lgtnfght, lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Lightning Fighters (Asia)", 0 )
-GAME( 1990, lgtnfghtu,lgtnfght, lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Lightning Fighters (US)", 0 )
-GAME( 1990, trigon,   lgtnfght, lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Trigon (Japan)", 0 )
+//GAME( 1990, lgtnfghta,lgtnfght, lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Lightning Fighters (Asia)", 0 )
+//GAME( 1990, lgtnfghtu,lgtnfght, lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Lightning Fighters (US)", 0 )
+//GAME( 1990, trigon,   lgtnfght, lgtnfght, lgtnfght, gfx,      ROT90, "Konami", "Trigon (Japan)", 0 )
 
 GAME( 1991, blswhstl, 0,        blswhstl, blswhstl, gfx,      ROT90, "Konami", "Bells & Whistles (Version L)", 0 )
-GAME( 1991, detatwin, blswhstl, blswhstl, blswhstl, gfx,      ROT90, "Konami", "Detana!! Twin Bee (Japan ver. J)", 0 )
+//GAME( 1991, detatwin, blswhstl, blswhstl, blswhstl, gfx,      ROT90, "Konami", "Detana!! Twin Bee (Japan ver. J)", 0 )
 
-GAME( 1991, glfgreat, 0,        glfgreat, glfgreat, glfgreat, ROT0,  "Konami", "Golfing Greats", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
-GAME( 1991, glfgreatj,glfgreat, glfgreat, glfgreat, glfgreat, ROT0,  "Konami", "Golfing Greats (Japan)", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1991, glfgreat, 0,        glfgreat, glfgreat, glfgreat, ROT0,  "Konami", "Golfing Greats", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1991, glfgreatj,glfgreat, glfgreat, glfgreat, glfgreat, ROT0,  "Konami", "Golfing Greats (Japan)", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
 
-GAME( 1991, tmnt2,    0,        tmnt2,    ssridr4p, gfx,      ROT0,  "Konami", "Teenage Mutant Ninja Turtles - Turtles in Time (4 Players ver UAA)", 0 ) // ver. UAA
-GAME( 1991, tmnt2a,   tmnt2,    tmnt2,    ssrid4ps, gfx,      ROT0,  "Konami", "Teenage Mutant Ninja Turtles - Turtles in Time (4 Players ver ADA)", 0 ) // ver. ADA
-GAME( 1991, tmht22pe, tmnt2,    tmnt2,    ssriders, gfx,      ROT0,  "Konami", "Teenage Mutant Hero Turtles - Turtles in Time (2 Players ver EBA)",  0 ) // ver. EBA
-GAME( 1991, tmnt22pu, tmnt2,    tmnt2,    ssriders, gfx,      ROT0,  "Konami", "Teenage Mutant Ninja Turtles - Turtles in Time (2 Players ver UDA)", 0 ) // ver. UDA
+//GAME( 1991, tmnt2,    0,        tmnt2,    ssridr4p, gfx,      ROT0,  "Konami", "Teenage Mutant Ninja Turtles - Turtles in Time (4 Players ver UAA)", 0 ) // ver. UAA
+//GAME( 1991, tmnt2a,   tmnt2,    tmnt2,    ssrid4ps, gfx,      ROT0,  "Konami", "Teenage Mutant Ninja Turtles - Turtles in Time (4 Players ver ADA)", 0 ) // ver. ADA
+//GAME( 1991, tmht22pe, tmnt2,    tmnt2,    ssriders, gfx,      ROT0,  "Konami", "Teenage Mutant Hero Turtles - Turtles in Time (2 Players ver EBA)",  0 ) // ver. EBA
+//GAME( 1991, tmnt22pu, tmnt2,    tmnt2,    ssriders, gfx,      ROT0,  "Konami", "Teenage Mutant Ninja Turtles - Turtles in Time (2 Players ver UDA)", 0 ) // ver. UDA
 
-GAME( 1993, qgakumon, 0,        tmnt2,    qgakumon, gfx,      ROT0,  "Konami", "Quiz Gakumon no Susume (Japan ver. JA2 Type L)", 0 )
+//GAME( 1993, qgakumon, 0,        tmnt2,    qgakumon, gfx,      ROT0,  "Konami", "Quiz Gakumon no Susume (Japan ver. JA2 Type L)", 0 )
 
-GAME( 1991, ssriders,    0,        ssriders, ssridr4p, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver EAC)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersebd, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver EBD)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersebc, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver EBC)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersuda, ssriders, ssriders, ssrid4ps, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver UDA)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssriderseaa, ssriders, ssriders, ssrid4ps, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver EAA)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersuac, ssriders, ssriders, ssridr4p, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver UAC)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersubc, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver UBC)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersabd, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver ABD)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersadd, ssriders, ssriders, ssrid4ps, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver ADD)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersjbd, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver JBD)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, ssridersb,   ssriders, sunsetbl, sunsetbl, gfx,      ROT0,  "Konami", "Sunset Riders (bootleg 4 Players ver ADD)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssriders,    0,        ssriders, ssridr4p, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver EAC)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersebd, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver EBD)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersebc, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver EBC)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersuda, ssriders, ssriders, ssrid4ps, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver UDA)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssriderseaa, ssriders, ssriders, ssrid4ps, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver EAA)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersuac, ssriders, ssriders, ssridr4p, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver UAC)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersubc, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver UBC)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersabd, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver ABD)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersadd, ssriders, ssriders, ssrid4ps, gfx,      ROT0,  "Konami", "Sunset Riders (4 Players ver ADD)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersjbd, ssriders, ssriders, ssriders, gfx,      ROT0,  "Konami", "Sunset Riders (2 Players ver JBD)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, ssridersb,   ssriders, sunsetbl, sunsetbl, gfx,      ROT0,  "Konami", "Sunset Riders (bootleg 4 Players ver ADD)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
 
-GAME( 1991, thndrx2,  0,        thndrx2,  thndrx2,  gfx,      ROT0,  "Konami", "Thunder Cross II (World)", 0 )
-GAME( 1991, thndrx2a, thndrx2,  thndrx2,  thndrx2,  gfx,      ROT0,  "Konami", "Thunder Cross II (Asia)", 0 )
-GAME( 1991, thndrx2j, thndrx2,  thndrx2,  thndrx2,  gfx,      ROT0,  "Konami", "Thunder Cross II (Japan)", 0 )
+//GAME( 1991, thndrx2,  0,        thndrx2,  thndrx2,  gfx,      ROT0,  "Konami", "Thunder Cross II (World)", 0 )
+//GAME( 1991, thndrx2a, thndrx2,  thndrx2,  thndrx2,  gfx,      ROT0,  "Konami", "Thunder Cross II (Asia)", 0 )
+//GAME( 1991, thndrx2j, thndrx2,  thndrx2,  thndrx2,  gfx,      ROT0,  "Konami", "Thunder Cross II (Japan)", 0 )
 
-GAME( 1993, prmrsocr, 0,        prmrsocr, prmrsocr, glfgreat, ROT0,  "Konami", "Premier Soccer (ver EAB)", 0 )
-GAME( 1993, prmrsocrj,prmrsocr, prmrsocr, prmrsocr, glfgreat, ROT0,  "Konami", "Premier Soccer (ver JAB)", 0 )
+//GAME( 1993, prmrsocr, 0,        prmrsocr, prmrsocr, glfgreat, ROT0,  "Konami", "Premier Soccer (ver EAB)", 0 )
+//GAME( 1993, prmrsocrj,prmrsocr, prmrsocr, prmrsocr, glfgreat, ROT0,  "Konami", "Premier Soccer (ver JAB)", 0 )

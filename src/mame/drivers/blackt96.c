@@ -46,6 +46,7 @@ Added Dip Locations based on Service Mode
 Is this based on some Seta / Taito HW design, the sprite-tilemaps look familiar
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/pic16c5x/pic16c5x.h"
@@ -503,5 +504,6 @@ ROM_START( blackt96 )
 	ROM_LOAD16_BYTE( "9",  0x00000, 0x10000, CRC(81a4cf4c) SHA1(94b2bbcbc8327d9babbc3b222bd88954c7e7b80e) )
 	ROM_LOAD16_BYTE( "10", 0x00001, 0x10000, CRC(b78232a2) SHA1(36a4f01011faf64e46b73f0082ab04843ac8b0e2) )
 ROM_END
+#endif
 
-GAME( 1996, blackt96,    0,        blackt96,    blackt96,    0, ROT0,  "D.G.R.M.", "Black Touch '96", GAME_NOT_WORKING | GAME_NO_SOUND )
+//GAME( 1996, blackt96,    0,        blackt96,    blackt96,    0, ROT0,  "D.G.R.M.", "Black Touch '96", GAME_NOT_WORKING | GAME_NO_SOUND )

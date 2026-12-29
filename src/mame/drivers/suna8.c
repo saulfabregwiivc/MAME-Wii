@@ -80,19 +80,21 @@ static DRIVER_INIT( hardhead )
 }
 
 /* Non encrypted bootleg */
+#if 0
 static DRIVER_INIT( hardhedb )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
 	memory_set_decrypted_region(space, 0x0000, 0x7fff, memory_region(machine, "maincpu") + 0x48000);
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
+#endif
 
 /***************************************************************************
                                 Brick Zone
 ***************************************************************************/
 
 /* !! BRICKZN3 !! */
-
+#if 0
 static UINT8 *brickzn_decrypt(running_machine *machine)
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -135,7 +137,8 @@ static UINT8 *brickzn_decrypt(running_machine *machine)
 
 	return decrypt;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( brickzn )
 {
 	UINT8	*RAM	=	memory_region(machine, "maincpu");
@@ -166,7 +169,8 @@ static DRIVER_INIT( brickzn )
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 	memory_configure_bank_decrypted(machine, 1, 0, 16, decrypt + 0x10000, 0x4000);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( brickzn3 )
 {
 	UINT8	*RAM	=	memory_region(machine, "maincpu");
@@ -197,7 +201,7 @@ static DRIVER_INIT( brickzn3 )
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 	memory_configure_bank_decrypted(machine, 1, 0, 16, decrypt + 0x10000, 0x4000);
 }
-
+#endif
 
 /***************************************************************************
                                 Hard Head 2
@@ -289,7 +293,7 @@ rom13:  0?, 1y, 2n, 3n      ?,?,?,? (palettes)
 /***************************************************************************
                                 Star Fighter
 ***************************************************************************/
-
+#if 0
 static DRIVER_INIT( starfigh )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -352,12 +356,12 @@ static DRIVER_INIT( starfigh )
 
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
-
+#endif
 
 /***************************************************************************
                                 Spark Man
 ***************************************************************************/
-
+#if 0
 static DRIVER_INIT( sparkman )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -420,7 +424,7 @@ static DRIVER_INIT( sparkman )
 
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
-
+#endif
 /***************************************************************************
 
 
@@ -785,19 +789,23 @@ ADDRESS_MAP_END
 /***************************************************************************
                                 Star Fighter
 ***************************************************************************/
-
+#if 0
 static UINT8 spritebank_latch;
+#endif
+#if 0
 static WRITE8_HANDLER( starfigh_spritebank_latch_w )
 {
 	spritebank_latch = (data >> 2) & 1;
 	if (data & ~0x04) 	logerror("CPU #0 - PC %04X: unknown spritebank bits: %02X\n",cpu_get_pc(space->cpu),data);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( starfigh_spritebank_w )
 {
 	suna8_spritebank = spritebank_latch;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( starfigh_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM										// ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)								// Banked ROM
@@ -815,29 +823,32 @@ static ADDRESS_MAP_START( starfigh_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc800, 0xdfff) AM_RAM									// RAM
 	AM_RANGE(0xe000, 0xffff) AM_READWRITE(suna8_banked_spriteram_r, suna8_banked_spriteram_w)	// Sprites (Banked)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Spark Man
 ***************************************************************************/
 
 /* Probably wrong: */
+#if 0
 static WRITE8_HANDLER( sparkman_nmi_w )
 {
 	suna8_nmi_enable = data & 0x01;
 	if (data & ~0x01) 	logerror("CPU #0 - PC %04X: unknown nmi bits: %02X\n",cpu_get_pc(space->cpu),data);
 }
-
+#endif
 /*
     7654 321-
     ---- ---0   Flip Screen
 */
+#if 0
 static WRITE8_HANDLER( sparkman_flipscreen_w )
 {
 	flip_screen_set(space->machine, data & 0x01);
 	if (data & ~0x01) 	logerror("CPU #0 - PC %04X: unknown flipscreen bits: %02X\n",cpu_get_pc(space->cpu),data);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( sparkman_leds_w )
 {
 	set_led_status(0, data & 0x01);
@@ -845,22 +856,24 @@ static WRITE8_HANDLER( sparkman_leds_w )
 	coin_counter_w(0, data & 0x04);
 	if (data & ~0x07)	logerror("CPU#0  - PC %06X: unknown leds bits: %02X\n",cpu_get_pc(space->cpu),data);
 }
-
+#endif
 /*
     7654 32--
     ---- --1-   Ram Bank
     ---- ---0   Ram Bank?
 */
+#if 0
 static WRITE8_HANDLER( sparkman_spritebank_w )
 {
 	suna8_spritebank = (data >> 1) & 1;
 	if (data & ~0x02) 	logerror("CPU #0 - PC %04X: unknown spritebank bits: %02X\n",cpu_get_pc(space->cpu),data);
 }
-
+#endif
 /*
     7654 ----
     ---- 3210   ROM Bank
 */
+#if 0
 static WRITE8_HANDLER( sparkman_rombank_w )
 {
 	int bank = data & 0x0f;
@@ -870,12 +883,14 @@ static WRITE8_HANDLER( sparkman_rombank_w )
 	memory_set_bank(space->machine, 1, bank);
 	suna8_rombank = data;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( sparkman_c0a3_r )
 {
 	return (video_screen_get_frame_number(space->machine->primary_screen) & 1) ? 0x80 : 0;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( sparkman_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM									// ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)							// Banked ROM
@@ -895,7 +910,7 @@ static ADDRESS_MAP_START( sparkman_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc800, 0xdfff) AM_RAM									// RAM
 	AM_RANGE(0xe000, 0xffff) AM_READWRITE(suna8_banked_spriteram_r, suna8_banked_spriteram_w	)	// Sprites (Banked)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
 
@@ -1040,7 +1055,7 @@ static INPUT_PORTS_START( hardhead )
 	PORT_DIPNAME( 0x04, 0x04, "Play Together" )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -1106,7 +1121,7 @@ static INPUT_PORTS_START( rranger )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Allow_Continue ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x20, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -1124,7 +1139,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Brick Zone
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( brickzn )
 
 	PORT_START("P1") // Player 1 - $c100
@@ -1170,7 +1185,7 @@ static INPUT_PORTS_START( brickzn )
 	PORT_DIPNAME( 0x04, 0x04, "Play Together" )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x38, 0x18, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x30, "10K" )
 	PORT_DIPSETTING(    0x28, "30K" )
 	PORT_DIPSETTING(    0x18, "50K, Every 50K" )
@@ -1179,7 +1194,7 @@ static INPUT_PORTS_START( brickzn )
 	PORT_DIPSETTING(    0x08, "100K, Every 100K" )
 	PORT_DIPSETTING(    0x00, "200K, Every 100K" )
 	PORT_DIPSETTING(    0x38, DEF_STR( None ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -1192,7 +1207,7 @@ static INPUT_PORTS_START( brickzn )
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_X ) PORT_SENSITIVITY(50) PORT_KEYDELTA(0) PORT_REVERSE
 
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                         Hard Head 2 / Star Fighter
@@ -1240,7 +1255,7 @@ static INPUT_PORTS_START( hardhea2 )
 	PORT_DIPNAME( 0x04, 0x04, "Play Together" )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x38, 0x18, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x30, "10K" )
 	PORT_DIPSETTING(    0x28, "30K" )
 	PORT_DIPSETTING(    0x18, "50K, Every 50K" )
@@ -1249,7 +1264,7 @@ static INPUT_PORTS_START( hardhea2 )
 	PORT_DIPSETTING(    0x08, "100K, Every 100K" )
 	PORT_DIPSETTING(    0x00, "200K, Every 100K" )
 	PORT_DIPSETTING(    0x38, DEF_STR( None ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -1271,7 +1286,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Spark Man
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( sparkman )
 
 	PORT_START("P1") // Player 1 - $c000
@@ -1314,7 +1329,7 @@ static INPUT_PORTS_START( sparkman )
 	PORT_DIPNAME( 0x04, 0x04, "Play Together" )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x38, 0x18, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x38, "10K" )
 	PORT_DIPSETTING(    0x28, "30K" )
 	PORT_DIPSETTING(    0x18, "50K, Every 50K" )
@@ -1323,7 +1338,7 @@ static INPUT_PORTS_START( sparkman )
 	PORT_DIPSETTING(    0x08, "100K, Every 100K" )
 	PORT_DIPSETTING(    0x00, "200K, Every 100K" )
 	PORT_DIPSETTING(    0x30, DEF_STR( None ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -1340,7 +1355,7 @@ static INPUT_PORTS_START( sparkman )
 	PORT_BIT(  0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
 
@@ -1529,11 +1544,13 @@ static const ym3812_interface brickzn_ym3812_interface =
 	soundirq	/* IRQ Line */
 };
 
+#if 0
 static INTERRUPT_GEN( brickzn_interrupt )
 {
 	if (cpu_getiloops(device)) cpu_set_input_line(device, INPUT_LINE_NMI, PULSE_LINE);
 	else				 cpu_set_input_line(device, 0, HOLD_LINE);
 }
+#endif
 
 static MACHINE_DRIVER_START( brickzn )
 
@@ -1626,7 +1643,7 @@ MACHINE_DRIVER_END
 /***************************************************************************
                                 Star Fighter
 ***************************************************************************/
-
+#if 0
 static const ay8910_interface starfigh_ay8910_interface =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -1636,7 +1653,8 @@ static const ay8910_interface starfigh_ay8910_interface =
 	DEVCB_DEVICE_HANDLER("samples", suna8_play_samples_w),
 	DEVCB_DEVICE_HANDLER("samples", suna8_samples_number_w)
 };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( starfigh )
 
 	/* basic machine hardware */
@@ -1681,12 +1699,12 @@ static MACHINE_DRIVER_START( starfigh )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.50)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                 Spark Man
 ***************************************************************************/
-
+#if 0
 static INTERRUPT_GEN( sparkman_interrupt )
 {
 	if (cpu_getiloops(device))
@@ -1695,7 +1713,8 @@ static INTERRUPT_GEN( sparkman_interrupt )
 	}
 	else cpu_set_input_line(device, 0, HOLD_LINE);
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( sparkman )
 
 	/* basic machine hardware */
@@ -1739,7 +1758,7 @@ static MACHINE_DRIVER_START( sparkman )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.50)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -1811,6 +1830,7 @@ ROM_START( hardhead )
 	ROM_LOAD( "p14", 0x0000, 0x8000, CRC(41314ac1) SHA1(1ac9213b0ac4ce9fe6256e93875672e128a5d069) )
 ROM_END
 
+#if 0
 ROM_START( hardheadb )
 	ROM_REGION( 0x48000+0x8000, "maincpu", 0 ) /* Main Z80 Code */
 	ROM_LOAD( "1_27512.l6",  0x48000, 0x8000, CRC(bb4aa9ac) SHA1(da6310a1034cf610139d74fc30dd13e5fbd1d8dd) ) // 1988,9,14 (already decrypted)
@@ -1840,7 +1860,8 @@ ROM_START( hardheadb )
 	ROM_REGION( 0x8000, "samples", 0 )	/* Samples */
 	ROM_LOAD( "p14", 0x0000, 0x8000, CRC(41314ac1) SHA1(1ac9213b0ac4ce9fe6256e93875672e128a5d069) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pop_hh )
 	ROM_REGION( 0x48000+0x8000, "maincpu", 0 ) /* Main Z80 Code */
 	ROM_LOAD( "1_27512.l6",  0x48000, 0x8000, CRC(bb4aa9ac) SHA1(da6310a1034cf610139d74fc30dd13e5fbd1d8dd) ) // 1988,9,14 (already decrypted)
@@ -1869,7 +1890,7 @@ ROM_START( pop_hh )
 	ROM_REGION( 0x8000, "samples", 0 )	/* Samples */
 	ROM_LOAD( "p14", 0x0000, 0x8000, CRC(41314ac1) SHA1(1ac9213b0ac4ce9fe6256e93875672e128a5d069) ) // 14_27256.m11
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -1955,6 +1976,7 @@ ROM_START( rranger )
 	ROM_LOAD( "13", 0x38000, 0x8000, CRC(9809fee8) SHA1(b7e0664702d0c1f77247d7c76a381b24687a09ea) )
 ROM_END
 
+#if 0
 ROM_START( sranger )
 	ROM_REGION( 0x48000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "r1", 0x00000, 0x8000, CRC(4eef1ede) SHA1(713074400e27f6983f97ce73e522a1d687961317) )	// V 2.0 1988,4,15
@@ -1981,7 +2003,8 @@ ROM_START( sranger )
 	ROM_LOAD( "12",  0x30000, 0x8000, CRC(c59c0ec7) SHA1(80003f3e33610a84f6e194918276d5f60145b00e) )
 	ROM_LOAD( "13",  0x38000, 0x8000, CRC(9809fee8) SHA1(b7e0664702d0c1f77247d7c76a381b24687a09ea) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( srangerb )
 	ROM_REGION( 0x48000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "r1bt", 0x00000, 0x8000, CRC(40635e7c) SHA1(741290ad640e941774d496a329cd29198ab83463) )	// NYWACORPORATION LTD 88-1-07
@@ -2009,7 +2032,8 @@ ROM_START( srangerb )
 	ROM_LOAD( "12",  0x30000, 0x8000, CRC(c59c0ec7) SHA1(80003f3e33610a84f6e194918276d5f60145b00e) )
 	ROM_LOAD( "13",  0x38000, 0x8000, CRC(9809fee8) SHA1(b7e0664702d0c1f77247d7c76a381b24687a09ea) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( srangerw )
 	ROM_REGION( 0x48000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "w1", 0x00000, 0x8000, CRC(2287d3fc) SHA1(cc2dab587ca50fc4371d2861ac842cd81370f868) )	// 88,2,28
@@ -2036,7 +2060,7 @@ ROM_START( srangerw )
 	ROM_LOAD( "12",  0x30000, 0x8000, CRC(c59c0ec7) SHA1(80003f3e33610a84f6e194918276d5f60145b00e) )
 	ROM_LOAD( "13",  0x38000, 0x8000, CRC(9809fee8) SHA1(b7e0664702d0c1f77247d7c76a381b24687a09ea) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2066,7 +2090,7 @@ YM3812
 Large epoxy(?) module near the cpu's.
 
 ***************************************************************************/
-
+#if 0
 ROM_START( brickzn )
 	ROM_REGION( 0x50000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "brickzon.009", 0x00000, 0x08000, CRC(1ea68dea) SHA1(427152a26b062c5e77089de49c1da69369d4d557) )	// V5.0 1992,3,3
@@ -2087,7 +2111,8 @@ ROM_START( brickzn )
 	ROM_LOAD( "brickzon.004", 0x80000, 0x20000, CRC(2be5f335) SHA1(dc870a3c5303cb2ea1fea4a25f53db016ed5ecee) )
 	ROM_LOAD( "brickzon.006", 0xa0000, 0x20000, CRC(bbf31081) SHA1(1fdbd0e0853082345225e18df340184a7a604b78) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( brickzn3 )
 	ROM_REGION( 0x50000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "39",           0x00000, 0x08000, CRC(043380bd) SHA1(7eea7cc7d754815df233879b4a9d3d88eac5b28d) )	// V3.0 1992,1,23
@@ -2108,8 +2133,7 @@ ROM_START( brickzn3 )
 	ROM_LOAD( "brickzon.001", 0x80000, 0x20000, CRC(6970ada9) SHA1(5cfe5dcf25af7aff67ee5d78eb963d598251025f) )
 	ROM_LOAD( "brickzon.003", 0xa0000, 0x20000, CRC(2e4f194b) SHA1(86da1a582ea274f2af96d3e3e2ac72bcaf3638cb) )
 ROM_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -2178,7 +2202,7 @@ ROM_END
                                 Star Fighter
 
 ***************************************************************************/
-
+#if 0
 ROM_START( starfigh )
 	ROM_REGION( 0x50000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "starfgtr.l1", 0x00000, 0x08000, CRC(f93802c6) SHA1(4005b06b69dd440dfb6385766386a1168e73288f) )	// V.1
@@ -2211,7 +2235,7 @@ ROM_START( starfigh )
 	ROM_LOAD( "starfgtr.a6", 0xd0000, 0x10000, CRC(4a33f6f3) SHA1(daa0a1a43b1b60e2f05b9934fdd6b5f285a0b93a) )
 	ROM_RELOAD(              0xf0000, 0x10000             )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2226,7 +2250,7 @@ Sound is a Yamaha YM3812 and a  AY-3-8910A
 24mhz crystal
 
 ***************************************************************************/
-
+#if 0
 ROM_START( sparkman )
 	ROM_REGION( 0x50000, "maincpu", 0 )		/* Main Z80 Code */
 	ROM_LOAD( "sparkman.e7", 0x00000, 0x08000, CRC(d89c5780) SHA1(177f0ae21c00575a7eb078e86f3a790fc95211e4) )	/* "SPARK MAN MAIN PROGRAM 1989,8,12 K.H.T (SUNA ELECTRPNICS) V 2.0 SOULE KOREA" */
@@ -2255,7 +2279,7 @@ ROM_START( sparkman )
 	ROM_REGION( 0x8000, "samples2", 0 )		/* Samples */
 	ROM_LOAD( "sprkman.b11", 0x0000, 0x8000, CRC(d6823a62) SHA1(f8ce748aa7bdc9c95799dd111fd872717e46d416) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2270,18 +2294,19 @@ static DRIVER_INIT( suna8 )
 	memory_configure_bank(machine, 1, 0, 16, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
 
+
 /* Working Games */
 GAME( 1988, rranger,  0,        rranger,  rranger,  suna8,    ROT0,  "SunA (Sharp Image license)", "Rough Ranger (v2.0)", 0)
 GAME( 1988, hardhead, 0,        hardhead, hardhead, hardhead, ROT0,  "SunA", "Hard Head" , 0)
-GAME( 1988, hardheadb,hardhead, hardhead, hardhead, hardhedb, ROT0,  "bootleg", "Hard Head (bootleg)" , 0)
-GAME( 1988, pop_hh,   hardhead, hardhead, hardhead, hardhedb, ROT0,  "bootleg", "Popper (Hard Head bootleg)" , 0)
+//GAME( 1988, hardheadb,hardhead, hardhead, hardhead, hardhedb, ROT0,  "bootleg", "Hard Head (bootleg)" , 0)
+//GAME( 1988, pop_hh,   hardhead, hardhead, hardhead, hardhedb, ROT0,  "bootleg", "Popper (Hard Head bootleg)" , 0)
 GAME( 1991, hardhea2, 0,        hardhea2, hardhea2, hardhea2, ROT0,  "SunA", "Hard Head 2 (v2.0)" , 0 )
 
 /* Non Working Games */
-GAME( 1988, sranger,  rranger,  rranger,  rranger,  suna8,    ROT0,  "SunA", "Super Ranger (v2.0)", GAME_NOT_WORKING )
-GAME( 1988, srangerb, rranger,  rranger,  rranger,  suna8,    ROT0,  "bootleg", "Super Ranger (bootleg)", GAME_NOT_WORKING )
-GAME( 1988, srangerw, rranger,  rranger,  rranger,  suna8,    ROT0,  "SunA (WDK license)", "Super Ranger (WDK)", GAME_NOT_WORKING )
-GAME( 1989, sparkman, 0,        sparkman, sparkman, sparkman, ROT0,  "SunA", "Spark Man (v 2.0)", GAME_NOT_WORKING )
-GAME( 1990, starfigh, 0,        starfigh, hardhea2, starfigh, ROT90, "SunA", "Star Fighter (v1)", GAME_NOT_WORKING )
-GAME( 1992, brickzn,  0,        brickzn,  brickzn,  brickzn,  ROT90, "SunA", "Brick Zone (v5.0)", GAME_NOT_WORKING )
-GAME( 1992, brickzn3, brickzn,  brickzn,  brickzn,  brickzn3, ROT90, "SunA", "Brick Zone (v4.0)", GAME_NOT_WORKING )
+//GAME( 1988, sranger,  rranger,  rranger,  rranger,  suna8,    ROT0,  "SunA", "Super Ranger (v2.0)", GAME_NOT_WORKING )
+//GAME( 1988, srangerb, rranger,  rranger,  rranger,  suna8,    ROT0,  "bootleg", "Super Ranger (bootleg)", GAME_NOT_WORKING )
+//GAME( 1988, srangerw, rranger,  rranger,  rranger,  suna8,    ROT0,  "SunA (WDK license)", "Super Ranger (WDK)", GAME_NOT_WORKING )
+//GAME( 1989, sparkman, 0,        sparkman, sparkman, sparkman, ROT0,  "SunA", "Spark Man (v 2.0)", GAME_NOT_WORKING )
+//GAME( 1990, starfigh, 0,        starfigh, hardhea2, starfigh, ROT90, "SunA", "Star Fighter (v1)", GAME_NOT_WORKING )
+//GAME( 1992, brickzn,  0,        brickzn,  brickzn,  brickzn,  ROT90, "SunA", "Brick Zone (v5.0)", GAME_NOT_WORKING )
+//GAME( 1992, brickzn3, brickzn,  brickzn,  brickzn,  brickzn3, ROT90, "SunA", "Brick Zone (v4.0)", GAME_NOT_WORKING )

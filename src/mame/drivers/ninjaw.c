@@ -440,6 +440,7 @@ static ADDRESS_MAP_START( ninjaw_slave_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x360000, 0x360007) AM_READWRITE(TC0110PCR_word_2_r,TC0110PCR_step1_word_2_w)	/* palette (3rd screen) */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( darius2_master_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0bffff) AM_ROM
 	AM_RANGE(0x0c0000, 0x0cffff) AM_RAM							/* main ram */
@@ -459,7 +460,8 @@ static ADDRESS_MAP_START( darius2_master_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x350000, 0x350007) AM_READWRITE(TC0110PCR_word_1_r,TC0110PCR_step1_word_1_w)	/* palette (2nd screen) */
 	AM_RANGE(0x360000, 0x360007) AM_READWRITE(TC0110PCR_word_2_r,TC0110PCR_step1_word_2_w)	/* palette (3rd screen) */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( darius2_slave_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x05ffff) AM_ROM
 	AM_RANGE(0x080000, 0x08ffff) AM_RAM														/* main ram */
@@ -469,7 +471,7 @@ static ADDRESS_MAP_START( darius2_slave_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x260000, 0x263fff) AM_RAM AM_SHARE(2)
 	AM_RANGE(0x280000, 0x293fff) AM_READWRITE(TC0100SCN_word_0_r,TC0100SCN_triple_screen_w)	/* tilemaps (1st screen/all screens) */
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************/
 
@@ -537,14 +539,16 @@ static INPUT_PORTS_START( ninjaw )
 INPUT_PORTS_END
 
 /* Can't use PORT_INCLUDE because of PORT_DIPLOCATION */
+#if 0
 static INPUT_PORTS_START( ninjawj )
 	PORT_INCLUDE(ninjaw)
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD_LOC(SW1)
 INPUT_PORTS_END
-
+#endif
 /* Can't use PORT_INCLUDE because of PORT_DIPLOCATION */
+#if 0
 static INPUT_PORTS_START( darius2 )
 	PORT_INCLUDE(ninjaw)
 
@@ -567,7 +571,7 @@ static INPUT_PORTS_START( darius2 )
 	PORT_DIPSETTING(    0x08, "every 800k" )
 	PORT_DIPSETTING(    0x04, "every 900k" )
 	PORT_DIPSETTING(    0x00, "every 1000k" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -579,7 +583,7 @@ static INPUT_PORTS_START( darius2 )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
+#endif
 
 /***********************************************************
                 GFX DECODING
@@ -753,7 +757,7 @@ static MACHINE_DRIVER_START( ninjaw )
 //  MDRV_SOUND_ADD("subwoofer", SUBWOOFER, 0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( darius2 )
 
 	/* basic machine hardware */
@@ -825,7 +829,7 @@ static MACHINE_DRIVER_START( darius2 )
 
 //  MDRV_SOUND_ADD("subwoofer", SUBWOOFER, 0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                     DRIVERS
@@ -887,6 +891,7 @@ ROM_START( ninjaw )
 	ROM_LOAD( "b31-26.58", 0x00000, 0x200, CRC(13e5fe15) SHA1(c973c7965954a2a0b427908f099592ed89cf0ff0) )
 ROM_END
 
+#if 0
 ROM_START( ninjawj )
 	ROM_REGION( 0xc0000, "maincpu", 0 )	/* 256K for 68000 CPUA code */
 	ROM_LOAD16_BYTE( "b31_30.35", 0x00000, 0x10000, CRC(056edd9f) SHA1(8922cede80b31ce0f7a00c8cab13d835464c6058) )
@@ -942,7 +947,8 @@ ROM_START( ninjawj )
 	ROM_LOAD( "b31-25.38", 0x00000, 0x200, CRC(a0b4ba48) SHA1(dc9a46366a0cbf63a609f177c3d3ba9675416662) )
 	ROM_LOAD( "b31-26.58", 0x00000, 0x200, CRC(13e5fe15) SHA1(c973c7965954a2a0b427908f099592ed89cf0ff0) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( darius2 )
 	ROM_REGION( 0xc0000, "maincpu", 0 )	/* 256K for 68000 CPUA code */
 	ROM_LOAD16_BYTE( "c07-32-1", 0x00000, 0x10000, CRC(216c8f6a) SHA1(493b0779b99a228911f56ef9d2d4a3945683bec0) )
@@ -985,6 +991,7 @@ ROM_START( darius2 )
 	ROM_REGION( 0x80000, "ym.deltat", 0 )	/* Delta-T samples */
 	ROM_LOAD( "c07-12.107", 0x00000, 0x80000, CRC(e0b71258) SHA1(0258e308b643d723475824752ebffc4ea29d1ac4) )
 ROM_END
+#endif
 
 static STATE_POSTLOAD( ninjaw_postload )
 {
@@ -1013,6 +1020,6 @@ static MACHINE_RESET( ninjaw )
 /* Working Games */
 
 GAME( 1987, ninjaw,   0,      ninjaw,  ninjaw,   0,  ROT0, "Taito Corporation Japan", "The Ninja Warriors (World)", 0 )
-GAME( 1987, ninjawj,  ninjaw, ninjaw,  ninjawj,  0,  ROT0, "Taito Corporation", "The Ninja Warriors (Japan)", 0 )
-GAME( 1989, darius2,  0,      darius2, darius2,  0,  ROT0, "Taito Corporation", "Darius II (Japan)", 0 )
+//GAME( 1987, ninjawj,  ninjaw, ninjaw,  ninjawj,  0,  ROT0, "Taito Corporation", "The Ninja Warriors (Japan)", 0 )
+//GAME( 1989, darius2,  0,      darius2, darius2,  0,  ROT0, "Taito Corporation", "Darius II (Japan)", 0 )
 

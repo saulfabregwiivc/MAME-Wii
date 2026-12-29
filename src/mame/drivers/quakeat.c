@@ -56,6 +56,7 @@ TODO:
     * What's the dongle do?
 ===============================================================================
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -186,6 +187,7 @@ ROM_START(quake)
 	DISK_REGION( "disks" )
 	DISK_IMAGE( "quakeat", 0, SHA1(c44695b9d521273c9d3c0e18c88f0dca0185bd7b) )
 ROM_END
+#endif
 
 
-GAME( 1998, quake,  0,   quake, quake, 0, ROT0, "Lazer-Tron / iD Software", "Quake Arcade Tournament (Release Beta 2)", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1998, quake,  0,   quake, quake, 0, ROT0, "Lazer-Tron / iD Software", "Quake Arcade Tournament (Release Beta 2)", GAME_NOT_WORKING|GAME_NO_SOUND )

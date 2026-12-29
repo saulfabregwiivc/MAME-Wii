@@ -727,7 +727,7 @@ static INPUT_PORTS_START( defender )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( mayday )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 ) PORT_NAME("Fire")
@@ -753,7 +753,7 @@ static INPUT_PORTS_START( mayday )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( colony7 )
 	PORT_START("IN0")
@@ -1102,7 +1102,7 @@ static INPUT_PORTS_START( blaster )
 	PORT_BIT( 0xff, 0x38, IPT_AD_STICK_Y ) PORT_MINMAX(0x00,0x6f) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_REVERSE
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( blastkit )
 	PORT_START("IN0")
 	/* pseudo analog joystick, see below */
@@ -1134,8 +1134,8 @@ static INPUT_PORTS_START( blastkit )
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_START2 )
 	PORT_BIT( 0xf0, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( spdball )
 	PORT_START("IN0")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNKNOWN )
@@ -1185,7 +1185,7 @@ static INPUT_PORTS_START( spdball )
 	PORT_START("AN3")		/* analog */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_X ) PORT_SENSITIVITY(25) PORT_KEYDELTA(32) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( alienar )
 	PORT_START("IN0")
@@ -1227,7 +1227,7 @@ static INPUT_PORTS_START( alienar )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_BUTTON2 ) PORT_PLAYER(1)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( lottofun )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICK_UP )
@@ -1251,7 +1251,7 @@ static INPUT_PORTS_START( lottofun )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_TILT )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_SPECIAL ) // Sound board handshake
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( mysticm )
 	PORT_START("IN0")
@@ -1501,7 +1501,7 @@ static MACHINE_DRIVER_START( williams_extra_ram )
 	MDRV_CPU_PROGRAM_MAP(williams_extra_ram_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( spdball )
 
 	/* basic machine hardware */
@@ -1510,8 +1510,8 @@ static MACHINE_DRIVER_START( spdball )
 	/* pia */
 	MDRV_PIA6821_ADD("pia_3", spdball_pia_3_intf)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( lottofun )
 
 	/* basic machine hardware */
@@ -1520,7 +1520,7 @@ static MACHINE_DRIVER_START( lottofun )
 	/* pia */
 	MDRV_PIA6821_MODIFY("pia_0", lottofun_pia_0_intf)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( alienar )
 
@@ -1591,7 +1591,7 @@ static MACHINE_DRIVER_START( blaster )
 	MDRV_PIA6821_MODIFY("pia_0", williams_49way_pia_0_intf)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( blastkit )
 
 	/* basic machine hardware */
@@ -1600,7 +1600,7 @@ static MACHINE_DRIVER_START( blastkit )
 	/* pia */
 	MDRV_PIA6821_MODIFY("pia_0", williams_49way_muxed_pia_0_intf)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( williams2 )
 
@@ -1716,6 +1716,7 @@ ROM_START( defender )
 	ROM_LOAD( "decoder.3",   0x0200, 0x0200, CRC(c3f45f70) SHA1(d19036cbc46b130548873597b44b8b70758f25c4) )
 ROM_END
 
+#if 0
 ROM_START( defenderg )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "defeng01.bin", 0x0d000, 0x0800, CRC(6111d74d) SHA1(2a335bdce8269f75012df44b446cb261ddd5924c) )
@@ -1736,7 +1737,8 @@ ROM_START( defenderg )
 	ROM_REGION( 0x0200, "proms", 0 )
 	ROM_LOAD( "decoder.1",   0x0000, 0x0200, CRC(8dd98da5) SHA1(da979604f7a2aa8b5a6d4a5debd2e80f77569e35) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( defenderb )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "wb01.bin",     0x0d000, 0x1000, CRC(0ee1019d) SHA1(a76247e825b8267abfd195c12f96348fe10d4cbc) )
@@ -1756,8 +1758,9 @@ ROM_START( defenderb )
 	ROM_REGION( 0x0200, "proms", 0 )
 	ROM_LOAD( "decoder.1",   0x0000, 0x0200, CRC(8dd98da5) SHA1(da979604f7a2aa8b5a6d4a5debd2e80f77569e35) )
 ROM_END
-
+#endif
 /* the white set seems to be the source of the defcmnd & startrkd bootlegs */
+#if 0
 ROM_START( defenderw )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "rom1.bin",     0x0d000, 0x1000, CRC(5af871e3) SHA1(f9a42619b37db2eb07d0302ac9d0ff5c1923c21d) )
@@ -1777,7 +1780,8 @@ ROM_START( defenderw )
 	ROM_REGION( 0x0200, "proms", 0 )
 	ROM_LOAD( "decoder.1",   0x0000, 0x0200, CRC(8dd98da5) SHA1(da979604f7a2aa8b5a6d4a5debd2e80f77569e35) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( defndjeu )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "15", 0x0d000, 0x1000, CRC(706a24bd) SHA1(60cef3d4f7204eff42de2c08244863e83bc842b4) )
@@ -1791,7 +1795,8 @@ ROM_START( defndjeu )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "s", 0xf800, 0x0800, CRC(cb79ae42) SHA1(d22bef68ef62aa012f1919338a33621138c2278b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tornado1 )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "torna1.bin", 0x0d000, 0x1000, CRC(706a24bd) SHA1(60cef3d4f7204eff42de2c08244863e83bc842b4) ) // same as defndjeu 15
@@ -1806,8 +1811,9 @@ ROM_START( tornado1 )
 	ROM_LOAD( "tornb6.bin", 0xf800, 0x0800, CRC(3685e033) SHA1(74d16675d9c16a6ea3af09cfbc20c3d6b0ab2311) )
 	ROM_CONTINUE ( 0x000, 0x800 ) // cut rom instead?
 ROM_END
-
+#endif
 /* I suspect this one is a bad dump */
+#if 0
 ROM_START( tornado2 )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "tto15.bin", 0x0d000, 0x1000, BAD_DUMP CRC(910ac603) SHA1(33705b5ce4242a5865a8b4ecf27aa9e656067ea3) ) //  1ST AND 2ND HALF IDENTICAL
@@ -1821,7 +1827,8 @@ ROM_START( tornado2 )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "to_s.bin",  0xf800, 0x0800, CRC(cb79ae42) SHA1(d22bef68ef62aa012f1919338a33621138c2278b) ) // same as defndjeu s
 ROM_END
-
+#endif
+#if 0
 ROM_START( zero )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "zero-15", 0x0d000, 0x1000, CRC(706a24bd) SHA1(60cef3d4f7204eff42de2c08244863e83bc842b4) )
@@ -1835,7 +1842,8 @@ ROM_START( zero )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "defend.snd",   0xf800, 0x0800, CRC(fefd5b48) SHA1(ceb0d18483f0691978c604db94417e6941ad7ff2) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( zero2 )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "15me.1a", 0x0d000, 0x1000, CRC(9323eee5) SHA1(727eaf669162a39c763203b925ab6b2cdb4626c1) )
@@ -1849,7 +1857,8 @@ ROM_START( zero2 )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "to4.6b",   0xf800, 0x0800, CRC(cb79ae42) SHA1(d22bef68ef62aa012f1919338a33621138c2278b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( defcmnd )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "defcmnda.1",   0x0d000, 0x1000, CRC(68effc1d) SHA1(459fd95cdf94233e1a4302d1c166e0f7cc239579) )
@@ -1866,7 +1875,8 @@ ROM_START( defcmnd )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "defcmnda.snd", 0xf800, 0x0800, CRC(f122d9c9) SHA1(70092fc354a2efbe7365be922fa36309b50d5c6f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( startrkd )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "rom8.bin",     0x0d000, 0x1000, CRC(5af871e3) SHA1(f9a42619b37db2eb07d0302ac9d0ff5c1923c21d) )
@@ -1883,7 +1893,8 @@ ROM_START( startrkd )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "defend.snd",   0xf800, 0x0800, CRC(fefd5b48) SHA1(ceb0d18483f0691978c604db94417e6941ad7ff2) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( defence )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "1",            0x0d000, 0x1000, CRC(ebc93622) SHA1(bd1c098e91b24409925d01aa25de013451dba8e6) )
@@ -1900,7 +1911,8 @@ ROM_START( defence )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "defcmnda.snd", 0xf800, 0x0800, CRC(f122d9c9) SHA1(70092fc354a2efbe7365be922fa36309b50d5c6f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mayday )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "ic03-3.bin",  0x0d000, 0x1000, CRC(a1ff6e62) SHA1(c3c60ce94c6bdc4b07e45f386eff9a4aa4816953) )
@@ -1914,7 +1926,8 @@ ROM_START( mayday )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "ic28-8.bin",  0xf800, 0x0800, CRC(fefd5b48) SHA1(ceb0d18483f0691978c604db94417e6941ad7ff2) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( maydaya )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "mayday.c",   0x0d000, 0x1000, CRC(872a2f2d) SHA1(5823e889151b34e3fa739775440c788cca0b44c6) )
@@ -1928,7 +1941,8 @@ ROM_START( maydaya )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "ic28-8.bin", 0xf800, 0x0800, CRC(fefd5b48) SHA1(ceb0d18483f0691978c604db94417e6941ad7ff2) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( maydayb )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "ic03-3.bin",  0x0d000, 0x1000, CRC(a1ff6e62) SHA1(c3c60ce94c6bdc4b07e45f386eff9a4aa4816953) )
@@ -1948,7 +1962,7 @@ ROM_START( maydayb )
 	ROM_LOAD( "rom6a.bin",   0x1000, 0x0800, CRC(8e4e981f) SHA1(685c1fca9373f4129c7c6b86f18900a1bd324019) )
 	ROM_LOAD( "rom8-sos.bin",0x1800, 0x0800, CRC(6a9b383f) SHA1(10e71a3bb9492b6c34ff06760dd55c442611ca75) )
 ROM_END
-
+#endif
 
 ROM_START( colony7 )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -1970,6 +1984,7 @@ ROM_START( colony7 )
 	ROM_LOAD( "decoder.3", 0x0200, 0x0200, CRC(c3f45f70) SHA1(d19036cbc46b130548873597b44b8b70758f25c4) )
 ROM_END
 
+#if 0
 ROM_START( colony7a )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "cs03a.bin", 0x0d000, 0x1000, CRC(e0b0d23b) SHA1(4c50e00a71b3b2bf8d032a3cb496e5473204a8d6) )
@@ -1989,7 +2004,7 @@ ROM_START( colony7a )
 	ROM_LOAD( "cs10.bin",  0x0000, 0x0200, CRC(25de5d85) SHA1(826f78c2fe847f594d261c280dd10b9e776bf4fd) )
 	ROM_LOAD( "decoder.3", 0x0200, 0x0200, CRC(c3f45f70) SHA1(d19036cbc46b130548873597b44b8b70758f25c4) )
 ROM_END
-
+#endif
 
 ROM_START( jin )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -2054,6 +2069,7 @@ ROM_START( robotron )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
 
+#if 0
 ROM_START( robotronyo )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "robotron.yoa", 0x0d000, 0x1000, CRC(4a9d5f52) SHA1(d5ae801e60ed829e7ef5c54a18aefca54eae827f) )
@@ -2076,7 +2092,7 @@ ROM_START( robotronyo )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
 
 ROM_START( joust )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -2101,6 +2117,7 @@ ROM_START( joust )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
 
+#if 0
 ROM_START( joustwr )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "joust.wra",   0x0d000, 0x1000, CRC(2039014a) SHA1(b9a76ecf01404585f833f76c54aa5a88a0215715) )
@@ -2123,7 +2140,8 @@ ROM_START( joustwr )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( joustr )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "joust.sra",   0x0d000, 0x1000, CRC(c0c6e52a) SHA1(f14ff16195027f3e199e79e43741f0849c17fd10) )
@@ -2146,7 +2164,7 @@ ROM_START( joustr )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
 
 ROM_START( bubbles )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -2171,6 +2189,7 @@ ROM_START( bubbles )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
 
+#if 0
 ROM_START( bubblesr )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "bubblesr.10b", 0x0d000, 0x1000, CRC(8b396db0) SHA1(88cab59ce7f07dfa15d1485d12ebab96d777ca65) )
@@ -2193,7 +2212,8 @@ ROM_START( bubblesr )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( bubblesp )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "bub_prot.10b", 0x0d000, 0x1000, CRC(89a565df) SHA1(1f02c17222f7303218962fada6c6f867414551cf) )
@@ -2216,7 +2236,7 @@ ROM_START( bubblesp )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
 
 ROM_START( splat )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -2268,6 +2288,7 @@ ROM_START( sinistar )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
 
+#if 0
 ROM_START( sinistar1 )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "sinrev1.10",   0x0e000, 0x1000, CRC(ea87a53f) SHA1(4e4bad5315a8f5740c926ee5681879919a5be37f) )
@@ -2293,7 +2314,8 @@ ROM_START( sinistar1 )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( sinistar2 )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "sinistar.10",  0x0e000, 0x1000, CRC(3d670417) SHA1(81802622bee8dbea5c0f08019d87d941dcdbe292) )
@@ -2319,7 +2341,7 @@ ROM_START( sinistar2 )
 	ROM_LOAD( "decoder.4",   0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6",   0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
+#endif
 
 ROM_START( playball )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -2376,6 +2398,7 @@ ROM_START( blaster )
 	ROM_LOAD( "blaster.col",  0x0000, 0x0800, CRC(bac50bc4) SHA1(80a48eb97c6f02703210d00498f9669c36e64326) )
 ROM_END
 
+#if 0
 ROM_START( blaster30 )
 	ROM_REGION( 0x54000, "maincpu", 0 )
 	ROM_LOAD( "blast30.16",   0x0d000, 0x1000, CRC(2db032d2) SHA1(287769361639695b1c1ceae0fe6899d83b4575d5) )
@@ -2406,7 +2429,8 @@ ROM_START( blaster30 )
 	ROM_LOAD( "decoder.6",    0x0a00, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 	ROM_LOAD( "blaster.col",  0x0000, 0x0800, CRC(bac50bc4) SHA1(80a48eb97c6f02703210d00498f9669c36e64326) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( blasterkit )
 	ROM_REGION( 0x54000, "maincpu", 0 )
 	ROM_LOAD( "blastkit.16",  0x0d000, 0x1000, CRC(414b2abf) SHA1(2bde972d225d6e93e44751f542cee584d57f7983) )
@@ -2437,8 +2461,8 @@ ROM_START( blasterkit )
 	ROM_LOAD( "decoder.6",    0x0a00, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 	ROM_LOAD( "blaster.col",  0x0000, 0x0800, CRC(bac50bc4) SHA1(80a48eb97c6f02703210d00498f9669c36e64326) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( spdball )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "speedbal.10", 0x0d000, 0x1000, CRC(4a3add93) SHA1(6939dd6cb6751a0406f364223029eff99040f9e2) )
@@ -2460,7 +2484,7 @@ ROM_START( spdball )
 	ROM_REGION( 0x1000, "user1", 0 )
 	ROM_LOAD( "mystery.rom", 0x00000, 0x1000, CRC(dcb6a070) SHA1(6a6fcddf5b46eef187dcf5d9b60e03e9375e7276) )
 ROM_END
-
+#endif
 
 ROM_START( alienar )
 	ROM_REGION( 0x19000, "maincpu", 0 )
@@ -2480,7 +2504,7 @@ ROM_START( alienar )
 	ROM_REGION( 0x10000, "soundcpu", ROMREGION_ERASE00 )
 ROM_END
 
-
+#if 0
 ROM_START( alienaru )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "aarom10",   0x0d000, 0x1000, CRC(6feb0314) SHA1(5cf30f097bc695cbd388cb408e78394926362a7b) )
@@ -2503,8 +2527,8 @@ ROM_START( alienaru )
 	ROM_LOAD( "decoder.4", 0x0000, 0x0200, CRC(e6631c23) SHA1(9988723269367fb44ef83f627186a1c88cf7877e) )
 	ROM_LOAD( "decoder.6", 0x0200, 0x0200, CRC(83faf25e) SHA1(30002643d08ed983a6701a7c4b5ee74a2f4a1adb) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( lottofun )
 	ROM_REGION( 0x19000, "maincpu", 0 )
 	ROM_LOAD( "vl7a.dat",    0x0d000, 0x1000, CRC(fb2aec2c) SHA1(73dc6a6dfe9ba51e3612b6d912bd7af1d5782296) )
@@ -2523,7 +2547,7 @@ ROM_START( lottofun )
 	ROM_REGION( 0x10000, "soundcpu", 0 )
 	ROM_LOAD( "vl2532.snd",   0xf000, 0x1000, CRC(214b8a04) SHA1(45f06b44a605cca6b293b20cfea4763b469254b8) )
 ROM_END
-
+#endif
 
 ROM_START( mysticm )
 	ROM_REGION( 0x50000, "maincpu", 0 )
@@ -2704,7 +2728,7 @@ static DRIVER_INIT( defender )
 	CONFIGURE_BLITTER(WILLIAMS_BLITTER_NONE, 0x0000);
 }
 
-
+#if 0
 static DRIVER_INIT( defndjeu )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -2716,8 +2740,8 @@ static DRIVER_INIT( defndjeu )
 	for (i = 0xd000; i < 0x19000; i++)
 		rom[i] = BITSWAP8(rom[i],0,6,5,4,3,2,1,7);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( mayday )
 {
 	CONFIGURE_BLITTER(WILLIAMS_BLITTER_NONE, 0x0000);
@@ -2725,7 +2749,7 @@ static DRIVER_INIT( mayday )
 	/* install a handler to catch protection checks */
 	mayday_protection = memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa190, 0xa191, 0, 0, mayday_protection_r);
 }
-
+#endif
 
 
 /*************************************
@@ -2784,13 +2808,13 @@ static DRIVER_INIT( blaster )
 	CONFIGURE_BLITTER(WILLIAMS_BLITTER_SC02, 0x9700);
 }
 
-
+#if 0
 static DRIVER_INIT( blastkit )
 {
 	CONFIGURE_BLITTER(WILLIAMS_BLITTER_SC02, 0x9700);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( spdball )
 {
 	const device_config *pia_3 = devtag_get_device(machine, "pia_3");
@@ -2806,7 +2830,7 @@ static DRIVER_INIT( spdball )
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xc802, 0xc802, 0, 0, "AN2");
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xc803, 0xc803, 0, 0, "AN3");
 }
-
+#endif
 
 static DRIVER_INIT( alienar )
 {
@@ -2814,19 +2838,19 @@ static DRIVER_INIT( alienar )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xcbff, 0xcbff, 0, 0, (write8_space_func)SMH_NOP);
 }
 
-
+#if 0
 static DRIVER_INIT( alienaru )
 {
 	CONFIGURE_BLITTER(WILLIAMS_BLITTER_SC01, 0xc000);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xcbff, 0xcbff, 0, 0, (write8_space_func)SMH_NOP);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( lottofun )
 {
 	CONFIGURE_BLITTER(WILLIAMS_BLITTER_SC01, 0xc000);
 }
-
+#endif
 
 
 /*************************************
@@ -2872,46 +2896,46 @@ static DRIVER_INIT( joust2 )
 
 /* Defender hardware games */
 GAME( 1980, defender,   0,        defender,            defender, defender, ROT0,   "Williams", "Defender (Red label)", GAME_SUPPORTS_SAVE )
-GAME( 1980, defenderg,  defender, defender,            defender, defender, ROT0,   "Williams", "Defender (Green label)", GAME_SUPPORTS_SAVE )
-GAME( 1980, defenderb,  defender, defender,            defender, defender, ROT0,   "Williams", "Defender (Blue label)", GAME_SUPPORTS_SAVE )
-GAME( 1980, defenderw,  defender, defender,            defender, defender, ROT0,   "Williams", "Defender (White label)", GAME_SUPPORTS_SAVE )
-GAME( 1980, defndjeu,   defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Defender (bootleg)", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
-GAME( 1980, tornado1,   defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Tornado (bootleg set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1980, tornado2,   defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Tornado (bootleg set 2)", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE ) // bad dump?
-GAME( 1980, zero,       defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Zero (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1980, zero2,      defender, defender,            defender, defndjeu, ROT0,   "Amtec", "Zero (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1980, defcmnd,    defender, defender,            defender, defender, ROT0,   "bootleg", "Defense Command", GAME_SUPPORTS_SAVE )
-GAME( 1981, defence,    defender, defender,            defender, defender, ROT0,   "Outer Limits", "Defence Command", GAME_SUPPORTS_SAVE )
-GAME( 1981, startrkd,   defender, defender,            defender, defender, ROT0,   "bootleg", "Star Trek (Defender bootleg)", GAME_SUPPORTS_SAVE )
-GAME( 1980, mayday,   0,          defender,            mayday,   mayday,   ROT0,   "<unknown>", "Mayday (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1980, maydaya,  mayday,     defender,            mayday,   mayday,   ROT0,   "<unknown>", "Mayday (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1980, maydayb,  mayday,     defender,            mayday,   mayday,   ROT0,   "<unknown>", "Mayday (set 3)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, defenderg,  defender, defender,            defender, defender, ROT0,   "Williams", "Defender (Green label)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, defenderb,  defender, defender,            defender, defender, ROT0,   "Williams", "Defender (Blue label)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, defenderw,  defender, defender,            defender, defender, ROT0,   "Williams", "Defender (White label)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, defndjeu,   defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Defender (bootleg)", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
+//GAME( 1980, tornado1,   defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Tornado (bootleg set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, tornado2,   defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Tornado (bootleg set 2)", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE ) // bad dump?
+//GAME( 1980, zero,       defender, defender,            defender, defndjeu, ROT0,   "Jeutel", "Zero (set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, zero2,      defender, defender,            defender, defndjeu, ROT0,   "Amtec", "Zero (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, defcmnd,    defender, defender,            defender, defender, ROT0,   "bootleg", "Defense Command", GAME_SUPPORTS_SAVE )
+//GAME( 1981, defence,    defender, defender,            defender, defender, ROT0,   "Outer Limits", "Defence Command", GAME_SUPPORTS_SAVE )
+//GAME( 1981, startrkd,   defender, defender,            defender, defender, ROT0,   "bootleg", "Star Trek (Defender bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, mayday,   0,          defender,            mayday,   mayday,   ROT0,   "<unknown>", "Mayday (set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, maydaya,  mayday,     defender,            mayday,   mayday,   ROT0,   "<unknown>", "Mayday (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, maydayb,  mayday,     defender,            mayday,   mayday,   ROT0,   "<unknown>", "Mayday (set 3)", GAME_SUPPORTS_SAVE )
 GAME( 1981, colony7,  0,          defender,            colony7,  defender, ROT270, "Taito", "Colony 7 (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1981, colony7a, colony7,    defender,            colony7,  defender, ROT270, "Taito", "Colony 7 (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, colony7a, colony7,    defender,            colony7,  defender, ROT270, "Taito", "Colony 7 (set 2)", GAME_SUPPORTS_SAVE )
 GAME( 1982, jin,      0,          jin,                 jin,      defender, ROT90,  "Falcon", "Jin", GAME_SUPPORTS_SAVE )
 
 /* Standard Williams hardware */
 GAME( 1981, stargate, 0,        williams,            stargate, stargate, ROT0,   "Williams", "Stargate", GAME_SUPPORTS_SAVE )
 GAME( 1982, robotron,   0,        williams,            robotron, robotron, ROT0,   "Williams", "Robotron (Solid Blue label)", GAME_SUPPORTS_SAVE )
-GAME( 1982, robotronyo, robotron, williams,            robotron, robotron, ROT0,   "Williams", "Robotron (Yellow/Orange label)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, robotronyo, robotron, williams,            robotron, robotron, ROT0,   "Williams", "Robotron (Yellow/Orange label)", GAME_SUPPORTS_SAVE )
 GAME( 1982, joust,    0,        williams_muxed,      joust,    joust,    ROT0,   "Williams", "Joust (White/Green label)", GAME_SUPPORTS_SAVE )
-GAME( 1982, joustr,   joust,    williams_muxed,      joust,    joust,    ROT0,   "Williams", "Joust (Solid Red label)", GAME_SUPPORTS_SAVE )
-GAME( 1982, joustwr,  joust,    williams_muxed,      joust,    joust,    ROT0,   "Williams", "Joust (White/Red label)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, joustr,   joust,    williams_muxed,      joust,    joust,    ROT0,   "Williams", "Joust (Solid Red label)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, joustwr,  joust,    williams_muxed,      joust,    joust,    ROT0,   "Williams", "Joust (White/Red label)", GAME_SUPPORTS_SAVE )
 GAME( 1982, bubbles,  0,        williams,            bubbles,  bubbles,  ROT0,   "Williams", "Bubbles", GAME_SUPPORTS_SAVE )
-GAME( 1982, bubblesr, bubbles,  williams,            bubbles,  bubbles,  ROT0,   "Williams", "Bubbles (Solid Red label)", GAME_SUPPORTS_SAVE )
-GAME( 1982, bubblesp, bubbles,  williams,            bubbles,  bubbles,  ROT0,   "Williams", "Bubbles (prototype version)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, bubblesr, bubbles,  williams,            bubbles,  bubbles,  ROT0,   "Williams", "Bubbles (Solid Red label)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, bubblesp, bubbles,  williams,            bubbles,  bubbles,  ROT0,   "Williams", "Bubbles (prototype version)", GAME_SUPPORTS_SAVE )
 GAME( 1982, splat,    0,        williams_muxed,      splat,    splat,    ROT0,   "Williams", "Splat!", GAME_SUPPORTS_SAVE )
 GAME( 1982, sinistar, 0,        sinistar,            sinistar, sinistar, ROT270, "Williams", "Sinistar (revision 3)", GAME_SUPPORTS_SAVE )
-GAME( 1982, sinistar1, sinistar, sinistar,            sinistar, sinistar, ROT270, "Williams", "Sinistar (prototype version)", GAME_SUPPORTS_SAVE )
-GAME( 1982, sinistar2, sinistar, sinistar,            sinistar, sinistar, ROT270, "Williams", "Sinistar (revision 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, sinistar1, sinistar, sinistar,            sinistar, sinistar, ROT270, "Williams", "Sinistar (prototype version)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, sinistar2, sinistar, sinistar,            sinistar, sinistar, ROT270, "Williams", "Sinistar (revision 2)", GAME_SUPPORTS_SAVE )
 GAME( 1983, playball, 0,        playball,            playball, playball, ROT270, "Williams", "PlayBall! (prototype)", GAME_SUPPORTS_SAVE )
 GAME( 1983, blaster,    0,        blaster,             blaster,  blaster,  ROT0,   "Williams", "Blaster", GAME_SUPPORTS_SAVE )
-GAME( 1983, blaster30,  blaster,  blaster,             blaster,  blaster,  ROT0,   "Williams", "Blaster (early 30 wave version)", GAME_SUPPORTS_SAVE )
-GAME( 1983, blasterkit, blaster,  blastkit,            blastkit, blastkit, ROT0,   "Williams", "Blaster (kit)", GAME_SUPPORTS_SAVE )
-GAME( 1985, spdball,  0,        spdball,             spdball,  spdball,  ROT0,   "Williams", "Speed Ball (prototype)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, blaster30,  blaster,  blaster,             blaster,  blaster,  ROT0,   "Williams", "Blaster (early 30 wave version)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, blasterkit, blaster,  blastkit,            blastkit, blastkit, ROT0,   "Williams", "Blaster (kit)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, spdball,  0,        spdball,             spdball,  spdball,  ROT0,   "Williams", "Speed Ball (prototype)", GAME_SUPPORTS_SAVE )
 GAME( 1985, alienar,  0,        alienar,             alienar,  alienar,  ROT0,   "Duncan Brown", "Alien Arena", GAME_SUPPORTS_SAVE )
-GAME( 1985, alienaru, alienar,  alienar,             alienar,  alienaru, ROT0,   "Duncan Brown", "Alien Arena (Stargate Upgrade)", GAME_SUPPORTS_SAVE )
-GAME( 1987, lottofun, 0,        lottofun,            lottofun, lottofun, ROT0,   "H.A.R. Management", "Lotto Fun", GAME_SUPPORTS_SAVE )
+//GAME( 1985, alienaru, alienar,  alienar,             alienar,  alienaru, ROT0,   "Duncan Brown", "Alien Arena (Stargate Upgrade)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, lottofun, 0,        lottofun,            lottofun, lottofun, ROT0,   "H.A.R. Management", "Lotto Fun", GAME_SUPPORTS_SAVE )
 
 /* 2nd Generation Williams hardware with tilemaps */
 GAME( 1983, mysticm,  0,        mysticm,             mysticm,  mysticm,  ROT0,   "Williams", "Mystic Marathon", GAME_SUPPORTS_SAVE )

@@ -241,7 +241,7 @@ static INPUT_PORTS_START( pow )
 	PORT_DIPNAME( 0x1000, 0x1000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x1000, "3" )
-	PORT_DIPNAME( 0x2000, 0x0000, "Bonus Occurrence" )
+	PORT_DIPNAME( 0x2000, 0x2000, "Bonus Occurrence" )
 	PORT_DIPSETTING(      0x0000, "1st & 2nd only" )
 	PORT_DIPSETTING(      0x2000, "1st & every 2nd" )
 	PORT_DIPNAME( 0x4000, 0x0000, DEF_STR( Language ) )
@@ -275,6 +275,7 @@ static INPUT_PORTS_START( pow )
 INPUT_PORTS_END
 
 /* Identical to pow, but the Language dip switch has no effect */
+#if 0
 static INPUT_PORTS_START( powj )
 	PORT_INCLUDE( pow )
 
@@ -283,7 +284,7 @@ static INPUT_PORTS_START( powj )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x4000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( searchar )
 	PORT_START("P1")	/* Player 1 controls */
@@ -324,7 +325,7 @@ static INPUT_PORTS_START( searchar )
 	PORT_DIPNAME( 0x0200, 0x0000, DEF_STR( Unknown ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0200, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0800, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x0400, "4" )
@@ -404,7 +405,7 @@ static INPUT_PORTS_START( streetsm )
 
 	PORT_START("DSW1")	/* Dip switches (Active high) */
 	PORT_BIT( 0x00ff, IP_ACTIVE_LOW, IPT_UNUSED )
-	PORT_DIPNAME( 0x0300, 0x0000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0200, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0100, "3" )
@@ -457,6 +458,7 @@ static INPUT_PORTS_START( streetsm )
 INPUT_PORTS_END
 
 /* Same as streetsm, but Coinage is different */
+#if 0
 static INPUT_PORTS_START( streetsj )
 	PORT_INCLUDE( streetsm )
 
@@ -467,7 +469,7 @@ static INPUT_PORTS_START( streetsj )
 	PORT_DIPSETTING(      0x0800, "A 2/1 B 1/2" )
 	PORT_DIPSETTING(      0x0000, DEF_STR( 1C_1C ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( ikari3 )
 	PORT_START("P1")	/* Player 1 controls, maybe all are active_high? */
@@ -502,7 +504,7 @@ static INPUT_PORTS_START( ikari3 )
 
 	PORT_START("DSW1")	/* Dip switches (Active high) */
 	PORT_BIT( 0x00ff, IP_ACTIVE_LOW, IPT_UNUSED )
-	PORT_DIPNAME( 0x0300, 0x0000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x0100, "4" )
@@ -684,6 +686,7 @@ ROM_START( pow )
 	ROM_LOAD( "pal20l10.a6", 0x0000, 0x00cc, CRC(c3d9e729) SHA1(f05f03eecf12b4d0793124ecd3195307be04046b) )
 ROM_END
 
+#if 0
 ROM_START( powj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "1-2",   0x000000, 0x20000, CRC(2f17bfb0) SHA1(8be18990829eb2586c00b9e8b35e8779bc48296a) )
@@ -720,6 +723,7 @@ ROM_START( powj )
 	ROM_REGION( 0x0100, "plds", 0 )
 	ROM_LOAD( "pal20l10.a6", 0x0000, 0x00cc, CRC(c3d9e729) SHA1(f05f03eecf12b4d0793124ecd3195307be04046b) )
 ROM_END
+#endif
 
 ROM_START( streetsm )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -750,6 +754,7 @@ ROM_START( streetsm )
 	ROM_LOAD( "pl20l10a.1n", 0x0000, 0x00cc, NO_DUMP ) /* PAL is read protected */
 ROM_END
 
+#if 0
 ROM_START( streetsm1 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "s2-1ver1.9c",  0x00000, 0x20000, CRC(b59354c5) SHA1(086c87541d422f90bdaad8d63b14d0d520c12564) )
@@ -775,7 +780,8 @@ ROM_START( streetsm1 )
 	ROM_REGION( 0x20000, "upd", 0 )	/* UPD7759 samples */
 	ROM_LOAD( "s2-6.18d",    0x000000, 0x20000, CRC(47db1605) SHA1(ae00e633eb98567f04ff97e3d63e04e049d955ec) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( streetsmw )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "s-smart1.bin", 0x00000, 0x20000, CRC(a1f5ceab) SHA1(74f5a4288618fbce6ed3dc75b6ccfa695396193c) )
@@ -801,7 +807,8 @@ ROM_START( streetsmw )
 	ROM_REGION( 0x20000, "upd", 0 )	/* UPD7759 samples */
 	ROM_LOAD( "s2-6.18d",    0x000000, 0x20000, CRC(47db1605) SHA1(ae00e633eb98567f04ff97e3d63e04e049d955ec) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( streetsmj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "s2v1j_01.bin", 0x00000, 0x20000, CRC(f031413c) SHA1(5d7dfeac03f786736914f047c28a7a0488175176) )
@@ -827,6 +834,7 @@ ROM_START( streetsmj )
 	ROM_REGION( 0x20000, "upd", 0 )	/* UPD7759 samples */
 	ROM_LOAD( "s2-6.18d",    0x000000, 0x20000, CRC(47db1605) SHA1(ae00e633eb98567f04ff97e3d63e04e049d955ec) )
 ROM_END
+#endif
 
 ROM_START( ikari3 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -872,6 +880,7 @@ ROM_START( ikari3 )
 	ROM_LOAD16_BYTE( "ik3-4.c12",  0x000001, 0x10000, CRC(a43af6b5) SHA1(1ad3acadbadd21642932028ecd7c282f7fd02856) )
 ROM_END
 
+#if 0
 ROM_START( ikari3nr ) /* Normal Joystick */
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ik3-2-ver1.c10", 0x000000, 0x20000, CRC(1bae8023) SHA1(42d590a545cbabc596f2e0d9a3d56b1bc270ec9a) )
@@ -915,6 +924,7 @@ ROM_START( ikari3nr ) /* Normal Joystick */
 	ROM_LOAD16_BYTE( "ik3-1.c8",   0x000000, 0x10000, CRC(47e4d256) SHA1(7c6921cf2f1b8c3dae867eb1fc14e3da218cc1e0) )
 	ROM_LOAD16_BYTE( "ik3-4.c12",  0x000001, 0x10000, CRC(a43af6b5) SHA1(1ad3acadbadd21642932028ecd7c282f7fd02856) )
 ROM_END
+#endif
 
 ROM_START( searchar )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -946,6 +956,7 @@ ROM_START( searchar )
 	ROM_LOAD16_BYTE( "bhw.4", 0x000001, 0x20000, CRC(16d8525c) SHA1(0098b0a7fcb23de2661bbec9a05254aa46579bb2) )
 ROM_END
 
+#if 0
 ROM_START( searcharu )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bh.2",  0x000000, 0x20000, CRC(c852e2e2) SHA1(c4b1b366f452122549046a3dec9b6b375bc273af) )
@@ -975,7 +986,8 @@ ROM_START( searcharu )
 	ROM_LOAD16_BYTE( "bh.1",  0x000000, 0x20000, CRC(ba9ca70b) SHA1(c46727473673554cbe4bbbc0288d66357f99a80e) )
 	ROM_LOAD16_BYTE( "bh.4",  0x000001, 0x20000, CRC(eabc5ddf) SHA1(08a2a8fcdf6a08a2694e00f4232a5bfbec98fd27) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( searcharj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bh2ver3j.9c", 0x000000, 0x20000, CRC(7ef7b172) SHA1(85669ba72f59e4ff3a483bf611bf41c73f4e1930) )
@@ -1005,7 +1017,7 @@ ROM_START( searcharj )
 	ROM_LOAD16_BYTE( "bhw.1", 0x000000, 0x20000, CRC(62b60066) SHA1(f7e7985c8f5f8191c580e777e1b7ed29d944d23f) )
 	ROM_LOAD16_BYTE( "bhw.4", 0x000001, 0x20000, CRC(16d8525c) SHA1(0098b0a7fcb23de2661bbec9a05254aa46579bb2) )
 ROM_END
-
+#endif
 /******************************************************************************/
 
 static DRIVER_INIT( searchar )
@@ -1016,13 +1028,13 @@ static DRIVER_INIT( searchar )
 /******************************************************************************/
 
 GAME( 1988, pow,      0,        pow,      pow,      0,        ROT0,  "SNK", "P.O.W. - Prisoners of War (US version 1)", 0 )
-GAME( 1988, powj,     pow,      pow,      powj,     0,        ROT0,  "SNK", "Datsugoku - Prisoners of War (Japan)", 0 )
+//GAME( 1988, powj,     pow,      pow,      powj,     0,        ROT0,  "SNK", "Datsugoku - Prisoners of War (Japan)", 0 )
 GAME( 1989, streetsm, 0,        pow,      streetsm, 0,        ROT0,  "SNK", "Street Smart (US version 2)", 0 )
-GAME( 1989, streetsm1,streetsm, searchar, streetsm, 0,        ROT0,  "SNK", "Street Smart (US version 1)", 0 )
-GAME( 1989, streetsmw,streetsm, searchar, streetsj, 0,        ROT0,  "SNK", "Street Smart (World version 1)", 0 )
-GAME( 1989, streetsmj,streetsm, searchar, streetsj, 0,        ROT0,  "SNK", "Street Smart (Japan version 1)", 0 )
+//GAME( 1989, streetsm1,streetsm, searchar, streetsm, 0,        ROT0,  "SNK", "Street Smart (US version 1)", 0 )
+//GAME( 1989, streetsmw,streetsm, searchar, streetsj, 0,        ROT0,  "SNK", "Street Smart (World version 1)", 0 )
+//GAME( 1989, streetsmj,streetsm, searchar, streetsj, 0,        ROT0,  "SNK", "Street Smart (Japan version 1)", 0 )
 GAME( 1989, ikari3,   0,        searchar, ikari3,   searchar, ROT0,  "SNK", "Ikari III - The Rescue (Rotary Joystick)", 0 )
-GAME( 1989, ikari3nr, ikari3,   searchar, ikari3,   searchar, ROT0,  "SNK", "Ikari III - The Rescue (8-Way Joystick)", 0 )
+//GAME( 1989, ikari3nr, ikari3,   searchar, ikari3,   searchar, ROT0,  "SNK", "Ikari III - The Rescue (8-Way Joystick)", 0 )
 GAME( 1989, searchar, 0,        searchar, searchar, searchar, ROT90, "SNK", "SAR - Search And Rescue (World)", 0 )
-GAME( 1989, searcharu,searchar, searchar, searchar, searchar, ROT90, "SNK", "SAR - Search And Rescue (US)", 0 )
-GAME( 1989, searcharj,searchar, searchar, searchar, searchar, ROT90, "SNK", "SAR - Search And Rescue (Japan)", 0 )
+//GAME( 1989, searcharu,searchar, searchar, searchar, searchar, ROT90, "SNK", "SAR - Search And Rescue (US)", 0 )
+//GAME( 1989, searcharj,searchar, searchar, searchar, searchar, ROT90, "SNK", "SAR - Search And Rescue (Japan)", 0 )

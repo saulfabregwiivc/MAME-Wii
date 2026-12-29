@@ -192,6 +192,7 @@ static const code_string_table itemclass_token_table[] =
 static const code_string_table itemid_token_table[] =
 {
 	/* standard keyboard codes */
+#ifndef __WII__
 	{ ITEM_ID_A,             "A" },
 	{ ITEM_ID_B,             "B" },
 	{ ITEM_ID_C,             "C" },
@@ -301,7 +302,7 @@ static const code_string_table itemid_token_table[] =
 	{ ITEM_ID_RWIN,          "RWIN" },
 	{ ITEM_ID_MENU,          "MENU" },
 	{ ITEM_ID_CANCEL,        "CANCEL" },
-
+#endif
 	/* standard mouse/joystick/gun codes */
 	{ ITEM_ID_XAXIS,         "XAXIS" },
 	{ ITEM_ID_YAXIS,         "YAXIS" },
@@ -1146,10 +1147,10 @@ static int input_code_check_axis(running_machine *machine, input_device_item *it
 
     /* ignore min/max for lightguns */
     /* so the selection will not be affected by a gun going out of range */
-    if ((INPUT_CODE_DEVCLASS(code) == DEVICE_CLASS_LIGHTGUN)
-        && (INPUT_CODE_ITEMID(code) == ITEM_ID_XAXIS || INPUT_CODE_ITEMID(code) == ITEM_ID_YAXIS)
-        && (curval == INPUT_ABSOLUTE_MAX || curval == INPUT_ABSOLUTE_MIN))
-        return FALSE;
+    if ((INPUT_CODE_DEVCLASS(code) == DEVICE_CLASS_LIGHTGUN) &&
+		(INPUT_CODE_ITEMID(code) == ITEM_ID_XAXIS || INPUT_CODE_ITEMID(code) == ITEM_ID_YAXIS) &&
+		(curval == INPUT_ABSOLUTE_MAX || curval == INPUT_ABSOLUTE_MIN))
+		return FALSE;
 
 	/* compute the diff against memory */
 	diff = curval - item->memory;

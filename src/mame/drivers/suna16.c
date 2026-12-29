@@ -140,7 +140,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                             Suna Quiz 6000 Academy
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( sunaq_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM	// ROM
 	AM_RANGE(0x500000, 0x500001) AM_READ_PORT("P1") AM_WRITE(suna16_soundlatch_w)	// To Sound CPU
@@ -152,7 +152,7 @@ static ADDRESS_MAP_START( sunaq_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x580000, 0x583fff) AM_RAM	// RAM
 	AM_RANGE(0x5c0000, 0x5dffff) AM_RAM AM_BASE(&spriteram16)	// Sprites
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Best Of Best
@@ -234,14 +234,14 @@ ADDRESS_MAP_END
 /***************************************************************************
                             Suna Quiz 6000 Academy
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( sunaq_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xe82f) AM_ROM	// ROM
 	AM_RANGE(0xe830, 0xf7ff) AM_RAM	// RAM (writes to efxx, could be a program bug tho)
 	AM_RANGE(0xf800, 0xf801) AM_DEVREADWRITE("ym", ym2151_r, ym2151_w)	// YM2151
 	AM_RANGE(0xfc00, 0xfc00) AM_READWRITE(soundlatch_r, soundlatch2_w)	// To PCM Z80
 ADDRESS_MAP_END
-
+#endif
 /***************************************************************************
                             Best Of Best
 ***************************************************************************/
@@ -532,7 +532,7 @@ static INPUT_PORTS_START( uballoon )
 	PORT_DIPSETTING(	  0x0006, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(	  0x0005, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	  0x0004, DEF_STR( 1C_4C ) )
-	PORT_DIPNAME( 0x0018, 0x0018, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0018, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	  0x0010, "2" )
 	PORT_DIPSETTING(	  0x0018, "3" )
 	PORT_DIPSETTING(	  0x0008, "4" )
@@ -574,7 +574,7 @@ INPUT_PORTS_END
 /***************************************************************************
                             Suna Quiz 6000 Academy
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( sunaq )
 	PORT_START("P1")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(1)
@@ -624,7 +624,7 @@ static INPUT_PORTS_START( sunaq )
 
 	PORT_START("DSW2") /* Unused? */
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                             Best Of Best
 ***************************************************************************/
@@ -870,7 +870,7 @@ MACHINE_DRIVER_END
 /***************************************************************************
                             Suna Quiz 6000 Academy
 ***************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( sunaq )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", M68000, 24000000/4)
@@ -915,7 +915,7 @@ static MACHINE_DRIVER_START( sunaq )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************
                             Best Of Best
 ***************************************************************************/
@@ -1131,7 +1131,7 @@ static DRIVER_INIT( uballoon )
   Single 8 switch DSW
 
 ***************************************************************************/
-
+#if 0
 ROM_START( sunaq )
 	ROM_REGION( 0x100000, "maincpu", 0 ) 	/* 68000 Code */
 	ROM_LOAD16_BYTE( "prog2.bin", 0x000000, 0x080000, CRC(a92bce45) SHA1(258b2a21c27effa1d3380e4c08558542b1d05175) )
@@ -1149,7 +1149,7 @@ ROM_START( sunaq )
 	ROM_LOAD( "gfx1.bin", 0x000000, 0x080000, CRC(0bde5acf) SHA1(a9befb5f9a663bf48537471313f606853ea1f274) )
 	ROM_LOAD( "gfx2.bin", 0x100000, 0x080000, CRC(24b74826) SHA1(cb3f665d1b1f5c9d385a3a3193866c9cae6c7002) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -1257,6 +1257,6 @@ ROM_END
 ***************************************************************************/
 
 GAME( 1994, bestbest, 0, bestbest, bestbest, 0,        ROT0, "SunA", "Best Of Best", 0 )
-GAME( 1994, sunaq,    0, sunaq,    sunaq,    0,        ROT0, "SunA", "SunA Quiz 6000 Academy (940620-6)", 0 )	// Date/Version on-screen is 940620-6, but in the program rom it's 1994,6,30  K.H.T  V6.00
+//GAME( 1994, sunaq,    0, sunaq,    sunaq,    0,        ROT0, "SunA", "SunA Quiz 6000 Academy (940620-6)", 0 )	// Date/Version on-screen is 940620-6, but in the program rom it's 1994,6,30  K.H.T  V6.00
 GAME( 1996, bssoccer, 0, bssoccer, bssoccer, 0,        ROT0, "SunA", "Back Street Soccer", 0 )
 GAME( 1996, uballoon, 0, uballoon, uballoon, uballoon, ROT0, "SunA", "Ultra Balloon", 0 )

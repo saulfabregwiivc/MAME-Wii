@@ -163,6 +163,7 @@ static ADDRESS_MAP_START( mario_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( masao_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_RAM
@@ -181,6 +182,7 @@ static ADDRESS_MAP_START( masao_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x7f80, 0x7f80) AM_READ_PORT("DSW")	/* DSW */
 	AM_RANGE(0xf000, 0xffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( mario_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -215,7 +217,7 @@ static INPUT_PORTS_START( mario )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:!1,!2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:!1,!2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -251,11 +253,12 @@ static INPUT_PORTS_START( marioo )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_COIN1 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( marioj )
 	PORT_INCLUDE( mario )
 
 	PORT_MODIFY( "DSW" )
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:!1,!2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:!1,!2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -278,7 +281,8 @@ static INPUT_PORTS_START( marioj )
 	PORT_DIPSETTING(    0x80, "40k 70k 30k+" )
 	PORT_DIPSETTING(    0xc0, DEF_STR( None ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( masao )
 	PORT_INCLUDE( marioo )
 
@@ -289,7 +293,7 @@ static INPUT_PORTS_START( masao )
 	PORT_DIPSETTING(    0x20, "40k 60k 20k+" )
 	PORT_DIPSETTING(    0x30, DEF_STR( None ) )
 INPUT_PORTS_END
-
+#endif
 
 /*************************************
  *
@@ -370,7 +374,7 @@ static MACHINE_DRIVER_START( mario )
 	MDRV_IMPORT_FROM(mario_audio)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( masao )
 
 	/* basic machine hardware */
@@ -384,7 +388,7 @@ static MACHINE_DRIVER_START( masao )
 	/* sound hardware */
 	MDRV_IMPORT_FROM(masao_audio)
 MACHINE_DRIVER_END
-
+#endif
 
 /*************************************
  *
@@ -426,6 +430,7 @@ ROM_START( mario )
 	ROM_LOAD( "tma1-c-5p.5p", 0x0000, 0x0020, CRC(58d86098) SHA1(d654995004b9052b12d3b682a2b39530e70030fc) ) /* BPROM was a TBP18S030N read as 82S123, unknown use */
 ROM_END
 
+#if 0
 ROM_START( marioe )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tma1-c-7f_e-1.7f",     0x0000, 0x2000, CRC(c0c6e014) SHA1(36a04f9ca1c2a583477cb8a6f2ef94e044e08296) )
@@ -459,7 +464,8 @@ ROM_START( marioe )
 	ROM_REGION( 0x0020, "unk_proms", 0 ) /* is this the color prom? */
 	ROM_LOAD( "tma1-c-5p.5p", 0x0000, 0x0020, CRC(58d86098) SHA1(d654995004b9052b12d3b682a2b39530e70030fc) ) /* BPROM was a TBP18S030N read as 82S123, unknown use */
 ROM_END
-
+#endif
+#if 0
 ROM_START( marioo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tma1-c-7f_.7f",     0x0000, 0x2000, CRC(c0c6e014) SHA1(36a04f9ca1c2a583477cb8a6f2ef94e044e08296) ) /* Uknown revision */
@@ -493,7 +499,8 @@ ROM_START( marioo )
 	ROM_REGION( 0x0020, "unk_proms", 0 ) /* is this the color prom? */
 	ROM_LOAD( "tma1-c-5p.5p", 0x0000, 0x0020, CRC(58d86098) SHA1(d654995004b9052b12d3b682a2b39530e70030fc) ) /* BPROM was a TBP18S030N read as 82S123, unkown use */
 ROM_END
-
+#endif
+#if 0
 ROM_START( marioj )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tma1c-a1.7f",  0x0000, 0x2000, CRC(b64b6330) SHA1(f7084251ac325bbfa3fb804da16a50622e1fd213) )
@@ -527,7 +534,8 @@ ROM_START( marioj )
 	ROM_REGION( 0x0020, "unk_proms", 0 ) /* is this the color prom? */
 	ROM_LOAD( "tma1-c-5p.5p", 0x0000, 0x0020, CRC(58d86098) SHA1(d654995004b9052b12d3b682a2b39530e70030fc) ) /* BPROM was a TBP18S030N read as 82S123, unkown use */
 ROM_END
-
+#endif
+#if 0
 ROM_START( masao )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "masao-4.rom",  0x0000, 0x2000, CRC(07a75745) SHA1(acc760242a8862d177e3cff90aa32c4f3dac4e65) )
@@ -553,6 +561,7 @@ ROM_START( masao )
 	ROM_REGION( 0x0200, "proms", 0 )
 	ROM_LOAD( "tma1-c-4p.4p",     0x0000, 0x0200, CRC(afc9bd41) SHA1(90b739c4c7f24a88b6ac5ca29b06c032906a2801) )
 ROM_END
+#endif
 
 /*************************************
  *
@@ -561,7 +570,7 @@ ROM_END
  *************************************/
 
 GAME( 1983, mario,    0,       mario,   marioo,  0, ROT0, "Nintendo of America", "Mario Bros. (US, Revision F)", GAME_SUPPORTS_SAVE )
-GAME( 1983, marioe,   mario,   mario,   mario,   0, ROT0, "Nintendo of America", "Mario Bros. (US, Revision E)", GAME_SUPPORTS_SAVE )
-GAME( 1983, marioo,   mario,   mario,   marioo,  0, ROT0, "Nintendo of America", "Mario Bros. (US, Unknown Rev)", GAME_SUPPORTS_SAVE )
-GAME( 1983, marioj,   mario,   mario,   marioj,  0, ROT0, "Nintendo", "Mario Bros. (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1983, masao,    mario,   masao,   masao,   0, ROT0, "bootleg", "Masao", GAME_SUPPORTS_SAVE )
+//GAME( 1983, marioe,   mario,   mario,   mario,   0, ROT0, "Nintendo of America", "Mario Bros. (US, Revision E)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, marioo,   mario,   mario,   marioo,  0, ROT0, "Nintendo of America", "Mario Bros. (US, Unknown Rev)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, marioj,   mario,   mario,   marioj,  0, ROT0, "Nintendo", "Mario Bros. (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, masao,    mario,   masao,   masao,   0, ROT0, "bootleg", "Masao", GAME_SUPPORTS_SAVE )

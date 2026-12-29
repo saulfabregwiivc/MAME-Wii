@@ -309,6 +309,7 @@ static ADDRESS_MAP_START( nmg5_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800000, 0x80ffff) AM_RAM AM_BASE(&nmg5_bitmap)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( pclubys_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM
@@ -327,7 +328,7 @@ static ADDRESS_MAP_START( pclubys_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x522000, 0x523fff) AM_RAM_WRITE(fg_videoram_w) AM_BASE(&fg_videoram)
 	AM_RANGE(0x800000, 0x80ffff) AM_RAM AM_BASE(&nmg5_bitmap)
 ADDRESS_MAP_END
-
+#endif
 /*******************************************************************
 
                             Sound Cpu
@@ -339,10 +340,12 @@ static ADDRESS_MAP_START( nmg5_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xe7ff) AM_RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( pclubys_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xf7ff) AM_ROM
 	AM_RANGE(0xf800, 0xffff) AM_RAM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -427,6 +430,7 @@ static INPUT_PORTS_START( nmg5 )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_START2 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( searchey )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x0003, 0x0003, "Timer Speed" )           PORT_DIPLOCATION("SW1:8,7")
@@ -439,7 +443,7 @@ static INPUT_PORTS_START( searchey )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x0004, "3" )
 	PORT_DIPSETTING(      0x0000, "4" )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW1:4,3")
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW1:4,3")
 	PORT_DIPSETTING(      0x0020, "3" )
 	PORT_DIPSETTING(      0x0010, "4" )
 	PORT_DIPSETTING(      0x0030, "5" )
@@ -486,7 +490,8 @@ static INPUT_PORTS_START( searchey )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNUSED )           // tested in service mode
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_START2 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( searchp2 )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x0003, 0x0003, "Timer Speed" )           PORT_DIPLOCATION("SW1:8,7")
@@ -499,7 +504,7 @@ static INPUT_PORTS_START( searchp2 )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x0004, "3" )
 	PORT_DIPSETTING(      0x0000, "4" )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW1:4,3")
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW1:4,3")
 	PORT_DIPSETTING(      0x0020, "3" )
 	PORT_DIPSETTING(      0x0010, "4" )
 	PORT_DIPSETTING(      0x0030, "5" )
@@ -553,10 +558,11 @@ static INPUT_PORTS_START( searchp2 )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_START2 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pclubys )
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0001, 0x0000, "Lives (Mad Ball)" )      PORT_DIPLOCATION("SW1:8")
+	PORT_DIPNAME( 0x0001, 0x0001, "Lives (Mad Ball)" )      PORT_DIPLOCATION("SW1:8")
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
 	PORT_DIPNAME( 0x0002, 0x0002, DEF_STR( Demo_Sounds ) )  PORT_DIPLOCATION("SW1:7")
@@ -587,7 +593,7 @@ static INPUT_PORTS_START( pclubys )
 	PORT_DIPSETTING(      0x2000, "Slow" )
 	PORT_DIPSETTING(      0x1000, "Fast" )
 	PORT_DIPSETTING(      0x0000, "Fastest" )
-	PORT_DIPNAME( 0x4000, 0x0000, "Lives (Magic Eye)" )     PORT_DIPLOCATION("SW2:2")
+	PORT_DIPNAME( 0x4000, 0x4000, "Lives (Magic Eye)" )     PORT_DIPLOCATION("SW2:2")
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x4000, "4" )
 	PORT_DIPNAME( 0x8000, 0x8000, "Timer Speed (Box Logic)" )    PORT_DIPLOCATION("SW2:1")
@@ -616,7 +622,8 @@ static INPUT_PORTS_START( pclubys )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_PLAYER(2)
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_START2 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( garogun )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x0003, 0x0003, "Helps" )                 PORT_DIPLOCATION("SW1:8,7")
@@ -664,8 +671,8 @@ static INPUT_PORTS_START( garogun )
 	PORT_BIT( 0x0080, IP_ACTIVE_LOW, IPT_START1 )
 	PORT_BIT( 0xff40, IP_ACTIVE_LOW, IPT_UNUSED )           // tested in service mode
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( 7ordi )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x0001, 0x0001, "High-Low Error" )        PORT_DIPLOCATION("SW1:8")
@@ -733,6 +740,7 @@ static INPUT_PORTS_START( 7ordi )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_SERVICE1 )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( wondstck )
 	PORT_START("DSW")
@@ -743,7 +751,7 @@ static INPUT_PORTS_START( wondstck )
 	PORT_DIPNAME( 0x0010, 0x0010, "Helps" )                 PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(      0x0010, "3" )
 	PORT_DIPSETTING(      0x0000, "5" )
-	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW1:3")
+	PORT_DIPNAME( 0x0020, 0x0000, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(      0x0020, "3" )
 	PORT_DIPSETTING(      0x0000, "5" )
 	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Coinage ) )      PORT_DIPLOCATION("SW1:2,1")
@@ -922,6 +930,7 @@ static const gfx_layout nmg5_layout_8x8x8 =
 	8*8
 };
 
+#if 0
 static const gfx_layout pclubys_layout_8x8x8 =
 {
 	8,8,
@@ -932,6 +941,7 @@ static const gfx_layout pclubys_layout_8x8x8 =
 	{ 0*16,1*16,2*16,3*16,4*16,5*16,6*16,7*16 },
 	8*16
 };
+#endif
 
 static const gfx_layout layout_16x16x5 =
 {
@@ -949,11 +959,12 @@ static GFXDECODE_START( nmg5 )
 	GFXDECODE_ENTRY( "gfx2", 0, layout_16x16x5,	  0x200, 16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( pclubys )
 	GFXDECODE_ENTRY( "gfx1", 0, pclubys_layout_8x8x8, 0x000,  2 )
 	GFXDECODE_ENTRY( "gfx2", 0, layout_16x16x5,		 0x200, 16 )
 GFXDECODE_END
-
+#endif
 
 static void soundirq(const device_config *device, int state)
 {
@@ -1018,6 +1029,7 @@ static MACHINE_DRIVER_START( nmg5 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( garogun )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(nmg5)
@@ -1028,8 +1040,8 @@ static MACHINE_DRIVER_START( garogun )
 	MDRV_CPU_MODIFY("soundcpu")
 	MDRV_CPU_PROGRAM_MAP(pclubys_sound_map)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( pclubys )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(nmg5)
@@ -1042,7 +1054,8 @@ static MACHINE_DRIVER_START( pclubys )
 
 	MDRV_GFXDECODE(pclubys)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( searchp2 )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(nmg5)
@@ -1052,7 +1065,8 @@ static MACHINE_DRIVER_START( searchp2 )
 
 	MDRV_GFXDECODE(pclubys)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( 7ordi )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(nmg5)
@@ -1060,7 +1074,7 @@ static MACHINE_DRIVER_START( 7ordi )
 	MDRV_CPU_MODIFY("soundcpu")
 	MDRV_CPU_PROGRAM_MAP(pclubys_sound_map)
 MACHINE_DRIVER_END
-
+#endif
 
 /*
 
@@ -1125,6 +1139,7 @@ ROM_START( nmg5 )
 	ROM_LOAD( "xra1.bin", 0x00000, 0x20000, CRC(c74a4f3e) SHA1(2f6165c1d5bdd3e816b95ffd9303dd4bd07f7ac8) )
 ROM_END
 
+#if 0
 ROM_START( nmg5e )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "ub15.rom", 0x000000, 0x80000, CRC(578516e2) SHA1(87785e0071c62f17664e875d95cd6124984b8080) )
@@ -1153,7 +1168,8 @@ ROM_START( nmg5e )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "xra1.bin", 0x00000, 0x20000, CRC(c74a4f3e) SHA1(2f6165c1d5bdd3e816b95ffd9303dd4bd07f7ac8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( searchey )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u7.bin", 0x000000, 0x40000, CRC(287ce3dd) SHA1(32305f7b09c58b7f126d41b5b1991e349884cc02) )
@@ -1182,7 +1198,7 @@ ROM_START( searchey )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "u137.bin", 0x00000, 0x40000,  CRC(49105e23) SHA1(99543fbbccf5df5b15a0470eac641b4158024c6a) )
 ROM_END
-
+#endif
 /*
 
 Search Eye Plus V2.0
@@ -1225,7 +1241,7 @@ Notes:
       HSync    25.0kHz (!)
 
 */
-
+#if 0
 ROM_START( searchp2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u7", 0x000000, 0x80000, CRC(37fe9e18) SHA1(ddb5c8d7cc68823850af8a186a4500688115b00f) )
@@ -1250,7 +1266,7 @@ ROM_START( searchp2 )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "u137", 0x00000, 0x40000,  CRC(cd037524) SHA1(1f4accc909d73068fe16feb27dfe0c6f19234af1) )
 ROM_END
-
+#endif
 /*
 
 Puzzle Club
@@ -1289,7 +1305,7 @@ Notes:
       VSync       : 60Hz
 
 */
-
+#if 0
 ROM_START( pclubys )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rom3.7", 0x000000, 0x80000, CRC(62e28e6d) SHA1(30307dfbb6bd02d78fb06d3c3522b41115f1c27a) )
@@ -1314,7 +1330,8 @@ ROM_START( pclubys )
 	ROM_REGION( 0x80000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "rom2.137", 0x00000, 0x80000, CRC(4ff97ad1) SHA1(d472c8298e428cb9659ce90a8ce9402c119bdb0f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pclubysa )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rom3a.7", 0x000000, 0x80000, CRC(885aa07a) SHA1(a0af5b0704f7fb18ed21f42979a40a8b419377b1) )
@@ -1339,6 +1356,7 @@ ROM_START( pclubysa )
 	ROM_REGION( 0x80000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "rom2.137", 0x00000, 0x80000, CRC(4ff97ad1) SHA1(d472c8298e428cb9659ce90a8ce9402c119bdb0f) )
 ROM_END
+#endif
 
 ROM_START( wondstck )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
@@ -1369,6 +1387,7 @@ ROM_START( wondstck )
 	ROM_LOAD( "u137.bin", 0x000000, 0x40000, CRC(294b6cbd) SHA1(1498a3298c53d62f56f9c85c82035d09a5bb8b4a) )
 ROM_END
 
+#if 0
 ROM_START( garogun )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "p1.u7", 0x000000, 0x80000, CRC(9b5627f8) SHA1(d336d4f34de7fdf5ba16bc76223e701369d24a5e) )
@@ -1397,7 +1416,7 @@ ROM_START( garogun )
 	ROM_REGION( 0x80000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "s.u137", 0x00000, 0x80000, CRC(3eadc21a) SHA1(b1c131c3f59adbc370696b277f8f04681212761d) )
 ROM_END
-
+#endif
 /*
 
 7 Ordi
@@ -1437,7 +1456,7 @@ Notes (originaly for YS-2113, but should apply):
       VSync       : 60Hz
 
 */
-
+#if 0
 ROM_START( 7ordi )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "p1.u7", 0x000000, 0x20000, CRC(ebf21862) SHA1(ffbea41adb3f2ab276b2785bd6f98bb6ac622edd) )
@@ -1469,6 +1488,7 @@ ROM_START( 7ordi )
 	ROM_RELOAD(0x40000,0x20000) // it attempts to bank the sample rom even tho there is only 1 bank
 	ROM_RELOAD(0x60000,0x20000)
 ROM_END
+#endif
 
 static DRIVER_INIT( prot_val_00 )
 {
@@ -1480,22 +1500,26 @@ static DRIVER_INIT( prot_val_10 )
 	prot_val = 0x10;
 }
 
+#if 0
 static DRIVER_INIT( prot_val_20 )
 {
 	prot_val = 0x20;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( prot_val_40 )
 {
 	prot_val = 0x40;
 }
+#endif
+
 
 GAME( 1998, nmg5,     0,       nmg5,     nmg5,     prot_val_10, ROT0, "Yun Sung", "Multi 5 / New Multi Game 5", GAME_SUPPORTS_SAVE )
-GAME( 1997, nmg5e,    nmg5,    nmg5,     nmg5,     prot_val_10, ROT0, "Yun Sung", "Multi 5 / New Multi Game 5 (earlier)", GAME_SUPPORTS_SAVE )
-GAME( 1999, searchey, 0,       nmg5,     searchey, prot_val_10, ROT0, "Yun Sung", "Search Eye", GAME_SUPPORTS_SAVE )
-GAME( 1999, searchp2, 0,       searchp2, searchp2, prot_val_10, ROT0, "Yun Sung", "Search Eye Plus V2.0", GAME_SUPPORTS_SAVE )
-GAME( 2000, pclubys,  0,       pclubys,  pclubys,  prot_val_10, ROT0, "Yun Sung", "Puzzle Club (Yun Sung, set 1)", GAME_SUPPORTS_SAVE )
-GAME( 2000, pclubysa, pclubys, pclubys,  pclubys,  prot_val_10, ROT0, "Yun Sung", "Puzzle Club (Yun Sung, set 2)", GAME_SUPPORTS_SAVE )
-GAME( 2000, garogun,  0,       garogun,  garogun,  prot_val_40, ROT0, "Yun Sung", "Garogun Seroyang (Korea)", GAME_SUPPORTS_SAVE )
-GAME( 2002, 7ordi,    0,       7ordi,    7ordi,    prot_val_20, ROT0, "Yun Sung", "7 Ordi (Korea)", GAME_SUPPORTS_SAVE )
+//GAME( 1997, nmg5e,    nmg5,    nmg5,     nmg5,     prot_val_10, ROT0, "Yun Sung", "Multi 5 / New Multi Game 5 (earlier)", GAME_SUPPORTS_SAVE )
+//GAME( 1999, searchey, 0,       nmg5,     searchey, prot_val_10, ROT0, "Yun Sung", "Search Eye", GAME_SUPPORTS_SAVE )
+//GAME( 1999, searchp2, 0,       searchp2, searchp2, prot_val_10, ROT0, "Yun Sung", "Search Eye Plus V2.0", GAME_SUPPORTS_SAVE )
+//GAME( 2000, pclubys,  0,       pclubys,  pclubys,  prot_val_10, ROT0, "Yun Sung", "Puzzle Club (Yun Sung, set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 2000, pclubysa, pclubys, pclubys,  pclubys,  prot_val_10, ROT0, "Yun Sung", "Puzzle Club (Yun Sung, set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 2000, garogun,  0,       garogun,  garogun,  prot_val_40, ROT0, "Yun Sung", "Garogun Seroyang (Korea)", GAME_SUPPORTS_SAVE )
+//GAME( 2002, 7ordi,    0,       7ordi,    7ordi,    prot_val_20, ROT0, "Yun Sung", "7 Ordi (Korea)", GAME_SUPPORTS_SAVE )
 GAME( ????, wondstck, 0,       nmg5,     wondstck, prot_val_00, ROT0, "Yun Sung", "Wonder Stick", GAME_SUPPORTS_SAVE )

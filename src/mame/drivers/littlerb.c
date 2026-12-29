@@ -57,6 +57,7 @@ Dip sw.2
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -252,7 +253,7 @@ ADDRESS_MAP_END
 
 static INPUT_PORTS_START( littlerb )
 	PORT_START("DSW")	/* 16bit */
-	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0001, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -432,6 +433,7 @@ ROM_START( littlerb )
 	ROM_LOAD16_BYTE( "romc.u26", 0x00001, 0x40000, CRC(f193c5b6) SHA1(95548a40e2b5064c558b36cabbf507d23678b1b2) )
 	ROM_LOAD16_BYTE( "romd.u32", 0x00000, 0x40000, CRC(d6b81583) SHA1(b7a63d18a41ccac4d3db9211de0b0cdbc914317a) )
 ROM_END
+#endif
 
 
-GAME( 1993, littlerb, 0, littlerb, littlerb, 0, ROT0, "TCH", "Little Robin", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1993, littlerb, 0, littlerb, littlerb, 0, ROT0, "TCH", "Little Robin", GAME_NOT_WORKING|GAME_NO_SOUND )

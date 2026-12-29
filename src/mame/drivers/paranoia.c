@@ -32,6 +32,7 @@ HuC6280A (Hudson)
 1x HSRM2564LM10
 
 ****************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -191,5 +192,7 @@ static DRIVER_INIT(paranoia)
 {
 	DRIVER_INIT_CALL(pce);
 }
+#endif
 
-GAME( 1990, paranoia, 0, paranoia, paranoia, paranoia, ROT0, "Naxat Soft", "Paranoia", GAME_IMPERFECT_SOUND | GAME_NOT_WORKING )
+
+//GAME( 1990, paranoia, 0, paranoia, paranoia, paranoia, ROT0, "Naxat Soft", "Paranoia", GAME_IMPERFECT_SOUND | GAME_NOT_WORKING )

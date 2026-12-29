@@ -126,7 +126,7 @@ static INPUT_PORTS_START( commando )
 	PORT_DIPSETTING(    0x01, "2 (Desert 1)" )
 	PORT_DIPSETTING(    0x02, "4 (Forest 2)" )
 	PORT_DIPSETTING(    0x00, "6 (Desert 2)" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,5")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,5")
 	PORT_DIPSETTING(    0x04, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -167,13 +167,14 @@ static INPUT_PORTS_START( commando )
 	PORT_DIPSETTING(    0xc0, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( commandu )
 	PORT_INCLUDE(commando)
 
 	PORT_MODIFY("DSW2")
 	PORT_SERVICE_DIPLOC( 0x08, IP_ACTIVE_LOW, "SW2:5" )
 INPUT_PORTS_END
-
+#endif
 /* Graphics Layouts */
 
 static const gfx_layout charlayout =
@@ -312,6 +313,7 @@ ROM_START( commando )
 	ROM_LOAD( "vtb6.6e",  0x0500, 0x0100, CRC(0eaf5158) SHA1(bafd4108708f66cd7b280e47152b108f3e254fc9) )	/* video timing (not used) */
 ROM_END
 
+#if 0
 ROM_START( commandou )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "u4-f.9m",  0x0000, 0x8000, CRC(a6118935) SHA1(d5811968b23d61e344e151747bcc3c0ed2b9497b) )
@@ -347,7 +349,8 @@ ROM_START( commandou )
 	ROM_LOAD( "vtb5.6l",  0x0400, 0x0100, CRC(712ac508) SHA1(5349d722ab6733afdda65f6e0a98322f0d515e86) )	/* interrupt timing (not used) */
 	ROM_LOAD( "vtb6.6e",  0x0500, 0x0100, CRC(0eaf5158) SHA1(bafd4108708f66cd7b280e47152b108f3e254fc9) )	/* video timing (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( commandoj )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "so04.9m", 0x0000, 0x8000, CRC(d3f2bfb3) SHA1(738a5673ac6a907cb04cfb125e8aab3f7437b9d2) )
@@ -383,7 +386,8 @@ ROM_START( commandoj )
 	ROM_LOAD( "vtb5.6l",  0x0400, 0x0100, CRC(712ac508) SHA1(5349d722ab6733afdda65f6e0a98322f0d515e86) )	/* interrupt timing (not used) */
 	ROM_LOAD( "vtb6.6e",  0x0500, 0x0100, CRC(0eaf5158) SHA1(bafd4108708f66cd7b280e47152b108f3e254fc9) )	/* video timing (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( commandob )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "commandb_04_9m_27256.bin",  0x0000, 0x8000, CRC(348a7654) SHA1(f3668c47c154a9c7d7afeabb0259c9bc56e847ac) )
@@ -427,6 +431,7 @@ ROM_START( commandob )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "commandb_pal16l8a.bin", 0x0000, 0x0104, NO_DUMP ) /* I Didn't try to dump it... */
 ROM_END
+#endif
 
 ROM_START( sinvasn )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
@@ -464,6 +469,7 @@ ROM_START( sinvasn )
 	ROM_LOAD( "vtb6.6e",  0x0500, 0x0100, CRC(0eaf5158) SHA1(bafd4108708f66cd7b280e47152b108f3e254fc9) )	/* video timing (not used) */
 ROM_END
 
+#if 0
 ROM_START( sinvasnb )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "u4",       0x0000, 0x8000, CRC(834ba0de) SHA1(85f40559e6a436f3f752b6e862a419a5b9481fa8) )
@@ -499,7 +505,7 @@ ROM_START( sinvasnb )
 	ROM_LOAD( "vtb5.6l",  0x0400, 0x0100, CRC(712ac508) SHA1(5349d722ab6733afdda65f6e0a98322f0d515e86) )	/* interrupt timing (not used) */
 	ROM_LOAD( "vtb6.6e",  0x0500, 0x0100, CRC(0eaf5158) SHA1(bafd4108708f66cd7b280e47152b108f3e254fc9) )	/* video timing (not used) */
 ROM_END
-
+#endif
 /* Driver Initialization */
 
 static DRIVER_INIT( commando )
@@ -522,6 +528,7 @@ static DRIVER_INIT( commando )
 	}
 }
 
+#if 0
 static DRIVER_INIT( spaceinv )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -540,12 +547,12 @@ static DRIVER_INIT( spaceinv )
 		decrypt[A] = (src & 0x11) | ((src & 0xe0) >> 4) | ((src & 0x0e) << 4);
 	}
 }
-
+#endif
 /* Game Drivers */
 
 GAME( 1985, commando, 0,        commando, commando, commando, ROT270, "Capcom", "Commando (World)", 0 )
-GAME( 1985, commandou,commando, commando, commandu, commando, ROT270, "Capcom (Data East USA license)", "Commando (US)", 0 )
-GAME( 1985, commandoj,commando, commando, commando, commando, ROT270, "Capcom", "Senjou no Ookami", 0 )
-GAME( 1985, commandob,commando, commando, commando, spaceinv, ROT270, "bootleg", "Commando (bootleg)", 0 )
+//GAME( 1985, commandou,commando, commando, commandu, commando, ROT270, "Capcom (Data East USA license)", "Commando (US)", 0 )
+//GAME( 1985, commandoj,commando, commando, commando, commando, ROT270, "Capcom", "Senjou no Ookami", 0 )
+//GAME( 1985, commandob,commando, commando, commando, spaceinv, ROT270, "bootleg", "Commando (bootleg)", 0 )
 GAME( 1985, sinvasn,  commando, commando, commando, commando, ROT270, "Capcom", "Space Invasion (Europe)", 0 )
-GAME( 1985, sinvasnb, commando, commando, commando, spaceinv, ROT270, "bootleg", "Space Invasion (bootleg)", 0 )
+//GAME( 1985, sinvasnb, commando, commando, commando, spaceinv, ROT270, "bootleg", "Space Invasion (bootleg)", 0 )

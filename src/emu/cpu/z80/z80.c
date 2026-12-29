@@ -408,6 +408,8 @@ static CPU_BURN( z80 );
 
 typedef void (*funcptr)(z80_state *z80);
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-const-variable="
 #define PROTOTYPES(tablename,prefix) \
 	INLINE void prefix##_00(z80_state *z80); INLINE void prefix##_01(z80_state *z80); INLINE void prefix##_02(z80_state *z80); INLINE void prefix##_03(z80_state *z80); \
 	INLINE void prefix##_04(z80_state *z80); INLINE void prefix##_05(z80_state *z80); INLINE void prefix##_06(z80_state *z80); INLINE void prefix##_07(z80_state *z80); \
@@ -514,6 +516,7 @@ PROTOTYPES(Z80dd,dd);
 PROTOTYPES(Z80ed,ed);
 PROTOTYPES(Z80fd,fd);
 PROTOTYPES(Z80xycb,xycb);
+#pragma GCC diagnostic pop
 
 /****************************************************************************/
 /* Burn an odd amount of cycles, that is instructions taking something      */

@@ -208,18 +208,19 @@ static INTERRUPT_GEN( crimec_interrupt )
 	cpu_set_input_line(device, 5, HOLD_LINE);
 }
 
-
+#if 0
 static TIMER_CALLBACK( hitice_interrupt6 )
 {
 	cputag_set_input_line(machine, "maincpu", 6, HOLD_LINE);
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( hitice_interrupt )
 {
 	timer_set(device->machine, cpu_clocks_to_attotime(device, 5000), NULL, 0, hitice_interrupt6);
 	cpu_set_input_line(device, 4, HOLD_LINE);
 }
-
+#endif
 
 static TIMER_CALLBACK( rambo3_interrupt1 )
 {
@@ -255,16 +256,19 @@ static INTERRUPT_GEN( viofight_interrupt )
 	cpu_set_input_line(device, 4, HOLD_LINE);
 }
 
+#if 0
 static TIMER_CALLBACK( masterw_interrupt4 )
 {
 	cputag_set_input_line(machine, "maincpu", 4, HOLD_LINE);
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( masterw_interrupt )
 {
 	timer_set(device->machine, cpu_clocks_to_attotime(device, 5000), NULL, 0, masterw_interrupt4);
 	cpu_set_input_line(device, 5, HOLD_LINE);
 }
+#endif
 
 static TIMER_CALLBACK( silentd_interrupt4 )
 {
@@ -288,18 +292,19 @@ static INTERRUPT_GEN( selfeena_interrupt )
 	cpu_set_input_line(device, 6, HOLD_LINE);
 }
 
+#if 0
 static TIMER_CALLBACK( sbm_interrupt5 )//4
 {
 	cputag_set_input_line(machine, "maincpu", 5, HOLD_LINE);
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( sbm_interrupt )//5
 {
 	timer_set(device->machine, cpu_clocks_to_attotime(device, 10000), NULL, 0, sbm_interrupt5);
 	cpu_set_input_line(device, 4, HOLD_LINE);
 }
-
-
+#endif
 
 static READ16_HANDLER( tracky1_hi_r )
 {
@@ -436,10 +441,12 @@ static WRITE16_HANDLER( eeprom_w )
 
 static UINT16 coin_word=0;
 
+#if 0
 static READ16_HANDLER( player_34_coin_ctrl_r )
 {
 	return coin_word;
 }
+#endif
 
 static WRITE16_HANDLER( player_34_coin_ctrl_w )
 {
@@ -496,7 +503,7 @@ static ADDRESS_MAP_START( crimec_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa0ffff) AM_RAM	/* Main RAM */
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( tetrist_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x200000, 0x200001) AM_READNOP AM_WRITE8(taitosound_port_w, 0xff00)
@@ -506,7 +513,8 @@ static ADDRESS_MAP_START( tetrist_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800000, 0x807fff) AM_RAM	/* Main RAM */
 	AM_RANGE(0xa00000, 0xa01fff) AM_RAM_WRITE(paletteram16_RRRRGGGGBBBBRGBx_word_w) AM_BASE(&paletteram16)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( tetrista_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x200000, 0x201fff) AM_RAM_WRITE(paletteram16_RRRRGGGGBBBBxxxx_word_w) AM_BASE(&paletteram16)
@@ -517,8 +525,8 @@ static ADDRESS_MAP_START( tetrista_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa00001) AM_READNOP AM_WRITE8(taitosound_port_w, 0xff00)
 	AM_RANGE(0xa00002, 0xa00003) AM_READWRITE8(taitosound_comm_r, taitosound_comm_w, 0xff00)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hitice_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	TC0180VCU_MEMRW( 0x400000 )
@@ -533,7 +541,7 @@ static ADDRESS_MAP_START( hitice_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xbffff2, 0xbffff5) AM_WRITE(hitice_pixel_scroll_w)
 //  { 0xbffffa, 0xbffffb, ???
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( rambo3_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -553,7 +561,7 @@ static ADDRESS_MAP_START( rambo3_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa01fff) AM_RAM_WRITE(paletteram16_RRRRGGGGBBBBxxxx_word_w) AM_BASE(&paletteram16)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( pbobble_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	TC0180VCU_MEMRW( 0x400000 )
@@ -568,7 +576,7 @@ static ADDRESS_MAP_START( pbobble_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800000, 0x801fff) AM_RAM_WRITE(paletteram16_RRRRGGGGBBBBRGBx_word_w) AM_BASE(&paletteram16)
 	AM_RANGE(0x900000, 0x90ffff) AM_RAM	/* Main RAM */
 ADDRESS_MAP_END
-
+#endif
 /* identical to pbobble, above??? */
 static ADDRESS_MAP_START( spacedx_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -585,7 +593,7 @@ static ADDRESS_MAP_START( spacedx_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x900000, 0x90ffff) AM_RAM	/* Main RAM */
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( spacedxo_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x100001) AM_READNOP AM_WRITE8(taitosound_port_w, 0xff00)
@@ -598,8 +606,8 @@ static ADDRESS_MAP_START( spacedxo_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x400000, 0x40ffff) AM_RAM	/* Main RAM */
 	TC0180VCU_MEMRW( 0x500000 )
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( qzshowby_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 	AM_RANGE(0x200000, 0x20000f) AM_READWRITE(pbobble_input_bypass_r, TC0640FIO_halfword_byteswap_w)
@@ -614,7 +622,7 @@ static ADDRESS_MAP_START( qzshowby_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800000, 0x801fff) AM_RAM_WRITE(paletteram16_RRRRGGGGBBBBRGBx_word_w) AM_BASE(&paletteram16)
 	AM_RANGE(0x900000, 0x90ffff) AM_RAM	/* Main RAM */
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( viofight_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -626,7 +634,7 @@ static ADDRESS_MAP_START( viofight_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa03fff) AM_RAM	/* Main RAM */
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( masterw_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x200000, 0x203fff) AM_RAM	/* Main RAM */
@@ -637,7 +645,7 @@ static ADDRESS_MAP_START( masterw_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa00001) AM_READNOP AM_WRITE8(taitosound_port_w, 0xff00)
 	AM_RANGE(0xa00002, 0xa00003) AM_READWRITE8(taitosound_comm_r, taitosound_comm_w, 0xff00)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( silentd_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -668,7 +676,7 @@ static ADDRESS_MAP_START( selfeena_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x500002, 0x500003) AM_READWRITE8(taitosound_comm_r, taitosound_comm_w, 0xff00)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( sbm_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM	/* Main RAM */
@@ -678,9 +686,8 @@ static ADDRESS_MAP_START( sbm_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x320002, 0x320003) AM_READWRITE8(taitosound_comm_r, taitosound_comm_w, 0xff00)
 	TC0180VCU_MEMRW( 0x900000 )
 ADDRESS_MAP_END
-
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( masterw_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x7fff) AM_ROMBANK(1)
@@ -689,6 +696,7 @@ static ADDRESS_MAP_START( masterw_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa000) AM_WRITE(taitosound_slave_port_w)
 	AM_RANGE(0xa001, 0xa001) AM_READWRITE(taitosound_slave_comm_r, taitosound_slave_comm_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -731,7 +739,7 @@ ADDRESS_MAP_END
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_START1 ) \
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START2 )
 
-
+#if 0
 static INPUT_PORTS_START( rastsag2 )
 	PORT_START("DSWA")
 	TAITO_MACHINE_NO_COCKTAIL  // all 2 "unused" in manual
@@ -744,7 +752,7 @@ static INPUT_PORTS_START( rastsag2 )
 	PORT_DIPSETTING(    0x08, "150k only" )
 	PORT_DIPSETTING(    0x04, "200k only" )
 	PORT_DIPSETTING(    0x00, "250k only" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -764,6 +772,7 @@ static INPUT_PORTS_START( rastsag2 )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( nastar )
 	PORT_START("DSWA")
@@ -777,7 +786,7 @@ static INPUT_PORTS_START( nastar )
 	PORT_DIPSETTING(    0x08, "150k only" )
 	PORT_DIPSETTING(    0x04, "200k only" )
 	PORT_DIPSETTING(    0x00, "250k only" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -798,6 +807,7 @@ static INPUT_PORTS_START( nastar )
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( nastarw )
 	PORT_START("DSWA")
 	TAITO_MACHINE_COCKTAIL
@@ -810,7 +820,7 @@ static INPUT_PORTS_START( nastarw )
 	PORT_DIPSETTING(    0x08, "150k only" )
 	PORT_DIPSETTING(    0x04, "200k only" )
 	PORT_DIPSETTING(    0x00, "250k only" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -830,7 +840,8 @@ static INPUT_PORTS_START( nastarw )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( masterw )
 	PORT_START("DSWA")
 	TAITO_MACHINE_COCKTAIL
@@ -838,12 +849,12 @@ static INPUT_PORTS_START( masterw )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "500k, 1000k and 1500k" )
 	PORT_DIPSETTING(    0x0c, "500k and 1000k" )
 	PORT_DIPSETTING(    0x04, "500k only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -863,6 +874,7 @@ static INPUT_PORTS_START( masterw )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( crimec )
 	PORT_START("DSWA")
@@ -874,12 +886,12 @@ static INPUT_PORTS_START( crimec )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "every 80k" )
 	PORT_DIPSETTING(    0x0c, "80k only" )
 	PORT_DIPSETTING(    0x04, "160k only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -899,6 +911,7 @@ static INPUT_PORTS_START( crimec )
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( crimecj )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, "Hi Score" )
@@ -909,12 +922,12 @@ static INPUT_PORTS_START( crimecj )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "every 80k" )
 	PORT_DIPSETTING(    0x0c, "80k only" )
 	PORT_DIPSETTING(    0x04, "160k only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -933,7 +946,8 @@ static INPUT_PORTS_START( crimecj )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( crimecu )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, "Hi Score" )
@@ -944,12 +958,12 @@ static INPUT_PORTS_START( crimecu )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "every 80k" )
 	PORT_DIPSETTING(    0x0c, "80k only" )
 	PORT_DIPSETTING(    0x04, "160k only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -968,7 +982,8 @@ static INPUT_PORTS_START( crimecu )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( tetrist )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -1006,6 +1021,7 @@ static INPUT_PORTS_START( tetrist )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( ashura )
 	PORT_START("DSWA")
@@ -1014,12 +1030,12 @@ static INPUT_PORTS_START( ashura )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "every 100k" )
 	PORT_DIPSETTING(    0x0c, "every 150k" )
 	PORT_DIPSETTING(    0x04, "every 200k" )
 	PORT_DIPSETTING(    0x00, "every 250k" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -1040,6 +1056,7 @@ static INPUT_PORTS_START( ashura )
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( ashuraj )
 	PORT_START("DSWA")
 	TAITO_MACHINE_COCKTAIL
@@ -1047,12 +1064,12 @@ static INPUT_PORTS_START( ashuraj )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "every 100k" )
 	PORT_DIPSETTING(    0x0c, "every 150k" )
 	PORT_DIPSETTING(    0x04, "every 200k" )
 	PORT_DIPSETTING(    0x00, "every 250k" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -1072,7 +1089,8 @@ static INPUT_PORTS_START( ashuraj )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( ashurau )
 	PORT_START("DSWA")
 	TAITO_MACHINE_COCKTAIL
@@ -1080,12 +1098,12 @@ static INPUT_PORTS_START( ashurau )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "every 100k" )
 	PORT_DIPSETTING(    0x0c, "every 150k" )
 	PORT_DIPSETTING(    0x04, "every 200k" )
 	PORT_DIPSETTING(    0x00, "every 250k" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -1105,6 +1123,7 @@ static INPUT_PORTS_START( ashurau )
 
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
+#endif
 
 /*
 Hit the Ice dipswitches
@@ -1150,7 +1169,7 @@ maximum credit      9                             0
 
 5,6,7 are set to off
 */
-
+#if 0
 static INPUT_PORTS_START( hitice )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, "Cabinet Style" )
@@ -1233,6 +1252,7 @@ static INPUT_PORTS_START( hitice )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_PLAYER(4)
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_START4 )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( rambo3 )
 	PORT_START("DSWA")
@@ -1269,6 +1289,7 @@ static INPUT_PORTS_START( rambo3 )
 	TAITO_B_SYSTEM_INPUT
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( rambo3a )
 	PORT_START("DSWA")	/* DSW A */
 	TAITO_MACHINE_NO_COCKTAIL
@@ -1347,7 +1368,7 @@ static INPUT_PORTS_START( rambo3a )
 	PORT_START("TRACKY2")
 	PORT_BIT( 0xffff, 0x0000, IPT_TRACKBALL_X ) PORT_SENSITIVITY(70) PORT_KEYDELTA(30) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 /* Helps document the input ports. */
 
@@ -1424,6 +1445,7 @@ static INPUT_PORTS_START( pbobble )	/* Missing P3&4 controls ! */
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_8WAY PORT_PLAYER(4)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spacedxo )
 	PORT_START("DSWA")
 	TAITO_MACHINE_COCKTAIL
@@ -1436,7 +1458,7 @@ static INPUT_PORTS_START( spacedxo )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "5" )
 	PORT_DIPSETTING(    0x00, "2" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -1508,8 +1530,10 @@ static INPUT_PORTS_START( spacedxo )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 /* Tags below are the ones expected by TC0640FIO_r */
+#if 0
 static INPUT_PORTS_START( qzshowby )
 	PORT_START("DSWA")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN ) /*unused in test mode*/
@@ -1581,6 +1605,7 @@ static INPUT_PORTS_START( qzshowby )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_BUTTON4 ) PORT_PLAYER(4)
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_PLAYER(4)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( viofight )
 	PORT_START("DSWA")
@@ -1732,6 +1757,7 @@ static INPUT_PORTS_START( silentd )	/* World Version */
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( silentdj )
 	PORT_START("DSWA")
 	TAITO_MACHINE_NO_COCKTAIL	/* Listed as "NOT USED" in the manual and only shown as "OFF" */
@@ -1817,6 +1843,7 @@ static INPUT_PORTS_START( silentdj )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( selfeena )
 	PORT_START("DSWA")
@@ -1830,7 +1857,7 @@ static INPUT_PORTS_START( selfeena )
 	PORT_DIPSETTING(    0x08, "200k only" )
 	PORT_DIPSETTING(    0x04, "300k only" )
 	PORT_DIPSETTING(    0x00, "400k only" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -1880,7 +1907,7 @@ static INPUT_PORTS_START( ryujin )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x04, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
@@ -1929,6 +1956,7 @@ static INPUT_PORTS_START( ryujin )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_8WAY PORT_PLAYER(2)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( sbm )
 	PORT_START("DSWA") /* DSW A *///+-ok
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -2012,8 +2040,7 @@ static INPUT_PORTS_START( sbm )
     */
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON4 ) PORT_PLAYER(1) PORT_NAME("Pad Photosensor 4")//PHOTO 4  ??? ACTIVE_LOW  ??? (punching pad photosensor 4)
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -2251,7 +2278,7 @@ static MACHINE_DRIVER_START( crimec )
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( tetrist )
 
 	/* basic machine hardware */
@@ -2288,7 +2315,8 @@ static MACHINE_DRIVER_START( tetrist )
 	MDRV_SOUND_ROUTE(1, "mono", 1.0)
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( tetrista )
 
 	/* basic machine hardware */
@@ -2326,7 +2354,8 @@ static MACHINE_DRIVER_START( tetrista )
 	MDRV_SOUND_ROUTE(2, "mono", 0.25)
 	MDRV_SOUND_ROUTE(3, "mono", 0.80)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hitice )
 
 	/* basic machine hardware */
@@ -2369,7 +2398,7 @@ static MACHINE_DRIVER_START( hitice )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // clock frequency & pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( rambo3 )
 
@@ -2408,7 +2437,7 @@ static MACHINE_DRIVER_START( rambo3 )
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( rambo3a )
 
 	/* basic machine hardware */
@@ -2445,8 +2474,8 @@ static MACHINE_DRIVER_START( rambo3a )
 	MDRV_SOUND_ROUTE(1, "mono", 1.0)
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( pbobble )
 
 	/* basic machine hardware */
@@ -2486,7 +2515,7 @@ static MACHINE_DRIVER_START( pbobble )
 	MDRV_SOUND_ROUTE(1, "mono", 1.0)
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( spacedx )
 
@@ -2528,7 +2557,7 @@ static MACHINE_DRIVER_START( spacedx )
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( spacedxo )
 
 	/* basic machine hardware */
@@ -2565,8 +2594,8 @@ static MACHINE_DRIVER_START( spacedxo )
 	MDRV_SOUND_ROUTE(1, "mono", 1.0)
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( qzshowby )
 
 	/* basic machine hardware */
@@ -2606,7 +2635,7 @@ static MACHINE_DRIVER_START( qzshowby )
 	MDRV_SOUND_ROUTE(1, "mono", 1.0)
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( viofight )
 
@@ -2650,6 +2679,7 @@ static MACHINE_DRIVER_START( viofight )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( masterw )
 
 	/* basic machine hardware */
@@ -2687,7 +2717,7 @@ static MACHINE_DRIVER_START( masterw )
 	MDRV_SOUND_ROUTE(2, "mono", 0.25)
 	MDRV_SOUND_ROUTE(3, "mono", 0.80)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( silentd )
 
@@ -2818,7 +2848,7 @@ static void sbm_patch(void)
 	rom[ 0x7ffff/2 ] = 2; //US version
 }
 #endif
-
+#if 0
 static MACHINE_DRIVER_START( sbm )
 
 	/* basic machine hardware */
@@ -2855,13 +2885,13 @@ static MACHINE_DRIVER_START( sbm )
 	MDRV_SOUND_ROUTE(1, "mono", 1.0)
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( rastsag2 )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b81-08.50", 0x00000, 0x20000, CRC(d6da9169) SHA1(33d74315754576e6f879059de033f96f9003f819) )
@@ -2883,7 +2913,8 @@ ROM_START( rastsag2 )
 	ROM_REGION( 0x80000, "ym.deltat", 0 )
 	ROM_LOAD( "b81-01.1", 0x00000, 0x80000, CRC(b33f796b) SHA1(6cdb32f56283acdf20eb46a1e658e3bd7c97978c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( nastarw )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b81-08.50", 0x00000, 0x20000, CRC(d6da9169) SHA1(33d74315754576e6f879059de033f96f9003f819) )
@@ -2905,6 +2936,7 @@ ROM_START( nastarw )
 	ROM_REGION( 0x80000, "ym.deltat", 0 )
 	ROM_LOAD( "b81-01.1", 0x00000, 0x80000, CRC(b33f796b) SHA1(6cdb32f56283acdf20eb46a1e658e3bd7c97978c) )
 ROM_END
+#endif
 
 ROM_START( nastar )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
@@ -2951,6 +2983,7 @@ ROM_START( crimec )
 	ROM_LOAD( "b99-03.37", 0x000000, 0x080000, CRC(dda10df7) SHA1(ffbe1423794035e6f049fddb096b7282610b7cee) )
 ROM_END
 
+#if 0
 ROM_START( crimecu )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b99-07.40", 0x00000, 0x20000, CRC(26e886e6) SHA1(b7d0024a084216c1139eb6705f1b8143902cbed3) )
@@ -2969,7 +3002,8 @@ ROM_START( crimecu )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "b99-03.37", 0x000000, 0x080000, CRC(dda10df7) SHA1(ffbe1423794035e6f049fddb096b7282610b7cee) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( crimecj )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b99-07.40", 0x00000, 0x20000, CRC(26e886e6) SHA1(b7d0024a084216c1139eb6705f1b8143902cbed3) )
@@ -2988,6 +3022,7 @@ ROM_START( crimecj )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "b99-03.37", 0x000000, 0x080000, CRC(dda10df7) SHA1(ffbe1423794035e6f049fddb096b7282610b7cee) )
 ROM_END
+#endif
 
 ROM_START( ashura )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
@@ -3008,6 +3043,7 @@ ROM_START( ashura )
 	ROM_LOAD( "c43-01",  0x00000, 0x80000, CRC(db953f37) SHA1(252591b676366d4828acb20c77aa9960ad9b367e) )
 ROM_END
 
+#if 0
 ROM_START( ashuraj )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "c43-07-1.50", 0x00000, 0x20000, CRC(d5ceb20f) SHA1(59bc9468d7f43d3b1388c2915fafeba7e2cf13a5) )
@@ -3026,7 +3062,8 @@ ROM_START( ashuraj )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "c43-01",  0x00000, 0x80000, CRC(db953f37) SHA1(252591b676366d4828acb20c77aa9960ad9b367e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ashurau )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "c43-11.50", 0x00000, 0x20000, CRC(d5aefc9b) SHA1(0fdfa166942ea70a77f956d16fd3b31225044c54) )
@@ -3045,7 +3082,8 @@ ROM_START( ashurau )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "c43-01",  0x00000, 0x80000, CRC(db953f37) SHA1(252591b676366d4828acb20c77aa9960ad9b367e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tetrist )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "c12-03.bin", 0x000000, 0x020000, CRC(38f1ed41) SHA1(d11194dd6686e6eba8c481bb0f9662041ca396ed) )
@@ -3066,7 +3104,8 @@ ROM_START( tetrist )
 	ROM_REGION( 0x80000, "ym.deltat", ROMREGION_ERASE00 )	/* DELTA-T samples */
 	/* empty */
 ROM_END
-
+#endif
+#if 0
 ROM_START( tetrista )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "c35-04.bin", 0x000000, 0x020000, CRC(fa6e42ff) SHA1(1c586243aaf57b46338f22ae0fcdba2897ccb98a) )
@@ -3090,7 +3129,8 @@ ROM_START( tetrista )
 	ROM_LOAD( "b72-02.rom", 0x000000, 0x080000, CRC(843444eb) SHA1(2b466045f882996c80e0090009ee957e11d32825) )
 	ROM_LOAD( "b72-01.rom", 0x080000, 0x080000, CRC(a24ac26e) SHA1(895715a2bb0cb15334cba2283bd228b4fc08cd0c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hitice )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "c59-10.42", 0x00000, 0x20000, CRC(e4ffad15) SHA1(87da85e1489fe57bd012177a70434152e5475009) )
@@ -3115,7 +3155,8 @@ ROM_START( hitice )
 	ROM_LOAD( "pal20l8b-c59-06.53", 0x400, 0x144, CRC(bf176875) SHA1(d7073ff7bf8f905dc8a6d3cf51543a572fa87f2f) )
 	ROM_LOAD( "pal16r4b-c59-07.61", 0x600, 0x104, CRC(cf64bd95) SHA1(5acada8bd6da40b5342bdd7ec494ee0e615492f0) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hiticej )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "c59-23.42", 0x00000, 0x20000, CRC(01958fcc) SHA1(adaf9b0a4658d4d8eb8cdd343b40643b4c05d09e) )
@@ -3140,6 +3181,7 @@ ROM_START( hiticej )
 	ROM_LOAD( "pal20l8b-c59-06.53", 0x400, 0x144, CRC(bf176875) SHA1(d7073ff7bf8f905dc8a6d3cf51543a572fa87f2f) )
 	ROM_LOAD( "pal16r4b-c59-07.61", 0x600, 0x104, CRC(cf64bd95) SHA1(5acada8bd6da40b5342bdd7ec494ee0e615492f0) )
 ROM_END
+#endif
 
 ROM_START( rambo3 )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
@@ -3183,6 +3225,7 @@ ROM_START( rambo3 )
 	ROM_LOAD( "r3-a4.rom", 0x60000, 0x20000, CRC(9cf4c21b) SHA1(756fc6bbc798a39a18eab3829e032cac8fe3f8ed) )
 ROM_END
 
+#if 0
 ROM_START( rambo3a )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "ramb3-11.bin",  0x00000, 0x20000, CRC(1cc42247) SHA1(e5a226a0016ec329fc23046c426c6303e452ef1d) )
@@ -3203,7 +3246,8 @@ ROM_START( rambo3a )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "ramb3-05.bin", 0x00000, 0x80000, CRC(0179dc40) SHA1(89feb708618ae7fa96883473d5c7a09dcc6f452a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rambo3ae )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "ramb3-11.bin",  0x00000, 0x20000, CRC(1cc42247) SHA1(e5a226a0016ec329fc23046c426c6303e452ef1d) )
@@ -3224,7 +3268,8 @@ ROM_START( rambo3ae )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "ramb3-05.bin", 0x00000, 0x80000, CRC(0179dc40) SHA1(89feb708618ae7fa96883473d5c7a09dcc6f452a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pbobble )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "pb-1c18.bin", 0x00000, 0x40000, CRC(5de14f49) SHA1(91d537748f26e19a5c32de4b8dad341750de39ef) )
@@ -3241,6 +3286,7 @@ ROM_START( pbobble )
 	ROM_REGION( 0x100000, "ym", 0 )
 	ROM_LOAD( "pb-ic15.bin", 0x000000, 0x100000, CRC(0840cbc4) SHA1(1adbd7aef44fa80832f63dfb8efdf69fd7256a57) )
 ROM_END
+#endif
 
 ROM_START( spacedx )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
@@ -3268,6 +3314,7 @@ ROM_START( spacedx )
 	ROM_LOAD( "pal20l8b-d89-04.ic40",  0x0a00, 0x0144, NO_DUMP ) /* PAL is read protected */
 ROM_END
 
+#if 0
 ROM_START( spacedxj )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "d89-06", 0x00000, 0x40000, CRC(7122751e) SHA1(4b4eb58af28f1988ff102251407449d0affbd4c2) )
@@ -3293,7 +3340,8 @@ ROM_START( spacedxj )
 	ROM_LOAD( "palce16v8-d72-10.ic12-read_2", 0x0800, 0x0117, BAD_DUMP CRC(a01c8336) SHA1(25c0ec11e84d1b22c48bbe22f7a32cd7c5d69e94) ) /* we to need to verify this dump */
 	ROM_LOAD( "pal20l8b-d89-04.ic40",  0x0a00, 0x0144, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
+#if 0
 ROM_START( spacedxo )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "d89-08.bin",  0x00000, 0x20000, CRC(0c2fe7f9) SHA1(a0773c059c8ff2c9e367e0fb460d7e5f9a762ab1) )
@@ -3310,7 +3358,8 @@ ROM_START( spacedxo )
 	ROM_REGION( 0x80000, "ym", 0 )	/* adpcm samples */
 	ROM_LOAD( "d89-03.15", 0x00000, 0x80000, CRC(218f31a4) SHA1(9f52b9fa8f02003888180524a6e9ee7c9230f55d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( qzshowby )
 	ROM_REGION( 0x100000, "maincpu", 0 )     /* 1M for 68000 code */
 	ROM_LOAD16_BYTE( "d72-13.bin", 0x00000, 0x80000, CRC(a867759f) SHA1(ab06f42d58ae099fe5c1f810786c2a3e5a667e8e) )
@@ -3327,6 +3376,7 @@ ROM_START( qzshowby )
 	ROM_REGION( 0x200000, "ym", 0 )
 	ROM_LOAD( "d72-01.bin", 0x00000, 0x200000, CRC(b82b8830) SHA1(4b2dca16fe072a5ee51de5cf40637e3f1b39f695) )
 ROM_END
+#endif
 
 ROM_START( viofight )
 	ROM_REGION( 0x080000, "maincpu", 0 )     /* 1M for 68000 code */
@@ -3353,6 +3403,7 @@ ROM_START( viofight )
 	ROM_LOAD( "pal16l8b-c16-09.ic35", 0x0200, 0x0104, CRC(0965baab) SHA1(3f704cd42d5277e9ba0b0680a2722488fc4cc630) )
 ROM_END
 
+#if 0
 ROM_START( viofightu )
 	ROM_REGION( 0x080000, "maincpu", 0 )     /* 1M for 68000 code */
 	ROM_LOAD16_BYTE( "c16-11.42", 0x00000, 0x10000, CRC(23dbd388) SHA1(488f928826d16b201dcc4b491b09955d0af91f19) )
@@ -3377,7 +3428,8 @@ ROM_START( viofightu )
 	ROM_LOAD( "pal16l8b-c16-08.ic34", 0x0000, 0x0104, CRC(9456d278) SHA1(cd5986f260aac0ae1df1cea6dbd1dbee82536105) )
 	ROM_LOAD( "pal16l8b-c16-09.ic35", 0x0200, 0x0104, CRC(0965baab) SHA1(3f704cd42d5277e9ba0b0680a2722488fc4cc630) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( viofightj )
 	ROM_REGION( 0x080000, "maincpu", 0 )     /* 1M for 68000 code */
 	ROM_LOAD16_BYTE( "c16-11.42", 0x00000, 0x10000, CRC(23dbd388) SHA1(488f928826d16b201dcc4b491b09955d0af91f19) )
@@ -3402,7 +3454,8 @@ ROM_START( viofightj )
 	ROM_LOAD( "pal16l8b-c16-08.ic34", 0x0000, 0x0104, CRC(9456d278) SHA1(cd5986f260aac0ae1df1cea6dbd1dbee82536105) )
 	ROM_LOAD( "pal16l8b-c16-09.ic35", 0x0200, 0x0104, CRC(0965baab) SHA1(3f704cd42d5277e9ba0b0680a2722488fc4cc630) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( masterw )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b72_06.33", 0x00000, 0x20000, CRC(ae848eff) SHA1(8715e64c5e03097aff5bf1a27e3809619a7731f0) )
@@ -3418,7 +3471,8 @@ ROM_START( masterw )
 	ROM_LOAD( "b72-02.rom", 0x000000, 0x080000, CRC(c519f65a) SHA1(f40cd7e09fa50abdafa95b7f9edf229e94e53d6f) )
 	ROM_LOAD( "b72-01.5", 0x080000, 0x080000, CRC(a24ac26e) SHA1(895715a2bb0cb15334cba2283bd228b4fc08cd0c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( masterwu )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b72_06.33", 0x00000, 0x20000, CRC(ae848eff) SHA1(8715e64c5e03097aff5bf1a27e3809619a7731f0) )
@@ -3434,7 +3488,8 @@ ROM_START( masterwu )
 	ROM_LOAD( "b72-02.rom", 0x000000, 0x080000, CRC(c519f65a) SHA1(f40cd7e09fa50abdafa95b7f9edf229e94e53d6f) )
 	ROM_LOAD( "b72-01.5", 0x080000, 0x080000, CRC(a24ac26e) SHA1(895715a2bb0cb15334cba2283bd228b4fc08cd0c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( masterwj )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 512k for 68000 code */
 	ROM_LOAD16_BYTE( "b72_06.33", 0x00000, 0x20000, CRC(ae848eff) SHA1(8715e64c5e03097aff5bf1a27e3809619a7731f0) )
@@ -3450,6 +3505,7 @@ ROM_START( masterwj )
 	ROM_LOAD( "b72-02.6", 0x000000, 0x080000, CRC(843444eb) SHA1(2b466045f882996c80e0090009ee957e11d32825) )
 	ROM_LOAD( "b72-01.5", 0x080000, 0x080000, CRC(a24ac26e) SHA1(895715a2bb0cb15334cba2283bd228b4fc08cd0c) )
 ROM_END
+#endif
 
 ROM_START( silentd )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 256k for 68000 code */
@@ -3475,6 +3531,7 @@ ROM_START( silentd )
 	ROM_LOAD( "east-02.ic3", 0x00000, 0x80000, CRC(e0de5c39) SHA1(75d0e193d882e67921c216c3293454e34304d25e) )
 ROM_END
 
+#if 0
 ROM_START( silentdj )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "east-12-1.ic32", 0x00000, 0x20000, CRC(5883d362) SHA1(21c3af053fa92c26f119466ecd655697cc72ff3a) )
@@ -3498,7 +3555,8 @@ ROM_START( silentdj )
 	ROM_REGION( 0x80000, "ym.deltat", 0 )
 	ROM_LOAD( "east-02.ic3", 0x00000, 0x80000, CRC(e0de5c39) SHA1(75d0e193d882e67921c216c3293454e34304d25e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( silentdu )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "east-12-1.ic32", 0x00000, 0x20000, CRC(5883d362) SHA1(21c3af053fa92c26f119466ecd655697cc72ff3a) )
@@ -3522,6 +3580,7 @@ ROM_START( silentdu )
 	ROM_REGION( 0x80000, "ym.deltat", 0 )
 	ROM_LOAD( "east-02.ic3", 0x00000, 0x80000, CRC(e0de5c39) SHA1(75d0e193d882e67921c216c3293454e34304d25e) )
 ROM_END
+#endif
 
 ROM_START( selfeena )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 256k for 68000 code */
@@ -3559,6 +3618,7 @@ ROM_START( ryujin )
 	ROM_LOAD( "ryujin08.11", 0x00000, 0x80000, CRC(480d040d) SHA1(50add2f304ef34f7f45f25a2a2cf0568d58259ad) )
 ROM_END
 
+#if 0
 ROM_START( sbm )
 	ROM_REGION( 0x80000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "c69-20-1.10", 0x00000, 0x20000, CRC(b40e4910) SHA1(1436990b8c3c1d0763283133b2ce9d47cd65f825) )
@@ -3583,44 +3643,46 @@ ROM_START( sbm )
 	ROM_REGION( 0x80000, "ym", 0 )	/* adpcm samples */
 	ROM_LOAD( "c69-03.36", 0x00000, 0x80000, CRC(63e6b6e7) SHA1(72574ca7505eee15fabc4996f253505d9dd65898) )
 ROM_END
+#endif
 
 static DRIVER_INIT( taito_b )
 {
 	memory_configure_bank(machine, 1, 0, 4, memory_region(machine, "audiocpu") + 0x10000, 0x4000);
 }
 
-GAME( 1989, masterw,  0,       masterw,  masterw,  taito_b, ROT270, "Taito Corporation Japan", "Master of Weapon (World)", GAME_SUPPORTS_SAVE )
-GAME( 1989, masterwu, masterw, masterw,  masterw,  taito_b, ROT270, "Taito America Corporation", "Master of Weapon (US)", GAME_SUPPORTS_SAVE )
-GAME( 1989, masterwj, masterw, masterw,  masterw,  taito_b, ROT270, "Taito Corporation", "Master of Weapon (Japan)", GAME_SUPPORTS_SAVE )
+
+//GAME( 1989, masterw,  0,       masterw,  masterw,  taito_b, ROT270, "Taito Corporation Japan", "Master of Weapon (World)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, masterwu, masterw, masterw,  masterw,  taito_b, ROT270, "Taito America Corporation", "Master of Weapon (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, masterwj, masterw, masterw,  masterw,  taito_b, ROT270, "Taito Corporation", "Master of Weapon (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1988, nastar,   0,       rastsag2, nastar,   taito_b, ROT0,   "Taito Corporation Japan", "Nastar (World)", GAME_SUPPORTS_SAVE )
-GAME( 1988, nastarw,  nastar,  rastsag2, nastarw,  taito_b, ROT0,   "Taito America Corporation", "Nastar Warrior (US)", GAME_SUPPORTS_SAVE )
-GAME( 1988, rastsag2, nastar,  rastsag2, rastsag2, taito_b, ROT0,   "Taito Corporation", "Rastan Saga 2 (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, nastarw,  nastar,  rastsag2, nastarw,  taito_b, ROT0,   "Taito America Corporation", "Nastar Warrior (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, rastsag2, nastar,  rastsag2, rastsag2, taito_b, ROT0,   "Taito Corporation", "Rastan Saga 2 (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1989, rambo3,   0,       rambo3,   rambo3,   taito_b, ROT0,   "Taito Europe Corporation", "Rambo III (Europe set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1989, rambo3ae, rambo3,  rambo3a,  rambo3a,  taito_b, ROT0,   "Taito Europe Corporation", "Rambo III (Europe set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1989, rambo3a,  rambo3,  rambo3a,  rambo3a,  taito_b, ROT0,   "Taito America Corporation", "Rambo III (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, rambo3ae, rambo3,  rambo3a,  rambo3a,  taito_b, ROT0,   "Taito Europe Corporation", "Rambo III (Europe set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, rambo3a,  rambo3,  rambo3a,  rambo3a,  taito_b, ROT0,   "Taito America Corporation", "Rambo III (US)", GAME_SUPPORTS_SAVE )
 GAME( 1989, crimec,   0,       crimec,   crimec,   taito_b, ROT0,   "Taito Corporation Japan", "Crime City (World)", GAME_SUPPORTS_SAVE )
-GAME( 1989, crimecu,  crimec,  crimec,   crimecu,  taito_b, ROT0,   "Taito America Corporation", "Crime City (US)", GAME_SUPPORTS_SAVE )
-GAME( 1989, crimecj,  crimec,  crimec,   crimecj,  taito_b, ROT0,   "Taito Corporation", "Crime City (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1989, tetrist,  tetris,  tetrist,  tetrist,  taito_b, ROT0,   "Sega", "Tetris (Japan, B-System, YM2610)", GAME_SUPPORTS_SAVE )
-GAME( 1989, tetrista, tetris,  tetrista, tetrist,  taito_b, ROT0,   "Sega", "Tetris (Japan, B-System, YM2203)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, crimecu,  crimec,  crimec,   crimecu,  taito_b, ROT0,   "Taito America Corporation", "Crime City (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, crimecj,  crimec,  crimec,   crimecj,  taito_b, ROT0,   "Taito Corporation", "Crime City (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, tetrist,  tetris,  tetrist,  tetrist,  taito_b, ROT0,   "Sega", "Tetris (Japan, B-System, YM2610)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, tetrista, tetris,  tetrista, tetrist,  taito_b, ROT0,   "Sega", "Tetris (Japan, B-System, YM2203)", GAME_SUPPORTS_SAVE )
 GAME( 1989, viofight, 0,       viofight, viofight, taito_b, ROT0,   "Taito Corporation Japan", "Violence Fight (World)", GAME_SUPPORTS_SAVE )
-GAME( 1989, viofightu,viofight,viofight, viofight, taito_b, ROT0,   "Taito America Corporation", "Violence Fight (US)", GAME_SUPPORTS_SAVE )
-GAME( 1989, viofightj,viofight,viofight, viofight, taito_b, ROT0,   "Taito Corporation", "Violence Fight (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, viofightu,viofight,viofight, viofight, taito_b, ROT0,   "Taito America Corporation", "Violence Fight (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, viofightj,viofight,viofight, viofight, taito_b, ROT0,   "Taito Corporation", "Violence Fight (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1990, ashura,   0,       ashura,   ashura,   taito_b, ROT270, "Taito Corporation Japan", "Ashura Blaster (World)", GAME_SUPPORTS_SAVE )
-GAME( 1990, ashuraj,  ashura,  ashura,   ashuraj,  taito_b, ROT270, "Taito Corporation", "Ashura Blaster (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1990, ashurau,  ashura,  ashura,   ashurau,  taito_b, ROT270, "Taito America Corporation", "Ashura Blaster (US)", GAME_SUPPORTS_SAVE )
-GAME( 1990, hitice,   0,       hitice,   hitice,   taito_b, ROT0,   "Williams", "Hit the Ice (US)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME( 1990, hiticej,  hitice,  hitice,   hitice,   taito_b, ROT0,   "Midway/Taito Corporation", "Hit the Ice (Japan)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME( 1990, ashuraj,  ashura,  ashura,   ashuraj,  taito_b, ROT270, "Taito Corporation", "Ashura Blaster (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1990, ashurau,  ashura,  ashura,   ashurau,  taito_b, ROT270, "Taito America Corporation", "Ashura Blaster (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1990, hitice,   0,       hitice,   hitice,   taito_b, ROT0,   "Williams", "Hit the Ice (US)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME( 1990, hiticej,  hitice,  hitice,   hitice,   taito_b, ROT0,   "Midway/Taito Corporation", "Hit the Ice (Japan)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
 GAME( 1991, selfeena, 0,       selfeena, selfeena, taito_b, ROT0,   "East Technology", "Sel Feena", GAME_SUPPORTS_SAVE )
 GAME( 1992, silentd,  0,       silentd,  silentd,  taito_b, ROT0,   "Taito Corporation Japan", "Silent Dragon (World)", GAME_SUPPORTS_SAVE )
-GAME( 1992, silentdj, silentd, silentd,  silentdj, taito_b, ROT0,   "Taito Corporation", "Silent Dragon (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1992, silentdu, silentd, silentd,  silentdj, taito_b, ROT0,   "Taito America Corporation", "Silent Dragon (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1992, silentdj, silentd, silentd,  silentdj, taito_b, ROT0,   "Taito Corporation", "Silent Dragon (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1992, silentdu, silentd, silentd,  silentdj, taito_b, ROT0,   "Taito America Corporation", "Silent Dragon (US)", GAME_SUPPORTS_SAVE )
 GAME( 1993, ryujin,   0,       ryujin,   ryujin,   taito_b, ROT270, "Taito Corporation", "Ryu Jin (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1993, qzshowby, 0,       qzshowby, qzshowby, taito_b, ROT0,   "Taito Corporation", "Quiz Sekai wa SHOW by shobai (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1994, pbobble,  0,       pbobble,  pbobble,  taito_b, ROT0,   "Taito Corporation", "Puzzle Bobble (Japan, B-System)", GAME_SUPPORTS_SAVE )
+//GAME( 1993, qzshowby, 0,       qzshowby, qzshowby, taito_b, ROT0,   "Taito Corporation", "Quiz Sekai wa SHOW by shobai (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1994, pbobble,  0,       pbobble,  pbobble,  taito_b, ROT0,   "Taito Corporation", "Puzzle Bobble (Japan, B-System)", GAME_SUPPORTS_SAVE )
 GAME( 1994, spacedx,  0,       spacedx,  pbobble,  taito_b, ROT0,   "Taito Corporation", "Space Invaders DX (US) v2.1", GAME_SUPPORTS_SAVE )
-GAME( 1994, spacedxj, spacedx, spacedx,  pbobble,  taito_b, ROT0,   "Taito Corporation", "Space Invaders DX (Japan) v2.1", GAME_SUPPORTS_SAVE )
-GAME( 1994, spacedxo, spacedx, spacedxo, spacedxo, taito_b, ROT0,   "Taito Corporation", "Space Invaders DX (Japan) v2.0", GAME_SUPPORTS_SAVE )
+//GAME( 1994, spacedxj, spacedx, spacedx,  pbobble,  taito_b, ROT0,   "Taito Corporation", "Space Invaders DX (Japan) v2.1", GAME_SUPPORTS_SAVE )
+//GAME( 1994, spacedxo, spacedx, spacedxo, spacedxo, taito_b, ROT0,   "Taito Corporation", "Space Invaders DX (Japan) v2.0", GAME_SUPPORTS_SAVE )
 /*
     Sonic Blast Man is a ticket dispensing game.
     (Japanese version however does not dispense them, only US does - try the "sbm_patch" in the machine_config).
@@ -3628,4 +3690,4 @@ GAME( 1994, spacedxo, spacedx, spacedxo, spacedxo, taito_b, ROT0,   "Taito Corpo
     in that it has a punching pad that player needs to punch to hit
     the enemy.
 */
-GAME(  1990, sbm,      0,       sbm,      sbm,      taito_b, ROT0,   "Taito Corporation", "Sonic Blast Man (Japan)", GAME_SUPPORTS_SAVE )
+//GAME(  1990, sbm,      0,       sbm,      sbm,      taito_b, ROT0,   "Taito Corporation", "Sonic Blast Man (Japan)", GAME_SUPPORTS_SAVE )

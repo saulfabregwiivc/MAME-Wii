@@ -45,6 +45,7 @@ is a YM2413 compatible chip.
 *** the custom chip with the warning appears to control banking etc.
 
 */
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -322,6 +323,8 @@ static DRIVER_INIT(sangho)
 {
 	sangho_ram = auto_alloc_array(machine, UINT8, 0x20000);
 }
+#endif
 
-GAME( 1991, pzlestar,  0,    pzlestar, sangho, sangho, ROT270, "Sang Ho Soft", "Puzzle Star (Sang Ho Soft)", GAME_NOT_WORKING )
-GAME( 1992, sexyboom,  0,    sexyboom, sangho, sangho, ROT270, "Sang Ho Soft", "Sexy Boom", GAME_NOT_WORKING | GAME_NO_SOUND )
+
+//GAME( 1991, pzlestar,  0,    pzlestar, sangho, sangho, ROT270, "Sang Ho Soft", "Puzzle Star (Sang Ho Soft)", GAME_NOT_WORKING )
+//GAME( 1992, sexyboom,  0,    sexyboom, sangho, sangho, ROT270, "Sang Ho Soft", "Sexy Boom", GAME_NOT_WORKING | GAME_NO_SOUND )

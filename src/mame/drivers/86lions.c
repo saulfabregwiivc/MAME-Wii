@@ -24,7 +24,7 @@ Changes 02/06/2009 - Palindrome
 
 
 *******************************************************************************************/
-
+#if 0
 #define MAIN_CLOCK	XTAL_12MHz	/* guess */
 
 #include "driver.h"
@@ -401,6 +401,6 @@ ROM_START( 86lions )
 //  ROM_REGION( 0x20, "proms", 0 )
 //  ROM_LOAD( "prom.x", 0x00, 0x20, NO_DUMP )
 ROM_END
+#endif
 
-
-GAME( 1985, 86lions, 0, lions, lions, 0, ROT0, "Aristocrat",  "86 Lions", GAME_NOT_WORKING )
+//GAME( 1985, 86lions, 0, lions, lions, 0, ROT0, "Aristocrat",  "86 Lions", GAME_NOT_WORKING )

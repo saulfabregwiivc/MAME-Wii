@@ -15,6 +15,7 @@
 
 
 ****************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -186,5 +187,7 @@ static DRIVER_INIT(ggconnie)
 {
 	DRIVER_INIT_CALL(pce);
 }
+#endif
 
-GAME( 19??, ggconnie, 0, ggconnie, ggconnie, ggconnie, ROT0, "Capcom", "Go! Go! Connie chan Jaka Jaka Janken", GAME_NO_SOUND | GAME_NOT_WORKING )
+
+//GAME( 19??, ggconnie, 0, ggconnie, ggconnie, ggconnie, ROT0, "Capcom", "Go! Go! Connie chan Jaka Jaka Janken", GAME_NO_SOUND | GAME_NOT_WORKING )

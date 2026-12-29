@@ -86,7 +86,7 @@
 
 
 *******************************************************************************/
-
+#if 0
 
 #define MASTER_CLOCK	XTAL_8MHz	/* guess */
 
@@ -451,11 +451,11 @@ static DRIVER_INIT( jokrwild )
 		srcp[i] = srcp[i] ^ 0xcc ^ offs;
 	}
 }
-
+#endif
 
 /*************************
 *      Game Drivers      *
 *************************/
 
 /*    YEAR  NAME      PARENT  MACHINE   INPUT     INIT      ROT    COMPANY  FULLNAME                   FLAGS */
-GAME( 1988, jokrwild, 0,      jokrwild, jokrwild, jokrwild, ROT0, "Sigma", "Joker's Wild (encrypted)", GAME_NO_SOUND | GAME_NOT_WORKING )
+//GAME( 1988, jokrwild, 0,      jokrwild, jokrwild, jokrwild, ROT0, "Sigma", "Joker's Wild (encrypted)", GAME_NO_SOUND | GAME_NOT_WORKING )

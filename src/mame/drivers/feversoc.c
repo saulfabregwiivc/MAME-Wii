@@ -57,6 +57,7 @@ U0563 LH28F800SU OBJ3-1
 U0564 LH28F800SU OBJ4-1
 
 *******************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/sh2/sh2.h"
@@ -283,5 +284,7 @@ static DRIVER_INIT( feversoc )
 {
 	seibuspi_rise11_sprite_decrypt_feversoc(memory_region(machine, "gfx1"), 0x200000);
 }
+#endif
 
-GAME( 2004, feversoc,  0,       feversoc,  feversoc,  feversoc, ROT0, "Seibu", "Fever Soccer", 0 )
+
+//GAME( 2004, feversoc,  0,       feversoc,  feversoc,  feversoc, ROT0, "Seibu", "Fever Soccer", 0 )

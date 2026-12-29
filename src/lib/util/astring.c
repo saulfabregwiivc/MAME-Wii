@@ -45,8 +45,6 @@
 #include <stdlib.h>
 #include <ctype.h>
 
-
-
 /***************************************************************************
     TYPE DEFINITIONS
 ***************************************************************************/
@@ -55,10 +53,8 @@ struct _astring
 {
 	char *			text;
 	int				alloclen;
-	char			smallbuf[256 - sizeof(int) - sizeof(char *)];
+	char			smallbuf[32 - sizeof(int) - sizeof(char *)];
 };
-
-
 
 /***************************************************************************
     GLOBAL VARIABLES
@@ -66,8 +62,6 @@ struct _astring
 
 static const char dummy_text[2] = { 0 };
 static const astring dummy_astring = { (char *)dummy_text, 1, { 0 } };
-
-
 
 /***************************************************************************
     INLINE FUNCTIONS
@@ -92,7 +86,7 @@ INLINE int ensure_room(astring *str, int length)
 		return TRUE;
 
 	/* allocate a new buffer with some slop */
-	alloclen = length + 256;
+	alloclen = length + 1;
 	newbuf = (char *)malloc(alloclen);
 	if (newbuf == NULL)
 		return FALSE;

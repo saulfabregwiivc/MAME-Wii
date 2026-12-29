@@ -291,12 +291,13 @@ ADDRESS_MAP_END
 /***************************************************************************
                             [ Main CPU - System D ]
 ***************************************************************************/
-
+#if 0
 static INTERRUPT_GEN( interrupt_D )
 {
 	cpu_set_input_line(device, 2, HOLD_LINE);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( megasys1D_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x0c0000, 0x0c9fff) AM_RAM_WRITE(megasys1_vregs_D_w) AM_BASE(&megasys1_vregs)
@@ -311,7 +312,7 @@ static ADDRESS_MAP_START( megasys1D_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  AM_RANGE(0x100000, 0x100001) // protection
 	AM_RANGE(0x1f0000, 0x1fffff) AM_RAM AM_BASE(&megasys1_ram)
 ADDRESS_MAP_END
-
+#endif
 
 /*************************************
  *
@@ -555,7 +556,7 @@ static INPUT_PORTS_START( 64street )
 	PORT_DIPSETTING(      0x0018, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0008, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0060, 0x0020, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0060, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0040, "1" )
 	PORT_DIPSETTING(      0x0060, "2" )
 	PORT_DIPSETTING(      0x0020, "3" )
@@ -578,7 +579,7 @@ static INPUT_PORTS_START( astyanax )
 	PORT_DIPNAME( 0x0004, 0x0004, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(      0x0004, "30k 70k 110k then every 30k" )
 	PORT_DIPSETTING(      0x0000, "50k 100k then every 40k" )
-	PORT_DIPNAME( 0x0018, 0x0018, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0018, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x0018, "3" )
 	PORT_DIPSETTING(      0x0010, "4" )
@@ -636,7 +637,7 @@ static INPUT_PORTS_START( avspirit )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( phantasm )
 	PORT_INCLUDE( megasys1_generic )
 
@@ -698,6 +699,7 @@ static INPUT_PORTS_START( phantasm )
 	PORT_DIPSETTING(      0xa000, DEF_STR( 1C_6C ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bigstrik )
 	PORT_INCLUDE( 64street )
@@ -745,7 +747,7 @@ static INPUT_PORTS_START( chimerab )
 	PORT_DIPSETTING(      0x0018, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0008, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0060, 0x0020, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0060, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0040, "1" )
 	PORT_DIPSETTING(      0x0060, "2" )
 	PORT_DIPSETTING(      0x0020, "3" )
@@ -845,7 +847,7 @@ static INPUT_PORTS_START( edf )
 	PORT_DIPSETTING(      0x0005, "5" )
 	PORT_DIPSETTING(      0x0006, "6" )
 	PORT_DIPSETTING(      0x0007, "7" )
-	PORT_DIPNAME( 0x0008, 0x0008, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0008, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0008, "3" )
 	PORT_DIPSETTING(      0x0000, "4" )
 	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Difficulty ) )
@@ -903,11 +905,12 @@ static INPUT_PORTS_START( hachoo )
 	PORT_DIPUNUSED( 0x8000, 0x8000 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( kazan )
 	PORT_INCLUDE( hachoo )
 
 	PORT_MODIFY("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0001, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -929,7 +932,8 @@ static INPUT_PORTS_START( kazan )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( jitsupro )
 	PORT_INCLUDE( hachoo )
 
@@ -971,6 +975,7 @@ static INPUT_PORTS_START( jitsupro )
 	PORT_DIPSETTING(      0x4000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( kickoff )
 	PORT_INCLUDE( megasys1_generic )
@@ -1021,7 +1026,7 @@ static INPUT_PORTS_START( lomakai )
 	PORT_INCLUDE( megasys1_generic )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -1070,7 +1075,7 @@ static INPUT_PORTS_START( p47 )
 	PORT_INCLUDE( lomakai )
 
 	PORT_MODIFY("DSW")	 /* Manual states dips 3 & 4 are "Unused" */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1091,7 +1096,7 @@ static INPUT_PORTS_START( plusalph )
 	PORT_INCLUDE( hachoo )
 
 	PORT_MODIFY("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
 	PORT_DIPSETTING(      0x0001, "5" )
@@ -1120,7 +1125,7 @@ static INPUT_PORTS_START( rodland )
 	PORT_INCLUDE( hachoo )
 
 	PORT_MODIFY("DSW")	 /* Manual states dips 1 & 2 are "Unused" */
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x000c, 0x0008, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0004, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
 	PORT_DIPSETTING(      0x0008, "4" )
@@ -1144,7 +1149,7 @@ static INPUT_PORTS_START( stdragon )
 	PORT_INCLUDE( lomakai )
 
 	PORT_MODIFY("DSW")	/* Manual states dips 3 & 4 are "Unused" */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1196,7 +1201,7 @@ static INPUT_PORTS_START( tshingen )
 	PORT_BIT( 0x0040, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_PLAYER(2)
 
 	PORT_MODIFY("DSW")
-	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0001, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -1216,6 +1221,7 @@ static INPUT_PORTS_START( tshingen )
 	PORT_DIPSETTING(      0x0040, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hayaosi1 )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_START1 )
@@ -1277,7 +1283,8 @@ static INPUT_PORTS_START( hayaosi1 )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( peekaboo )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN3 )		// called "service"
@@ -1350,16 +1357,17 @@ static INPUT_PORTS_START( peekaboo )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /*************************************
  *
  *  Peek-a-Boo! Custom I/O
  *
  *************************************/
-
+#if 0
 static UINT16 protection_val;
-
+#endif
 /* Read the input ports, through a protection device */
+#if 0
 static READ16_HANDLER( protection_peekaboo_r )
 {
 	switch (protection_val)
@@ -1370,7 +1378,8 @@ static READ16_HANDLER( protection_peekaboo_r )
 		default:	return protection_val;
 	}
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( protection_peekaboo_w )
 {
 	static int bank;
@@ -1391,7 +1400,7 @@ static WRITE16_HANDLER( protection_peekaboo_w )
 
 	cputag_set_input_line(space->machine, "maincpu", 4, HOLD_LINE);
 }
-
+#endif
 /*************************************
  *
  *  Graphics definitions
@@ -1522,6 +1531,7 @@ static MACHINE_DRIVER_START( system_B )
 	MDRV_CPU_PROGRAM_MAP(megasys1B_sound_map)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( system_B_hayaosi1 )
 
 	/* basic machine hardware */
@@ -1537,7 +1547,7 @@ static MACHINE_DRIVER_START( system_B_hayaosi1 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.30)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.30)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( system_C )
 
@@ -1562,8 +1572,7 @@ MACHINE_DRIVER_END
                                 OSC: 8MHz
 
 ***************************************************************************/
-
-
+#if 0
 static MACHINE_DRIVER_START( system_D )
 
 	/* basic machine hardware */
@@ -1596,8 +1605,7 @@ static MACHINE_DRIVER_START( system_D )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
 
 
 /***************************************************************************
@@ -1741,7 +1749,7 @@ ROM_START( 64street )
 	ROM_LOAD( "prom",        0x0000, 0x0200, NO_DUMP )
 ROM_END
 
-
+#if 0
 ROM_START( 64streetj )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "91105-3.bin", 0x000000, 0x040000, CRC(a211a83b) SHA1(423d8f273f1520f6a37f1255bb2d343a6bbd790a) )
@@ -1776,7 +1784,7 @@ ROM_START( 64streetj )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "prom",        0x0000, 0x0200, NO_DUMP )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -1834,7 +1842,7 @@ ROM_START( astyanax )
 	ROM_LOAD( "rd.bpr",       0x0000, 0x0200, CRC(85b30ac4) SHA1(b03f577ceb0f26b67453ffa52ef61fea76a93184) )
 ROM_END
 
-
+#if 0
 ROM_START( lordofk )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "lokj02.bin", 0x00000, 0x20000, CRC(0d7f9b4a) SHA1(551f237cd60e3b9aa339e393a672b08645b043cc) )
@@ -1881,7 +1889,7 @@ ROM_START( lordofk )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "rd.bpr",       0x0000, 0x0200, CRC(85b30ac4) SHA1(b03f577ceb0f26b67453ffa52ef61fea76a93184) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -1958,7 +1966,7 @@ ROM_START( avspirit )
 	ROM_LOAD( "ph.bin",        0x0000, 0x0200, CRC(8359650a) SHA1(97d0105f06c64340fb19a541db03481a7e0b5e05) )
 ROM_END
 
-
+#if 0
 ROM_START( phantasm )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "phntsm02.bin", 0x000000, 0x020000, CRC(d96a3584) SHA1(3ae62c5785b6249f1921d914c1f094bcf850d8d1) )
@@ -1999,7 +2007,7 @@ ROM_START( phantasm )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "ph.bin",        0x0000, 0x0200, CRC(8359650a) SHA1(97d0105f06c64340fb19a541db03481a7e0b5e05) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2035,8 +2043,7 @@ Notes:
      M6295 clocks 3.000MHz [12/4] pin 7 high
 
 ***************************************************************************/
-
-
+#if 0
 ROM_START( monkelf )
 	ROM_REGION( 0xc0000, "maincpu", 0 )		/* Main CPU Code: 00000-3ffff & 80000-bffff */
 	ROM_LOAD16_BYTE( "6",  0x000000, 0x020000, CRC(40b80914) SHA1(103dd3531b6b270e0d756801ff5ac69db5c6b82f) )
@@ -2071,7 +2078,7 @@ ROM_START( monkelf )
 	// the bootleg prom is a different format, i don't know how to use it
 	ROM_LOAD( "82s147",        0x0000, 0x0200, CRC(547eccc0) SHA1(44dd92e899a7852d2fd937b7d45519315b8b4d4f) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2332,7 +2339,7 @@ ROM_START( edf )
 	ROM_LOAD( "rd.20n",    0x0000, 0x0200, CRC(1d877538) SHA1(a5be0dc65dcfc36fbba10d1fddbe155e24b6122f) )
 ROM_END
 
-
+#if 0
 ROM_START( edfu )
 	ROM_REGION( 0xc0000, "maincpu", 0 )		/* Main CPU Code: 00000-3ffff & 80000-bffff */
 	ROM_LOAD16_BYTE( "edf5.b5",  0x000000, 0x020000, CRC(105094d1) SHA1(e962164836756bc20c2b5dc0032042a0219e82d8) )
@@ -2368,7 +2375,7 @@ ROM_START( edfu )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM  (N82S131N compatible type PROM) */
 	ROM_LOAD( "rd.20n",    0x0000, 0x0200, CRC(1d877538) SHA1(a5be0dc65dcfc36fbba10d1fddbe155e24b6122f) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2463,8 +2470,7 @@ ROMs:
 PR-91044 (82S131N)
 
 ***************************************************************************/
-
-
+#if 0
 ROM_START( hayaosi1 )
 	ROM_REGION( 0xc0000, "maincpu", 0 )		/* Main CPU Code: 00000-3ffff & 80000-bffff */
 	ROM_LOAD16_BYTE( "5", 0x000000, 0x020000, CRC(eaf38fab) SHA1(0f9cd6e674668a86d2bb54228b50217c934e96af) )
@@ -2500,7 +2506,7 @@ ROM_START( hayaosi1 )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM  (N82S131N compatible type BPROM) */
 	ROM_LOAD( "pr-91044",  0x0000, 0x0200, CRC(c69423d6) SHA1(ba9644a9899df2d73a5a16bf7ceef1954c2e25f3) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2517,8 +2523,7 @@ f010c.w     credits
 
 
 ***************************************************************************/
-
-
+#if 0
 ROM_START( kazan )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "kazan.2",    0x000000, 0x020000, CRC(072aa3d6) SHA1(49fd03d72f647dcda140d0a507f23a80911427e1) )
@@ -2563,8 +2568,8 @@ ROM_START( kazan )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "kazan.14m",    0x0000, 0x0200, CRC(85b30ac4) SHA1(b03f577ceb0f26b67453ffa52ef61fea76a93184) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( iganinju )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "iga_02.bin", 0x000000, 0x020000, CRC(bd00c280) SHA1(d4e074bb25fc7295b1a39aa22e966cf471a6789f) )
@@ -2600,7 +2605,7 @@ ROM_START( iganinju )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "iga.131",    0x0000, 0x0200, CRC(1d877538) SHA1(a5be0dc65dcfc36fbba10d1fddbe155e24b6122f) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2624,8 +2629,7 @@ Other:JALECO GS-88000
 BS.BPR       [85b30ac4] (82S131)
 
 ***************************************************************************/
-
-
+#if 0
 ROM_START( jitsupro )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "jp_2.bin", 0x000000, 0x020000, CRC(5d842ff2) SHA1(69032601c0e67c5c78fad1cb2bb4f1b59014fe5a) )
@@ -2661,7 +2665,7 @@ ROM_START( jitsupro )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM  (N82S131N compatible type BPROM) */
 	ROM_LOAD( "bs.bpr",    0x0000, 0x0200, CRC(85b30ac4) SHA1(b03f577ceb0f26b67453ffa52ef61fea76a93184) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2769,7 +2773,7 @@ ROM_START( lomakai )
 	ROM_LOAD( "makaiden.10", 0x0100, 0x0100, CRC(e6709c51) SHA1(f5cd4f0454c1a71a5b0006b098f9e76c2d8a27d2) )
 ROM_END
 
-
+#if 0
 ROM_START( makaiden )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "makaiden.3a", 0x000000, 0x020000, CRC(87cf81d1) SHA1(c4410a86a01c683368dbc3daca61e21931885650) )
@@ -2791,7 +2795,7 @@ ROM_START( makaiden )
 	ROM_LOAD( "makaiden.9",  0x0000, 0x0100, CRC(3567065d) SHA1(e111e40f9400512b3e088842d87462b00b450b8d) )
 	ROM_LOAD( "makaiden.10", 0x0100, 0x0100, CRC(e6709c51) SHA1(f5cd4f0454c1a71a5b0006b098f9e76c2d8a27d2) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2888,7 +2892,7 @@ ROM_START( p47 )
 	ROM_LOAD( "p-47.14m",    0x0000, 0x0200, CRC(1d877538) SHA1(a5be0dc65dcfc36fbba10d1fddbe155e24b6122f) )
 ROM_END
 
-
+#if 0
 ROM_START( p47j )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "p47j_3.bin", 0x000000, 0x020000, CRC(11c655e5) SHA1(a2bfd6538ac81a5f20fa77460ba045584313413a) )
@@ -2928,7 +2932,7 @@ ROM_START( p47j )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM  (N82S131N compatible type BPROM) */
 	ROM_LOAD( "p-47.14m",    0x0000, 0x0200, CRC(1d877538) SHA1(a5be0dc65dcfc36fbba10d1fddbe155e24b6122f) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3020,8 +3024,7 @@ c2200<-0
 
 
 ***************************************************************************/
-
-
+#if 0
 ROM_START( peekaboo )
 	ROM_REGION( 0x40000, "maincpu", 0 )		/* 68000 CPU Code */
 	ROM_LOAD16_BYTE( "j3", 0x000000, 0x020000, CRC(f5f4cf33) SHA1(f135f2b627347255bb0811e9a4a213e3b447c199) )
@@ -3049,7 +3052,7 @@ ROM_START( peekaboo )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "priority.69",    0x000000, 0x200, CRC(b40bff56) SHA1(39c95eed79328ef2df754988db83e07909e848f8) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3181,7 +3184,7 @@ ROM_START( rodland )
 	ROM_LOAD( "rl.bin",    0x0000, 0x0200, CRC(8914e72d) SHA1(80a664471f14c8ed8544a5e226fdca425ab3c657) )
 ROM_END
 
-
+#if 0
 ROM_START( rodlandj )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "rl_2.bin", 0x000000, 0x020000, CRC(b1d2047e) SHA1(75d282b7614c5f4b76ab44e34fea9e87ab8b992c) )
@@ -3216,8 +3219,9 @@ ROM_START( rodlandj )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "rl.bin",    0x0000, 0x0200, CRC(8914e72d) SHA1(80a664471f14c8ed8544a5e226fdca425ab3c657) )
 ROM_END
-
+#endif
 /* 100% identical to rodlandj, but not encrypted */
+#if 0
 ROM_START( rodlandjb )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "rl19.bin", 0x000000, 0x010000, CRC(028de21f) SHA1(04c88a0138dd119655b4a8a965617781a9a6ff71) )
@@ -3257,7 +3261,7 @@ ROM_START( rodlandjb )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "rl.bin",    0x0000, 0x0200, CRC(8914e72d) SHA1(80a664471f14c8ed8544a5e226fdca425ab3c657) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3362,7 +3366,7 @@ ROM_START( soldam )
 	ROM_LOAD( "pr-91023.m14",   0x0000, 0x0200, CRC(8914e72d) SHA1(80a664471f14c8ed8544a5e226fdca425ab3c657) )
 ROM_END
 
-
+#if 0
 ROM_START( soldamj )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "soldam2.bin", 0x000000, 0x020000, CRC(c73d29e4) SHA1(2a6bffd6835506a0a1449047dec69445d2242fca) )
@@ -3395,15 +3399,14 @@ ROM_START( soldamj )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "pr-91023.m14",   0x0000, 0x0200, CRC(8914e72d) SHA1(80a664471f14c8ed8544a5e226fdca425ab3c657) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
                             [ Takeda Shingen ]
 
 ***************************************************************************/
-
-
+#if 0
 ROM_START( tshingena )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "takeda2.bin", 0x000000, 0x020000, CRC(6ddfc9f3) SHA1(0ce1b8eae31453db0b2081717d7dbda9ea7d5a60) )
@@ -3445,7 +3448,7 @@ ROM_START( tshingena )
 	ROM_REGION( 0x0200, "proms", 0 )		/* Priority PROM */
 	ROM_LOAD( "ts.bpr",        0x0000, 0x0200, CRC(85b30ac4) SHA1(b03f577ceb0f26b67453ffa52ef61fea76a93184) )
 ROM_END
-
+#endif
 
 ROM_START( tshingen )
 	ROM_REGION( 0x60000, "maincpu", 0 )		/* Main CPU Code */
@@ -3598,7 +3601,7 @@ void rodland_rom_decode(running_machine *machine, const char *region)
 	}
 }
 
-
+#if 0
 static void rodlandj_gfx_unmangle(running_machine *machine, const char *region)
 {
 	UINT8 *rom = memory_region(machine, region);
@@ -3630,7 +3633,8 @@ static void rodlandj_gfx_unmangle(running_machine *machine, const char *region)
 
 	free(buffer);
 }
-
+#endif
+#if 0
 static void jitsupro_gfx_unmangle(running_machine *machine, const char *region)
 {
 	UINT8 *rom = memory_region(machine, region);
@@ -3657,7 +3661,7 @@ static void jitsupro_gfx_unmangle(running_machine *machine, const char *region)
 
 	free(buffer);
 }
-
+#endif
 /*************************************
  *
  *  Game-specific driver inits
@@ -3748,6 +3752,7 @@ static DRIVER_INIT( hachoo )
 	RAM[0x0006da/2] = 0x6000;	// protection
 }
 
+#if 0
 static DRIVER_INIT( hayaosi1 )
 {
 	ip_select_values[0] = 0x51;
@@ -3756,7 +3761,8 @@ static DRIVER_INIT( hayaosi1 )
 	ip_select_values[3] = 0x54;
 	ip_select_values[4] = 0x55;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( iganinju )
 {
 	UINT16 *RAM;
@@ -3769,13 +3775,15 @@ static DRIVER_INIT( iganinju )
 	RAM[0x00006e/2] = 0x0420;	// the only game that does
 								// not like lev 3 interrupts
 }
-
+#endif
+#if 0
 static WRITE16_DEVICE_HANDLER( okim6295_both_w )
 {
 	if (ACCESSING_BITS_0_7)	okim6295_w(device, 0, (data >> 0) & 0xff );
 	else				okim6295_w(device, 0, (data >> 8) & 0xff );
 }
-
+#endif
+#if 0
 static DRIVER_INIT( jitsupro )
 {
 	const device_config *oki1 = devtag_get_device(machine, "oki1");
@@ -3794,11 +3802,13 @@ static DRIVER_INIT( jitsupro )
 	memory_install_write16_device_handler(cputag_get_address_space(machine, "soundcpu", ADDRESS_SPACE_PROGRAM), oki1, 0xa0000, 0xa0003, 0, 0, okim6295_both_w);
 	memory_install_write16_device_handler(cputag_get_address_space(machine, "soundcpu", ADDRESS_SPACE_PROGRAM), oki2, 0xc0000, 0xc0003, 0, 0, okim6295_both_w);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( peekaboo )
 {
 	memory_install_readwrite16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x100000, 0x100001, 0, 0, protection_peekaboo_r, protection_peekaboo_w);
 }
+#endif
 
 static DRIVER_INIT( phantasm )
 {
@@ -3820,6 +3830,7 @@ static DRIVER_INIT( rodland )
 	rodland_rom_decode(machine, "maincpu");
 }
 
+#if 0
 static DRIVER_INIT( rodlandj )
 {
 	rodlandj_gfx_unmangle(machine, "gfx1");
@@ -3827,6 +3838,7 @@ static DRIVER_INIT( rodlandj )
 
 	astyanax_rom_decode(machine, "maincpu");
 }
+#endif
 
 static READ16_HANDLER( soldamj_spriteram16_r )
 {
@@ -3837,6 +3849,7 @@ static WRITE16_HANDLER( soldamj_spriteram16_w )
 	if (offset < 0x800/2)	COMBINE_DATA(&spriteram16[offset]);
 }
 
+#if 0
 static DRIVER_INIT( soldamj )
 {
 	astyanax_rom_decode(machine, "maincpu");
@@ -3844,6 +3857,7 @@ static DRIVER_INIT( soldamj )
 	/* Sprite RAM is mirrored */
 	memory_install_readwrite16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x8c000, 0x8cfff, 0, 0, soldamj_spriteram16_r, soldamj_spriteram16_w);
 }
+#endif
 
 static DRIVER_INIT( soldam )
 {
@@ -3864,11 +3878,13 @@ static DRIVER_INIT( stdragon )
 	RAM[0x00045e/2] = 0x0098;	// protection
 }
 
+#if 0
 static READ16_HANDLER( monkelf_input_r )
 {
 	return 0xffff;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( monkelf )
 {
 	UINT16 *ROM = (UINT16*)memory_region(machine, "maincpu");
@@ -3879,7 +3895,7 @@ static DRIVER_INIT( monkelf )
 	megasys1_ram += 0x10000/2;
 
 }
-
+#endif
 /*************************************
  *
  *  Game driver(s)
@@ -3887,34 +3903,34 @@ static DRIVER_INIT( monkelf )
  *************************************/
 
 GAME( 1988, lomakai,  0,        system_Z,          lomakai,  0,        ROT0,   "Jaleco", "Legend of Makai (World)", 0 )
-GAME( 1988, makaiden, lomakai,  system_Z,          lomakai,  0,        ROT0,   "Jaleco", "Makai Densetsu (Japan)", 0 )
+//GAME( 1988, makaiden, lomakai,  system_Z,          lomakai,  0,        ROT0,   "Jaleco", "Makai Densetsu (Japan)", 0 )
 GAME( 1988, p47,      0,        system_A,          p47,      0,        ROT0,   "Jaleco", "P-47 - The Phantom Fighter (World)", 0 )
-GAME( 1988, p47j,     p47,      system_A,          p47,      0,        ROT0,   "Jaleco", "P-47 - The Freedom Fighter (Japan)", 0 )
+//GAME( 1988, p47j,     p47,      system_A,          p47,      0,        ROT0,   "Jaleco", "P-47 - The Freedom Fighter (Japan)", 0 )
 GAME( 1988, kickoff,  0,        system_A,          kickoff,  0,        ROT0,   "Jaleco", "Kick Off (Japan)", 0 )
 GAME( 1988, tshingen, 0,        system_A,          tshingen, phantasm, ROT0,   "Jaleco", "Shingen Samurai-Fighter (Japan, English)", 0 )
-GAME( 1988, tshingena,tshingen, system_A,          tshingen, phantasm, ROT0,   "Jaleco", "Takeda Shingen (Japan, Japanese)", 0 )
-GAME( 1988, kazan,    0,        system_A,          kazan,    iganinju, ROT0,   "Jaleco", "Ninja Kazan (World)", 0 )
-GAME( 1988, iganinju, kazan,    system_A,          kazan,    iganinju, ROT0,   "Jaleco", "Iga Ninjyutsuden (Japan)", 0 )
+//GAME( 1988, tshingena,tshingen, system_A,          tshingen, phantasm, ROT0,   "Jaleco", "Takeda Shingen (Japan, Japanese)", 0 )
+//GAME( 1988, kazan,    0,        system_A,          kazan,    iganinju, ROT0,   "Jaleco", "Ninja Kazan (World)", 0 )
+//GAME( 1988, iganinju, kazan,    system_A,          kazan,    iganinju, ROT0,   "Jaleco", "Iga Ninjyutsuden (Japan)", 0 )
 GAME( 1989, astyanax, 0,        system_A,          astyanax, astyanax, ROT0,   "Jaleco", "The Astyanax", 0 )
-GAME( 1989, lordofk,  astyanax, system_A,          astyanax, astyanax, ROT0,   "Jaleco", "The Lord of King (Japan)", 0 )
+//GAME( 1989, lordofk,  astyanax, system_A,          astyanax, astyanax, ROT0,   "Jaleco", "The Lord of King (Japan)", 0 )
 GAME( 1989, hachoo,   0,        system_A_hachoo,   hachoo,   hachoo,   ROT0,   "Jaleco", "Hachoo!", 0 )
-GAME( 1989, jitsupro, 0,        system_A,          jitsupro, jitsupro, ROT0,   "Jaleco", "Jitsuryoku!! Pro Yakyuu (Japan)", 0 )
+//GAME( 1989, jitsupro, 0,        system_A,          jitsupro, jitsupro, ROT0,   "Jaleco", "Jitsuryoku!! Pro Yakyuu (Japan)", 0 )
 GAME( 1989, plusalph, 0,        system_A,          plusalph, plusalph, ROT270, "Jaleco", "Plus Alpha", 0 )
 GAME( 1989, stdragon, 0,        system_A,          stdragon, stdragon, ROT0,   "Jaleco", "Saint Dragon", 0 )
 GAME( 1990, rodland,  0,        system_A,          rodland,  rodland,  ROT0,   "Jaleco", "Rod-Land (World)", 0 )
-GAME( 1990, rodlandj, rodland,  system_A,          rodland,  rodlandj, ROT0,   "Jaleco", "Rod-Land (Japan)", 0 )
-GAME( 1990, rodlandjb,rodland,  system_A,          rodland,  0,        ROT0,   "Jaleco", "Rod-Land (Japan bootleg)", 0 )
+//GAME( 1990, rodlandj, rodland,  system_A,          rodland,  rodlandj, ROT0,   "Jaleco", "Rod-Land (Japan)", 0 )
+//GAME( 1990, rodlandjb,rodland,  system_A,          rodland,  0,        ROT0,   "Jaleco", "Rod-Land (Japan bootleg)", 0 )
 GAME( 1991, avspirit, 0,        system_B,          avspirit, avspirit, ROT0,   "Jaleco", "Avenging Spirit", 0 )
-GAME( 1990, phantasm, avspirit, system_A,          phantasm, phantasm, ROT0,   "Jaleco", "Phantasm (Japan)", 0 )
-GAME( 1990, monkelf,  avspirit, system_B,          avspirit, monkelf,  ROT0,   "bootleg", "Monky Elf (Korean bootleg of Avenging Spirit)", GAME_NOT_WORKING )
+//GAME( 1990, phantasm, avspirit, system_A,          phantasm, phantasm, ROT0,   "Jaleco", "Phantasm (Japan)", 0 )
+//GAME( 1990, monkelf,  avspirit, system_B,          avspirit, monkelf,  ROT0,   "bootleg", "Monky Elf (Korean bootleg of Avenging Spirit)", GAME_NOT_WORKING )
 GAME( 1991, edf,      0,        system_B,          edf,      edf,      ROT0,   "Jaleco", "E.D.F. : Earth Defense Force", 0 )
-GAME( 1991, edfu,     edf,      system_B,          edf,      edf,      ROT0,   "Jaleco", "E.D.F. : Earth Defense Force (North America)", 0 )
+//GAME( 1991, edfu,     edf,      system_B,          edf,      edf,      ROT0,   "Jaleco", "E.D.F. : Earth Defense Force (North America)", 0 )
 GAME( 1991, 64street, 0,        system_C,          64street, 64street, ROT0,   "Jaleco", "64th. Street - A Detective Story (World)", 0 )
-GAME( 1991, 64streetj,64street, system_C,          64street, 64street, ROT0,   "Jaleco", "64th. Street - A Detective Story (Japan)", 0 )
+//GAME( 1991, 64streetj,64street, system_C,          64street, 64street, ROT0,   "Jaleco", "64th. Street - A Detective Story (Japan)", 0 )
 GAME( 1992, soldam,   0,        system_A,          soldam,   soldam,   ROT0,   "Jaleco", "Soldam", 0 )
-GAME( 1992, soldamj,  soldam,   system_A,          soldam,   soldamj,  ROT0,   "Jaleco", "Soldam (Japan)", 0 )
+//GAME( 1992, soldamj,  soldam,   system_A,          soldam,   soldamj,  ROT0,   "Jaleco", "Soldam (Japan)", 0 )
 GAME( 1992, bigstrik, 0,        system_C,          bigstrik, bigstrik, ROT0,   "Jaleco", "Big Striker", 0 )
 GAME( 1993, chimerab, 0,        system_C,          chimerab, chimerab, ROT0,   "Jaleco", "Chimera Beast (prototype)", 0 )
 GAME( 1993, cybattlr, 0,        system_C,          cybattlr, cybattlr, ROT90,  "Jaleco", "Cybattler", 0 )
-GAME( 1993, hayaosi1, 0,        system_B_hayaosi1, hayaosi1, hayaosi1, ROT0,   "Jaleco", "Hayaoshi Quiz Ouza Ketteisen - The King Of Quiz", GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, peekaboo, 0,        system_D,          peekaboo, peekaboo, ROT0,   "Jaleco", "Peek-a-Boo!", 0 )
+//GAME( 1993, hayaosi1, 0,        system_B_hayaosi1, hayaosi1, hayaosi1, ROT0,   "Jaleco", "Hayaoshi Quiz Ouza Ketteisen - The King Of Quiz", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, peekaboo, 0,        system_D,          peekaboo, peekaboo, ROT0,   "Jaleco", "Peek-a-Boo!", 0 )

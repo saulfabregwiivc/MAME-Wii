@@ -432,6 +432,7 @@
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z180/z180.h"
@@ -749,7 +750,7 @@ static INPUT_PORTS_START( mastboy )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x08, "1" )
 	PORT_DIPSETTING(    0x0C, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
@@ -972,6 +973,8 @@ static DRIVER_INIT( mastboy )
 {
 	mastboy_vram = memory_region( machine, "gfx1" ); // makes decoding the RAM based tiles easier this way
 }
+#endif
 
-GAME( 1991, mastboy,  0,          mastboy, mastboy, mastboy, ROT0, "Gaelco", "Master Boy (Spanish, PCB Rev A)", 0 )
-GAME( 1991, mastboyi, mastboy,    mastboy, mastboy, mastboy, ROT0, "Gaelco", "Master Boy (Italian, PCB Rev A)", 0 )
+
+//GAME( 1991, mastboy,  0,          mastboy, mastboy, mastboy, ROT0, "Gaelco", "Master Boy (Spanish, PCB Rev A)", 0 )
+//GAME( 1991, mastboyi, mastboy,    mastboy, mastboy, mastboy, ROT0, "Gaelco", "Master Boy (Italian, PCB Rev A)", 0 )

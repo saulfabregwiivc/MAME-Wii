@@ -303,7 +303,7 @@ static INPUT_PORTS_START( rygar )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x0C, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -404,7 +404,7 @@ static INPUT_PORTS_START( gemini )
 	PORT_DIPSETTING(    0x80, DEF_STR( Yes ) )
 
 	PORT_START("DSWB")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -566,7 +566,7 @@ static INPUT_PORTS_START( silkworm )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x0C, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -733,7 +733,7 @@ static MACHINE_DRIVER_START( silkworm )
 	MDRV_CPU_REPLACE("maincpu", Z80, 6000000)
 	MDRV_CPU_PROGRAM_MAP(silkworm_map)
 MACHINE_DRIVER_END
-
+#if 0
 static MACHINE_DRIVER_START( backfirt )
 
 	/* basic machine hardware */
@@ -770,7 +770,7 @@ static MACHINE_DRIVER_START( backfirt )
 	/* no MSM on this PCB */
 
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************
 
   Game driver(s)
@@ -811,6 +811,7 @@ ROM_START( rygar )
 	ROM_LOAD( "cpu_1f.bin",   0x0000, 0x4000, CRC(3cc98c5a) SHA1(ea1035be939ed1a994f3273b33412c85dda0973e) )
 ROM_END
 
+#if 0
 ROM_START( rygar2 )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "5p.bin",   	  0x00000, 0x08000, CRC(151ffc0b) SHA1(0eb877f2c68d3d1f52d7b12d0a8ad08c9932c054) ) /* code */
@@ -844,7 +845,8 @@ ROM_START( rygar2 )
 	ROM_REGION( 0x4000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "cpu_1f.bin",   0x0000, 0x4000, CRC(3cc98c5a) SHA1(ea1035be939ed1a994f3273b33412c85dda0973e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rygar3 )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "cpu_5p.bin",   0x00000, 0x08000, CRC(e79c054a) SHA1(1aaffa53d121d5c55899bf18e85c42333fe0df54) ) /* code */
@@ -878,7 +880,8 @@ ROM_START( rygar3 )
 	ROM_REGION( 0x4000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "cpu_1f.bin",   0x0000, 0x4000, CRC(3cc98c5a) SHA1(ea1035be939ed1a994f3273b33412c85dda0973e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rygarj )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 
@@ -913,6 +916,7 @@ ROM_START( rygarj )
 	ROM_REGION( 0x4000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "cpu_1f.bin",   0x0000, 0x4000, CRC(3cc98c5a) SHA1(ea1035be939ed1a994f3273b33412c85dda0973e) )
 ROM_END
+#endif
 
 ROM_START( silkworm )
 	ROM_REGION( 0x20000, "maincpu", 0 )
@@ -947,6 +951,7 @@ ROM_START( silkworm )
 	ROM_LOAD( "silkworm.1",   0x0000, 0x8000, CRC(5b553644) SHA1(5d39d2251094c17f7b732b4861401b3516fce9b1) )
 ROM_END
 
+#if 0
 ROM_START( silkworm2 )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "r4",           0x00000, 0x10000, CRC(6df3df22) SHA1(9d6201c2df014bdb6877dfff936dddde1fe6fbd0) )	/* c000-ffff is not used */
@@ -979,7 +984,7 @@ ROM_START( silkworm2 )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "silkworm.1",   0x0000, 0x8000, CRC(5b553644) SHA1(5d39d2251094c17f7b732b4861401b3516fce9b1) )
 ROM_END
-
+#endif
 /*
 
 main cpu Z80A
@@ -1096,13 +1101,11 @@ static DRIVER_INIT( backfirt )
 }
 
 
-
-
 GAME( 1986, rygar,    0,        rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Rygar (US set 1)", 0 )
-GAME( 1986, rygar2,   rygar,    rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Rygar (US set 2)", 0 )
-GAME( 1986, rygar3,   rygar,    rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Rygar (US set 3 Old Version)", 0 )
-GAME( 1986, rygarj,   rygar,    rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Argus no Senshi (Japan)", 0 )
+//GAME( 1986, rygar2,   rygar,    rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Rygar (US set 2)", 0 )
+//GAME( 1986, rygar3,   rygar,    rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Rygar (US set 3 Old Version)", 0 )
+//GAME( 1986, rygarj,   rygar,    rygar,    rygar,    rygar,    ROT0,  "Tecmo", "Argus no Senshi (Japan)", 0 )
 GAME( 1987, gemini,   0,        gemini,   gemini,   gemini,   ROT90, "Tecmo", "Gemini Wing", 0 )
 GAME( 1988, silkworm, 0,        silkworm, silkworm, silkworm, ROT0,  "Tecmo", "Silk Worm (set 1)", 0 )
-GAME( 1988, silkworm2,silkworm, silkworm, silkworm, silkworm, ROT0,  "Tecmo", "Silk Worm (set 2)", 0 )
+//GAME( 1988, silkworm2,silkworm, silkworm, silkworm, silkworm, ROT0,  "Tecmo", "Silk Worm (set 2)", 0 )
 GAME( 1988, backfirt, 0,        gemini,   backfirt, backfirt, ROT0,  "Tecmo", "Back Fire (Tecmo, bootleg)", 0 )

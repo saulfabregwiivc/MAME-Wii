@@ -55,6 +55,7 @@
 
   Easy enough to fix a broken game if you have the controls to plug into it.
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -103,6 +104,6 @@ ROM_START(comebaby)
 	DISK_REGION( "disks" )
 	DISK_IMAGE( "comebaby", 0, SHA1(ea57919319c0b6a1d4abd7822cff028855bf082f) )
 ROM_END
+#endif
 
-
-GAME( 2000, comebaby,  0,   comebaby, comebaby, 0, ROT0, "ExPotato", "Come On Baby", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 2000, comebaby,  0,   comebaby, comebaby, 0, ROT0, "ExPotato", "Come On Baby", GAME_NOT_WORKING|GAME_NO_SOUND )

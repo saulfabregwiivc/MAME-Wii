@@ -441,7 +441,7 @@ static INPUT_PORTS_START( konamigv )
 INPUT_PORTS_END
 
 /* Simpsons Bowling */
-
+#if 0
 static NVRAM_HANDLER( simpbowl )
 {
 	NVRAM_HANDLER_CALL(konamigv_93C46);
@@ -450,7 +450,8 @@ static NVRAM_HANDLER( simpbowl )
 	nvram_handler_intelflash( machine, 2, file, read_or_write );
 	nvram_handler_intelflash( machine, 3, file, read_or_write );
 }
-
+#endif
+#if 0
 static READ32_HANDLER( flash_r )
 {
 	int reg = offset*2;
@@ -480,7 +481,8 @@ static READ32_HANDLER( flash_r )
 	}
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( flash_w )
 {
 	int reg = offset*2;
@@ -514,7 +516,8 @@ static WRITE32_HANDLER( flash_w )
 			break;
 	}
 }
-
+#endif
+#if 0
 static READ32_HANDLER( trackball_r )
 {
 	if( offset == 0 && mem_mask == 0x0000ffff )
@@ -534,12 +537,14 @@ static READ32_HANDLER( trackball_r )
 	}
 	return trackball_data[ offset ];
 }
-
+#endif
+#if 0
 static READ32_HANDLER( unknown_r )
 {
 	return 0xffffffff;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( simpbowl )
 {
 	intelflash_init( machine, 0, FLASH_FUJITSU_29F016A, NULL );
@@ -553,12 +558,14 @@ static DRIVER_INIT( simpbowl )
 
 	DRIVER_INIT_CALL(konamigv);
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( simpbowl )
 	MDRV_IMPORT_FROM( konamigv )
 	MDRV_NVRAM_HANDLER( simpbowl )
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( simpbowl )
 	PORT_INCLUDE( konamigv )
 
@@ -569,9 +576,9 @@ static INPUT_PORTS_START( simpbowl )
 	PORT_BIT( 0xfff, 0x0000, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(63) PORT_PLAYER(1)
 
 INPUT_PORTS_END
-
+#endif
 /* Beat the Champ */
-
+#if 0
 static READ32_HANDLER( btcflash_r )
 {
 	if (mem_mask == 0x0000ffff)
@@ -585,7 +592,8 @@ static READ32_HANDLER( btcflash_r )
 
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( btcflash_w )
 {
 	if (mem_mask == 0x0000ffff)
@@ -597,7 +605,8 @@ static WRITE32_HANDLER( btcflash_w )
 		intelflash_write(0, (offset*2)+1, (data>>16)&0xffff);
 	}
 }
-
+#endif
+#if 0
 static READ32_HANDLER( btc_trackball_r )
 {
 //  mame_printf_debug( "r %08x %08x %08x\n", cpu_get_pc(space->cpu), offset, mem_mask );
@@ -619,18 +628,21 @@ static READ32_HANDLER( btc_trackball_r )
 	}
 	return btc_trackball_data[ offset ] | ( btc_trackball_data[ offset + 2 ] >> 8 );
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( btc_trackball_w )
 {
 //  mame_printf_debug( "w %08x %08x %08x %08x\n", cpu_get_pc(space->cpu), offset, data, mem_mask );
 }
-
+#endif
+#if 0
 static NVRAM_HANDLER( btchamp )
 {
 	NVRAM_HANDLER_CALL(konamigv_93C46);
 	nvram_handler_intelflash( machine, 0, file, read_or_write );
 }
-
+#endif
+#if 0
 static DRIVER_INIT( btchamp )
 {
 	intelflash_init( machine, 0, FLASH_SHARP_LH28F400, NULL );
@@ -641,12 +653,14 @@ static DRIVER_INIT( btchamp )
 
 	DRIVER_INIT_CALL(konamigv);
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( btchamp )
 	MDRV_IMPORT_FROM( konamigv )
 	MDRV_NVRAM_HANDLER( btchamp )
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( btchamp )
 	PORT_INCLUDE( konamigv )
 
@@ -662,9 +676,9 @@ static INPUT_PORTS_START( btchamp )
 	PORT_START("TRACK1_Y")
 	PORT_BIT( 0x7ff, 0x0000, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(63) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 /* Tokimeki Memorial games - have a mouse and printer and who knows what else */
-
+#if 0
 static READ32_HANDLER( tokimeki_serial_r )
 {
 	// bits checked: 0x80 and 0x20 for periodic status (800b6968 and 800b69e0 in tokimosh)
@@ -672,7 +686,8 @@ static READ32_HANDLER( tokimeki_serial_r )
 
 	return 0xffffffff;
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( tokimeki_serial_w )
 {
 	/*
@@ -688,7 +703,8 @@ static WRITE32_HANDLER( tokimeki_serial_w )
     */
 
 }
-
+#endif
+#if 0
 static DRIVER_INIT( tokimosh )
 {
 	memory_install_read32_handler ( cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x1f680080, 0x1f680083, 0, 0, tokimeki_serial_r );
@@ -696,7 +712,7 @@ static DRIVER_INIT( tokimosh )
 
 	DRIVER_INIT_CALL(konamigv);
 }
-
+#endif
 /*
 Dead Eye
 
@@ -713,11 +729,12 @@ CD:
     UA
     A01
 */
-
+#if 0
 static WRITE32_HANDLER( kdeadeye_0_w )
 {
 }
-
+#endif
+#if 0
 static DRIVER_INIT( kdeadeye )
 {
 	intelflash_init( machine, 0, FLASH_SHARP_LH28F400, NULL );
@@ -732,12 +749,14 @@ static DRIVER_INIT( kdeadeye )
 
 	DRIVER_INIT_CALL(konamigv);
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( kdeadeye )
 	MDRV_IMPORT_FROM( konamigv )
 	MDRV_NVRAM_HANDLER( btchamp )
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( kdeadeye )
 	PORT_INCLUDE( konamigv )
 
@@ -779,8 +798,8 @@ static INPUT_PORTS_START( kdeadeye )
 	PORT_BIT( 0x2000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
-
 INPUT_PORTS_END
+#endif
 
 #define GV_BIOS	\
 	ROM_REGION32_LE( 0x080000, "user1", 0 )	\
@@ -792,6 +811,7 @@ ROM_START( konamigv )
 	ROM_REGION( 0x0000080, "user2", ROMREGION_ERASE00 ) /* default eeprom */
 ROM_END
 
+#if 0
 ROM_START( susume )
 	GV_BIOS
 
@@ -800,7 +820,8 @@ ROM_START( susume )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "gv027j1", 0, SHA1(ad474c60ee68202324a31cc106f2054dc465f4b7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hyperath )
 	GV_BIOS
 
@@ -810,7 +831,8 @@ ROM_START( hyperath )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "hyperath", 0, SHA1(8638dcb27d53a30ea66c09349f6ff0b78910bf79) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pbball96 )
 	GV_BIOS
 
@@ -820,7 +842,8 @@ ROM_START( pbball96 )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "pbball96", 0, SHA1(6d47624e86f97c0b8ea4ebb84cc5446aa4f11fcf) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( weddingr )
 	GV_BIOS
 
@@ -830,7 +853,8 @@ ROM_START( weddingr )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "weddingr", 0, SHA1(798686b410cb43b60d6ae91507d034db2db1b185) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( simpbowl )
 	GV_BIOS
 
@@ -840,7 +864,8 @@ ROM_START( simpbowl )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "simpbowl", 0, SHA1(476f100b6c420343e16a18575bbedf1f15fbd274) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( btchamp )
 	GV_BIOS
 
@@ -850,7 +875,8 @@ ROM_START( btchamp )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "btchamp", 0, SHA1(c9c858e9034826e1a12c3c003dd068a49a3577e1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kdeadeye )
 	GV_BIOS
 
@@ -860,7 +886,8 @@ ROM_START( kdeadeye )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "kdeadeye", 0, SHA1(55a86ad568069f3799125b47253d579793276fab) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( nagano98 )
 	GV_BIOS
 
@@ -870,7 +897,8 @@ ROM_START( nagano98 )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "nagano98", 0, SHA1(efe09a23dfbb957574b8989b5672af1ab5e27640) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tokimosh )
 	GV_BIOS
 
@@ -880,7 +908,8 @@ ROM_START( tokimosh )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "755jaa01", 0, SHA1(f7f1545658b430f60edccf448b2832dab9984b19) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tokimosp )
 	GV_BIOS
 
@@ -890,17 +919,18 @@ ROM_START( tokimosp )
 	DISK_REGION( "cdrom" )
 	DISK_IMAGE_READONLY( "756jab01", 0, SHA1(ef76fc27e43f7e4cff16bf88458e7ee327c11ca3) )
 ROM_END
+#endif
 
 /* BIOS placeholder */
 GAME( 1995, konamigv, 0, konamigv, konamigv, konamigv, ROT0, "Konami", "Baby Phoenix/GV System", GAME_IS_BIOS_ROOT )
 
-GAME( 1996, pbball96, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Powerful Baseball '96 (GV017 JAPAN 1.03)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, hyperath, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Hyper Athlete (GV021 JAPAN 1.00)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, susume,   konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Susume! Taisen Puzzle-Dama (GV027 JAPAN 1.20)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, btchamp,  konamigv, btchamp,  btchamp,  btchamp,  ROT0, "Konami", "Beat the Champ (GV053 UAA01)", GAME_NOT_WORKING | GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, kdeadeye, konamigv, kdeadeye, kdeadeye, kdeadeye, ROT0, "Konami", "Dead Eye (GV054 UA01)", GAME_NOT_WORKING | GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1997, weddingr, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Wedding Rhapsody (GX624 JAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1997, tokimosh, konamigv, konamigv, konamigv, tokimosh, ROT0, "Konami", "Tokimeki Memorial Oshiete Your Heart (GE755 JAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )
-GAME( 1997, tokimosp, konamigv, konamigv, konamigv, tokimosh, ROT0, "Konami", "Tokimeki Memorial Oshiete Your Heart Seal version PLUS (GE756 JAB)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )
-GAME( 1998, nagano98, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Nagano Winter Olympics '98 (GX720 EAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE)
-GAME( 2000, simpbowl, konamigv, simpbowl, simpbowl, simpbowl, ROT0, "Konami", "Simpsons Bowling (GQ829 UAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE)
+//GAME( 1996, pbball96, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Powerful Baseball '96 (GV017 JAPAN 1.03)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, hyperath, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Hyper Athlete (GV021 JAPAN 1.00)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, susume,   konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Susume! Taisen Puzzle-Dama (GV027 JAPAN 1.20)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, btchamp,  konamigv, btchamp,  btchamp,  btchamp,  ROT0, "Konami", "Beat the Champ (GV053 UAA01)", GAME_NOT_WORKING | GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, kdeadeye, konamigv, kdeadeye, kdeadeye, kdeadeye, ROT0, "Konami", "Dead Eye (GV054 UA01)", GAME_NOT_WORKING | GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1997, weddingr, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Wedding Rhapsody (GX624 JAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1997, tokimosh, konamigv, konamigv, konamigv, tokimosh, ROT0, "Konami", "Tokimeki Memorial Oshiete Your Heart (GE755 JAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )
+//GAME( 1997, tokimosp, konamigv, konamigv, konamigv, tokimosh, ROT0, "Konami", "Tokimeki Memorial Oshiete Your Heart Seal version PLUS (GE756 JAB)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )
+//GAME( 1998, nagano98, konamigv, konamigv, konamigv, konamigv, ROT0, "Konami", "Nagano Winter Olympics '98 (GX720 EAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE)
+//GAME( 2000, simpbowl, konamigv, simpbowl, simpbowl, simpbowl, ROT0, "Konami", "Simpsons Bowling (GQ829 UAA)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE)

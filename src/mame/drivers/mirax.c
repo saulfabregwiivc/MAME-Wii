@@ -298,7 +298,7 @@ static INPUT_PORTS_START( mirax )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Unknown ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -435,6 +435,7 @@ ROM_START( mirax )
 	ROM_LOAD( "mirax.prm",	0x0040, 0x0020, NO_DUMP )
 ROM_END
 
+#if 0
 ROM_START( miraxa )
 	ROM_REGION( 0xc000, "maincpu", ROMREGION_ERASE00 ) // put decrypted code there
 
@@ -464,7 +465,7 @@ ROM_START( miraxa )
 	ROM_LOAD( "mrb3.prm",   0x0020, 0x0020, CRC(e3f3d0f5) SHA1(182b06c9db5bec1e3030f705247763bd2380ba83) )
 	ROM_LOAD( "mirax.prm",	0x0040, 0x0020, NO_DUMP )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( mirax )
 {
@@ -484,4 +485,4 @@ static DRIVER_INIT( mirax )
 }
 
 GAME( 1985, mirax,  0,     mirax, mirax, mirax, ROT90, "Current Technologies", "Mirax",         0 )
-GAME( 1985, miraxa, mirax, mirax, mirax, mirax, ROT90, "Current Technologies", "Mirax (set 2)", 0 )
+//GAME( 1985, miraxa, mirax, mirax, mirax, mirax, ROT90, "Current Technologies", "Mirax (set 2)", 0 )

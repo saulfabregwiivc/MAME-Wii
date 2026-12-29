@@ -41,12 +41,13 @@ static ADDRESS_MAP_START( main_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x7fff) AM_RAM AM_BASE(&videoram)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( helifire_main_cpu_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x7fff) AM_RAM AM_BASE(&videoram)
 	AM_RANGE(0xc000, 0xdfff) AM_RAM AM_BASE(&colorram)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( main_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7)
@@ -158,7 +159,7 @@ static MACHINE_DRIVER_START( sheriff )
 	MDRV_IMPORT_FROM( sheriff_sound )
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( helifire )
 
 	/* basic machine hardware */
@@ -186,7 +187,7 @@ static MACHINE_DRIVER_START( helifire )
 	/* sound hardware */
 	MDRV_IMPORT_FROM( helifire_sound )
 MACHINE_DRIVER_END
-
+#endif
 
 static INPUT_PORTS_START( spacefev )
 	PORT_START("IN0")
@@ -210,7 +211,7 @@ static INPUT_PORTS_START( spacefev )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNUSED ) /* enables diagnostic ROM at $1c00 */
 
 	PORT_START("IN2")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -238,7 +239,7 @@ static INPUT_PORTS_START( spacefev )
 
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( highsplt )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 )
@@ -261,7 +262,7 @@ static INPUT_PORTS_START( highsplt )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNUSED ) /* enables diagnostic ROM at $2000 */
 
 	PORT_START("IN2")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -287,8 +288,8 @@ static INPUT_PORTS_START( highsplt )
 	PORT_START("IN3")
 
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( spacelnc )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 )
@@ -311,7 +312,7 @@ static INPUT_PORTS_START( spacelnc )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNUSED ) /* enables diagnostic ROM at $2000 */
 
 	PORT_START("IN2")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -337,7 +338,7 @@ static INPUT_PORTS_START( spacelnc )
 	PORT_START("IN3")
 
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( sheriff )
 	PORT_START("IN0")
@@ -371,7 +372,7 @@ static INPUT_PORTS_START( sheriff )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_COIN1 )
 
 	PORT_START("IN3")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ))	PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ))	PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -386,7 +387,7 @@ static INPUT_PORTS_START( sheriff )
 	PORT_DIPSETTING(    0x00, DEF_STR( Cocktail ))
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( bandido )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICKLEFT_RIGHT )
@@ -411,7 +412,7 @@ static INPUT_PORTS_START( bandido )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_COIN1 )
 
 	PORT_START("IN3")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -435,8 +436,8 @@ static INPUT_PORTS_START( bandido )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ))
 	PORT_DIPSETTING(    0x00, DEF_STR( On ))
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( helifire )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT )
@@ -469,7 +470,7 @@ static INPUT_PORTS_START( helifire )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_COIN1 )
 
 	PORT_START("IN3")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ))
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ))
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -511,7 +512,7 @@ static INPUT_PORTS_START( helifire )
 	PORT_DIPSETTING(    0x70, "70" )
 
 INPUT_PORTS_END
-
+#endif
 
 /*
 Space Fever (3 sets, Space Fever?, High Splitter?, Space Launcher?)
@@ -642,8 +643,9 @@ ROM_START( spacefev )
 
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "f5-i-.bin",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) ) // "F5?C"
-	ROM_END
+ROM_END
 
+#if 0
 ROM_START( spacefevo )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "f1-ro-.bin",  0x0000, 0x0400, CRC(35f295bd) SHA1(34d1df25fcdea598ca1191cecc2125e6f63dbce3) ) // "F1??"
@@ -659,8 +661,9 @@ ROM_START( spacefevo )
 
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "f5-i-.bin",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) ) // "F5?C"
-	ROM_END
-
+ROM_END
+#endif
+#if 0
 ROM_START( spacefevo2 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "f1-i-.bin",   0x0000, 0x0400, CRC(7fa305e8) SHA1(cda9fc9c76f57800de25ddf65f69fef19fd28481) ) // "F1?C"
@@ -677,7 +680,8 @@ ROM_START( spacefevo2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "f5-i-.bin",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) ) // "F5?C"
 ROM_END
-
+#endif
+#if 0
 ROM_START( highsplt )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "f1-ha-.bin",  0x0000, 0x0400, CRC(b8887351) SHA1(ccd49937f1cbd7a157b3715474ccc3e8fdcea2b2) ) // "F1?n"
@@ -695,7 +699,8 @@ ROM_START( highsplt )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "f5-i-.bin",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) ) // "F5?C"
 ROM_END
-
+#endif
+#if 0
 ROM_START( highsplta )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "f1-ha-.bin",  0x0000, 0x0400, CRC(b8887351) SHA1(ccd49937f1cbd7a157b3715474ccc3e8fdcea2b2) ) // "F1?n"
@@ -713,7 +718,8 @@ ROM_START( highsplta )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "f5-i-.bin",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) ) // "F5?C"
 ROM_END
-
+#endif
+#if 0
 ROM_START( highspltb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "f1-ha-.bin",  0x0000, 0x0400, CRC(b8887351) SHA1(ccd49937f1cbd7a157b3715474ccc3e8fdcea2b2) ) // "F1?n"
@@ -731,7 +737,8 @@ ROM_START( highspltb )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "f5-i-.bin",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) ) // "F5?C"
 ROM_END
-
+#endif
+#if 0
 ROM_START( spacelnc )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "sl.f1",    0x0000, 0x0400, CRC(6ad59e40) SHA1(d416f7e6f5f55178df5c390548cd299650853022) )
@@ -749,6 +756,7 @@ ROM_START( spacelnc )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "sf.prm",   0x0000, 0x0020, CRC(c5914ec1) SHA1(198875fcab36d09c8726bb21e2fdff9882f6721a) )
 ROM_END
+#endif
 
 ROM_START( sheriff )
 	ROM_REGION( 0x8000, "maincpu", 0 )
@@ -769,6 +777,7 @@ ROM_START( sheriff )
 	ROM_LOAD( "82s137.3l", 0x0000, 0x0400, CRC(820f8cdd) SHA1(197eeb008c140558e7c1ab2b2bd0f6a27096877c) )
 ROM_END
 
+#if 0
 ROM_START( bandido )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "sh-a.f1",  0x0000, 0x0400, CRC(aec94829) SHA1(aa6d241670ea061bac4a71dff82dfa832095eae6) )
@@ -788,7 +797,8 @@ ROM_START( bandido )
 	ROM_REGION( 0x0400, "proms", 0 )
 	ROM_LOAD( "82s137.3l", 0x0000, 0x0400, CRC(820f8cdd) SHA1(197eeb008c140558e7c1ab2b2bd0f6a27096877c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( helifire )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "hf.f1",    0x0000, 0x0400, CRC(032f89ca) SHA1(63b0310875ed78a6385e44eea781ddcc4a63557c) )
@@ -805,7 +815,8 @@ ROM_START( helifire )
 	ROM_REGION( 0x0400, "audiocpu", 0 )
 	ROM_LOAD( "hf.snd",   0x0000, 0x0400, CRC(9d77a31f) SHA1(36db9b5087b6661de88042854874bc247c92d985) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( helifirea )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "hf-a.f1",  0x0000, 0x0400, CRC(92c9d6c1) SHA1(860a7b3980e9e11d48769fad347c965e04ed3f89) )
@@ -822,16 +833,17 @@ ROM_START( helifirea )
 	ROM_REGION( 0x0400, "audiocpu", 0 )
 	ROM_LOAD( "hf.snd",   0x0000, 0x0400, CRC(9d77a31f) SHA1(36db9b5087b6661de88042854874bc247c92d985) )
 ROM_END
+#endif
 
 
 GAME( 1979, spacefev,   0,        spacefev, spacefev, 0, ROT270, "Nintendo", "Space Fever (New Ver.)", 0 )
-GAME( 1979, spacefevo,  spacefev, spacefev, spacefev, 0, ROT270, "Nintendo", "Space Fever (Old Ver.)", 0 )
-GAME( 1979, spacefevo2, spacefev, spacefev, spacefev, 0, ROT270, "Nintendo", "Space Fever (Older Ver.)", 0 )
-GAME( 1979, highsplt,   0,        spacefev, highsplt, 0, ROT270, "Nintendo", "Space Fever High Splitter (set 1)", 0 )
-GAME( 1979, highsplta,  highsplt, spacefev, highsplt, 0, ROT270, "Nintendo", "Space Fever High Splitter (set 2)", 0 )
-GAME( 1979, highspltb,  highsplt, spacefev, highsplt, 0, ROT270, "Nintendo", "Space Fever High Splitter (alt Sound)", 0 )
-GAME( 1979, spacelnc,   0,        spacefev, spacelnc, 0, ROT270, "Nintendo", "Space Launcher", GAME_NOT_WORKING )
+//GAME( 1979, spacefevo,  spacefev, spacefev, spacefev, 0, ROT270, "Nintendo", "Space Fever (Old Ver.)", 0 )
+//GAME( 1979, spacefevo2, spacefev, spacefev, spacefev, 0, ROT270, "Nintendo", "Space Fever (Older Ver.)", 0 )
+//GAME( 1979, highsplt,   0,        spacefev, highsplt, 0, ROT270, "Nintendo", "Space Fever High Splitter (set 1)", 0 )
+//GAME( 1979, highsplta,  highsplt, spacefev, highsplt, 0, ROT270, "Nintendo", "Space Fever High Splitter (set 2)", 0 )
+//GAME( 1979, highspltb,  highsplt, spacefev, highsplt, 0, ROT270, "Nintendo", "Space Fever High Splitter (alt Sound)", 0 )
+//GAME( 1979, spacelnc,   0,        spacefev, spacelnc, 0, ROT270, "Nintendo", "Space Launcher", GAME_NOT_WORKING )
 GAME( 1979, sheriff,    0,        sheriff,  sheriff,  0, ROT270, "Nintendo", "Sheriff", 0 )
-GAME( 1980, bandido,    sheriff,  sheriff,  bandido,  0, ROT270, "Exidy",    "Bandido", 0 )
-GAME( 1980, helifire,   0,        helifire, helifire, 0, ROT270, "Nintendo", "HeliFire (set 1)", GAME_NOT_WORKING | GAME_NO_COCKTAIL )
-GAME( 1980, helifirea,  helifire, helifire, helifire, 0, ROT270, "Nintendo", "HeliFire (set 2)", GAME_NOT_WORKING | GAME_NO_COCKTAIL )
+//GAME( 1980, bandido,    sheriff,  sheriff,  bandido,  0, ROT270, "Exidy",    "Bandido", 0 )
+//GAME( 1980, helifire,   0,        helifire, helifire, 0, ROT270, "Nintendo", "HeliFire (set 1)", GAME_NOT_WORKING | GAME_NO_COCKTAIL )
+//GAME( 1980, helifirea,  helifire, helifire, helifire, 0, ROT270, "Nintendo", "HeliFire (set 2)", GAME_NOT_WORKING | GAME_NO_COCKTAIL )

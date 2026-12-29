@@ -125,13 +125,13 @@ static UINT8 input_mux;
 static UINT8 latched_input;
 
 static UINT8 last_op4;
-
+#if 0
 static UINT8 maxrpm_adc_control;
 static UINT8 maxrpm_adc_select;
 static UINT8 maxrpm_last_shift;
 static INT8 maxrpm_p1_shift;
 static INT8 maxrpm_p2_shift;
-
+#endif
 
 
 /*************************************
@@ -139,21 +139,21 @@ static INT8 maxrpm_p2_shift;
  *  Demolition Derby (mono) I/O ports
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( demoderm_ip1_r )
 {
 	return input_port_read(space->machine, "MONO.IP1") |
 		(input_port_read(space->machine, input_mux ? "MONO.IP1.ALT2" : "MONO.IP1.ALT1") << 2);
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( demoderm_ip2_r )
 {
 	return input_port_read(space->machine, "MONO.IP2") |
 		(input_port_read(space->machine, input_mux ? "MONO.IP2.ALT2" : "MONO.IP2.ALT1") << 2);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( demoderm_op6_w )
 {
 	/* top 2 bits select the input */
@@ -163,7 +163,7 @@ static WRITE8_HANDLER( demoderm_op6_w )
 	/* low 5 bits control the turbo CS */
 	turbocs_data_w(space, offset, data);
 }
-
+#endif
 
 
 /*************************************
@@ -171,13 +171,13 @@ static WRITE8_HANDLER( demoderm_op6_w )
  *  Max RPM I/O ports
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( maxrpm_ip1_r )
 {
 	return latched_input;
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( maxrpm_ip2_r )
 {
 	static const UINT8 shift_bits[5] = { 0x00, 0x05, 0x06, 0x01, 0x02 };
@@ -220,8 +220,8 @@ static READ8_HANDLER( maxrpm_ip2_r )
 
 	return ~((shift_bits[maxrpm_p1_shift] << 4) + shift_bits[maxrpm_p2_shift]);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( maxrpm_op5_w )
 {
 	/* latch the low 4 bits as input to the ADC0844 */
@@ -230,8 +230,8 @@ static WRITE8_HANDLER( maxrpm_op5_w )
 	/* remaining bits go to standard connections */
 	mcrmono_control_port_w(space, offset, data);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( maxrpm_op6_w )
 {
 	static const char *const inputs[] = { "MONO.IP1", "MONO.IP1.ALT1", "MONO.IP1.ALT2", "MONO.IP1.ALT3" };
@@ -266,7 +266,7 @@ static WRITE8_HANDLER( maxrpm_op6_w )
 	/* low 5 bits control the turbo CS */
 	turbocs_data_w(space, offset, data);
 }
-
+#endif
 
 
 /*************************************
@@ -297,13 +297,13 @@ static WRITE8_HANDLER( rampage_op6_w )
  *  Power Drive I/O ports
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( powerdrv_ip2_r )
 {
 	return input_port_read(space->machine, "MONO.IP2") | (soundsgood_status_r(space, 0) << 7);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( powerdrv_op5_w )
 {
 	/*
@@ -323,8 +323,8 @@ static WRITE8_HANDLER( powerdrv_op5_w )
 	/* remaining bits go to standard connections */
 	mcrmono_control_port_w(space, offset, data);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( powerdrv_op6_w )
 {
 	/* bit 5 controls reset of the Sounds Good board */
@@ -333,7 +333,7 @@ static WRITE8_HANDLER( powerdrv_op6_w )
 	/* low 5 bits go directly to the Sounds Good board */
 	soundsgood_data_w(space, offset, data);
 }
-
+#endif
 
 
 /*************************************
@@ -538,6 +538,7 @@ ADDRESS_MAP_END
  *************************************/
 
 /* verified from wiring diagram, plus DIP switches from manual */
+#if 0
 static INPUT_PORTS_START( demoderm )
 	PORT_START("MONO.IP0")	/* J2 1-8 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -600,9 +601,10 @@ static INPUT_PORTS_START( demoderm )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(4)
 
 INPUT_PORTS_END
-
+#endif
 
 /* not verified, no manual found */
+#if 0
 static INPUT_PORTS_START( sarge )
 	PORT_START("MONO.IP0")	/* J2 1-8 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -643,9 +645,10 @@ static INPUT_PORTS_START( sarge )
 	PORT_START("MONO.IP4")	/* J4 1-7,9 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /* verified from wiring diagram, plus DIP switches from manual */
+#if 0
 static INPUT_PORTS_START( maxrpm )
 	PORT_START("MONO.IP0")	/* J2 1-8 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -693,7 +696,7 @@ static INPUT_PORTS_START( maxrpm )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(2) PORT_NAME("P2 Shift Down")
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /* verified from wiring diagram, plus DIP switches from manual */
 static INPUT_PORTS_START( rampage )
@@ -762,6 +765,7 @@ INPUT_PORTS_END
 
 
 /* verified from wiring diagram, plus DIP switches from manual */
+#if 0
 static INPUT_PORTS_START( powerdrv )
 	PORT_START("MONO.IP0")	/* J2 1-8 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -813,7 +817,7 @@ static INPUT_PORTS_START( powerdrv )
 	PORT_START("MONO.IP4")	/* J4 1-7,9 */
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 /* verified from wiring diagram, plus DIP switches from manual */
 static INPUT_PORTS_START( stargrds )
@@ -1125,13 +1129,14 @@ MACHINE_DRIVER_END
 
 
 /* Sarge/Demolition Derby Mono/Max RPM = MCR monoboard with Turbo Chip Squeak */
+#if 0
 static MACHINE_DRIVER_START( mono_tcs )
 
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(mcrmono)
 	MDRV_IMPORT_FROM(turbo_chip_squeak)
 MACHINE_DRIVER_END
-
+#endif
 
 /* Rampage/Power Drive/Star Guards = MCR monoboard with Sounds Good */
 static MACHINE_DRIVER_START( mono_sg )
@@ -1184,7 +1189,7 @@ MACHINE_DRIVER_END
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( demoderm )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pro0.3b",      0x00000, 0x8000, CRC(2e24527b) SHA1(df8d1129b52ca0f4326c7c7e4f10d81b4ced65b5) )
@@ -1209,8 +1214,8 @@ ROM_START( demoderm )
 	ROM_LOAD( "dd_fg-3.a10",  0x18000, 0x4000, CRC(801d9b86) SHA1(5a8c72d1060eea1a3ad67b98aa6eff13f6837af6) )
 	ROM_LOAD( "dd_fg-7.a9",   0x1c000, 0x4000, CRC(0ec3f60a) SHA1(4176b246b0ea7bce9498c20e12678f16f7173529) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( sarge )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "cpu_3b.bin",   0x00000, 0x8000, CRC(da31a58f) SHA1(29b97caf61f8f59042519a6b501cd1d15099dd59) )
@@ -1240,8 +1245,8 @@ ROM_START( sarge )
     ROM_LOAD( "0066-315bx-xxqx.5g.bin", 0x0000, 0x0001, NO_DUMP ) /* Unknown PAL Type */
     ROM_LOAD( "0066-313bx-xxqx.4g.bin", 0x0000, 0x0001, NO_DUMP ) /* Unknown PAL Type */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( maxrpm )
 	ROM_REGION( 0x12000, "maincpu", 0 )
 	ROM_LOAD( "pro.0",        0x00000, 0x8000, CRC(3f9ec35f) SHA1(ebdcf480aee5569af631106cc6478adc26c4ac24) )
@@ -1262,7 +1267,7 @@ ROM_START( maxrpm )
 	ROM_LOAD( "fg-2",         0x10000, 0x8000, CRC(38be8505) SHA1(5e01e5e6317dd722d19f23863908ffc5833f22c3) )
 	ROM_LOAD( "fg-3",         0x18000, 0x8000, CRC(9ae3eb52) SHA1(a96835caece971692790cd7385ab618373eb821f) )
 ROM_END
-
+#endif
 
 ROM_START( rampage )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1287,7 +1292,7 @@ ROM_START( rampage )
 	ROM_LOAD( "fg-3",         0x30000, 0x10000, CRC(81e1de40) SHA1(7e7818792845ec3687b3202eeade60a298ef513e) )
 ROM_END
 
-
+#if 0
 ROM_START( rampage2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pro0rev2.3b",  0x00000, 0x8000, CRC(3f1d0293) SHA1(d68f04b9b3fc377b9e57b823db4e7f9cfedbcf99) )
@@ -1310,8 +1315,8 @@ ROM_START( rampage2 )
 	ROM_LOAD( "fg-2",         0x20000, 0x10000, CRC(9489f714) SHA1(df17a45cdc6a9310856d64f89954be79bbeac12e) )
 	ROM_LOAD( "fg-3",         0x30000, 0x10000, CRC(81e1de40) SHA1(7e7818792845ec3687b3202eeade60a298ef513e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( powerdrv )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pdrv3b.bin",   0x00000, 0x8000, CRC(d870b704) SHA1(300d6ff3c92a45f5c4f28c171280174924aecb6c) )
@@ -1334,7 +1339,7 @@ ROM_START( powerdrv )
 	ROM_LOAD( "pdrv5e.bin",   0x20000, 0x10000, CRC(4cb4780e) SHA1(e1fad431257d9ec5e35175e4dc09d21e36ba1fa0) )
 	ROM_LOAD( "pdrv4e.bin",   0x30000, 0x10000, CRC(de400335) SHA1(49438bc7c2ba236dcbd4ddc3c985460887dcf110) )
 ROM_END
-
+#endif
 
 ROM_START( stargrds )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1400,7 +1405,7 @@ ROM_START( spyhunt )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
 
-
+#if 0
 ROM_START( spyhuntp )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "sh_mb_2.bin",  0x0000, 0x2000, CRC(df6cd642) SHA1(e695aa3e3dc3b9df87bf2c1bcb75edbdf03fde98) )
@@ -1442,7 +1447,7 @@ ROM_START( spyhuntp )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
-
+#endif
 
 ROM_START( crater )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1540,7 +1545,7 @@ static void mcr_common_init(running_machine *machine, int sound_board)
 	state_save_register_global(machine, last_op4);
 }
 
-
+#if 0
 static DRIVER_INIT( demoderm )
 {
 	mcr_common_init(machine, MCR_TURBO_CHIP_SQUEAK);
@@ -1548,15 +1553,15 @@ static DRIVER_INIT( demoderm )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x02, 0x02, 0, 0, demoderm_ip2_r);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x06, 0x06, 0, 0, demoderm_op6_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( sarge )
 {
 	mcr_common_init(machine, MCR_TURBO_CHIP_SQUEAK);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x06, 0x06, 0, 0, turbocs_data_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( maxrpm )
 {
 	mcr_common_init(machine, MCR_TURBO_CHIP_SQUEAK);
@@ -1571,7 +1576,7 @@ static DRIVER_INIT( maxrpm )
 	state_save_register_global(machine, maxrpm_p1_shift);
 	state_save_register_global(machine, maxrpm_p2_shift);
 }
-
+#endif
 
 static DRIVER_INIT( rampage )
 {
@@ -1580,7 +1585,7 @@ static DRIVER_INIT( rampage )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x06, 0x06, 0, 0, rampage_op6_w);
 }
 
-
+#if 0
 static DRIVER_INIT( powerdrv )
 {
 	mcr_common_init(machine, MCR_SOUNDS_GOOD);
@@ -1588,7 +1593,7 @@ static DRIVER_INIT( powerdrv )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x05, 0x05, 0, 0, powerdrv_op5_w);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x06, 0x06, 0, 0, powerdrv_op6_w);
 }
-
+#endif
 
 static DRIVER_INIT( stargrds )
 {
@@ -1646,16 +1651,16 @@ static DRIVER_INIT( turbotag )
  *************************************/
 
 /* MCR monoboard games */
-GAME( 1984, demoderm, demoderb, mono_tcs,  demoderm, demoderm, ROT0,  "Bally Midway", "Demolition Derby (2-Player Mono Board Version)", GAME_SUPPORTS_SAVE )
-GAME( 1985, sarge,    0,        mono_tcs,  sarge,    sarge,    ROT0,  "Bally Midway", "Sarge", GAME_SUPPORTS_SAVE )
-GAME( 1986, maxrpm,   0,        mono_tcs,  maxrpm,   maxrpm,   ROT0,  "Bally Midway", "Max RPM", GAME_SUPPORTS_SAVE )
+//GAME( 1984, demoderm, demoderb, mono_tcs,  demoderm, demoderm, ROT0,  "Bally Midway", "Demolition Derby (2-Player Mono Board Version)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, sarge,    0,        mono_tcs,  sarge,    sarge,    ROT0,  "Bally Midway", "Sarge", GAME_SUPPORTS_SAVE )
+//GAME( 1986, maxrpm,   0,        mono_tcs,  maxrpm,   maxrpm,   ROT0,  "Bally Midway", "Max RPM", GAME_SUPPORTS_SAVE )
 GAME( 1986, rampage,  0,        mono_sg,   rampage,  rampage,  ROT0,  "Bally Midway", "Rampage (revision 3)", GAME_SUPPORTS_SAVE )
-GAME( 1986, rampage2, rampage,  mono_sg,   rampage,  rampage,  ROT0,  "Bally Midway", "Rampage (revision 2)", GAME_SUPPORTS_SAVE )
-GAME( 1986, powerdrv, 0,        mono_sg,   powerdrv, powerdrv, ROT0,  "Bally Midway", "Power Drive", GAME_SUPPORTS_SAVE )
+//GAME( 1986, rampage2, rampage,  mono_sg,   rampage,  rampage,  ROT0,  "Bally Midway", "Rampage (revision 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, powerdrv, 0,        mono_sg,   powerdrv, powerdrv, ROT0,  "Bally Midway", "Power Drive", GAME_SUPPORTS_SAVE )
 GAME( 1987, stargrds, 0,        mono_sg,   stargrds, stargrds, ROT0,  "Bally Midway", "Star Guards", GAME_SUPPORTS_SAVE )
 
 /* MCR scrolling games */
 GAME( 1983, spyhunt,  0,        mcrsc_csd, spyhunt,  spyhunt,  ROT90, "Bally Midway", "Spy Hunter", GAME_SUPPORTS_SAVE )
-GAME( 1983, spyhuntp, spyhunt,  mcrsc_csd, spyhunt,  spyhunt,  ROT90, "Bally Midway", "Spy Hunter (Playtronic license)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, spyhuntp, spyhunt,  mcrsc_csd, spyhunt,  spyhunt,  ROT90, "Bally Midway", "Spy Hunter (Playtronic license)", GAME_SUPPORTS_SAVE )
 GAME( 1984, crater,   0,        mcrscroll, crater,   crater,   ORIENTATION_FLIP_X, "Bally Midway", "Crater Raider", GAME_SUPPORTS_SAVE )
 GAMEL(1985, turbotag, 0,        mcrsc_csd, turbotag, turbotag, ROT90, "Bally Midway", "Turbo Tag (prototype)", GAME_SUPPORTS_SAVE, layout_turbotag )

@@ -274,7 +274,7 @@ static void tc0610_rotate_draw(running_machine *machine, bitmap_t *bitmap, bitma
 
 	static int rsxb=0, rsyb=0, rsxoffs=0, rsyoffs=0;
 	int sx, sy, yx, yy, zx, zy, pxx, pxy, pyx, pyy;
-	float ssn, scs, ysn, ycs, zsn, zcs;
+	float zsn, zcs;	// ssn, scs, ycs, ysn 
 
 
 	pxx = 0;
@@ -355,10 +355,10 @@ static void tc0610_rotate_draw(running_machine *machine, bitmap_t *bitmap, bitma
 	sy  = 0;
 	yx  = 0;
 	yy  = 0;
-	ssn = 0.0;
-	scs = 0.0;
-	ysn = 0.0;
-	ycs = 0.0;
+//	ssn = 0.0;
+//	scs = 0.0;
+//	ysn = 0.0;
+//	ycs = 0.0;
 
 	if (galastrm_tc0610_ctrl_reg[1][7])
 	{
@@ -380,8 +380,8 @@ static void tc0610_rotate_draw(running_machine *machine, bitmap_t *bitmap, bitma
 			if (yx >= 0.0)
 			{
 				yx = (int)((8.0 - log((double)yx) / log(2.0)) * 6.0);
-				ysn = sin(DEGREE_TO_RADIAN(yx));
-				ycs = 1.0 - ysn*ysn;
+//				ysn = sin(DEGREE_TO_RADIAN(yx));
+//				ycs = 1.0 - ysn*ysn;
 			}
 		}
 
@@ -405,8 +405,8 @@ static void tc0610_rotate_draw(running_machine *machine, bitmap_t *bitmap, bitma
 				sy++;
 			}
 		}
-		ssn = ((float)pxy/65536.0) / (float)(lx / 2);
-		scs = ((float)pyy/65536.0) / (float)(ly / 2);
+//		ssn = ((float)pxy/65536.0) / (float)(lx / 2);
+//		scs = ((float)pyy/65536.0) / (float)(ly / 2);
 	}
 
 

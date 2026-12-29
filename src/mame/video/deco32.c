@@ -1113,7 +1113,8 @@ static void print_debug_info(bitmap_t *bitmap)
 
 static void tilemap_raster_draw(bitmap_t *bitmap, const rectangle *cliprect, int flags, int pri)
 {
-	int ptr=0,sx0,sy0,sx1,sy1,start,end=0;
+	int ptr=0,sx1,sy1,start,end=0;
+//	int sx0, sy0;
 	rectangle clip;
 	int overflow=deco32_raster_display_position;
 
@@ -1130,8 +1131,9 @@ static void tilemap_raster_draw(bitmap_t *bitmap, const rectangle *cliprect, int
 	while (ptr<overflow) {
 		start=end;
 		end=deco32_raster_display_list[ptr++];
-		sx0=deco32_raster_display_list[ptr++];
-		sy0=deco32_raster_display_list[ptr++];
+//		sx0=deco32_raster_display_list[ptr++]; 
+//		sy0=deco32_raster_display_list[ptr++]; 
+		ptr += 2;	// this replace previous two lines 
 		sx1=deco32_raster_display_list[ptr++];
 		sy1=deco32_raster_display_list[ptr++];
 

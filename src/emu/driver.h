@@ -222,7 +222,6 @@ const game_driver GAME_NAME(NAME) =			\
 };
 
 
-
 /***************************************************************************
     GLOBAL VARIABLES
 ***************************************************************************/
@@ -230,8 +229,6 @@ const game_driver GAME_NAME(NAME) =			\
 extern const game_driver * const drivers[];
 
 GAME_EXTERN(empty);
-
-
 
 /***************************************************************************
     FUNCTION PROTOTYPES

@@ -68,7 +68,7 @@
 
 
 ***********************************************************************************/
-
+#if 0
 
 #define MAIN_CLOCK		XTAL_11_0592MHz
 #define VDP_CLOCK		XTAL_10_730MHz
@@ -446,12 +446,12 @@ static DRIVER_INIT( re900 )
 	stat_a = 1;
 	psg_pa = psg_pb = mux_data = ledant = 0;
 }
-
+#endif
 
 /*************************
 *      Game Drivers      *
 *************************/
 
 /*     YEAR  NAME   PARENT MACHINE INPUT  INIT   ROT     COMPANY                    FULLNAME            FLAGS LAYOUT */
-GAMEL( 1993, re900, 0,     re900,  re900, re900, ROT90, "Entretenimientos GEMINIS", "Ruleta RE-900",    0,    layout_re900)
-GAME ( 1994, bs94 , 0,     bs94,   bs94 , re900, ROT0,  "Entretenimientos GEMINIS", "Buena Suerte '94", 0)
+//GAMEL( 1993, re900, 0,     re900,  re900, re900, ROT90, "Entretenimientos GEMINIS", "Ruleta RE-900",    0,    layout_re900)
+//GAME ( 1994, bs94 , 0,     bs94,   bs94 , re900, ROT0,  "Entretenimientos GEMINIS", "Buena Suerte '94", 0)

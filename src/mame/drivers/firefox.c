@@ -24,6 +24,7 @@ Each segment is two to five seconds long. This disc will play on any player,
 but requires a special level III player for proper control. Video: CAV. Audio: Analog.
 
 */
+#if 0
 
 #include "mame.h"
 #include "driver.h"
@@ -791,7 +792,7 @@ ROM_START( firefoxa )
 	DISK_REGION( "laserdisc" )
 	DISK_IMAGE_READONLY( "firefox", 0, SHA1(3c4be40f55b44d0352b64c0861b6d1b650451ce7) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -800,5 +801,5 @@ ROM_END
  *
  *************************************/
 
-GAME( 1984, firefox,  0,       firefox, firefox, 0, ROT0, "Atari", "Fire Fox (set 1)", 0 )
-GAME( 1984, firefoxa, firefox, firefox, firefox, 0, ROT0, "Atari", "Fire Fox (set 2)", 0 )
+//GAME( 1984, firefox,  0,       firefox, firefox, 0, ROT0, "Atari", "Fire Fox (set 1)", 0 )
+//GAME( 1984, firefoxa, firefox, firefox, firefox, 0, ROT0, "Atari", "Fire Fox (set 2)", 0 )

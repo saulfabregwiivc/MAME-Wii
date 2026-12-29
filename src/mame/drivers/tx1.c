@@ -190,6 +190,7 @@ static INPUT_PORTS_START( tx1 )
 	PORT_DIPSETTING(    0x80, "4" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tx1a )
 	PORT_INCLUDE(tx1)
 
@@ -220,7 +221,7 @@ static INPUT_PORTS_START( tx1a )
 	PORT_DIPSETTING(      0xc000, DEF_STR( Free_Play ) )
 	PORT_DIPSETTING(      0xe000, "No Bonus" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( buggyboy )
 	PORT_START("DSW")
@@ -306,6 +307,7 @@ static INPUT_PORTS_START( buggyboy )
 	PORT_BIT( 0x1f, 0x00, IPT_PEDAL2 ) PORT_MINMAX(0x00,0x1f) PORT_SENSITIVITY(25) PORT_KEYDELTA(10)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( buggybjr )
 	PORT_START("DSW")
 	/* Dipswitch 0 is unconnected */
@@ -390,6 +392,7 @@ static INPUT_PORTS_START( buggybjr )
 	PORT_START("AN_BRAKE")
 	PORT_BIT( 0x1f, 0x00, IPT_PEDAL2 ) PORT_MINMAX(0x00, 0x1f) PORT_SENSITIVITY(25) PORT_KEYDELTA(10)
 INPUT_PORTS_END
+#endif
 
 static READ16_HANDLER( dipswitches_r )
 {
@@ -461,6 +464,7 @@ static READ8_HANDLER( bb_analog_r )
 		return bit_reverse8((input_port_read(space->machine, "AN_BRAKE") & 0xf) << 4);
 }
 
+#if 0
 static READ8_HANDLER( bbjr_analog_r )
 {
 	if (offset == 0)
@@ -468,7 +472,7 @@ static READ8_HANDLER( bbjr_analog_r )
 	else
 		return (input_port_read(space->machine, "AN_BRAKE") & 0xf) << 4;
 }
-
+#endif
 
 /*************************************
  *
@@ -573,6 +577,7 @@ static ADDRESS_MAP_START( buggyboy_main, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xf0000, 0xfffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( buggybjr_main, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x03fff) AM_RAM AM_BASE(&generic_nvram16) AM_SIZE(&generic_nvram_size)
 	AM_RANGE(0x04000, 0x04fff) AM_READWRITE(tx1_crtc_r, tx1_crtc_w)
@@ -587,6 +592,7 @@ static ADDRESS_MAP_START( buggybjr_main, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x20000, 0x2ffff) AM_ROM
 	AM_RANGE(0xf0000, 0xfffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( buggyboy_math, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x007ff) AM_RAM AM_BASE(&tx1_math_ram)
@@ -614,6 +620,7 @@ static ADDRESS_MAP_START( buggyboy_sound_prg, ADDRESS_SPACE_PROGRAM, 8 )
 ADDRESS_MAP_END
 
 /* Buggy Boy Jr Sound PCB TC043 */
+#if 0
 static ADDRESS_MAP_START( buggybjr_sound_prg, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x47ff) AM_RAM AM_BASE(&z80_ram)
@@ -622,7 +629,7 @@ static ADDRESS_MAP_START( buggybjr_sound_prg, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x7000, 0x7000) AM_WRITE(z80_intreq_w)
 	AM_RANGE(0xc000, 0xc7ff) AM_READWRITE(ts_r, ts_w)
 ADDRESS_MAP_END
-
+#endif
 /* Common */
 static ADDRESS_MAP_START( buggyboy_sound_io, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -670,8 +677,8 @@ static const ay8910_interface buggyboy_ym2149_interface_2 =
 	DEVCB_HANDLER(bb_ym2_b_w),
 };
 
-
 /* YM2149 IC19 */
+#if 0
 static const ay8910_interface buggybjr_ym2149_interface_1 =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -681,8 +688,9 @@ static const ay8910_interface buggybjr_ym2149_interface_1 =
 	DEVCB_NULL,
 	DEVCB_NULL,
 };
-
+#endif
 /* YM2149 IC24 */
+#if 0
 static const ay8910_interface buggybjr_ym2149_interface_2 =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -692,7 +700,7 @@ static const ay8910_interface buggybjr_ym2149_interface_2 =
 	DEVCB_HANDLER(bb_ym2_a_w),
 	DEVCB_HANDLER(bb_ym2_b_w),
 };
-
+#endif
 
 /*************************************
  *
@@ -807,7 +815,7 @@ static MACHINE_DRIVER_START( buggyboy )
 	MDRV_SOUND_ROUTE(1, "frontright", 0.2)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( buggybjr )
 	MDRV_CPU_ADD("main_cpu", I8086, CPU_MASTER_CLOCK / 3)
 	MDRV_CPU_PROGRAM_MAP(buggybjr_main)
@@ -850,7 +858,7 @@ static MACHINE_DRIVER_START( buggybjr )
 	MDRV_SOUND_ROUTE(0, "frontleft", 0.2)
 	MDRV_SOUND_ROUTE(1, "frontright", 0.2)
 MACHINE_DRIVER_END
-
+#endif
 
 /*************************************
  *
@@ -945,6 +953,7 @@ ROM_START( tx1 )
 ROM_END
 
 /* Some PROMs haven't been confirmed to be the same as the Tatsumi set (but are very likely identical) */
+#if 0
 ROM_START( tx1a )
 	ROM_REGION( 0x100000, "main_cpu", 0 )
 	ROM_LOAD16_BYTE( "8412-136027-244.22", 0xf0000, 0x4000, CRC(2e9cefa2) SHA1(4ca04eae446e8df08ab793488a79217ed1a27875) )
@@ -1030,6 +1039,7 @@ ROM_START( tx1a )
 	/* Road stripes */
 	ROM_LOAD( "xb12.ic50",  0x1700, 0x200, CRC(6b424cea) SHA1(83127326c20116b0a4be1126e163f9c6755e19dc) )
 ROM_END
+#endif
 
 ROM_START( buggyboy )
 	ROM_REGION( 0x100000, "main_cpu", 0 )
@@ -1142,6 +1152,7 @@ ROM_END
     - CPU Board (labeled TC041, middle board, uses 15.000 MHz xtal)
     - Video Board (labeled TC042, bottom board, uses 18.000 MHz xtal)
 */
+#if 0
 ROM_START( buggyboyjr )
 	ROM_REGION( 0x100000, "main_cpu", 0 )
 	ROM_LOAD16_BYTE( "bug1a.214", 0x20000, 0x8000, CRC(92797c25) SHA1(8f7434abbd7f557d3202abb01b1e4899c82c67a5) )
@@ -1238,7 +1249,7 @@ ROM_START( buggyboyjr )
 	ROM_LOAD( "pal14h4cn.ic229",   0x00000, 0x00001, NO_DUMP )
 	ROM_LOAD( "pal14h4cn.ic230",   0x00000, 0x00001, NO_DUMP )
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -1247,6 +1258,6 @@ ROM_END
  *************************************/
 
 GAMEL( 1983, tx1,        0,        tx1,      tx1,      0, ROT0, "Tatsumi", "TX-1",                                   GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND, layout_tx1 )
-GAMEL( 1983, tx1a,       tx1,      tx1,      tx1a,     0, ROT0, "Tatsumi", "TX-1 (Atari/Namco/Taito license)",       GAME_IMPERFECT_SOUND, layout_tx1 )
+//GAMEL( 1983, tx1a,       tx1,      tx1,      tx1a,     0, ROT0, "Tatsumi", "TX-1 (Atari/Namco/Taito license)",       GAME_IMPERFECT_SOUND, layout_tx1 )
 GAMEL( 1985, buggyboy,   0,        buggyboy, buggyboy, 0, ROT0, "Tatsumi", "Buggy Boy/Speed Buggy (cockpit)",        0, layout_buggyboy )
-GAMEL( 1986, buggyboyjr, buggyboy, buggybjr, buggybjr, 0, ROT0, "Tatsumi", "Buggy Boy Junior/Speed Buggy (upright)", 0, layout_buggybjr )
+//GAMEL( 1986, buggyboyjr, buggyboy, buggybjr, buggybjr, 0, ROT0, "Tatsumi", "Buggy Boy Junior/Speed Buggy (upright)", 0, layout_buggybjr )

@@ -307,11 +307,14 @@ INLINE void bra( konami_state *cpustate )
 }
 
 /* $21 BRN relative ----- */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 INLINE void brn( konami_state *cpustate )
 {
 	UINT8 t;
 	IMMBYTE(cpustate, t);
 }
+#pragma GCC diagnostic pop
 
 /* $1021 LBRN relative ----- */
 INLINE void lbrn( konami_state *cpustate )

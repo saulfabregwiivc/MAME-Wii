@@ -223,12 +223,13 @@ static WRITE8_HANDLER( m63_flipscreen_w )
 	}
 }
 
+#if 0
 static WRITE8_HANDLER( fghtbskt_flipscreen_w )
 {
 	flip_screen_set(space->machine, data);
 	fg_flag = flip_screen_get(space->machine) ? TILE_FLIPX : 0;
 }
-
+#endif
 
 static TILE_GET_INFO( get_bg_tile_info )
 {
@@ -356,10 +357,12 @@ static WRITE8_HANDLER( p2_w )
 	}
 }
 
+#if 0
 static READ8_HANDLER( snd_status_r )
 {
 	return sound_status;
 }
+#endif
 
 static READ8_HANDLER( irq_r )
 {
@@ -401,6 +404,7 @@ static ADDRESS_MAP_START( m63_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf806, 0xf806) AM_READ_PORT("DSW2")
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( fghtbskt_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROM
@@ -427,6 +431,7 @@ static ADDRESS_MAP_START( fghtbskt_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf806, 0xf806) AM_WRITENOP
 	AM_RANGE(0xf807, 0xf807) AM_WRITE(fghtbskt_samples_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( i8039_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM
@@ -464,7 +469,7 @@ static INPUT_PORTS_START( wilytowr )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:!1,!2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:!1,!2")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
@@ -526,6 +531,7 @@ static INPUT_PORTS_START( wilytowr )
 	PORT_SERVICE_DIPLOC(0x80, IP_ACTIVE_HIGH, "SW2:!8" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( fghtbskt )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICK_DOWN ) PORT_8WAY
@@ -571,7 +577,7 @@ static INPUT_PORTS_START( fghtbskt )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -615,19 +621,21 @@ static GFXDECODE_START( m63 )
 	GFXDECODE_ENTRY( "gfx3", 0, spritelayout,   0, 32 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( fghtbskt )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,   16, 1 )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout,    0, 32 )
 	GFXDECODE_ENTRY( "gfx3", 0, spritelayout,  0, 32 )
 GFXDECODE_END
-
-
+#endif
+#if 0
 static const samples_interface fghtbskt_samples_interface =
 {
 	1,
 	NULL,
 	fghtbskt_sh_start
 };
+#endif
 
 static INTERRUPT_GEN( snd_irq )
 {
@@ -672,12 +680,14 @@ static MACHINE_DRIVER_START( m63 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.40)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( atomboy )
 	MDRV_IMPORT_FROM(m63)
 	MDRV_CPU_MODIFY("soundcpu")
 	MDRV_CPU_PERIODIC_INT(snd_irq, 60/2)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( fghtbskt )
 
 	/* basic machine hardware */
@@ -715,7 +725,7 @@ static MACHINE_DRIVER_START( fghtbskt )
 	MDRV_SOUND_CONFIG(fghtbskt_samples_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -765,6 +775,7 @@ ROM_START( wilytowr )
 	ROM_LOAD( "wt_b-9l-.bpr", 0x0300, 0x0020, CRC(d2728744) SHA1(e6b1a570854ca90326414874432ab03ec85b9c8e) )	/* char palette */
 ROM_END
 
+#if 0
 ROM_START( atomboy )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "wt_a-4e.bin",  0x0000, 0x2000, CRC(f7978185) SHA1(6a108d1e9b1a81cedf865aba3998748dcf1d55ef) )
@@ -804,7 +815,8 @@ ROM_START( atomboy )
 	ROM_LOAD( "wt_a-5p-b.bpr", 0x0200, 0x0100, CRC(95849f7d) SHA1(ad031d6035045b19c1cd65ac6a78c5aa4b647cd6) )	/* blue   TBP24S10 (read as 82s129) */
 	ROM_LOAD( "wt_b-9l-.bpr",  0x0300, 0x0020, CRC(d2728744) SHA1(e6b1a570854ca90326414874432ab03ec85b9c8e) )	/* char palette */
 ROM_END
-
+#endif
+#if 0
 ROM_START( atomboya )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "wt_a-4e.bin",  0x0000, 0x2000, CRC(f7978185) SHA1(6a108d1e9b1a81cedf865aba3998748dcf1d55ef) )
@@ -845,7 +857,8 @@ ROM_START( atomboya )
 	ROM_LOAD( "wt_a-5p-.bpr", 0x0200, 0x0100, CRC(ed819a19) SHA1(76f13dcf1674f136375738756e175ceec469d545) )	/* blue */
 	ROM_LOAD( "wt_b-9l-.bpr", 0x0300, 0x0020, CRC(d2728744) SHA1(e6b1a570854ca90326414874432ab03ec85b9c8e) )	/* char palette */
 ROM_END
-
+#endif
+#if 0
 ROM_START( fghtbskt )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "fb14.0f",      0x0000, 0x2000, CRC(82032853) SHA1(e103ace4cac6df3a429b785f9789b302ae8cdade) )
@@ -888,21 +901,23 @@ ROM_START( fghtbskt )
 	ROM_LOAD( "fb_r.9e",      0x0000, 0x0100, CRC(c5cdc8ba) SHA1(3fcef3ebe0dda72dfa35e042ff611758c345d749) )
 	ROM_LOAD( "fb_g.10e",     0x0100, 0x0100, CRC(1460c936) SHA1(f99a544c83931de098a6cfac391f63ae43f5cdd0) )
 	ROM_LOAD( "fb_b.11e",     0x0200, 0x0100, CRC(fca5bf0e) SHA1(5846f43aa2906cac58e300fdab197b99f896e3ef) )
-
-
 ROM_END
+#endif
 
 static DRIVER_INIT( wilytowr )
 {
 	sy_offset = 238;
 }
 
+#if 0
 static DRIVER_INIT( fghtbskt )
 {
 	sy_offset = 240;
 }
+#endif
+
 
 GAME( 1984, wilytowr, 0,        m63,      wilytowr, wilytowr, ROT180, "Irem",                    "Wily Tower", 0 )
-GAME( 1985, atomboy,  wilytowr, atomboy,  wilytowr, wilytowr, ROT180, "Irem (Memetron license)", "Atomic Boy (revision B)", 0 )
-GAME( 1985, atomboya, wilytowr, atomboy,  wilytowr, wilytowr, ROT180, "Irem (Memetron license)", "Atomic Boy (revision A)", 0 )
-GAME( 1984, fghtbskt, 0,        fghtbskt, fghtbskt, fghtbskt, ROT0,   "Paradise Co. Ltd.",       "Fighting Basketball", 0 )
+//GAME( 1985, atomboy,  wilytowr, atomboy,  wilytowr, wilytowr, ROT180, "Irem (Memetron license)", "Atomic Boy (revision B)", 0 )
+//GAME( 1985, atomboya, wilytowr, atomboy,  wilytowr, wilytowr, ROT180, "Irem (Memetron license)", "Atomic Boy (revision A)", 0 )
+//GAME( 1984, fghtbskt, 0,        fghtbskt, fghtbskt, fghtbskt, ROT0,   "Paradise Co. Ltd.",       "Fighting Basketball", 0 )

@@ -40,6 +40,7 @@ MM62.9N
 MM63.10N
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -582,11 +583,11 @@ ROM_START( chinsan )
 	ROM_LOAD( "mm63.10n", 0x200, 0x100, CRC(b65e3567) SHA1(f146af51dfaa5b4bf44c4e27f1a0292f8fd07ce9) ) // r
 ROM_END
 
-
 static DRIVER_INIT( chinsan )
 {
 	mc8123_decrypt_rom(machine, "maincpu", "user1", 1, 4);
 }
+#endif
 
 
-GAME( 1987, chinsan,  0,    chinsan, chinsan, chinsan, ROT0, "Sanritsu", "Ganbare Chinsan Ooshoubu (MC-8123A, 317-5012)", 0 )
+//GAME( 1987, chinsan,  0,    chinsan, chinsan, chinsan, ROT0, "Sanritsu", "Ganbare Chinsan Ooshoubu (MC-8123A, 317-5012)", 0 )

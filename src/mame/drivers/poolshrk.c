@@ -3,6 +3,7 @@
 Atari Poolshark Driver
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6800/m6800.h"
@@ -256,6 +257,6 @@ ROM_START( poolshrk )
 	ROM_REGION( 0x20, "proms", 0 )                   /* line offsets */
 	ROM_LOAD( "7327.k6", 0x0000, 0x020, CRC(f74cef5b) SHA1(f470bf5b193dae4b44e89bc4c4476cf8d98e7cfd) )
 ROM_END
+#endif
 
-
-GAME( 1977, poolshrk, 0, poolshrk, poolshrk, poolshrk, 0, "Atari", "Poolshark", 0 )
+//GAME( 1977, poolshrk, 0, poolshrk, poolshrk, poolshrk, 0, "Atari", "Poolshark", 0 )

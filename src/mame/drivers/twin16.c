@@ -318,7 +318,7 @@ static INPUT_PORTS_START( devilw )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -343,6 +343,7 @@ static INPUT_PORTS_START( devilw )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( darkadv )
 	PORT_START("SYSTEM")	/* 0xa0001 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -385,7 +386,7 @@ static INPUT_PORTS_START( darkadv )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED)
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -409,6 +410,7 @@ static INPUT_PORTS_START( darkadv )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_UNUSED)
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( vulcan )
 	PORT_START("SYSTEM")	/* 0xa0001 */
@@ -435,7 +437,7 @@ static INPUT_PORTS_START( vulcan )
 	/* "None" = coin slot B disabled */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -469,7 +471,7 @@ static INPUT_PORTS_START( vulcan )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( gradius2 )	// same as vulcan, different bonus
 	PORT_INCLUDE( vulcan )
 
@@ -480,6 +482,7 @@ static INPUT_PORTS_START( gradius2 )	// same as vulcan, different bonus
 	PORT_DIPSETTING(    0x08, "20K" )
 	PORT_DIPSETTING(    0x00, "70K" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( fround )
 	PORT_START("SYSTEM")	/* 0xa0001 */
@@ -556,13 +559,13 @@ static INPUT_PORTS_START( miaj )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x00, "7" )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_UNUSED )
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x18, "30K 80K" )
 	PORT_DIPSETTING(    0x10, "50K 100K" )
 	PORT_DIPSETTING(    0x08, "50K" )
@@ -613,7 +616,7 @@ static INPUT_PORTS_START( cuebrickj )
 	/* "Invalid" = both coin slots disabled */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
@@ -874,6 +877,7 @@ ROM_START( devilw )
 	ROM_LOAD( "687_i02.7c", 0x00000, 0x20000, CRC(e5947501) SHA1(9ec7319bd97711981db60af6f477c2ba2ec7e6b8) )
 ROM_END
 
+#if 0
 ROM_START( majuu )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "687_s05.6n",	0x00000, 0x10000, CRC(bd99b434) SHA1(4dbcf3a57ff0b4c3a160e2a60c2ee3fd38f5a95d) )
@@ -909,7 +913,8 @@ ROM_START( majuu )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "687_i02.7c", 0x00000, 0x20000, CRC(e5947501) SHA1(9ec7319bd97711981db60af6f477c2ba2ec7e6b8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( darkadv )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "687_n05.6n",	0x00000, 0x10000, CRC(a9195b0b) SHA1(a5b30c93dc962b5aef33bab7e257ed606f00c9f2) )
@@ -945,6 +950,7 @@ ROM_START( darkadv )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "687_i02.7c", 0x00000, 0x20000, CRC(e5947501) SHA1(9ec7319bd97711981db60af6f477c2ba2ec7e6b8) )
 ROM_END
+#endif
 
 ROM_START( vulcan )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
@@ -980,6 +986,7 @@ ROM_START( vulcan )
 	ROM_LOAD( "785_f02.7c", 0x00000, 0x20000, CRC(c39f5ca4) SHA1(92ebea11b7d3a72d0f58c456f16a6ff36d6b3062) )
 ROM_END
 
+#if 0
 ROM_START( vulcana )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "785_r05.6n",	0x00000, 0x10000, CRC(1777a57b) SHA1(9696fa9c6d53587972d213d5c12245e40fbc2bda) )
@@ -1013,7 +1020,8 @@ ROM_START( vulcana )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "785_f02.7c", 0x00000, 0x20000, CRC(c39f5ca4) SHA1(92ebea11b7d3a72d0f58c456f16a6ff36d6b3062) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vulcanb )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "785_n05.6n",	0x00000, 0x10000, CRC(6371d475) SHA1(82e6adc38de8363c126cd073dbc95eeec576db98) )
@@ -1047,7 +1055,8 @@ ROM_START( vulcanb )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "785_f02.7c", 0x00000, 0x20000, CRC(c39f5ca4) SHA1(92ebea11b7d3a72d0f58c456f16a6ff36d6b3062) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gradius2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "785_x05.6n",	0x00000, 0x10000, CRC(8a23a7b8) SHA1(9846272c011715b17f146d5265a09e790d6e37cd) )
@@ -1086,7 +1095,8 @@ ROM_START( gradius2 )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "785_f02.7c", 0x00000, 0x20000, CRC(c39f5ca4) SHA1(92ebea11b7d3a72d0f58c456f16a6ff36d6b3062) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gradius2a )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "785_p05.6n",	0x00000, 0x10000, CRC(4db0e736) SHA1(45edf094da448d039af18a7b47a592a3de02f17b) )
@@ -1120,7 +1130,8 @@ ROM_START( gradius2a )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "785_f02.7c", 0x00000, 0x20000, CRC(c39f5ca4) SHA1(92ebea11b7d3a72d0f58c456f16a6ff36d6b3062) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gradius2b )
 	ROM_REGION( 0x40000, "maincpu", 0 ) 	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "785_p05.6n",	0x00000, 0x10000, CRC(4db0e736) SHA1(45edf094da448d039af18a7b47a592a3de02f17b) )
@@ -1154,6 +1165,7 @@ ROM_START( gradius2b )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "785_f02.7c", 0x00000, 0x20000, CRC(c39f5ca4) SHA1(92ebea11b7d3a72d0f58c456f16a6ff36d6b3062) )
 ROM_END
+#endif
 
 ROM_START( fround )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
@@ -1179,6 +1191,7 @@ ROM_START( fround )
 	ROM_LOAD( "870_c02.7c", 0x00000, 0x20000, CRC(54e12c6d) SHA1(8171441aeb1a1dc4d65fae59c7c217f992f70cbc) )
 ROM_END
 
+#if 0
 ROM_START( froundl )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "870_l21.bin",	0x00000, 0x20000, CRC(e21a3a19) SHA1(5f5793c88093bc8632eab673f5e0d954ac9b9177) )
@@ -1202,7 +1215,8 @@ ROM_START( froundl )
 	ROM_REGION( 0x20000, "upd", 0 )	// samples
 	ROM_LOAD( "870_c02.7c", 0x00000, 0x20000, CRC(54e12c6d) SHA1(8171441aeb1a1dc4d65fae59c7c217f992f70cbc) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hpuncher )
 	ROM_REGION( 0x40000, "maincpu", 0 )	// 68000 code (CPU A)
 	ROM_LOAD16_BYTE( "870_h05.6n",	0x00000, 0x10000, CRC(2bcfeef3) SHA1(8843e795a310e1a79b7b65226d9526197c2144ef) )
@@ -1232,6 +1246,7 @@ ROM_START( hpuncher )
 	ROM_REGION( 0x20000, "upd", 0 ) 	// samples
 	ROM_LOAD( "870_c02.7c", 0x00000, 0x20000, CRC(54e12c6d) SHA1(8171441aeb1a1dc4d65fae59c7c217f992f70cbc) )
 ROM_END
+#endif
 
 ROM_START( miaj )
 	ROM_REGION( 0x40000, "maincpu", 0 ) 	// 68000 code (CPU A)
@@ -1339,17 +1354,17 @@ static DRIVER_INIT( cuebrickj )
 /* Game Drivers */
 
 GAME( 1987, devilw,   0,        devilw,		devilw,   twin16,   ROT0, "Konami", "Devil World", GAME_SUPPORTS_SAVE )
-GAME( 1987, majuu,    devilw,   devilw,		devilw,   twin16,   ROT0, "Konami", "Majuu no Ohkoku", GAME_SUPPORTS_SAVE )
-GAME( 1987, darkadv,  devilw,   devilw,		darkadv,  twin16,   ROT0, "Konami", "Dark Adventure", GAME_SUPPORTS_SAVE )
+//GAME( 1987, majuu,    devilw,   devilw,		devilw,   twin16,   ROT0, "Konami", "Majuu no Ohkoku", GAME_SUPPORTS_SAVE )
+//GAME( 1987, darkadv,  devilw,   devilw,		darkadv,  twin16,   ROT0, "Konami", "Dark Adventure", GAME_SUPPORTS_SAVE )
 GAME( 1988, vulcan,   0,        twin16,		vulcan,   twin16,   ROT0, "Konami", "Vulcan Venture (New)", GAME_SUPPORTS_SAVE )
-GAME( 1988, vulcana,  vulcan,   twin16,		gradius2, twin16,   ROT0, "Konami", "Vulcan Venture (Old)", GAME_SUPPORTS_SAVE )
-GAME( 1988, vulcanb,  vulcan,   twin16,		gradius2, twin16,   ROT0, "Konami", "Vulcan Venture (Oldest)", GAME_SUPPORTS_SAVE )
-GAME( 1988, gradius2, vulcan,   twin16,		gradius2, twin16,   ROT0, "Konami", "Gradius II - GOFER no Yabou (Japan New Ver.)", GAME_SUPPORTS_SAVE )
-GAME( 1988, gradius2a,vulcan,   twin16,		vulcan,   twin16,   ROT0, "Konami", "Gradius II - GOFER no Yabou (Japan Old Ver.)", GAME_SUPPORTS_SAVE )
-GAME( 1988, gradius2b,vulcan,   twin16,		vulcan,   twin16,   ROT0, "Konami", "Gradius II - GOFER no Yabou (Japan Older Ver.)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, vulcana,  vulcan,   twin16,		gradius2, twin16,   ROT0, "Konami", "Vulcan Venture (Old)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, vulcanb,  vulcan,   twin16,		gradius2, twin16,   ROT0, "Konami", "Vulcan Venture (Oldest)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, gradius2, vulcan,   twin16,		gradius2, twin16,   ROT0, "Konami", "Gradius II - GOFER no Yabou (Japan New Ver.)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, gradius2a,vulcan,   twin16,		vulcan,   twin16,   ROT0, "Konami", "Gradius II - GOFER no Yabou (Japan Old Ver.)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, gradius2b,vulcan,   twin16,		vulcan,   twin16,   ROT0, "Konami", "Gradius II - GOFER no Yabou (Japan Older Ver.)", GAME_SUPPORTS_SAVE )
 
 GAME( 1988, fround,   0,        fround,		fround,   fround,   ROT0, "Konami", "The Final Round (version M)", GAME_SUPPORTS_SAVE )
-GAME( 1988, froundl,  fround,   fround,		fround,   fround,   ROT0, "Konami", "The Final Round (version L)", GAME_SUPPORTS_SAVE )
-GAME( 1988, hpuncher, fround,   twin16,		fround,   twin16,   ROT0, "Konami", "Hard Puncher (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, froundl,  fround,   fround,		fround,   fround,   ROT0, "Konami", "The Final Round (version L)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, hpuncher, fround,   twin16,		fround,   twin16,   ROT0, "Konami", "Hard Puncher (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1989, miaj,     mia,      miaj,		miaj,     twin16,   ROT0, "Konami", "M.I.A. - Missing in Action (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1989, cuebrickj,cuebrick, cuebrickj,	cuebrickj,cuebrickj,ROT0, "Konami", "Cue Brick (Japan)", GAME_SUPPORTS_SAVE )

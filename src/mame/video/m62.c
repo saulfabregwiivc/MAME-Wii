@@ -112,7 +112,7 @@ static const res_net_info m62_sprite_net_info =
 	}
 };
 
-
+#if 0
 /* this is a complete guess */
 static const res_net_info battroad_char_net_info =
 {
@@ -123,7 +123,7 @@ static const res_net_info battroad_char_net_info =
 		{ RES_NET_AMP_NONE, 0, 0, 2, {       470, 220 } }
 	}
 };
-
+#endif
 
 
 static const res_net_decode_info m62_tile_decode_info =

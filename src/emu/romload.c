@@ -25,8 +25,11 @@
 /***************************************************************************
     CONSTANTS
 ***************************************************************************/
-
+#ifdef __WII__
+#define TEMPBUFFER_MAX_SIZE		(10 * 1024 * 1024)
+#else
 #define TEMPBUFFER_MAX_SIZE		(1024 * 1024 * 1024)
+#endif
 
 
 
@@ -559,11 +562,14 @@ static void display_loading_rom_message(rom_load_data *romdata, const char *name
 {
 	char buffer[200];
 
-	if (name != NULL)
-		sprintf(buffer, "Loading (%d%%)", (UINT32)(100 * (UINT64)romdata->romsloadedsize / (UINT64)romdata->romstotalsize));
-	else
-		sprintf(buffer, "Loading Complete");
-
+	if (name != NULL) {
+		sprintf(buffer, "Loading %d%% of %d", 
+			(UINT32)(100 * (UINT64)romdata->romsloadedsize / (UINT64)romdata->romstotalsize),
+			 romdata->romstotalsize);
+	}
+	else {
+		sprintf(buffer, "Loading Complete (%d)", romdata->romstotalsize);
+	}
 	ui_set_startup_text(romdata->machine, buffer, FALSE);
 }
 
@@ -948,7 +954,6 @@ static void process_rom_entries(rom_load_data *romdata, const char *regiontag, c
 				do
 				{
 					rom_entry modified_romp = *romp++;
-					int readresult;
 
 					/* handle flag inheritance */
 					if (!ROM_INHERITSFLAGS(&modified_romp))
@@ -959,8 +964,9 @@ static void process_rom_entries(rom_load_data *romdata, const char *regiontag, c
 					explength += ROM_GETLENGTH(&modified_romp);
 
 					/* attempt to read using the modified entry */
-					if (!ROMENTRY_ISIGNORE(&modified_romp) && !irrelevantbios)
-						readresult = read_rom_data(romdata, &modified_romp);
+					if (!ROMENTRY_ISIGNORE(&modified_romp) && !irrelevantbios) {
+						read_rom_data(romdata, &modified_romp);
+					}
 				}
 				while (ROMENTRY_ISCONTINUE(romp) || ROMENTRY_ISIGNORE(romp));
 

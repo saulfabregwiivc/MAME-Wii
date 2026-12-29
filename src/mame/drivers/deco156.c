@@ -162,6 +162,7 @@ static WRITE32_DEVICE_HANDLER( hvysmsh_oki_0_bank_w )
 	okim6295_set_bank_base(device, (data & 1) * 0x40000);
 }
 
+#if 0
 static WRITE32_HANDLER(wcvol95_eeprom_w)
 {
 	if (ACCESSING_BITS_0_7) {
@@ -170,13 +171,14 @@ static WRITE32_HANDLER(wcvol95_eeprom_w)
 		eeprom_set_cs_line((data & 0x4) ? CLEAR_LINE : ASSERT_LINE);
 	}
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER(wcvol95_nonbuffered_palette_w)
 {
 	COMBINE_DATA(&paletteram32[offset]);
 	palette_set_color_rgb(space->machine,offset,pal5bit(paletteram32[offset] >> 0),pal5bit(paletteram32[offset] >> 5),pal5bit(paletteram32[offset] >> 10));
 }
-
+#endif
 /***************************************************************************/
 static READ32_HANDLER( wcvol95_pf1_rowscroll_r ) { return deco16_pf1_rowscroll[offset]^0xffff0000; }
 static READ32_HANDLER( wcvol95_pf2_rowscroll_r ) { return deco16_pf2_rowscroll[offset]^0xffff0000; }
@@ -210,6 +212,7 @@ static ADDRESS_MAP_START( hvysmsh_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x1e0000, 0x1e1fff) AM_RAM AM_BASE(&spriteram32) AM_SIZE(&spriteram_size)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( wcvol95_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 	AM_RANGE(0x100000, 0x10001f) AM_READWRITE( wcvol95_pf12_control_r, wcvol95_pf12_control_w )
@@ -225,7 +228,7 @@ static ADDRESS_MAP_START( wcvol95_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x180000, 0x180fff) AM_READ(SMH_RAM) AM_WRITE(wcvol95_nonbuffered_palette_w) AM_BASE(&paletteram32)
 	AM_RANGE(0x1a0000, 0x1a0007) AM_DEVREADWRITE8("ymz", ymz280b_r, ymz280b_w, 0x000000ff)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************/
 
@@ -266,6 +269,7 @@ static INPUT_PORTS_START( hvysmsh )
 	PORT_BIT( 0x80000000, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( wcvol95 )
 	PORT_START("INPUTS")
 	PORT_BIT( 0x00000001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -302,7 +306,7 @@ static INPUT_PORTS_START( wcvol95 )
 	PORT_BIT( 0x40000000, IP_ACTIVE_LOW, IPT_BUTTON6 ) PORT_PLAYER(2)
 	PORT_BIT( 0x80000000, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 /**********************************************************************************/
 
@@ -351,16 +355,18 @@ GFXDECODE_END
 
 
 /**********************************************************************************/
-
+#if 0
 static void sound_irq_gen(const device_config *device, int state)
 {
 	logerror("sound irq\n");
 }
-
+#endif
+#if 0
 static const ymz280b_interface ymz280b_intf =
 {
 	sound_irq_gen
 };
+#endif
 
 static INTERRUPT_GEN( deco32_vbl_interrupt )
 {
@@ -406,6 +412,7 @@ static MACHINE_DRIVER_START( hvysmsh )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.35)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( wcvol95 )
 
 	/* basic machine hardware */
@@ -439,7 +446,7 @@ static MACHINE_DRIVER_START( wcvol95 )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /**********************************************************************************/
 
@@ -522,6 +529,7 @@ ROM_START( hvysmsh ) /* Europe -2  1993/06/30 */
 //  ROM_LOAD( "93c46.8k", 0x00, 0x80, CRC(d31fbd5b) SHA1(bf044408c637f6b39afd30ccb86af183ec0acc02) )
 ROM_END
 
+#if 0
 ROM_START( hvysmshj ) /* Japan -2  1993/06/30 */
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* DE156 code (encrypted) */
 	ROM_LOAD32_WORD( "lp00-2.2j", 0x000002, 0x080000, CRC(3f8fd724) SHA1(8efb27b96dbdc58715eb44c7846f30d485e1ded4) )
@@ -546,7 +554,8 @@ ROM_START( hvysmshj ) /* Japan -2  1993/06/30 */
 //  ROM_REGION( 0x80, "user1", 0 ) /* eeprom */
 //  ROM_LOAD( "93c46.8k", 0x00, 0x80, CRC(d31fbd5b) SHA1(bf044408c637f6b39afd30ccb86af183ec0acc02) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hvysmsha ) /* Asia -4  1993/09/06 */
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* DE156 code (encrypted) */
 	ROM_LOAD32_WORD( "xx00-4.2j", 0x000002, 0x080000, CRC(333a92c1) SHA1(b7e174ea081febb765298aa1c6533b2f9f162bce) ) /* "xx" is NOT the correct region code, this needs */
@@ -571,7 +580,7 @@ ROM_START( hvysmsha ) /* Asia -4  1993/09/06 */
 //  ROM_REGION( 0x80, "user1", 0 ) /* eeprom */
 //  ROM_LOAD( "93c46.8k", 0x00, 0x80, CRC(d31fbd5b) SHA1(bf044408c637f6b39afd30ccb86af183ec0acc02) )
 ROM_END
-
+#endif
 /*
 World Cup Volley '95
 Data East, 1995
@@ -611,7 +620,7 @@ Notes:
       - WE-00, WE-01 and WE-02 are PALs type GAL16V8
 
 */
-
+#if 0
 ROM_START( wcvol95 )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* DE156 code (encrypted) */
 	ROM_LOAD32_WORD( "pn00-0.2f",    0x000002, 0x080000, CRC(c9ed2006) SHA1(cee93eafc42c4de7a1453c85e7d6bca8d62cdc7b) )
@@ -630,7 +639,7 @@ ROM_START( wcvol95 )
 //  ROM_REGION( 0x80, "user1", 0 ) /* eeprom */
 //  ROM_LOAD( "93c46.3k",    0x00, 0x80, CRC(88f8e270) SHA1(cb82203ad38e0c12ea998562b7b785979726afe5) )
 ROM_END
-
+#endif
 /**********************************************************************************/
 
 static void descramble_sound( running_machine *machine, const char *tag )
@@ -666,17 +675,18 @@ static DRIVER_INIT( hvysmsh )
 	descramble_sound(machine, "oki2");
 }
 
+#if 0
 static DRIVER_INIT( wcvol95 )
 {
 	deco56_decrypt_gfx(machine, "gfx1"); /* 141 */
 	deco156_decrypt(machine);
 	descramble_sound(machine, "ymz");
 }
-
+#endif
 
 /**********************************************************************************/
 
 GAME( 1993, hvysmsh,  0,       hvysmsh, hvysmsh, hvysmsh,  ROT0, "Data East Corporation", "Heavy Smash (Europe version -2)", 0)
-GAME( 1993, hvysmsha, hvysmsh, hvysmsh, hvysmsh, hvysmsh,  ROT0, "Data East Corporation", "Heavy Smash (Asia version -4)", 0)
-GAME( 1993, hvysmshj, hvysmsh, hvysmsh, hvysmsh, hvysmsh,  ROT0, "Data East Corporation", "Heavy Smash (Japan version -2)", 0)
-GAME( 1995, wcvol95,  0,       wcvol95, wcvol95, wcvol95,  ROT0, "Data East Corporation", "World Cup Volley '95 (Japan v1.0)",0 )
+//GAME( 1993, hvysmsha, hvysmsh, hvysmsh, hvysmsh, hvysmsh,  ROT0, "Data East Corporation", "Heavy Smash (Asia version -4)", 0)
+//GAME( 1993, hvysmshj, hvysmsh, hvysmsh, hvysmsh, hvysmsh,  ROT0, "Data East Corporation", "Heavy Smash (Japan version -2)", 0)
+//GAME( 1995, wcvol95,  0,       wcvol95, wcvol95, wcvol95,  ROT0, "Data East Corporation", "World Cup Volley '95 (Japan v1.0)",0 )

@@ -149,6 +149,7 @@ static INTERRUPT_GEN( galpanic_interrupt )
 		cpu_set_input_line(device, 3, HOLD_LINE);
 }
 
+#if 0
 static INTERRUPT_GEN( galhustl_interrupt )
 {
 	switch ( cpu_getiloops(device) )
@@ -158,7 +159,7 @@ static INTERRUPT_GEN( galhustl_interrupt )
 		case 0:  cpu_set_input_line(device, 3, HOLD_LINE); break;
 	}
 }
-
+#endif
 
 static WRITE16_HANDLER( galpanic_6295_bankswitch_w )
 {
@@ -207,6 +208,7 @@ static WRITE16_HANDLER( galpanic_coin_w )
 	}
 }
 
+#if 0
 static WRITE16_HANDLER( galpanic_bgvideoram_mirror_w )
 {
 	int i;
@@ -216,6 +218,7 @@ static WRITE16_HANDLER( galpanic_bgvideoram_mirror_w )
 		galpanic_bgvideoram_w(space, offset * 8 + i, data, mem_mask);
 	}
 }
+#endif
 
 static ADDRESS_MAP_START( galpanic_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x3fffff) AM_ROM
@@ -271,6 +274,7 @@ static ADDRESS_MAP_START( comad_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xf80000, 0xf80001) AM_DEVREADWRITE8("oki", comad_okim6295_r, okim6295_w, 0xff00)	/* newfant */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( fantsia2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x4fffff) AM_ROM
 	AM_RANGE(0x500000, 0x51ffff) AM_RAM AM_BASE(&galpanic_fgvideoram) AM_SIZE(&galpanic_fgvideoram_size)
@@ -287,8 +291,8 @@ static ADDRESS_MAP_START( fantsia2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc80000, 0xc80001) AM_DEVREADWRITE8("oki", comad_okim6295_r, okim6295_w, 0xff00)
 	AM_RANGE(0xf80000, 0xf8ffff) AM_RAM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( galhustl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
     AM_RANGE(0x500000, 0x51ffff) AM_RAM AM_BASE(&galpanic_fgvideoram) AM_SIZE(&galpanic_fgvideoram_size)
@@ -307,7 +311,7 @@ static ADDRESS_MAP_START( galhustl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd00000, 0xd00001) AM_DEVREADWRITE8("oki", okim6295_r, okim6295_w, 0xff00)
 	AM_RANGE(0xe80000, 0xe8ffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 #ifdef UNUSED_FUNCTION
 READ16_HANDLER( zipzap_random_read )
 {
@@ -315,6 +319,7 @@ READ16_HANDLER( zipzap_random_read )
 }
 #endif
 
+#if 0
 static ADDRESS_MAP_START( zipzap_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x4fffff) AM_ROM
 	AM_RANGE(0x500000, 0x51ffff) AM_RAM AM_BASE(&galpanic_fgvideoram) AM_SIZE(&galpanic_fgvideoram_size)
@@ -335,7 +340,8 @@ static ADDRESS_MAP_START( zipzap_map, ADDRESS_SPACE_PROGRAM, 16 )
 
 	AM_RANGE(0xc80000, 0xc8ffff) AM_RAM		// main ram
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( supmodel_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x4fffff) AM_ROM
 	AM_RANGE(0x500000, 0x51ffff) AM_RAM AM_BASE(&galpanic_fgvideoram) AM_SIZE(&galpanic_fgvideoram_size)
@@ -358,6 +364,7 @@ static ADDRESS_MAP_START( supmodel_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe80000, 0xe80001) AM_WRITENOP
 	AM_RANGE(0xf80000, 0xf80001) AM_DEVREADWRITE8("oki", comad_okim6295_r, okim6295_w, 0xff00)
 ADDRESS_MAP_END
+#endif
 
 #define COMMON_COIN0\
 	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Coin_A ) )\
@@ -391,7 +398,7 @@ ADDRESS_MAP_END
 	PORT_DIPSETTING(      0x0000, DEF_STR( 1C_4C ) )	PORT_CONDITION("DSW2_P2",0x0008,PORTCOND_EQUALS,0x0000)\
 	PORT_DIPSETTING(      0x0000, DEF_STR( 1C_6C ) )	PORT_CONDITION("DSW2_P2",0x0008,PORTCOND_EQUALS,0x0008)
 
-
+#if 0
 static INPUT_PORTS_START( galpanic )
 	PORT_START("DSW1_P1")
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Unused ) )
@@ -448,7 +455,7 @@ static INPUT_PORTS_START( galpanic )
 	PORT_DIPNAME( 0x0008, 0x0008, DEF_STR( Unused ) )
 	PORT_DIPSETTING(      0x0008, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0020, "4" )
@@ -479,7 +486,8 @@ static INPUT_PORTS_START( galpanic )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_SERVICE1 )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( galpania )
 	PORT_START("DSW1_P1")
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Unused ) )
@@ -527,7 +535,7 @@ static INPUT_PORTS_START( galpania )
 	PORT_DIPNAME( 0x0008, 0x0008, DEF_STR( Unused ) )
 	PORT_DIPSETTING(      0x0008, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0020, "4" )
@@ -558,6 +566,7 @@ static INPUT_PORTS_START( galpania )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_SERVICE1 )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( fantasia )
 	PORT_START("DSW1_P1")
@@ -572,7 +581,7 @@ static INPUT_PORTS_START( fantasia )
 	PORT_DIPNAME( 0x0008, 0x0008, DEF_STR( Unknown ) )	/* freeze/vblank? - code at 0x000734 ('fantasia') */
 	PORT_DIPSETTING(      0x0008, DEF_STR( Off ) )		/* or 0x00075a ('newfant') - not called ? */
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0020, "4" )
@@ -626,6 +635,7 @@ static INPUT_PORTS_START( fantasia )
 INPUT_PORTS_END
 
 /* Same as 'fantasia', but no "Service Mode" Dip Switch (and thus no "hidden" buttons) */
+#if 0
 static INPUT_PORTS_START( missw96 )
 	PORT_START("DSW1_P1")
 	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Difficulty ) )
@@ -639,7 +649,7 @@ static INPUT_PORTS_START( missw96 )
 	PORT_DIPNAME( 0x0008, 0x0008, DEF_STR( Unknown ) )	/* freeze/vblank? - code at 0x00074e - not called ? */
 	PORT_DIPSETTING(      0x0008, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0020, "4" )
@@ -693,10 +703,11 @@ static INPUT_PORTS_START( missw96 )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( galhustl )
 	PORT_START("DSW1_P1")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "6" )
 	PORT_DIPSETTING(      0x0001, "7" )
 	PORT_DIPSETTING(      0x0003, "8" )
@@ -769,7 +780,8 @@ static INPUT_PORTS_START( galhustl )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( zipzap )
 	PORT_START("DSW1_P1")
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Unknown ) )
@@ -778,7 +790,7 @@ static INPUT_PORTS_START( zipzap )
 	PORT_DIPNAME( 0x0002, 0x0002, "Additional Obsticals" ) /* Adds 4 Blocker/Bumpers to playing field */
 	PORT_DIPSETTING(      0x0002, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x000c, 0x0004, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
@@ -848,7 +860,7 @@ static INPUT_PORTS_START( zipzap )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout spritelayout =
 {
@@ -900,7 +912,7 @@ static MACHINE_DRIVER_START( galpanic )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( galpania )
 
 	/* basic machine hardware */
@@ -909,6 +921,7 @@ static MACHINE_DRIVER_START( galpania )
 	/* arm watchdog */
 	MDRV_WATCHDOG_TIME_INIT(SEC(3))	/* a guess, and certainly wrong */
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( comad )
 
@@ -922,6 +935,7 @@ static MACHINE_DRIVER_START( comad )
 	MDRV_VIDEO_EOF(0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( supmodel )
 
 	/* basic machine hardware */
@@ -939,8 +953,8 @@ static MACHINE_DRIVER_START( supmodel )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // clock frequency & pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( fantsia2 )
 
 	/* basic machine hardware */
@@ -952,7 +966,8 @@ static MACHINE_DRIVER_START( fantsia2 )
 	MDRV_VIDEO_UPDATE(comad)
 	MDRV_VIDEO_EOF(0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( galhustl )
 
 	/* basic machine hardware */
@@ -970,7 +985,8 @@ static MACHINE_DRIVER_START( galhustl )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // clock frequency & pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( zipzap )
 
 	/* basic machine hardware */
@@ -987,14 +1003,14 @@ static MACHINE_DRIVER_START( zipzap )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // clock frequency & pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( galpanic ) /* PAMERA-04 PCB with the PAMERA-SUB daughter card and unpopulated CALC1 MCU socket */
 	ROM_REGION( 0x400000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "pm110.4m2",    0x000000, 0x80000, CRC(ae6b17a8) SHA1(f3a625eef45cc85cdf9760f77ea7ce93387911f9) )
@@ -1017,7 +1033,8 @@ ROM_START( galpanic ) /* PAMERA-04 PCB with the PAMERA-SUB daughter card and unp
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "pm007e.u",     0xc0000, 0x80000, CRC(c7ed7950) SHA1(133258b058d3c562208d0d00b9fac71202647c32) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( galpanica ) /* PAMERA-04 PCB with the CALC1 MCU used */
 	ROM_REGION( 0x400000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "pm110.4m2",    0x000000, 0x80000, CRC(ae6b17a8) SHA1(f3a625eef45cc85cdf9760f77ea7ce93387911f9) )
@@ -1038,7 +1055,7 @@ ROM_START( galpanica ) /* PAMERA-04 PCB with the CALC1 MCU used */
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "pm007e.u",     0xc0000, 0x80000, CRC(c7ed7950) SHA1(133258b058d3c562208d0d00b9fac71202647c32) )
 ROM_END
-
+#endif
 
 /*
 Fantasia II
@@ -1068,6 +1085,7 @@ scr*   - gfx
 
 
 // fantasy 95 - derived from new fantasia?
+#if 0
 ROM_START( fantsy95 )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "prog2.12",  0x000000, 0x80000, CRC(1e684da7) SHA1(2104a6fb5f019011009f4faa769afcada90cff97) )
@@ -1090,6 +1108,7 @@ ROM_START( fantsy95 )
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "music2.2", 0xc0000, 0x80000, CRC(0c1109f9) SHA1(0e4ea534a32b1649e2e9bb8af7254b917ec03a90) )
 ROM_END
+#endif
 
 ROM_START( newfant )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
@@ -1114,6 +1133,7 @@ ROM_START( newfant )
 	ROM_LOAD( "musc2_02.rom", 0xc0000, 0x80000, CRC(b9646a8c) SHA1(e9432261ac86e4251a2c97301c6d014c05110a9c) )
 ROM_END
 
+#if 0
 ROM_START( missw96 )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "mw96_10.bin",  0x000000, 0x80000, CRC(b1309bb1) SHA1(3cc7a903cb007d8fc0f836a33780c1c9231d1629) )
@@ -1134,7 +1154,8 @@ ROM_START( missw96 )
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "mw96_02.bin",  0xc0000, 0x80000, CRC(60fa0c00) SHA1(391aa31e61663cc083a8a2320ba48a9859f3fd4e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( missmw96 )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "mmw96_10.bin",  0x000000, 0x80000, CRC(45ed1cd9) SHA1(a75b1b6cddde065e6d7f7355a746819c8268c24f) )
@@ -1155,7 +1176,8 @@ ROM_START( missmw96 )
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "mw96_02.bin",  0xc0000, 0x80000, CRC(60fa0c00) SHA1(391aa31e61663cc083a8a2320ba48a9859f3fd4e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( fantsia2 )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "prog2.g17",    0x000000, 0x80000, CRC(57c59972) SHA1(4b1da928b537cf340a67026d07bc3dfc078b0d0f) )
@@ -1179,7 +1201,8 @@ ROM_START( fantsia2 )
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "music1.1a",    0xc0000, 0x80000, CRC(864167c2) SHA1(c454b26b6dea993e6bd64546f92beef05e46d7d7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( fantsia2a )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "fnt2-22.bin",    0x000000, 0x80000, CRC(a3a92c4b) SHA1(6affdcb57e1e0a77c7cc33135dafe86843e9e3d8) )
@@ -1203,7 +1226,8 @@ ROM_START( fantsia2a )
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "music1.1a",    0xc0000, 0x80000, CRC(864167c2) SHA1(c454b26b6dea993e6bd64546f92beef05e46d7d7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wownfant)
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "ep-4001 42750001 u81.bin",    0x000000, 0x80000, CRC(9942d200) SHA1(d2f69c0949881ef4aef202b564eac069c030a497) )
@@ -1221,7 +1245,8 @@ ROM_START( wownfant)
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "ep-4001 42750001 u1.bin",    0xc0000, 0x80000, CRC(864167c2) SHA1(c454b26b6dea993e6bd64546f92beef05e46d7d7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( galhustl )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "ue17.3", 0x00000, 0x80000, CRC(b2583dbb) SHA1(536f4aa2246ec816c4f270f9d42acc090718ee8b) )
@@ -1236,7 +1261,7 @@ ROM_START( galhustl )
 	ROM_REGION( 0x100000, "gfx1", 0 )
 	ROM_LOAD( "galhstl5.u5", 0x00000, 0x80000, CRC(44a18f15) SHA1(1217cf7fbbb442358b15016099efeface5dcbd22) )
 ROM_END
-
+#endif
 /*
 
 Zip & Zap
@@ -1251,7 +1276,7 @@ Zip Zap (pcb marked Barko Corp 950509)
 2x dipswitch banks
 
 */
-
+#if 0
 ROM_START( zipzap )
 	ROM_REGION( 0x500000, "maincpu", 0 ) /* 68000 Code */
 	/* all the roms for this game could do with checking on another board, this one was in pretty bad condition
@@ -1279,7 +1304,8 @@ ROM_START( zipzap )
 	ROM_RELOAD(          0x40000, 0x80000 )
 	ROM_RELOAD(          0xc0000, 0x80000 )
 ROM_END
-
+#endif
+#if 0
 ROM_START( supmodel )
 	ROM_REGION( 0x500000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "prog2.12",  0x000000, 0x80000, CRC(714b7e74) SHA1(a4f7754a4b04729084ccb1359f9bdfbad6150222) )
@@ -1302,16 +1328,18 @@ ROM_START( supmodel )
 	ROM_RELOAD(               0x40000, 0x80000 )
 	ROM_LOAD( "music2.2", 0xc0000, 0x80000, CRC(cccae65a) SHA1(5e4e2e51884eaf191f103aa189ff33371fc91d6d) )
 ROM_END
+#endif
 
-GAME( 1990, galpanic, 0,        galpanic, galpanic, 0, ROT90, "Kaneko", "Gals Panic (Unprotected)", GAME_NO_COCKTAIL )
-GAME( 1990, galpanica,galpanic, galpania, galpania, 0, ROT90, "Kaneko", "Gals Panic (MCU Protected)", GAME_NO_COCKTAIL )
-GAME( 1994, supmodel, 0,        supmodel, fantasia, 0, ROT90, "Comad & New Japan System", "Super Model",GAME_NO_COCKTAIL ) // 'official' or hack of fantasia?
+
+//GAME( 1990, galpanic, 0,        galpanic, galpanic, 0, ROT90, "Kaneko", "Gals Panic (Unprotected)", GAME_NO_COCKTAIL )
+//GAME( 1990, galpanica,galpanic, galpania, galpania, 0, ROT90, "Kaneko", "Gals Panic (MCU Protected)", GAME_NO_COCKTAIL )
+//GAME( 1994, supmodel, 0,        supmodel, fantasia, 0, ROT90, "Comad & New Japan System", "Super Model",GAME_NO_COCKTAIL ) // 'official' or hack of fantasia?
 GAME( 1995, newfant,  0,        comad,    fantasia, 0, ROT90, "Comad & New Japan System", "New Fantasia", GAME_NO_COCKTAIL )
-GAME( 1995, fantsy95, 0,        comad,    fantasia, 0, ROT90, "Hi-max Technology Inc.", "Fantasy '95", GAME_NO_COCKTAIL )
-GAME( 1996, missw96,  0,        comad,    missw96,  0, ROT0,  "Comad", "Miss World '96 (Nude)", GAME_NO_COCKTAIL )
-GAME( 1996, missmw96, missw96,  comad,    missw96,  0, ROT0,  "Comad", "Miss Mister World '96 (Nude)", GAME_NO_COCKTAIL )
-GAME( 1997, fantsia2, 0,        fantsia2, missw96,  0, ROT0,  "Comad", "Fantasia II (Explicit)", GAME_NO_COCKTAIL )
-GAME( 1997, fantsia2a,fantsia2, fantsia2, missw96,  0, ROT0,  "Comad", "Fantasia II (Less Explicit)", GAME_NO_COCKTAIL )
-GAME( 2002, wownfant, 0,        fantsia2, missw96,  0, ROT0,  "Comad", "WOW New Fantasia", GAME_NO_COCKTAIL )
-GAME( 1997, galhustl, 0,        galhustl, galhustl, 0, ROT0,  "ACE International", "Gals Hustler", 0 )
-GAME( 1995, zipzap,   0,        zipzap,   zipzap,   0, ROT90, "Barko Corp", "Zip & Zap", GAME_IMPERFECT_GRAPHICS|GAME_IMPERFECT_SOUND )
+//GAME( 1995, fantsy95, 0,        comad,    fantasia, 0, ROT90, "Hi-max Technology Inc.", "Fantasy '95", GAME_NO_COCKTAIL )
+//GAME( 1996, missw96,  0,        comad,    missw96,  0, ROT0,  "Comad", "Miss World '96 (Nude)", GAME_NO_COCKTAIL )
+//GAME( 1996, missmw96, missw96,  comad,    missw96,  0, ROT0,  "Comad", "Miss Mister World '96 (Nude)", GAME_NO_COCKTAIL )
+//GAME( 1997, fantsia2, 0,        fantsia2, missw96,  0, ROT0,  "Comad", "Fantasia II (Explicit)", GAME_NO_COCKTAIL )
+//GAME( 1997, fantsia2a,fantsia2, fantsia2, missw96,  0, ROT0,  "Comad", "Fantasia II (Less Explicit)", GAME_NO_COCKTAIL )
+//GAME( 2002, wownfant, 0,        fantsia2, missw96,  0, ROT0,  "Comad", "WOW New Fantasia", GAME_NO_COCKTAIL )
+//GAME( 1997, galhustl, 0,        galhustl, galhustl, 0, ROT0,  "ACE International", "Gals Hustler", 0 )
+//GAME( 1995, zipzap,   0,        zipzap,   zipzap,   0, ROT90, "Barko Corp", "Zip & Zap", GAME_IMPERFECT_GRAPHICS|GAME_IMPERFECT_SOUND )

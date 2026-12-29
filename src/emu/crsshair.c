@@ -149,7 +149,7 @@ static void animate(const device_config *device, void *param, int vblank_state);
 static void create_bitmap(running_machine *machine, int player)
 {
 	int x, y;
-	char filename[20];
+	char filename[22];
 	rgb_t color = crosshair_colors[player];
 
 	/* if we have a bitmap for this player, kill it */

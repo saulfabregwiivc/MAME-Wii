@@ -224,7 +224,7 @@ ADDRESS_MAP_END
 static INPUT_PORTS_START( baraduke )
 	PORT_START("DSWA")
 	PORT_SERVICE_DIPLOC(0x80, IP_ACTIVE_LOW, "SWA:1" )
-	PORT_DIPNAME( 0x60, 0x60, DEF_STR( Lives ) )		PORT_DIPLOCATION("SWA:2,3")
+	PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SWA:2,3")
 	PORT_DIPSETTING(    0x40, "2" )
 	PORT_DIPSETTING(    0x60, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
@@ -459,6 +459,7 @@ ROM_START( aliensec )
 	ROM_LOAD( "bd1-2.2m", 0x0800, 0x0800, CRC(03f7241f) SHA1(16ae059f084ba0ac4ddaa95dbeed113295f106ea) )	/* Red palette (prom type mb7128e) */
 ROM_END
 
+#if 0
 ROM_START( baraduke )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 6809 code */
 	ROM_LOAD( "bd1_3.9c", 0x6000, 0x02000, CRC(ea2ea790) SHA1(ab6f523803b2b0ea04b78f2f252de6c2d344a26c) )
@@ -488,6 +489,7 @@ ROM_START( baraduke )
 	ROM_LOAD( "bd1-1.1n", 0x0000, 0x0800, CRC(0d78ebc6) SHA1(0a0c1e23eb4d1748c4e6c448284d785286c77911) )	/* Blue + Green palette (prom type mb7138e) */
 	ROM_LOAD( "bd1-2.2m", 0x0800, 0x0800, CRC(03f7241f) SHA1(16ae059f084ba0ac4ddaa95dbeed113295f106ea) )	/* Red palette (prom type mb7128e) */
 ROM_END
+#endif
 
 ROM_START( metrocrs )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 6809 code */
@@ -517,6 +519,7 @@ ROM_START( metrocrs )
 	ROM_LOAD( "mc1-2.2m",	0x0800, 0x0800, CRC(6f4dca7b) SHA1(781134c02853aded2cba63719c0e4c78b227da1c) )	/* Red palette */
 ROM_END
 
+#if 0
 ROM_START( metrocrsa )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 6809 code */
 	ROM_LOAD( "mc2-3.9b",	0x6000, 0x02000, CRC(ffe08075) SHA1(4e1341d5a9a58f171e1e6f9aa18092d5557a6947) )
@@ -544,7 +547,7 @@ ROM_START( metrocrsa )
 	ROM_LOAD( "mc1-1.1n",	0x0000, 0x0800, CRC(32a78a8b) SHA1(545a59bc3c5868ac1749d2947210110205fb3da2) )	/* Blue + Green palette */
 	ROM_LOAD( "mc1-2.2m",	0x0800, 0x0800, CRC(6f4dca7b) SHA1(781134c02853aded2cba63719c0e4c78b227da1c) )	/* Red palette */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( baraduke )
 {
@@ -567,6 +570,6 @@ static DRIVER_INIT( baraduke )
 
 
 GAME( 1985, metrocrs, 0,        baraduke, metrocrs, baraduke, ROT0, "Namco", "Metro-Cross (set 1)", 0 )
-GAME( 1985, metrocrsa,metrocrs, baraduke, metrocrs, baraduke, ROT0, "Namco", "Metro-Cross (set 2)", 0 )
+//GAME( 1985, metrocrsa,metrocrs, baraduke, metrocrs, baraduke, ROT0, "Namco", "Metro-Cross (set 2)", 0 )
 GAME( 1985, aliensec, 0,        baraduke, baraduke, baraduke, ROT0, "Namco", "Alien Sector", 0 )
-GAME( 1985, baraduke, aliensec, baraduke, baraduke, baraduke, ROT0, "Namco", "Baraduke", 0 )
+//GAME( 1985, baraduke, aliensec, baraduke, baraduke, baraduke, ROT0, "Namco", "Baraduke", 0 )

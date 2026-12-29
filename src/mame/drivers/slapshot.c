@@ -659,6 +659,7 @@ ROM_START( opwolf3 )
 	/* no Delta-T samples */
 ROM_END
 
+#if 0
 ROM_START( opwolf3u )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* 1024K for 68000 code */
 	ROM_LOAD16_BYTE( "d74_16.3",  0x000000, 0x80000, CRC(198ff1f6) SHA1(f5b51e39cd73ea56cbf53731d3c885bfcecbd696) )
@@ -685,7 +686,7 @@ ROM_START( opwolf3u )
 
 	/* no Delta-T samples */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( slapshot )
 {
@@ -714,6 +715,7 @@ static DRIVER_INIT( slapshot )
 	}
 }
 
+
 GAME( 1994, slapshot, 0,       slapshot, slapshot, slapshot, ROT0, "Taito Corporation",         "Slap Shot (Japan)", 0 )
 GAME( 1994, opwolf3,  0,       opwolf3,  opwolf3,  slapshot, ROT0, "Taito Corporation Japan",   "Operation Wolf 3 (World)", 0 )
-GAME( 1994, opwolf3u, opwolf3, opwolf3,  opwolf3,  slapshot, ROT0, "Taito America Corporation", "Operation Wolf 3 (US)", 0 )
+//GAME( 1994, opwolf3u, opwolf3, opwolf3,  opwolf3,  slapshot, ROT0, "Taito America Corporation", "Operation Wolf 3 (US)", 0 )

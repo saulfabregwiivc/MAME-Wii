@@ -372,14 +372,14 @@ static INPUT_PORTS_START( crshrace )
 INPUT_PORTS_END
 
 /* Same as 'crshrace', but additional "unknown" Dip Switch (see notes) */
+#if 0
 static INPUT_PORTS_START( crshrac2 )
 	PORT_INCLUDE( crshrace )
 
 	PORT_MODIFY("DSW0")
 	PORT_DIPUNKNOWN_DIPLOC( 0x0010, 0x0010, "SW2:5" )		// Check code at 0x00ea36
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -511,6 +511,7 @@ ROM_START( crshrace )
 	ROM_LOAD( "h893",         0x000000, 0x100000, CRC(32513b63) SHA1(c4ede4aaa2611cedb53d47448422a1926acf3052) )
 ROM_END
 
+#if 0
 ROM_START( crshrace2 )
 	ROM_REGION( 0x80000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "01-ic10.bin",  0x000000, 0x80000, CRC(b284aacd) SHA1(f0ef279cdec30eb32e8aa8cdd51e289b70f2d6f5) )
@@ -544,7 +545,7 @@ ROM_START( crshrace2 )
 	ROM_REGION( 0x100000, "ym", 0 ) /* sound samples */
 	ROM_LOAD( "h893",         0x000000, 0x100000, CRC(32513b63) SHA1(c4ede4aaa2611cedb53d47448422a1926acf3052) )	// IC69.BIN
 ROM_END
-
+#endif
 
 #ifdef UNUSED_FUNCTION
 void crshrace_patch_code(UINT16 offset)
@@ -565,14 +566,15 @@ static DRIVER_INIT( crshrace )
 	#endif
 }
 
+#if 0
 static DRIVER_INIT( crshrac2 )
 {
 	#if CRSHRACE_3P_HACK
 	crshrace_patch_code(0x003796);
 	#endif
 }
-
+#endif
 
 GAME( 1993, crshrace, 0,        crshrace, crshrace, crshrace, ROT270, "Video System Co.", "Lethal Crash Race (set 1)", GAME_NO_COCKTAIL )
-GAME( 1993, crshrace2,crshrace, crshrace, crshrac2, crshrac2, ROT270, "Video System Co.", "Lethal Crash Race (set 2)", GAME_NO_COCKTAIL )
+//GAME( 1993, crshrace2,crshrace, crshrace, crshrac2, crshrac2, ROT270, "Video System Co.", "Lethal Crash Race (set 2)", GAME_NO_COCKTAIL )
 

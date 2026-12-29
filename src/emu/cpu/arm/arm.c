@@ -97,12 +97,12 @@ static const int sRegisterTable[kNumModes][16] =
 #define I_BIT	27
 #define F_BIT	26
 
-#define N_MASK	((UINT32)(1<<N_BIT)) /* Negative flag */
-#define Z_MASK	((UINT32)(1<<Z_BIT)) /* Zero flag */
-#define C_MASK	((UINT32)(1<<C_BIT)) /* Carry flag */
-#define V_MASK	((UINT32)(1<<V_BIT)) /* oVerflow flag */
-#define I_MASK	((UINT32)(1<<I_BIT)) /* Interrupt request disable */
-#define F_MASK	((UINT32)(1<<F_BIT)) /* Fast interrupt request disable */
+#define N_MASK	((UINT32)(1U<<N_BIT)) /* Negative flag */
+#define Z_MASK	((UINT32)(1U<<Z_BIT)) /* Zero flag */
+#define C_MASK	((UINT32)(1U<<C_BIT)) /* Carry flag */
+#define V_MASK	((UINT32)(1U<<V_BIT)) /* oVerflow flag */
+#define I_MASK	((UINT32)(1U<<I_BIT)) /* Interrupt request disable */
+#define F_MASK	((UINT32)(1U<<F_BIT)) /* Fast interrupt request disable */
 
 #define N_IS_SET(pc)	((pc) & N_MASK)
 #define Z_IS_SET(pc)	((pc) & Z_MASK)
@@ -125,7 +125,7 @@ static const int sRegisterTable[kNumModes][16] =
 
 #define R15						cpustate->sArmRegister[eR15]
 #define MODE					(R15&0x03)
-#define SIGN_BIT				((UINT32)(1<<31))
+#define SIGN_BIT				((UINT32)(1U<<31))
 #define SIGN_BITS_DIFFER(a,b)	(((a)^(b)) >> 31)
 
 /* Deconstructing an instruction */

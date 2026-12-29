@@ -8,7 +8,7 @@ Toshiba TLCS-900/H disassembly
 #include "debugger.h"
 #include "tlcs900.h"
 
-// _AND was causing a name collision somewhere, so it's been changed to _AND2
+
 enum e_mnemonics
 {
 	_ADC, _ADD, _AND2, _ANDCF, _BIT, _BS1B,

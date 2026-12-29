@@ -281,7 +281,8 @@ INLINE voodoo_state *get_safe_token(const device_config *device)
 }
 
 
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 /*************************************
  *
  *  Video update
@@ -5353,7 +5354,7 @@ static void raster_fastfill(void *destbase, INT32 y, const poly_extent *extent, 
 			dest[x] = color;
 	}
 }
-
+#pragma GCC diagnostic pop
 
 /*-------------------------------------------------
     generic_0tmu - generic rasterizer for 0 TMUs

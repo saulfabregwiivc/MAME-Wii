@@ -319,6 +319,7 @@ static WRITE8_HANDLER( lazercmd_hardware_w )
 	}
 }
 
+#if 0
 static WRITE8_HANDLER( medlanes_hardware_w )
 {
 	static int DAC_data = 0;
@@ -349,6 +350,7 @@ static WRITE8_HANDLER( medlanes_hardware_w )
 			break;
 	}
 }
+#endif
 
 static WRITE8_HANDLER( bbonk_hardware_w )
 {
@@ -424,7 +426,7 @@ static ADDRESS_MAP_START( lazercmd_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1f00, 0x1f07) AM_READ(lazercmd_hardware_r)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( medlanes_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0bff) AM_ROM
 	AM_RANGE(0x1000, 0x17ff) AM_ROM
@@ -433,7 +435,7 @@ static ADDRESS_MAP_START( medlanes_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1f00, 0x1f03) AM_WRITE(medlanes_hardware_w)
 	AM_RANGE(0x1f00, 0x1f07) AM_READ(lazercmd_hardware_r)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( bbonk_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0bff) AM_ROM
@@ -500,6 +502,7 @@ static INPUT_PORTS_START( lazercmd )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( medlanes )
 	PORT_START("IN0")		/* IN0 player 1 controls */
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT )
@@ -542,6 +545,7 @@ static INPUT_PORTS_START( medlanes )
 	PORT_START("IN3")		/* IN4 not used */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bbonk )
 	PORT_START("IN0")		/* IN0 player 1 controls */
@@ -646,7 +650,7 @@ static MACHINE_DRIVER_START( lazercmd )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( medlanes )
 
 	/* basic machine hardware */
@@ -680,7 +684,7 @@ static MACHINE_DRIVER_START( medlanes )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( bbonk )
 
@@ -735,6 +739,7 @@ ROM_START( lazercmd )
 	ROM_LOAD( "lc.b8",        0x0a00, 0x0200, CRC(6d708edd) SHA1(85a45a292eb7bca288b06a118658bf754f828a92) )
 ROM_END
 
+#if 0
 ROM_START( medlanes )
 	ROM_REGION( 0x1800, "maincpu", ROMREGION_INVERT )	   /* 32K cpu, 4K for ROM/RAM */
 	ROM_LOAD_NIB_HIGH( "medlanes.2a", 0x0000, 0x0400, CRC(9c77566a) SHA1(60e1820012b47da8b86d54f00b6f60d2d0123745) )
@@ -751,7 +756,7 @@ ROM_START( medlanes )
 	ROM_REGION( 0x0c00, "gfx1", 0 )
 	ROM_LOAD( "medlanes.8b", 0x0a00, 0x0200, CRC(44e5de8f) SHA1(fc797fa137f0c11a15caf9c0013aac668fd69a3c) )
 ROM_END
-
+#endif
 
 ROM_START( bbonk )
 	ROM_REGION( 0x0c00, "maincpu", ROMREGION_INVERT )			   /* 32K cpu, 4K for ROM/RAM */
@@ -794,10 +799,11 @@ UINT8 *gfx = memory_region(machine, "gfx1");
 	}
 }
 
+#if 0
 static DRIVER_INIT( medlanes )
 {
-int i, y;
-UINT8 *gfx = memory_region(machine, "gfx1");
+	int i, y;
+	UINT8 *gfx = memory_region(machine, "gfx1");
 
 /******************************************************************
  * To show the maze bit #6 and #7 of the video ram are used.
@@ -822,6 +828,7 @@ UINT8 *gfx = memory_region(machine, "gfx1");
 		}
 	}
 }
+#endif
 
 static DRIVER_INIT( bbonk )
 {
@@ -855,5 +862,5 @@ UINT8 *gfx = memory_region(machine, "gfx1");
 
 
 GAMEL( 1976, lazercmd, 0, lazercmd, lazercmd, lazercmd, ROT0, "Meadows Games, Inc.", "Lazer Command", 0, layout_lazercmd )
-GAMEL( 1977, medlanes, 0, medlanes, medlanes, medlanes, ROT0, "Meadows Games, Inc.", "Meadows Lanes", GAME_IMPERFECT_SOUND, layout_ho2eff2e )
+//GAMEL( 1977, medlanes, 0, medlanes, medlanes, medlanes, ROT0, "Meadows Games, Inc.", "Meadows Lanes", GAME_IMPERFECT_SOUND, layout_ho2eff2e )
 GAME ( 1976, bbonk,	   0, bbonk,    bbonk,	 bbonk,    ROT0, "Meadows Games, Inc.", "Bigfoot Bonkers", 0 )

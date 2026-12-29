@@ -48,6 +48,7 @@ Notes:
       HSync   - 15.28kHz
 
 *********************************************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -732,5 +733,7 @@ ROM_START( dunhuang )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "rom6.u1", 0x00000, 0x20000, CRC(31cfdc29) SHA1(725249eae9227eadf05418b799e0da0254bb2f51) )
 ROM_END
+#endif
 
-GAME( 1995, dunhuang, 0, dunhuang, dunhuang, 0, ROT0, "Spirit", "Mahjong Dunhuang", 0 )
+
+//GAME( 1995, dunhuang, 0, dunhuang, dunhuang, 0, ROT0, "Spirit", "Mahjong Dunhuang", 0 )

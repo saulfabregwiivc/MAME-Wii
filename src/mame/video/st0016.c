@@ -258,53 +258,53 @@ static void draw_sprites(running_machine *machine, bitmap_t *bitmap, const recta
     */
 
 	gfx_element *gfx = machine->gfx[st0016_ramgfx];
-	int i,j,lx,ly,x,y,code,offset,length,sx,sy,color,flipx,flipy,scrollx,scrolly,plx,ply;
+	int i,j,lx,ly,x,y,code,offset,length,sx,sy,color,flipx,flipy,scrollx,scrolly;	// plx,ply;
 
 
 	for(i=0;i<ST0016_SPR_BANK_SIZE*ST0016_MAX_SPR_BANK;i+=8)
 	{
 		x=st0016_spriteram[i+4]+((st0016_spriteram[i+5]&3)<<8);
-  	y=st0016_spriteram[i+6]+((st0016_spriteram[i+7]&3)<<8);
+		y=st0016_spriteram[i+6]+((st0016_spriteram[i+7]&3)<<8);
 
-  	scrollx=(st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+0x40]+256*st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+1+0x40])&0x3ff;
-  	scrolly=(st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+2+0x40]+256*st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+3+0x40])&0x3ff;
+		scrollx=(st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+0x40]+256*st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+1+0x40])&0x3ff;
+		scrolly=(st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+2+0x40]+256*st0016_vregs[(((st0016_spriteram[i+1]&0x0f)>>1)<<2)+3+0x40])&0x3ff;
 
-	if(!ISMACS)
-	{
-	  	if (x & 0x200) x-= 0x400; //sign
-  		if (y & 0x200) y-= 0x400;
+		if(!ISMACS)
+		{
+			if (x & 0x200) x-= 0x400; //sign
+			if (y & 0x200) y-= 0x400;
 
-  		if (scrollx & 0x200) scrollx-= 0x400; //sign
-  		if (scrolly & 0x200) scrolly-= 0x400;
-  	}
+			if (scrollx & 0x200) scrollx-= 0x400; //sign
+			if (scrolly & 0x200) scrolly-= 0x400;
+		}
 
-  	if(ISMACS1)
-	{
-	  	if (x & 0x200) x-= 0x400; //sign
-  		if (y & 0x200) y-= 0x2b0;//0x400;
+		if(ISMACS1)
+		{
+			if (x & 0x200) x-= 0x400; //sign
+			if (y & 0x200) y-= 0x2b0;//0x400;
 
-  		if (scrollx & 0x200) scrollx-= 0x400; //sign
-  		if (scrolly & 0x200) scrolly-= 0x400;
-  	}
+			if (scrollx & 0x200) scrollx-= 0x400; //sign
+			if (scrolly & 0x200) scrolly-= 0x400;
+		}
 
-  	x+=scrollx;
-  	y+=scrolly;
+		x+=scrollx;
+		y+=scrolly;
 
-  	if(ISMACS)
-  	{
-  		y+=0x20;
-  	}
+		if(ISMACS)
+		{
+			y+=0x20;
+		}
 
-	if( st0016_spriteram[i+3]&0x80) /* end of list */
-		break;
+		if( st0016_spriteram[i+3]&0x80) /* end of list */
+			break;
 
 		offset=st0016_spriteram[i+2]+256*(st0016_spriteram[i+3]);
 		offset<<=3;
 
 		length=st0016_spriteram[i+0]+1+256*(st0016_spriteram[i+1]&1);
 
-		plx=(st0016_spriteram[i+5]>>2)&0x3;
-		ply=(st0016_spriteram[i+7]>>2)&0x3;
+//		plx=(st0016_spriteram[i+5]>>2)&0x3;
+//		ply=(st0016_spriteram[i+7]>>2)&0x3;
 
 		if(offset<ST0016_SPR_BANK_SIZE*ST0016_MAX_SPR_BANK)
 		{

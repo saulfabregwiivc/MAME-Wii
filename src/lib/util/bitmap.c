@@ -36,7 +36,7 @@
     POSSIBILITY OF SUCH DAMAGE.
 
 ***************************************************************************/
-
+#include "mamecore.h"
 #include "bitmap.h"
 
 
@@ -46,22 +46,10 @@
 ***************************************************************************/
 
 /*-------------------------------------------------
-    bitmap_alloc -- allocate memory for a new
-    bitmap of the given format
--------------------------------------------------*/
-
-bitmap_t *bitmap_alloc(int width, int height, bitmap_format format)
-{
-	return bitmap_alloc_slop(width, height, 0, 0, format);
-}
-
-
-/*-------------------------------------------------
     bitmap_alloc_slop -- allocate a new bitmap with
     additional slop on the borders
 -------------------------------------------------*/
-
-bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_format format)
+bitmap_t *_bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_format format, const char *file, int line)
 {
 	int bpp = bitmap_format_to_bpp(format);
 	size_t allocbytes;
@@ -73,9 +61,12 @@ bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_
 		return NULL;
 
 	/* allocate the bitmap itself */
-	bitmap = (bitmap_t *)malloc(sizeof(*bitmap));
-	if (bitmap == NULL)
+	bitmap = (bitmap_t *)_wii_malloc(sizeof(*bitmap),file,line);
+	if (bitmap == NULL) {
+		/* otherwise, die horribly */
+		fatalerror("Failed to allocate %d bytes (%s:%d)", (int)sizeof(*bitmap),file,line);
 		return NULL;
+	}
 	memset(bitmap, 0, sizeof(*bitmap));
 
 	/* round the width to a multiple of 8 and add some padding */
@@ -83,10 +74,11 @@ bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_
 
 	/* allocate memory for the bitmap itself */
 	allocbytes = rowpixels * (height + 2 * yslop) * bpp / 8;
-	bitmap->alloc = malloc(allocbytes);
+	bitmap->alloc = _wii_malloc(allocbytes,file,line);
 	if (bitmap->alloc == NULL)
 	{
 		free(bitmap);
+		fatalerror("Failed to allocate %d bytes (%s:%d)", (int)allocbytes,file,line);
 		return NULL;
 	}
 
@@ -114,7 +106,7 @@ bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_
     as a bitmap
 -------------------------------------------------*/
 
-bitmap_t *bitmap_wrap(void *base, int width, int height, int rowpixels, bitmap_format format)
+bitmap_t *_bitmap_wrap(void *base, int width, int height, int rowpixels, bitmap_format format, const char *file, int line)
 {
 	int bpp = bitmap_format_to_bpp(format);
 	bitmap_t *bitmap;
@@ -124,7 +116,7 @@ bitmap_t *bitmap_wrap(void *base, int width, int height, int rowpixels, bitmap_f
 		return NULL;
 
 	/* allocate memory */
-	bitmap = (bitmap_t *)malloc(sizeof(*bitmap));
+	bitmap = (bitmap_t *)_wii_malloc(sizeof(*bitmap), file, line);
 	if (bitmap == NULL)
 		return NULL;
 	memset(bitmap, 0, sizeof(*bitmap));

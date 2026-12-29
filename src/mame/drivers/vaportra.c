@@ -123,7 +123,7 @@ static INPUT_PORTS_START( vaportra )
 	PORT_BIT( 0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -133,7 +133,7 @@ static INPUT_PORTS_START( vaportra )
 	PORT_DIPSETTING(      0x000c, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0004, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0030, 0x0020, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(      0x0020, "150k, 300k and 600k" )
 	PORT_DIPSETTING(      0x0030, "200k and 600k" )
 	PORT_DIPSETTING(      0x0010, "300k only" )
@@ -301,6 +301,7 @@ ROM_START( vaportra )
 	ROM_LOAD( "pal16l8b.14h", 0x0800, 0x0104, CRC(bf421fce) SHA1(e8b0895b1fe99a3d5b3dcca004a7bfd1a09766b2) )
 ROM_END
 
+#if 0
 ROM_START( vaportrau )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
   	ROM_LOAD16_BYTE( "fj02",   0x00000, 0x20000, CRC(a2affb73) SHA1(0d49397cc9891047a0b92e92e2e3d0e7fcaf8db9) )
@@ -338,7 +339,8 @@ ROM_START( vaportrau )
 	ROM_LOAD( "pal16l8b.14g", 0x0600, 0x0104, CRC(036768aa) SHA1(96185989031e0a9b38ff29bf4cf6162482d33964) )
 	ROM_LOAD( "pal16l8b.14h", 0x0800, 0x0104, CRC(bf421fce) SHA1(e8b0895b1fe99a3d5b3dcca004a7bfd1a09766b2) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kuhga )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
   	ROM_LOAD16_BYTE( "fp02-3.bin", 0x00000, 0x20000, CRC(d0705ef4) SHA1(781efbf36d9dda543895e0a59cd4d72667439a93) )
@@ -369,7 +371,7 @@ ROM_START( kuhga )
 	ROM_REGION( 0x200, "proms", 0 )
 	ROM_LOAD( "fj-27.bin",    0x00000, 0x00200, CRC(65045742) SHA1(5dfb6c85a70b208cd16d3bf8ec1897e77f4a9b7d) )
 ROM_END
-
+#endif
 /*
 Pals
 ----
@@ -773,5 +775,5 @@ static DRIVER_INIT( vaportra )
 /******************************************************************************/
 
 GAME( 1989, vaportra, 0,        vaportra, vaportra, vaportra, ROT270, "Data East Corporation", "Vapor Trail - Hyper Offence Formation (World revision 1)", 0 )
-GAME( 1989, vaportrau,vaportra, vaportra, vaportra, vaportra, ROT270, "Data East USA", "Vapor Trail - Hyper Offence Formation (US)", 0 )
-GAME( 1989, kuhga,    vaportra, vaportra, vaportra, vaportra, ROT270, "Data East Corporation", "Kuhga - Operation Code 'Vapor Trail' (Japan revision 3)", 0 )
+//GAME( 1989, vaportrau,vaportra, vaportra, vaportra, vaportra, ROT270, "Data East USA", "Vapor Trail - Hyper Offence Formation (US)", 0 )
+//GAME( 1989, kuhga,    vaportra, vaportra, vaportra, vaportra, ROT270, "Data East Corporation", "Kuhga - Operation Code 'Vapor Trail' (Japan revision 3)", 0 )

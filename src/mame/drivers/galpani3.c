@@ -62,6 +62,7 @@ Dumped by Uki
 10/22/2000
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -960,5 +961,7 @@ static DRIVER_INIT( galpani3 )
 
 	memset(galpani3_mcu_com, 0, 4 * sizeof( UINT16) );
 }
+#endif
 
-GAME( 1995, galpani3, 0, galpani3, galpani3, galpani3, ROT90, "Kaneko", "Gals Panic 3", GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1995, galpani3, 0, galpani3, galpani3, galpani3, ROT90, "Kaneko", "Gals Panic 3", GAME_IMPERFECT_GRAPHICS )

@@ -375,6 +375,9 @@ static file_error fopen_attempt_zipped(astring *fullname, UINT32 crc, UINT32 ope
 
 void mame_fclose(mame_file *file)
 {
+	if(file == NULL)
+		return; 
+
 #ifdef DEBUG_COOKIE
 	assert(file->debug_cookie == DEBUG_COOKIE);
 	file->debug_cookie = 0;
@@ -401,10 +404,13 @@ void mame_fclose(mame_file *file)
 
 file_error mame_fclose_and_open_next(mame_file **file, const char *filename, UINT32 openflags)
 {
-	path_iterator iterator = (*file)->iterator;
-	mame_fclose(*file);
-	*file = NULL;
-	return fopen_internal(mame_options(), &iterator, filename, 0, openflags, file);
+	if(*file != NULL) {
+		path_iterator iterator = (*file)->iterator;
+		mame_fclose(*file);
+		*file = NULL;
+		return fopen_internal(mame_options(), &iterator, filename, 0, openflags, file);
+	}
+	return FILERR_INVALID_DATA;
 }
 
 
@@ -416,6 +422,8 @@ file_error mame_fclose_and_open_next(mame_file **file, const char *filename, UIN
 
 file_error mame_fcompress(mame_file *file, int level)
 {
+	if(file == NULL)
+		return FILERR_INVALID_DATA;
 	return core_fcompress(file->file, level);
 }
 
@@ -431,6 +439,9 @@ file_error mame_fcompress(mame_file *file, int level)
 
 int mame_fseek(mame_file *file, INT64 offset, int whence)
 {
+	if(file == NULL)
+		return 1; 
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -452,6 +463,9 @@ int mame_fseek(mame_file *file, INT64 offset, int whence)
 
 UINT64 mame_ftell(mame_file *file)
 {
+	if(file == NULL)
+		return 0; 
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -474,6 +488,9 @@ UINT64 mame_ftell(mame_file *file)
 
 int mame_feof(mame_file *file)
 {
+	if(file == NULL)
+		return 0; 
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -495,6 +512,9 @@ int mame_feof(mame_file *file)
 
 UINT64 mame_fsize(mame_file *file)
 {
+	if(file == NULL)
+		return 0;
+	
 	/* use the ZIP length if present */
 	if (file->zipfile != NULL)
 		return file->ziplength;
@@ -518,6 +538,9 @@ UINT64 mame_fsize(mame_file *file)
 
 UINT32 mame_fread(mame_file *file, void *buffer, UINT32 length)
 {
+	if(file == NULL)
+		return 0; 
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -539,6 +562,9 @@ UINT32 mame_fread(mame_file *file, void *buffer, UINT32 length)
 
 int mame_fgetc(mame_file *file)
 {
+	if(file == NULL)
+		return EOF;
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -561,6 +587,9 @@ int mame_fgetc(mame_file *file)
 
 int mame_ungetc(int c, mame_file *file)
 {
+	if(file == NULL)
+		return 1;
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -582,6 +611,9 @@ int mame_ungetc(int c, mame_file *file)
 
 char *mame_fgets(char *s, int n, mame_file *file)
 {
+	if(file == NULL)
+		return NULL;
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -609,7 +641,7 @@ char *mame_fgets(char *s, int n, mame_file *file)
 UINT32 mame_fwrite(mame_file *file, const void *buffer, UINT32 length)
 {
 	/* write the data if we can */
-	if (file->file != NULL)
+	if (file != NULL && file->file != NULL)
 		return core_fwrite(file->file, buffer, length);
 
 	return 0;
@@ -623,7 +655,7 @@ UINT32 mame_fwrite(mame_file *file, const void *buffer, UINT32 length)
 int mame_fputs(mame_file *file, const char *s)
 {
 	/* write the data if we can */
-	if (file->file != NULL)
+	if (file != NULL && file->file != NULL)
 		return core_fputs(file->file, s);
 
 	return 0;
@@ -637,7 +669,7 @@ int mame_fputs(mame_file *file, const char *s)
 static int mame_vfprintf(mame_file *file, const char *fmt, va_list va)
 {
 	/* write the data if we can */
-	return (file->file != NULL) ? core_vfprintf(file->file, fmt, va) : 0;
+	return (file != NULL && file->file != NULL) ? core_vfprintf(file->file, fmt, va) : 0;
 }
 
 
@@ -749,6 +781,9 @@ void mame_closepath(mame_path *path)
 
 core_file *mame_core_file(mame_file *file)
 {
+	if(file == NULL)
+		return NULL;
+	
 	/* load the ZIP file now if we haven't yet */
 	if (file->zipfile != NULL)
 	{
@@ -768,6 +803,9 @@ core_file *mame_core_file(mame_file *file)
 
 const char *mame_file_full_name(mame_file *file)
 {
+	if(file == NULL)
+		return NULL;
+	
 	/* return a pointer to the string if we have one; otherwise, return NULL */
 	if (file->filename != NULL)
 		return astring_c(file->filename);
@@ -784,6 +822,9 @@ const char *mame_fhash(mame_file *file, UINT32 functions)
 	const UINT8 *filedata;
 	UINT32 wehave;
 
+	if(file == NULL)
+		return NULL;
+	
 	/* if we already have the functions we need, just return */
 	wehave = hash_data_used_functions(file->hash);
 	if ((wehave & functions) == functions)
@@ -867,6 +908,9 @@ static file_error load_zipped_file(mame_file *file)
 {
 	file_error filerr;
 	zip_error ziperr;
+
+	if(file == NULL)
+		return FILERR_INVALID_DATA;
 
 	assert(file->file == NULL);
 	assert(file->zipdata == NULL);

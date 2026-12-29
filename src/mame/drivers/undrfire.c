@@ -207,8 +207,9 @@ extern UINT16 undrfire_rotate_ctrl[8];
 static int frame_counter=0;
 
 static UINT32 *undrfire_ram;	/* will be read in video for gun target calcs */
+#if 0
 static UINT32 *shared_ram;
-
+#endif
 /***********************************************************
                 COLOR RAM
 
@@ -346,13 +347,14 @@ static WRITE32_HANDLER( undrfire_input_w )
 	}
 }
 
-
+#if 0
 static READ16_HANDLER( shared_ram_r )
 {
 	if ((offset&1)==0) return (shared_ram[offset/2]&0xffff0000)>>16;
 	return (shared_ram[offset/2]&0x0000ffff);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( shared_ram_w )
 {
 	if ((offset&1)==0) {
@@ -367,8 +369,7 @@ static WRITE16_HANDLER( shared_ram_w )
 			shared_ram[offset/2]=(shared_ram[offset/2]&0xffffff00)|((data&0x00ff)<< 0);
 	}
 }
-
-
+#endif
 
 /* Some unknown hardware byte mapped at $600002-5 */
 
@@ -465,6 +466,7 @@ static WRITE32_HANDLER( motor_control_w )
 */
 }
 
+#if 0
 static WRITE32_HANDLER( cbombers_cpua_ctrl_w )
 {
 /*
@@ -474,19 +476,21 @@ static WRITE32_HANDLER( cbombers_cpua_ctrl_w )
 
 	cputag_set_input_line(space->machine, "sub", INPUT_LINE_RESET, (data & 0x1000) ? CLEAR_LINE : ASSERT_LINE);
 }
-
+#endif
+#if 0
 static READ32_HANDLER( cbombers_adc_r )
 {
 	return (input_port_read(space->machine, "STEER") << 24);
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( cbombers_adc_w )
 {
 	/* One interrupt per input port (4 per frame, though only 2 used).
         1000 cycle delay is arbitrary */
 	timer_set(space->machine, cpu_clocks_to_attotime(space->cpu, 1000), NULL, 0, interrupt5);
 }
-
+#endif
 /***********************************************************
              MEMORY STRUCTURES
 ***********************************************************/
@@ -511,7 +515,7 @@ static ADDRESS_MAP_START( undrfire_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xf00000, 0xf00007) AM_READ(undrfire_lightgun_r)	/* stick coords read at $11b2-bc */
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( cbombers_cpua_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x000000, 0x1fffff) AM_ROM
 	AM_RANGE(0x200000, 0x21ffff) AM_RAM
@@ -530,7 +534,8 @@ static ADDRESS_MAP_START( cbombers_cpua_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xd00000, 0xd00003) AM_WRITE(rotate_control_w)		/* perhaps port based rotate control? */
 	AM_RANGE(0xe00000, 0xe0ffff) AM_RAM AM_BASE(&shared_ram)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( cbombers_cpub_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x400000, 0x40ffff) AM_RAM	/* local ram */
@@ -538,7 +543,7 @@ static ADDRESS_MAP_START( cbombers_cpub_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800000, 0x80ffff) AM_READWRITE(shared_ram_r, shared_ram_w)
 //  AM_RANGE(0xa00000, 0xa001ff) AM_RAM /* Extra road control?? */
 ADDRESS_MAP_END
-
+#endif
 
 /***********************************************************
              INPUT PORTS (dips in eprom)
@@ -610,8 +615,7 @@ static INPUT_PORTS_START( undrfire )
 	PORT_DIPSETTING(    0x01, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
-
-
+#if 0
 static INPUT_PORTS_START( cbombers )
 	PORT_START("INPUTS")
 	PORT_BIT( 0x00000001, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(frame_counter_r, NULL)	/* Frame counter */
@@ -661,7 +665,7 @@ static INPUT_PORTS_START( cbombers )
 	PORT_START("STEER")	/* IN 3, steering wheel */
 	PORT_BIT( 0xff, 0x7f, IPT_AD_STICK_X ) PORT_SENSITIVITY(25) PORT_KEYDELTA(15) PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
+#endif
 
 /**********************************************************
                 GFX DECODING
@@ -707,12 +711,13 @@ static GFXDECODE_START( undrfire )
 	GFXDECODE_ENTRY( "gfx3", 0x0, pivlayout,         0, 512 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( cbombers )
 	GFXDECODE_ENTRY( "gfx2", 0x0, tile16x16_layout,  0, 512 )
 	GFXDECODE_ENTRY( "gfx1", 0x0, charlayout,        0x1000, 512 )
 	GFXDECODE_ENTRY( "gfx3", 0x0, pivlayout,         0, 512 )
 GFXDECODE_END
-
+#endif
 /***********************************************************
                  MACHINE DRIVERS
 ***********************************************************/
@@ -761,7 +766,7 @@ static MACHINE_DRIVER_START( undrfire )
 	TAITO_F3_SOUND_SYSTEM_ES5505(30476100/2)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( cbombers )
 
 	/* basic machine hardware */
@@ -798,7 +803,7 @@ static MACHINE_DRIVER_START( cbombers )
 	/* sound hardware */
 	TAITO_F3_SOUND_SYSTEM_ES5505(30476100/2)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                     DRIVERS
@@ -840,7 +845,7 @@ ROM_START( undrfire )
 	ROM_LOAD16_BYTE( "d67-02", 0xc00000, 0x200000, CRC(fceb715e) SHA1(9326513acb0696669d4f2345649ab37c8c6ed171) )
 ROM_END
 
-
+#if 0
 ROM_START( undrfireu )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* 2048K for 68020 code (CPU A) */
 	ROM_LOAD32_BYTE( "d67-19", 0x00000, 0x80000, CRC(1d88fa5a) SHA1(5e498efb9535a8f4e82b5525390b8bde7c45c07e) )
@@ -876,7 +881,8 @@ ROM_START( undrfireu )
 	ROM_LOAD16_BYTE( "d67-01", 0x000000, 0x200000, CRC(a2f18122) SHA1(640014c6e6d66c59fe0accf370ad3bab9f40429a) )	/* Ensoniq samples */
 	ROM_LOAD16_BYTE( "d67-02", 0xc00000, 0x200000, CRC(fceb715e) SHA1(9326513acb0696669d4f2345649ab37c8c6ed171) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( undrfirej )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* 2048K for 68020 code (CPU A) */
 	ROM_LOAD32_BYTE( "d67-19", 0x00000, 0x80000, CRC(1d88fa5a) SHA1(5e498efb9535a8f4e82b5525390b8bde7c45c07e) )
@@ -912,7 +918,8 @@ ROM_START( undrfirej )
 	ROM_LOAD16_BYTE( "d67-01", 0x000000, 0x200000, CRC(a2f18122) SHA1(640014c6e6d66c59fe0accf370ad3bab9f40429a) )	/* Ensoniq samples */
 	ROM_LOAD16_BYTE( "d67-02", 0xc00000, 0x200000, CRC(fceb715e) SHA1(9326513acb0696669d4f2345649ab37c8c6ed171) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cbombers )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* 2048K for 68020 code (CPU A) */
 	ROM_LOAD32_BYTE( "d83_39.ic17", 0x00000, 0x80000, CRC(b9f48284) SHA1(acc5d412e8900dda483a89a1ac1febd6d5735f3c) )
@@ -963,7 +970,7 @@ ROM_START( cbombers )
 	ROM_RELOAD     (                0x400000, 0x200000 )
 	ROM_LOAD16_BYTE( "d83_03.ic18", 0x800000, 0x200000, CRC(1b2d9ec3) SHA1(ead6b5542ad3987ef0f9ea01ce7f960abc9119b3) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( undrfire )
 {
@@ -993,7 +1000,7 @@ static DRIVER_INIT( undrfire )
 	}
 }
 
-
+#if 0
 static DRIVER_INIT( cbombers )
 {
 	UINT32 offset,i;
@@ -1022,10 +1029,10 @@ static DRIVER_INIT( cbombers )
 		offset++;
 	}
 }
-
+#endif
 
 
 GAME( 1993, undrfire, 0,        undrfire, undrfire, undrfire, ROT0, "Taito Corporation Japan", "Under Fire (World)", 0 )
-GAME( 1993, undrfireu,undrfire, undrfire, undrfire, undrfire, ROT0, "Taito America Corporation", "Under Fire (US)", 0 )
-GAME( 1993, undrfirej,undrfire, undrfire, undrfire, undrfire, ROT0, "Taito Corporation", "Under Fire (Japan)", 0 )
-GAMEL(1994, cbombers, 0,        cbombers, cbombers, cbombers, ROT0, "Taito Corporation", "Chase Bombers", GAME_IMPERFECT_GRAPHICS, layout_cbombers )
+//GAME( 1993, undrfireu,undrfire, undrfire, undrfire, undrfire, ROT0, "Taito America Corporation", "Under Fire (US)", 0 )
+//GAME( 1993, undrfirej,undrfire, undrfire, undrfire, undrfire, ROT0, "Taito Corporation", "Under Fire (Japan)", 0 )
+//GAMEL(1994, cbombers, 0,        cbombers, cbombers, cbombers, ROT0, "Taito Corporation", "Chase Bombers", GAME_IMPERFECT_GRAPHICS, layout_cbombers )

@@ -310,6 +310,7 @@ static INPUT_PORTS_START( cobra )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( rblaster )
 	PORT_START("IN0")
 	PORT_DIPNAME( 0x01, 0x00, "SYSA" )
@@ -387,6 +388,7 @@ static INPUT_PORTS_START( rblaster )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -456,7 +458,7 @@ MACHINE_DRIVER_END
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( rblaster )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "01.bin",   0xc000, 0x2000, CRC(e4733c49) SHA1(357f46a80273f8a365d16cddf5e2caaeeacaf4ad) )
@@ -476,6 +478,7 @@ ROM_START( rblaster )
 	DISK_REGION( "laserdisc" )
 	DISK_IMAGE_READONLY( "rblaster", 0, NO_DUMP )
 ROM_END
+#endif
 
 ROM_START( cobra )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -501,4 +504,4 @@ ROM_END
 // Bega's Battle
 GAME( 1984, cobra,  0,       cobra,  cobra,  0, ROT0, "Data East", "Cobra Command (Data East LD)", GAME_NOT_WORKING )
 // Thunder Storm (Cobra Command Japanese version)
-GAME( 1985, rblaster,  0,    rblaster,  rblaster,  0, ROT0, "Data East", "Road Blaster (Data East LD)", GAME_NOT_WORKING )
+//GAME( 1985, rblaster,  0,    rblaster,  rblaster,  0, ROT0, "Data East", "Road Blaster (Data East LD)", GAME_NOT_WORKING )

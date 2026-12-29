@@ -477,6 +477,7 @@ static ADDRESS_MAP_START( sound_portmap_2151, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x40, 0x40) AM_MIRROR(0x3f) AM_READ(sound_data_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( sound_portmap_2203x2, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_UNMAP_HIGH
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -484,8 +485,7 @@ static ADDRESS_MAP_START( sound_portmap_2203x2, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x40, 0x40) AM_MIRROR(0x3f) AM_READ(sound_data_r)
 	AM_RANGE(0xc0, 0xc1) AM_MIRROR(0x3e) AM_DEVREADWRITE("ym2", ym2203_r, ym2203_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
@@ -698,7 +698,7 @@ static INPUT_PORTS_START( hangon )
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(100) PORT_KEYDELTA(40)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( shangupb )
 	PORT_INCLUDE( hangon_generic )
 
@@ -729,7 +729,8 @@ static INPUT_PORTS_START( shangupb )
 	PORT_START("ADC2")	/* brake */
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(100) PORT_KEYDELTA(40)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( shangonro )
 	PORT_INCLUDE( shangupb )
 
@@ -738,7 +739,7 @@ static INPUT_PORTS_START( shangonro )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_NAME("Foot Sw. Right") PORT_CODE(KEYCODE_SPACE) // no effect?
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_NAME("Foot Sw. Left") PORT_CODE(KEYCODE_LSHIFT) // no effect?
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( sharrier )
 	PORT_INCLUDE( sharrier_generic )
@@ -755,7 +756,7 @@ static INPUT_PORTS_START( sharrier )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SW2:2")
 	PORT_DIPSETTING(    0x02, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -956,7 +957,7 @@ static MACHINE_DRIVER_START( sound_board_2203 )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( sound_board_2203x2 )
 
 	/* basic machine hardware */
@@ -993,7 +994,7 @@ static MACHINE_DRIVER_START( sound_board_2203x2 )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( sound_board_2151 )
 
@@ -1029,7 +1030,7 @@ static MACHINE_DRIVER_START( hangon )
 	MDRV_IMPORT_FROM(sound_board_2203)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( shangupb )
 	MDRV_IMPORT_FROM(hangon_base)
 	MDRV_IMPORT_FROM(sound_board_2151)
@@ -1038,7 +1039,7 @@ static MACHINE_DRIVER_START( shangupb )
 	MDRV_CPU_REPLACE("maincpu", M68000, 10000000)
 	MDRV_CPU_REPLACE("sub", M68000, 10000000)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( sharrier )
 	MDRV_IMPORT_FROM(sharrier_base)
@@ -1055,19 +1056,18 @@ static MACHINE_DRIVER_START( enduror )
 	MDRV_IMPORT_FROM(sound_board_2151)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( enduror1 )
 	MDRV_IMPORT_FROM(sharrier_base)
 	MDRV_IMPORT_FROM(sound_board_2203)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( endurob2 )
 	MDRV_IMPORT_FROM(sharrier_base)
 	MDRV_IMPORT_FROM(sound_board_2203x2)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -1146,6 +1146,7 @@ ROM_END
      ASSY SOUND BD 834-5670
 
 */
+#if 0
 ROM_START( hangon1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-6918.ic22", 0x000000, 0x8000, CRC(0bf4f2ac) SHA1(26c5bb6fe805644a8d427ad77814f4b0b1128b1a) )
@@ -1191,7 +1192,7 @@ ROM_START( hangon1 )
 	ROM_REGION( 0x2000, "proms", 0 ) /* zoom table */
 	ROM_LOAD( "epr-6844.ic123", 0x0000, 0x2000, CRC(e3ec7bd6) SHA1(feec0fe664e16fac0fde61cf64b401b9b0575323) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -1207,7 +1208,7 @@ Middle: 834-5704 (Label 837-6340)
 Bottom: 834-5668 (Label 837-6341)
 
 */
-
+#if 0
 ROM_START( shangonro )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10842.22", 0x00000, 0x08000, CRC(24289138) SHA1(700419bb8e4f97e128d85d0077e4aa39a1d2f167) )
@@ -1260,12 +1261,12 @@ ROM_START( shangonro )
 	ROM_REGION( 0x2000, "proms", 0 ) /* zoom table */
 	ROM_LOAD( "epr-6844.119", 0x0000, 0x2000, CRC(e3ec7bd6) SHA1(feec0fe664e16fac0fde61cf64b401b9b0575323) )
 ROM_END
-
+#endif
 /*
     Super Hang On bootleg (of the above?)
     CPU: 68000 (317-????)
 */
-
+#if 0
 ROM_START( shangonrb )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "s-hangon.30", 0x000000, 0x10000, CRC(d95e82fc) SHA1(bc6cd0b0ac98a9c53f2e22ac086521704ab59e4d) )
@@ -1313,7 +1314,7 @@ ROM_START( shangonrb )
 	ROM_REGION( 0x2000, "proms", 0 ) /* zoom table */
 	ROM_LOAD( "epr-6844.119", 0x0000, 0x2000, CRC(e3ec7bd6) SHA1(feec0fe664e16fac0fde61cf64b401b9b0575323) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -1405,6 +1406,7 @@ ROM_END
      ASSY ROM BD 834-5800
      ASSY SOUND BD 834-5670-01
 */
+#if 0
 ROM_START( sharrier1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7188.ic97",  0x000000, 0x8000, CRC(7c30a036) SHA1(d3902342be714b4e181c87ad2bad7102e3eeec20) )
@@ -1476,7 +1478,7 @@ ROM_START( sharrier1 )
 	ROM_REGION( 0x2000, "proms", 0 ) /* zoom table */
 	ROM_LOAD( "epr-6844.ic123", 0x0000, 0x2000, CRC(e3ec7bd6) SHA1(feec0fe664e16fac0fde61cf64b401b9b0575323) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1569,6 +1571,7 @@ ROM_END
      ASSY ROM BD 837-6004-01
      ASSY SOUND BD 837-6005-01 (renumbered 834-5670)
 */
+#if 0
 ROM_START( enduror1 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-7630.ic97", 0x00000, 0x8000, CRC(a1bdadab) SHA1(f52d747a6947ad2dbc12765133adfb41eb5a5f2f) )
@@ -1638,12 +1641,13 @@ ROM_START( enduror1 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0013a.key", 0x0000, 0x2000, CRC(295e6737) SHA1(2eff36f1f24db1154cf970d4c9fd481ae4f9a57c) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Enduro Racer (bootleg)
     CPU: 68000
     YM2203 sound board
 */
+#if 0
 ROM_START( endurobl )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "7.13j", 0x030000, 0x08000, CRC(f1d6b4b7) SHA1(32bd966191cbb36d1e60ed1a06d4caa023dd6b88) )
@@ -1712,12 +1716,13 @@ ROM_START( endurobl )
 	ROM_REGION( 0x2000, "proms", 0 ) /* zoom table */
 	ROM_LOAD( "epr-6844.ic123", 0x0000, 0x2000, CRC(e3ec7bd6) SHA1(feec0fe664e16fac0fde61cf64b401b9b0575323) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Enduro Racer (bootleg)
     CPU: 68000
     2xYM2203 sound board
 */
+#if 0
 ROM_START( endurob2 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	/* the program roms should be twice the size */
@@ -1786,8 +1791,7 @@ ROM_START( endurob2 )
 	ROM_REGION( 0x2000, "proms", 0 ) /* zoom table */
 	ROM_LOAD( "epr-6844.ic123", 0x0000, 0x2000, CRC(e3ec7bd6) SHA1(feec0fe664e16fac0fde61cf64b401b9b0575323) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -1814,7 +1818,7 @@ static DRIVER_INIT( enduror )
 	fd1089b_decrypt(machine);
 }
 
-
+#if 0
 static DRIVER_INIT( endurobl )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1827,8 +1831,8 @@ static DRIVER_INIT( endurobl )
 	memcpy(decrypt + 0x00000/2, rom + 0x30000/2, 0x10000);
 	memcpy(decrypt + 0x10000/2, rom + 0x10000/2, 0x20000);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( endurob2 )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1841,6 +1845,8 @@ static DRIVER_INIT( endurob2 )
 	memcpy(decrypt, rom, 0x30000);
 	/* missing data ROM */
 }
+#endif
+#if 0
 static DRIVER_INIT( shangonro )
 {
 	hangon_generic_init();
@@ -1848,7 +1854,7 @@ static DRIVER_INIT( shangonro )
 	/* init the FD1094 */
 	fd1094_driver_init(machine, "sub", NULL);
 }
-
+#endif
 
 /*************************************
  *
@@ -1857,12 +1863,12 @@ static DRIVER_INIT( shangonro )
  *************************************/
 
 GAME( 1985, hangon,    0,        hangon,   hangon,   hangon,   ROT0, "Sega",    "Hang-On (Rev A)", 0 )
-GAME( 1985, hangon1,   hangon,   hangon,   hangon,   hangon,   ROT0, "Sega",    "Hang-On", 0 )
-GAME( 1992, shangonro, shangon,  shangupb, shangonro,shangonro,ROT0, "Sega",    "Super Hang-On (Japan, FD1094 317-0038)", 0 )
-GAME( 1992, shangonrb, shangon,  shangupb, shangupb, hangon,   ROT0, "bootleg", "Super Hang-On (bootleg)", 0 )
+//GAME( 1985, hangon1,   hangon,   hangon,   hangon,   hangon,   ROT0, "Sega",    "Hang-On", 0 )
+//GAME( 1992, shangonro, shangon,  shangupb, shangonro,shangonro,ROT0, "Sega",    "Super Hang-On (Japan, FD1094 317-0038)", 0 )
+//GAME( 1992, shangonrb, shangon,  shangupb, shangupb, hangon,   ROT0, "bootleg", "Super Hang-On (bootleg)", 0 )
 GAME( 1985, sharrier,  0,        sharrier, sharrier, sharrier, ROT0, "Sega",    "Space Harrier (Rev A, 8751 315-5163A)", 0 )
-GAME( 1985, sharrier1, sharrier, sharrier, sharrier, sharrier, ROT0, "Sega",    "Space Harrier (8751 315-5163)", 0 )
+//GAME( 1985, sharrier1, sharrier, sharrier, sharrier, sharrier, ROT0, "Sega",    "Space Harrier (8751 315-5163)", 0 )
 GAME( 1986, enduror,   0,        enduror,  enduror,  enduror,  ROT0, "Sega",    "Enduro Racer (YM2151, FD1089B 317-0013A)", 0 )
-GAME( 1986, enduror1,  enduror,  enduror1, enduror,  enduror,  ROT0, "Sega",    "Enduro Racer (YM2203, FD1089B 317-0013A)", 0 )
-GAME( 1986, endurobl,  enduror,  enduror1, enduror,  endurobl, ROT0, "bootleg", "Enduro Racer (bootleg set 1)", 0 )
-GAME( 1986, endurob2,  enduror,  endurob2, enduror,  endurob2, ROT0, "bootleg", "Enduro Racer (bootleg set 2)", GAME_NOT_WORKING )
+//GAME( 1986, enduror1,  enduror,  enduror1, enduror,  enduror,  ROT0, "Sega",    "Enduro Racer (YM2203, FD1089B 317-0013A)", 0 )
+//GAME( 1986, endurobl,  enduror,  enduror1, enduror,  endurobl, ROT0, "bootleg", "Enduro Racer (bootleg set 1)", 0 )
+//GAME( 1986, endurob2,  enduror,  endurob2, enduror,  endurob2, ROT0, "bootleg", "Enduro Racer (bootleg set 2)", GAME_NOT_WORKING )

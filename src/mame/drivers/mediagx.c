@@ -62,6 +62,7 @@
     74F244 (x2, SOIC20)
     ST ULN2064B (DIP16)
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -1241,5 +1242,7 @@ ROM_START( a51site4 )
 ROM_END
 
 /*****************************************************************************/
+#endif
 
-GAME( 1998, a51site4, 0,	mediagx, mediagx, a51site4,	ROT0,   "Atari Games",  "Area 51: Site 4", GAME_NOT_WORKING )
+
+//GAME( 1998, a51site4, 0,	mediagx, mediagx, a51site4,	ROT0,   "Atari Games",  "Area 51: Site 4", GAME_NOT_WORKING )

@@ -324,6 +324,7 @@ static READ16_HANDLER( control_4_r )
 		 + ((( ~(1 << input_port_read(space->machine, "IN5"))  )    ) & 0x0f00);
 }
 
+#if 0
 static READ16_HANDLER( jongbou_inputs_r )
 {
 	UINT8 inp1 = input_port_read(space->machine, "IN3");
@@ -332,6 +333,7 @@ static READ16_HANDLER( jongbou_inputs_r )
 	inp2 = ((inp2 & 0x01) << 3) + ((inp2 & 0x02) << 1) + ((inp2 & 0x04) >> 1) + ((inp2 & 0x08) >> 3);
 	return input_port_read(space->machine, "IN0") | inp1 | inp2 << 4;
 }
+#endif
 
 /******************************************************************************/
 
@@ -828,10 +830,12 @@ static ADDRESS_MAP_START( sstingry_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc106, 0xc10e) AM_WRITENOP // soundboard I/O's, ignored
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( jongbou_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x83ff) AM_RAM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( alpha68k_I_s_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x9fff) AM_ROM
@@ -865,6 +869,7 @@ static ADDRESS_MAP_START( kyros_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x90, 0x91) AM_DEVWRITE("ym3", ym2203_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( jongbou_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_DEVWRITE("ay", ay8910_address_w)
@@ -872,6 +877,7 @@ static ADDRESS_MAP_START( jongbou_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x02, 0x02) AM_WRITE(soundlatch_clear_w)
 	AM_RANGE(0x06, 0x06) AM_WRITENOP
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( tnextspc_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -973,7 +979,7 @@ static INPUT_PORTS_START( sstingry )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( On ) )
 	ALPHA68K_COINAGE_BITS_1TO3
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -1007,7 +1013,7 @@ static INPUT_PORTS_START( kyros )
 	PORT_DIPSETTING(    0x04, "A 1C/6C B 6C/1C" )
 	PORT_DIPSETTING(    0x08, "A 2C/3C B 7C/1C" )
 	PORT_DIPSETTING(    0x00, "A 3C/2C B 8C/1C" )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -1022,6 +1028,7 @@ static INPUT_PORTS_START( kyros )
 	ALPHA68K_MCU
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( jongbou )
 	PORT_START("IN0")
 	PORT_BIT( 0x0fff, IP_ACTIVE_HIGH, IPT_UNKNOWN )
@@ -1031,7 +1038,7 @@ static INPUT_PORTS_START( jongbou )
 	PORT_BIT( 0x8000, IP_ACTIVE_HIGH, IPT_BUTTON1 ) PORT_PLAYER(2)
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Coinage ) )
@@ -1063,6 +1070,7 @@ static INPUT_PORTS_START( jongbou )
 	PORT_START("IN4")
 	PORT_BIT( 0x0f, 0, IPT_DIAL ) PORT_MINMAX(0, 15) PORT_SENSITIVITY(50) PORT_KEYDELTA(20) PORT_PLAYER(2)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( paddlema )
 	PORT_START("IN0")	// (bottom players)
@@ -1166,7 +1174,7 @@ static INPUT_PORTS_START( timesold )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Demo_Sounds ) )	PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(    0x08, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -1181,6 +1189,7 @@ static INPUT_PORTS_START( timesold )
 INPUT_PORTS_END
 
 /* Same as 'timesold' but different default settings for the "Language" Dip Switch */
+#if 0
 static INPUT_PORTS_START( btlfield )
 	PORT_START("IN0")
 	ALPHA68K_PLAYER_INPUT_LSB( 1, IPT_UNKNOWN, IPT_START1, IP_ACTIVE_LOW )
@@ -1216,7 +1225,7 @@ static INPUT_PORTS_START( btlfield )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Demo_Sounds ) )		PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(    0x08, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:2,1")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:2,1")
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -1229,7 +1238,8 @@ static INPUT_PORTS_START( btlfield )
 	PORT_START("IN6")  /* player 2 12-way rotary control - converted in controls_r() */
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(25) PORT_KEYDELTA(8) PORT_CODE_DEC(KEYCODE_N) PORT_CODE_INC(KEYCODE_M) PORT_REVERSE PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( btlfildb )
 	PORT_INCLUDE( btlfield )
 
@@ -1255,6 +1265,7 @@ static INPUT_PORTS_START( btlfildb )
 	PORT_MODIFY("IN6")  /* player 2 12-way rotary control - converted in controls_r() */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( skysoldr )
 	PORT_START("IN0")
@@ -1293,7 +1304,7 @@ static INPUT_PORTS_START( skysoldr )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Demo_Sounds ) )	PORT_DIPLOCATION("SW2:3")
 	PORT_DIPSETTING(    0x08, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2,1")
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -1384,7 +1395,7 @@ static INPUT_PORTS_START( skyadvnt )
 	PORT_SERVICE_NO_TOGGLE(0x02, IP_ACTIVE_LOW)
 
 	/* 2 physical sets of _6_ dip switches */
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -1412,6 +1423,7 @@ static INPUT_PORTS_START( skyadvnt )
 INPUT_PORTS_END
 
 /* Same as 'skyadvnt' but bits 0-3 of 2nd set of Dip Switches are different */
+#if 0
 static INPUT_PORTS_START( skyadvnu )
 	PORT_INCLUDE( skyadvnt )
 
@@ -1428,6 +1440,7 @@ static INPUT_PORTS_START( skyadvnu )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( gangwars )
 	PORT_START("IN0")
@@ -1443,7 +1456,7 @@ static INPUT_PORTS_START( gangwars )
 	PORT_SERVICE_NO_TOGGLE(0x02, IP_ACTIVE_LOW)
 
 	/* 2 physical sets of _6_ dip switches */
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x08, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -1482,12 +1495,13 @@ static INPUT_PORTS_START( gangwars )
 INPUT_PORTS_END
 
 /* Same as 'gangwars' but bits 0-3 of 2nd set of Dip Switches are different */
+#if 0
 static INPUT_PORTS_START( gangwarb )
 	PORT_INCLUDE( gangwars )	/* See notes about "IN2" (microcontroller) */
 
 	PORT_MODIFY("IN3")
 	PORT_DIPUNUSED_DIPLOC( 0x04, 0x04, "SW2:1" )		/* Listed as "Unused" */
-	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2")
+	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:2")
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
 
@@ -1505,6 +1519,7 @@ static INPUT_PORTS_START( gangwarb )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(    0x06, DEF_STR( 1C_5C ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( sbasebal )
 	PORT_START("IN0")
@@ -1606,7 +1621,7 @@ static INPUT_PORTS_START( tnextspc )
 	PORT_DIPSETTING(    0x20, "A 2C/1C B 1C/3C" )
 	PORT_DIPSETTING(    0x10, "A 3C/1C B 1C/5C" )
 	PORT_DIPSETTING(    0x00, "A 4C/1C B 1C/6C" )
-	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:7,8")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:7,8")
 	PORT_DIPSETTING(    0xc0, "2" )
 	PORT_DIPSETTING(    0x80, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -1766,6 +1781,7 @@ static const gfx_layout kyros_char_layout2 =
 	16*8    /* every char takes 16 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout jongbou_layout1 =
 {
 	8,8,    /* 8*8 chars */
@@ -1776,7 +1792,8 @@ static const gfx_layout jongbou_layout1 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8    /* every char takes 16 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout jongbou_layout2 =
 {
 	8,8,    /* 8*8 chars */
@@ -1787,7 +1804,8 @@ static const gfx_layout jongbou_layout2 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8    /* every char takes 16 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout jongbou_layout3 =
 {
 	8,8,    /* 8*8 chars */
@@ -1798,7 +1816,8 @@ static const gfx_layout jongbou_layout3 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8    /* every char takes 16 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout jongbou_layout4 =
 {
 	8,8,    /* 8*8 chars */
@@ -1809,7 +1828,8 @@ static const gfx_layout jongbou_layout4 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8    /* every char takes 16 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout jongbou_layout5 =
 {
 	8,8,    /* 8*8 chars */
@@ -1820,7 +1840,7 @@ static const gfx_layout jongbou_layout5 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8    /* every char takes 16 consecutive bytes */
 };
-
+#endif
 /******************************************************************************/
 
 static GFXDECODE_START( alpha68k_II )
@@ -1859,6 +1879,7 @@ static GFXDECODE_START( kyros )
 	GFXDECODE_ENTRY( "gfx1", 0x48000, kyros_char_layout2,  0, 32 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( jongbou )
 	GFXDECODE_ENTRY( "gfx1", 0, jongbou_layout1,  0, 32 )
 	GFXDECODE_ENTRY( "gfx1", 0, jongbou_layout2,  0, 32 )
@@ -1866,15 +1887,16 @@ static GFXDECODE_START( jongbou )
 	GFXDECODE_ENTRY( "gfx1", 0, jongbou_layout4,  0, 32 )
 	GFXDECODE_ENTRY( "gfx1", 0, jongbou_layout5,  0, 32 )
 GFXDECODE_END
-
+#endif
 /******************************************************************************/
-
+#if 0
 static const ay8910_interface ay8910_config =
 {
 	AY8910_LEGACY_OUTPUT,
 	AY8910_DEFAULT_LOADS,
 	DEVCB_MEMORY_HANDLER("audiocpu", PROGRAM, soundlatch_r)
 };
+#endif
 
 static const ym2203_interface ym2203_config =
 {
@@ -2008,6 +2030,7 @@ static MACHINE_DRIVER_START( kyros )
 //ZT
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( jongbou )
 
 	/* basic machine hardware */
@@ -2044,6 +2067,7 @@ static MACHINE_DRIVER_START( jongbou )
 	MDRV_SOUND_CONFIG(ay8910_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.65)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( alpha68k_I )
 
@@ -2119,12 +2143,13 @@ static MACHINE_DRIVER_START( alpha68k_II )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.75)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( btlfildb )
 	MDRV_IMPORT_FROM(alpha68k_II)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_VBLANK_INT_HACK(alpha68k_interrupt,2)
 MACHINE_DRIVER_END
-
+#endif
 //AT
 static MACHINE_DRIVER_START( alpha68k_II_gm )
 
@@ -2413,7 +2438,7 @@ Notes:
      YM2203 clock: 2.000MHz
 Unknown MCU clock: 3.000MHz (measured on pin 5)
 */
-
+#if 0
 ROM_START( kyrosj )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "2j.10c",0x00000,  0x4000, CRC(b324c11b) SHA1(9330ee0db8555a3623118c7bc5363b4f6fa87dbc) )
@@ -2453,7 +2478,8 @@ ROM_START( kyrosj )
 	ROM_REGION( 0x2000, "user1", 0 )
 	ROM_LOAD( "0j.1t",      0x0000,0x2000, CRC(a34ecb29) SHA1(60a0b0cfcd2d9830bc112774bac700ded40d4afb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( jongbou )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "p2.a13", 0x00000, 0x10000, CRC(ee59e67a) SHA1(d73f15994879c645a8021dcd4f53948bcbd0748e) )
@@ -2477,6 +2503,7 @@ ROM_START( jongbou )
 	ROM_LOAD( "h.l9",  0x0300, 0x0100, CRC(e6e93b0b) SHA1(f64ff63699451910982a1a44c94ccd2c18fd389e) )
 	ROM_LOAD( "l.l10", 0x0400, 0x0100, CRC(51676dac) SHA1(685d14f448501a63cc9fa063f65842caddad8f39) )
 ROM_END
+#endif
 
 ROM_START( paddlema )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -2541,6 +2568,7 @@ ROM_START( timesold )
 	ROM_LOAD( "bf.21",           0x1c0000, 0x20000, CRC(bc3b3944) SHA1(6c99d2b093e5cb04dc3422c2f0f81a20f5a504b5) )
 ROM_END
 
+#if 0
 ROM_START( timesold1 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "3",          0x00000,  0x10000, CRC(bc069a29) SHA1(891a6809931871a1da0a5a4d313623a8b92326e3) )
@@ -2572,7 +2600,8 @@ ROM_START( timesold1 )
 	ROM_LOAD( "bf.17",           0x1a0000, 0x20000, CRC(6b37d048) SHA1(bc7b7abd971313e50ac5f69d7dbec9de8a354537) )
 	ROM_LOAD( "bf.21",           0x1c0000, 0x20000, CRC(bc3b3944) SHA1(6c99d2b093e5cb04dc3422c2f0f81a20f5a504b5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( btlfield )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bfv1_03.bin", 0x00000, 0x10000, CRC(8720af0d) SHA1(3a26dc06d98c16600b9fa0b1a12f703feac48c9d) )
@@ -2604,7 +2633,8 @@ ROM_START( btlfield )
 	ROM_LOAD( "bf.17",           0x1a0000, 0x20000, CRC(6b37d048) SHA1(bc7b7abd971313e50ac5f69d7dbec9de8a354537) )
 	ROM_LOAD( "bf.21",           0x1c0000, 0x20000, CRC(bc3b3944) SHA1(6c99d2b093e5cb04dc3422c2f0f81a20f5a504b5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( btlfieldb )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "3.bin",      0x00000, 0x10000, CRC(141f10ca) SHA1(4f6a59975964c92693476576533aba80c089b5ef) )
@@ -2648,6 +2678,7 @@ ROM_START( btlfieldb )
 	ROM_LOAD( "24.bin",          0x1c0000, 0x10000, CRC(2e78684a) SHA1(b4a64fef05c11f06640b461b264ec11a86f4119d) )
 	ROM_LOAD( "23.bin",          0x1d0000, 0x10000, CRC(500e0dbc) SHA1(88caea968340b3932469f8149bc7a08a7ca7d285) )
 ROM_END
+#endif
 
 ROM_START( skysoldr )
 	ROM_REGION( 0x80000, "maincpu", 0 )
@@ -2731,6 +2762,7 @@ ROM_START( goldmedl )
 ROM_END
 
 // it runs in an Alpha-68K96III system board
+#if 0
 ROM_START( goldmedla )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "gm3-7.bin", 0x00000, 0x10000, CRC(11a63f4c) SHA1(840a8f1f6d80d0395c65f8ad30cc6bfe5a9693f4) )
@@ -2758,8 +2790,9 @@ ROM_START( goldmedla )
 	ROM_REGION( 0x10000, "user1", 0 ) // unknown
 	ROM_LOAD( "gm5-1.bin", 0x000000, 0x10000, CRC(77c601a3) SHA1(5db88b0000fa5e460aa431ca7b75e8fcf629e31e) )
 ROM_END
-
+#endif
 //AT: the bootleg set has strong resemblance of "goldmed7" on an Alpha-68K96III system board
+#if 0
 ROM_START( goldmedlb )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "l_3.bin",   0x00000,  0x10000, CRC(5e106bcf) SHA1(421ddfdd5ef1e9b5b7c45617fd690df982d63c4b) )
@@ -2790,6 +2823,7 @@ ROM_START( goldmedlb )
 	ROM_REGION( 0x10000, "user1", 0 ) //AT: banked data for the main 68k code?
 	ROM_LOAD( "l_5.bin",   0x00000,  0x10000, CRC(77c601a3) SHA1(5db88b0000fa5e460aa431ca7b75e8fcf629e31e) ) // identical to gm5-1.bin in "goldmed7"
 ROM_END
+#endif
 
 ROM_START( skyadvnt )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -2813,6 +2847,7 @@ ROM_START( skyadvnt )
 	ROM_LOAD( "sachr0",         0x1e0000, 0x80000, CRC(e281b204) SHA1(50a041c701970013b84826d67c8002ccd291bfdd) )
 ROM_END
 
+#if 0
 ROM_START( skyadvntu )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "sa_v3.1",   0x00000,  0x20000, CRC(862393b5) SHA1(6c9176a6ae286854f2fa7512c293984a3b952f10) )
@@ -2834,7 +2869,8 @@ ROM_START( skyadvntu )
 	ROM_LOAD( "sachr1",         0x140000, 0x80000, CRC(e734dccd) SHA1(24258dd5994f1b14600fc354b0ab36f870967afc) )
 	ROM_LOAD( "sachr0",         0x1e0000, 0x80000, CRC(e281b204) SHA1(50a041c701970013b84826d67c8002ccd291bfdd) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( skyadvntj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "saj1.c19",  0x00000,  0x20000, CRC(662cb4b8) SHA1(853ad557ee7942cef542253f0e643955e27f0ed2) )
@@ -2856,6 +2892,7 @@ ROM_START( skyadvntj )
 	ROM_LOAD( "sachr1",         0x140000, 0x80000, CRC(e734dccd) SHA1(24258dd5994f1b14600fc354b0ab36f870967afc) )
 	ROM_LOAD( "sachr0",         0x1e0000, 0x80000, CRC(e281b204) SHA1(50a041c701970013b84826d67c8002ccd291bfdd) )
 ROM_END
+#endif
 
 ROM_START( gangwars )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -2932,6 +2969,7 @@ the 128k ones are and match these ones.
 	ROM_LOAD16_BYTE( "u4",        0x00001,  0x20000, CRC(43f7f5d3) SHA1(13ea03cfae97d0067dcfdc6febb53dbe268a91eb) )
 ROM_END
 
+#if 0
 ROM_START( gangwarsb )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "gwb_ic.m15", 0x00000, 0x20000, CRC(7752478e) SHA1(7266dd0d2c57433191ae4d1d4e17b32c8c3c8c73) )
@@ -2997,6 +3035,7 @@ ROM_START( gangwarsb )
 	ROM_LOAD16_BYTE( "gwb_ic.m17", 0x00000, 0x20000, CRC(2a5fe86e) SHA1(0e668f51430983a17e1965143a0bf3aa4d3156ee) )
 	ROM_LOAD16_BYTE( "gwb_ic.m18", 0x00001, 0x20000, CRC(c8b60c53) SHA1(352c3bcc18cf63bcb757d774c2c2247ce0c4e736) )
 ROM_END
+#endif
 
 ROM_START( sbasebal )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -3042,6 +3081,7 @@ ROM_START( tnextspc )
 	ROM_LOAD( "4.p4",        0x0700,  0x0400,  CRC(cc9ff769) SHA1(e9de0371fd8bae7f08924891d78799ace97902b1) ) /* Clut low nibble */
 ROM_END
 
+#if 0
 ROM_START( tnextspcj )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ns_ver1_j4.bin", 0x00000, 0x20000, CRC(5cdf710d) SHA1(c744e532f2f5a248d7b50a2e62cc77a0888d8dff) )
@@ -3063,6 +3103,7 @@ ROM_START( tnextspcj )
 	ROM_LOAD( "5.p5",        0x0300,  0x0400,  CRC(9c8527bf) SHA1(6b52ab37ea6c07a4814ed33deadd59d137b5fd4d) ) /* Clut high nibble */
 	ROM_LOAD( "4.p4",        0x0700,  0x0400,  CRC(cc9ff769) SHA1(e9de0371fd8bae7f08924891d78799ace97902b1) ) /* Clut low nibble */
 ROM_END
+#endif
 
 /******************************************************************************/
 
@@ -3078,6 +3119,7 @@ static READ16_HANDLER( timesold_cycle_r )
 	return ret;
 }
 
+#if 0
 static READ16_HANDLER( timesol1_cycle_r )
 {
 	int ret=shared_ram[0x4];
@@ -3089,7 +3131,8 @@ static READ16_HANDLER( timesol1_cycle_r )
 
 	return ret;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( btlfield_cycle_r )
 {
 	int ret=shared_ram[0x4];
@@ -3101,6 +3144,7 @@ static READ16_HANDLER( btlfield_cycle_r )
 
 	return ret;
 }
+#endif
 
 static READ16_HANDLER( skysoldr_cycle_r )
 {
@@ -3138,6 +3182,7 @@ static READ16_HANDLER( gangwars_cycle_r )
 	return ret;
 }
 
+#if 0
 static READ16_HANDLER( gangwarb_cycle_r )
 {
 	int ret=shared_ram[0x103];
@@ -3149,7 +3194,7 @@ static READ16_HANDLER( gangwarb_cycle_r )
 
 	return ret;
 }
-
+#endif
 /******************************************************************************/
 
 static DRIVER_INIT( sstingry )
@@ -3168,6 +3213,7 @@ static DRIVER_INIT( kyros )
 	alpha68k_video_banking = kyros_video_banking;
 }
 
+#if 0
 static DRIVER_INIT( jongbou )
 {
 	invert_controls = 0;
@@ -3178,6 +3224,7 @@ static DRIVER_INIT( jongbou )
 
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0c0000, 0x0c0001, 0, 0, jongbou_inputs_r);
 }
+#endif
 
 static DRIVER_INIT( paddlema )
 {
@@ -3193,6 +3240,7 @@ static DRIVER_INIT( timesold )
 	coin_id = 0x22 | (0x22 << 8);
 }
 
+#if 0
 static DRIVER_INIT( timesol1 )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x40008, 0x40009, 0, 0, timesol1_cycle_r);
@@ -3200,7 +3248,8 @@ static DRIVER_INIT( timesol1 )
 	microcontroller_id = 0;
 	coin_id = 0x22 | (0x22 << 8);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( btlfield )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x40008, 0x40009, 0, 0, btlfield_cycle_r);
@@ -3208,13 +3257,15 @@ static DRIVER_INIT( btlfield )
 	microcontroller_id = 0;
 	coin_id = 0x22 | (0x22 << 8);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( btlfildb )
 {
 	invert_controls = 1;
 	microcontroller_id = 0;
 	coin_id = 0x22 | (0x22 << 8); //not checked
 }
+#endif
 
 static DRIVER_INIT( skysoldr )
 {
@@ -3232,6 +3283,7 @@ static DRIVER_INIT( goldmedl )
 	coin_id = 0x23 | (0x24 << 8);
 }
 
+#if 0
 static DRIVER_INIT( goldmeda )
 {
 	memory_set_bankptr(machine, 8, memory_region(machine, "maincpu") + 0x20000);
@@ -3239,6 +3291,7 @@ static DRIVER_INIT( goldmeda )
 	microcontroller_id = 0x8803; //Guess - routine to handle coinage is the same as in 'goldmedl'
 	coin_id = 0x23 | (0x24 << 8);
 }
+#endif
 
 static DRIVER_INIT( skyadvnt )
 {
@@ -3248,6 +3301,7 @@ static DRIVER_INIT( skyadvnt )
 	coin_id = 0x22 | (0x22 << 8);
 }
 
+#if 0
 static DRIVER_INIT( skyadvnu )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x40008, 0x40009, 0, 0, skyadvnt_cycle_r);
@@ -3255,6 +3309,7 @@ static DRIVER_INIT( skyadvnu )
 	microcontroller_id = 0x8814;
 	coin_id = 0x23 | (0x24 << 8);
 }
+#endif
 
 static DRIVER_INIT( gangwars )
 {
@@ -3265,6 +3320,7 @@ static DRIVER_INIT( gangwars )
 	coin_id = 0x23 | (0x24 << 8);
 }
 
+#if 0
 static DRIVER_INIT( gangwarb )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x40206, 0x40207, 0, 0, gangwarb_cycle_r);
@@ -3273,6 +3329,7 @@ static DRIVER_INIT( gangwarb )
 	microcontroller_id = 0x8512;
 	coin_id = 0x23 | (0x24 << 8);
 }
+#endif
 
 static DRIVER_INIT( sbasebal )
 {
@@ -3308,26 +3365,26 @@ static DRIVER_INIT( tnextspc )
 
 GAME( 1986, sstingry, 0,        sstingry,      sstingry, sstingry, ROT90, "Alpha Denshi Co.",   "Super Stingray", GAME_SUPPORTS_SAVE )
 GAME( 1987, kyros,    0,        kyros,         kyros,    kyros,    ROT90, "World Games Inc",    "Kyros", GAME_SUPPORTS_SAVE )
-GAME( 1986, kyrosj,   kyros,    kyros,         kyros,    kyros,    ROT90, "Alpha Denshi Co.",   "Kyros No Yakata (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1987, jongbou,  0,        jongbou,       jongbou,  jongbou,  ROT90, "SNK",                "Mahjong Block Jongbou (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, kyrosj,   kyros,    kyros,         kyros,    kyros,    ROT90, "Alpha Denshi Co.",   "Kyros No Yakata (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, jongbou,  0,        jongbou,       jongbou,  jongbou,  ROT90, "SNK",                "Mahjong Block Jongbou (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1988, paddlema, 0,        alpha68k_I,    paddlema, paddlema, ROT90, "SNK",                "Paddle Mania", GAME_SUPPORTS_SAVE )
 GAME( 1987, timesold, 0,        alpha68k_II,   timesold, timesold, ROT90, "[Alpha Denshi Co.] (SNK/Romstar license)", "Time Soldiers (US Rev 3)", GAME_SUPPORTS_SAVE )
-GAME( 1987, timesold1,timesold, alpha68k_II,   timesold, timesol1, ROT90, "[Alpha Denshi Co.] (SNK/Romstar license)", "Time Soldiers (US Rev 1)", GAME_SUPPORTS_SAVE )
-GAME( 1987, btlfield, timesold, alpha68k_II,   btlfield, btlfield, ROT90, "[Alpha Denshi Co.] (SNK license)", "Battle Field (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1987, btlfieldb,timesold, btlfildb,      btlfildb, btlfildb, ROT90, "bootleg",            "Battle Field (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, timesold1,timesold, alpha68k_II,   timesold, timesol1, ROT90, "[Alpha Denshi Co.] (SNK/Romstar license)", "Time Soldiers (US Rev 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, btlfield, timesold, alpha68k_II,   btlfield, btlfield, ROT90, "[Alpha Denshi Co.] (SNK license)", "Battle Field (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, btlfieldb,timesold, btlfildb,      btlfildb, btlfildb, ROT90, "bootleg",            "Battle Field (bootleg)", GAME_SUPPORTS_SAVE )
 GAME( 1988, skysoldr, 0,        alpha68k_II,   skysoldr, skysoldr, ROT90, "[Alpha Denshi Co.] (SNK of America/Romstar license)", "Sky Soldiers (US)", GAME_SUPPORTS_SAVE )
 GAME( 1988, goldmedl, 0,        alpha68k_II_gm,goldmedl, goldmedl, ROT0,  "SNK",                "Gold Medalist", GAME_SUPPORTS_SAVE )
-GAME( 1988, goldmedla,goldmedl, alpha68k_II_gm,goldmedl, goldmeda, ROT0,  "SNK",                "Gold Medalist (alt)", GAME_SUPPORTS_SAVE )
-GAME( 1988, goldmedlb,goldmedl, alpha68k_II_gm,goldmedl, goldmeda, ROT0,  "bootleg",            "Gold Medalist (bootleg)", GAME_NOT_WORKING )
+//GAME( 1988, goldmedla,goldmedl, alpha68k_II_gm,goldmedl, goldmeda, ROT0,  "SNK",                "Gold Medalist (alt)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, goldmedlb,goldmedl, alpha68k_II_gm,goldmedl, goldmeda, ROT0,  "bootleg",            "Gold Medalist (bootleg)", GAME_NOT_WORKING )
 GAME( 1989, skyadvnt, 0,        alpha68k_V,    skyadvnt, skyadvnt, ROT90, "Alpha Denshi Co.",   "Sky Adventure (World)", GAME_SUPPORTS_SAVE )
-GAME( 1989, skyadvntu,skyadvnt, alpha68k_V,    skyadvnu, skyadvnu, ROT90, "Alpha Denshi Co. (SNK of America license)", "Sky Adventure (US)", GAME_SUPPORTS_SAVE )
-GAME( 1989, skyadvntj,skyadvnt, alpha68k_V,    skyadvnt, skyadvnt, ROT90, "Alpha Denshi Co.",   "Sky Adventure (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, skyadvntu,skyadvnt, alpha68k_V,    skyadvnu, skyadvnu, ROT90, "Alpha Denshi Co. (SNK of America license)", "Sky Adventure (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, skyadvntj,skyadvnt, alpha68k_V,    skyadvnt, skyadvnt, ROT90, "Alpha Denshi Co.",   "Sky Adventure (Japan)", GAME_SUPPORTS_SAVE )
 GAME( 1989, gangwars, 0,        alpha68k_V,    gangwars, gangwars, ROT0,  "Alpha Denshi Co.",   "Gang Wars (US)", GAME_SUPPORTS_SAVE )
-GAME( 1989, gangwarsb,gangwars, alpha68k_V,    gangwarb, gangwarb, ROT0,  "bootleg",            "Gang Wars (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, gangwarsb,gangwars, alpha68k_V,    gangwarb, gangwarb, ROT0,  "bootleg",            "Gang Wars (bootleg)", GAME_SUPPORTS_SAVE )
 #if SBASEBAL_HACK
 GAME( 1989, sbasebal, 0,        alpha68k_V_sb, sbasebal, sbasebal, ROT0,  "Alpha Denshi Co.",   "Super Champion Baseball (Japan)", GAME_SUPPORTS_SAVE )
 #else
 GAME( 1989, sbasebal, 0,        alpha68k_V_sb, sbasebal, sbasebal, ROT0,  "Alpha Denshi Co. (SNK of America license)", "Super Champion Baseball (US)", GAME_SUPPORTS_SAVE )
 #endif
 GAME( 1989, tnextspc, 0,        tnextspc,      tnextspc, tnextspc, ROT90, "SNK",                "The Next Space", GAME_SUPPORTS_SAVE | GAME_NO_COCKTAIL )
-GAME( 1989, tnextspcj,tnextspc, tnextspc,      tnextspc, tnextspc, ROT90, "SNK (Pasadena International Corp. license)", "The Next Space (Japan)", GAME_SUPPORTS_SAVE | GAME_NO_COCKTAIL )
+//GAME( 1989, tnextspcj,tnextspc, tnextspc,      tnextspc, tnextspc, ROT90, "SNK (Pasadena International Corp. license)", "The Next Space (Japan)", GAME_SUPPORTS_SAVE | GAME_NO_COCKTAIL )

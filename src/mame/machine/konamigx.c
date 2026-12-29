@@ -321,7 +321,7 @@ INLINE void zdrawgfxzoom32GP(
 	int eax, ecx;
 	int src_fx, src_fdx;
 	int shdpen;
-	UINT8  z8, db0, p8, db1;
+	UINT8  z8, p8;
 	UINT8  *ozbuf_ptr;
 	UINT8  *szbuf_ptr;
 	const pen_t *pal_base;
@@ -431,8 +431,9 @@ INLINE void zdrawgfxzoom32GP(
 
 	// adjust insertion points and pre-entry constants
 	eax = (dst_y - dst_miny) * GX_ZBUFW + (dst_x - dst_minx) + dst_w;
-	db0 = z8 = (UINT8)zcode;
-	db1 = p8 = (UINT8)pri;
+	
+	z8 = (UINT8)zcode;
+	p8 = (UINT8)pri;
 	ozbuf_ptr += eax;
 	szbuf_ptr += eax << 1;
 	dst_ptr += dst_y * dst_pitch + dst_x + dst_w;
@@ -1088,7 +1089,10 @@ void konamigx_mixer(running_machine *machine, bitmap_t *bitmap, const rectangle 
 	int shadowon[3], shdpri[3], layerid[6], layerpri[6];
 
 	struct GX_OBJ *objpool, *objptr;
-	int wrapsize, xwraplim, ywraplim, cltc_shdpri, prflp, disp;
+	int wrapsize, xwraplim, ywraplim, cltc_shdpri, disp;
+#if 0
+	int prflp;
+#endif
 	int xa,ya,ox,oy,zw,zh,flipx,flipy,mirrorx,mirrory,zoomx,zoomy,scalex,scaley,nozoom;
 	int screenwidth, flipscreenx, flipscreeny, offx, offy;
 	int nobj, i, j, k, l, temp, temp1, temp2, temp3, temp4, count;
@@ -1144,10 +1148,10 @@ void konamigx_mixer(running_machine *machine, bitmap_t *bitmap, const rectangle 
 		xwraplim  = 1024 - 384;
 		ywraplim  = 1024 - 512;
 	}
-
+#if 0
 	// invert layer priority when this flag is set (not used by any GX game?)
 	prflp = K055555_read_register(K55_CONTROL) & K55_CTL_FLIPPRI;
-
+#endif
 	layerpri[0] = K055555_read_register(K55_PRIINP_0);
 	layerpri[1] = K055555_read_register(K55_PRIINP_3);
 	layerpri[3] = K055555_read_register(K55_PRIINP_7);
@@ -1818,7 +1822,10 @@ WRITE16_HANDLER( K055550_word_w )
 WRITE16_HANDLER( K053990_martchmp_word_w )
 {
 	int src_addr, src_count, src_skip;
-	int dst_addr, dst_count, dst_skip;
+	int dst_addr, dst_skip;
+#if 0
+	int dst_count;
+#endif
 	int mod_addr, mod_count, mod_skip, mod_offs;
 	int mode, i, element_size = 1;
 	UINT16 mod_val, mod_data;
@@ -1839,7 +1846,9 @@ WRITE16_HANDLER( K053990_martchmp_word_w )
 				dst_addr  = prot_data[0x2];
 				dst_addr |= prot_data[0x3]<<16 & 0xff0000;
 				src_count = prot_data[0x8]>>8;
+#if 0
 				dst_count = prot_data[0x9]>>8;
+#endif
 				src_skip  = prot_data[0xa] & 0xff;
 				dst_skip  = prot_data[0xb] & 0xff;
 
@@ -1926,7 +1935,7 @@ static const UINT8 ptable[7][8] =
 	{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x10}
 };
 
-	INT32 data1, data2, i, j, vpos, hpos, voffs, hoffs, vcorr, hcorr, vmask, hmask, magicid;
+	INT32 data1, data2, i, j, vpos, hpos, voffs, hoffs, vcorr, hcorr, vmask, magicid;
 	UINT32 *src, *srcend, *obj, *objend;
 	UINT16 *dst;
 	const UINT8  *zcode, *pcode;
@@ -2013,7 +2022,7 @@ if((data1=obj[0])&0x80000000)\
 		// I can't make out anything meaningful.
 		magicid = srcbase[0x71f0/4];
 
-		hmask = vmask = 0x3ff;
+		vmask = 0x3ff;
 		if (magicid != 0x11010111)
 		{
 			switch (magicid)

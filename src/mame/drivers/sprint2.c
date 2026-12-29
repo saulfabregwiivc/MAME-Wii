@@ -38,10 +38,14 @@ static DRIVER_INIT( sprint1 )
 {
 	game = 1;
 }
+
+#if 0
 static DRIVER_INIT( sprint2 )
 {
 	game = 2;
 }
+#endif
+
 static DRIVER_INIT( dominos )
 {
 	game = 3;
@@ -275,7 +279,7 @@ static ADDRESS_MAP_START( sprint2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
-
+#if 0
 static INPUT_PORTS_START( sprint2 )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x01, 0x00, "Tracks on Demo" )
@@ -346,7 +350,7 @@ static INPUT_PORTS_START( sprint2 )
 	PORT_START("MOTOR2")
 	PORT_ADJUSTER( 40, "Motor 2 RPM" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( sprint1 )
 	PORT_START("DSW")
@@ -583,7 +587,7 @@ ROM_START( sprint1 )
 	ROM_LOAD( "6401-01.e2", 0x0100, 0x0020, CRC(857df8db) SHA1(06313d5bde03220b2bc313d18e50e4bb1d0cfbbb) )	/* address */
 ROM_END
 
-
+#if 0
 ROM_START( sprint2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "6290-01.b1", 0x2000, 0x0800, CRC(41fc985e) SHA1(7178846480cbf8d15955ccd987d0b0e902ab9f90) )
@@ -607,8 +611,8 @@ ROM_START( sprint2 )
 	ROM_LOAD( "6400-01.m2", 0x0000, 0x0100, CRC(b8094b4c) SHA1(82dc6799a19984f3b204ee3aeeb007e55afc8be3) )	/* SYNC */
 	ROM_LOAD( "6401-01.e2", 0x0100, 0x0020, CRC(857df8db) SHA1(06313d5bde03220b2bc313d18e50e4bb1d0cfbbb) )	/* address */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( sprint2a )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "6290-01.b1", 0x2000, 0x0800, CRC(41fc985e) SHA1(7178846480cbf8d15955ccd987d0b0e902ab9f90) )
@@ -632,7 +636,7 @@ ROM_START( sprint2a )
 	ROM_LOAD( "6400-01.m2", 0x0000, 0x0100, CRC(b8094b4c) SHA1(82dc6799a19984f3b204ee3aeeb007e55afc8be3) )	/* SYNC */
 	ROM_LOAD( "6401-01.e2", 0x0100, 0x0020, CRC(857df8db) SHA1(06313d5bde03220b2bc313d18e50e4bb1d0cfbbb) )	/* address */
 ROM_END
-
+#endif
 
 ROM_START( dominos )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -655,6 +659,6 @@ ROM_END
 
 
 GAME( 1978, sprint1,  0,       sprint1, sprint1, sprint1, ROT0, "Atari", "Sprint 1", 0 )
-GAME( 1976, sprint2,  sprint1, sprint2, sprint2, sprint2, ROT0, "Atari", "Sprint 2 (set 1)", 0 )
-GAME( 1976, sprint2a, sprint1, sprint2, sprint2, sprint2, ROT0, "Atari", "Sprint 2 (set 2)", 0 )
+//GAME( 1976, sprint2,  sprint1, sprint2, sprint2, sprint2, ROT0, "Atari", "Sprint 2 (set 1)", 0 )
+//GAME( 1976, sprint2a, sprint1, sprint2, sprint2, sprint2, ROT0, "Atari", "Sprint 2 (set 2)", 0 )
 GAME( 1977, dominos,  0,       dominos, dominos, dominos, ROT0, "Atari", "Dominos", 0 )

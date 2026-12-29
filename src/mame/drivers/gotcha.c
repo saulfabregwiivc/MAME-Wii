@@ -56,6 +56,7 @@ Notes:
                     15 pin connector, 4 for each player plus 3 for ground
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -178,7 +179,7 @@ static INPUT_PORTS_START( gotcha )
 	PORT_DIPNAME( 0x0008, 0x0000, DEF_STR( Demo_Sounds ) )	PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(      0x0008, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0030, 0x0010, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )	PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(      0x0030, "1" )
 	PORT_DIPSETTING(      0x0020, "2" )
 	PORT_DIPSETTING(      0x0010, "3" )
@@ -376,6 +377,8 @@ ROM_START( ppchamp )
 	ROM_REGION( 0x80000, "oki", 0 )
 	ROM_LOAD( "uz11", 0x00000, 0x80000, CRC(3d96274c) SHA1(c7a670af86194c370bf8fb30afbe027ab78a0227) )
 ROM_END
+#endif
 
-GAME( 1997, gotcha,  0,      gotcha, gotcha, 0, ROT0, "Dongsung", "Got-cha Mini Game Festival", 0 )
-GAME( 1997, ppchamp, gotcha, gotcha, gotcha, 0, ROT0, "Dongsung", "Pasha Pasha Champ Mini Game Festival (Korea)", 0 )
+
+//GAME( 1997, gotcha,  0,      gotcha, gotcha, 0, ROT0, "Dongsung", "Got-cha Mini Game Festival", 0 )
+//GAME( 1997, ppchamp, gotcha, gotcha, gotcha, 0, ROT0, "Dongsung", "Pasha Pasha Champ Mini Game Festival (Korea)", 0 )

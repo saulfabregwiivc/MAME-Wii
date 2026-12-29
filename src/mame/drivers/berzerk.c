@@ -893,6 +893,7 @@ ROM_START( berzerk )
 	ROM_LOAD( "2c",           0x0800, 0x0800, CRC(d2b6324e) SHA1(20a6611ad6ec19409ac138bdae7bdfaeab6c47cf) )
 ROM_END
 
+#if 0
 ROM_START( berzerk1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rom0.1c",      0x0000, 0x0800, CRC(5b7eb77d) SHA1(8de488e279036fe40d6fb4c0dde16075309342fd) )
@@ -907,7 +908,7 @@ ROM_START( berzerk1 )
 	ROM_LOAD( "1c",           0x0000, 0x0800, CRC(2cfe825d) SHA1(f12fed8712f20fa8213f606c4049a8144bfea42e) )	/* VSU-1000 board */
 	ROM_LOAD( "2c",           0x0800, 0x0800, CRC(d2b6324e) SHA1(20a6611ad6ec19409ac138bdae7bdfaeab6c47cf) )
 ROM_END
-
+#endif
 
 ROM_START( frenzy )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -933,6 +934,7 @@ ROM_END
    The more common version of Moon War runs on modified Super Cobra (scobra.c) hardware and is often called
    'Moon War 2' because it is the second version, and many of the PCBs are labeled as such
 */
+#if 0
 ROM_START( moonwarp )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1c",         0x0000, 0x1000, NO_DUMP )
@@ -949,8 +951,7 @@ ROM_START( moonwarp )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "prom.6e",        0x0000, 0x0020, CRC(56bffba3) SHA1(c8e24f6361c50bcb4c9d3f39cdaf4172c2a2b318) ) /* address decoder/rom select prom */
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -959,6 +960,6 @@ ROM_END
  *************************************/
 
 GAME( 1980, berzerk,  0,       berzerk, berzerk, 0, ROT0, "Stern", "Berzerk (set 1)", 0 )
-GAME( 1980, berzerk1, berzerk, berzerk, berzerk, 0, ROT0, "Stern", "Berzerk (set 2)", 0 )
+//GAME( 1980, berzerk1, berzerk, berzerk, berzerk, 0, ROT0, "Stern", "Berzerk (set 2)", 0 )
 GAME( 1981, frenzy,   0,       frenzy,  frenzy,  0, ROT0, "Stern", "Frenzy", 0 )
-GAME( 1981, moonwarp, 0,       frenzy,  frenzy,  0, ROT0, "Stern", "Moon War (prototype on Frenzy hardware)", GAME_NOT_WORKING )
+//GAME( 1981, moonwarp, 0,       frenzy,  frenzy,  0, ROT0, "Stern", "Moon War (prototype on Frenzy hardware)", GAME_NOT_WORKING )

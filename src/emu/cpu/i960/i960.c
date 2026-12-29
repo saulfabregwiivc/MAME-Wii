@@ -10,8 +10,6 @@ CPU_DISASSEMBLE( i960  );
 #define logb _logb
 #endif
 
-// newlib 1.17.0 didn't include logb in its math.h header, but the static library still has it???
-extern double logb _PARAMS((double));
 
 // Warning, IP = Instruction Pointer, called PC outside of Intel
 //          PC = Process Control

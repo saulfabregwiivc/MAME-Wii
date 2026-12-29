@@ -617,9 +617,9 @@ void *cheat_get_next_menu_entry(running_machine *machine, void *previous, const 
 		}
 		else
 		{
-			parameter_item *item = NULL, *prev = NULL;
+			parameter_item *item = NULL;
 
-			for (item = cheat->parameter->itemlist; item != NULL; prev = item, item = item->next)
+			for (item = cheat->parameter->itemlist; item != NULL; item = item->next)
 				if (item->value == cheat->parameter->value)
 					break;
 			if (state != NULL)

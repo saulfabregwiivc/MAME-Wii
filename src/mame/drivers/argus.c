@@ -227,6 +227,7 @@ static ADDRESS_MAP_START( valtric_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf800, 0xffff) AM_RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( butasan_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_RAMBANK(1)
@@ -253,6 +254,7 @@ static ADDRESS_MAP_START( butasan_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf000, 0xf67f) AM_RAM AM_BASE(&spriteram) AM_SIZE(&spriteram_size)
 	AM_RANGE(0xf680, 0xffff) AM_RAM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( sound_map_a, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -260,12 +262,13 @@ static ADDRESS_MAP_START( sound_map_a, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xc000) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( sound_map_b, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xc7ff) AM_RAM
 	AM_RANGE(0xe000, 0xe000) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
+#endif
 #if 0
 static ADDRESS_MAP_START( sound_portmap_1, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -336,7 +339,7 @@ static INPUT_PORTS_START( argus )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Demo_Sounds ) )		PORT_DIPLOCATION("SW1:3")
 	PORT_DIPSETTING(    0x20, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -380,7 +383,7 @@ static INPUT_PORTS_START( valtric )
 	PORT_DIPSETTING(    0x04, DEF_STR( Medium_Difficult ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( Difficult ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Very_Difficult ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x80, "4" )
@@ -392,6 +395,7 @@ static INPUT_PORTS_START( valtric )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( butasan )
 	PORT_INCLUDE( valtric )
 
@@ -406,7 +410,7 @@ static INPUT_PORTS_START( butasan )
 	PORT_DIPNAME( 0x02, 0x02, "Invulnerability (Cheat)" )	PORT_DIPLOCATION("SW1:7")
 	PORT_DIPSETTING(    0x02, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:6,5")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:6,5")
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x04, "5" )
@@ -424,7 +428,7 @@ static INPUT_PORTS_START( butasan )
 	PORT_DIPSETTING(    0x01, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
 
@@ -456,6 +460,7 @@ static const gfx_layout tilelayout_256 =
 	128*8
 };
 
+#if 0
 static const gfx_layout tilelayout_512 =
 {
 	16,16,  /* 16x16 characters */
@@ -468,6 +473,7 @@ static const gfx_layout tilelayout_512 =
 		32*8, 36*8, 40*8, 44*8, 48*8, 52*8, 56*8, 60*8 },
 	128*8
 };
+#endif
 
 static const gfx_layout tilelayout_1024 =
 {
@@ -495,6 +501,7 @@ static const gfx_layout tilelayout_2048 =
 	128*8
 };
 
+#if 0
 static const gfx_layout tilelayout_4096 =
 {
 	16,16,  /* 16x16 characters */
@@ -507,6 +514,7 @@ static const gfx_layout tilelayout_4096 =
 		32*8, 36*8, 40*8, 44*8, 48*8, 52*8, 56*8, 60*8 },
 	128*8
 };
+#endif
 
 static GFXDECODE_START( argus )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout_1024, 0*16,   8 )
@@ -521,13 +529,14 @@ static GFXDECODE_START( valtric )
 	GFXDECODE_ENTRY( "gfx3", 0, charlayout,      32*16, 16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( butasan )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout_4096, 0*16,  16 )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout_1024, 16*16, 16 )
 	GFXDECODE_ENTRY( "gfx3", 0, tilelayout_512,  12*16, 16 )
 	GFXDECODE_ENTRY( "gfx4", 0, charlayout,      32*16, 16 )
 GFXDECODE_END
-
+#endif
 
 static MACHINE_DRIVER_START( argus )
 
@@ -632,6 +641,7 @@ static MACHINE_DRIVER_START( valtric )
 	MDRV_SOUND_ROUTE(3, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( butasan )
 
 	/* basic machine hardware */
@@ -676,7 +686,7 @@ static MACHINE_DRIVER_START( butasan )
 	MDRV_SOUND_ROUTE(2, "mono", 0.30)
 	MDRV_SOUND_ROUTE(3, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -742,6 +752,7 @@ ROM_START( valtric )
 	ROM_LOAD( "vt_07.bin",    0x00000, 0x08000, CRC(d5f9bfb9) SHA1(6b3f11f9b8f76c0144a109f1506d8cbb01876237) )
 ROM_END
 
+#if 0
 ROM_START( butasan )
 	ROM_REGION( 0x30000, "maincpu", 0 ) 					/* Main CPU */
 	ROM_LOAD( "buta-04.bin",  0x00000, 0x08000, CRC(47ff4ca9) SHA1(d89a41f6987c91d20b010f0cbda332cf54b21f8c) )
@@ -775,9 +786,10 @@ ROM_START( butasan )
 	ROM_LOAD( "buta-01.prm",  0x00000, 0x00100, CRC(45baedd0) SHA1(afdafb67d55007e6fb99518657e27ce61d2cb7e6) )
 	ROM_LOAD( "buta-02.prm",  0x00100, 0x00100, CRC(0dcb18fc) SHA1(0b097b873c9484981f87a5e3d1af767f901ae05f) )
 ROM_END
+#endif
 
 
 /*  ( YEAR   NAME     PARENT  MACHINE   INPUT     INIT  MONITOR  COMPANY                   FULLNAME ) */
 GAME( 1986, argus,    0,      argus,    argus,    0,    ROT270,  "[NMK] (Jaleco license)", "Argus"          , GAME_IMPERFECT_GRAPHICS )
 GAME( 1986, valtric,  0,      valtric,  valtric,  0,    ROT270,  "[NMK] (Jaleco license)", "Valtric"        , GAME_IMPERFECT_GRAPHICS )
-GAME( 1987, butasan,  0,      butasan,  butasan,  0,    ROT0,    "[NMK] (Jaleco license)", "Butasan (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1987, butasan,  0,      butasan,  butasan,  0,    ROT0,    "[NMK] (Jaleco license)", "Butasan (Japan)", GAME_IMPERFECT_GRAPHICS )

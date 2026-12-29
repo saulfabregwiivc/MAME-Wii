@@ -50,8 +50,9 @@ WRITE8_HANDLER( freek_videoram_w );
  *  Statics
  *
  *************************************/
-
+#if 0
 static int oigas_inval,oigas_outval,oigas_cnt;//oigas
+#endif
 static int romaddr;
 static int spinner;
 static int nmi_en;
@@ -89,10 +90,12 @@ static READ8_HANDLER( spinner_r )
 	return input_port_read(space->machine, spinner ? "IN3" : "IN2");
 }
 
+#if 0
 static MACHINE_RESET( pbillrd )
 {
 	memory_configure_bank(machine, 1, 0, 2, memory_region(machine, "maincpu") + 0x10000, 0x4000);
 }
+#endif
 
 static WRITE8_HANDLER( pbillrd_bankswitch_w )
 {
@@ -109,6 +112,7 @@ static INTERRUPT_GEN( freekick_irqgen )
 	if (nmi_en) cpu_set_input_line(device,INPUT_LINE_NMI,PULSE_LINE);
 }
 
+#if 0
 static WRITE8_HANDLER(oigas_5_w)
 {
 	if(data>0xc0&&data<0xe0)oigas_cnt=1;
@@ -118,7 +122,8 @@ static WRITE8_HANDLER(oigas_5_w)
 	  case 2: oigas_inval|=data;break;
 	}
 }
-
+#endif
+#if 0
 static READ8_HANDLER(oigas_3_r)
 {
 	switch(++oigas_cnt)
@@ -154,11 +159,13 @@ static READ8_HANDLER(oigas_3_r)
 	}
 	return 0;
 }
-
+#endif
+#if 0
 static READ8_HANDLER(oigas_2_r)
 {
 	return 1;
 }
+#endif
 
 static READ8_HANDLER (freekick_ff_r)
 {
@@ -243,6 +250,7 @@ static ADDRESS_MAP_START( gigas_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x01, 0x01) AM_READNOP //unused dip 3
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( oigas_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READWRITE(spinner_r, spinner_select_w)
@@ -251,6 +259,7 @@ static ADDRESS_MAP_START( oigas_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x03, 0x03) AM_READ(oigas_3_r)
 	AM_RANGE(0x05, 0x05) AM_WRITE(oigas_5_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( freekckb_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -360,7 +369,7 @@ static INPUT_PORTS_START( gigas )
 	PORT_INCLUDE( pbillrd )
 
 	PORT_MODIFY("DSW1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )
@@ -378,6 +387,7 @@ static INPUT_PORTS_START( gigas )
 	PORT_DIPSETTING(    0x20, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( gigasm2 )
 	PORT_INCLUDE( gigas )
 
@@ -388,11 +398,12 @@ static INPUT_PORTS_START( gigasm2 )
 	PORT_DIPSETTING(    0x04, "30000 & 90000, Every 90000 Points" )
 	PORT_DIPSETTING(    0x00, "Only 20000 Points" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( freekck )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )
@@ -649,11 +660,13 @@ static MACHINE_DRIVER_START( base )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( pbillrd )
 	MDRV_IMPORT_FROM(base)
 
 	MDRV_MACHINE_RESET(pbillrd)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( freekckb )
 	MDRV_IMPORT_FROM(base)
@@ -678,20 +691,20 @@ static MACHINE_DRIVER_START( gigas )
 	MDRV_VIDEO_UPDATE(gigas)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( oigas )
 	MDRV_IMPORT_FROM(gigas)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_IO_MAP(oigas_io_map)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
  *  ROM definition(s)
  *
  *************************************/
-
+#if 0
 ROM_START( pbillrd )
 	ROM_REGION( 0x18000, "maincpu", 0 ) /* Z80 Code */
 	ROM_LOAD( "pb.18", 0x00000, 0x4000, CRC(9e6275ac) SHA1(482e845e7fb4190da483155bd908ad470373cd5c) )
@@ -717,7 +730,8 @@ ROM_START( pbillrd )
 	ROM_LOAD( "82s129.3b", 0x0400, 0x0100, CRC(7fdc872c) SHA1(98572560aa524490489d4202dba292a5af9f15e7) )
 	ROM_LOAD( "82s129.3c", 0x0500, 0x0100, CRC(cc1657e5) SHA1(358f20dce376c2389009f9673ce38b297af863f6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pbillrds ) /* Encrytped with a Sega MC-8123 (317-0030) CPU module */
 	ROM_REGION( 0x18000, "maincpu", 0 ) /* Z80 Code */
 	ROM_LOAD( "10626.8n",  0x00000, 0x4000, CRC(51d725e6) SHA1(d7007c983530780e7fa3686cb7a6d7c382c802fa) ) /* encrypted */
@@ -746,7 +760,7 @@ ROM_START( pbillrds ) /* Encrytped with a Sega MC-8123 (317-0030) CPU module */
 	ROM_LOAD( "82s129.3b", 0x0400, 0x0100, CRC(7fdc872c) SHA1(98572560aa524490489d4202dba292a5af9f15e7) )
 	ROM_LOAD( "82s129.3c", 0x0500, 0x0100, CRC(cc1657e5) SHA1(358f20dce376c2389009f9673ce38b297af863f6) )
 ROM_END
-
+#endif
 /*
 
 original sets don't work, they're missing the main cpu code which is probably inside
@@ -754,7 +768,7 @@ the custom cpu, battery backed too so hopefully somebody can work out how to get
 from an original counter run board before they all die :-(
 
 */
-
+#if 0
 ROM_START( freekick )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* Z80 Code */
 	// Custom CPU (pack) No. NS6201-A 1987.9 FREE KICK (also found NS6201-A 1987.10 FREE KICK)
@@ -781,7 +795,7 @@ ROM_START( freekick )
 	ROM_LOAD( "24s10n.8h", 0x0400, 0x0100, CRC(8aac5fd0) SHA1(07a179603c0167c1f998b2337d66be95db9911cc) )
 	ROM_LOAD( "24s10n.7h", 0x0500, 0x0100, CRC(a507f941) SHA1(97619959ee4c366cb010525636ab5eefe5a3127a) )
 ROM_END
-
+#endif
 ROM_START( freekckb )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* Z80 Code */
 	ROM_LOAD( "freekbl8.q7", 0x00000, 0x10000, CRC(4208cfe5) SHA1(21628cbe8a217fbae30a6c24c9cc4c790fe45d65) ) // this was on the bootleg, would normally be battery backed inside cpu?
@@ -808,6 +822,7 @@ ROM_START( freekckb )
 	ROM_LOAD( "24s10n.7h", 0x0500, 0x0100, CRC(a507f941) SHA1(97619959ee4c366cb010525636ab5eefe5a3127a) )
 ROM_END
 
+#if 0
 ROM_START( freekcb2 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* Z80 Code */
 	ROM_LOAD( "15.bin", 0x00000, 0x10000, CRC(6569f2b0) SHA1(9306e316e6ae659bae3759a12a4e445b555a8893) ) // this was on the bootleg, would normally be battery backed inside cpu?
@@ -842,8 +857,8 @@ ROM_START( freekcb2 )
 	ROM_LOAD( "24s10n.8h", 0x0400, 0x0100, CRC(8aac5fd0) SHA1(07a179603c0167c1f998b2337d66be95db9911cc) )
 	ROM_LOAD( "24s10n.7h", 0x0500, 0x0100, CRC(a507f941) SHA1(97619959ee4c366cb010525636ab5eefe5a3127a) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( countrun )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* Z80 Code */
 	//  Custom CPU (pack) No. NS6201-A 1988.3 COUNTER RUN
@@ -870,7 +885,8 @@ ROM_START( countrun )
 	ROM_LOAD( "24s10n.8h", 0x0400, 0x0100, CRC(33e87550) SHA1(951ce0dc975b799c1056ce8eb005256cbb43a112) )
 	ROM_LOAD( "24s10n.7h", 0x0500, 0x0100, CRC(c77d0077) SHA1(4cbbf625ad5e45d00ca6aebe9566538ff0a3348d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( countrb2 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* Z80 Code */
 	ROM_LOAD( "crunbl.8", 0x00000, 0x10000, CRC(318f95d9) SHA1(f2386b9d26d1bc98728aad9e257363b381043dc9) ) // encrypted? bad? its strange anyway
@@ -899,6 +915,7 @@ ROM_START( countrb2 )
 	ROM_LOAD( "24s10n.8h", 0x0400, 0x0100, CRC(33e87550) SHA1(951ce0dc975b799c1056ce8eb005256cbb43a112) )
 	ROM_LOAD( "24s10n.7h", 0x0500, 0x0100, CRC(c77d0077) SHA1(4cbbf625ad5e45d00ca6aebe9566538ff0a3348d) )
 ROM_END
+#endif
 
 ROM_START( countrnb )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* Z80 Code */
@@ -926,6 +943,7 @@ ROM_START( countrnb )
 	ROM_LOAD( "24s10n.7h", 0x0500, 0x0100, CRC(c77d0077) SHA1(4cbbf625ad5e45d00ca6aebe9566538ff0a3348d) )
 ROM_END
 
+#if 0
 ROM_START( gigasm2b )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )
 	ROM_LOAD( "8.rom", 0x10000, 0x4000, CRC(c00a4a6c) SHA1(0d1bb849c9bfe4e92ad70e4ef19da494c0bd7ba8) )
@@ -953,9 +971,8 @@ ROM_START( gigasm2b )
 	ROM_LOAD( "2.pr", 0x0400, 0x0100, CRC(5796cc4a) SHA1(39576c4e48fd7ac52fc652a1ae0573db3d878878) )
 	ROM_LOAD( "3.pr", 0x0500, 0x0100, CRC(28b5ee4c) SHA1(e21b9c38f433dca1e8894619b1d9f0389a81b48a) )
 ROM_END
-
-
-
+#endif
+#if 0
 ROM_START( gigas ) /* From an actual Sega board 834-6167 with mc-8123: 317-5002 */
 /* The MC-8123 is located on a small daughterboard which plugs into the z80 socket;
  * the daughterboard also has an input for the spinner control the game uses,
@@ -990,7 +1007,7 @@ ROM_START( gigas ) /* From an actual Sega board 834-6167 with mc-8123: 317-5002 
 	ROM_LOAD( "2.pr", 0x0400, 0x0100, CRC(5796cc4a) SHA1(39576c4e48fd7ac52fc652a1ae0573db3d878878) )
 	ROM_LOAD( "3.pr", 0x0500, 0x0100, CRC(28b5ee4c) SHA1(e21b9c38f433dca1e8894619b1d9f0389a81b48a) )
 ROM_END
-
+#endif
 /*
 Gigas (bootleg)
 
@@ -1030,6 +1047,7 @@ ROM_START( gigasb )
 	ROM_LOAD( "3.pr", 0x0500, 0x0100, CRC(28b5ee4c) SHA1(e21b9c38f433dca1e8894619b1d9f0389a81b48a) )
 ROM_END
 
+#if 0
 ROM_START( oigas )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )
 	ROM_LOAD( "rom.7",   0x10000, 0x4000, CRC(e5bc04cc) SHA1(ffbd416313a9e49d2f9a7268d5ef48a8b641e480) )
@@ -1057,8 +1075,7 @@ ROM_START( oigas )
 	ROM_LOAD( "2.pr", 0x0400, 0x0100, CRC(5796cc4a) SHA1(39576c4e48fd7ac52fc652a1ae0573db3d878878) )
 	ROM_LOAD( "3.pr", 0x0500, 0x0100, CRC(28b5ee4c) SHA1(e21b9c38f433dca1e8894619b1d9f0389a81b48a) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -1072,19 +1089,18 @@ static DRIVER_INIT(gigasb)
 	memory_set_decrypted_region(space, 0x0000, 0xbfff, memory_region(machine, "maincpu") + 0x10000);
 }
 
-
+#if 0
 static DRIVER_INIT( pbillrds )
 {
 	mc8123_decrypt_rom(machine, "maincpu", "user1", 1, 2);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( gigas )
 {
 	mc8123_decrypt_rom(machine, "maincpu", "user1", 0, 1);
 }
-
-
-
+#endif
 
 /*************************************
  *
@@ -1092,16 +1108,16 @@ static DRIVER_INIT( gigas )
  *
  *************************************/
 /*    YEAR  NAME      PARENT    MACHINE   INPUT     INIT      ROT     COMPANY   FULLNAME        FLAGS  */
-GAME( 1986, gigas,    0,        gigas,    gigas,    gigas,    ROT270, "Sega", "Gigas (MC-8123, 317-5002)", GAME_NOT_WORKING )
+//GAME( 1986, gigas,    0,        gigas,    gigas,    gigas,    ROT270, "Sega", "Gigas (MC-8123, 317-5002)", GAME_NOT_WORKING )
 GAME( 1986, gigasb,   gigas,    gigas,    gigas,    gigasb,   ROT270, "bootleg", "Gigas (bootleg)", GAME_NO_COCKTAIL )
-GAME( 1986, oigas,    gigas ,   oigas,    gigas,    gigasb,   ROT270, "bootleg", "Oigas (bootleg)", GAME_NO_COCKTAIL )
-GAME( 1986, gigasm2b, 0,        gigas,    gigasm2,  gigasb,   ROT270, "bootleg", "Gigas Mark II (bootleg)", GAME_NO_COCKTAIL )
-GAME( 1987, pbillrd,  0,        pbillrd,  pbillrd,  0,        ROT0,   "Nihon System", "Perfect Billiard", 0 )
-GAME( 1987, pbillrds, pbillrd,  pbillrd,  pbillrd,  pbillrds, ROT0,   "Nihon System", "Perfect Billiard (MC-8123, 317-0030)", 0 )
-GAME( 1987, freekick, 0,        freekckb, freekck,  0,        ROT270, "Nihon System (Sega license)", "Free Kick", GAME_NOT_WORKING )
+//GAME( 1986, oigas,    gigas ,   oigas,    gigas,    gigasb,   ROT270, "bootleg", "Oigas (bootleg)", GAME_NO_COCKTAIL )
+//GAME( 1986, gigasm2b, 0,        gigas,    gigasm2,  gigasb,   ROT270, "bootleg", "Gigas Mark II (bootleg)", GAME_NO_COCKTAIL )
+//GAME( 1987, pbillrd,  0,        pbillrd,  pbillrd,  0,        ROT0,   "Nihon System", "Perfect Billiard", 0 )
+//GAME( 1987, pbillrds, pbillrd,  pbillrd,  pbillrd,  pbillrds, ROT0,   "Nihon System", "Perfect Billiard (MC-8123, 317-0030)", 0 )
+//GAME( 1987, freekick, 0,        freekckb, freekck,  0,        ROT270, "Nihon System (Sega license)", "Free Kick", GAME_NOT_WORKING )
 GAME( 1987, freekckb, freekick, freekckb, freekck,  0,        ROT270, "bootleg", "Free Kick (bootleg set 1)", 0 )
-GAME( 1987, freekcb2, freekick, freekckb, freekck,  0,        ROT270, "bootleg", "Free Kick (bootleg set 2)", 0 )
-GAME( 1988, countrun, 0,        freekckb, countrun, 0,        ROT0,   "Nihon System (Sega license)", "Counter Run", GAME_NOT_WORKING )
+//GAME( 1987, freekcb2, freekick, freekckb, freekck,  0,        ROT270, "bootleg", "Free Kick (bootleg set 2)", 0 )
+//GAME( 1988, countrun, 0,        freekckb, countrun, 0,        ROT0,   "Nihon System (Sega license)", "Counter Run", GAME_NOT_WORKING )
 GAME( 1988, countrnb, countrun, freekckb, countrun, 0,        ROT0,   "bootleg", "Counter Run (bootleg set 1)", 0 )
-GAME( 1988, countrb2, countrun, freekckb, countrun, 0,        ROT0,   "bootleg", "Counter Run (bootleg set 2)", GAME_NOT_WORKING )
+//GAME( 1988, countrb2, countrun, freekckb, countrun, 0,        ROT0,   "bootleg", "Counter Run (bootleg set 2)", GAME_NOT_WORKING )
 

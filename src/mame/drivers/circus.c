@@ -78,7 +78,7 @@ static INPUT_PORTS_START( circus )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_COIN1 )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("14A:6,7")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("14A:6,7")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x02, "7" )
@@ -101,7 +101,7 @@ static INPUT_PORTS_START( circus )
 	PORT_BIT( 0xff, 115, IPT_PADDLE ) PORT_MINMAX(64,167) PORT_SENSITIVITY(30) PORT_KEYDELTA(10) PORT_CENTERDELTA(0)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( robotbwl )
 	PORT_START("INPUTS")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_START1 )
@@ -134,7 +134,7 @@ static INPUT_PORTS_START( robotbwl )
 	PORT_START("PADDLE")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( crash )
 	PORT_START("INPUTS")
@@ -148,7 +148,7 @@ static INPUT_PORTS_START( crash )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_COIN1 )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("14A:6,7")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("14A:6,7")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
@@ -232,6 +232,7 @@ static const gfx_layout clownlayout =
 	16*16   /* every char takes 64 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout robotlayout =
 {
 	8,8,  /* 16*16 characters */
@@ -242,17 +243,19 @@ static const gfx_layout robotlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8
 };
+#endif
 
 static GFXDECODE_START( circus )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,  0, 1 )
 	GFXDECODE_ENTRY( "gfx2", 0, clownlayout, 0, 1 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( robotbwl )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,  0, 1 )
 	GFXDECODE_ENTRY( "gfx2", 0, robotlayout, 0, 1 )
 GFXDECODE_END
-
+#endif
 
 
 /***************************************************************************
@@ -299,7 +302,7 @@ static MACHINE_DRIVER_START( circus )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( robotbwl )
 
 	/* basic machine hardware */
@@ -333,6 +336,7 @@ static MACHINE_DRIVER_START( robotbwl )
 	MDRV_SOUND_CONFIG_DISCRETE(robotbwl)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( crash )
 
@@ -426,6 +430,7 @@ ROM_START( circus )
 	ROM_LOAD( "9012.14d",   0x0000, 0x0200, CRC(2fde3930) SHA1(a21e2d342f16a39a07edf4bea8d698a52216ecba) )  /* Clown */
 ROM_END
 
+#if 0
 ROM_START( circusse )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "93448.1a",    0x1000, 0x0200, CRC(44d65ccd) SHA1(0eb2515444486a4656a4accec555501e75b39a74) ) /* Code */
@@ -447,7 +452,8 @@ ROM_START( circusse )
 	ROM_REGION( 0x0200, "gfx2", 0 )
 	ROM_LOAD( "93448.14d",   0x0000, 0x0200, CRC(2fde3930) SHA1(a21e2d342f16a39a07edf4bea8d698a52216ecba) )  /* Clown */
 ROM_END
-
+#endif
+#if 0
 ROM_START( robotbwl )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "robotbwl.1a",  0xf000, 0x0200, CRC(df387a0b) SHA1(97291f1a93cbbff987b0fbc16c2e87ad0db96e12) ) /* Code */
@@ -468,6 +474,7 @@ ROM_START( robotbwl )
 	ROM_REGION( 0x0020, "gfx2", ROMREGION_INVERT )
 	ROM_LOAD( "robotbwl.14d", 0x0000, 0x0020, CRC(a402ac06) SHA1(3bd75630786bcc86d9e9fbc826adc909eef9b41f) )  /* Ball */
 ROM_END
+#endif
 
 ROM_START( crash )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -519,10 +526,13 @@ static DRIVER_INIT( circus )
 	circus_game = 1;
 }
 
+#if 0
 static DRIVER_INIT( robotbwl )
 {
 	circus_game = 2;
 }
+#endif
+
 static DRIVER_INIT( crash )
 {
 	circus_game = 3;
@@ -534,7 +544,7 @@ static DRIVER_INIT( ripcord )
 
 
 GAMEL(1977, circus,   0,      circus,   circus,   circus,   ROT0, "Exidy / Taito", "Circus / Acrobat TV", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND, layout_circus )
-GAMEL(1977, circusse, circus, circus,   circus,   circus,   ROT0, "[Exidy] (Sub-Electro bootleg)", "Circus (Sub-Electro bootleg)", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND, layout_circus ) // looks like a text hack, but we've seen 2 identical copies so it's worth supporting
-GAME( 1977, robotbwl, 0,      robotbwl, robotbwl, robotbwl, ROT0, "Exidy", "Robot Bowl", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND )
+//GAMEL(1977, circusse, circus, circus,   circus,   circus,   ROT0, "[Exidy] (Sub-Electro bootleg)", "Circus (Sub-Electro bootleg)", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND, layout_circus ) // looks like a text hack, but we've seen 2 identical copies so it's worth supporting
+//GAME( 1977, robotbwl, 0,      robotbwl, robotbwl, robotbwl, ROT0, "Exidy", "Robot Bowl", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND )
 GAMEL(1979, crash,    0,      crash,    crash,    crash,    ROT0, "Exidy", "Crash", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND, layout_crash )
 GAME( 1979, ripcord,  0,      ripcord,  ripcord,  ripcord,  ROT0, "Exidy", "Rip Cord", GAME_SUPPORTS_SAVE | GAME_IMPERFECT_SOUND )

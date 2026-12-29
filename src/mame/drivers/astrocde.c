@@ -256,26 +256,25 @@ static WRITE8_HANDLER( seawolf2_sound_2_w )  // Port 41
  *  Extra Bases specific input/output
  *
  *************************************/
-
+#if 0
 static CUSTOM_INPUT( ebases_trackball_r )
 {
 	static const char *const names[] = { "TRACKX2", "TRACKY2", "TRACKX1", "TRACKY1" };
 	return input_port_read(field->port->machine, names[input_select]);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( ebases_trackball_select_w )
 {
 	input_select = data & 3;
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( ebases_coin_w )
 {
 	coin_counter_w(0, data & 1);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -393,7 +392,7 @@ static READ8_HANDLER( robby_io_r )
  *  Professor Pac-Man specific input/output
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( profpac_io_1_r )
 {
 	coin_counter_w(0, (offset >> 8) & 1);
@@ -402,8 +401,8 @@ static READ8_HANDLER( profpac_io_1_r )
 	set_led_status(1, (offset >> 11) & 1);
 	return 0xff;
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( profpac_io_2_r )
 {
 	output_set_lamp_value(0, (offset >> 8) & 1);	/* left lamp A */
@@ -414,7 +413,7 @@ static READ8_HANDLER( profpac_io_2_r )
 	output_set_lamp_value(5, (offset >> 14) & 1);	/* right lamp C */
 	return 0xff;
 }
-
+#endif
 
 static WRITE8_HANDLER( profpac_banksw_w )
 {
@@ -497,7 +496,7 @@ static WRITE8_HANDLER( demndrgn_sound_w )
  *  Ten Pin Deluxe specific input/output
  *
  *************************************/
-
+#if 0
 static Z80CTC_INTERFACE( ctc_intf )
 {
 	0,              	/* timer disables */
@@ -506,8 +505,8 @@ static Z80CTC_INTERFACE( ctc_intf )
 	DEVCB_NULL,         /* ZC/TO1 callback */
 	DEVCB_NULL			/* ZC/TO2 callback */
 };
-
-
+#endif
+#if 0
 static const ay8910_interface ay8912_interface =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -517,15 +516,15 @@ static const ay8910_interface ay8912_interface =
 	DEVCB_NULL,
 	DEVCB_NULL
 };
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( tenpindx_sound_w )
 {
 	soundlatch_w(space, offset, data);
 	cputag_set_input_line(space->machine, "sub", INPUT_LINE_NMI, PULSE_LINE);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( tenpindx_lamp_w )
 {
 	/* lamps */
@@ -546,15 +545,15 @@ static WRITE8_HANDLER( tenpindx_lamp_w )
 		output_set_lamp_value(9, (data >> 3) & 1);
 	}
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( tenpindx_counter_w )
 {
 	coin_counter_w(0, (data >> 0) & 1);
 	if (data & 0xfc) mame_printf_debug("tenpindx_counter_w = %02X\n", data);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( tenpindx_lights_w )
 {
 	/* "flashlights" */
@@ -570,7 +569,7 @@ static WRITE8_HANDLER( tenpindx_lights_w )
 	output_set_lamp_value(17, (which == 8));
 	output_set_lamp_value(18, (which == 9));
 }
-
+#endif
 
 
 /*************************************
@@ -586,13 +585,13 @@ static ADDRESS_MAP_START( seawolf2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xc3ff) AM_RAM
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( ebases_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x0000, 0x3fff) AM_WRITE(astrocade_funcgen_w)
 	AM_RANGE(0x4000, 0x7fff) AM_RAM AM_BASE(&videoram)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( spacezap_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -623,7 +622,7 @@ static ADDRESS_MAP_START( robby_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe800, 0xffff) AM_RAM
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( profpac_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x0000, 0x3fff) AM_WRITE(astrocade_funcgen_w)
@@ -634,7 +633,7 @@ static ADDRESS_MAP_START( profpac_map, ADDRESS_SPACE_PROGRAM, 8 )
   	AM_RANGE(0xe000, 0xe7ff) AM_RAM AM_BASE(&generic_nvram) AM_SIZE(&generic_nvram_size)
 	AM_RANGE(0xe800, 0xffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( demndrgn_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -646,13 +645,13 @@ static ADDRESS_MAP_START( demndrgn_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe800, 0xffff) AM_RAM
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( tenpin_sub_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
 	AM_RANGE(0xc000, 0xc7ff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -680,7 +679,7 @@ static ADDRESS_MAP_START( port_map_stereo_pattern, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0xa55b, 0xa55b) AM_WRITE(protected_ram_enable_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( port_map_16col_pattern, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0000, 0x0019) AM_MIRROR(0xff00) AM_MASK(0xffff) AM_READWRITE(astrocade_data_chip_register_r, astrocade_data_chip_register_w)
 	AM_RANGE(0x0050, 0x0058) AM_MIRROR(0xff00) AM_MASK(0xffff) AM_DEVWRITE("astrocade2", astrocade_sound_w)
@@ -691,7 +690,7 @@ static ADDRESS_MAP_START( port_map_16col_pattern, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00f3, 0x00f3) AM_MIRROR(0xff00) AM_WRITE(profpac_banksw_w)
 	AM_RANGE(0xa55b, 0xa55b) AM_WRITE(protected_ram_enable_w)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( port_map_16col_pattern_nosound, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0000, 0x0019) AM_MIRROR(0xff00) AM_MASK(0xffff) AM_READWRITE(astrocade_data_chip_register_r, astrocade_data_chip_register_w)
@@ -703,7 +702,7 @@ static ADDRESS_MAP_START( port_map_16col_pattern_nosound, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0xa55b, 0xa55b) AM_WRITE(protected_ram_enable_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( tenpin_sub_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x90, 0x93) AM_DEVREADWRITE("ctc", z80ctc_r, z80ctc_w)
@@ -712,7 +711,7 @@ static ADDRESS_MAP_START( tenpin_sub_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x98, 0x98) AM_DEVREAD("ay", ay8910_r)
 	AM_RANGE(0x9a, 0x9a) AM_DEVWRITE("ay", ay8910_data_w)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -778,7 +777,7 @@ static INPUT_PORTS_START( seawolf2 )
 	PORT_SERVICE_DIPLOC( 0x80, IP_ACTIVE_LOW, "S1:!8")
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( ebases )
 	PORT_START("P1HANDLE")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
@@ -829,7 +828,7 @@ static INPUT_PORTS_START( ebases )
 	PORT_START("TRACKY2")
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(10) PORT_RESET PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spacezap )
 	PORT_START("P1HANDLE")
@@ -1047,7 +1046,7 @@ static INPUT_PORTS_START( robby )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( profpac )
 	PORT_START("P1HANDLE")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1091,7 +1090,7 @@ static INPUT_PORTS_START( profpac )
 	PORT_DIPUNUSED_DIPLOC( 0x40, 0x00, "S1:7" )
 	PORT_DIPUNUSED_DIPLOC( 0x80, 0x00, "S1:8" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( demndrgn )
 	PORT_START("P1HANDLE")
@@ -1133,7 +1132,7 @@ static INPUT_PORTS_START( demndrgn )
 	PORT_BIT( 0xff, 0x80, IPT_AD_STICK_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(100) PORT_REVERSE
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( tenpindx )
 	PORT_START("P60")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1188,9 +1187,7 @@ static INPUT_PORTS_START( tenpindx )
 	PORT_DIPUNUSED_DIPLOC( 0x40, 0x00, "S2:7" )
 	PORT_DIPUNUSED_DIPLOC( 0x80, 0x00, "S2:8" )
 INPUT_PORTS_END
-
-
-
+#endif
 
 /*************************************
  *
@@ -1234,14 +1231,13 @@ static const samples_interface gorf_samples_interface =
  *  CPU configurations
  *
  *************************************/
-
+#if 0
 static const z80_daisy_chain tenpin_daisy_chain[] =
 {
 	{ "ctc" },
 	{ NULL }
 };
-
-
+#endif
 
 /*************************************
  *
@@ -1341,7 +1337,7 @@ static MACHINE_DRIVER_START( seawolf2 )
 	MDRV_SOUND_ROUTE(9, "rspeaker", 0.25)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( ebases )
 	MDRV_IMPORT_FROM(astrocade_base)
 	MDRV_IMPORT_FROM(astrocade_mono_sound)
@@ -1351,7 +1347,7 @@ static MACHINE_DRIVER_START( ebases )
 	MDRV_CPU_PROGRAM_MAP(ebases_map)
 	MDRV_CPU_IO_MAP(port_map)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( spacezap )
 	MDRV_IMPORT_FROM(astrocade_base)
@@ -1427,7 +1423,7 @@ static MACHINE_DRIVER_START( robby )
 	MDRV_NVRAM_HANDLER(generic_0fill)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( profpac )
 	MDRV_IMPORT_FROM(astrocade_16color_base)
 	MDRV_IMPORT_FROM(astrocade_stereo_sound)
@@ -1437,7 +1433,7 @@ static MACHINE_DRIVER_START( profpac )
 	MDRV_CPU_PROGRAM_MAP(profpac_map)
 	MDRV_CPU_IO_MAP(port_map_16col_pattern)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( demndrgn )
 	MDRV_IMPORT_FROM(astrocade_16color_base)
@@ -1448,7 +1444,7 @@ static MACHINE_DRIVER_START( demndrgn )
 	MDRV_CPU_IO_MAP(port_map_16col_pattern_nosound)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( tenpindx )
 	MDRV_IMPORT_FROM(astrocade_16color_base)
 
@@ -1470,8 +1466,7 @@ static MACHINE_DRIVER_START( tenpindx )
 	MDRV_SOUND_CONFIG(ay8912_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -1496,7 +1491,7 @@ ROM_START( spacezap )
 	ROM_LOAD( "0665.xx",      0x3000, 0x1000, CRC(3784228d) SHA1(5aabd720a106158a892368c4920d9cd0f5235e34) )
 ROM_END
 
-
+#if 0
 ROM_START( ebases )
 	ROM_REGION( 0x4000, "maincpu", 0 )
 	ROM_LOAD( "m761a",        0x0000, 0x1000, CRC(34422147) SHA1(6483ca1359b675b0dd739605db2a1dbd4b7fb8cb) )
@@ -1504,7 +1499,7 @@ ROM_START( ebases )
 	ROM_LOAD( "m761c",        0x2000, 0x1000, CRC(bff6c97e) SHA1(e41fb9db919039c8a48b4caebf80821a066d7ccf) )
 	ROM_LOAD( "m761d",        0x3000, 0x1000, CRC(5173781a) SHA1(e60c3f4b075f8b811ff6a8637c4aa0b089847a82) )
 ROM_END
-
+#endif
 
 ROM_START( wow )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1531,6 +1526,7 @@ ROM_START( gorf )
 	ROM_LOAD( "gorf-h.bin",   0xb000, 0x1000, CRC(fe7b863d) SHA1(5aa8d824814ee1c30eaf0044da78d3aa8220dcaa) )
 ROM_END
 
+#if 0
 ROM_START( gorfpgm1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "873a",         0x0000, 0x1000, CRC(97cb4a6a) SHA1(efdae9a437c665fb861665a38c6cb13fd848ad91) )
@@ -1542,7 +1538,7 @@ ROM_START( gorfpgm1 )
 	ROM_LOAD( "873g",         0xa000, 0x1000, CRC(8a066456) SHA1(f64bcdadbc62566b55573039b03baf5358e24a36) )
 	ROM_LOAD( "873h",         0xb000, 0x1000, CRC(56d40c7c) SHA1(c7c9a618d9438a76121972ac029ad7036bcf8c6f) )
 ROM_END
-
+#endif
 
 ROM_START( robby )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1558,7 +1554,7 @@ ROM_START( robby )
 	ROM_LOAD( "rotox10.bin",  0xd000, 0x1000, CRC(e762cbda) SHA1(48c274a859963097a90f80c48366250301eddb5f) )
 ROM_END
 
-
+#if 0
 ROM_START( profpac )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pps1",         0x0000, 0x2000, CRC(a244a62d) SHA1(f7a9606ce6d66c3e6d210cc25572904aeab2b6c8) )
@@ -1601,7 +1597,7 @@ ROM_START( profpac )
 	ROM_LOAD( "pls153a_scr.u39",  0x00800, 0x00eb, CRC(ba7ef5dd) SHA1(7aea6e17edbf87dc1d47ca8c640b50ebdb65dd29) )
 	ROM_LOAD( "pls153a_scr.u55",  0x00900, 0x00eb, CRC(c3f47134) SHA1(78ae2cc1d8b761b077e36343d4a91517298ce9e8) )
 ROM_END
-
+#endif
 
 ROM_START( demndrgn )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1622,7 +1618,7 @@ ROM_START( demndrgn )
 	ROM_LOAD( "dd-x16.bin",    0x1c000, 0x2000, CRC(7a4a343b) SHA1(4eb82ae38ce1b14778fb29d8549c61a46bc3ee66) )
 ROM_END
 
-
+#if 0
 ROM_START( tenpindx )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tpd_x1.bin",     0x0000, 0x2000, CRC(ef424484) SHA1(d70f8491059e24775ee05140c8c3b0afa6c1107c) )
@@ -1658,7 +1654,7 @@ ROM_START( tenpindx )
 	ROM_LOAD( "pls153a_scr.u39",  0x00800, 0x00eb, CRC(ba7ef5dd) SHA1(7aea6e17edbf87dc1d47ca8c640b50ebdb65dd29) )
 	ROM_LOAD( "pls153a_scr.u55",  0x00900, 0x00eb, CRC(c3f47134) SHA1(78ae2cc1d8b761b077e36343d4a91517298ce9e8) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -1675,14 +1671,14 @@ static DRIVER_INIT( seawolf2 )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x42, 0x43, 0, 0xff18, seawolf2_lamps_w);
 }
 
-
+#if 0
 static DRIVER_INIT( ebases )
 {
 	astrocade_video_config = AC_SOUND_PRESENT;
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x20, 0x20, 0, 0xff07, ebases_coin_w);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x28, 0x28, 0, 0xff07, ebases_trackball_select_w);
 }
-
+#endif
 
 static DRIVER_INIT( spacezap )
 {
@@ -1714,7 +1710,7 @@ static DRIVER_INIT( robby )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x15, 0x15, 0x0fff, 0xff00, robby_io_r);
 }
 
-
+#if 0
 static DRIVER_INIT( profpac )
 {
 	const address_space *iospace = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO);
@@ -1727,7 +1723,7 @@ static DRIVER_INIT( profpac )
 	profpac_banksw_w(iospace, 0, 0);
 	state_save_register_postload(machine, profbank_banksw_restore, NULL);
 }
-
+#endif
 
 static DRIVER_INIT( demndrgn )
 {
@@ -1744,7 +1740,7 @@ static DRIVER_INIT( demndrgn )
 	state_save_register_postload(machine, profbank_banksw_restore, NULL);
 }
 
-
+#if 0
 static DRIVER_INIT( tenpindx )
 {
 	const address_space *iospace = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO);
@@ -1764,7 +1760,7 @@ static DRIVER_INIT( tenpindx )
 	profpac_banksw_w(iospace, 0, 0);
 	state_save_register_postload(machine, profbank_banksw_restore, NULL);
 }
-
+#endif
 
 
 /*************************************
@@ -1775,26 +1771,19 @@ static DRIVER_INIT( tenpindx )
 
 /* 90002 CPU board + 90700 game board + 91312 "characterization card" */
 GAME( 1978, seawolf2, 0,    seawolf2, seawolf2, seawolf2, ROT0,   "Midway", "Seawolf II", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-
 /* 91354 CPU board + 90700 game board + 91356 RAM board */
-GAME( 1980, ebases,   0,    ebases,   ebases,   ebases,   ROT0,   "Midway", "Extra Bases", GAME_SUPPORTS_SAVE )
-
+//GAME( 1980, ebases,   0,    ebases,   ebases,   ebases,   ROT0,   "Midway", "Extra Bases", GAME_SUPPORTS_SAVE )
 /* 91354 CPU board + 90706 game board + 91356 RAM board + 91355 pattern board */
 GAME( 1980, spacezap, 0,    spacezap, spacezap, spacezap, ROT0,   "Midway", "Space Zap", GAME_SUPPORTS_SAVE )
-
 /* 91354 CPU board + 90708 game board + 91356 RAM board + 91355 pattern board + 91397 memory board */
 GAME( 1980, wow,      0,    wow,      wow,      wow,      ROT0,   "Midway", "Wizard of Wor", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-
 /* 91354 CPU board + 90708 game board + 91356 RAM board + 91355 pattern board + 91364 ROM/RAM board */
 GAMEL(1981, gorf,     0,    gorf,     gorf,     gorf,     ROT270, "Midway", "Gorf", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_gorf  )
-GAMEL(1981, gorfpgm1, gorf, gorf,     gorf,     gorf,     ROT270, "Midway", "Gorf (program 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_gorf )
-
+//GAMEL(1981, gorfpgm1, gorf, gorf,     gorf,     gorf,     ROT270, "Midway", "Gorf (program 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE, layout_gorf )
 /* 91354 CPU board + 90708 game board + 91356 RAM board + 91355 pattern board + 91423 memory board */
 GAME( 1981, robby,    0,    robby,    robby,    robby,    ROT0,   "Bally Midway", "Robby Roto", GAME_SUPPORTS_SAVE )
-
 /* 91465 CPU board + 91469 game board + 91466 RAM board + 91488 pattern board + 91467 memory board + 91846 EPROM board */
-GAME( 1983, profpac,  0,    profpac,  profpac,  profpac,  ROT0,   "Bally Midway", "Professor Pac-Man", GAME_SUPPORTS_SAVE )
-
+//GAME( 1983, profpac,  0,    profpac,  profpac,  profpac,  ROT0,   "Bally Midway", "Professor Pac-Man", GAME_SUPPORTS_SAVE )
 /* 91465 CPU board + 91699 game board + 91466 RAM board + 91488 pattern board + 91467 memory board */
 GAME( 1982, demndrgn, 0,    demndrgn, demndrgn, demndrgn, ROT0,   "Bally Midway", "Demons & Dragons (prototype)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
-GAMEL(1983, tenpindx, 0,    tenpindx, tenpindx, tenpindx, ROT0,   "Bally Midway", "Ten Pin Deluxe", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE, layout_tenpindx )
+//GAMEL(1983, tenpindx, 0,    tenpindx, tenpindx, tenpindx, ROT0,   "Bally Midway", "Ten Pin Deluxe", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE, layout_tenpindx )

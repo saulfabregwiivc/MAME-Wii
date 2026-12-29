@@ -1174,8 +1174,8 @@ static void boxingb_sound_w(running_machine *machine, UINT8 sound_val, UINT8 bit
 		sample_set_volume(samples, 8, vol / 3.0);
 
         /* cannon - falling edge */
-        if (SHIFTREG2_RISING_EDGE(0x4000))
-        	sample_start(samples, 9, 9, 0);
+		if (SHIFTREG2_RISING_EDGE(0x4000))
+			sample_start(samples, 9, 9, 0);
 
 		/* remember the previous value */
 		last_shift2 = current_shift;

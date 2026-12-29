@@ -39,6 +39,7 @@ Notes:
  but with extra protection (the sub-board with CPU)
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -208,5 +209,7 @@ static DRIVER_INIT(tcl)
 
 	memory_set_decrypted_region(space, 0x0000, 0x7fff, dest+0x10000);
 }
+#endif
 
-GAME( 1995, tcl,  0,       tcl,  tcl,  tcl, ROT0, "Uniwang", "Taiwan Chess Legend", GAME_NOT_WORKING )
+
+//GAME( 1995, tcl,  0,       tcl,  tcl,  tcl, ROT0, "Uniwang", "Taiwan Chess Legend", GAME_NOT_WORKING )

@@ -33,6 +33,7 @@ Sound: YM2203?(surface scrached) + M5205
 OSC  : 8.0000MHz(X1)   21.477 MHz(X2)   384kHz(X3)
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -411,5 +412,7 @@ ROM_START( sothello )
     ROM_REGION( 0x10000, "sub", 0 )
     ROM_LOAD( "6.7f",   0x8000, 0x8000, CRC(ee80fc78) SHA1(9a9d7925847d7a36930f0761c70f67a9affc5e7c) )
 ROM_END
+#endif
 
-GAME( 1986, sothello,  0,       sothello,  sothello,  0, ROT0, "Success/Fujiwara", "Super Othello", 0 )
+
+//GAME( 1986, sothello,  0,       sothello,  sothello,  0, ROT0, "Success/Fujiwara", "Super Othello", 0 )

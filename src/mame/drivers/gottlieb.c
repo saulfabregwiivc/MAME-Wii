@@ -523,7 +523,7 @@ INLINE void audio_end_state(void)
 		printf("Got %d bytes\n", laserdisc_audio_address);
 }
 
-
+#if 0
 static void audio_process_clock(int logit)
 {
 	/* clock the bit through the shift register */
@@ -563,8 +563,8 @@ static void audio_process_clock(int logit)
 		}
 	}
 }
-
-
+#endif
+#if 0
 static void audio_handle_zero_crossing(attotime zerotime, int logit)
 {
 	/* compute time from last clock */
@@ -610,8 +610,8 @@ static void audio_handle_zero_crossing(attotime zerotime, int logit)
 	/* we have a clock, process it */
 	audio_process_clock(logit);
 }
-
-
+#endif
+#if 0
 static void laserdisc_audio_process(const device_config *device, int samplerate, int samples, const INT16 *ch0, const INT16 *ch1)
 {
 	int logit = LOG_AUDIO_DECODE && input_code_pressed(device->machine, KEYCODE_L);
@@ -670,8 +670,7 @@ static void laserdisc_audio_process(const device_config *device, int samplerate,
 	/* remember the last time */
 	laserdisc_last_time = curtime;
 }
-
-
+#endif
 
  /*************************************
  *
@@ -888,7 +887,7 @@ static INPUT_PORTS_START( insector )
 	PORT_DIPNAME( 0x04, 0x00, "Demo mode" )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( On ) )
-	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x50, 0x00, DEF_STR( Coinage ) )
@@ -932,7 +931,7 @@ static INPUT_PORTS_START( insector )
 	PORT_INCLUDE(gottlieb1_sound)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( tylz )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Demo_Sounds ) )
@@ -943,7 +942,7 @@ static INPUT_PORTS_START( tylz )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x11, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x04, "5" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPNAME( 0x22, 0x00, DEF_STR( Bonus_Life ) )
@@ -996,7 +995,7 @@ static INPUT_PORTS_START( tylz )
 
 	PORT_INCLUDE(gottlieb1_sound)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( argusg )
 	PORT_START("DSW")
@@ -1073,7 +1072,7 @@ static INPUT_PORTS_START( mplanets )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x14, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x20, "5" )
 	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Difficulty ) )
@@ -1120,7 +1119,7 @@ static INPUT_PORTS_START( krull )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Difficulty ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x08, "5" )
 	PORT_DIPNAME( 0x14, 0x00, DEF_STR( Coinage ) )
@@ -1166,7 +1165,7 @@ static INPUT_PORTS_START( krull )
 	PORT_INCLUDE(gottlieb1_sound)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( kngtmare )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x11, 0x11, DEF_STR( Coinage ) )
@@ -1221,7 +1220,7 @@ static INPUT_PORTS_START( kngtmare )
 
 	PORT_INCLUDE(gottlieb1_sound)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( qbertqub )
 	PORT_START("DSW")
@@ -1284,7 +1283,7 @@ static INPUT_PORTS_START( qbertqub )
 	PORT_INCLUDE(gottlieb1_sound)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( curvebal )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x08, 0x00, "2 Players Game" )
@@ -1349,8 +1348,8 @@ PORT_DIPSETTING(    0xc2, DEF_STR( Free_Play ) ) */
 
 	PORT_INCLUDE(gottlieb1_sound)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( screwloo )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Demo_Sounds ) )
@@ -1405,8 +1404,8 @@ static INPUT_PORTS_START( screwloo )
 
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( mach3 )
 	PORT_START("DSW")
 	/* TODO: values are different for 5 lives */
@@ -1418,7 +1417,7 @@ static INPUT_PORTS_START( mach3 )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Difficulty ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "5" )
 	PORT_DIPNAME( 0x24, 0x00, DEF_STR( Bonus_Life ) )
@@ -1461,7 +1460,8 @@ static INPUT_PORTS_START( mach3 )
 
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( cobram3 )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Coinage ) )
@@ -1470,7 +1470,7 @@ static INPUT_PORTS_START( cobram3 )
 	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( On ) )
-	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x08, "5" )
 	PORT_DIPNAME( 0x14, 0x00, "1st Bonus / 2nd Bonus" )
@@ -1516,8 +1516,8 @@ static INPUT_PORTS_START( cobram3 )
 
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( usvsthem )
 	PORT_START("DSW")
 	/* TODO: values are different for 5 lives */
@@ -1573,7 +1573,7 @@ static INPUT_PORTS_START( usvsthem )
 
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( 3stooges )
 	PORT_START("DSW")
@@ -1583,7 +1583,7 @@ static INPUT_PORTS_START( 3stooges )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Difficulty ) )
 	PORT_DIPSETTING (   0x00, DEF_STR( Normal ) )
 	PORT_DIPSETTING (   0x02, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING (   0x00, "3" )
 	PORT_DIPSETTING (   0x08, "5" )
 	PORT_DIPNAME( 0x14, 0x00, DEF_STR( Coinage ) )
@@ -1645,7 +1645,7 @@ static INPUT_PORTS_START( 3stooges )
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( vidvince )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x09, 0x01, DEF_STR( Coinage ) )
@@ -1653,7 +1653,7 @@ static INPUT_PORTS_START( vidvince )
 	PORT_DIPSETTING(    0x08, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
 	PORT_DIPNAME( 0x14, 0x04, DEF_STR( Bonus_Life ) )
@@ -1699,8 +1699,8 @@ static INPUT_PORTS_START( vidvince )
 
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( wizwarz )
 /* TODO: Bonus Life and Bonus Mine values are dependent upon each other */
 	PORT_START("DSW")
@@ -1723,7 +1723,7 @@ static INPUT_PORTS_START( wizwarz )
 	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Unused ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( On ) )
-	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x20, "5" )
 	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Coinage ) )
@@ -1760,8 +1760,7 @@ static INPUT_PORTS_START( wizwarz )
 
 	PORT_INCLUDE(gottlieb2_sound)
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
@@ -1954,7 +1953,7 @@ static MACHINE_DRIVER_START( gottlieb2 )
 	MDRV_IMPORT_FROM(gottlieb_soundrev2)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( g2laser )
 	MDRV_IMPORT_FROM(gottlieb_core)
 	MDRV_IMPORT_FROM(gottlieb_soundrev2)
@@ -1971,8 +1970,7 @@ static MACHINE_DRIVER_START( g2laser )
 	MDRV_SOUND_ROUTE(0, "mono", 1.0)
 	/* right channel is processed as data */
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -2005,14 +2003,14 @@ static MACHINE_DRIVER_START( qbert )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( screwloo )
 	MDRV_IMPORT_FROM(gottlieb2)
 
 	MDRV_VIDEO_START(screwloo)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( cobram3 )
 	MDRV_IMPORT_FROM(g2laser)
 
@@ -2021,8 +2019,7 @@ static MACHINE_DRIVER_START( cobram3 )
 	MDRV_SOUND_ROUTES_RESET()
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.00)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -2077,6 +2074,7 @@ ROM_START( qbert )
 	ROM_LOAD( "qb-fg0.bin",   0x6000, 0x2000, CRC(2f695b85) SHA1(807d16459838f129e10b913890bbc95065d5dd40) )
 ROM_END
 
+#if 0
 ROM_START( qberta )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "qrom_2.bin",  0xa000, 0x2000, CRC(b54a8ffc) SHA1(5e19690f141d3db8f3bfa6c7de75026256758c1f) )
@@ -2097,7 +2095,8 @@ ROM_START( qberta )
 	ROM_LOAD( "qb-fg1.bin",   0x4000, 0x2000, CRC(224e8356) SHA1(f7f26b879aa8b964ff6311136ed8157e44de736c) )
 	ROM_LOAD( "qb-fg0.bin",   0x6000, 0x2000, CRC(2f695b85) SHA1(807d16459838f129e10b913890bbc95065d5dd40) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( qbertj )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "qbj-rom2.bin", 0xa000, 0x2000, CRC(67bb1cb2) SHA1(23a7f8c86d6db9220a98b3f630c5d000e80f2d53) )
@@ -2118,7 +2117,8 @@ ROM_START( qbertj )
 	ROM_LOAD( "qb-fg1.bin",   0x4000, 0x2000, CRC(224e8356) SHA1(f7f26b879aa8b964ff6311136ed8157e44de736c) )
 	ROM_LOAD( "qb-fg0.bin",   0x6000, 0x2000, CRC(2f695b85) SHA1(807d16459838f129e10b913890bbc95065d5dd40) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( myqbert )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mqb-rom2.bin",  0xa000, 0x2000, CRC(6860f957) SHA1(ebd68aeb6d54868295bd20cf64ee0187a52df0e3) )
@@ -2139,7 +2139,8 @@ ROM_START( myqbert )
 	ROM_LOAD( "mqb-fg1.bin",   0x4000, 0x2000, CRC(05343ae6) SHA1(6ae3e6949c9eb0df85216575ffd21adc939df0a2) )
 	ROM_LOAD( "mqb-fg0.bin",   0x6000, 0x2000, CRC(abc71bdd) SHA1(b72c6867d8e342a6794a4bbab991761c01cfae44) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( qberttst )
     ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "qbtst2.bin",   0xa000, 0x2000, CRC(55307b02) SHA1(8a41820211093779d9010b4c9e7d667ad3a31f23) )
@@ -2160,8 +2161,9 @@ ROM_START( qberttst )
 	ROM_LOAD( "qb-fg1.bin",   0x4000, 0x2000, CRC(224e8356) SHA1(f7f26b879aa8b964ff6311136ed8157e44de736c) )
 	ROM_LOAD( "qb-fg0.bin",   0x6000, 0x2000, CRC(2f695b85) SHA1(807d16459838f129e10b913890bbc95065d5dd40) )
 ROM_END
-
+#endif
 /* test rom, not a game */
+#if 0
 ROM_START( qbtrktst )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "qb-rom2.bin",  0xa000, 0x2000, CRC(fe434526) SHA1(4cfc5d52dd6c82163e035af82d6112c0c93a3797) )
@@ -2182,7 +2184,7 @@ ROM_START( qbtrktst )
 	ROM_LOAD( "qb-fg1.bin",   0x4000, 0x2000, CRC(224e8356) SHA1(f7f26b879aa8b964ff6311136ed8157e44de736c) )
 	ROM_LOAD( "qb-fg0.bin",   0x6000, 0x2000, CRC(2f695b85) SHA1(807d16459838f129e10b913890bbc95065d5dd40) )
 ROM_END
-
+#endif
 
 ROM_START( insector )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2205,7 +2207,7 @@ ROM_START( insector )
 	ROM_LOAD( "fg0",          0x6000, 0x2000, CRC(965f6b76) SHA1(faec9d43f39e730eefd08d4c3337ed4b230bf7e1) )
 ROM_END
 
-
+#if 0
 ROM_START( tylz )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tylz.s4t",        0x8000, 0x2000, CRC(28ed146d) SHA1(52d72503b456b1411cd91724c6d524b78ca6fe03) )
@@ -2226,7 +2228,7 @@ ROM_START( tylz )
 	ROM_LOAD( "tylz.j12",          0x2000, 0x2000, CRC(bc319067) SHA1(cdaacd4d5a7644468c913076850f08d979cbb004) )
 	ROM_LOAD( "tylz.k12",          0x0000, 0x2000, CRC(ff62bc4b) SHA1(71de79a92f23a1fcf4331c7fb1762870d74f7ea9) )
 ROM_END
-
+#endif
 
 ROM_START( argusg )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2278,6 +2280,7 @@ ROM_START( mplanets )
 	ROM_LOAD( "fg0.k4",       0x6000, 0x2000, CRC(a920e325) SHA1(60f15d5014a55d9c18b06c17c7587d45716619e4) )
 ROM_END
 
+#if 0
 ROM_START( mplanetsuk )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mpt_rom4.bin", 0x6000, 0x2000, CRC(cd88e23c) SHA1(03222e2600f7fb1c6844340d4a56eedfcdeaa3c8) )
@@ -2300,7 +2303,7 @@ ROM_START( mplanetsuk )
 	ROM_LOAD( "mpt_fg1.bin",  0x4000, 0x2000, CRC(6456cc1c) SHA1(12c20f0ce49a7d3579049e8ba95e542c4aaee241) )
 	ROM_LOAD( "mpt_fg0.bin",  0x6000, 0x2000, CRC(a920e325) SHA1(60f15d5014a55d9c18b06c17c7587d45716619e4) )
 ROM_END
-
+#endif
 
 ROM_START( krull )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2326,7 +2329,7 @@ ROM_START( krull )
 	ROM_LOAD( "fg0.bin",      0x6000, 0x2000, CRC(7402dc19) SHA1(d6d1b8aca8e9ee3bdc57f4474d22b405963909ec) )
 ROM_END
 
-
+#if 0
 ROM_START( kngtmare )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "gv112_rom3_2764.c14c15", 0x8000, 0x2000, CRC(47351270) SHA1(e6ca0b27b8f703cf73aad5f82d3b986823fbda88) )
@@ -2347,7 +2350,7 @@ ROM_START( kngtmare )
 	ROM_LOAD( "gv112_fg1_2764.k5",      0x4000, 0x2000, CRC(724bc3ea) SHA1(305945e7224c3463083c7579a826ec7eba846067) )
 	ROM_LOAD( "gv112_fg0_2764.k4",      0x6000, 0x2000, CRC(0311bbd9) SHA1(0a4f8268dab696bcb25738a482add24fb1f5f09d) )
 ROM_END
-
+#endif
 
 ROM_START( sqbert )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2393,7 +2396,7 @@ ROM_START( qbertqub )
 	ROM_LOAD( "qq-fg0.bin",   0xc000, 0x4000, CRC(6192853f) SHA1(907e62a3835bacda4104dcc1d7e946e4e8e821ef) )
 ROM_END
 
-
+#if 0
 ROM_START( curvebal )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "cb-rom-3.chp", 0x8000, 0x2000, CRC(72ad4d45) SHA1(9537eb360ed1d33d399cc2d8761c36b7d25fdae0) )
@@ -2415,8 +2418,8 @@ ROM_START( curvebal )
 	ROM_LOAD( "cb-fg-1.chp",  0x4000, 0x2000, CRC(1b7b7f94) SHA1(ffb0f163531c2f9d184d8733466d23ab9d48ea2e) )
 	ROM_LOAD( "cb-fg-0.chp",  0x6000, 0x2000, CRC(e3a8230e) SHA1(c256b5ca25dc15c11d574d0ad823b34093933802) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( screwloo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rom4",         0x6000, 0x2000, CRC(744a2513) SHA1(d6e8e016d9af984fae9b6667bedeea069637bd3a) )
@@ -2441,8 +2444,8 @@ ROM_START( screwloo )
 	ROM_LOAD( "fg1",          0x4000, 0x2000, CRC(698c395f) SHA1(46c6700b2943c35c9ac45791652eafbb4a4e059a) )
 	ROM_LOAD( "fg0",          0x6000, 0x2000, CRC(f23269fb) SHA1(9a418a372da18cf33bcfba07202cf2ac7a1dcd1d) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( mach3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "m3rom4.bin",   0x6000, 0x2000, CRC(8bfd5a44) SHA1(61f5c6c39047c1d0296e2cacce2be9525cb47176) )
@@ -2470,8 +2473,8 @@ ROM_START( mach3 )
 	DISK_REGION( "laserdisc" )
 	DISK_IMAGE_READONLY( "mach3", 0, SHA1(d0f72bded7feff5c360f8749d6c27650a6964847) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( cobram3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "bh03",   0x8000, 0x2000, CRC(755cbbf5) SHA1(e3ea146f8c344af1e9bf51548ae4902cb09e589a) )
@@ -2498,8 +2501,8 @@ ROM_START( cobram3 )
 	DISK_REGION( "laserdisc" )
 	DISK_IMAGE_READONLY( "cobra", 0, SHA1(8390498294aca97a5d1769032e7b115d1a42f5d3) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( usvsthem )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "usvs.rm4",     0x6000, 0x2000, CRC(0d7a4072) SHA1(84a7eec31037243185ab40ab269be0f83946ebd5) )
@@ -2527,7 +2530,7 @@ ROM_START( usvsthem )
 	DISK_REGION( "laserdisc" )
 	DISK_IMAGE_READONLY( "usvsthem", 0, SHA1(c52530319dc70486f5ced95c121f1cab872e66d8) )
 ROM_END
-
+#endif
 
 ROM_START( 3stooges )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2555,7 +2558,7 @@ ROM_START( 3stooges )
 	ROM_LOAD( "gv113fg0",     0x6000, 0x2000, CRC(95762c53) SHA1(e486a232e6b62ab21b9c3be521606dea2a451889) )
 ROM_END
 
-
+#if 0
 ROM_START( vidvince )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "gv132_ram4_2732.c9c10",   0x2000, 0x1000, CRC(67a4927b) SHA1(41dfd13ea24bb3b0f8f917f4af5f6b33af1bc2e7) )
@@ -2582,8 +2585,8 @@ ROM_START( vidvince )
 	ROM_LOAD( "gv132_fg1_2764.k5",     0x4000, 0x2000, CRC(ea423550) SHA1(f683ddef80a424cee613ab16334a618d68f4595d) )
 	ROM_LOAD( "gv132_fg0_2764.k4",     0x6000, 0x2000, CRC(74c996a6) SHA1(de72c9dcd6f6d42403ecaad5c202eb85e805dcc5) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( wizwarz )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "gv110_rom4_2764.c16",    0x6000, 0x2000, CRC(e4e6c29b) SHA1(8cc7b04afb613149c3d2fe160dc0ed1d3fe005af) )
@@ -2608,7 +2611,7 @@ ROM_START( wizwarz )
 	ROM_LOAD( "gv110_fg1_2764.k5",      0x4000, 0x2000, CRC(b947cf84) SHA1(7b04ebb408a230696dcc77c6f5b6b46e5b9ae7ea) )
 	ROM_LOAD( "gv110_fg0_2764.k4",      0x6000, 0x2000, CRC(f7ba0fcb) SHA1(73d656ac4a4a2bc8d1f04d00c8af0d808ea31388) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -2635,20 +2638,20 @@ static DRIVER_INIT( stooges )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x05803, 0x05803, 0, 0x07f8, stooges_output_w);
 }
 
-
+#if 0
 static DRIVER_INIT( screwloo )
 {
 	gottlieb_gfxcharlo = 0;
 	gottlieb_gfxcharhi = 1;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( vidvince )
 {
 	gottlieb_gfxcharlo = 1;
 	gottlieb_gfxcharhi = 0;
 }
-
+#endif
 
 
 /*************************************
@@ -2660,27 +2663,27 @@ static DRIVER_INIT( vidvince )
 /* games using rev 1 sound board */
 GAME( 1982, reactor,   0,        reactor,   reactor,  ramtiles, ROT0,   "Gottlieb", "Reactor", GAME_IMPERFECT_SOUND )
 GAME( 1982, qbert,     0,        qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert (US set 1)", GAME_IMPERFECT_SOUND )
-GAME( 1982, qberta,    qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert (US set 2)", GAME_IMPERFECT_SOUND )
-GAME( 1982, qbertj,    qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb (Konami license)", "Q*bert (Japan)", GAME_IMPERFECT_SOUND )
-GAME( 1982, myqbert,   qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Mello Yello Q*bert", GAME_IMPERFECT_SOUND )
-GAME( 1982, qberttst,  qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert (early test version)", GAME_IMPERFECT_SOUND )
-GAME( 1982, qbtrktst,  qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert Board Input Test Rom", GAME_IMPERFECT_SOUND )
+//GAME( 1982, qberta,    qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert (US set 2)", GAME_IMPERFECT_SOUND )
+//GAME( 1982, qbertj,    qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb (Konami license)", "Q*bert (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1982, myqbert,   qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Mello Yello Q*bert", GAME_IMPERFECT_SOUND )
+//GAME( 1982, qberttst,  qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert (early test version)", GAME_IMPERFECT_SOUND )
+//GAME( 1982, qbtrktst,  qbert,    qbert,     qbert,    romtiles, ROT270, "Gottlieb", "Q*bert Board Input Test Rom", GAME_IMPERFECT_SOUND )
 GAME( 1982, insector,  0,        gottlieb1, insector, romtiles, ROT0,   "Gottlieb", "Insector (prototype)", 0 )
-GAME( 1982, tylz,      0,        qbert,     tylz,     romtiles, ROT0,   "Mylstar",  "Tylz (prototype)", GAME_IMPERFECT_SOUND ) // modified sound hw?
+//GAME( 1982, tylz,      0,        qbert,     tylz,     romtiles, ROT0,   "Mylstar",  "Tylz (prototype)", GAME_IMPERFECT_SOUND ) // modified sound hw?
 GAME( 1984, argusg,    0,        gottlieb1, argusg,   ramtiles, ROT0,   "Gottlieb", "Argus (Gottlieb, prototype)" , 0) // aka Guardian / Protector?
 GAME( 1983, mplanets,  0,        gottlieb1, mplanets, romtiles, ROT270, "Gottlieb", "Mad Planets", 0 )
-GAME( 1983, mplanetsuk,mplanets, gottlieb1, mplanets, romtiles, ROT270, "Gottlieb (Taitel license)", "Mad Planets (UK)", 0 )
+//GAME( 1983, mplanetsuk,mplanets, gottlieb1, mplanets, romtiles, ROT270, "Gottlieb (Taitel license)", "Mad Planets (UK)", 0 )
 GAME( 1983, krull,     0,        gottlieb1, krull,    ramtiles, ROT270, "Gottlieb", "Krull", 0 )
-GAME( 1983, kngtmare,  0,        gottlieb1, kngtmare, romtiles, ROT0,   "Gottlieb", "Knightmare (prototype)", GAME_NO_SOUND )
+//GAME( 1983, kngtmare,  0,        gottlieb1, kngtmare, romtiles, ROT0,   "Gottlieb", "Knightmare (prototype)", GAME_NO_SOUND )
 GAME( 1983, sqbert,    0,        qbert,     qbert,    romtiles, ROT270, "Mylstar", "Faster, Harder, More Challenging Q*bert (prototype)", GAME_IMPERFECT_SOUND )
 GAME( 1983, qbertqub,  0,        qbert,     qbertqub, romtiles, ROT270, "Mylstar", "Q*bert's Qubes", GAME_IMPERFECT_SOUND )
-GAME( 1984, curvebal,  0,        gottlieb1, curvebal, romtiles, ROT270, "Mylstar", "Curve Ball", 0 )
+//GAME( 1984, curvebal,  0,        gottlieb1, curvebal, romtiles, ROT270, "Mylstar", "Curve Ball", 0 )
 
 /* games using rev 2 sound board */
-GAME( 1983, screwloo, 0,        screwloo,  screwloo, screwloo, ROT0,   "Mylstar", "Screw Loose (prototype)", 0 )
-GAME( 1983, mach3,    0,        g2laser,   mach3,    romtiles, ROT0,   "Mylstar", "M.A.C.H. 3", 0 )
-GAME( 1984, cobram3,  cobra,    cobram3,   cobram3,  romtiles, ROT0,   "Data East","Cobra Command (M.A.C.H. 3 hardware)", 0 )
-GAME( 1984, usvsthem, 0,        g2laser,   usvsthem, romtiles, ROT0,   "Mylstar", "Us vs. Them", 0 )
+//GAME( 1983, screwloo, 0,        screwloo,  screwloo, screwloo, ROT0,   "Mylstar", "Screw Loose (prototype)", 0 )
+//GAME( 1983, mach3,    0,        g2laser,   mach3,    romtiles, ROT0,   "Mylstar", "M.A.C.H. 3", 0 )
+//GAME( 1984, cobram3,  cobra,    cobram3,   cobram3,  romtiles, ROT0,   "Data East","Cobra Command (M.A.C.H. 3 hardware)", 0 )
+//GAME( 1984, usvsthem, 0,        g2laser,   usvsthem, romtiles, ROT0,   "Mylstar", "Us vs. Them", 0 )
 GAME( 1984, 3stooges, 0,        gottlieb2, 3stooges, stooges,  ROT0,   "Mylstar", "The Three Stooges In Brides Is Brides", 0 )
-GAME( 1984, vidvince, 0,        gottlieb2, vidvince, vidvince, ROT0,   "Mylstar", "Video Vince and the Game Factory (prototype)", GAME_IMPERFECT_GRAPHICS ) // sprite wrapping issues
-GAME( 1984, wizwarz,  0,        gottlieb2, wizwarz,  romtiles, ROT0,   "Mylstar", "Wiz Warz (prototype)", 0 )
+//GAME( 1984, vidvince, 0,        gottlieb2, vidvince, vidvince, ROT0,   "Mylstar", "Video Vince and the Game Factory (prototype)", GAME_IMPERFECT_GRAPHICS ) // sprite wrapping issues
+//GAME( 1984, wizwarz,  0,        gottlieb2, wizwarz,  romtiles, ROT0,   "Mylstar", "Wiz Warz (prototype)", 0 )

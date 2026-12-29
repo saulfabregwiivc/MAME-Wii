@@ -305,13 +305,13 @@ static READ8_HANDLER( spinner_input_r )
  *  Eliminator 4-player controls
  *
  *************************************/
-
+#if 0
 static CUSTOM_INPUT( elim4_joint_coin_r )
 {
 	return (input_port_read(field->port->machine, "COINS") & 0xf) != 0xf;
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( elim4_input_r )
 {
 	UINT8 result = 0;
@@ -336,7 +336,7 @@ static READ8_HANDLER( elim4_input_r )
 	/* LS240 has inverting outputs */
 	return (result ^ 0xff);
 }
-
+#endif
 
 
 /*************************************
@@ -529,7 +529,7 @@ static INPUT_PORTS_START( elim2 )
 	PORT_DIPSETTING(	0x01, DEF_STR( Upright ))		// This switch is not documented in the manual
 	PORT_DIPSETTING(	0x00, DEF_STR( Cocktail ))
 	PORT_DIPUNUSED_DIPLOC( 0x02, 0x02, "SW1:7" )		// Unused according to manual
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ))			PORT_DIPLOCATION("SW1:6,5")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ))			PORT_DIPLOCATION("SW1:6,5")
 	PORT_DIPSETTING(	0x04, "3" )
 	PORT_DIPSETTING(	0x08, "4" )
 	PORT_DIPSETTING(	0x0c, "5" )
@@ -538,7 +538,7 @@ static INPUT_PORTS_START( elim2 )
 	PORT_DIPSETTING(	0x10, DEF_STR( Medium ))
 	PORT_DIPSETTING(	0x20, DEF_STR( Hard ))
 	PORT_DIPSETTING(	0x30, DEF_STR( Hardest ))
-	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(	0xc0, DEF_STR( None ))
 	PORT_DIPSETTING(	0x80, "10000" )
 	PORT_DIPSETTING(	0x40, "20000" )
@@ -550,7 +550,7 @@ static INPUT_PORTS_START( elim2 )
 	PORT_BIT( 0x04, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( elim2c )
 	PORT_INCLUDE( elim2 )
 
@@ -568,8 +568,8 @@ static INPUT_PORTS_START( elim2c )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_JOYSTICK_LEFT ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( elim4 )
 	PORT_INCLUDE( g80v_generic )
 
@@ -592,7 +592,7 @@ static INPUT_PORTS_START( elim4 )
 	PORT_DIPSETTING(	0x01, DEF_STR( Upright ))		// This switch is not documented in the manual
 	PORT_DIPSETTING(	0x00, DEF_STR( Cocktail ))
 	PORT_DIPUNUSED_DIPLOC( 0x02, 0x02, "SW1:7" )		// This switch is not documented in the manual
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ))			PORT_DIPLOCATION("SW1:6,5")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ))			PORT_DIPLOCATION("SW1:6,5")
 	PORT_DIPSETTING(	0x04, "3" )
 	PORT_DIPSETTING(	0x08, "4" )
 	PORT_DIPSETTING(	0x0c, "5" )
@@ -601,7 +601,7 @@ static INPUT_PORTS_START( elim4 )
 	PORT_DIPSETTING(	0x10, DEF_STR( Medium ))
 	PORT_DIPSETTING(	0x20, DEF_STR( Hard ))
 	PORT_DIPSETTING(	0x30, DEF_STR( Hardest ))
-	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(	0xc0, DEF_STR( None ))
 	PORT_DIPSETTING(	0x80, "10000" )
 	PORT_DIPSETTING(	0x40, "20000" )
@@ -640,7 +640,7 @@ static INPUT_PORTS_START( elim4 )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_COIN4 ) PORT_IMPULSE(1)
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spacfury )
 	PORT_INCLUDE( g80v_generic )
@@ -670,7 +670,7 @@ static INPUT_PORTS_START( spacfury )
 	PORT_DIPSETTING(	0x10, DEF_STR( Medium ))
 	PORT_DIPSETTING(	0x20, DEF_STR( Hard ))
 	PORT_DIPSETTING(	0x30, DEF_STR( Hardest ))
-	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(	0x00, "10000" )
 	PORT_DIPSETTING(	0x40, "20000" )
 	PORT_DIPSETTING(	0x80, "30000" )
@@ -704,7 +704,7 @@ static INPUT_PORTS_START( zektor )
 	PORT_DIPSETTING(	0x10, DEF_STR( Medium ))
 	PORT_DIPSETTING(	0x20, DEF_STR( Hard ))
 	PORT_DIPSETTING(	0x30, DEF_STR( Hardest ))
-	PORT_DIPNAME( 0xc0, 0x80, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
+	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Bonus_Life ))	PORT_DIPLOCATION("SW1:2,1")
 	PORT_DIPSETTING(	0x00, DEF_STR( None ))			// These switches are not documented in the manual
 	PORT_DIPSETTING(	0xc0, "10000" )
 	PORT_DIPSETTING(	0x80, "20000" )
@@ -1024,6 +1024,7 @@ ROM_START( elim2 )
 	ROM_LOAD( "pr-82.cpu-u15", 0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 ROM_END
 
+#if 0
 ROM_START( elim2a )
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "969.cpu-u25",    0x0000, 0x0800, CRC(411207f2) SHA1(2a082be4052b5d8f365abd0a51ea805d270d1189) )
@@ -1045,7 +1046,8 @@ ROM_START( elim2a )
 	ROM_LOAD( "s-c.xyt-u39",    0x0000, 0x0400, CRC(56484d19) SHA1(61f43126fdcfc230638ed47085ae037a098e6781) )	/* sine table */
 	ROM_LOAD( "pr-82.cpu-u15",  0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 ROM_END
-
+#endif
+#if 0
 ROM_START( elim2c )
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "969t.cpu-u25",  0x0000, 0x0800, CRC(896a615c) SHA1(542386196eca9fd822e36508e173201ee8a962ed) )
@@ -1067,7 +1069,8 @@ ROM_START( elim2c )
 	ROM_LOAD( "s-c.xyt-u39",   0x0000, 0x0400, CRC(56484d19) SHA1(61f43126fdcfc230638ed47085ae037a098e6781) )	/* sine table */
 	ROM_LOAD( "pr-82.cpu-u15", 0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 ROM_END
-
+#endif
+#if 0
 ROM_START( elim4 )
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "1390.cpu-u25",  0x0000, 0x0800, CRC(97010c3e) SHA1(b07db05abf48461b633bbabe359a973a5bc6da13) )
@@ -1090,7 +1093,8 @@ ROM_START( elim4 )
 	ROM_LOAD( "s-c.xyt-u39",   0x0000, 0x0400, CRC(56484d19) SHA1(61f43126fdcfc230638ed47085ae037a098e6781) )	/* sine table */
 	ROM_LOAD( "pr-82.cpu-u15", 0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 ROM_END
-
+#endif
+#if 0
 ROM_START( elim4p )
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "1390.cpu-u25",  0x0000, 0x0800, CRC(97010c3e) SHA1(b07db05abf48461b633bbabe359a973a5bc6da13) )
@@ -1113,7 +1117,7 @@ ROM_START( elim4p )
 	ROM_LOAD( "s-c.xyt-u39",   0x0000, 0x0400, CRC(56484d19) SHA1(61f43126fdcfc230638ed47085ae037a098e6781) )	/* sine table */
 	ROM_LOAD( "pr-82.cpu-u15", 0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 ROM_END
-
+#endif
 
 ROM_START( spacfury ) /* Revision C */
 	ROM_REGION( 0xc000, "maincpu", 0 )
@@ -1142,6 +1146,7 @@ ROM_START( spacfury ) /* Revision C */
 	ROM_LOAD( "6331.speech-u30", 0x0420, 0x0020, CRC(adcb81d0) SHA1(74b0efc7e8362b0c98e54a6107981cff656d87e1) )	/* speech board addressing */
 ROM_END
 
+#if 0
 ROM_START( spacfurya ) /* Revision A */
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "969a.cpu-u25",    0x0000, 0x0800, CRC(896a615c) SHA1(542386196eca9fd822e36508e173201ee8a962ed) )
@@ -1168,7 +1173,8 @@ ROM_START( spacfurya ) /* Revision A */
 	ROM_LOAD( "pr-82.cpu-u15",   0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 	ROM_LOAD( "6331.speech-u30", 0x0420, 0x0020, CRC(adcb81d0) SHA1(74b0efc7e8362b0c98e54a6107981cff656d87e1) )	/* speech board addressing */
 ROM_END
-
+#endif
+#if 0
 ROM_START( spacfuryb ) /* Revision B */
 	ROM_REGION( 0xc000, "maincpu", 0 )
 	ROM_LOAD( "969a.cpu-u25",    0x0000, 0x0800, CRC(896a615c) SHA1(542386196eca9fd822e36508e173201ee8a962ed) )
@@ -1195,7 +1201,7 @@ ROM_START( spacfuryb ) /* Revision B */
 	ROM_LOAD( "pr-82.cpu-u15",   0x0400, 0x0020, CRC(c609b79e) SHA1(49dbcbb607079a182d7eb396c0da097166ea91c9) )	/* CPU board addressing */
 	ROM_LOAD( "6331.speech-u30", 0x0420, 0x0020, CRC(adcb81d0) SHA1(74b0efc7e8362b0c98e54a6107981cff656d87e1) )	/* speech board addressing */
 ROM_END
-
+#endif
 
 ROM_START( zektor )
 	ROM_REGION( 0xc000, "maincpu", 0 )
@@ -1329,7 +1335,7 @@ static DRIVER_INIT( elim2 )
 	memory_install_write8_handler(iospace, 0x3f, 0x3f, 0, 0, elim2_sh_w);
 }
 
-
+#if 0
 static DRIVER_INIT( elim4 )
 {
 	const address_space *iospace = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO);
@@ -1346,7 +1352,7 @@ static DRIVER_INIT( elim4 )
 	memory_install_write8_handler(iospace, 0xf8, 0xf8, 0, 0, spinner_select_w);
 	memory_install_read8_handler(iospace, 0xfc, 0xfc, 0, 0, elim4_input_r);
 }
-
+#endif
 
 static DRIVER_INIT( spacfury )
 {
@@ -1435,13 +1441,13 @@ static DRIVER_INIT( startrek )
  *************************************/
 
 GAME( 1981, elim2,	  0,        elim2,    elim2,    elim2,    ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (2 Players, set 1)", GAME_IMPERFECT_SOUND )
-GAME( 1981, elim2a,   elim2,    elim2,    elim2,    elim2,    ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (2 Players, set 2)", GAME_IMPERFECT_SOUND )
-GAME( 1981, elim2c,	  elim2,	elim2,	  elim2c,	elim2,	  ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (2 Players, cocktail)", GAME_IMPERFECT_SOUND )
-GAME( 1981, elim4,	  elim2,    elim2,    elim4,    elim4,    ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (4 Players)", GAME_IMPERFECT_SOUND )
-GAME( 1981, elim4p,	  elim2,	elim2,	  elim4,	elim4,	  ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (4 Players, prototype)", GAME_IMPERFECT_SOUND )
+//GAME( 1981, elim2a,   elim2,    elim2,    elim2,    elim2,    ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (2 Players, set 2)", GAME_IMPERFECT_SOUND )
+//GAME( 1981, elim2c,	  elim2,	elim2,	  elim2c,	elim2,	  ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (2 Players, cocktail)", GAME_IMPERFECT_SOUND )
+//GAME( 1981, elim4,	  elim2,    elim2,    elim4,    elim4,    ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (4 Players)", GAME_IMPERFECT_SOUND )
+//GAME( 1981, elim4p,	  elim2,	elim2,	  elim4,	elim4,	  ORIENTATION_FLIP_Y,   "Gremlin", "Eliminator (4 Players, prototype)", GAME_IMPERFECT_SOUND )
 GAME( 1981, spacfury, 0,        spacfury, spacfury, spacfury, ORIENTATION_FLIP_Y,   "Sega", "Space Fury (revision C)", GAME_IMPERFECT_SOUND )
-GAME( 1981, spacfurya,spacfury, spacfury, spacfury, spacfury, ORIENTATION_FLIP_Y,   "Sega", "Space Fury (revision A)", GAME_IMPERFECT_SOUND )
-GAME( 1981, spacfuryb,spacfury, spacfury, spacfury, spacfury, ORIENTATION_FLIP_Y,   "Sega", "Space Fury (revision B)", GAME_IMPERFECT_SOUND )
+//GAME( 1981, spacfurya,spacfury, spacfury, spacfury, spacfury, ORIENTATION_FLIP_Y,   "Sega", "Space Fury (revision A)", GAME_IMPERFECT_SOUND )
+//GAME( 1981, spacfuryb,spacfury, spacfury, spacfury, spacfury, ORIENTATION_FLIP_Y,   "Sega", "Space Fury (revision B)", GAME_IMPERFECT_SOUND )
 GAME( 1982, zektor,   0,        zektor,   zektor,   zektor,   ORIENTATION_FLIP_Y,   "Sega", "Zektor (revision B)", GAME_IMPERFECT_SOUND )
 GAME( 1982, tacscan,  0,        tacscan,  tacscan,  tacscan,  ORIENTATION_FLIP_X ^ ROT270, "Sega", "Tac/Scan", GAME_IMPERFECT_SOUND )
 GAME( 1982, startrek, 0,        startrek, startrek, startrek, ORIENTATION_FLIP_Y,   "Sega", "Star Trek", GAME_IMPERFECT_SOUND )

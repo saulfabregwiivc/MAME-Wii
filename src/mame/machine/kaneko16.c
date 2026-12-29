@@ -2043,11 +2043,13 @@ DRIVER_INIT(calc3_scantables)
 	for (x=0;x<numregions;x++)
 	{
 		UINT8* tmpdstram = (UINT8*)malloc(0x2000);
-		int length;
-		memset(tmpdstram, 0x00,0x2000);
-		length = calc3_decompress_table(machine, x, tmpdstram, 0);
-
 #if CALC3_VERBOSE_OUTPUT
+		int length;
+#endif
+		memset(tmpdstram, 0x00,0x2000);
+		
+#if CALC3_VERBOSE_OUTPUT
+		length = calc3_decompress_table(machine, x, tmpdstram, 0);
 		// dump to file
 		if (length)
 		{
@@ -2074,6 +2076,8 @@ DRIVER_INIT(calc3_scantables)
 				fclose(fp);
 			}
 		}
+#else
+		calc3_decompress_table(machine, x, tmpdstram, 0);
 #endif
 		free(tmpdstram);
 	}

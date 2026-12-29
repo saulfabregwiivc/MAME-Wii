@@ -171,8 +171,7 @@ static INPUT_PORTS_START( appoooh )
 	PORT_DIPSETTING(    0x80, DEF_STR( Hard ) )
 INPUT_PORTS_END
 
-
-
+#if 0
 static const gfx_layout charlayout =
 {
 	8,8,	/* 8*8 characters */
@@ -183,7 +182,8 @@ static const gfx_layout charlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8	/* every char takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout spritelayout =
 {
 	16,16,	/* 8*8 characters */
@@ -196,15 +196,15 @@ static const gfx_layout spritelayout =
 	  16*8, 17*8, 18*8, 19*8, 20*8, 21*8, 22*8, 23*8 },
 	32*8	/* every char takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static GFXDECODE_START( appoooh )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,        0, 32 )
 	GFXDECODE_ENTRY( "gfx2", 0, charlayout,     32*8, 32 )
 	GFXDECODE_ENTRY( "gfx1", 0, spritelayout,      0, 32 )
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout,   32*8, 32 )
 GFXDECODE_END
-
-
+#endif
 
 static const msm5205_interface msm5205_config =
 {
@@ -221,8 +221,7 @@ static MACHINE_START( appoooh )
 	state_save_register_global(machine, appoooh_adpcm_address);
 }
 
-
-
+#if 0
 static MACHINE_DRIVER_START( appoooh )
 
 	/* basic machine hardware */
@@ -263,7 +262,7 @@ static MACHINE_DRIVER_START( appoooh )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 /*
 
 Robo Wres 2001
@@ -473,7 +472,7 @@ MACHINE_DRIVER_END
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( appoooh )
 	ROM_REGION( 0x14000, "maincpu", 0 )	/* 64k for code + 16k bank */
 	ROM_LOAD( "epr-5906.bin", 0x00000, 0x2000, CRC(fffae7fe) SHA1(b4bb60eb6331e503759bd963eafefa69331d6b86) )
@@ -508,6 +507,7 @@ ROM_START( appoooh )
 	ROM_LOAD( "epr-5904.bin", 0x6000, 0x2000, CRC(9988f2ae) SHA1(f70786a46515feb92fe168fc6c4334ab105c05b2) )
 	ROM_LOAD( "epr-5905.bin", 0x8000, 0x2000, CRC(fb5cd70e) SHA1(c2b069ca29b78b845d0c35c7f7452b70c93cb867) )
 ROM_END
+#endif
 
 ROM_START( robowres )
 	ROM_REGION( 0x1c000, "maincpu", 0 )	/* 64k for code + 16k bank */
@@ -536,6 +536,7 @@ ROM_START( robowres )
 	ROM_LOAD( "epr-7543.12b", 0x00000, 0x8000, CRC(4d108c49) SHA1(a7c3c5a5ad36917ea7f6d917377c2392fa9beea3) )
 ROM_END
 
+#if 0
 ROM_START( robowresb )
 	ROM_REGION( 0x1c000+0x8000, "maincpu", 0 )	/* 64k for code + 16k bank */
 	ROM_LOAD( "dg4.e13",      0x00000, 0x8000, CRC(f7585d4f) SHA1(718879f8262681b6b66968eb49a0fb04fda5160b) )
@@ -563,19 +564,20 @@ ROM_START( robowresb )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* adpcm voice data */
 	ROM_LOAD( "epr-7543.12b", 0x00000, 0x8000, CRC(4d108c49) SHA1(a7c3c5a5ad36917ea7f6d917377c2392fa9beea3) )
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT(robowres){
 	robowres_decode(machine, "maincpu");
 }
 
+#if 0
 static DRIVER_INIT(robowrb){
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
 	memory_set_decrypted_region(space, 0x0000, 0x7fff, memory_region(machine, "maincpu") + 0x1c000);
 }
+#endif
 
 
-GAME( 1984, appoooh,  0,        appoooh,  appoooh,  0,        ROT0, "[Sanritsu] Sega", "Appoooh", GAME_SUPPORTS_SAVE )
+//GAME( 1984, appoooh,  0,        appoooh,  appoooh,  0,        ROT0, "[Sanritsu] Sega", "Appoooh", GAME_SUPPORTS_SAVE )
 GAME( 1986, robowres, 0,        robowres, robowres, robowres, ROT0, "Sega", "Robo Wres 2001", GAME_SUPPORTS_SAVE )
-GAME( 1986, robowresb,robowres, robowres, robowres, robowrb,  ROT0, "bootleg", "Robo Wres 2001 (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, robowresb,robowres, robowres, robowres, robowrb,  ROT0, "bootleg", "Robo Wres 2001 (bootleg)", GAME_SUPPORTS_SAVE )

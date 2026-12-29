@@ -30,6 +30,7 @@ dy_4.bin
 dy_5.bin
 dy_6.bin (near Z80)
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -261,5 +262,7 @@ static DRIVER_INIT( dynadice )
 			gfx2[(i<<3)+j]=(gfx1[i]&(0x80>>j))?(usr1[i]&7):(usr1[i]>>4);
 
 }
+#endif
 
-GAME( 19??, dynadice, 0, dynadice, dynadice, dynadice, ROT90, "<unknown>", "Dynamic Dice", 0 )
+
+//GAME( 19??, dynadice, 0, dynadice, dynadice, dynadice, ROT90, "<unknown>", "Dynamic Dice", 0 )

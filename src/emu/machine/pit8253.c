@@ -47,8 +47,9 @@ enum {
 
 
 /* device tags */
+#if 0
 static const char * const device_tags[NUM_TYPES] = { "pit8253", "pit8254" };
-
+#endif
 
 struct pit8253_timer
 {

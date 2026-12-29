@@ -595,9 +595,6 @@ static DRIVER_INIT( badlands )
  *  Game driver(s)
  *
  *************************************/
-
-GAME( 1989, badlands, 0, badlands, badlands, badlands, ROT0, "Atari Games", "Bad Lands", 0 )
-
 /* Badlands - Playmark Bootleg support - split this into its own file?
 
  Year: 1989
@@ -624,13 +621,14 @@ GAME( 1989, badlands, 0, badlands, badlands, badlands, ROT0, "Atari Games", "Bad
  This romset comes from a bootleg pcb produced by Playmark.This pcb was been modified to use as control standard joysticks instead of steering wheels.Game differences are: Copyright string removed.
 
 */
-
+#if 0
 static READ16_HANDLER( badlandb_unk_r )
 {
 
 	return 0xffff;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bootleg_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 
@@ -656,8 +654,8 @@ static ADDRESS_MAP_START( bootleg_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfff000, 0xfff1ff) AM_RAM_WRITE(atarimo_0_spriteram_expanded_w) AM_BASE(&atarimo_0_spriteram)
 	AM_RANGE(0xfff200, 0xffffff) AM_RAM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static const gfx_layout pflayout_bootleg =
 {
 	8,8,
@@ -668,18 +666,20 @@ static const gfx_layout pflayout_bootleg =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( badlandb )
 	GFXDECODE_ENTRY( "gfx1", 0, pflayout_bootleg,    0, 8 )
 	GFXDECODE_ENTRY( "gfx2", 0, molayout,  128, 8 )
 GFXDECODE_END
-
+#endif
+#if 0
 static void update_interrupts_bootleg(running_machine *machine)
 {
 	cputag_set_input_line(machine, "maincpu", 1, atarigen_video_int_state ? ASSERT_LINE : CLEAR_LINE);
 }
-
-
+#endif
+#if 0
 static void scanline_update_bootleg(const device_config *screen, int scanline)
 {
 	/* sound IRQ is on 32V */
@@ -688,9 +688,8 @@ static void scanline_update_bootleg(const device_config *screen, int scanline)
 //  else if (!(input_port_read(machine, "FE4000") & 0x40))
 //      atarigen_6502_irq_gen(cputag_get_cpu(screen->machine, "audiocpu"));
 }
-
-
-
+#endif
+#if 0
 static MACHINE_RESET( badlandb )
 {
 //  pedal_value[0] = pedal_value[1] = 0x80;
@@ -702,7 +701,8 @@ static MACHINE_RESET( badlandb )
 //  atarigen_sound_io_reset(cputag_get_cpu(machine, "audiocpu"));
 //  memcpy(bank_base, &bank_source_data[0x0000], 0x1000);
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( badlandb )
 
 	/* basic machine hardware */
@@ -737,10 +737,10 @@ static MACHINE_DRIVER_START( badlandb )
 	MDRV_SOUND_ROUTE(0, "mono", 0.30)
 	MDRV_SOUND_ROUTE(1, "mono", 0.30)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /* bootleg by Playmark, uses Joystick controls */
+#if 0
 ROM_START( badlandsb )
 	/* bootleg 68k Program */
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 4*64k for 68000 code */
@@ -771,12 +771,13 @@ ROM_START( badlandsb )
 	ROM_LOAD16_BYTE( "blb39.ic68", 0x10000, 0x10000, CRC(f398f2d7) SHA1(1eef64680101888425490eb4d5b86072e59753cf) )
 	ROM_LOAD16_BYTE( "blb40.ic35", 0x00000, 0x10000, CRC(b47679ee) SHA1(0bd7d40dad214c54021c2014efbd374a7e4c7a3f) )
 ROM_END
-
-
+#endif
+#if 0
 static DRIVER_INIT( badlandb )
 {
 	atarigen_eeprom_default = NULL;
 }
+#endif
 
-
-GAME( 1989, badlandsb, badlands, badlandb, badlands, badlandb, ROT0, "[Atari Games] (Playmark bootleg)", "Bad Lands (bootleg)", GAME_NOT_WORKING )
+GAME( 1989, badlands, 0, badlands, badlands, badlands, ROT0, "Atari Games", "Bad Lands", 0 )
+//GAME( 1989, badlandsb, badlands, badlandb, badlands, badlandb, ROT0, "[Atari Games] (Playmark bootleg)", "Bad Lands (bootleg)", GAME_NOT_WORKING )

@@ -5,6 +5,7 @@
     driver by Aaron Giles
 
 **************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/tms34010/tms34010.h"
@@ -385,7 +386,7 @@ ROM_START( xtheball )
 	ROM_LOAD16_BYTE( "xtb-2l.ic10", 0x200000, 0x80000, CRC(e2545a19) SHA1(c2fe5adf7a174cec6aad63baa1b92761ef21d5a4) )
 	ROM_LOAD16_BYTE( "xtb-2h.ic11", 0x200001, 0x80000, CRC(50c27558) SHA1(ecfb7d918868d35a8cde45f7d04fdfc3ffc06328) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -394,4 +395,4 @@ ROM_END
  *
  *************************************/
 
-GAME( 1991, xtheball, 0, xtheball, xtheball, 0,  ROT0, "Rare", "X the Ball", 0 )
+//GAME( 1991, xtheball, 0, xtheball, xtheball, 0,  ROT0, "Rare", "X the Ball", 0 )

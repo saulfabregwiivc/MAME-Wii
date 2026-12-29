@@ -45,6 +45,7 @@ ToDo:
 
 
 ****************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6809/m6809.h"
@@ -408,5 +409,7 @@ static DRIVER_INIT(chanbara )
 		dst[i+0x2000] = (src[i+0x1000]&0x0f)<<4;
 	}
 }
+#endif
 
-GAME( 1985, chanbara, 0,		chanbara, chanbara, chanbara, ROT270, "Data East", "Chanbara", 0 )
+
+//GAME( 1985, chanbara, 0,		chanbara, chanbara, chanbara, ROT270, "Data East", "Chanbara", 0 )

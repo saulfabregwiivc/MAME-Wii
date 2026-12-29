@@ -659,15 +659,16 @@ static void generate_sound_irq(const device_config *device, int state)
  *  Machine initialization
  *
  *************************************/
-
+#if 0
 static TIMER_CALLBACK( behind_the_beam_update );
-
-
+#endif
+#if 0
 static MACHINE_START( sstrike )
 {
 	/* we need to update behind the beam as well */
 	timer_set(machine, video_screen_get_time_until_pos(machine->primary_screen, 0, 0), NULL, 32, behind_the_beam_update);
 }
+#endif
 
 static MACHINE_RESET( itech8 )
 {
@@ -701,7 +702,7 @@ static MACHINE_RESET( itech8 )
  *  Bank switching
  *
  *************************************/
-
+#if 0
 static TIMER_CALLBACK( behind_the_beam_update )
 {
 	int scanline = param >> 8;
@@ -717,7 +718,7 @@ static TIMER_CALLBACK( behind_the_beam_update )
 	/* set a new timer */
 	timer_set(machine, video_screen_get_time_until_pos(machine->primary_screen, scanline, 0), NULL, (scanline << 8) + interval, behind_the_beam_update);
 }
-
+#endif
 
 
 /*************************************
@@ -736,13 +737,13 @@ static WRITE8_HANDLER( blitter_w )
 	itech8_blitter_w(space, offset, data);
 }
 
-
+#if 0
 static WRITE8_HANDLER( rimrockn_bank_w )
 {
 	/* banking is controlled here instead of by the blitter output */
 	memory_set_bankptr(space->machine, 1, &memory_region(space->machine, "maincpu")[0x4000 + 0xc000 * (data & 3)]);
 }
-
+#endif
 
 
 /*************************************
@@ -817,7 +818,7 @@ static WRITE8_HANDLER( sound_data_w )
 	timer_call_after_resynch(space->machine, NULL, data, delayed_sound_data_w);
 }
 
-
+#if 0
 static WRITE8_HANDLER( gtg2_sound_data_w )
 {
 	/* on the later GTG2 board, they swizzle the data lines */
@@ -827,7 +828,7 @@ static WRITE8_HANDLER( gtg2_sound_data_w )
 	       ((data & 0x02) << 5);
 	timer_call_after_resynch(space->machine, NULL, data, delayed_sound_data_w);
 }
-
+#endif
 
 static READ8_HANDLER( sound_data_r )
 {
@@ -925,6 +926,7 @@ ADDRESS_MAP_END
 
 
 /*------ Golden Tee Golf II 1992 layout ------*/
+#if 0
 static ADDRESS_MAP_START( gtg2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0100, 0x0100) AM_READ_PORT("40") AM_WRITE(itech8_nmi_ack_w)
 	AM_RANGE(0x0120, 0x0120) AM_READ_PORT("60") AM_WRITE(itech8_page_w)
@@ -938,7 +940,7 @@ static ADDRESS_MAP_START( gtg2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x2000, 0x3fff) AM_RAM AM_BASE(&main_ram) AM_SIZE(&main_ram_size)
 	AM_RANGE(0x4000, 0xffff) AM_ROMBANK(1)
 ADDRESS_MAP_END
-
+#endif
 
 /*------ Ninja Clowns layout ------*/
 static ADDRESS_MAP_START( ninclown_map, ADDRESS_SPACE_PROGRAM, 16 )
@@ -964,6 +966,7 @@ ADDRESS_MAP_END
  *************************************/
 
 /*------ YM2203-based sound ------*/
+#if 0
 static ADDRESS_MAP_START( sound2203_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0000) AM_WRITENOP
 	AM_RANGE(0x1000, 0x1000) AM_READ(sound_data_r)
@@ -972,7 +975,7 @@ static ADDRESS_MAP_START( sound2203_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x4000) AM_DEVREADWRITE("oki", okim6295_r, okim6295_w)
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 /*------ YM2608B-based sound ------*/
 static ADDRESS_MAP_START( sound2608b_map, ADDRESS_SPACE_PROGRAM, 8 )
@@ -1014,17 +1017,17 @@ ADDRESS_MAP_END
  *  Other CPU memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( slikz80_mem_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7ff) AM_ROM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( slikz80_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READWRITE(slikz80_port_r, slikz80_port_w)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -1032,7 +1035,7 @@ ADDRESS_MAP_END
  *  Port definitions
  *
  *************************************/
-
+#if 0
 static INPUT_PORTS_START( wfortune )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1060,7 +1063,7 @@ static INPUT_PORTS_START( wfortune )
 	PORT_START("AN_F")	/* analog F */
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(75) PORT_KEYDELTA(10) PORT_COCKTAIL PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( grmatch )
 	PORT_START("40")
@@ -1099,7 +1102,7 @@ static INPUT_PORTS_START( grmatch )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( stratab )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1135,15 +1138,16 @@ static INPUT_PORTS_START( stratab )
 	PORT_START("AN_F")	/* analog F */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_X ) PORT_SENSITIVITY(25) PORT_KEYDELTA(32) PORT_RESET PORT_REVERSE PORT_COCKTAIL PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( gtg_mux )
 {
 	const char *tag1 = (const char *)param;
 	const char *tag2 = tag1 + strlen(tag1) + 1;
 	return input_port_read(field->port->machine, tag1) & input_port_read(field->port->machine, tag2);
 }
-
+#endif
+#if 0
 static INPUT_PORTS_START( gtg )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1179,8 +1183,8 @@ static INPUT_PORTS_START( gtg )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_COCKTAIL PORT_PLAYER(2)
 	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_NAME("P2 Swing") PORT_COCKTAIL PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( gtgt )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1206,8 +1210,8 @@ static INPUT_PORTS_START( gtgt )
 	PORT_START("AN_D")	/* analog D */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(25) PORT_KEYDELTA(32) PORT_RESET PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( gtg2t )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1243,8 +1247,8 @@ static INPUT_PORTS_START( gtg2t )
 	PORT_START("AN_F")	/* analog F */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(25) PORT_KEYDELTA(32) PORT_RESET PORT_REVERSE PORT_COCKTAIL PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( slikshot )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1270,8 +1274,8 @@ static INPUT_PORTS_START( slikshot )
 	PORT_START("FAKEY") /* fake */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(100) PORT_RESET PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( dynobop )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1297,8 +1301,8 @@ static INPUT_PORTS_START( dynobop )
 	PORT_START("FAKEY") /* fake */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(100) PORT_RESET PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( sstrike )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1324,8 +1328,8 @@ static INPUT_PORTS_START( sstrike )
 	PORT_START("FAKEY") /* fake */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(100) PORT_RESET PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( pokrdice )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1353,7 +1357,7 @@ static INPUT_PORTS_START( pokrdice )
 	PORT_START("80")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( hstennis )
 	PORT_START("40")
@@ -1389,7 +1393,7 @@ static INPUT_PORTS_START( hstennis )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( arlingtn )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1419,7 +1423,7 @@ static INPUT_PORTS_START( arlingtn )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( peggle )
 	PORT_START("40")
@@ -1442,7 +1446,7 @@ static INPUT_PORTS_START( peggle )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( pegglet )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(special_r, NULL)	/* input from sound board */
@@ -1463,7 +1467,7 @@ static INPUT_PORTS_START( pegglet )
 	PORT_START("AN_D")		/* analog D */
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(50) PORT_KEYDELTA(10) PORT_RESET PORT_PLAYER(1)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( neckneck )
 	PORT_START("40")
@@ -1495,7 +1499,7 @@ static INPUT_PORTS_START( neckneck )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( rimrockn )
 	PORT_START("40")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -1570,7 +1574,7 @@ static INPUT_PORTS_START( rimrockn )
 	PORT_DIPSETTING(    0x00, "Negative" )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( ninclown )
 	PORT_START("40")
@@ -1602,7 +1606,7 @@ static INPUT_PORTS_START( ninclown )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_NAME("P2 Punch") PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( gtg2 )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -1641,8 +1645,8 @@ static INPUT_PORTS_START( gtg2 )
 	PORT_START("AN_F")	/* analog F */
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(25) PORT_KEYDELTA(32) PORT_RESET PORT_REVERSE PORT_COCKTAIL PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( gpgolf )
 	PORT_START("40")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -1668,7 +1672,7 @@ static INPUT_PORTS_START( gpgolf )
 	PORT_START("80")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -1676,7 +1680,7 @@ INPUT_PORTS_END
  *  Sound definitions
  *
  *************************************/
-
+#if 0
 static const ym2203_interface ym2203_config =
 {
 	{
@@ -1689,7 +1693,7 @@ static const ym2203_interface ym2203_config =
 	},
 	generate_sound_irq
 };
-
+#endif
 
 static const ym2608_interface ym2608b_config =
 {
@@ -1755,7 +1759,7 @@ static MACHINE_DRIVER_START( itech8_core_hi )
 	MDRV_CPU_PROGRAM_MAP(tmshi_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( itech8_sound_ym2203 )
 
 	/* basic machine hardware */
@@ -1774,7 +1778,7 @@ static MACHINE_DRIVER_START( itech8_sound_ym2203 )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // was /128, not /132, so unsure so pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.75)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( itech8_sound_ym2608b )
 
@@ -1826,7 +1830,7 @@ MACHINE_DRIVER_END
 
 
 /************* full drivers ******************/
-
+#if 0
 static MACHINE_DRIVER_START( wfortune )
 
 	/* basic machine hardware */
@@ -1838,7 +1842,7 @@ static MACHINE_DRIVER_START( wfortune )
 	MDRV_SCREEN_VISIBLE_AREA(0, 255, 0, 239)
 	MDRV_VIDEO_UPDATE(itech8_2layer)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( grmatch )
 
@@ -1855,7 +1859,7 @@ static MACHINE_DRIVER_START( grmatch )
 	MDRV_TIMER_ADD_SCANLINE("palette", grmatch_palette_update, "screen", 0, 0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( stratab_hi )
 
 	/* basic machine hardware */
@@ -1867,8 +1871,8 @@ static MACHINE_DRIVER_START( stratab_hi )
 	MDRV_SCREEN_VISIBLE_AREA(0, 255, 0, 239)
 	MDRV_VIDEO_UPDATE(itech8_2layer)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( stratab_lo )
 
 	/* basic machine hardware */
@@ -1880,8 +1884,8 @@ static MACHINE_DRIVER_START( stratab_lo )
 	MDRV_SCREEN_VISIBLE_AREA(0, 255, 0, 239)
 	MDRV_VIDEO_UPDATE(itech8_2layer)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( slikshot_hi )
 
 	/* basic machine hardware */
@@ -1898,8 +1902,8 @@ static MACHINE_DRIVER_START( slikshot_hi )
 	MDRV_VIDEO_START(slikshot)
 	MDRV_VIDEO_UPDATE(slikshot)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( slikshot_lo )
 
 	/* basic machine hardware */
@@ -1916,8 +1920,8 @@ static MACHINE_DRIVER_START( slikshot_lo )
 	MDRV_VIDEO_START(slikshot)
 	MDRV_VIDEO_UPDATE(slikshot)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( slikshot_lo_noz80 )
 
 	/* basic machine hardware */
@@ -1929,16 +1933,15 @@ static MACHINE_DRIVER_START( slikshot_lo_noz80 )
 	MDRV_SCREEN_VISIBLE_AREA(0, 255, 0, 239)
 	MDRV_VIDEO_UPDATE(itech8_2page)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( sstrike )
 
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(slikshot_lo)
 	MDRV_MACHINE_START(sstrike)
-
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( hstennis_hi )
 
@@ -1965,7 +1968,7 @@ static MACHINE_DRIVER_START( hstennis_lo )
 	MDRV_VIDEO_UPDATE(itech8_2page_large)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( rimrockn )
 
 	/* basic machine hardware */
@@ -1979,7 +1982,7 @@ static MACHINE_DRIVER_START( rimrockn )
 	MDRV_SCREEN_VISIBLE_AREA(24, 375, 0, 239)
 	MDRV_VIDEO_UPDATE(itech8_2page_large)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( ninclown )
 
@@ -1996,7 +1999,7 @@ static MACHINE_DRIVER_START( ninclown )
 	MDRV_VIDEO_UPDATE(itech8_2page_large)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( gtg2 )
 
 	/* basic machine hardware */
@@ -2011,15 +2014,14 @@ static MACHINE_DRIVER_START( gtg2 )
 	MDRV_SCREEN_VISIBLE_AREA(0, 255, 0, 239)
 	MDRV_VIDEO_UPDATE(itech8_2layer)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( wfortune )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "wofpgm", 0x04000, 0x4000, CRC(bd984654) SHA1(8e16d2feb26e9a6f86c4a36bf0f03db80ded03f6) )
@@ -2038,8 +2040,8 @@ ROM_START( wfortune )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "wofsbom0", 0x00000, 0x20000, CRC(5c28c3fe) SHA1(eba64ede749fb26f9926f644d66860b54b4c76e7) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( wfortunea )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "wofpgmr1.bin", 0x04000, 0x4000, CRC(c3d3eb21) SHA1(21137663afd19fba875e188640f0347fc8c5dcf0) )
@@ -2058,7 +2060,7 @@ ROM_START( wfortunea )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "wofsbom0", 0x00000, 0x20000, CRC(5c28c3fe) SHA1(eba64ede749fb26f9926f644d66860b54b4c76e7) )
 ROM_END
-
+#endif
 
 ROM_START( grmatch )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -2082,7 +2084,7 @@ ROM_START( grmatch )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x20000, CRC(49bce954) SHA1(68a8b11c03722349d673f7383288c63054f0d6f6) )
 ROM_END
 
-
+#if 0
 ROM_START( stratab )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "sbprogv3.bin", 0x08000, 0x8000, CRC(a5ae728f) SHA1(85098eef1614d5148e8082df4c936883662292ee) )
@@ -2099,8 +2101,8 @@ ROM_START( stratab )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x20000, CRC(6ff390b9) SHA1(f31dae9e31f3fc83b9253e49fd4204820db3587e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stratab1 )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "sbprgv1.bin",  0x08000, 0x8000, CRC(46d51604) SHA1(de7b6306fdcee4907b07667baf874bd195822e6a) )
@@ -2117,8 +2119,8 @@ ROM_START( stratab1 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x20000, CRC(6ff390b9) SHA1(f31dae9e31f3fc83b9253e49fd4204820db3587e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gtg )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "u5.bin", 0x04000, 0x4000, CRC(61984272) SHA1(be735f8576fb2cccc0e9e6ea6f2fd54b6c0b3bb3) )
@@ -2139,8 +2141,8 @@ ROM_START( gtg )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x20000, CRC(1cccbfdf) SHA1(546059fea2e7cd5627a666d80b1fc3ed8fcc0762) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gtgt )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "pgm-u5.512", 0x04000, 0x4000, CRC(ec70b510) SHA1(318984d77eb1df6258b855781ae1c9a09aa74f15) )
@@ -2161,8 +2163,8 @@ ROM_START( gtgt )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.010", 0x00000, 0x20000, CRC(d041e0c9) SHA1(1d90f37071d92c714ff69ab2b0337c7c66147995) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gtg2t )
 	/* banks are loaded in the opposite order from the others, */
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -2187,8 +2189,8 @@ ROM_START( gtg2t )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "tibpal16l8.u11", 0x0000, 0x0104, CRC(9bf5a75f) SHA1(79786f7ce656f30a33a92887a290b767a7cbbf31) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gtg2j )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "u5.bin", 0x04000, 0x4000, CRC(9c95ceaa) SHA1(d9fd2b2419c026822a07d2ba51d6ab40b7cd0d49) )
@@ -2212,8 +2214,8 @@ ROM_START( gtg2j )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "tibpal16l8.u11", 0x0000, 0x0104, CRC(9bf5a75f) SHA1(79786f7ce656f30a33a92887a290b767a7cbbf31) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( slikshot )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "pgm20.u5",  0x04000, 0x4000, CRC(370a00eb) SHA1(b2878f161f4931d9fc3979a84b29660941e2608f) )
@@ -2236,8 +2238,8 @@ ROM_START( slikshot )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x10000, CRC(4b075f5e) SHA1(d1ac2c06352a5b96486a7e8cf8baae0c0e5b1883) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( slikshot17 )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "u5.bin", 0x04000, 0x4000, CRC(09d70554) SHA1(a009cd3b22261c60f1028694baef51f61713154f) )
@@ -2260,8 +2262,8 @@ ROM_START( slikshot17 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x10000, CRC(4b075f5e) SHA1(d1ac2c06352a5b96486a7e8cf8baae0c0e5b1883) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( slikshot16 )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "poolpgm-16.u5", 0x04000, 0x4000, CRC(c0f17012) SHA1(5d466e058daf91b4f52e634498df9d2a03627aaa) )
@@ -2286,8 +2288,8 @@ ROM_START( slikshot16 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x10000, CRC(4b075f5e) SHA1(d1ac2c06352a5b96486a7e8cf8baae0c0e5b1883) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( dynobop )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "dynobop.u5", 0x04000, 0x4000, CRC(98452c40) SHA1(9b9316fc258792e0d825f16e0fadf8e0c35a864e) )
@@ -2310,8 +2312,8 @@ ROM_START( dynobop )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "dynobop.sr0", 0x00000, 0x10000, CRC(b355bf1d) SHA1(c9745638feb33ec181b8d9a894421f9854286cd9) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( sstrike )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "sstrku5.bin", 0x08000, 0x8000, CRC(af00cddf) SHA1(b866e8dfce1449f7462a79efa385ea6b55cdc6e7) )
@@ -2334,8 +2336,8 @@ ROM_START( sstrike )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "sstsrom0.bin", 0x00000, 0x20000, CRC(6ff390b9) SHA1(f31dae9e31f3fc83b9253e49fd4204820db3587e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( pokrdice )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "pd-v17.u5", 0x04000, 0x4000, CRC(5e24be82) SHA1(97e50cc023ff651fb09cc5e85a1bef1bc234ccb9) )
@@ -2352,7 +2354,7 @@ ROM_START( pokrdice )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "pd-srom.0", 0x00000, 0x10000, CRC(f85dbd6f) SHA1(fce53019432e4a84e52f0ae1996b2e0d94b32bc0) )
 ROM_END
-
+#endif
 
 ROM_START( hstennis )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -2377,7 +2379,7 @@ ROM_START( hstennis )
 	ROM_LOAD( "pal16l8-itvs.u11", 0x0000, 0x0104, CRC(fee03727) SHA1(e784ff18505cdccc1020dbe5cb0e7cc9efc068a4) )
 ROM_END
 
-
+#if 0
 ROM_START( hstennis10 )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "tenbim.v10", 0x04000, 0x4000, CRC(d108a6e0) SHA1(1041e1d95b10245fc50f6484e710803db2706f9a) )
@@ -2400,8 +2402,8 @@ ROM_START( hstennis10 )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "pal16l8-itvs.u11", 0x0000, 0x0104, CRC(fee03727) SHA1(e784ff18505cdccc1020dbe5cb0e7cc9efc068a4) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( arlingtn )
 	/* banks are loaded in the opposite order from the others, */
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -2420,7 +2422,7 @@ ROM_START( arlingtn )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x40000, CRC(56087f81) SHA1(1d4a1f396ee9d8ed51d0417ea94b0b379312d72f) )
 ROM_END
-
+#endif
 
 ROM_START( peggle )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -2440,7 +2442,7 @@ ROM_START( peggle )
 	ROM_LOAD( "srom0", 0x00000, 0x20000, CRC(001846ea) SHA1(6a6b77f6d51c4a68105c935804b896aad9981719) )
 ROM_END
 
-
+#if 0
 ROM_START( pegglet )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "trakball.u5", 0x04000, 0x4000, CRC(d2694868) SHA1(9945a308550c9d89a647d80257e3ab14f793ac6f) )
@@ -2458,7 +2460,7 @@ ROM_START( pegglet )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0", 0x00000, 0x20000, CRC(001846ea) SHA1(6a6b77f6d51c4a68105c935804b896aad9981719) )
 ROM_END
-
+#endif
 
 ROM_START( neckneck )
 	/* banks are loaded in the opposite order from the others, */
@@ -2480,7 +2482,7 @@ ROM_START( neckneck )
 	ROM_LOAD( "nn_srom0.bin", 0x00000, 0x40000, CRC(33687201) SHA1(7c84d453fb7e59b0a27cd68a049d019ff65f6f19) )
 ROM_END
 
-
+#if 0
 ROM_START( rimrockn )
 	ROM_REGION( 0x34000, "maincpu", 0 )
 	ROM_LOAD( "u5-2_2",    0x04000, 0x4000, CRC(97777683) SHA1(0998dde26daaa2d2b78e83647e03ba01b0ef31f2) )
@@ -2509,8 +2511,8 @@ ROM_START( rimrockn )
 	ROM_LOAD( "pal16r4.u45", 0x0200, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8.u29", 0x0400, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( rimrockn20 )
 	ROM_REGION( 0x34000, "maincpu", 0 )
 	ROM_LOAD( "rrb.bin",   0x04000, 0x4000, CRC(7e9d5545) SHA1(2aa028b3f5d05bec4ee289e7d39eaad30b3d4d5f) )
@@ -2534,8 +2536,8 @@ ROM_START( rimrockn20 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0", 0x00000, 0x40000, CRC(7ad42be0) SHA1(c9b519bad3c5c9a3315d1bf3292cc30ee0771db7) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( rimrockn16 )
 	ROM_REGION( 0x34000, "maincpu", 0 )
 	ROM_LOAD( "rrbbv16.u5",0x04000, 0x4000, CRC(999cd502) SHA1(8ad0d641a9f853eff27be1d4de04ab86b9275d57) )
@@ -2559,8 +2561,8 @@ ROM_START( rimrockn16 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0", 0x00000, 0x40000, CRC(7ad42be0) SHA1(c9b519bad3c5c9a3315d1bf3292cc30ee0771db7) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( rimrockn12 )
 	ROM_REGION( 0x34000, "maincpu", 0 )
 	ROM_LOAD( "rrbbv12.u5",0x04000, 0x4000, CRC(661761a6) SHA1(7224b1eac2fd0969d70657448ab241a433143df4) )
@@ -2584,7 +2586,7 @@ ROM_START( rimrockn12 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom0", 0x00000, 0x40000, CRC(7ad42be0) SHA1(c9b519bad3c5c9a3315d1bf3292cc30ee0771db7) )
 ROM_END
-
+#endif
 
 ROM_START( ninclown )
 	ROM_REGION( 0x80000, "maincpu", 0 )
@@ -2607,7 +2609,7 @@ ROM_START( ninclown )
 	ROM_LOAD( "srom0.bin", 0x00000, 0x40000, CRC(f6b501e1) SHA1(0f1eb6f40f891d11822f1255c0a84975526b2b1b) )
 ROM_END
 
-
+#if 0
 ROM_START( gpgolf )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "gpgjv1_1.bin",   0x04000, 0x4000, CRC(631e77e0) SHA1(847ba1e00d31441620a2a1f45a9aa58df84bde8b) )
@@ -2625,8 +2627,8 @@ ROM_START( gpgolf )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "srom00.bin", 0x00000, 0x20000, CRC(4dd4db42) SHA1(0dffb51e8de36d8747f443fd65fe9927815eaff0) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gtg2 )
 	/* banks are loaded in the opposite order from the others, */
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -2651,8 +2653,7 @@ ROM_START( gtg2 )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "tibpal16l8.u29", 0x0000, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -2667,22 +2668,22 @@ static DRIVER_INIT( grmatch )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x01e0, 0x01ff, 0, 0, (write8_space_func)SMH_UNMAP);
 }
 
-
+#if 0
 static DRIVER_INIT( slikshot )
 {
 	memory_install_read8_handler (cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x0180, 0x0180, 0, 0, slikshot_z80_r);
 	memory_install_read8_handler (cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x01cf, 0x01cf, 0, 0, slikshot_z80_control_r);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x01cf, 0x01cf, 0, 0, slikshot_z80_control_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( sstrike )
 {
 	memory_install_read8_handler (cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x1180, 0x1180, 0, 0, slikshot_z80_r);
 	memory_install_read8_handler (cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x11cf, 0x11cf, 0, 0, slikshot_z80_control_r);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x11cf, 0x11cf, 0, 0, slikshot_z80_control_w);
 }
-
+#endif
 
 static DRIVER_INIT( hstennis )
 {
@@ -2690,13 +2691,13 @@ static DRIVER_INIT( hstennis )
 	visarea = &visible;
 }
 
-
+#if 0
 static DRIVER_INIT( arligntn )
 {
 	static const rectangle visible = { 16, 389, 0, 239 };
 	visarea = &visible;
 }
-
+#endif
 
 static DRIVER_INIT( peggle )
 {
@@ -2711,7 +2712,7 @@ static DRIVER_INIT( neckneck )
 	visarea = &visible;
 }
 
-
+#if 0
 static DRIVER_INIT( rimrockn )
 {
 	/* additional input ports */
@@ -2725,8 +2726,7 @@ static DRIVER_INIT( rimrockn )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x01a0, 0x01a0, 0, 0, rimrockn_bank_w);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x01c0, 0x01df, 0, 0, itech8_blitter_w);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -2735,45 +2735,45 @@ static DRIVER_INIT( rimrockn )
  *************************************/
 
 /* Wheel of Fortune-style PCB */
-GAME( 1989, wfortune, 0,        wfortune,          wfortune, 0,        ROT0,   "GameTek", "Wheel Of Fortune", 0 )
-GAME( 1989, wfortunea, wfortune, wfortune,          wfortune, 0,        ROT0,   "GameTek", "Wheel Of Fortune (alternate)", 0 )
+//GAME( 1989, wfortune, 0,        wfortune,          wfortune, 0,        ROT0,   "GameTek", "Wheel Of Fortune", 0 )
+//GAME( 1989, wfortunea, wfortune, wfortune,          wfortune, 0,        ROT0,   "GameTek", "Wheel Of Fortune (alternate)", 0 )
 
 /* Grudge Match-style PCB */
 GAME( 1989, grmatch,  0,        grmatch,           grmatch,  grmatch,  ROT0,   "Yankee Game Technology", "Grudge Match (Yankee Game Technology)", 0 )
 
 /* Strata Bowling-style PCB */
-GAME( 1990, stratab,  0,        stratab_hi,        stratab,  0,        ROT270, "Strata/Incredible Technologies", "Strata Bowling (V3)", 0 )
-GAME( 1990, stratab1, stratab,  stratab_hi,        stratab,  0,        ROT270, "Strata/Incredible Technologies", "Strata Bowling (V1)", 0 )
-GAME( 1990, gtg,      0,        stratab_hi,        gtg,      0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf (Joystick, v3.1)", 0 )
-GAME( 1989, gtgt,     gtg,      stratab_hi,        gtgt,     0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf (Trackball, v1.0)", 0 )
-GAME( 1989, gtg2t,    gtg2,     stratab_hi,        gtg2t,    0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf II (Trackball, V1.1)", 0 )
-GAME( 1991, gtg2j,    gtg2,     stratab_lo,        gtg,      0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf II (Joystick, V1.0)", 0 )
+//GAME( 1990, stratab,  0,        stratab_hi,        stratab,  0,        ROT270, "Strata/Incredible Technologies", "Strata Bowling (V3)", 0 )
+//GAME( 1990, stratab1, stratab,  stratab_hi,        stratab,  0,        ROT270, "Strata/Incredible Technologies", "Strata Bowling (V1)", 0 )
+//GAME( 1990, gtg,      0,        stratab_hi,        gtg,      0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf (Joystick, v3.1)", 0 )
+//GAME( 1989, gtgt,     gtg,      stratab_hi,        gtgt,     0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf (Trackball, v1.0)", 0 )
+//GAME( 1989, gtg2t,    gtg2,     stratab_hi,        gtg2t,    0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf II (Trackball, V1.1)", 0 )
+//GAME( 1991, gtg2j,    gtg2,     stratab_lo,        gtg,      0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf II (Joystick, V1.0)", 0 )
 
 /* Slick Shot-style PCB */
-GAME( 1990, slikshot, 0,        slikshot_hi,       slikshot, slikshot, ROT90,  "Grand Products/Incredible Technologies", "Slick Shot (V2.2)", 0 )
-GAME( 1990, slikshot17, slikshot, slikshot_hi,       slikshot, slikshot, ROT90,  "Grand Products/Incredible Technologies", "Slick Shot (V1.7)", 0 )
-GAME( 1990, slikshot16, slikshot, slikshot_hi,       slikshot, slikshot, ROT90,  "Grand Products/Incredible Technologies", "Slick Shot (V1.6)", 0 )
-GAME( 1990, dynobop,  0,        slikshot_hi,       dynobop,  slikshot, ROT90,  "Grand Products/Incredible Technologies", "Dyno Bop", 0 )
-GAME( 1990, sstrike,  0,        sstrike,           sstrike,  sstrike,  ROT270, "Strata/Incredible Technologies", "Super Strike Bowling", 0 )
-GAME( 1991, pokrdice, 0,        slikshot_lo_noz80, pokrdice, 0,        ROT90,  "Strata/Incredible Technologies", "Poker Dice", 0 )
+//GAME( 1990, slikshot, 0,        slikshot_hi,       slikshot, slikshot, ROT90,  "Grand Products/Incredible Technologies", "Slick Shot (V2.2)", 0 )
+//GAME( 1990, slikshot17, slikshot, slikshot_hi,       slikshot, slikshot, ROT90,  "Grand Products/Incredible Technologies", "Slick Shot (V1.7)", 0 )
+//GAME( 1990, slikshot16, slikshot, slikshot_hi,       slikshot, slikshot, ROT90,  "Grand Products/Incredible Technologies", "Slick Shot (V1.6)", 0 )
+//GAME( 1990, dynobop,  0,        slikshot_hi,       dynobop,  slikshot, ROT90,  "Grand Products/Incredible Technologies", "Dyno Bop", 0 )
+//GAME( 1990, sstrike,  0,        sstrike,           sstrike,  sstrike,  ROT270, "Strata/Incredible Technologies", "Super Strike Bowling", 0 )
+//GAME( 1991, pokrdice, 0,        slikshot_lo_noz80, pokrdice, 0,        ROT90,  "Strata/Incredible Technologies", "Poker Dice", 0 )
 
 /* Hot Shots Tennis-style PCB */
 GAME( 1990, hstennis, 0,        hstennis_hi,       hstennis, hstennis, ROT90,  "Strata/Incredible Technologies", "Hot Shots Tennis (V1.1)", 0 )
-GAME( 1990, hstennis10, hstennis, hstennis_hi,       hstennis, hstennis, ROT90,  "Strata/Incredible Technologies", "Hot Shots Tennis (V1.0)", 0 )
-GAME( 1991, arlingtn, 0,        hstennis_hi,       arlingtn, arligntn, ROT0,   "Strata/Incredible Technologies", "Arlington Horse Racing (v1.21-D)", 0 )
+//GAME( 1990, hstennis10, hstennis, hstennis_hi,       hstennis, hstennis, ROT90,  "Strata/Incredible Technologies", "Hot Shots Tennis (V1.0)", 0 )
+//GAME( 1991, arlingtn, 0,        hstennis_hi,       arlingtn, arligntn, ROT0,   "Strata/Incredible Technologies", "Arlington Horse Racing (v1.21-D)", 0 )
 GAME( 1991, peggle,   0,        hstennis_lo,       peggle,   peggle,   ROT90,  "Strata/Incredible Technologies", "Peggle (Joystick, v1.0)", 0 )
-GAME( 1991, pegglet,  peggle,   hstennis_lo,       pegglet,  peggle,   ROT90,  "Strata/Incredible Technologies", "Peggle (Trackball, v1.0)", 0 )
+//GAME( 1991, pegglet,  peggle,   hstennis_lo,       pegglet,  peggle,   ROT90,  "Strata/Incredible Technologies", "Peggle (Trackball, v1.0)", 0 )
 GAME( 1992, neckneck, 0,        hstennis_lo,       neckneck, neckneck, ROT0,   "Bundra Games/Incredible Technologies", "Neck-n-Neck (v1.2)", 0 )
 
 /* Rim Rockin' Basketball-style PCB */
-GAME( 1991, rimrockn, 0,        rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V2.2)", 0 )
-GAME( 1991, rimrockn20, rimrockn, rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V2.0)", 0 )
-GAME( 1991, rimrockn16, rimrockn, rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V1.6)", 0 )
-GAME( 1991, rimrockn12, rimrockn, rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V1.2)", 0 )
+//GAME( 1991, rimrockn, 0,        rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V2.2)", 0 )
+//GAME( 1991, rimrockn20, rimrockn, rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V2.0)", 0 )
+//GAME( 1991, rimrockn16, rimrockn, rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V1.6)", 0 )
+//GAME( 1991, rimrockn12, rimrockn, rimrockn,          rimrockn, rimrockn, ROT0,   "Strata/Incredible Technologies", "Rim Rockin' Basketball (V1.2)", 0 )
 
 /* Ninja Clowns-style PCB */
 GAME( 1991, ninclown, 0,        ninclown,          ninclown, 0,        ROT0,   "Strata/Incredible Technologies", "Ninja Clowns (08/27/91)", 0 )
 
 /* Golden Tee Golf II-style PCB */
-GAME( 1992, gpgolf,   0,        gtg2,              gpgolf,   0,        ROT0,   "Strata/Incredible Technologies", "Golden Par Golf (Joystick, V1.1)", 0 )
-GAME( 1992, gtg2,     0,        gtg2,              gtg2,     0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf II (Trackball, V2.2)", 0 )
+//GAME( 1992, gpgolf,   0,        gtg2,              gpgolf,   0,        ROT0,   "Strata/Incredible Technologies", "Golden Par Golf (Joystick, V1.1)", 0 )
+//GAME( 1992, gtg2,     0,        gtg2,              gtg2,     0,        ROT0,   "Strata/Incredible Technologies", "Golden Tee Golf II (Trackball, V2.2)", 0 )

@@ -53,6 +53,7 @@ Notes:
        U2 is 27C080 EPROM
        U3 is 27C512 EPROM
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m6502/m6502.h"
@@ -356,5 +357,7 @@ ROM_START( cham24 )
 	ROM_REGION(0x10000, "user2", 0)
 	ROM_LOAD( "24-3.u3", 0x0000, 0x10000, CRC(e97955fa) SHA1(6d686c5d0967c9c2f40dbd8e6a0c0907606f2c7d) ) // unknown rom
 ROM_END
+#endif
 
-GAME( 2002, cham24, 0, cham24, cham24, cham24, ROT0, "bootleg", "Chameleon 24", GAME_NOT_WORKING )
+
+//GAME( 2002, cham24, 0, cham24, cham24, cham24, ROT0, "bootleg", "Chameleon 24", GAME_NOT_WORKING )

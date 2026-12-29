@@ -996,16 +996,16 @@ static void set_output_latch(running_machine *machine, UINT8 data)
        falling edge */
     UINT8 falling_bits = output_latch & ~data;
 
-    if (falling_bits & 0x08)
-    	el_value = 16 - (output_data & 0x0f);
+	if (falling_bits & 0x08)
+		el_value = 16 - (output_data & 0x0f);
 
-    if (falling_bits & 0x10)
-    	led1_value = ~output_data;
+	if (falling_bits & 0x10)
+		led1_value = ~output_data;
 
-    if (falling_bits & 0x20)
-    	led2_value = ~output_data;
+	if (falling_bits & 0x20)
+		led2_value = ~output_data;
 
-  	if (falling_bits & 0xc7)
+	if (falling_bits & 0xc7)
 		logerror("%s  Unmaped LED write.  Data: %x\n", cpuexec_describe_context(machine), falling_bits);
 
 	output_latch = data;

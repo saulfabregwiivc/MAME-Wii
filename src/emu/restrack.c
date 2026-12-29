@@ -8,7 +8,7 @@
     Visit http://mamedev.org for licensing and usage restrictions.
 
 ***************************************************************************/
-
+#include <malloc.h>
 #include "restrack.h"
 #include "pool.h"
 #include "timer.h"
@@ -70,11 +70,8 @@ void *malloc_or_die_file_line(size_t size, const char *file, int line)
 		fatalerror("Attempted to malloc zero bytes (%s:%d)", file, line);
 
 	/* allocate and return if we succeeded */
-#ifdef MALLOC_DEBUG
-	result = malloc_file_line(size, file, line);
-#else
-	result = malloc(size);
-#endif
+	result = _wii_malloc(size, file, line);
+
 	if (result != NULL)
 	{
 #ifdef MAME_DEBUG

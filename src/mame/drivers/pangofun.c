@@ -88,6 +88,7 @@ later ported to PC machines and published in 1994 by AIM Games software (US) and
 Arcade Version (Coin-Op) by InfoCube (Pisa, Italy)
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -158,6 +159,7 @@ ROM_START(pangofun)
 				   /*bank8.u19 , NOT POPULATED */
 	ROM_LOAD32_WORD("bank8.u39", 0x900002, 0x20000, CRC(72422c66) SHA1(40b8cca3f99925cf019053921165f6a4a30d784d) )
 ROM_END
+#endif
 
 
-GAME( 1995, pangofun,  0,   pangofun, pangofun, 0, ROT0, "InfoCube", "Pango Fun (Italy)", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1995, pangofun,  0,   pangofun, pangofun, 0, ROT0, "InfoCube", "Pango Fun (Italy)", GAME_NOT_WORKING|GAME_NO_SOUND )

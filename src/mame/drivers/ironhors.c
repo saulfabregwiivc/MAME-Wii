@@ -95,6 +95,7 @@ static ADDRESS_MAP_START( slave_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x01) AM_DEVREADWRITE("ym2203", ym2203_r, ym2203_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( farwest_master_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0002) AM_RAM
 	//20=31db
@@ -128,14 +129,14 @@ static ADDRESS_MAP_START( farwest_master_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x3900, 0x3fff) AM_RAM
 	AM_RANGE(0x4000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( farwest_slave_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x43ff) AM_RAM
 	AM_RANGE(0x8000, 0x8001) AM_DEVREADWRITE("ym2203", ym2203_r, ym2203_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 static INPUT_PORTS_START( dairesya )
 	PORT_START("SYSTEM")
@@ -148,7 +149,7 @@ static INPUT_PORTS_START( dairesya )
 	KONAMI8_COCKTAIL_4WAY_B123_UNK
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -230,7 +231,7 @@ static GFXDECODE_START( ironhors )
 	GFXDECODE_ENTRY( "gfx1", 0, ironhors_charlayout,   16*8*16, 16*8 )  /* to handle 8x8 sprites */
 GFXDECODE_END
 
-
+#if 0
 static const gfx_layout farwest_charlayout =
 {
 	8,8,	/* 8*8 characters */
@@ -241,7 +242,8 @@ static const gfx_layout farwest_charlayout =
 	{ 0*4*8, 1*4*8, 2*4*8, 3*4*8, 4*4*8, 5*4*8, 6*4*8, 7*4*8 },
 	32*8	/* every char takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout farwest_spritelayout =
 {
 	16,16,	/* 16*16 sprites */
@@ -254,7 +256,8 @@ static const gfx_layout farwest_spritelayout =
 			8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout farwest_spritelayout2 =
 {
 	8,8,	/* 8*8 characters */
@@ -265,12 +268,14 @@ static const gfx_layout farwest_spritelayout2 =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8	/* every char takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static GFXDECODE_START( farwest )
 	GFXDECODE_ENTRY( "gfx1", 0, farwest_charlayout,         0, 16*8 )
 	GFXDECODE_ENTRY( "gfx2", 0, farwest_spritelayout, 16*8*16, 16*8 )
 	GFXDECODE_ENTRY( "gfx2", 0, farwest_spritelayout2,16*8*16, 16*8 )  /* to handle 8x8 sprites */
 GFXDECODE_END
+#endif
 
 static const discrete_mixer_desc ironhors_mixer_desc =
 	{DISC_MIXER_IS_RESISTOR,
@@ -374,6 +379,7 @@ static MACHINE_DRIVER_START( ironhors )
 
 MACHINE_DRIVER_END
 
+#if 0
 static INTERRUPT_GEN( farwest_interrupt )
 {
 	if (cpu_getiloops(device) &1)
@@ -387,12 +393,14 @@ static INTERRUPT_GEN( farwest_interrupt )
 			cpu_set_input_line(device, INPUT_LINE_NMI, PULSE_LINE);
 	}
 }
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( farwest_soundlatch_r )
 {
 	return soundlatch_r(cputag_get_address_space(device->machine, "soundcpu", ADDRESS_SPACE_PROGRAM),0);
 }
-
+#endif
+#if 0
 static const ym2203_interface farwest_ym2203_config =
 {
 	{
@@ -405,9 +413,8 @@ static const ym2203_interface farwest_ym2203_config =
 	},
 	NULL
 };
-
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( farwest )
 	MDRV_IMPORT_FROM(ironhors)
 
@@ -426,8 +433,7 @@ static MACHINE_DRIVER_START( farwest )
 	MDRV_SOUND_MODIFY("ym2203")
 	MDRV_SOUND_CONFIG(farwest_ym2203_config)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -457,6 +463,7 @@ ROM_START( ironhors )
 	ROM_LOAD( "10f_h11.bin",  0x0400, 0x0100, CRC(a63e37d8) SHA1(1a0a76ecd14310125bdf41a8431d562ed498eb27) ) /* sprite lookup table */
 ROM_END
 
+#if 0
 ROM_START( dairesya )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "560-k03.13c",  0x4000, 0x8000, CRC(2ac6103b) SHA1(331e1be3f29df85d65081831c215743354d76778) )
@@ -478,7 +485,8 @@ ROM_START( dairesya )
 	ROM_LOAD( "10f_h12.bin",  0x0300, 0x0100, CRC(5eb33e73) SHA1(f34916dc4617b0c48e0a7ac6ace97b35dfcf1c40) ) /* character lookup table */
 	ROM_LOAD( "10f_h11.bin",  0x0400, 0x0100, CRC(a63e37d8) SHA1(1a0a76ecd14310125bdf41a8431d562ed498eb27) ) /* sprite lookup table */
 ROM_END
-
+#endif
+#if 0
 ROM_START( farwest )
 	ROM_REGION( 0x12000, "maincpu", 0 )	/* 64k for code + 8k for extra ROM */
 	ROM_LOAD( "ironhors.008", 0x04000, 0x4000, CRC(b1c8246c) SHA1(4ceb098bb0b4efcbe50bb4b23bd27a60dabf2b3e) )
@@ -505,9 +513,8 @@ ROM_START( farwest )
 	ROM_LOAD( "10f_h12.bin",  0x0300, 0x0100, CRC(5eb33e73) SHA1(f34916dc4617b0c48e0a7ac6ace97b35dfcf1c40) ) /* character lookup table */
 	ROM_LOAD( "ironcol.005",  0x0400, 0x0100, CRC(15077b9c) SHA1(c7fe24e3d481150452ff774f3908510db9e28367) ) /* sprite lookup table */
 ROM_END
-
-
+#endif
 
 GAME( 1986, ironhors, 0,        ironhors, ironhors, 0, ROT0, "Konami", "Iron Horse", 0 )
-GAME( 1986, dairesya, ironhors, ironhors, dairesya, 0, ROT0, "[Konami] (Kawakusu license)", "Dai Ressya Goutou (Japan)", 0 )
-GAME( 1986, farwest,  ironhors, farwest,  ironhors, 0, ROT0, "bootleg?", "Far West", GAME_NOT_WORKING )
+//GAME( 1986, dairesya, ironhors, ironhors, dairesya, 0, ROT0, "[Konami] (Kawakusu license)", "Dai Ressya Goutou (Japan)", 0 )
+//GAME( 1986, farwest,  ironhors, farwest,  ironhors, 0, ROT0, "bootleg?", "Far West", GAME_NOT_WORKING )

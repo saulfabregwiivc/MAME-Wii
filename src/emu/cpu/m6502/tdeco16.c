@@ -26,6 +26,8 @@
  *
  *****************************************************************************
  * op    temp     cycles             rdmem   opc  wrmem   ********************/
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 OP(00) { DECO16_BRK; } /* 7 BRK */
 #define deco16_20 m6502_20 								/* 6 JSR ABS */
 #define deco16_40 m6502_40 								/* 6 RTI */
@@ -393,6 +395,7 @@ OP(9f) { RD_DUM; ILL; }									/* 2 ILL / 5 BBS1 ZPG ?? */
 OP(bf) { RD_DUM; ILL; }									/* 2 ILL / 5 BBS3 ZPG ?? */
 OP(df) { RD_DUM; ILL; }									/* 2 ILL / 5 BBS5 ZPG ?? */
 OP(ff) { RD_DUM; ILL; }									/* 2 ILL / 5 BBS7 ZPG ?? */
+#pragma GCC diagnostic pop
 
 static void (*const insndeco16[0x100])(m6502_Regs *cpustate) = {
 	deco16_00,deco16_01,deco16_02,deco16_03,deco16_04,deco16_05,deco16_06,deco16_07,

@@ -167,18 +167,21 @@ ADDRESS_MAP_END
 /* For the bootleg */
 
 /* are scroll registers 1+2 linked on the bootleg?, only one copy is written */
+#if 0
 static WRITE8_HANDLER(starforb_scrolly2)
 {
 	senjyo_scrolly2[offset] = data;
 	senjyo_scrolly1[offset] = data;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER(starforb_scrollx2)
 {
 	senjyo_scrollx2[offset] = data;
 	senjyo_scrollx1[offset] = data;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( starforb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x8fff) AM_RAM
@@ -209,8 +212,8 @@ static ADDRESS_MAP_START( starforb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xfe28, 0xfe29) AM_RAM AM_BASE(&senjyo_scrolly1)
 	AM_RANGE(0xfe2d, 0xfe2d) AM_RAM AM_BASE(&senjyo_scrollx1)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( starforb_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x43ff) AM_RAM
@@ -224,7 +227,7 @@ static ADDRESS_MAP_START( starforb_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 #endif
 	AM_RANGE(0xf000, 0xffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( senjyo )
 	PORT_START("P1")
@@ -269,7 +272,7 @@ static INPUT_PORTS_START( senjyo )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -350,7 +353,7 @@ static INPUT_PORTS_START( starforc )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -388,6 +391,7 @@ static INPUT_PORTS_START( starforc )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( baluba )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_8WAY
@@ -431,7 +435,7 @@ static INPUT_PORTS_START( baluba )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_3C ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -469,8 +473,7 @@ static INPUT_PORTS_START( baluba )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -592,7 +595,7 @@ static MACHINE_DRIVER_START( senjyo )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.15)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( starforb )
 
 	/* basic machine hardware */
@@ -603,7 +606,7 @@ static MACHINE_DRIVER_START( starforb )
 	MDRV_CPU_MODIFY("sub")
 	MDRV_CPU_PROGRAM_MAP(starforb_sound_map)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -689,6 +692,7 @@ ROM_START( starforc )
     ROM_LOAD( "07b.bin",    0x0000, 0x0020, CRC(68db8300) SHA1(33cd6b5ed92d7b73a708f2e4b12b6e7f6496d0c6) )	/* unknown - timing? */
 ROM_END
 
+#if 0
 ROM_START( starforcb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a2.8m",   0x0000, 0x2000, CRC(e81e8b7d) SHA1(829a082a335a0cf5bf8cc97bee96e62271f03ff4) )
@@ -730,8 +734,8 @@ ROM_START( starforcb )
 	ROM_REGION( 0x0020, "proms", 0 )	/* PROMs */
     ROM_LOAD( "a18s030.7b",    0x0000, 0x0020, CRC(68db8300) SHA1(33cd6b5ed92d7b73a708f2e4b12b6e7f6496d0c6) )	/* unknown - timing? */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( starforca )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "5.bin",   0x0000, 0x2000, CRC(7691bbd4) SHA1(efcab11ea0ed58b6a47c9d7a994c921dfaa1b47e) )
@@ -773,8 +777,8 @@ ROM_START( starforca )
 	ROM_REGION( 0x0020, "proms", 0 )	/* PROMs */
     ROM_LOAD( "prom.bin",    0x0000, 0x0020, CRC(68db8300) SHA1(33cd6b5ed92d7b73a708f2e4b12b6e7f6496d0c6) )	/* unknown - timing? */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( starforce )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )     /* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "starfore.005", 0x0000, 0x2000, CRC(825f7ebe) SHA1(d63fd516e075bcc28d42189216b95bbf491a4cd1) )
@@ -813,7 +817,8 @@ ROM_START( starforce )
 	ROM_REGION( 0x0020, "proms", 0 )	/* PROMs */
     ROM_LOAD( "07b.bin",    0x0000, 0x0020, CRC(68db8300) SHA1(33cd6b5ed92d7b73a708f2e4b12b6e7f6496d0c6) )	/* unknown - timing? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( megaforc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mf3.bin",      0x0000, 0x4000, CRC(d3ea82ec) SHA1(e15fda65ba24517cc04abc55b5d079a33327553c) )
@@ -850,7 +855,8 @@ ROM_START( megaforc )
 	ROM_REGION( 0x0020, "proms", 0 )	/* PROMs */
     ROM_LOAD( "07b.bin",    0x0000, 0x0020, CRC(68db8300) SHA1(33cd6b5ed92d7b73a708f2e4b12b6e7f6496d0c6) )	/* unknown - timing? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( baluba )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "0",   		  0x0000, 0x4000, CRC(0e2ebe32) SHA1(d5cac260b19dc4e8d2064a7e3de5d52ab0eb95d0) )
@@ -887,13 +893,15 @@ ROM_START( baluba )
 	ROM_REGION( 0x0020, "proms", 0 )	/* PROMs */
     ROM_LOAD( "07b.bin",    0x0000, 0x0020, CRC(68db8300) SHA1(33cd6b5ed92d7b73a708f2e4b12b6e7f6496d0c6) )	/* unknown - timing? */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( starforc )
 {
 	is_senjyo = 0;
 	senjyo_scrollhack = 1;
 }
+
+#if 0
 static DRIVER_INIT( starfore )
 {
 	/* encrypted CPU */
@@ -902,7 +910,8 @@ static DRIVER_INIT( starfore )
 	is_senjyo = 0;
 	senjyo_scrollhack = 0;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( starfora )
 {
 	/* encrypted CPU */
@@ -911,6 +920,7 @@ static DRIVER_INIT( starfora )
 	is_senjyo = 0;
 	senjyo_scrollhack = 1;
 }
+#endif
 
 static DRIVER_INIT( senjyo )
 {
@@ -921,9 +931,9 @@ static DRIVER_INIT( senjyo )
 
 GAME( 1983, senjyo,   0,        senjyo,  senjyo,   senjyo,   ROT90, "Tehkan", "Senjyo", 0 )
 GAME( 1984, starforc, 0,        senjyo,  starforc, starforc, ROT90, "Tehkan", "Star Force", 0 )
-GAME( 1984, starforce,starforc, senjyo,  starforc, starfore, ROT90, "Tehkan", "Star Force (encrypted)", 0 )
-GAME( 1984, starforcb,starforc, starforb,starforc, starfore, ROT90, "[Tehkan] (bootleg)", "Star Force (encrypted, bootleg)", 0 )
-GAME( 1984, starforca,starforc, senjyo,  starforc, starfora, ROT90, "Tehkan", "Star Force (encrypted, set 2)", 0 )
-GAME( 1985, megaforc, starforc, senjyo,  starforc, starforc, ROT90, "Tehkan (Video Ware license)", "Mega Force", 0 )
-GAME( 1986, baluba,   0,        senjyo,  baluba,   starforc, ROT90, "Able Corp, Ltd.", "Baluba-louk no Densetsu", GAME_IMPERFECT_COLORS )
+//GAME( 1984, starforce,starforc, senjyo,  starforc, starfore, ROT90, "Tehkan", "Star Force (encrypted)", 0 )
+//GAME( 1984, starforcb,starforc, starforb,starforc, starfore, ROT90, "[Tehkan] (bootleg)", "Star Force (encrypted, bootleg)", 0 )
+//GAME( 1984, starforca,starforc, senjyo,  starforc, starfora, ROT90, "Tehkan", "Star Force (encrypted, set 2)", 0 )
+//GAME( 1985, megaforc, starforc, senjyo,  starforc, starforc, ROT90, "Tehkan (Video Ware license)", "Mega Force", 0 )
+//GAME( 1986, baluba,   0,        senjyo,  baluba,   starforc, ROT90, "Able Corp, Ltd.", "Baluba-louk no Densetsu", GAME_IMPERFECT_COLORS )
 

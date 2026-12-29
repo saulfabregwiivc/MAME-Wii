@@ -123,10 +123,10 @@ WRITE16_HANDLER( seta2_vregs_w )
                penbros =  01c0
                grdians =  019a
     */
-
+#if 0
 	if ( seta2_vregs[offset] != COMBINE_DATA(&seta2_vregs[offset]) )
 		logerror("CPU #0 PC %06X: Video Reg %02X <- %04X\n",cpu_get_pc(space->cpu),offset*2,data);
-
+#endif
 	switch( offset*2 )
 	{
 	case 0x1c:	// FLIP SCREEN (myangel)    <- this is actually zoom

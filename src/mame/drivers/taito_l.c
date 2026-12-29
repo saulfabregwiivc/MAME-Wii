@@ -200,7 +200,7 @@ static MACHINE_RESET( champwr )
 	portf1_tag = NULL;
 }
 
-
+#if 0
 static MACHINE_RESET( kurikint )
 {
 	machine_init(machine);
@@ -209,6 +209,7 @@ static MACHINE_RESET( kurikint )
 	portf0_tag = NULL;
 	portf1_tag = NULL;
 }
+#endif
 
 static MACHINE_RESET( evilston )
 {
@@ -237,6 +238,7 @@ static MACHINE_RESET( plotting )
 	portf1_tag = "IN1";
 }
 
+#if 0
 static MACHINE_RESET( palamed )
 {
 	machine_init(machine);
@@ -245,6 +247,7 @@ static MACHINE_RESET( palamed )
 	portf0_tag = "DSWB";
 	portf1_tag = NULL;
 }
+#endif
 
 static MACHINE_RESET( cachat )
 {
@@ -764,8 +767,7 @@ static ADDRESS_MAP_START( champwr_3_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe000, 0xe000) AM_DEVWRITE("msm", champwr_msm5205_stop_w)
 ADDRESS_MAP_END
 
-
-
+#if 0
 static ADDRESS_MAP_START( kurikint_map, ADDRESS_SPACE_PROGRAM, 8 )
 	COMMON_BANKS_MAP
 	AM_RANGE(0x8000, 0x9fff) AM_RAM
@@ -773,7 +775,8 @@ static ADDRESS_MAP_START( kurikint_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa800, 0xa800) AM_READWRITE(mux_r, mux_w)
 	AM_RANGE(0xa801, 0xa801) AM_WRITE(mux_ctrl_w) AM_READNOP	// Watchdog or interrupt ack (value ignored)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( kurikint_2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0xc000, 0xdfff) AM_RAM
@@ -788,8 +791,7 @@ static ADDRESS_MAP_START( kurikint_2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd007, 0xd007) AM_READ_PORT("IN2")
 #endif
 ADDRESS_MAP_END
-
-
+#endif
 
 static ADDRESS_MAP_START( puzznic_map, ADDRESS_SPACE_PROGRAM, 8 )
 	COMMON_BANKS_MAP
@@ -802,6 +804,7 @@ static ADDRESS_MAP_START( puzznic_map, ADDRESS_SPACE_PROGRAM, 8 )
 ADDRESS_MAP_END
 
 /* bootleg, doesn't have the MCU */
+#if 0
 static ADDRESS_MAP_START( puzznici_map, ADDRESS_SPACE_PROGRAM, 8 )
 	COMMON_BANKS_MAP
 	COMMON_SINGLE_MAP
@@ -812,7 +815,7 @@ static ADDRESS_MAP_START( puzznici_map, ADDRESS_SPACE_PROGRAM, 8 )
 //  AM_RANGE(0xb801, 0xb801) AM_WRITE(mcu_control_w)
 	AM_RANGE(0xbc00, 0xbc00) AM_WRITENOP	// Control register, function unknown
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( plotting_map, ADDRESS_SPACE_PROGRAM, 8 )
 	COMMON_BANKS_MAP
@@ -821,7 +824,7 @@ static ADDRESS_MAP_START( plotting_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb800, 0xb800) AM_WRITENOP	// Control register, function unknown
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( palamed_map, ADDRESS_SPACE_PROGRAM, 8 )
 	COMMON_BANKS_MAP
 	COMMON_SINGLE_MAP
@@ -832,7 +835,7 @@ static ADDRESS_MAP_START( palamed_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb000, 0xb000) AM_WRITENOP	// Control register, function unknown (copy of 8822)
 	AM_RANGE(0xb001, 0xb001) AM_READNOP	// Watchdog or interrupt ack
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( cachat_map, ADDRESS_SPACE_PROGRAM, 8 )
 	COMMON_BANKS_MAP
@@ -920,7 +923,7 @@ static INPUT_PORTS_START( fhawk )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Unused ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -941,12 +944,14 @@ static INPUT_PORTS_START( fhawk )
 	TAITO_L_SYSTEM_INPUT( IP_ACTIVE_LOW, 4 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( fhawkj )
 	PORT_INCLUDE( fhawk )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( raimais )
 	PORT_START("DSWA")
@@ -955,12 +960,12 @@ static INPUT_PORTS_START( raimais )
 
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x08, "80k and 160k" )
 	PORT_DIPSETTING(    0x0c, "80k only" )
 	PORT_DIPSETTING(    0x04, "160k only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x10, "5" )
@@ -982,12 +987,14 @@ static INPUT_PORTS_START( raimais )
 	TAITO_L_SYSTEM_INPUT( IP_ACTIVE_HIGH, 1 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( raimaisj )
 	PORT_INCLUDE( raimais )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( champwr )
 	PORT_START("DSWA")
@@ -1044,20 +1051,23 @@ static INPUT_PORTS_START( champwr )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( champwrj )
 	PORT_INCLUDE( champwr )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( champwru )
 	PORT_INCLUDE( champwr )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_US
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( kurikint )
 	PORT_START("DSWA")
 	TAITO_MACHINE_COCKTAIL
@@ -1092,14 +1102,16 @@ static INPUT_PORTS_START( kurikint )
 
 	TAITO_L_SYSTEM_INPUT( IP_ACTIVE_HIGH, 4 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( kurikintj )
 	PORT_INCLUDE( kurikint )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( kurikinta )
 	PORT_INCLUDE( kurikint )
 
@@ -1143,6 +1155,7 @@ static INPUT_PORTS_START( kurikinta )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( puzznic )
 	PORT_START("DSWA")
@@ -1260,6 +1273,7 @@ static INPUT_PORTS_START( plotting )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( palamed )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -1318,7 +1332,8 @@ static INPUT_PORTS_START( palamed )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( cachat )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -1381,7 +1396,8 @@ static INPUT_PORTS_START( cachat )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( tubeit )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -1444,6 +1460,7 @@ static INPUT_PORTS_START( tubeit )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( horshoes )
 	PORT_START("DSWA")
@@ -1501,6 +1518,7 @@ static INPUT_PORTS_START( horshoes )
 	PORT_BIT( 0xffff, 0x0000, IPT_TRACKBALL_X ) PORT_SENSITIVITY(50) PORT_KEYDELTA(30)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( plgirls )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Demo_Sounds ) )
@@ -1578,7 +1596,8 @@ static INPUT_PORTS_START( plgirls )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( plgirls2 )
 	PORT_START("DSWA")
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) ) /* Listed as Not Used */
@@ -1680,6 +1699,7 @@ Mode A corresponds to TAITO_COINAGE_JAPAN_OLD in taitoipt.h
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( cubybop )
 	PORT_START("DSWA")
@@ -1760,7 +1780,7 @@ static INPUT_PORTS_START( evilston )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Unused ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x10, "1" )
@@ -2044,7 +2064,7 @@ static MACHINE_DRIVER_START( raimais )
 	MDRV_SOUND_ROUTE(2, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( kurikint )
 
 	/* basic machine hardware */
@@ -2084,8 +2104,8 @@ static MACHINE_DRIVER_START( kurikint )
 	MDRV_SOUND_ROUTE(2, "mono", 0.20)
 	MDRV_SOUND_ROUTE(3, "mono", 0.80)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( kurikinta )
 
 	/* basic machine hardware */
@@ -2094,7 +2114,7 @@ static MACHINE_DRIVER_START( kurikinta )
 	/* video hardware */
 	MDRV_GFXDECODE(1)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( plotting )
 
@@ -2142,6 +2162,7 @@ static MACHINE_DRIVER_START( puzznic )
 	MDRV_MACHINE_RESET(puzznic)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( puzznici )
 
 	/* basic machine hardware */
@@ -2151,7 +2172,7 @@ static MACHINE_DRIVER_START( puzznici )
 
 	MDRV_MACHINE_RESET(puzznic)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( horshoes )
 
@@ -2163,7 +2184,7 @@ static MACHINE_DRIVER_START( horshoes )
 	MDRV_MACHINE_RESET(horshoes)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( palamed )
 
 	/* basic machine hardware */
@@ -2173,7 +2194,7 @@ static MACHINE_DRIVER_START( palamed )
 
 	MDRV_MACHINE_RESET(palamed)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( cachat )
 
@@ -2249,6 +2270,7 @@ ROM_START( raimais )
 	ROM_LOAD( "b36-03.bin",   0x00000, 0x80000, CRC(96166516) SHA1(a6748218188cbd1b037f6c0845416665c0d55a7b) )
 ROM_END
 
+#if 0
 ROM_START( raimaisj )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "b36-08-1.bin", 0x00000, 0x20000, CRC(6cc8f79f) SHA1(17b4903f87e6d5447c8557c2baca1728f86245dc) )
@@ -2269,7 +2291,8 @@ ROM_START( raimaisj )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "b36-03.bin",   0x00000, 0x80000, CRC(96166516) SHA1(a6748218188cbd1b037f6c0845416665c0d55a7b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( raimaisjo )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "b36-08.bin", 0x00000, 0x20000, CRC(f40b9178) SHA1(ccf5afcf08cac0d5b2d6ba74abd62d35412f0265) )
@@ -2290,6 +2313,7 @@ ROM_START( raimaisjo )
 	ROM_REGION( 0x80000, "ym", 0 )
 	ROM_LOAD( "b36-03.bin",   0x00000, 0x80000, CRC(96166516) SHA1(a6748218188cbd1b037f6c0845416665c0d55a7b) )
 ROM_END
+#endif
 
 ROM_START( fhawk )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
@@ -2310,6 +2334,7 @@ ROM_START( fhawk )
 	ROM_LOAD( "b70-02.bin", 0x80000, 0x80000, CRC(35f7172e) SHA1(f257e9db470bb6dcca491b89cb666ef6d2546887) )
 ROM_END
 
+#if 0
 ROM_START( fhawkj )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "b70-07.bin", 0x00000, 0x20000, CRC(939114af) SHA1(66218536dcb3b34ffa01d3c9c2fee365d91cfe00) )
@@ -2328,6 +2353,7 @@ ROM_START( fhawkj )
 	ROM_LOAD( "b70-01.bin", 0x00000, 0x80000, CRC(fcdf67e2) SHA1(08a6a04a45c4adb4f5b4b0b83e90b2e5fe5cb0b1) )
 	ROM_LOAD( "b70-02.bin", 0x80000, 0x80000, CRC(35f7172e) SHA1(f257e9db470bb6dcca491b89cb666ef6d2546887) )
 ROM_END
+#endif
 
 ROM_START( champwr )
 	ROM_REGION( 0xf0000, "maincpu", 0 )
@@ -2352,6 +2378,7 @@ ROM_START( champwr )
 	ROM_LOAD( "c01-05.rom", 0x00000, 0x20000, CRC(22efad4a) SHA1(54fb33dfba5059dee16fa8b5a33b0b2d62a78373) )
 ROM_END
 
+#if 0
 ROM_START( champwru )
 	ROM_REGION( 0xf0000, "maincpu", 0 )
 	ROM_LOAD( "c01-12.rom", 0x00000, 0x20000, CRC(09f345b3) SHA1(f3f9a7dab0b3f87b6919a7b37cb52245e112cb08) )
@@ -2374,7 +2401,8 @@ ROM_START( champwru )
 	ROM_REGION( 0x20000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "c01-05.rom", 0x00000, 0x20000, CRC(22efad4a) SHA1(54fb33dfba5059dee16fa8b5a33b0b2d62a78373) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( champwrj )
 	ROM_REGION( 0xf0000, "maincpu", 0 )
 	ROM_LOAD( "c01-06.bin", 0x00000, 0x20000, CRC(90fa1409) SHA1(7904488d567ce5d8705b2d2c8a4b4aae310cc28b) )
@@ -2397,8 +2425,8 @@ ROM_START( champwrj )
 	ROM_REGION( 0x20000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "c01-05.rom", 0x00000, 0x20000, CRC(22efad4a) SHA1(54fb33dfba5059dee16fa8b5a33b0b2d62a78373) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( kurikint )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "b42-09.ic2",  0x00000, 0x20000, CRC(e97c4394) SHA1(fdeb15315166f7615d4039d5dc9c28d53cee86f2) )
@@ -2412,7 +2440,8 @@ ROM_START( kurikint )
 	ROM_LOAD( "b42-01.ic1",  0x00000, 0x80000, CRC(7d1a1fec) SHA1(28311b07673686c18988400d0254533a454f07f4) )
 	ROM_LOAD( "b42-02.ic5",  0x80000, 0x80000, CRC(1a52e65c) SHA1(20a1fc4d02b5928fb01444079692e23d178c6297) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kurikintu )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "b42-08.ic2",  0x00000, 0x20000, CRC(7075122e) SHA1(55f5f0cf3b91b7b408f9c05c91f9839c43b49c5f) )
@@ -2426,7 +2455,8 @@ ROM_START( kurikintu )
 	ROM_LOAD( "b42-01.ic1",  0x00000, 0x80000, CRC(7d1a1fec) SHA1(28311b07673686c18988400d0254533a454f07f4) )
 	ROM_LOAD( "b42-02.ic5",  0x80000, 0x80000, CRC(1a52e65c) SHA1(20a1fc4d02b5928fb01444079692e23d178c6297) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kurikintj )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "b42-05.ic2",  0x00000, 0x20000, CRC(077222b8) SHA1(953fb3444f6bb0dbe0323a0fd8fc3067b106a4f6) )
@@ -2440,7 +2470,8 @@ ROM_START( kurikintj )
 	ROM_LOAD( "b42-01.ic1",  0x00000, 0x80000, CRC(7d1a1fec) SHA1(28311b07673686c18988400d0254533a454f07f4) )
 	ROM_LOAD( "b42-02.ic5",  0x80000, 0x80000, CRC(1a52e65c) SHA1(20a1fc4d02b5928fb01444079692e23d178c6297) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kurikinta )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
 	ROM_LOAD( "kk_ic2.ic2",  0x00000, 0x20000, CRC(908603f2) SHA1(f810f2501458224e9264a984f22547cc8ccc2b0e) )
@@ -2460,7 +2491,7 @@ ROM_START( kurikinta )
 	ROM_LOAD( "kk_6-3h.rom", 0xc0000, 0x20000, CRC(322e3752) SHA1(7592b5dc7945c96f53aeb5c328c54c0dcba3809a) )
 	ROM_LOAD( "kk_8-4h.rom", 0xe0000, 0x20000, CRC(117bde99) SHA1(fe0f56b6c840e35870639c4de129443e14720a7b) )
 ROM_END
-
+#endif
 /************************************************************************
 
   Plotting / Flipull rom numbering listed:
@@ -2522,7 +2553,7 @@ ROM_START( plotting ) /* Likely B96-10 or higher by Taito's rom numbering system
 	ROM_LOAD( "gal16v8-b86-04.bin", 0x0000, 0x0117, CRC(bf8c0ea0) SHA1(e0a00f1f6363fb79650202f90a56329990876d49) )	/* derived, but verified  Pal Stamped B86-04 */
 ROM_END
 
-
+#if 0
 ROM_START( plottinga ) /* B96-09 or higher by Taito's rom numbering system, demo mode is 2 players */
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "plot01.ic10", 0x00000, 0x10000, CRC(5b30bc25) SHA1(df8839a90da9e5122d75b6faaf97f59499dbd316) )
@@ -2535,7 +2566,8 @@ ROM_START( plottinga ) /* B96-09 or higher by Taito's rom numbering system, demo
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "gal16v8-b86-04.bin", 0x0000, 0x0117, CRC(bf8c0ea0) SHA1(e0a00f1f6363fb79650202f90a56329990876d49) )	/* derived, but verified  Pal Stamped B86-04 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( plottingb ) /* The first (earliest) "World" version by Taito's rom numbering system, demo mode is 2 players */
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "b96-06.ic10",0x00000, 0x10000, CRC(f89a54b1) SHA1(19757b5fb61acdd6f5ae8e32a38ae54bfda0c522) )
@@ -2548,7 +2580,8 @@ ROM_START( plottingb ) /* The first (earliest) "World" version by Taito's rom nu
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "gal16v8-b86-04.bin", 0x0000, 0x0117, CRC(bf8c0ea0) SHA1(e0a00f1f6363fb79650202f90a56329990876d49) )	/* derived, but verified  Pal Stamped B86-04 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( plottingu ) /* The demo mode is 2 players */
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "b96-05.ic10",0x00000, 0x10000, CRC(afb99d1f) SHA1(a5cabc182d4f1d5709e6835d8b0a481dd0f9a563) )
@@ -2561,7 +2594,8 @@ ROM_START( plottingu ) /* The demo mode is 2 players */
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "gal16v8-b86-04.bin", 0x0000, 0x0117, CRC(bf8c0ea0) SHA1(e0a00f1f6363fb79650202f90a56329990876d49) )	/* derived, but verified  Pal Stamped B86-04 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( flipull ) /* The demo mode is 1 player */
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "b96-01.ic10",0x00000, 0x10000, CRC(65993978) SHA1(d14dc70f1b5e72b96ccc3fab61d7740f627bfea2) )
@@ -2574,6 +2608,7 @@ ROM_START( flipull ) /* The demo mode is 1 player */
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "gal16v8-b86-04.bin", 0x0000, 0x0117, CRC(bf8c0ea0) SHA1(e0a00f1f6363fb79650202f90a56329990876d49) )	/* derived, but verified  Pal Stamped B86-04 */
 ROM_END
+#endif
 
 ROM_START( puzznic )
 	ROM_REGION( 0x30000, "maincpu", 0 )
@@ -2588,6 +2623,7 @@ ROM_START( puzznic )
 	ROM_LOAD( "c20-06.ic9",  0x10000, 0x10000, CRC(ac85a9c5) SHA1(2d72dae86a191ccdac9648980aca832fb9886544) )
 ROM_END
 
+#if 0
 ROM_START( puzznicj )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "u11.ic11",  0x00000, 0x20000, CRC(a4150b6c) SHA1(27719b8993735532cd59f4ed5693ff3143ee2336) )
@@ -2600,7 +2636,8 @@ ROM_START( puzznicj )
 	ROM_LOAD( "u10.ic10",  0x00000, 0x20000, CRC(4264056c) SHA1(d2d8a170ae0f361093a5384935238605a59e5938) )
 	ROM_LOAD( "u09.ic9",   0x20000, 0x20000, CRC(3c115f8b) SHA1(8d518be01b7c4d6d993d5d9b62aab719a5c8baca) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( puzznici ) /* bootleg */
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "1.ic11",  0x00000, 0x20000, CRC(4612f5e0) SHA1(dc07a365414666568537d31ef01b58f2362cadaf) )
@@ -2610,7 +2647,7 @@ ROM_START( puzznici ) /* bootleg */
 	ROM_LOAD( "u10.ic10",  0x00000, 0x20000, CRC(4264056c) SHA1(d2d8a170ae0f361093a5384935238605a59e5938) )
 	ROM_LOAD( "3.ic9",     0x20000, 0x20000, CRC(2bf5232a) SHA1(a8fc06bb8bae2ca6bd21e3a96c9ed38bb356d5d7) )
 ROM_END
-
+#endif
 /*
 
 Taito's Horse Shoe
@@ -2647,6 +2684,7 @@ ROM_START( horshoes )
 	ROM_CONTINUE (           0x70000, 0x10000 )
 ROM_END
 
+#if 0
 ROM_START( palamed )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "c63.02", 0x00000, 0x20000, CRC(55a82bb2) SHA1(f157ad770351d4b8d8f8c061c4e330d6391fc624) )
@@ -2656,7 +2694,8 @@ ROM_START( palamed )
 	ROM_LOAD( "c63.04", 0x00000, 0x20000, CRC(c7bbe460) SHA1(1c1f186d0b0b2e383f82c53ae93b975a75f50f9c) )
 	ROM_LOAD( "c63.03", 0x20000, 0x20000, CRC(fcd86e44) SHA1(bdd0750ed6e93cc49f09f4ccb05b0c4a44cb9c23) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cachat )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "cac6",  0x00000, 0x20000, CRC(8105cf5f) SHA1(e6dd22165436c247db887a04c3e69c9e2505bb33) )
@@ -2671,7 +2710,8 @@ ROM_START( cachat )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "pal20l8b-c63-01.14", 0x0000, 0x0144, CRC(14a7dd2a) SHA1(2a39ca6069bdac553d73c34db6f50f880559113c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tubeit )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "t-i_02.6", 0x00000, 0x20000, CRC(54730669) SHA1(a44ebd31a8588a133a7552a39fa8d52ba1985e45) )
@@ -2684,6 +2724,7 @@ ROM_START( tubeit )
 	ROM_REGION( 0x0200, "plds", 0 )
 	ROM_LOAD( "pal20l8b-c63-01.14", 0x0000, 0x0144, CRC(14a7dd2a) SHA1(2a39ca6069bdac553d73c34db6f50f880559113c) )
 ROM_END
+#endif
 
 ROM_START( cubybop )
 	ROM_REGION( 0x50000, "maincpu", 0 )
@@ -2697,6 +2738,7 @@ ROM_START( cubybop )
 	ROM_LOAD( "cb08.8",  0xc0000, 0x40000, CRC(09e18a51) SHA1(18db47d1d84f9be892bc796116c7ef7d0c1ee59f) )
 ROM_END
 
+#if 0
 ROM_START( plgirls )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "pg03.ic6", 0x00000, 0x40000, CRC(6ca73092) SHA1(f5679f047a29b936046c0d3677489df553ad7b41) )
@@ -2706,7 +2748,8 @@ ROM_START( plgirls )
 	ROM_LOAD( "pg02.ic9", 0x00000, 0x40000, CRC(3cf05ca9) SHA1(502c45a5330dda1b2fbf7d3d0c9bc6e889ff07d8) )
 	ROM_LOAD( "pg01.ic7", 0x40000, 0x40000, CRC(79e41e74) SHA1(aa8efbeeee47f84e19b639821a89a7bcd67fe7a9) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( plgirls2 )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "pg2_1j.ic6", 0x00000, 0x40000, CRC(f924197a) SHA1(ecaaefd1b3715ba60608e05d58be67e3c71f653a) )
@@ -2716,6 +2759,7 @@ ROM_START( plgirls2 )
 	ROM_LOAD( "cho-l.ic9",  0x00000, 0x80000, CRC(956384ec) SHA1(94a2b95f340e96bdccbeafd373f0dea90b8328dd) )
 	ROM_LOAD( "cho-h.ic7",  0x80000, 0x80000, CRC(992f99b1) SHA1(c79f1014d73654740f7823812f92376d65d6b15d) )
 ROM_END
+#endif
 
 ROM_START( evilston )
 	ROM_REGION( 0xb0000, "maincpu", 0 )
@@ -2731,10 +2775,8 @@ ROM_START( evilston )
 	ROM_LOAD( "c67-02.ic5",  0x80000, 0x80000, CRC(eb4f895c) SHA1(2c902572fe5a5d4442e4dd29e8a85cb40c384140) )
 ROM_END
 
-
-
-
 // bits 7..0 => bits 0..7
+#if 0
 static DRIVER_INIT( plottinga )
 {
 	UINT8 tab[256];
@@ -2756,6 +2798,7 @@ static DRIVER_INIT( plottinga )
 		p++;
 	}
 }
+#endif
 
 static DRIVER_INIT( evilston )
 {
@@ -2766,32 +2809,32 @@ static DRIVER_INIT( evilston )
 
 
 GAME( 1988, raimais,   0,        raimais,  raimais,  0,        ROT0,   "Taito Corporation Japan", "Raimais (World)", 0 )
-GAME( 1988, raimaisj,  raimais,  raimais,  raimaisj, 0,        ROT0,   "Taito Corporation", "Raimais (Japan)", 0 )
-GAME( 1988, raimaisjo, raimais,  raimais,  raimaisj, 0,        ROT0,   "Taito Corporation", "Raimais (Japan / First Revision)", 0 )
+//GAME( 1988, raimaisj,  raimais,  raimais,  raimaisj, 0,        ROT0,   "Taito Corporation", "Raimais (Japan)", 0 )
+//GAME( 1988, raimaisjo, raimais,  raimais,  raimaisj, 0,        ROT0,   "Taito Corporation", "Raimais (Japan / First Revision)", 0 )
 GAME( 1988, fhawk,     0,        fhawk,    fhawk,    0,        ROT270, "Taito Corporation Japan", "Fighting Hawk (World)", 0 )
-GAME( 1988, fhawkj,    fhawk,    fhawk,    fhawkj,   0,        ROT270, "Taito Corporation", "Fighting Hawk (Japan)", 0 )
+//GAME( 1988, fhawkj,    fhawk,    fhawk,    fhawkj,   0,        ROT270, "Taito Corporation", "Fighting Hawk (Japan)", 0 )
 GAME( 1989, champwr,   0,        champwr,  champwr,  0,        ROT0,   "Taito Corporation Japan", "Champion Wrestler (World)", GAME_IMPERFECT_SOUND )
-GAME( 1989, champwru,  champwr,  champwr,  champwru, 0,        ROT0,   "Taito America Corporation", "Champion Wrestler (US)", GAME_IMPERFECT_SOUND )
-GAME( 1989, champwrj,  champwr,  champwr,  champwrj, 0,        ROT0,   "Taito Corporation", "Champion Wrestler (Japan)", GAME_IMPERFECT_SOUND )
-GAME( 1988, kurikint,  0,        kurikint, kurikint, 0,        ROT0,   "Taito Corporation Japan", "Kuri Kinton (World)", 0 )
-GAME( 1988, kurikintu, kurikint, kurikint, kurikintj,0,        ROT0,   "Taito America Corporation", "Kuri Kinton (US)", 0 )
-GAME( 1988, kurikintj, kurikint, kurikint, kurikintj,0,        ROT0,   "Taito Corporation", "Kuri Kinton (Japan)", 0 )
-GAME( 1988, kurikinta, kurikint, kurikinta,kurikinta,0,        ROT0,   "Taito Corporation Japan", "Kuri Kinton (World, prototype?)", 0 )
+//GAME( 1989, champwru,  champwr,  champwr,  champwru, 0,        ROT0,   "Taito America Corporation", "Champion Wrestler (US)", GAME_IMPERFECT_SOUND )
+//GAME( 1989, champwrj,  champwr,  champwr,  champwrj, 0,        ROT0,   "Taito Corporation", "Champion Wrestler (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1988, kurikint,  0,        kurikint, kurikint, 0,        ROT0,   "Taito Corporation Japan", "Kuri Kinton (World)", 0 )
+//GAME( 1988, kurikintu, kurikint, kurikint, kurikintj,0,        ROT0,   "Taito America Corporation", "Kuri Kinton (US)", 0 )
+//GAME( 1988, kurikintj, kurikint, kurikint, kurikintj,0,        ROT0,   "Taito Corporation", "Kuri Kinton (Japan)", 0 )
+//GAME( 1988, kurikinta, kurikint, kurikinta,kurikinta,0,        ROT0,   "Taito Corporation Japan", "Kuri Kinton (World, prototype?)", 0 )
 GAME( 1989, plotting,  0,        plotting, plotting, 0,        ROT0,   "Taito Corporation Japan", "Plotting (World set 1)", 0 )
-GAME( 1989, plottinga, plotting, plotting, plotting, plottinga,ROT0,   "Taito Corporation Japan", "Plotting (World set 2, Protected)", 0 )
-GAME( 1989, plottingb, plotting, plotting, plotting, 0,        ROT0,   "Taito Corporation Japan", "Plotting (World set 3, Earliest Version)", 0 )
-GAME( 1989, plottingu, plotting, plotting, plotting, 0,        ROT0,   "Taito America Corporation", "Plotting (US)", 0 )
-GAME( 1989, flipull,   plotting, plotting, plotting, 0,        ROT0,   "Taito Corporation", "Flipull (Japan)", 0 )
+//GAME( 1989, plottinga, plotting, plotting, plotting, plottinga,ROT0,   "Taito Corporation Japan", "Plotting (World set 2, Protected)", 0 )
+//GAME( 1989, plottingb, plotting, plotting, plotting, 0,        ROT0,   "Taito Corporation Japan", "Plotting (World set 3, Earliest Version)", 0 )
+//GAME( 1989, plottingu, plotting, plotting, plotting, 0,        ROT0,   "Taito America Corporation", "Plotting (US)", 0 )
+//GAME( 1989, flipull,   plotting, plotting, plotting, 0,        ROT0,   "Taito Corporation", "Flipull (Japan)", 0 )
 GAME( 1989, puzznic,   0,        puzznic,  puzznic,  0,        ROT0,   "Taito Corporation Japan", "Puzznic (World)", 0 )
-GAME( 1989, puzznicj,  puzznic,  puzznic,  puzznic,  0,        ROT0,   "Taito Corporation", "Puzznic (Japan)", 0 )
-GAME( 1989, puzznici,  puzznic,  puzznici, puzznic,  0,        ROT0,   "bootleg", "Puzznic (Italian bootleg)", 0 )
+//GAME( 1989, puzznicj,  puzznic,  puzznic,  puzznic,  0,        ROT0,   "Taito Corporation", "Puzznic (Japan)", 0 )
+//GAME( 1989, puzznici,  puzznic,  puzznici, puzznic,  0,        ROT0,   "bootleg", "Puzznic (Italian bootleg)", 0 )
 GAME( 1990, horshoes,  0,        horshoes, horshoes, 0,        ROT270, "Taito America Corporation", "American Horseshoes (US)", 0 )
-GAME( 1990, palamed,   0,        palamed,  palamed,  0,        ROT0,   "Taito Corporation", "Palamedes (Japan)", 0 )
-GAME( 1993, cachat,    0,        cachat,   cachat,   0,        ROT0,   "Taito Corporation", "Cachat (Japan)", 0 )
-GAME( 1993, tubeit,    cachat,   cachat,   tubeit,   0,        ROT0,   "Taito Corporation", "Tube-It", 0 )  // No (c) message
+//GAME( 1990, palamed,   0,        palamed,  palamed,  0,        ROT0,   "Taito Corporation", "Palamedes (Japan)", 0 )
+//GAME( 1993, cachat,    0,        cachat,   cachat,   0,        ROT0,   "Taito Corporation", "Cachat (Japan)", 0 )
+//GAME( 1993, tubeit,    cachat,   cachat,   tubeit,   0,        ROT0,   "Taito Corporation", "Tube-It", 0 )  // No (c) message
 GAME( 199?, cubybop,   0,        cachat,   cubybop,  0,        ROT0,   "Taito Corporation", "Cuby Bop (Location Test)", 0 ) // No (c) message
 
-GAME( 1992, plgirls,   0,        cachat,   plgirls,  0,        ROT270, "Hot-B.", "Play Girls", 0 )
-GAME( 1993, plgirls2,  0,        cachat,   plgirls2, 0,        ROT270, "Hot-B.", "Play Girls 2", 0 )
+//GAME( 1992, plgirls,   0,        cachat,   plgirls,  0,        ROT270, "Hot-B.", "Play Girls", 0 )
+//GAME( 1993, plgirls2,  0,        cachat,   plgirls2, 0,        ROT270, "Hot-B.", "Play Girls 2", 0 )
 
 GAME( 1990, evilston,  0,        evilston, evilston, evilston, ROT270, "Spacy Industrial, Ltd.", "Evil Stone", 0 )

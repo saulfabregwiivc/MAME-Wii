@@ -27,6 +27,7 @@ static int bg_yoffset;
 static int xoffset;
 static int yoffset;
 
+#if 0
 static const eeprom_interface eeprom_intf =
 {
 	6,				/* address bits */
@@ -39,7 +40,8 @@ static const eeprom_interface eeprom_intf =
 	0,				/* enable_multi_read */
 	5				/* reset_delay (otherwise wbeachvl will hang when saving settings) */
 };
-
+#endif
+#if 0
 static NVRAM_HANDLER( magicstk )
 {
 	if (read_or_write)
@@ -60,7 +62,8 @@ static NVRAM_HANDLER( magicstk )
 		}
 	}
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( magicstk_coin_eeprom_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -72,6 +75,7 @@ static WRITE16_HANDLER( magicstk_coin_eeprom_w )
 		eeprom_set_clock_line((data & 4) ? CLEAR_LINE : ASSERT_LINE);
 	}
 }
+#endif
 
 static WRITE16_HANDLER( magicstk_bgvideoram_w )
 {
@@ -99,6 +103,7 @@ static WRITE16_DEVICE_HANDLER( oki_banking )
 	}
 }
 
+#if 0
 static ADDRESS_MAP_START( magicstk_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x088000, 0x0883ff) AM_RAM_WRITE(bigtwin_paletteram_w) AM_BASE(&paletteram16)
@@ -117,6 +122,7 @@ static ADDRESS_MAP_START( magicstk_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0e0000, 0x0fffff) AM_RAM
 	AM_RANGE(0x100000, 0x100fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( powerbal_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -211,7 +217,7 @@ static INPUT_PORTS_START( powerbal )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Language ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( English ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Italian ) )
-	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x30, "1" )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
@@ -223,6 +229,7 @@ static INPUT_PORTS_START( powerbal )
 	PORT_DIPSETTING(    0x00, DEF_STR( Very_Hard ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( magicstk )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -319,7 +326,8 @@ static INPUT_PORTS_START( magicstk )
 	PORT_DIPSETTING(    0x60, "Normal 8" )
 	PORT_DIPSETTING(    0xe0, "Easy 9" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( hotminda )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -399,6 +407,7 @@ static INPUT_PORTS_START( hotminda )
 	PORT_DIPSETTING(    0x60, "Normal 8" )
 	PORT_DIPSETTING(    0xe0, "Easy 9" )
 INPUT_PORTS_END
+#endif
 
 static TILE_GET_INFO( powerbal_get_bg_tile_info )
 {
@@ -511,6 +520,7 @@ static MACHINE_DRIVER_START( powerbal )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( magicstk )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", M68000, 12000000)	/* 12 MHz */
@@ -540,7 +550,7 @@ static MACHINE_DRIVER_START( magicstk )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /*
 Power Balls
@@ -625,6 +635,7 @@ ROM_START( powerbal )
 	ROM_LOAD( "pal22v10a.bin",    0x0e00, 0x02dd, NO_DUMP ) /* PAL is soldered */
 ROM_END
 
+#if 0
 ROM_START( magicstk )
 	ROM_REGION( 0x80000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "12.u67", 0x00000, 0x20000, CRC(70a9c66f) SHA1(0cf4b2d0f796e35881d68adc69eca4360d6ad693) )
@@ -650,8 +661,8 @@ ROM_START( magicstk )
 	ROM_LOAD( "palce16v8.u58", 0x0200, 0x0117, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "gal22v10b.bin", 0x0400, 0x02e5, NO_DUMP ) /* GAL is soldered */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( hotminda )
 	ROM_REGION( 0x80000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "rom1.rom",       0x00001, 0x20000, CRC(33aaceba) SHA1(a914400b081eabd869f1ca2c843a91b03af510b1) )
@@ -672,6 +683,7 @@ ROM_START( hotminda )
 	ROM_REGION( 0x40000, "oki", 0 ) /* OKI Samples */
 	ROM_LOAD( "rom10.rom",       0x00000, 0x40000,  CRC(0bf3a3e5) SHA1(2ae06f37a6bcd20bc5fbaa90d970aba2ebf3cf5a) )
 ROM_END
+#endif
 
 static DRIVER_INIT( powerbal )
 {
@@ -679,11 +691,13 @@ static DRIVER_INIT( powerbal )
 	yoffset = -8;
 }
 
+#if 0
 static DRIVER_INIT( magicstk )
 {
 	bg_yoffset = 0;
 	yoffset = -5;
 }
+#endif
 
 /*************************
 *      Game Drivers      *
@@ -691,5 +705,5 @@ static DRIVER_INIT( magicstk )
 
 /*    YEAR  NAME      PARENT   MACHINE   INPUT     INIT      ROT    COMPANY     FULLNAME                      FLAGS */
 GAME( 1994, powerbal, 0,       powerbal, powerbal, powerbal, ROT0, "Playmark", "Power Balls",                 0 )
-GAME( 1995, magicstk, 0,       magicstk, magicstk, magicstk, ROT0, "Playmark", "Magic Sticks",                0 )
-GAME( 1995, hotminda, hotmind, magicstk, hotminda, magicstk, ROT0, "Playmark", "Hot Mind (adjustable prize)", 0 )
+//GAME( 1995, magicstk, 0,       magicstk, magicstk, magicstk, ROT0, "Playmark", "Magic Sticks",                0 )
+//GAME( 1995, hotminda, hotmind, magicstk, hotminda, magicstk, ROT0, "Playmark", "Hot Mind (adjustable prize)", 0 )

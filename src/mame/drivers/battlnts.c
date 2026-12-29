@@ -89,7 +89,7 @@ static INPUT_PORTS_START( battlnts )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(	0x03, "2" )
 	PORT_DIPSETTING(	0x02, "3" )
 	PORT_DIPSETTING(	0x01, "5" )
@@ -131,6 +131,7 @@ static INPUT_PORTS_START( battlnts )
 	KONAMI8_B1_UNK(2)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( thehustj )
 	PORT_INCLUDE( battlnts )
 
@@ -156,7 +157,7 @@ static INPUT_PORTS_START( thehustj )
 	PORT_MODIFY("P2")
 	KONAMI8_B12_UNK(2)
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -247,6 +248,7 @@ ROM_START( battlnts )
 	ROM_LOAD( "777_c05.13e",  0x00000, 0x40000, CRC(aeee778c) SHA1(fc58ada9c97361d13439b7b0918c947d48402445) ) /* sprites */
 ROM_END
 
+#if 0
 ROM_START( battlntsj )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* code + banked roms */
 	ROM_LOAD( "777_e02.7e",  0x08000, 0x08000, CRC(d631cfcb) SHA1(7787da0dd8cd218abc27204e517e04d7a1913a3b) ) /* fixed ROM */
@@ -261,7 +263,8 @@ ROM_START( battlntsj )
 	ROM_REGION( 0x40000, "gfx2", 0 )
 	ROM_LOAD( "777_c05.13e",  0x00000, 0x40000, CRC(aeee778c) SHA1(fc58ada9c97361d13439b7b0918c947d48402445) ) /* sprites */
 ROM_END
-
+#endif
+#if 0
 ROM_START( rackemup )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* code + banked roms */
 	ROM_LOAD( "765_l02.7e",  0x08000, 0x08000, CRC(3dfc48bd) SHA1(9ba98e9f27dd0a6efec145bea2a5ae7df8567437) ) /* fixed ROM */
@@ -276,7 +279,8 @@ ROM_START( rackemup )
 	ROM_REGION( 0x40000, "gfx2", 0 )
 	ROM_LOAD( "765_l05.13e", 0x00000, 0x40000, CRC(1bb6855f) SHA1(251081564dfede8fa9a422081d58465fe5ca4ed1) ) /* sprites */
 ROM_END
-
+#endif
+#if 0
 ROM_START( thehustl )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* code + banked roms */
 	ROM_LOAD( "765_m02.7e",  0x08000, 0x08000, CRC(934807b9) SHA1(84e13a5c1587ee28330f369f9a1180219edbda9d) ) /* fixed ROM */
@@ -291,7 +295,8 @@ ROM_START( thehustl )
 	ROM_REGION( 0x40000, "gfx2", 0 )
 	ROM_LOAD( "765_e05.13e", 0x00000, 0x40000, CRC(ef044655) SHA1(c8272283eab8fc2899979da398819cb72c92a299) ) /* sprites */
 ROM_END
-
+#endif
+#if 0
 ROM_START( thehustlj )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* code + banked roms */
 	ROM_LOAD( "765_j02.7e",  0x08000, 0x08000, CRC(2ac14c75) SHA1(b88f6279ab88719f4207e28486a0022554668382) ) /* fixed ROM */
@@ -306,13 +311,14 @@ ROM_START( thehustlj )
 	ROM_REGION( 0x40000, "gfx2", 0 )
 	ROM_LOAD( "765_e05.13e", 0x00000, 0x40000, CRC(ef044655) SHA1(c8272283eab8fc2899979da398819cb72c92a299) ) /* sprites */
 ROM_END
-
+#endif
 
 /*
     This recursive function doesn't use additional memory
     (it could be easily converted into an iterative one).
     It's called shuffle because it mimics the shuffling of a deck of cards.
 */
+#if 0
 static void shuffle(UINT8 *buf,int len)
 {
 	int i;
@@ -334,18 +340,18 @@ static void shuffle(UINT8 *buf,int len)
 	shuffle(buf,len);
 	shuffle(buf + len,len);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( rackemup )
 {
 	/* rearrange char ROM */
 	shuffle(memory_region(machine, "gfx1"),memory_region_length(machine, "gfx1"));
 }
-
+#endif
 
 
 GAME( 1987, battlnts, 0,        battlnts, battlnts, 0,        ROT90, "Konami", "Battlantis", 0 )
-GAME( 1987, battlntsj,battlnts, battlnts, battlnts, 0,        ROT90, "Konami", "Battlantis (Japan)", 0 )
-GAME( 1987, rackemup, 0,        battlnts, thehustj, rackemup, ROT90, "Konami", "Rack 'em Up", GAME_NO_COCKTAIL )
-GAME( 1987, thehustl, rackemup, battlnts, thehustj, 0,        ROT90, "Konami", "The Hustler (Japan version M)", GAME_NO_COCKTAIL )
-GAME( 1987, thehustlj,rackemup, battlnts, thehustj, 0,        ROT90, "Konami", "The Hustler (Japan version J)", GAME_NO_COCKTAIL )
+//GAME( 1987, battlntsj,battlnts, battlnts, battlnts, 0,        ROT90, "Konami", "Battlantis (Japan)", 0 )
+//GAME( 1987, rackemup, 0,        battlnts, thehustj, rackemup, ROT90, "Konami", "Rack 'em Up", GAME_NO_COCKTAIL )
+//GAME( 1987, thehustl, rackemup, battlnts, thehustj, 0,        ROT90, "Konami", "The Hustler (Japan version M)", GAME_NO_COCKTAIL )
+//GAME( 1987, thehustlj,rackemup, battlnts, thehustj, 0,        ROT90, "Konami", "The Hustler (Japan version J)", GAME_NO_COCKTAIL )

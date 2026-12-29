@@ -417,8 +417,8 @@ void mm6221aa_tune_w(const device_config *device, int tune)
 
     /* which tune? */
     tune &= 3;
-    if( tune == tms->tune_num )
-        return;
+	if( tune == tms->tune_num )
+		return;
 
 	LOG(("%s tune:%X\n", tms->subtype, tune));
 

@@ -125,7 +125,7 @@ static const discrete_lfsr_desc bzone_lfsr =
 	DISC_LFSR_FLAG_OUTPUT_SR_SN1, /* output the complete shift register to sub node 1*/
 	15		          	/* Output bit */
 };
-
+#if 0
 static const discrete_op_amp_filt_info bzone_explo_0 =
 {
 		BZ_R18 + BZ_R19, 0, 0, 0, 		/* r1, r2, r3, r4 */
@@ -161,7 +161,7 @@ static const discrete_op_amp_filt_info bzone_shell_1 =
 		0,								/* vRef - not used */
 		22, 0							/* vP, vN */
 };
-
+#endif
 static const discrete_555_desc bzone_vco_desc =
 {
 	DISC_555_OUT_DC,

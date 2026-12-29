@@ -354,7 +354,7 @@ static const char *const crnbit[4] = { "ge", "le", "ne", "nso" };
 static void SPR(char *dest, int spr_field)
 {
     int spr;
-
+	char tmp[16];
     /*
      * Construct the SPR number -- SPR field is 2 5-bit fields
      */
@@ -451,13 +451,14 @@ static void SPR(char *dest, int spr_field)
 		case SPR4XX_PBL2:	strcat(dest, "pbl2");	break;
 		case SPR4XX_PBU2:	strcat(dest, "pbu2");	break;
 
-		default:	sprintf(dest, "%s%d", dest, spr); break;
+		default:	sprintf(tmp, "%d", spr); strcat(dest, tmp); break;
 	}
 }
 
 static void DCR(char *dest, int dcr_field)
 {
     int dcr;
+	char tmp[16];
 
     /*
      * Construct the DCR number -- DCR field is 2 5-bit fields
@@ -515,7 +516,7 @@ static void DCR(char *dest, int dcr_field)
 		case 64:	strcat(dest, "exisr"); break;
 		case 160:	strcat(dest, "iocr"); break;
 
-		default:    sprintf(dest, "%s%d", dest, dcr); break;
+		default:    sprintf(tmp, "%d", dcr); strcat(dest, tmp); break;
 	}
 }
 
@@ -872,6 +873,7 @@ offs_t ppc_dasm_one(char *buffer, UINT32 pc, UINT32 op)
 	{
 		if ((op & ~itab[i].mask) == itab[i].match)  // check for match
 		{
+			char tmp[32];
 			/*
              * Base mnemonic followed be O, ., L, A
              */
@@ -1104,12 +1106,14 @@ offs_t ppc_dasm_one(char *buffer, UINT32 pc, UINT32 op)
 
 			case F_MTSPR:
 				SPR(oprs, G_SPR(op));
-				sprintf(oprs, "%s,r%d", oprs, G_RT(op));
+				sprintf(tmp,",r%d",G_RT(op));
+				strcat(oprs, tmp);
 				break;
 
 			case F_MTDCR:
 				DCR(oprs, G_DCR(op));
-				sprintf(oprs, "%s,r%d", oprs, G_RT(op));
+				sprintf(tmp,"r%d",G_RT(op));
+				strcat(oprs, tmp);
 				break;
 
 			case F_MTSR:

@@ -152,21 +152,20 @@ static READ8_HANDLER( hsync_chain_r )
 	return BITSWAP8(val,0,1,2,3,4,5,6,7);
 }
 
-
+#if 0
 static READ8_HANDLER( vsync_chain_hi_r )
 {
 	UINT8 val = video_screen_get_vpos(space->machine->primary_screen);
 	return ((val >> 1) & 0x08) | ((val >> 3) & 0x04) | ((val >> 5) & 0x02) | (val >> 7);
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( vsync_chain_lo_r )
 {
 	UINT8 val = video_screen_get_vpos(space->machine->primary_screen);
 	return val & 0x0f;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -228,20 +227,18 @@ static INTERRUPT_GEN( meadows_interrupt )
 }
 
 
-
 /*************************************
  *
  *  Main CPU interrupt (Inferno)
  *
  *************************************/
-
+#if 0
 static INTERRUPT_GEN( minferno_interrupt )
 {
 	main_sense_state++;
 	cpu_set_input_line(device, 1, (main_sense_state & 0x40) ? ASSERT_LINE : CLEAR_LINE );
 }
-
-
+#endif
 
 /*************************************
  *
@@ -357,6 +354,7 @@ static ADDRESS_MAP_START( meadows_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1c00, 0x1fff) AM_RAM_WRITE(meadows_videoram_w) AM_BASE(&videoram) AM_SIZE(&videoram_size)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( bowl3d_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0bff) AM_ROM
 	AM_RANGE(0x0c00, 0x0c00) AM_READ_PORT("INPUTS1")
@@ -369,7 +367,8 @@ static ADDRESS_MAP_START( bowl3d_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1000, 0x1bff) AM_ROM
 	AM_RANGE(0x1c00, 0x1fff) AM_RAM_WRITE(meadows_videoram_w) AM_BASE(&videoram) AM_SIZE(&videoram_size)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( minferno_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0bff) AM_ROM
 	AM_RANGE(0x1c00, 0x1eff) AM_RAM_WRITE(meadows_videoram_w) AM_BASE(&videoram) AM_SIZE(&videoram_size)
@@ -381,12 +380,12 @@ static ADDRESS_MAP_START( minferno_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1f04, 0x1f04) AM_READ(vsync_chain_hi_r)
 	AM_RANGE(0x1f05, 0x1f05) AM_READ(vsync_chain_lo_r)
 ADDRESS_MAP_END
-
-
+#endif 
+#if 0
 static ADDRESS_MAP_START( minferno_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(S2650_DATA_PORT, S2650_DATA_PORT) AM_READ_PORT("DSW2")
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -425,7 +424,7 @@ static INPUT_PORTS_START( meadows )
 	PORT_BIT( 0xff, 0x80, IPT_AD_STICK_X ) PORT_MINMAX(0x10,0xf0) PORT_SENSITIVITY(20) PORT_KEYDELTA(10) PORT_CENTERDELTA(0)
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x07, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("DSW1:3,2,1")
+	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Lives ) ) PORT_DIPLOCATION("DSW1:3,2,1")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
@@ -453,6 +452,7 @@ static INPUT_PORTS_START( meadows )
 	PORT_BIT( 0x8e, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( bowl3d )
 	PORT_START("INPUTS1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -504,7 +504,8 @@ static INPUT_PORTS_START( bowl3d )
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 ) PORT_CHANGED(coin_inserted, 0)
 	PORT_BIT( 0x8e, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( minferno )
 	PORT_START("JOY1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_PLAYER(1)
@@ -557,7 +558,7 @@ static INPUT_PORTS_START( minferno )
     PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
     PORT_DIPSETTING(    0x80, DEF_STR( On ) ) */
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -600,11 +601,11 @@ static GFXDECODE_START( meadows )
 	GFXDECODE_ENTRY( "gfx5", 0, spritelayout, 0, 1 )		/* sprite prom 4 (unused) */
 GFXDECODE_END
 
-
+#if 0
 static GFXDECODE_START( minferno )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,   0, 4 )
 GFXDECODE_END
-
+#endif
 
 
 /*************************************
@@ -612,7 +613,7 @@ GFXDECODE_END
  *  Audio interfaces
  *
  *************************************/
-
+#if 0
 static const char *const bowl3d_sample_names[] =
 {
 	"*bowl3d",
@@ -624,7 +625,7 @@ static const char *const bowl3d_sample_names[] =
 	"cheering.wav", /* "cheering" */
     0
 };
-
+#endif
 
 static const samples_interface meadows_samples_interface =
 {
@@ -633,14 +634,13 @@ static const samples_interface meadows_samples_interface =
 	meadows_sh_start
 };
 
-
+#if 0
 static const samples_interface bowl3d_samples_interface =
 {
  	1,
 	bowl3d_sample_names
 };
-
-
+#endif
 
 /*************************************
  *
@@ -686,7 +686,7 @@ static MACHINE_DRIVER_START( meadows )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( minferno )
 
 	/* basic machine hardware */
@@ -711,8 +711,8 @@ static MACHINE_DRIVER_START( minferno )
 
 	/* audio hardware */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( bowl3d )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", S2650, MASTER_CLOCK/8) 	/* 5MHz / 8 = 625 kHz */
@@ -754,8 +754,7 @@ static MACHINE_DRIVER_START( bowl3d )
 	MDRV_SOUND_CONFIG(bowl3d_samples_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -790,7 +789,7 @@ ROM_START( deadeye )
 	ROM_LOAD( "de_snd",       0x0000, 0x0400, CRC(c10a1b1a) SHA1(779ea261d23360634081295a164cacbd819d8719) )
 ROM_END
 
-
+#if 0
 ROM_START( bowl3d )
 	ROM_REGION( 0x08000, "maincpu", 0 )
 	ROM_LOAD( "b3d.h8",       0x0000, 0x0400, CRC(be38feeb) SHA1(feab3c61ce1e351c02f6ffa7f7f2ac90e62e7719) )
@@ -822,8 +821,8 @@ ROM_START( bowl3d )
 	ROM_REGION( 0x0001, "proms", 0 )
 	ROM_LOAD( "82s123.r8",    0x0000, 0x0001, NO_DUMP ) /* 82s123 prom located on Universal Game Logic */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gypsyjug )
 	ROM_REGION( 0x08000, "maincpu", 0 )
 	ROM_LOAD( "gj.1b",        0x0000, 0x0400, CRC(f6a71d9f) SHA1(11a86ae781297e4077a69e6809487022fed9c444) )
@@ -852,8 +851,8 @@ ROM_START( gypsyjug )
 	ROM_LOAD( "gj.a5s",       0x0400, 0x0400, CRC(fc23ae09) SHA1(42be34a9ef8c4c8ef9f94c85ca031076f84faa96) )
 	ROM_LOAD( "gj.a6s",       0x0800, 0x0400, CRC(9e7bd71e) SHA1(e00801820c1a39cbfed124a29470da03cf8b40b4) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( minferno )
 	ROM_REGION( 0x08000, "maincpu", ROMREGION_INVERT )
 	ROM_LOAD_NIB_LOW ( "inferno.f5",	0x0000, 0x0400, CRC(58472a73) SHA1(7f8b9502c3db11219d6b765dec7b6ff3f62d6c8b) )
@@ -866,7 +865,7 @@ ROM_START( minferno )
 	ROM_REGION( 0x00400, "gfx1", 0 )
 	ROM_LOAD( "inferno.b8",		0x0200, 0x0200, CRC(1b06466b) SHA1(aef13ab84526ee7493837eef7f48d9ede65b8e62) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -876,6 +875,7 @@ ROM_END
  *************************************/
 
 /* A fake for the missing ball sprites #3 and #4 */
+#if 0
 static DRIVER_INIT( gypsyjug )
 {
 	static const UINT8 ball[16*2] =
@@ -901,9 +901,9 @@ static DRIVER_INIT( gypsyjug )
 		memcpy(gfx5 + i, ball, sizeof(ball));
 	}
 }
-
-
+#endif
 /* A fake for inverting the data bus */
+#if 0
 static DRIVER_INIT( minferno )
 {
 	int i, length;
@@ -915,7 +915,7 @@ static DRIVER_INIT( minferno )
 	for (i = 0; i < length/2; i++)
 		mem[i] = ~mem[i + length/2];
 }
-
+#endif
 
 
 /*************************************
@@ -925,6 +925,6 @@ static DRIVER_INIT( minferno )
  *************************************/
 
 GAMEL( 1978, deadeye,  0, meadows,  meadows,  0,        ROT0,  "Meadows", "Dead Eye", 0, layout_deadeye )
-GAME ( 1978, bowl3d,   0, bowl3d,   bowl3d,   0,        ROT90, "Meadows", "3-D Bowling", GAME_NO_SOUND )
-GAMEL( 1978, gypsyjug, 0, meadows,  meadows,  gypsyjug, ROT0,  "Meadows", "Gypsy Juggler", GAME_IMPERFECT_GRAPHICS, layout_gypsyjug )
-GAME ( 1978, minferno, 0, minferno, minferno, minferno, ROT0,  "Meadows", "Inferno (Meadows)", GAME_NO_SOUND )
+//GAME ( 1978, bowl3d,   0, bowl3d,   bowl3d,   0,        ROT90, "Meadows", "3-D Bowling", GAME_NO_SOUND )
+//GAMEL( 1978, gypsyjug, 0, meadows,  meadows,  gypsyjug, ROT0,  "Meadows", "Gypsy Juggler", GAME_IMPERFECT_GRAPHICS, layout_gypsyjug )
+//GAME ( 1978, minferno, 0, minferno, minferno, minferno, ROT0,  "Meadows", "Inferno (Meadows)", GAME_NO_SOUND )

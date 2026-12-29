@@ -50,6 +50,7 @@ Can't do much with this, I'm pretty sure the game code is in the custom block
 so even the Main CPU is unknown, assuming the 8085 is the sound CPU
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i8085/i8085.h"
@@ -153,5 +154,7 @@ ROM_START( rcorsair )
 	ROM_LOAD( "prom_3d.bin", 0x00000, 0x100, CRC(fd8bc85b) SHA1(79324a6cecea652bc920ec762e7a30044003ed3f) ) // ?
 	ROM_LOAD( "prom_3c.bin", 0x00000, 0x100, CRC(edca1d4a) SHA1(a5ff659cffcd09cc161960da8f5cdd234e0db92c) ) // ?
 ROM_END
+#endif
 
-GAME( 1984, rcorsair,  0,    rcorsair, inports, 0, ROT90, "Nakasawa", "Red Corsair", GAME_NOT_WORKING | GAME_NO_SOUND )
+
+//GAME( 1984, rcorsair,  0,    rcorsair, inports, 0, ROT90, "Nakasawa", "Red Corsair", GAME_NOT_WORKING | GAME_NO_SOUND )

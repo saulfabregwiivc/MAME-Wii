@@ -20,6 +20,7 @@ to upload a vram / blitter list at all :-/
 Many thanks to Olivier Galibert and Wilbert Pol for the identify effort ;-)
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/tms9900/tms9900.h"
@@ -143,5 +144,7 @@ ROM_END
 static DRIVER_INIT( pachifev )
 {
 }
+#endif
 
-GAME( 1983, pachifev,  0,       pachifev,  pachifev,  pachifev, ROT0, "Sanki Denshi Kogyo", "Pachi Fever", GAME_NOT_WORKING )
+
+//GAME( 1983, pachifev,  0,       pachifev,  pachifev,  pachifev, ROT0, "Sanki Denshi Kogyo", "Pachi Fever", GAME_NOT_WORKING )

@@ -302,30 +302,32 @@ CPU68 PCB:
 
 #define PTRAM_SIZE 0x20000
 
-static UINT16 *winrun_dspbios;
-static UINT16 *winrun_dspcomram;
 #define WINRUN_MAX_POLY_PARAM (1+256*3)
+#if 0
 static UINT16 winrun_poly_buf[WINRUN_MAX_POLY_PARAM];
 static int winrun_poly_index;
+static UINT16 *winrun_dspbios;
+static UINT16 *winrun_dspcomram;
 static UINT32 winrun_pointrom_addr;
 static UINT16 *winrun_polydata;
 static int winrun_dsp_alive;
 static UINT16 *winrun_gpucomram;
 static UINT16 winrun_dspcomram_control[8];
 static UINT16 namcos21_video_enable;
-
 static UINT8 *pointram;
 static int pointram_idx;
-
 static UINT16 *namcos21_dspram16;
+#endif
+
 //UINT16 *namcos21_spritepos;
 
 /* private data */
+#if 0
 static UINT16 *mpDataROM;
 static UINT16 *mpSharedRAM1;
 static UINT8	*mpDualPortRAM;
 static UINT16 pointram_control;
-
+#endif
 
 #define ENABLE_LOGGING		0
 
@@ -348,19 +350,21 @@ struct _dsp_state
 };
 static dsp_state *mpDspState;
 
-static INT32
-ReadPointROMData( running_machine *machine, unsigned offset )
+#if 0
+static INT32 ReadPointROMData( running_machine *machine, unsigned offset )
 {
 	const INT32 *pPointData = (INT32 *)memory_region( machine, "user2" );
 	INT32 result = pPointData[offset];
 	return result;
 }
-
+#endif
+#if 0
 static READ16_HANDLER(namcos21_video_enable_r)
 {
 	return namcos21_video_enable;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER(namcos21_video_enable_w)
 {
 	COMBINE_DATA( &namcos21_video_enable ); /* 0x40 = enable */
@@ -369,13 +373,15 @@ static WRITE16_HANDLER(namcos21_video_enable_w)
 		logerror( "unexpected namcos21_video_enable_w=0x%x\n", namcos21_video_enable );
 	}
 }
-
+#endif
 
 /***********************************************************/
+#if 0
 static WRITE16_HANDLER(dspcuskey_w)
 { /* TODO: proper cuskey emulation */
 }
-
+#endif
+#if 0
 static READ16_HANDLER(dspcuskey_r)
 {
 	UINT16 result = 0;
@@ -416,9 +422,9 @@ static READ16_HANDLER(dspcuskey_r)
 	}
 	return result;
 }
-
-static void
-TransmitWordToSlave( UINT16 data )
+#endif
+#if 0
+static void TransmitWordToSlave( UINT16 data )
 {
 	unsigned offs = mpDspState->slaveInputStart+mpDspState->slaveBytesAvailable++;
 	mpDspState->slaveInputBuffer[offs%DSP_BUF_MAX] = data;
@@ -430,9 +436,9 @@ TransmitWordToSlave( UINT16 data )
 		exit(1);
 	}
 } /* TransmitWordToSlave */
-
-static void
-TransferDspData( running_machine *machine )
+#endif
+#if 0
+static void TransferDspData( running_machine *machine )
 {
 	UINT16 addr = mpDspState->masterSourceAddr;
 	int mode = addr&0x8000;
@@ -526,6 +532,7 @@ TransferDspData( running_machine *machine )
 		} /* for(;;) */
 	}
 } /* TransferDspData */
+#endif
 
 static int mbNeedsKickstart;
 
@@ -562,8 +569,8 @@ namcos21_kickstart( running_machine *machine, int internal )
 	cputag_set_input_line(machine, "dspslave", INPUT_LINE_RESET, PULSE_LINE);
 }
 
-static UINT16
-ReadWordFromSlaveInput( const address_space *space )
+#if 0
+static UINT16 ReadWordFromSlaveInput( const address_space *space )
 {
 	UINT16 data = 0;
 	if( mpDspState->slaveBytesAvailable>0 )
@@ -579,9 +586,9 @@ ReadWordFromSlaveInput( const address_space *space )
 	}
 	return data;
 } /* ReadWordFromSlaveInput */
-
-static size_t
-GetInputBytesAdvertisedForSlave( running_machine *machine )
+#endif
+#if 0
+static size_t GetInputBytesAdvertisedForSlave( running_machine *machine )
 {
 	if( mpDspState->slaveBytesAdvertised < mpDspState->slaveBytesAvailable )
 	{
@@ -593,12 +600,14 @@ GetInputBytesAdvertisedForSlave( running_machine *machine )
 	}
 	return mpDspState->slaveBytesAdvertised;
 } /* GetInputBytesAdvertisedForSlave */
-
+#endif
+#if 0
 static READ16_HANDLER( dspram16_r )
 {
 	return namcos21_dspram16[offset];
 } /* dspram16_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dspram16_w )
 {
 	COMBINE_DATA( &namcos21_dspram16[offset] );
@@ -619,11 +628,10 @@ static WRITE16_HANDLER( dspram16_w )
 		}
 	}
 } /* dspram16_w */
-
+#endif
 /************************************************************************************/
-
-static int
-InitDSP( running_machine *machine )
+#if 0
+static int InitDSP( running_machine *machine )
 {
 	UINT16 *pMem = (UINT16 *)memory_region(machine, "dspmaster");
 	/**
@@ -638,14 +646,14 @@ InitDSP( running_machine *machine )
 
 	return 0;
 }
-
+#endif
 /***********************************************************/
-
+#if 0
 static UINT32 pointrom_idx;
-
 static UINT8 mPointRomMSB;
 static int mbPointRomDataAvailable;
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_port0_r )
 {
 	INT32 data = ReadPointROMData(space->machine, pointrom_idx++);
@@ -653,12 +661,14 @@ static READ16_HANDLER( dsp_port0_r )
 	mbPointRomDataAvailable = 1;
 	return (UINT16)data;
 } /* dsp_port0_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_port0_w )
 { /* unused? */
 	if (ENABLE_LOGGING) logerror( "PTRAM_LO(0x%04x)\n", data );
 } /* dsp_port0_w */
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_port1_r )
 {
 	if( mbPointRomDataAvailable )
@@ -668,46 +678,55 @@ static READ16_HANDLER( dsp_port1_r )
 	}
 	return 0x8000; /* IDC ack? */
 } /* dsp_port1_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_port1_w )
 { /* unused? */
 	if (ENABLE_LOGGING) logerror( "PTRAM_HI(0x%04x)\n", data );
 } /* dsp_port1_w */
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_port2_r )
 { /* IDC TRANSMIT ENABLE? */
 	return 0;
 } /* dsp_port2_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_port2_w )
 {
 	if (ENABLE_LOGGING) logerror( "IDC ADDR INIT(0x%04x)\n", data );
 	mpDspState->masterSourceAddr = data;
 	TransferDspData(space->machine);
 } /* dsp_port2_w */
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_port3_idc_rcv_enable_r )
 { /* IDC RECEIVE ENABLE? */
 	return 0;
 } /* dsp_port3_idc_rcv_enable_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_port3_w )
 { /* same address space as pointram? */
 	pointrom_idx<<=16;
 	pointrom_idx|=data;
 } /* dsp_port3_w */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_port4_w )
 { /* receives $0B<<4 prior to IDC setup */
 } /* dsp_port4_w */
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_port8_r )
 { /* SMU status */
 	return 1;
 } /* dsp_port8_r */
-
+#endif
+#if 0
 static int namcos21_irq_enable;
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_port8_w )
 { /* IRQ-enable? */
 	if (ENABLE_LOGGING) logerror( "port8_w(%d)\n", data );
@@ -717,17 +736,20 @@ static WRITE16_HANDLER( dsp_port8_w )
 	}
 	namcos21_irq_enable = data;
 } /* dsp_port8_w */
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_port9_r )
 { /* render-device-busy; used for direct-draw */
 	return 0;
 } /* dsp_port9_r */
-
+#endif
+#if 0
 static READ16_HANDLER(dsp_porta_r)
 { /* config */
 	return 0;
 } /* dsp_porta_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER(dsp_porta_w)
 {
 	/* boot: 1 */
@@ -737,12 +759,14 @@ static WRITE16_HANDLER(dsp_porta_w)
 	/* INT1 begin: 1 */
 //  if (ENABLE_LOGGING) logerror( "dsp_porta_w(0x%04x)\n", data );
 } /* dsp_porta_w */
-
+#endif
+#if 0
 static READ16_HANDLER(dsp_portb_r)
 { /* config */
 	return 1;
 } /* dsp_portb_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER(dsp_portb_w)
 { /* render-device trigger */
 	if( data==0 )
@@ -775,7 +799,8 @@ static WRITE16_HANDLER(dsp_portb_w)
 	}
 	mpDspState->masterDirectDrawSize = 0;
 } /* dsp_portb_w */
-
+#endif
+#if 0
 static WRITE16_HANDLER(dsp_portc_w)
 { /* enqueue data for direct-drawn poly */
 	if( mpDspState->masterDirectDrawSize < DSP_BUF_MAX )
@@ -787,27 +812,32 @@ static WRITE16_HANDLER(dsp_portc_w)
 		logerror( "portc overflow\n" );
 	}
 } /* dsp_portc_w */
-
+#endif
+#if 0
 static READ16_HANDLER( dsp_portf_r )
 { /* informs BIOS that this is Master DSP */
 	return 0;
 } /* dsp_portf_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( dsp_xf_w )
 {
 	if (ENABLE_LOGGING) logerror("xf(%d)\n",data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( master_dsp_program, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM /* BIOS */
 	AM_RANGE(0x8000, 0xbfff) AM_RAM AM_BASE(&master_dsp_code)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( master_dsp_data, ADDRESS_SPACE_DATA, 16 )
 	AM_RANGE(0x2000, 0x200f) AM_READWRITE(dspcuskey_r,dspcuskey_w)
 	AM_RANGE(0x8000, 0xffff) AM_READWRITE(dspram16_r,dspram16_w) /* 0x8000 words */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( master_dsp_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x00,0x00) AM_READWRITE(dsp_port0_r,dsp_port0_w)
 	AM_RANGE(0x01,0x01) AM_READWRITE(dsp_port1_r,dsp_port1_w)
@@ -824,11 +854,11 @@ static ADDRESS_MAP_START( master_dsp_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(TMS32025_HOLDA, TMS32025_HOLDA) AM_WRITENOP
 	AM_RANGE(TMS32025_XF,    TMS32025_XF)    AM_WRITE( dsp_xf_w )
 ADDRESS_MAP_END
+#endif
 
 /************************************************************************************/
-
-static void
-RenderSlaveOutput( UINT16 data )
+#if 0
+static void RenderSlaveOutput( UINT16 data )
 {
 	if( mpDspState->slaveOutputSize >= 4096 )
 	{
@@ -889,22 +919,26 @@ RenderSlaveOutput( UINT16 data )
 		}
 	}
 } /* RenderSlaveOutput */
-
+#endif
+#if 0
 static READ16_HANDLER(slave_port0_r)
 {
 	return ReadWordFromSlaveInput(space);
 } /* slave_port0_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER(slave_port0_w)
 {
 	RenderSlaveOutput( data );
 }
-
+#endif
+#if 0
 static READ16_HANDLER(slave_port2_r)
 {
 	return GetInputBytesAdvertisedForSlave(space->machine);
 } /* slave_port2_r */
-
+#endif
+#if 0
 static READ16_HANDLER(slave_port3_r)
 { /* render-device queue size */
 	/* up to 0x1fe bytes?
@@ -912,30 +946,36 @@ static READ16_HANDLER(slave_port3_r)
      */
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER(slave_port3_w)
 { /* 0=busy, 1=ready? */
 } /* slave_port3_w */
-
+#endif
+#if 0
 static WRITE16_HANDLER( slave_XF_output_w )
 {
 	if (ENABLE_LOGGING) logerror( "0x%x:slaveXF(%d)\n", cpu_get_pc(space->cpu), data );
 } /* slave_XF_output_w */
-
+#endif
+#if 0
 static READ16_HANDLER( slave_portf_r )
 { /* informs BIOS that this is Slave DSP */
 	return 1;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( slave_dsp_program, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM /* BIOS */
 	AM_RANGE(0x8000, 0x8fff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( slave_dsp_data, ADDRESS_SPACE_DATA, 16 )
 	/* no external data memory */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( slave_dsp_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x00,0x00) AM_READWRITE(slave_port0_r,slave_port0_w)
 	AM_RANGE(0x02,0x02) AM_READ(slave_port2_r)
@@ -945,6 +985,7 @@ static ADDRESS_MAP_START( slave_dsp_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(TMS32025_HOLDA, TMS32025_HOLDA) AM_WRITENOP
 	AM_RANGE(TMS32025_XF,    TMS32025_XF)    AM_WRITE(slave_XF_output_w)
 ADDRESS_MAP_END
+#endif
 
 /************************************************************************************/
 
@@ -965,6 +1006,7 @@ ADDRESS_MAP_END
  * 0001   0007   0000000A
  * 0002   001A   03FFF1A0
  */
+ #if 0
 static WRITE16_HANDLER( pointram_control_w )
 {
 //  UINT16 prev = pointram_control;
@@ -999,12 +1041,14 @@ static WRITE16_HANDLER( pointram_control_w )
 */
 	pointram_idx = 0; /* HACK */
 } /* pointram_control_w */
-
+#endif
+#if 0
 static READ16_HANDLER( pointram_data_r )
 {
 	return pointram[pointram_idx];
 } /* pointram_data_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( pointram_data_w )
 {
 	if( ACCESSING_BITS_0_7 )
@@ -1015,14 +1059,18 @@ static WRITE16_HANDLER( pointram_data_w )
 		pointram_idx &= (PTRAM_SIZE-1);
 	}
 } /* pointram_data_w */
-
+#endif
+#if 0
 static UINT8 namcos21_depthcue[2][0x400]; /* 0x800 nybbles */
-
+#endif
+#if 0
 static READ16_HANDLER( namcos21_depthcue_r )
 {
 	int bank = (pointram_control&0x20)?1:0;
 	return namcos21_depthcue[bank][offset];
 }
+#endif
+#if 0
 static WRITE16_HANDLER( namcos21_depthcue_w )
 {
 	if( ACCESSING_BITS_0_7 )
@@ -1033,14 +1081,15 @@ static WRITE16_HANDLER( namcos21_depthcue_w )
 //      logerror( " %02x", data );
 	}
 }
-
+#endif
 /* dual port ram memory handlers */
-
+#if 0
 static READ16_HANDLER( namcos2_68k_dualportram_word_r )
 {
 	return mpDualPortRAM[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( namcos2_68k_dualportram_word_w )
 {
 	if( ACCESSING_BITS_0_7 )
@@ -1048,59 +1097,71 @@ static WRITE16_HANDLER( namcos2_68k_dualportram_word_w )
 		mpDualPortRAM[offset] = data&0xff;
 	}
 }
-
+#endif
+#if 0
 static READ8_HANDLER( namcos2_dualportram_byte_r )
 {
 	return mpDualPortRAM[offset];
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( namcos2_dualportram_byte_w )
 {
 	mpDualPortRAM[offset] = data;
 }
-
+#endif
 /* shared RAM memory handlers */
-
+#if 0
 static READ16_HANDLER( shareram1_r )
 {
 	return mpSharedRAM1[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( shareram1_w )
 {
 	COMBINE_DATA( &mpSharedRAM1[offset] );
 }
-
+#endif
 /* some games have read-only areas where more ROMs are mapped */
-
+#if 0
 static READ16_HANDLER( datarom_r )
 {
 	return mpDataROM[offset];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( data2_r )
 {
 	return mpDataROM[0x100000/2+offset];
 }
-
+#endif
 /* palette memory handlers */
-
+#if 0
 static READ16_HANDLER( paletteram16_r )
 {
 	return paletteram16[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( paletteram16_w )
 {
 	COMBINE_DATA(&paletteram16[offset]);
 }
-
+#endif
 /******************************************************************************/
+#if 0
 static WRITE16_HANDLER( NAMCO_C139_SCI_buffer_w ){}
+#endif
+#if 0
 static READ16_HANDLER( NAMCO_C139_SCI_buffer_r ){ return 0; }
-
+#endif
+#if 0
 static WRITE16_HANDLER( NAMCO_C139_SCI_register_w ){}
+#endif
+#if 0
 static READ16_HANDLER( NAMCO_C139_SCI_register_r ){ return 0; }
+#endif
 /******************************************************************************/
 
 /*************************************************************/
@@ -1126,6 +1187,7 @@ static READ16_HANDLER( NAMCO_C139_SCI_register_r ){ return 0; }
 	AM_RANGE(0xc00000, 0xcfffff) AM_READ(data2_r) /* Cyber Sled */ \
 	AM_RANGE(0xd00000, 0xdfffff) AM_READ(data2_r) \
 
+#if 0
 static ADDRESS_MAP_START( namcos21_68k_master, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM /* private work RAM */
@@ -1133,31 +1195,36 @@ static ADDRESS_MAP_START( namcos21_68k_master, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x1c0000, 0x1fffff) AM_READWRITE(namcos2_68k_master_C148_r,namcos2_68k_master_C148_w)
 	NAMCO21_68K_COMMON
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( namcos21_68k_slave, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x13ffff) AM_RAM /* private work RAM */
 	AM_RANGE(0x1c0000, 0x1fffff) AM_READWRITE(namcos2_68k_slave_C148_r,namcos2_68k_slave_C148_w)
 	NAMCO21_68K_COMMON
 ADDRESS_MAP_END
-
+#endif
 
 /*************************************************************
  * Winning Run is prototype "System21" hardware.
  *************************************************************/
+ #if 0
 static READ16_HANDLER( winrun_dspcomram_r )
 {
 	int bank = 1-(winrun_dspcomram_control[0x4/2]&1);
 	UINT16 *mem = &winrun_dspcomram[0x1000*bank];
 	return mem[offset];
 }
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_dspcomram_w )
 {
 	int bank = 1-(winrun_dspcomram_control[0x4/2]&1);
 	UINT16 *mem = &winrun_dspcomram[0x1000*bank];
 	COMBINE_DATA( &mem[offset] );
 }
-
+#endif
+#if 0
 static READ16_HANDLER( winrun_cuskey_r )
 {
 	int pc = cpu_get_pc(space->cpu);
@@ -1178,13 +1245,14 @@ static READ16_HANDLER( winrun_cuskey_r )
 	}
 	return 0;
 } /* winrun_cuskey_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_cuskey_w )
 {
 } /* winrun_cuskey_w */
-
-static void
-winrun_flushpoly( void )
+#endif
+#if 0
+static void winrun_flushpoly( void )
 {
 	if( winrun_poly_index>0 )
 	{
@@ -1227,13 +1295,15 @@ winrun_flushpoly( void )
 		winrun_poly_index = 0;
 	}
 } /* winrun_flushpoly */
-
+#endif
+#if 0
 static READ16_HANDLER( winrun_poly_reset_r )
 {
 	winrun_flushpoly();
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_dsp_render_w )
 {
 	if( winrun_poly_index<WINRUN_MAX_POLY_PARAM )
@@ -1245,7 +1315,8 @@ static WRITE16_HANDLER( winrun_dsp_render_w )
 		logerror( "WINRUN_POLY_OVERFLOW\n" );
 	}
 } /* winrun_dsp_render_w */
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_dsp_pointrom_addr_w )
 {
 	if( offset==0 )
@@ -1257,13 +1328,15 @@ static WRITE16_HANDLER( winrun_dsp_pointrom_addr_w )
 		winrun_pointrom_addr |= (data<<16);
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( winrun_dsp_pointrom_data_r )
 {
 	UINT16 *ptrom = (UINT16 *)memory_region(space->machine, "user2");
 	return ptrom[winrun_pointrom_addr++];
 } /* winrun_dsp_pointrom_data_r */
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_dsp_complete_w )
 {
 	if( data )
@@ -1273,22 +1346,26 @@ static WRITE16_HANDLER( winrun_dsp_complete_w )
 		namcos21_ClearPolyFrameBuffer();
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( winrun_table_r )
 {
 	return winrun_polydata[offset];
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( winrun_dsp_program, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( winrun_dsp_data, ADDRESS_SPACE_DATA, 16 )
 	AM_RANGE( 0x2000, 0x200f ) AM_READWRITE(winrun_cuskey_r,winrun_cuskey_w)
 	AM_RANGE( 0x4000, 0x4fff ) AM_READWRITE(winrun_dspcomram_r,winrun_dspcomram_w)
 	AM_RANGE( 0x8000, 0xffff ) AM_READ(winrun_table_r )
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( winrun_dsp_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x08,0x09) AM_READWRITE(winrun_dsp_pointrom_data_r,winrun_dsp_pointrom_addr_w)
 	AM_RANGE(0x0a,0x0a) AM_WRITE(winrun_dsp_render_w)
@@ -1299,22 +1376,27 @@ static ADDRESS_MAP_START( winrun_dsp_io, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(TMS32025_HOLDA, TMS32025_HOLDA) AM_WRITENOP
 	AM_RANGE(TMS32025_XF,    TMS32025_XF)    AM_WRITENOP
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static READ16_HANDLER( gpu_data_r )
 {
 	const UINT16 *pSrc = (UINT16 *)memory_region( space->machine, "user3" );
 	return pSrc[offset];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( winrun_gpucomram_r )
 {
 	return winrun_gpucomram[offset];
 }
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_gpucomram_w )
 {
 	COMBINE_DATA( &winrun_gpucomram[offset] );
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_dspbios_w )
 {
 	COMBINE_DATA( &winrun_dspbios[offset] );
@@ -1325,36 +1407,40 @@ static WRITE16_HANDLER( winrun_dspbios_w )
 		winrun_dsp_alive = 1;
 	}
 } /* winrun_dspbios_w */
-
+#endif
 //380000 : read : dsp status? 1 = busy
 //380000 : write(0x01) - done before dsp comram init
 //380004 : dspcomram bank, as seen by 68k
 //380008 : read : state?
-
+#if 0
 static READ16_HANDLER( winrun_68k_dspcomram_r )
 {
 	int bank = winrun_dspcomram_control[0x4/2]&1;
 	UINT16 *mem = &winrun_dspcomram[0x1000*bank];
 	return mem[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_68k_dspcomram_w )
 {
 	int bank = winrun_dspcomram_control[0x4/2]&1;
 	UINT16 *mem = &winrun_dspcomram[0x1000*bank];
 	COMBINE_DATA( &mem[offset] );
 }
-
+#endif
+#if 0
 static READ16_HANDLER( winrun_dspcomram_control_r )
 {
 	return winrun_dspcomram_control[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( winrun_dspcomram_control_w )
 {
 	COMBINE_DATA( &winrun_dspcomram_control[offset] );
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( am_master_winrun, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM /* work RAM */
@@ -1374,7 +1460,8 @@ static ADDRESS_MAP_START( am_master_winrun, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xb00000, 0xb03fff) AM_READWRITE(NAMCO_C139_SCI_buffer_r,NAMCO_C139_SCI_buffer_w)
 	AM_RANGE(0xb80000, 0xb8000f) AM_READWRITE(NAMCO_C139_SCI_register_r,NAMCO_C139_SCI_register_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( am_slave_winrun, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x13ffff) AM_RAM
@@ -1386,7 +1473,8 @@ static ADDRESS_MAP_START( am_slave_winrun, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xb00000, 0xb03fff) AM_READWRITE(NAMCO_C139_SCI_buffer_r,NAMCO_C139_SCI_buffer_w)
 	AM_RANGE(0xb80000, 0xb8000f) AM_READWRITE(NAMCO_C139_SCI_register_r,NAMCO_C139_SCI_register_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( am_gpu_winrun, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x100001) AM_READWRITE(winrun_gpu_color_r,winrun_gpu_color_w) /* ? */
@@ -1399,12 +1487,12 @@ static ADDRESS_MAP_START( am_gpu_winrun, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd00000, 0xd0000f) AM_READWRITE(winrun_gpu_register_r,winrun_gpu_register_w)
 //  AM_RANGE(0xe0000c, 0xe0000d) POSIRQ
 ADDRESS_MAP_END
-
+#endif
 
 /*************************************************************/
 /* SOUND 6809 CPU Memory declarations                        */
 /*************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( am_sound_winrun, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROMBANK(6) /* banked */
 	AM_RANGE(0x3000, 0x3003) AM_WRITENOP /* ? */
@@ -1419,12 +1507,12 @@ static ADDRESS_MAP_START( am_sound_winrun, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd000, 0xffff) AM_ROM
 	AM_RANGE(0xc000, 0xffff) AM_WRITENOP /* avoid debug log noise; games write frequently to 0xe000 */
 ADDRESS_MAP_END
-
+#endif
 
 /*************************************************************/
 /* I/O HD63705 MCU Memory declarations                       */
 /*************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( am_mcu_winrun, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0000) AM_READNOP
 	AM_RANGE(0x0001, 0x0001) AM_READ_PORT("PORTB")			/* p1,p2 start */
@@ -1445,7 +1533,7 @@ static ADDRESS_MAP_START( am_mcu_winrun, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6000, 0x6fff) AM_READNOP				/* watchdog */
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
@@ -1463,7 +1551,7 @@ ADDRESS_MAP_END
 	AM_RANGE(0xb00000, 0xb03fff) AM_READWRITE(NAMCO_C139_SCI_buffer_r,NAMCO_C139_SCI_buffer_w) \
 	AM_RANGE(0xb80000, 0xb8000f) AM_READWRITE(NAMCO_C139_SCI_register_r,NAMCO_C139_SCI_register_w) \
 
-
+#if 0
 static ADDRESS_MAP_START( driveyes_68k_master, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM /* private work RAM */
@@ -1477,15 +1565,16 @@ static ADDRESS_MAP_START( driveyes_68k_master, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x440000, 0x440001) AM_READWRITE(pointram_data_r,pointram_data_w)
 	DRIVEYES_68K_COMMON
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( driveyes_68k_slave, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM /* private work RAM */
 	AM_RANGE(0x1c0000, 0x1fffff) AM_READ(namcos2_68k_slave_C148_r) AM_WRITE(namcos2_68k_slave_C148_w)
 	DRIVEYES_68K_COMMON
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static const gfx_layout tile_layout =
 {
 	16,16,
@@ -1508,21 +1597,25 @@ static const gfx_layout tile_layout =
 	},
 	8*64 /* sprite offset */
 };
-
+#endif
+#if 0
 static GFXDECODE_START( namcos21 )
 	GFXDECODE_ENTRY( "gfx1", 0x000000, tile_layout,  0x1000, 0x10 )
 GFXDECODE_END
-
+#endif
+#if 0
 static const c140_interface C140_interface_typeA =
 {
 	C140_TYPE_SYSTEM21_A
 };
-
+#endif
+#if 0
 static const c140_interface C140_interface_typeB =
 {
 	C140_TYPE_SYSTEM21_B
 };
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( s21base )
 	MDRV_CPU_ADD("maincpu", M68000,12288000) /* Master */
 	MDRV_CPU_PROGRAM_MAP(namcos21_68k_master)
@@ -1571,7 +1664,8 @@ static MACHINE_DRIVER_START( s21base )
 	MDRV_VIDEO_START(namcos21)
 	MDRV_VIDEO_UPDATE(namcos21)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( poly_c140_typeA )
 	MDRV_IMPORT_FROM(s21base)
 
@@ -1586,7 +1680,8 @@ static MACHINE_DRIVER_START( poly_c140_typeA )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.30)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.30)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( poly_c140_typeB )
 	MDRV_IMPORT_FROM(s21base)
 
@@ -1601,7 +1696,8 @@ static MACHINE_DRIVER_START( poly_c140_typeB )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.30)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.30)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( driveyes )
 	MDRV_CPU_ADD("maincpu", M68000,12288000) /* Master */
 	MDRV_CPU_PROGRAM_MAP(driveyes_68k_master)
@@ -1656,7 +1752,8 @@ static MACHINE_DRIVER_START( driveyes )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.30)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.30)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( winrun_c140_typeB )
 	MDRV_CPU_ADD("maincpu", M68000,12288000) /* Master */
 	MDRV_CPU_PROGRAM_MAP(am_master_winrun)
@@ -1714,7 +1811,8 @@ static MACHINE_DRIVER_START( winrun_c140_typeB )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.30)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.30)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 ROM_START( aircombu )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Master */
 	ROM_LOAD16_BYTE( "ac2-mpr-u.3j",  0x000000, 0x80000, CRC(a7133f85) SHA1(9f1c99dd503f1fc81096170fd272e33ae8a7de2f) )
@@ -1770,7 +1868,8 @@ ROM_START( aircombu )
 //  ROM_LOAD( "plhs18p8-3pobj3.17n", 0x0200, 0x0149, CRC(9625f469) SHA1(29158a3d37485fb0714d0a60bcd07abd26a3f56e) )
 //  ROM_LOAD( "plhs18p8-3pobj4.17n", 0x0400, 0x0149, CRC(1b7c90c1) SHA1(ae65aab7a191cdf1af488e144af22b9d8669c903) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( aircombj )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Master */
 	ROM_LOAD16_BYTE( "ac1-mpr-u.3j",  0x000000, 0x80000, CRC(a4dec813) SHA1(2ee8b3492d30db4c841f695151880925a5e205e0) )
@@ -1826,7 +1925,8 @@ ROM_START( aircombj )
 	ROM_LOAD( "plhs18p8-3pobj3.17n", 0x0200, 0x0149, CRC(9625f469) SHA1(29158a3d37485fb0714d0a60bcd07abd26a3f56e) )
 	ROM_LOAD( "plhs18p8-3pobj4.17n", 0x0400, 0x0149, CRC(1b7c90c1) SHA1(ae65aab7a191cdf1af488e144af22b9d8669c903) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cybsled )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Master */
 	ROM_LOAD16_BYTE( "cy2-mpr-u.3j",  0x000000, 0x80000, CRC(b35a72bc) SHA1(d9bc5b8f0bc30510fca8fc57eeb67e5ca0e4c67f) )
@@ -1880,7 +1980,8 @@ ROM_START( cybsled )
 	ROM_LOAD("cy1-voi2.12d",0x100000,0x80000,CRC(10cd15f0) SHA1(9b721654ed97a13287373c1b2854ac9aeddc271f) )
 	ROM_LOAD("cy1-voi3.12e",0x180000,0x80000,CRC(c902b4a4) SHA1(816357ec1a02a7ebf817ac1182e9c50ce5ca71f6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cybsledj )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Master */
 	ROM_LOAD16_BYTE( "cy1-mpr-u.3j",  0x000000, 0x80000, CRC(cc5a2e83) SHA1(b794051b2c351e9ca43351603845e4e563f6740f) )
@@ -1934,7 +2035,8 @@ ROM_START( cybsledj )
 	ROM_LOAD("cy1-voi2.12d",0x100000,0x80000,CRC(10cd15f0) SHA1(9b721654ed97a13287373c1b2854ac9aeddc271f) )
 	ROM_LOAD("cy1-voi3.12e",0x180000,0x80000,CRC(c902b4a4) SHA1(816357ec1a02a7ebf817ac1182e9c50ce5ca71f6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( driveyes )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* C68C - 68k code */
 	ROM_LOAD16_BYTE( "de2-mp-ub.3j",  0x000000, 0x20000, CRC(f9c86fb5) SHA1(b48d16e8f26e7a2cfecb30285b517c42e5585ac7) )
@@ -1992,7 +2094,8 @@ We load the "r" set, then load set2's sound CPU code over it to keep the "r" rom
 	ROM_LOAD("de1-voi2.12d",  0x140000, 0x40000, CRC(4d32879a) SHA1(eae65f4b98cee9efe4e5dad7298c3717cfb1e6bf) )
 	ROM_LOAD("de1-voi3.12e",  0x1c0000, 0x40000, CRC(e4832d18) SHA1(0460c79d3942aab89a765b0bd8bbddaf19a6d682) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( starblad )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Master */
 	ROM_LOAD16_BYTE( "st1-mp-u.bin",  0x000000, 0x80000, CRC(483a311c) SHA1(dd9416b8d4b0f8b361630e312eac71c113064eae) )
@@ -2040,7 +2143,8 @@ ROM_START( starblad )
 	ROM_LOAD("st1-voi2.bin",0x100000,0x80000,CRC(067d0720) SHA1(a853b2d43027a46c5e707fc677afdaae00f450c7) )
 	ROM_LOAD("st1-voi3.bin",0x180000,0x80000,CRC(8b5aa45f) SHA1(e1214e639200758ad2045bde0368a2d500c1b84a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( solvalou )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Master */
 	ROM_LOAD16_BYTE( "sv1-mp-u.bin",  0x000000, 0x20000, CRC(b6f92762) SHA1(d177328b3da2ab0580e101478142bc8c373d6140) )
@@ -2089,7 +2193,8 @@ ROM_START( solvalou )
 	ROM_LOAD("sv1-voi2.bin",0x100000,0x80000,CRC(51076298) SHA1(ec52c9ae3029118f3ea3732948d6de28f5fba561) )
 	ROM_LOAD("sv1-voi3.bin",0x180000,0x80000,CRC(33085ff3) SHA1(0a30b91618c250a5e7bd896a8ceeb3d16da178a9) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( winrun )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68k code */
 	ROM_LOAD16_BYTE( "sg1-mp-ub.3k",  0x000000, 0x20000, CRC(7f9b855a) SHA1(6d39a3a9959dbcd0047dbaab0fcd68adc81f5508) )
@@ -2138,7 +2243,8 @@ ROM_START( winrun )
 	ROM_LOAD("sg-voi-1.11c",0x080000,0x80000,CRC(7dcccb31) SHA1(4441b37691434b13eae5dee2d04dc12a56b04d2a) )
 	ROM_LOAD("sg-voi-3.11e",0x180000,0x80000,CRC(a198141c) SHA1(b4ca352e6aedd9d7a7e5e39e840f1d3a7145900e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( winrun91 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68k code */
 	ROM_LOAD16_BYTE( "mpu.3k",  0x000000, 0x20000, CRC(80a0e5be) SHA1(6613b95e164c2032ea9043e4161130c6b3262492) )
@@ -2187,7 +2293,8 @@ ROM_START( winrun91 )
 	ROM_LOAD("avo1.11c",0x080000,0x80000,CRC(9fb33af3) SHA1(666630a8e5766ca4c3275961963c3e713dfdda2d) )
 	ROM_LOAD("avo3.11e",0x180000,0x80000,CRC(76e22f92) SHA1(0e1b8d35a5b9c20cc3192d935f0c9da1e69679d2) )
 ROM_END
-
+#endif
+#if 0
 static void namcos21_init( running_machine *machine, int game_type )
 {
 	namcos2_gametype = game_type;
@@ -2200,7 +2307,8 @@ static void namcos21_init( running_machine *machine, int game_type )
 		mbNeedsKickstart = 200;
 	}
 } /* namcos21_init */
-
+#endif
+#if 0
 static DRIVER_INIT( winrun )
 {
 	UINT16 *pMem = (UINT16 *)memory_region(machine, "dsp");
@@ -2216,23 +2324,26 @@ static DRIVER_INIT( winrun )
 	pointram_idx = 0;
 	mbNeedsKickstart = 0;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( aircombt )
 {
 	namcos21_init( machine, NAMCOS21_AIRCOMBAT );
 }
-
+#endif
+#if 0
 static DRIVER_INIT( starblad )
 {
 	namcos21_init( machine, NAMCOS21_STARBLADE );
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( cybsled )
 {
 	namcos21_init( machine, NAMCOS21_CYBERSLED );
 }
-
+#endif
+#if 0
 static DRIVER_INIT( solvalou )
 {
 	UINT16 *mem = (UINT16 *)memory_region(machine, "maincpu");
@@ -2243,7 +2354,8 @@ static DRIVER_INIT( solvalou )
 
 	namcos21_init( machine, NAMCOS21_SOLVALOU );
 }
-
+#endif
+#if 0
 static DRIVER_INIT( driveyes )
 {
 	UINT16 *pMem = (UINT16 *)memory_region(machine, "dsp");
@@ -2257,13 +2369,14 @@ static DRIVER_INIT( driveyes )
 	pointram_idx = 0;
 	mbNeedsKickstart = 0;
 }
+#endif
 
 /*************************************************************/
 /*                                                           */
 /*  NAMCO SYSTEM 21 INPUT PORTS                              */
 /*                                                           */
 /*************************************************************/
-
+#if 0
 static INPUT_PORTS_START( s21default )
 	PORT_START("PORTB")		/* 63B05Z0 - PORT B */
 	PORT_BIT( 0x3f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -2340,8 +2453,10 @@ static INPUT_PORTS_START( s21default )
 	PORT_START("DIAL3")		/* 63B05Z0 - $3003 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 /* "SCI - ? */
+#if 0
 static INPUT_PORTS_START( winrun )
 	PORT_START("PORTB")		/* 63B05Z0 - PORT B */
 	PORT_BIT( 0x0f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -2422,7 +2537,8 @@ static INPUT_PORTS_START( winrun )
 	PORT_START("DIAL3")		/* 63B05Z0 - $3003 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( cybsled )
 	PORT_START("PORTB")		/* 63B05Z0 - PORT B */
 	PORT_BIT( 0x3f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -2499,7 +2615,8 @@ static INPUT_PORTS_START( cybsled )
 	PORT_START("DIAL3")		/* 63B05Z0 - $3003 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( aircombt )
 	PORT_START("PORTB")		/* IN#0: 63B05Z0 - PORT B */
 	PORT_BIT( 0x3f, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -2576,16 +2693,17 @@ static INPUT_PORTS_START( aircombt )
 	PORT_START("DIAL3")		/* IN#15: 63B05Z0 - $3003 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 /*    YEAR, NAME,     PARENT,  MACHINE,           INPUT,        INIT,     MONITOR,  COMPANY,   FULLNAME,                       FLAGS */
-GAME( 1992, aircombj, 0,       poly_c140_typeB,   aircombt,     aircombt, ROT0,    "Namco", "Air Combat (Japan)",            GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, aircombu, aircombj,poly_c140_typeB,   aircombt,     aircombt, ROT0,    "Namco", "Air Combat (US)",	             GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, cybsled,  0,       poly_c140_typeA,   cybsled,      cybsled,  ROT0,    "Namco", "Cyber Sled (US)",               GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, cybsledj, cybsled, poly_c140_typeA,   cybsled,      cybsled,  ROT0,    "Namco", "Cyber Sled (Japan)",            GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, aircombj, 0,       poly_c140_typeB,   aircombt,     aircombt, ROT0,    "Namco", "Air Combat (Japan)",            GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, aircombu, aircombj,poly_c140_typeB,   aircombt,     aircombt, ROT0,    "Namco", "Air Combat (US)",	             GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, cybsled,  0,       poly_c140_typeA,   cybsled,      cybsled,  ROT0,    "Namco", "Cyber Sled (US)",               GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, cybsledj, cybsled, poly_c140_typeA,   cybsled,      cybsled,  ROT0,    "Namco", "Cyber Sled (Japan)",            GAME_IMPERFECT_GRAPHICS )
 /* 1992, ShimDrive */
-GAME( 1991, solvalou, 0,       poly_c140_typeA,   s21default,   solvalou, ROT0,    "Namco", "Solvalou (Japan)",              GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, starblad, 0,       poly_c140_typeA,   s21default,   starblad, ROT0,    "Namco", "Starblade (Japan)",                     GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, winrun91, 0,       winrun_c140_typeB, winrun,       winrun,   ROT0,    "Namco", "Winning Run 91 (Japan)",                GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
-GAME( 1989, winrun,   0,       winrun_c140_typeB, winrun,       winrun,   ROT0,    "Namco", "Winning Run Suzuka Grand Prix (Japan)", GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, solvalou, 0,       poly_c140_typeA,   s21default,   solvalou, ROT0,    "Namco", "Solvalou (Japan)",              GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, starblad, 0,       poly_c140_typeA,   s21default,   starblad, ROT0,    "Namco", "Starblade (Japan)",                     GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, winrun91, 0,       winrun_c140_typeB, winrun,       winrun,   ROT0,    "Namco", "Winning Run 91 (Japan)",                GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
+//GAME( 1989, winrun,   0,       winrun_c140_typeB, winrun,       winrun,   ROT0,    "Namco", "Winning Run Suzuka Grand Prix (Japan)", GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
 /* 1988, Winning Run */
-GAME( 1991, driveyes, 0,       driveyes,          winrun,       driveyes, ROT0,    "Namco", "Driver's Eyes (US)",                 GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, driveyes, 0,       driveyes,          winrun,       driveyes, ROT0,    "Namco", "Driver's Eyes (US)",                 GAME_NOT_WORKING|GAME_IMPERFECT_GRAPHICS )

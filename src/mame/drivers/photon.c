@@ -12,6 +12,7 @@
     - Python
     - Treasure/Labyrinth
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i8085/i8085.h"
@@ -252,6 +253,8 @@ ROM_START( phpython )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "foton_piton.bin", 0x10000, 0x1800, BAD_DUMP CRC(4eac925a) SHA1(26f9a18c7aed31b7daacdc003bafb60a5e6d6300) )
 ROM_END
+#endif
 
-GAME( 19??,  phtetris, 0,      photon, photon, 0, ROT0, "<unknown>", "Tetris (Photon System)", 0 )
-GAME( 1989?, phpython,  0,     photon, photon, 0, ROT0, "<unknown>", "Python (Photon System)", 0 )
+
+//GAME( 19??,  phtetris, 0,      photon, photon, 0, ROT0, "<unknown>", "Tetris (Photon System)", 0 )
+//GAME( 1989?, phpython,  0,     photon, photon, 0, ROT0, "<unknown>", "Python (Photon System)", 0 )

@@ -658,6 +658,7 @@ static READ16_HANDLER(hvoltage_debug_r)
 
 
 // Gekisou special handling
+#if 0
 static int unknown_bit;
 
 static CUSTOM_INPUT( gekisou_unknown_status )
@@ -674,7 +675,7 @@ static WRITE16_HANDLER( gekisou_unknown_1_w )
 {
 	unknown_bit = 1;
 }
-
+#endif
 /******************************************************************************/
 // Main CPU Memory Map
 
@@ -821,7 +822,7 @@ static INPUT_PORTS_START( equites )
 	PORT_DIPNAME( 0x0800, 0x0800, "Buttons" ) PORT_DIPLOCATION("SW:!5")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0800, "3" )
-	PORT_DIPNAME( 0x1000, 0x0000, DEF_STR ( Lives ) ) PORT_DIPLOCATION("SW:!4")
+	PORT_DIPNAME( 0x1000, 0x1000, DEF_STR ( Lives ) ) PORT_DIPLOCATION("SW:!4")
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x1000, "5" )
 	PORT_DIPNAME( 0x2000, 0x0000, DEF_STR ( Difficulty ) ) PORT_DIPLOCATION("SW:!3")
@@ -840,7 +841,7 @@ INPUT_PORTS_END
 
 /******************************************************************************/
 // Gekisou Port Map
-
+#if 0
 static INPUT_PORTS_START( gekisou )
 	PORT_START("IN0")
 	EQUITES_PLAYER_INPUT_LSB( IPT_BUTTON1, IPT_BUTTON2, IPT_BUTTON3, IPT_START1 )
@@ -863,7 +864,7 @@ static INPUT_PORTS_START( gekisou )
 	PORT_START(FRQ_ADJUSTER_TAG)
 	PORT_ADJUSTER(50, "MSM5232 Clock")
 INPUT_PORTS_END
-
+#endif
 /******************************************************************************/
 // Bull Fighter Port Map
 
@@ -902,7 +903,7 @@ INPUT_PORTS_END
 
 /******************************************************************************/
 // Koukouyakyuh Port Map
-
+#if 0
 static INPUT_PORTS_START( kouyakyu )
 	PORT_START("IN0")
 	EQUITES_PLAYER_INPUT_LSB( IPT_BUTTON1, IPT_BUTTON2, IPT_BUTTON3, IPT_START1 )
@@ -936,7 +937,7 @@ static INPUT_PORTS_START( kouyakyu )
 	PORT_START(FRQ_ADJUSTER_TAG)
 	PORT_ADJUSTER(50, "MSM5232 Clock")
 INPUT_PORTS_END
-
+#endif
 /******************************************************************************/
 // Splendor Blast Port Map
 
@@ -1017,7 +1018,7 @@ static INPUT_PORTS_START( hvoltage )
 	PORT_DIPSETTING(      0x0800, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0c00, DEF_STR( Hardest ) )
 #endif
-	PORT_DIPNAME( 0x1000, 0x0000, DEF_STR ( Lives ) ) PORT_DIPLOCATION("SW:!4")	// See notes
+	PORT_DIPNAME( 0x1000, 0x1000, DEF_STR ( Lives ) ) PORT_DIPLOCATION("SW:!4")	// See notes
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x1000, "5" )
 	PORT_DIPNAME( 0x2000, 0x0000, DEF_STR ( Bonus_Life ) ) PORT_DIPLOCATION("SW:!3")
@@ -1225,15 +1226,14 @@ static MACHINE_DRIVER_START( equites )
 	MDRV_MACHINE_RESET(equites)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( gekisou )
 	MDRV_IMPORT_FROM(equites)
 
 	// gekisou has battery-backed RAM to store settings
 	MDRV_NVRAM_HANDLER(generic_0fill)
-
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( splndrbt )
 
@@ -1347,6 +1347,7 @@ CPU   : 68000 Z-80x2
 SOUND : AY-3-8910 MSM5232RS
 OSC.  : 12.000MHz 14.31818MHz ?MHz
 */
+#if 0
 ROM_START( equitess )
 	ROM_REGION( 0x10000, "maincpu", 0 ) // 68000 ROMs
 	ROM_LOAD16_BYTE( "epr-ep1.13d", 0x00001, 0x2000, CRC(c6edf1cd) SHA1(21dba62e692f4fdc79155ce169a48ae827bd5994) )
@@ -1402,7 +1403,7 @@ ROM_START( equitess )
 	ROM_REGION( 0x0020, "prom", 0 )
 	ROM_LOAD( "bprom.3h",  0x00000, 0x020, CRC(33b98466) SHA1(017c73cf8c17dc5047c89316ae5b45f8d22092e8) )
 ROM_END
-
+#endif
 /******************************************************************************/
 // Bull Fighter ROM Map
 
@@ -1488,6 +1489,7 @@ Chips named L_xxx
 All roms 2764
 All Proms TBP24S10
 */
+#if 0
 ROM_START( bullfgtrs )
 	ROM_REGION( 0x10000, "maincpu", 0 ) // 68000 ROMs
 	ROM_LOAD16_BYTE( "m_d13.bin",  0x00001, 0x2000, CRC(7c35dd4b) SHA1(6bd604ee32c0c5db17f90e24aa254ec7072d27dd) )
@@ -1542,7 +1544,7 @@ ROM_START( bullfgtrs )
 	ROM_REGION( 0x0020, "prom", 0 )
 	ROM_LOAD( "18s030.h3",  0x00000, 0x020, CRC(33b98466) SHA1(017c73cf8c17dc5047c89316ae5b45f8d22092e8) )
 ROM_END
-
+#endif
 /******************************************************************************/
 // Koukouyakyuh ROM Map
 
@@ -1556,6 +1558,7 @@ CPU   :MAIN  68000
 Sound :AY-3-8910 M3M5232RS
 OSC   :12.000MHz 6.??MHz 14.31818MHz
 */
+#if 0
 ROM_START( kouyakyu )
 	ROM_REGION( 0x10000, "maincpu", 0 )  // 68000 ROMs
 	ROM_LOAD16_BYTE( "epr-6704.bin", 0x00001, 0x2000, CRC(c7ac2292) SHA1(614bfb0949620d4c260768f14a116b076dd38438) )
@@ -1609,7 +1612,7 @@ ROM_START( kouyakyu )
 	ROM_REGION( 0x0020, "prom", 0 )
 	ROM_LOAD( "pr.bpr",      0x00000, 0x020, CRC(33b98466) SHA1(017c73cf8c17dc5047c89316ae5b45f8d22092e8) )
 ROM_END
-
+#endif
 /******************************************************************************/
 /*
 Gekisou (JPN Ver.)
@@ -1624,6 +1627,7 @@ CPU  :TMP8085AP
 Sound:AY-3-8910A,OKI M5232,D8155HC
 OSC  :6.144MHz
 */
+#if 0
 ROM_START( gekisou )
 	ROM_REGION( 0x10000, "maincpu", 0 ) // 68000 ROMs
 	ROM_LOAD16_BYTE( "1.15b", 0x00001, 0x4000, CRC(945fd546) SHA1(6045dbf11272fcec8320aacb2852d4223d0943a0) )
@@ -1671,7 +1675,7 @@ ROM_START( gekisou )
 	ROM_REGION( 0x0020, "prom", 0 )
 	ROM_LOAD( "3h.bpr",  0x00000, 0x020, CRC(33b98466) SHA1(017c73cf8c17dc5047c89316ae5b45f8d22092e8) )
 ROM_END
-
+#endif
 /******************************************************************************/
 // Splendor Blast ROM Map
 
@@ -1836,12 +1840,14 @@ static DRIVER_INIT( bullfgtr )
 	unpack_region(machine, "gfx3");
 }
 
+#if 0
 static DRIVER_INIT( kouyakyu )
 {
 	unpack_region(machine, "gfx2");
 	unpack_region(machine, "gfx3");
 }
-
+#endif
+#if 0
 static DRIVER_INIT( gekisou )
 {
 	unpack_region(machine, "gfx2");
@@ -1851,6 +1857,7 @@ static DRIVER_INIT( gekisou )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x580000, 0x580001, 0, 0, gekisou_unknown_0_w);
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x5a0000, 0x5a0001, 0, 0, gekisou_unknown_1_w);
 }
+#endif
 
 static DRIVER_INIT( splndrbt )
 {
@@ -1872,11 +1879,11 @@ static DRIVER_INIT( hvoltage )
 
 // Equites Hardware
 GAME( 1984, equites,  0,        equites,  equites,  equites,  ROT90, "Alpha Denshi Co.",                "Equites", GAME_IMPERFECT_SOUND )
-GAME( 1984, equitess, equites,  equites,  equites,  equites,  ROT90, "Alpha Denshi Co. (Sega license)", "Equites (Sega)", GAME_IMPERFECT_SOUND )
+//GAME( 1984, equitess, equites,  equites,  equites,  equites,  ROT90, "Alpha Denshi Co. (Sega license)", "Equites (Sega)", GAME_IMPERFECT_SOUND )
 GAME( 1984, bullfgtr, 0,        equites,  bullfgtr, bullfgtr, ROT90, "Alpha Denshi Co.",                "Bull Fighter", GAME_IMPERFECT_SOUND )
-GAME( 1984, bullfgtrs,bullfgtr, equites,  bullfgtr, bullfgtr, ROT90, "Alpha Denshi Co. (Sega license)", "Bull Fighter (Sega)", GAME_IMPERFECT_SOUND )
-GAME( 1985, kouyakyu, 0,        equites,  kouyakyu, kouyakyu, ROT0,  "Alpha Denshi Co.",                "The Koukouyakyuh", GAME_IMPERFECT_SOUND )
-GAME( 1985, gekisou,  0,        gekisou,  gekisou,  gekisou,  ROT90, "Eastern Corp.",                   "Gekisou (Japan)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, bullfgtrs,bullfgtr, equites,  bullfgtr, bullfgtr, ROT90, "Alpha Denshi Co. (Sega license)", "Bull Fighter (Sega)", GAME_IMPERFECT_SOUND )
+//GAME( 1985, kouyakyu, 0,        equites,  kouyakyu, kouyakyu, ROT0,  "Alpha Denshi Co.",                "The Koukouyakyuh", GAME_IMPERFECT_SOUND )
+//GAME( 1985, gekisou,  0,        gekisou,  gekisou,  gekisou,  ROT90, "Eastern Corp.",                   "Gekisou (Japan)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
 
 // Splendor Blast Hardware
 GAME( 1985, splndrbt, 0,        splndrbt, splndrbt, splndrbt, ROT0,  "Alpha Denshi Co.", "Splendor Blast", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )

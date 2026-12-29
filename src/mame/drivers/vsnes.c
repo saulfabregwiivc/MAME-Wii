@@ -141,7 +141,10 @@ Changes:
 /******************************************************************************/
 
 /* local stuff */
-static UINT8 *work_ram, *work_ram_1;
+static UINT8 *work_ram;
+#if 0
+static UINT8 *work_ram_1;
+#endif
 static int coin;
 
 static WRITE8_HANDLER( sprite_dma_0_w )
@@ -150,11 +153,13 @@ static WRITE8_HANDLER( sprite_dma_0_w )
 	ppu2c0x_spriteram_dma( space, devtag_get_device(space->machine, "ppu1"), source );
 }
 
+#if 0
 static WRITE8_HANDLER( sprite_dma_1_w )
 {
 	int source = ( data & 7 );
 	ppu2c0x_spriteram_dma( space, devtag_get_device(space->machine, "ppu2"), source );
 }
+#endif
 
 static WRITE8_HANDLER( vsnes_coin_counter_w )
 {
@@ -172,6 +177,7 @@ static READ8_HANDLER( vsnes_coin_counter_r )
 	return coin;
 }
 
+#if 0
 static WRITE8_HANDLER( vsnes_coin_counter_1_w )
 {
 	coin_counter_w( 1, data & 0x01 );
@@ -182,6 +188,7 @@ static WRITE8_HANDLER( vsnes_coin_counter_1_w )
 	}
 
 }
+#endif
 /******************************************************************************/
 
 static READ8_DEVICE_HANDLER( psg_4015_r )
@@ -212,6 +219,7 @@ static ADDRESS_MAP_START( vsnes_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( vsnes_cpu2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x07ff) AM_MIRROR(0x1800) AM_RAM AM_BASE(&work_ram_1)
 	AM_RANGE(0x2000, 0x3fff) AM_DEVREADWRITE("ppu2", ppu2c0x_r, ppu2c0x_w)
@@ -224,7 +232,7 @@ static ADDRESS_MAP_START( vsnes_cpu2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4020, 0x4020) AM_WRITE(vsnes_coin_counter_1_w)
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 /******************************************************************************/
 
 
@@ -348,6 +356,7 @@ static INPUT_PORTS_START( vsnes_dual )
 	/* Both sides also have a DSW (#0 & #1) which are defined per game, below */
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( vsnes_dual_rev )
 	PORT_INCLUDE( vsnes_dual )
 
@@ -383,6 +392,7 @@ static INPUT_PORTS_START( vsnes_dual_rev )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_JOYSTICK_LEFT ) PORT_PLAYER(3)
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_PLAYER(3)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( vsnes_zapper )
 	PORT_START("IN0")	/* IN0 */
@@ -497,7 +507,7 @@ Win Hole +1 +2
 Tie 0 0
 Lose Hole -1 -2
 */
-
+#if 0
 static INPUT_PORTS_START( golf )
 	PORT_INCLUDE( vsnes_rev )
 
@@ -526,8 +536,9 @@ static INPUT_PORTS_START( golf )
 	PORT_DIPSETTING(	0x00, DEF_STR( Easy ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( Hard ) )
 INPUT_PORTS_END
-
+#endif
 /* Same as 'golf', but 4 start buttons */
+#if 0
 static INPUT_PORTS_START( golf4s )
 	PORT_INCLUDE( golf )
 
@@ -537,7 +548,8 @@ static INPUT_PORTS_START( golf4s )
 	PORT_MODIFY("IN1")
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_START4 )				/* START on a nes */
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( vstennis )
 	PORT_INCLUDE( vsnes_dual )
 
@@ -587,12 +599,13 @@ static INPUT_PORTS_START( vstennis )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( wrecking )
 	PORT_INCLUDE( vsnes_dual )
 
 	PORT_START("DSW0")	/* DSW0 - bit 0 and 1 read from bit 3 and 4 on $4016, rest of the bits read on $4017 */
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x02, "4" )
 	PORT_DIPSETTING(	0x01, "5" )
@@ -642,7 +655,8 @@ static INPUT_PORTS_START( wrecking )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( balonfgt )
 	PORT_INCLUDE( vsnes_dual )
 
@@ -671,7 +685,7 @@ static INPUT_PORTS_START( balonfgt )
 	PORT_SERVICE( 0x80, IP_ACTIVE_HIGH )
 
 	PORT_START("DSW1")	/* DSW0 - bit 0 and 1 read from bit 3 and 4 on $4016, rest of the bits read on $4017 */
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x02, "4" )
 	PORT_DIPSETTING(	0x01, "5" )
@@ -695,7 +709,8 @@ static INPUT_PORTS_START( balonfgt )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( vsmahjng )
 	PORT_INCLUDE( vsnes_dual )
 
@@ -746,7 +761,8 @@ static INPUT_PORTS_START( vsmahjng )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( vsbball )
 	PORT_INCLUDE( vsnes_dual )
 
@@ -795,7 +811,8 @@ static INPUT_PORTS_START( vsbball )
 	PORT_DIPSETTING(	0x40, "Strong" )
 	PORT_DIPSETTING(	0xc0, "Very Strong" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( vsbballj )
 	PORT_INCLUDE( vsnes_dual )
 
@@ -844,8 +861,9 @@ static INPUT_PORTS_START( vsbballj )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /* iceclmrj has dual inputs reversed! */
+#if 0
 static INPUT_PORTS_START( iceclmrj )
 	PORT_INCLUDE( vsnes_dual_rev )
 
@@ -859,7 +877,7 @@ static INPUT_PORTS_START( iceclmrj )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x06, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(	0x07, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x18, 0x00, "Lives (Left Side)" )
+	PORT_DIPNAME( 0x18, 0x18, "Lives (Left Side)" )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x10, "4" )
 	PORT_DIPSETTING(	0x08, "5" )
@@ -884,7 +902,7 @@ static INPUT_PORTS_START( iceclmrj )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x06, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(	0x07, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x18, 0x00, "Lives (Right Side)" )
+	PORT_DIPNAME( 0x18, 0x18, "Lives (Right Side)" )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x10, "4" )
 	PORT_DIPSETTING(	0x08, "5" )
@@ -899,6 +917,7 @@ static INPUT_PORTS_START( iceclmrj )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( drmario )
 	PORT_INCLUDE( vsnes_rev )
@@ -927,6 +946,7 @@ static INPUT_PORTS_START( drmario )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( rbibb )
 	PORT_INCLUDE( vsnes_rev )
 
@@ -952,6 +972,7 @@ static INPUT_PORTS_START( rbibb )
 	PORT_DIPSETTING(    0xc0, "Wrong 4" )
 	/* 0x60,0xa0,0xe0:again "Wrong 3" */
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( btlecity )
 	PORT_INCLUDE( vsnes_rev )
@@ -960,7 +981,7 @@ static INPUT_PORTS_START( btlecity )
 	PORT_DIPNAME( 0x01, 0x01, "Credits for 2 Players" )
 	PORT_DIPSETTING(	0x00, "1" )
 	PORT_DIPSETTING(	0x01, "2" )
-	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x02, "5" )
 	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Demo_Sounds ) )
@@ -1001,7 +1022,7 @@ static INPUT_PORTS_START( cluclu )
 	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Unknown ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x10, DEF_STR( On ) )
-	PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x60, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x60, "2" )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x40, "4" )
@@ -1053,7 +1074,7 @@ static INPUT_PORTS_START( iceclimb )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x06, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(	0x07, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x10, "4" )
 	PORT_DIPSETTING(	0x08, "5" )
@@ -1070,6 +1091,7 @@ static INPUT_PORTS_START( iceclimb )
 INPUT_PORTS_END
 
 /* Same as 'iceclimb', but different buttons mapping and input protection */
+#if 0
 static INPUT_PORTS_START( iceclmbj )
 	PORT_INCLUDE( iceclimb )
 
@@ -1084,6 +1106,7 @@ static INPUT_PORTS_START( iceclmbj )
 	PORT_BIT( 0x20, IP_ACTIVE_HIGH, IPT_COIN1 )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_COIN2 )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( excitebk )
 	PORT_INCLUDE( vsnes )
@@ -1114,6 +1137,7 @@ static INPUT_PORTS_START( excitebk )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( jajamaru )
 	PORT_INCLUDE( vsnes_rev )
 
@@ -1138,7 +1162,7 @@ static INPUT_PORTS_START( jajamaru )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x06, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(	0x07, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x10, "4" )
 	PORT_DIPSETTING(	0x08, "5" )
@@ -1152,6 +1176,7 @@ static INPUT_PORTS_START( jajamaru )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( machridr )
 	PORT_INCLUDE( vsnes )
@@ -1182,6 +1207,7 @@ static INPUT_PORTS_START( machridr )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( machridj )
 	PORT_INCLUDE( vsnes )
 
@@ -1221,7 +1247,8 @@ static INPUT_PORTS_START( machridj )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( suprmrio )
 	PORT_INCLUDE( vsnes )
 
@@ -1246,10 +1273,11 @@ static INPUT_PORTS_START( suprmrio )
 	PORT_DIPNAME( 0x40, 0x00, "Timer" )
 	PORT_DIPSETTING(	0x00, DEF_STR( Normal ) )
 	PORT_DIPSETTING(	0x40, "Fast" )
-	PORT_DIPNAME( 0x80, 0x80, "Continue Lives" )
+	PORT_DIPNAME( 0x80, 0x00, "Continue Lives" )
 	PORT_DIPSETTING(	0x80, "3" )
 	PORT_DIPSETTING(	0x00, "4" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( duckhunt )
 	PORT_INCLUDE( vsnes_zapper )
@@ -1325,7 +1353,7 @@ static INPUT_PORTS_START( vsgshoe )
 	PORT_DIPSETTING(	0x08, DEF_STR( Normal ) )
 	PORT_DIPSETTING(	0x10, DEF_STR( Hard ) )
 	PORT_DIPSETTING(	0x18, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x20, "3" )
 	PORT_DIPSETTING(	0x00, "5" )
 	PORT_DIPNAME( 0x40, 0x00, "Bullets per Balloon" )
@@ -1394,6 +1422,7 @@ static INPUT_PORTS_START( vstetris )
 INPUT_PORTS_END
 
 /* P2 Start is a different bit */
+#if 0
 static INPUT_PORTS_START( vsskykid )
 	PORT_INCLUDE( vsnes_rev )
 
@@ -1425,7 +1454,9 @@ static INPUT_PORTS_START( vsskykid )
 	PORT_DIPSETTING(    0xc0, "Wrong 4" )
 	/* 0x60,0xa0,0xe0:again DEF_STR( Normal ) */
 INPUT_PORTS_END
+#endif
 
+#if 0
 static INPUT_PORTS_START( vspinbal )
 	PORT_INCLUDE( vsnes )
 
@@ -1454,8 +1485,9 @@ static INPUT_PORTS_START( vspinbal )
 	PORT_DIPSETTING(	0x00, DEF_STR( Normal ) )
 	PORT_DIPSETTING(	0x80, "Fast" )
 INPUT_PORTS_END
-
+#endif
 /* Same as 'vspinbal', but different buttons mapping */
+#if 0
 static INPUT_PORTS_START( vspinblj )
 	PORT_INCLUDE( vspinbal )
 
@@ -1470,6 +1502,7 @@ static INPUT_PORTS_START( vspinblj )
 	PORT_BIT( 0x20, IP_ACTIVE_HIGH, IPT_COIN1 )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_COIN2 )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( goonies )
 	PORT_INCLUDE( vsnes )
@@ -1541,7 +1574,7 @@ static INPUT_PORTS_START( vsgradus )
 	PORT_DIPSETTING(	0x04, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x07, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x08, "3" )
 	PORT_DIPSETTING(	0x00, "4" )
 	PORT_DIPNAME( 0x30, 0x00, "Bonus" )
@@ -1616,6 +1649,7 @@ static INPUT_PORTS_START( starlstr )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tkoboxng )
 	PORT_INCLUDE( vsnes )
 
@@ -1644,6 +1678,7 @@ static INPUT_PORTS_START( tkoboxng )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bnglngby )
 	PORT_INCLUDE( vsnes_rev )
@@ -1670,7 +1705,7 @@ static INPUT_PORTS_START( bnglngby )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x06, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(	0x07, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "2" )
 	PORT_DIPSETTING(	0x08, "3" )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Unknown ) )
@@ -1697,7 +1732,7 @@ static INPUT_PORTS_START( mightybj )
 	PORT_DIPSETTING(	0x04, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(	0x06, DEF_STR( 1C_4C ) )
-	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x10, "2" )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x08, "4" )
@@ -1754,10 +1789,12 @@ static const nes_interface nes_interface_1 =
 	"maincpu"
 };
 
+#if 0
 static const nes_interface nes_interface_2 =
 {
 	"sub"
 };
+#endif
 
 static MACHINE_DRIVER_START( vsnes )
 
@@ -1794,7 +1831,7 @@ static MACHINE_DRIVER_START( vsnes )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( vsdual )
 
 	/* basic machine hardware */
@@ -1847,7 +1884,7 @@ static MACHINE_DRIVER_START( vsdual )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.25)
 MACHINE_DRIVER_END
-
+#endif
 
 /******************************************************************************/
 
@@ -1858,7 +1895,7 @@ MACHINE_DRIVER_END
     1B or 6B e
 */
 
-
+#if 0
 ROM_START( suprmrio )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-sm4.1d",  0x8000, 0x2000, CRC(be4d5436) SHA1(08162a7c987f1939d09bebdb676f596c86abf465) )
@@ -1870,7 +1907,8 @@ ROM_START( suprmrio )
 	ROM_LOAD( "mds-sm4.2b",  0x0000, 0x2000, CRC(42418d40) SHA1(22ab61589742cfa4cc6856f7205d7b4b8310bc4d) )
 	ROM_LOAD( "mds-sm4.2a",  0x2000, 0x2000, CRC(15506b86) SHA1(69ecf7a3cc8bf719c1581ec7c0d68798817d416f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( suprmrioa )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-sm4.1d",  0x8000, 0x2000, CRC(be4d5436) SHA1(08162a7c987f1939d09bebdb676f596c86abf465) )
@@ -1882,7 +1920,8 @@ ROM_START( suprmrioa )
 	ROM_LOAD( "mds-sm4.2b",  0x0000, 0x2000, CRC(42418d40) SHA1(22ab61589742cfa4cc6856f7205d7b4b8310bc4d) )
 	ROM_LOAD( "mds-sm4.2a",  0x2000, 0x2000, CRC(15506b86) SHA1(69ecf7a3cc8bf719c1581ec7c0d68798817d416f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( skatekds )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-sm4.1d",  0x8000, 0x2000,CRC(be4d5436) SHA1(08162a7c987f1939d09bebdb676f596c86abf465) )
@@ -1894,6 +1933,7 @@ ROM_START( skatekds )
 	ROM_LOAD( "mds-sm4.2b",  0x0000, 0x2000,CRC(f3980303) SHA1(b9a25c906d1861c89e2e40e878a34d318daf6619) )
 	ROM_LOAD( "mds-sm4.2a",  0x2000, 0x2000,CRC(7a0ab7eb) SHA1(b6c32791481fafddc8504adb4eaed30a2fb3a03e) )
 ROM_END
+#endif
 
 ROM_START( iceclimb )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
@@ -1907,6 +1947,7 @@ ROM_START( iceclimb )
 	ROM_LOAD( "ic-2a",  0x2000, 0x2000, CRC(4ec44fb3) SHA1(676e0ab574dec08df562c6f278e8a9cc7c8afa41) )
 ROM_END
 
+#if 0
 ROM_START( iceclimbj )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-ic4-4_6d b.bin",  0x8000, 0x2000, CRC(0ea5f9cb) SHA1(3ba6228ac8011371fc36ce9dde4fc158a81a99a2) )
@@ -1918,7 +1959,7 @@ ROM_START( iceclimbj )
 	ROM_LOAD( "mds-ic4-4_8b b.bin",  0x0000, 0x2000, CRC(331460b4) SHA1(4cf94d711cdb5715d14f1ab3cadec245e0adfb1e) )
 	ROM_LOAD( "mds-ic4-4_8a b.bin",  0x2000, 0x2000, CRC(4ec44fb3) SHA1(676e0ab574dec08df562c6f278e8a9cc7c8afa41) )
 ROM_END
-
+#endif
 /* Gun games */
 ROM_START( duckhunt )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
@@ -2018,6 +2059,7 @@ ROM_START( excitebk )
 	ROM_LOAD( "mds-eb4.2a",  0x2000, 0x2000, CRC(a9b49a05) SHA1(c14706e6a5524f81e79c101e32deef9f3d60de3f) )
 ROM_END
 
+#if 0
 ROM_START( excitebkj )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-eb4-4_6d a.bin",  0x8000, 0x2000, CRC(6aa87037) SHA1(f3313700955498800a3d59c523ba2a4e0cf443bc) )
@@ -2029,7 +2071,8 @@ ROM_START( excitebkj )
 	ROM_LOAD( "mds-eb4-4_8b a.bin",  0x0000, 0x2000, CRC(62a76c52) SHA1(7ebd0dac976abe8636f4f75a3b2a473d7a54934d) )
 	ROM_LOAD( "mds-eb4-4_8a a.bin",  0x2000, 0x2000, CRC(a9b49a05) SHA1(c14706e6a5524f81e79c101e32deef9f3d60de3f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( jajamaru )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "10.bin", 0x8000, 0x2000, CRC(16af1704) SHA1(ebcf9ad06e302c51ee4432631a6b0fb85a9630ed) )
@@ -2041,7 +2084,8 @@ ROM_START( jajamaru )
 	ROM_LOAD( "12.bin",  0x0000, 0x2000, CRC(c91d536a) SHA1(8cb4b0819652df484553b9dd1f82391d51c90fcc) )
 	ROM_LOAD( "11.bin",  0x2000, 0x2000, CRC(f0034c04) SHA1(402dcf6ad443baeee3038ecab12db008a1ad2787) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ladygolf )
 	ROM_REGION( 0x10000,"maincpu", 0  ) /* 6502 memory */
 	ROM_LOAD( "lg-1d",  0x8000, 0x2000, CRC(8b2ab436) SHA1(145a75f30f1fab5b1babf01ada9ed23f59c2c18d) )
@@ -2053,7 +2097,8 @@ ROM_START( ladygolf )
 	ROM_LOAD( "lg-2b",  0x0000, 0x2000, CRC(95618947) SHA1(e8f09bffa3fa1a1cac8fa25df9fba962951c1fb3) )
 	ROM_LOAD( "lg-2a",  0x2000, 0x2000, CRC(d07407b1) SHA1(b998b46fe83e76fac3d7b71495d1da8580a731f9) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( smgolfj )
 	ROM_REGION( 0x10000,"maincpu", 0  ) /* 6502 memory */
 	ROM_LOAD( "mds-gf3_6d b.bin",  0x8000, 0x2000, CRC(8ce375b6) SHA1(f787f5ebe584cc95428b63660cd41e2b3df6ddf2) )
@@ -2065,6 +2110,7 @@ ROM_START( smgolfj )
 	ROM_LOAD( "mds-gf3_8b b.bin",  0x0000, 0x2000, CRC(7ef68029) SHA1(a639e463fd0abfb1bff0dd17aa0c9f70a72ee139) )
 	ROM_LOAD( "mds-gf3_8a b.bin",  0x2000, 0x2000, CRC(f2285878) SHA1(e0d34161a1879975f51c12222cf366228170b0e3) )
 ROM_END
+#endif
 
 ROM_START( machridr )
 	ROM_REGION( 0x10000,"maincpu",0 ) /* 6502 memory */
@@ -2078,6 +2124,7 @@ ROM_START( machridr )
 	ROM_LOAD( "mr-2a",  0x2000, 0x2000, CRC(685899d8) SHA1(02b6a9bc21367c481d0091fa8a8f2d1b841244bf) )
 ROM_END
 
+#if 0
 ROM_START( machridrj )
 	ROM_REGION( 0x10000,"maincpu",0 ) /* 6502 memory */
 	ROM_LOAD( "mds-mr4-1_1d or 6d a.bin",  0x8000, 0x2000, CRC(ab7e0594) SHA1(fc5982a93791608a20e5ec9e3a4b71d702bda354) )
@@ -2089,7 +2136,8 @@ ROM_START( machridrj )
 	ROM_LOAD( "mds-mr4-1_2b or 8b a.bin",  0x0000, 0x2000, CRC(59867e36) SHA1(2b5546aa9f140277d611d6d5516b1343e5e672a0) )
 	ROM_LOAD( "mds-mr4-1_2a or 8a a.bin",  0x2000, 0x2000, CRC(ccfedc5a) SHA1(3d6321681fbe256d7c71037205d45d22fc264569) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( smgolf )
 	ROM_REGION( 0x10000,"maincpu",0 ) /* 6502 memory */
 	ROM_LOAD( "golf-1d",  0x8000, 0x2000, CRC(a3e286d3) SHA1(ee7539a46e0e062ffd63d84e8b83de29b860a501) )
@@ -2101,7 +2149,8 @@ ROM_START( smgolf )
 	ROM_LOAD( "golf-2b",  0x0000, 0x2000, CRC(2782a3e5) SHA1(4e57aab58fb250da951a9aecd21d6aa79e697bcb) )
 	ROM_LOAD( "golf-2a",  0x2000, 0x2000, CRC(6e93fdef) SHA1(44f46421adabbc40135c681592cb5226b7c9012a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( smgolfb )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "gf4-2.1df",	0x8000, 0x2000, CRC(4a723087) SHA1(87dc063d295f55871598a1e1eb4e62ce298b2f0c) )
@@ -2113,7 +2162,8 @@ ROM_START( smgolfb )
 	ROM_LOAD( "gf4-2.2bf",  0x0000, 0x2000, NO_DUMP )
 	ROM_LOAD( "gf4-2.2af",  0x2000, 0x2000, CRC(47e9b8c6) SHA1(2eee6eaf7d15e215816363c7bb7142a2bdc2d530) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vspinbal )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "pb-6d",  0x8000, 0x2000, CRC(69fc575e) SHA1(d5165959c3569f5ebccd03d2cad4714f9240cc4c) )
@@ -2125,7 +2175,8 @@ ROM_START( vspinbal )
 	ROM_LOAD( "pb-8b",  0x0000, 0x2000, CRC(8822ee9e) SHA1(950113952e6d356e45e03479ba5dd5a8cb131609) )
 	ROM_LOAD( "pb-8a",  0x2000, 0x2000, CRC(cbe98a28) SHA1(c00c5f15a33611bfe3ad420b93b1cc2cae011c3e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vspinbalj )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-pn3_6d b.bin",  0x8000, 0x2000, CRC(fd50c42e) SHA1(4a3ea9e85b60caf8b6975fd2798bc59e86ec257f) )
@@ -2137,6 +2188,7 @@ ROM_START( vspinbalj )
 	ROM_LOAD( "mds-pn3_8b b.bin",  0x0000, 0x2000, CRC(1e3fec3e) SHA1(aef18cee358af202ec48c1c36986e42e134466b1) )
 	ROM_LOAD( "mds-pn3_8a b.bin",  0x2000, 0x2000, CRC(6f963a65) SHA1(af69564b51aa42ef0815c952e0d0d0d928651685) )
 ROM_END
+#endif
 
 ROM_START( vsslalom )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
@@ -2161,6 +2213,7 @@ ROM_START( vssoccer )
 	ROM_LOAD( "soccer2a",  0x2000, 0x2000, CRC(7263613a) SHA1(aa5673b57833d1f32c2cb0230a809397ec6103b4) )
 ROM_END
 
+#if 0
 ROM_START( vssoccerj )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-sc4-2_1d or 6d a.bin",  0x8000, 0x2000, CRC(722fc5bc) SHA1(1ac06ade7412c476b834190034d94420863fe301) )
@@ -2172,6 +2225,7 @@ ROM_START( vssoccerj )
 	ROM_LOAD( "mds-sc4-2_2b or 8b a.bin",  0x0000, 0x2000, CRC(307b19ab) SHA1(b35ef4c2cf071db77cec1b4529b43a20cfcce172) )
 	ROM_LOAD( "mds-sc4-2_2a or 8a a.bin",  0x2000, 0x2000, CRC(7263613a) SHA1(aa5673b57833d1f32c2cb0230a809397ec6103b4) )
 ROM_END
+#endif
 
 ROM_START( starlstr )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
@@ -2217,6 +2271,7 @@ ROM_START( topgun )
 	/* No cart gfx - uses vram */
 ROM_END
 
+#if 0
 ROM_START( tkoboxng )
 	ROM_REGION( 0x20000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "tkoprg.bin",  0x10000, 0x10000, CRC(eb2dba63) SHA1(257c9f3565ff1d136094e99636ca57e300352b7e) )
@@ -2224,7 +2279,8 @@ ROM_START( tkoboxng )
 	ROM_REGION( 0x10000,"gfx1", 0 ) /* PPU memory */
 	ROM_LOAD( "tkochr.bin",  0x0000, 0x10000, CRC(21275ba5) SHA1(160131586aeeca848deabff258a2ce5f62b17c5f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rbibb )
 	ROM_REGION( 0x20000,"maincpu",0 ) /* 6502 memory */
 	ROM_LOAD( "rbi-prg",  0x10000, 0x10000, CRC(135adf7c) SHA1(e090b0aec98463c565e300a910561499d8bd9676) )
@@ -2232,7 +2288,8 @@ ROM_START( rbibb )
 	ROM_REGION( 0x8000,"gfx1", 0 ) /* PPU memory */
 	ROM_LOAD( "rbi-cha",  0x0000, 0x8000, CRC(a3c14889) SHA1(ef00f4fbf21cf34e946957b9b6825b8e2cb16536) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rbibba )
 	ROM_REGION( 0x20000,"maincpu",0 ) /* 6502 memory */
 	ROM_LOAD( "rbi-prga", 0x10000, 0x10000, CRC(a5939d0d) SHA1(476ac2a3974b69082bb8eebdfc0d15befaa2e165) )
@@ -2240,7 +2297,8 @@ ROM_START( rbibba )
 	ROM_REGION( 0x8000,"gfx1", 0 ) /* PPU memory */
 	ROM_LOAD( "rbi-cha",  0x0000, 0x8000, CRC(a3c14889) SHA1(ef00f4fbf21cf34e946957b9b6825b8e2cb16536) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vsskykid )
 	ROM_REGION( 0x18000,"maincpu",0 ) /* 6502 memory */
 	ROM_LOAD( "sk-prg1",  0x10000, 0x08000, CRC(cf36261e) SHA1(e4a3d2a223f066c231631d92504f08e60b303dfd) )
@@ -2248,6 +2306,7 @@ ROM_START( vsskykid )
 	ROM_REGION( 0x8000,"gfx1" , 0) /* PPU memory */
 	ROM_LOAD( "sk-cha",  0x0000, 0x8000, CRC(9bd44dad) SHA1(bf33d175b6ab991d63a0acaf83ba22d5b7ab11b9) )
 ROM_END
+#endif
 
 ROM_START( platoon )
 	ROM_REGION( 0x30000,"maincpu", 0 ) /* 6502 memory */
@@ -2293,7 +2352,7 @@ ROM_START( mightybj )
 ROM_END
 
 /* Dual System */
-
+#if 0
 ROM_START( balonfgt )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-bf4_1d a-3.bin",  0x08000, 0x02000, CRC(1248a6d6) SHA1(0f6c586e8e021a0710ec4e967750b55a74229d74) )
@@ -2315,7 +2374,8 @@ ROM_START( balonfgt )
 	ROM_LOAD( "mds-bf4_8b a-3.bin",  0x0000, 0x2000, CRC(f27d9aa0) SHA1(429a1ad2a07947e4c4809495bfab55bf0f0e428f) )
 	ROM_LOAD( "mds-bf4_8a a-3.bin",  0x2000, 0x2000, CRC(76e6bbf8) SHA1(a4cae3a129a787162050187453b1583c8735fb46) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vsmahjng )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mj.1c",  0x0a000, 0x02000, CRC(ec77671f) SHA1(3716a4d5ab1efee0416dd7f6466d29379dc6f296) )
@@ -2333,7 +2393,8 @@ ROM_START( vsmahjng )
 	ROM_REGION( 0x4000,"gfx2", 0 ) /* PPU memory */
 	ROM_LOAD( "mj.8b",  0x0000, 0x2000, CRC(9dae3502) SHA1(b7ffbc17af35eeac1b06c651f6c25f71827e9c3b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vsbball )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "bb-1d",  0x08000, 0x02000, CRC(0cc5225f) SHA1(a8eb3153ce3f1282901c305177347112df0fb3b2) )
@@ -2355,7 +2416,8 @@ ROM_START( vsbball )
 	ROM_LOAD( "bb-8b",  0x0000, 0x2000, CRC(3ff8bec3) SHA1(28c1bf89ed1046243ca8cf122cefa0752c242577) )
 	ROM_LOAD( "bb-8a",  0x2000, 0x2000, CRC(13b20cfd) SHA1(cb333cbea09557a9d2bdc351fabc61fc7760c35d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vsbballj )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-ba_1d a-1.bin",  0x08000, 0x02000, CRC(6dbc129b) SHA1(3e786632563364bf7ae13c7d25c522999f237009) )
@@ -2377,7 +2439,8 @@ ROM_START( vsbballj )
 	ROM_LOAD( "mds-ba_8b a.bin",  0x0000, 0x2000, CRC(919147d0) SHA1(9fccdfccc2a3ec634e350880ded7053f36c377bc) )
 	ROM_LOAD( "mds-ba_8a a.bin",  0x2000, 0x2000, CRC(3f7edb00) SHA1(f59d24f15bdb8903187eabc1578dcb60443614ed) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vsbballja )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-ba_1d a-2.bin",  0x08000, 0x02000, CRC(f3820b70) SHA1(c50d0c2e34f646dd186ee0f2774e94add733f21d) )
@@ -2399,7 +2462,8 @@ ROM_START( vsbballja )
 	ROM_LOAD( "mds-ba_8b a.bin",  0x0000, 0x2000, CRC(919147d0) SHA1(9fccdfccc2a3ec634e350880ded7053f36c377bc) )
 	ROM_LOAD( "mds-ba_8a a.bin",  0x2000, 0x2000, CRC(3f7edb00) SHA1(f59d24f15bdb8903187eabc1578dcb60443614ed) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vsbballjb )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-ba_1d a-3.bin",  0x08000, 0x02000, CRC(e234d609) SHA1(a148d6b57fbc9d5f91737fa30c2df2c2b66df404) )
@@ -2421,7 +2485,8 @@ ROM_START( vsbballjb )
 	ROM_LOAD( "mds-ba_8b a.bin",    0x0000, 0x2000, CRC(919147d0) SHA1(9fccdfccc2a3ec634e350880ded7053f36c377bc) )
 	ROM_LOAD( "mds-ba_8a a.bin",    0x2000, 0x2000, CRC(3f7edb00) SHA1(f59d24f15bdb8903187eabc1578dcb60443614ed) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vstennis )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-te.1d",  0x08000, 0x02000, CRC(f4e9fca0) SHA1(05b91f578bc0a118ab75ce487b14adcd1fb6e714) )
@@ -2443,7 +2508,8 @@ ROM_START( vstennis )
 	ROM_LOAD( "mds-te.8b",  0x0000, 0x2000, CRC(c81e9260) SHA1(6d4809a05364cc05485ee1add833428529af2be6) )
 	ROM_LOAD( "mds-te.8a",  0x2000, 0x2000, CRC(d91eb295) SHA1(6b69bcef5421a6bcde89a2d1f514853f9f7992c3) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vstennisj )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-te_1d a-3.bin", 0x08000, 0x2000, CRC(8d88fbe5) SHA1(1aa172d02d0d47325edf2f5ea4fc3c1c52f1efbe) )
@@ -2465,7 +2531,8 @@ ROM_START( vstennisj )
 	ROM_LOAD( "mds-te_8b a.bin",  0x0000, 0x2000, CRC(c81e9260) SHA1(6d4809a05364cc05485ee1add833428529af2be6) )
 	ROM_LOAD( "mds-te_8a a.bin",  0x2000, 0x2000, CRC(d91eb295) SHA1(6b69bcef5421a6bcde89a2d1f514853f9f7992c3) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wrecking )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "wr.1d",  0x08000, 0x02000, CRC(8897e1b9) SHA1(7d33f6ee78d8663d62e6e05e231fd3d19ad09baa) )
@@ -2487,7 +2554,8 @@ ROM_START( wrecking )
 	ROM_LOAD( "wr.8b",  0x0000, 0x2000, CRC(455d77ac) SHA1(fa09d0be51cc780f6c16cd314facc84043e1e69b) )
 	ROM_LOAD( "wr.8a",  0x2000, 0x2000, CRC(653350d8) SHA1(d9aa699394654deaf50fadd8a652f08a340377eb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( iceclmrj )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* 6502 memory */
 	ROM_LOAD( "mds-ic4-4_1d a.bin",  0x08000, 0x02000, CRC(94e3197d) SHA1(414156809a3fe2c072d8947a91708f3ed40008b2) )
@@ -2509,8 +2577,9 @@ ROM_START( iceclmrj )
 	ROM_LOAD( "mds-ic4-4_8b a.bin",  0x0000, 0x2000, CRC(331460b4) SHA1(4cf94d711cdb5715d14f1ab3cadec245e0adfb1e) )
 	ROM_LOAD( "mds-ic4-4_8a a.bin",  0x2000, 0x2000, CRC(4ec44fb3) SHA1(676e0ab574dec08df562c6f278e8a9cc7c8afa41) )
 ROM_END
-
+#endif
 /******************************************************************************/
+
 
 /*    YEAR  NAME      PARENT    MACHINE  INPUT     INIT        MONITOR  */
 GAME( 1985, btlecity, 0,        vsnes,   btlecity, btlecity, ROT0, "Namco",     "Vs. Battle City", 0 )
@@ -2520,33 +2589,33 @@ GAME( 1984, cluclu,   0,        vsnes,   cluclu,   suprmrio, ROT0, "Nintendo",  
 GAME( 1990, drmario,  0,        vsnes,   drmario,  drmario,  ROT0, "Nintendo",  "Vs. Dr. Mario", 0 )
 GAME( 1985, duckhunt, 0,        vsnes,   duckhunt, duckhunt, ROT0, "Nintendo",  "Vs. Duck Hunt", 0 )
 GAME( 1984, excitebk, 0,        vsnes,   excitebk, excitebk, ROT0, "Nintendo",  "Vs. Excitebike", 0 )
-GAME( 1984, excitebkj,excitebk, vsnes,   excitebk, excitbkj, ROT0, "Nintendo",  "Vs. Excitebike (Japan)", 0 )
+//GAME( 1984, excitebkj,excitebk, vsnes,   excitebk, excitbkj, ROT0, "Nintendo",  "Vs. Excitebike (Japan)", 0 )
 GAME( 1986, goonies,  0,        vsnes,   goonies,  goonies,  ROT0, "Konami",    "Vs. The Goonies", 0 )
 GAME( 1985, hogalley, 0,        vsnes,   hogalley, hogalley, ROT0, "Nintendo",  "Vs. Hogan's Alley", 0 )
 GAME( 1984, iceclimb, 0,        vsnes,   iceclimb, suprmrio, ROT0, "Nintendo",  "Vs. Ice Climber", 0 )
-GAME( 1984, iceclimbj,iceclimb, vsnes,   iceclmbj, suprmrio, ROT0, "Nintendo",  "Vs. Ice Climber (Japan)", 0 )
+//GAME( 1984, iceclimbj,iceclimb, vsnes,   iceclmbj, suprmrio, ROT0, "Nintendo",  "Vs. Ice Climber (Japan)", 0 )
 GAME( 1985, machridr, 0,        vsnes,   machridr, machridr, ROT0, "Nintendo",  "Vs. Mach Rider (Endurance Course Version)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1985, machridrj,machridr, vsnes,   machridj, vspinbal, ROT0, "Nintendo",  "Vs. Mach Rider (Japan, Fighting Course Version)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1986, rbibb,    0,        vsnes,   rbibb,    rbibb,    ROT0, "Namco",     "Vs. Atari R.B.I. Baseball (set 1)", 0 )
-GAME( 1986, rbibba,   rbibb,    vsnes,   rbibb,    rbibb,    ROT0, "Namco",     "Vs. Atari R.B.I. Baseball (set 2)", 0 )
-GAME( 1986, suprmrio, 0,        vsnes,   suprmrio, suprmrio, ROT0, "Nintendo",  "Vs. Super Mario Bros.", 0 )
-GAME( 1986, suprmrioa,suprmrio, vsnes,   suprmrio, suprmrio, ROT0, "Nintendo",  "Vs. Super Mario Bros. (alt)", 0 )
-GAME( 1988, skatekds, suprmrio, vsnes,   suprmrio, suprmrio, ROT0, "hack",      "Vs. Skate Kids. (Graphic hack of Super Mario Bros.)", 0 )
-GAME( 1985, vsskykid, 0,        vsnes,   vsskykid, MMC3,     ROT0, "Namco",     "Vs. Super SkyKid" , 0 )
-GAME( 1987, tkoboxng, 0,        vsnes,   tkoboxng, tkoboxng, ROT0, "Namco LTD.","Vs. TKO Boxing", GAME_WRONG_COLORS | GAME_IMPERFECT_GRAPHICS )
-GAME( 1984, smgolf,   0,        vsnes,   golf4s,   machridr, ROT0, "Nintendo",  "Vs. Stroke & Match Golf (Men Version, set 1)", 0 )
-GAME( 1984, smgolfj,  smgolf,   vsnes,   golf,     vsnormal, ROT0, "Nintendo",  "Vs. Stroke & Match Golf (Men Version) (Japan)", 0 )
-GAME( 1984, ladygolf, smgolf,   vsnes,   golf,     machridr, ROT0, "Nintendo",  "Vs. Stroke & Match Golf (Ladies Version)", 0 )
-GAME( 1984, vspinbal, 0,        vsnes,   vspinbal, vspinbal, ROT0, "Nintendo",  "Vs. Pinball", 0 )
-GAME( 1984, vspinbalj,vspinbal, vsnes,   vspinblj, vsnormal, ROT0, "Nintendo",  "Vs. Pinball (Japan)", 0 )
+//GAME( 1985, machridrj,machridr, vsnes,   machridj, vspinbal, ROT0, "Nintendo",  "Vs. Mach Rider (Japan, Fighting Course Version)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1986, rbibb,    0,        vsnes,   rbibb,    rbibb,    ROT0, "Namco",     "Vs. Atari R.B.I. Baseball (set 1)", 0 )
+//GAME( 1986, rbibba,   rbibb,    vsnes,   rbibb,    rbibb,    ROT0, "Namco",     "Vs. Atari R.B.I. Baseball (set 2)", 0 )
+//GAME( 1986, suprmrio, 0,        vsnes,   suprmrio, suprmrio, ROT0, "Nintendo",  "Vs. Super Mario Bros.", 0 )
+//GAME( 1986, suprmrioa,suprmrio, vsnes,   suprmrio, suprmrio, ROT0, "Nintendo",  "Vs. Super Mario Bros. (alt)", 0 )
+//GAME( 1988, skatekds, suprmrio, vsnes,   suprmrio, suprmrio, ROT0, "hack",      "Vs. Skate Kids. (Graphic hack of Super Mario Bros.)", 0 )
+//GAME( 1985, vsskykid, 0,        vsnes,   vsskykid, MMC3,     ROT0, "Namco",     "Vs. Super SkyKid" , 0 )
+//GAME( 1987, tkoboxng, 0,        vsnes,   tkoboxng, tkoboxng, ROT0, "Namco LTD.","Vs. TKO Boxing", GAME_WRONG_COLORS | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, smgolf,   0,        vsnes,   golf4s,   machridr, ROT0, "Nintendo",  "Vs. Stroke & Match Golf (Men Version, set 1)", 0 )
+//GAME( 1984, smgolfj,  smgolf,   vsnes,   golf,     vsnormal, ROT0, "Nintendo",  "Vs. Stroke & Match Golf (Men Version) (Japan)", 0 )
+//GAME( 1984, ladygolf, smgolf,   vsnes,   golf,     machridr, ROT0, "Nintendo",  "Vs. Stroke & Match Golf (Ladies Version)", 0 )
+//GAME( 1984, vspinbal, 0,        vsnes,   vspinbal, vspinbal, ROT0, "Nintendo",  "Vs. Pinball", 0 )
+//GAME( 1984, vspinbalj,vspinbal, vsnes,   vspinblj, vsnormal, ROT0, "Nintendo",  "Vs. Pinball (Japan)", 0 )
 GAME( 1986, vsslalom, 0,        vsnes,   vsslalom, vsslalom, ROT0, "Rare LTD.", "Vs. Slalom", GAME_IMPERFECT_GRAPHICS )
 GAME( 1985, vssoccer, 0,        vsnes,   vssoccer, excitebk, ROT0, "Nintendo",  "Vs. Soccer", 0 )
-GAME( 1985, vssoccerj,vssoccer, vsnes,   vssoccer, bnglngby, ROT0, "Nintendo",  "Vs. Soccer (Japan)", 0 )
+//GAME( 1985, vssoccerj,vssoccer, vsnes,   vssoccer, bnglngby, ROT0, "Nintendo",  "Vs. Soccer (Japan)", 0 )
 GAME( 1986, vsgradus, 0,        vsnes,   vsgradus, vsgradus, ROT0, "Konami",    "Vs. Gradius", 0 )
 GAME( 1987, platoon,  0,        vsnes,   platoon,  platoon,  ROT0, "Ocean Software Limited", "Vs. Platoon", GAME_WRONG_COLORS )
 GAME( 1987, vstetris, 0,        vsnes,   vstetris, vstetris, ROT0, "Academysoft-Elory", "Vs. Tetris" , GAME_IMPERFECT_COLORS )
 GAME( 1986, mightybj, 0,        vsnes,   mightybj, mightybj, ROT0, "Tecmo",     "Vs. Mighty Bomb Jack (Japan)", 0 )
-GAME( 1985, jajamaru, 0,        vsnes,   jajamaru, jajamaru, ROT0, "Jaleco",    "Vs. Ninja Jajamaru Kun (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1985, jajamaru, 0,        vsnes,   jajamaru, jajamaru, ROT0, "Jaleco",    "Vs. Ninja Jajamaru Kun (Japan)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1987, topgun,   0,        vsnes,   topgun,   topgun,   ROT0, "Konami",    "Vs. Top Gun", 0)
 GAME( 1985, bnglngby, 0,        vsnes,   bnglngby, bnglngby, ROT0, "Nintendo / Broderbund Software Inc.",  "Vs. Raid on Bungeling Bay (Japan)", 0 )
 GAME( 1986, supxevs,  0,        vsnes,   supxevs,  supxevs,  ROT0, "Namco",		"Vs. Super Xevious", 0 )
@@ -2554,16 +2623,16 @@ GAME( 1988, vsfdf,    0,        vsnes,   vsfdf,    vsfdf,    ROT0, "Sunsoft",	"V
 GAME( 1986, vsgshoe,  0,        vsnes,   vsgshoe,  vsgshoe,  ROT0, "Nintendo",  "Vs. Gumshoe", 0 )
 
 /* Dual games */
-GAME( 1984, vstennis, 0,        vsdual,  vstennis, vstennis, ROT0, "Nintendo",  "Vs. Tennis" , 0 )
-GAME( 1984, vstennisj,vstennis, vsdual,  vstennis, vstennis, ROT0, "Nintendo",  "Vs. Tennis (Japan)" , 0 )
-GAME( 1984, wrecking, 0,        vsdual,  wrecking, wrecking, ROT0, "Nintendo",  "Vs. Wrecking Crew", 0 )
-GAME( 1984, balonfgt, 0,        vsdual,  balonfgt, balonfgt, ROT0, "Nintendo",  "Vs. Balloon Fight", 0 )
-GAME( 1984, vsmahjng, 0,        vsdual,  vsmahjng, vstennis, ROT0, "Nintendo",  "Vs. Mahjang (Japan)" , 0 )
-GAME( 1984, vsbball,  0,        vsdual,  vsbball,  vsbball,  ROT0, "Nintendo of America",  "Vs. BaseBall", 0 )
-GAME( 1984, vsbballj, vsbball,  vsdual,  vsbballj, vsbball,  ROT0, "Nintendo",  "Vs. BaseBall (Japan set 1)", 0 )
-GAME( 1984, vsbballja,vsbball,  vsdual,  vsbballj, vsbball,  ROT0, "Nintendo",  "Vs. BaseBall (Japan set 2)", 0 )
-GAME( 1984, vsbballjb,vsbball,  vsdual,  vsbballj, vsbball,  ROT0, "Nintendo",  "Vs. BaseBall (Japan set 3)", 0 )
-GAME( 1984, iceclmrj, 0,        vsdual,  iceclmrj, iceclmrj, ROT0, "Nintendo",  "Vs. Ice Climber Dual (Japan)" , 0 )
+//GAME( 1984, vstennis, 0,        vsdual,  vstennis, vstennis, ROT0, "Nintendo",  "Vs. Tennis" , 0 )
+//GAME( 1984, vstennisj,vstennis, vsdual,  vstennis, vstennis, ROT0, "Nintendo",  "Vs. Tennis (Japan)" , 0 )
+//GAME( 1984, wrecking, 0,        vsdual,  wrecking, wrecking, ROT0, "Nintendo",  "Vs. Wrecking Crew", 0 )
+//GAME( 1984, balonfgt, 0,        vsdual,  balonfgt, balonfgt, ROT0, "Nintendo",  "Vs. Balloon Fight", 0 )
+//GAME( 1984, vsmahjng, 0,        vsdual,  vsmahjng, vstennis, ROT0, "Nintendo",  "Vs. Mahjang (Japan)" , 0 )
+//GAME( 1984, vsbball,  0,        vsdual,  vsbball,  vsbball,  ROT0, "Nintendo of America",  "Vs. BaseBall", 0 )
+//GAME( 1984, vsbballj, vsbball,  vsdual,  vsbballj, vsbball,  ROT0, "Nintendo",  "Vs. BaseBall (Japan set 1)", 0 )
+//GAME( 1984, vsbballja,vsbball,  vsdual,  vsbballj, vsbball,  ROT0, "Nintendo",  "Vs. BaseBall (Japan set 2)", 0 )
+//GAME( 1984, vsbballjb,vsbball,  vsdual,  vsbballj, vsbball,  ROT0, "Nintendo",  "Vs. BaseBall (Japan set 3)", 0 )
+//GAME( 1984, iceclmrj, 0,        vsdual,  iceclmrj, iceclmrj, ROT0, "Nintendo",  "Vs. Ice Climber Dual (Japan)" , 0 )
 
 /* Not Working (bad dumps) */
-GAME( 1985, smgolfb,  smgolf,   vsnes,   golf,     machridr, ROT0, "Nintendo",	"Vs. Stroke & Match Golf (Men Version, set 2)", GAME_NOT_WORKING )
+//GAME( 1985, smgolfb,  smgolf,   vsnes,   golf,     machridr, ROT0, "Nintendo",	"Vs. Stroke & Match Golf (Men Version, set 2)", GAME_NOT_WORKING )

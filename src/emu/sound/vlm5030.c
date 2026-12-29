@@ -169,8 +169,9 @@ static const int vlm5030_speed_table[8] =
  IP_SIZE_SLOW
 };
 
+#if 0
 static const char VLM_NAME[] = "VLM5030";
-
+#endif
 /* ROM Tables */
 
 /* This is the energy lookup table */

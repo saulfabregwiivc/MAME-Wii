@@ -40,8 +40,10 @@ VIDEO_UPDATE( mexico86 )
 	{
 		int height;
 
-if (offs >= mexico86_objectram_size && offs < mexico86_objectram_size+0x180) continue;
-if (offs >= mexico86_objectram_size+0x1c0) continue;
+		if (offs >= mexico86_objectram_size && offs < mexico86_objectram_size+0x180) 
+			continue;
+		if (offs >= mexico86_objectram_size+0x1c0) 
+			continue;
 
 		/* skip empty sprites */
 		/* this is dword aligned so the UINT32 * cast shouldn't give problems */
@@ -103,7 +105,7 @@ VIDEO_UPDATE( kikikai )
 {
 	int offs;
 	int sx,sy,yc;
-	int gfx_num,gfx_attr,gfx_offs;
+	int gfx_num,gfx_offs;
 	int height;
 	int goffs,code,color,y;
 	int tx, ty;
@@ -117,8 +119,7 @@ VIDEO_UPDATE( kikikai )
 		ty = mexico86_objectram[offs];
 		gfx_num = mexico86_objectram[offs + 1];
 		tx = mexico86_objectram[offs + 2];
-		gfx_attr = mexico86_objectram[offs + 3];
-
+		
 		if (gfx_num & 0x80)
 		{
 			gfx_offs = ((gfx_num & 0x3f) << 7);

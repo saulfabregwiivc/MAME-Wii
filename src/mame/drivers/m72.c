@@ -230,6 +230,7 @@ static WRITE16_HANDLER( m72_main_mcu_w)
 		timer_call_after_resynch( space->machine, protection_ram, (offset<<16) | val, delayed_ram16_w);
 }
 
+#if 0
 static WRITE8_HANDLER( m72_mcu_data_w )
 {
 	UINT16 val;
@@ -238,7 +239,8 @@ static WRITE8_HANDLER( m72_mcu_data_w )
 
 	timer_call_after_resynch( space->machine, protection_ram, ((offset >>1 ) << 16) | val, delayed_ram16_w);
 }
-
+#endif
+#if 0
 static READ8_HANDLER(m72_mcu_data_r )
 {
 	UINT8 ret;
@@ -253,38 +255,44 @@ static READ8_HANDLER(m72_mcu_data_r )
 
 	return ret;
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( m72_mcu_int )
 {
 	//mcu_snd_cmd_latch |= 0x11; /* 0x10 is special as well - FIXME */
 	mcu_snd_cmd_latch = 0x11;// | (mame_rand(machine) & 1); /* 0x10 is special as well - FIXME */
 	cpu_set_input_line(device, 1, ASSERT_LINE);
 }
-
+#endif
+#if 0
 static READ8_HANDLER(m72_mcu_sample_r )
 {
 	UINT8 sample;
 	sample = memory_region(space->machine, "samples")[mcu_sample_addr++];
 	return sample;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER(m72_mcu_ack_w )
 {
 	cputag_set_input_line(space->machine, "mcu", 1, CLEAR_LINE);
 	mcu_snd_cmd_latch = 0;
 }
-
+#endif
+#if 0
 static READ8_HANDLER(m72_mcu_snd_r )
 {
 	return mcu_snd_cmd_latch;
 }
-
+#endif
+#if 0
 static READ8_HANDLER(m72_mcu_port_r )
 {
 	logerror("port read: %02x\n", offset);
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER(m72_mcu_port_w )
 {
 	if (offset == 1)
@@ -296,18 +304,21 @@ static WRITE8_HANDLER(m72_mcu_port_w )
 		logerror("port: %02x %02x\n", offset, data);
 
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( m72_mcu_low_w )
 {
 	mcu_sample_addr = (mcu_sample_addr & 0xffe000) | (data<<5);
 	logerror("low: %02x %02x %08x\n", offset, data, mcu_sample_addr);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( m72_mcu_high_w )
 {
 	mcu_sample_addr = (mcu_sample_addr & 0x1fff) | (data<<(8+5));
 	logerror("high: %02x %02x %08x\n", offset, data, mcu_sample_addr);
 }
+#endif
 
 static WRITE8_DEVICE_HANDLER( m72_snd_cpu_sample_w )
 {
@@ -437,17 +448,20 @@ static WRITE16_HANDLER( loht_sample_trigger_w )
 	if (ACCESSING_BITS_0_7 && (data & 0xff) < 7) m72_set_sample_start(a[data & 0xff]);
 }
 
+#if 0
 static WRITE16_HANDLER( xmultipl_sample_trigger_w )
 {
 	static const int a[3] = { 0x0000, 0x0020, 0x1a40 };
 	if (ACCESSING_BITS_0_7 && (data & 0xff) < 3) m72_set_sample_start(a[data & 0xff]);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( dbreed72_sample_trigger_w )
 {
 	static const int a[9] = { 0x00000, 0x00020, 0x02c40, 0x08160, 0x0c8c0, 0x0ffe0, 0x13000, 0x15820, 0x15f40 };
 	if (ACCESSING_BITS_0_7 && (data & 0xff) < 9) m72_set_sample_start(a[data & 0xff]);
 }
+#endif
 
 static WRITE16_HANDLER( airduel_sample_trigger_w )
 {
@@ -457,6 +471,7 @@ static WRITE16_HANDLER( airduel_sample_trigger_w )
 	if (ACCESSING_BITS_0_7 && (data & 0xff) < 16) m72_set_sample_start(a[data & 0xff]);
 }
 
+#if 0
 static WRITE16_HANDLER( dkgenm72_sample_trigger_w )
 {
 	static const int a[28] = {
@@ -467,7 +482,8 @@ static WRITE16_HANDLER( dkgenm72_sample_trigger_w )
 
 	if (ACCESSING_BITS_0_7 && (data & 0xff) < 28) m72_set_sample_start(a[data & 0xff]);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( gallop_sample_trigger_w )
 {
 	static const int a[31] = {
@@ -478,8 +494,7 @@ static WRITE16_HANDLER( gallop_sample_trigger_w )
 
 	if (ACCESSING_BITS_0_7 && (data & 0xff) < 31) m72_set_sample_start(a[data & 0xff]);
 }
-
-
+#endif
 
 /***************************************************************************
 
@@ -540,9 +555,13 @@ static const UINT8 bchopper_code[CODE_LEN] =
 };
 static const UINT8 bchopper_crc[CRC_LEN] =  {	0x1a,0x12,0x5c,0x08, 0x84,0xb6,0x73,0xd1,
 												0x54,0x91,0x94,0xeb, 0x00,0x00 };
-static const UINT8 mrheli_crc[CRC_LEN] =	  {	0x24,0x21,0x1f,0x14, 0xf9,0x28,0xfb,0x47,
-												0x4c,0x77,0x9e,0xc2, 0x00,0x00 };
-
+#if 0
+static const UINT8 mrheli_crc[CRC_LEN] = 
+{	
+	0x24,0x21,0x1f,0x14, 0xf9,0x28,0xfb,0x47,
+	0x4c,0x77,0x9e,0xc2, 0x00,0x00
+};
+#endif
 /* Ninja Spirit */
 static const UINT8 nspirit_code[CODE_LEN] =
 {
@@ -570,9 +589,10 @@ static const UINT8 nspirit_code[CODE_LEN] =
 };
 static const UINT8 nspirit_crc[CRC_LEN] =   {	0xfe,0x94,0x6e,0x4e, 0xc8,0x33,0xa7,0x2d,
 												0xf2,0xa3,0xf9,0xe1, 0xa9,0x6c,0x02,0x95, 0x00,0x00 };
+#if 0
 static const UINT8 nspiritj_crc[CRC_LEN] =  {	0x26,0xa3,0xa5,0xe9, 0xc8,0x33,0xa7,0x2d,
 												0xf2,0xa3,0xf9,0xe1, 0xbc,0x6c,0x01,0x95, 0x00,0x00 };
-
+#endif
 /* Image Fight */
 static const UINT8 imgfight_code[CODE_LEN] =
 {
@@ -631,20 +651,33 @@ static const UINT8 loht_crc[CRC_LEN] =	  {	0x39,0x00,0x82,0xae, 0x2c,0x9d,0x4b,0
 /* service mode crashes at the moment (119u2), so I can't add the CRCs for lohtj */
 
 /* X Multiply */
+#if 0
 static const UINT8 xmultipl_code[CODE_LEN] =
 {
 	0xea,0x30,0x02,0x00,0x0e	// jmp  0e00:$0230
 };
-static const UINT8 xmultipl_crc[CRC_LEN] =  {	0x73,0x82,0x4e,0x3f, 0xfc,0x56,0x59,0x06,
-												0x05,0x48,0xa8,0xf4, 0x00,0x00 };
-
+#endif
+#if 0
+static const UINT8 xmultipl_crc[CRC_LEN] =  
+{	
+	0x73,0x82,0x4e,0x3f, 0xfc,0x56,0x59,0x06,
+	0x05,0x48,0xa8,0xf4, 0x00,0x00 
+};
+#endif
 /* Dragon Breed */
+#if 0
 static const UINT8 dbreed72_code[CODE_LEN] =
 {
 	0xea,0x6c,0x00,0x00,0x00	// jmp  0000:$006c
 };
-static const UINT8 dbreed72_crc[CRC_LEN] =	  {	0xa4,0x96,0x5f,0xc0, 0xab,0x49,0x9f,0x19,
-												0x84,0xe6,0xd6,0xca, 0x00,0x00 };
+#endif
+#if 0
+static const UINT8 dbreed72_crc[CRC_LEN] = 
+{	
+	0xa4,0x96,0x5f,0xc0, 0xab,0x49,0x9f,0x19,
+	0x84,0xe6,0xd6,0xca, 0x00,0x00
+};
+#endif
 
 /* Air Duel */
 static const UINT8 airduel_code[CODE_LEN] =
@@ -657,17 +690,27 @@ static const UINT8 airduel_code[CODE_LEN] =
 	0xc6,0x06,0xc0,0x1c,0x57,	// mov [1cc0h], byte 057h
 	0xea,0x69,0x0b,0x00,0x00	// jmp  0000:$0b69
 };
-static const UINT8 airduel_crc[CRC_LEN] =	  {	0x72,0x9c,0xca,0x85, 0xc9,0x12,0xcc,0xea,
-												0x00,0x00 };
+
+static const UINT8 airduel_crc[CRC_LEN] = 
+{	
+	0x72,0x9c,0xca,0x85, 0xc9,0x12,0xcc,0xea,
+	0x00,0x00 
+};
 
 /* Daiku no Gensan */
+#if 0
 static const UINT8 dkgenm72_code[CODE_LEN] =
 {
 	0xea,0x3d,0x00,0x00,0x10	// jmp  1000:$003d
 };
-static const UINT8 dkgenm72_crc[CRC_LEN] =  {	0xc8,0xb4,0xdc,0xf8, 0xd3,0xba,0x48,0xed,
-												0x79,0x08,0x1c,0xb3, 0x00,0x00 };
-
+#endif
+#if 0
+static const UINT8 dkgenm72_crc[CRC_LEN] = 
+{	
+	0xc8,0xb4,0xdc,0xf8, 0xd3,0xba,0x48,0xed,
+	0x79,0x08,0x1c,0xb3, 0x00,0x00 
+};
+#endif
 
 static const UINT8 *protection_code, *protection_crc;
 
@@ -714,12 +757,14 @@ static DRIVER_INIT( bchopper )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, bchopper_sample_trigger_w);
 }
 
+#if 0
 static DRIVER_INIT( mrheli )
 {
 	install_protection_handler(machine, bchopper_code,mrheli_crc);
 
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, bchopper_sample_trigger_w);
 }
+#endif
 
 static DRIVER_INIT( nspirit )
 {
@@ -745,19 +790,22 @@ static DRIVER_INIT( loht )
 	memset(m72_videoram2,0,0x4000);
 }
 
+#if 0
 static DRIVER_INIT( xmultipl )
 {
 	install_protection_handler(machine, xmultipl_code,xmultipl_crc);
 
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, xmultipl_sample_trigger_w);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( dbreed72 )
 {
 	install_protection_handler(machine, dbreed72_code,dbreed72_crc);
 
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, dbreed72_sample_trigger_w);
 }
+#endif
 
 static DRIVER_INIT( airduel )
 {
@@ -766,19 +814,20 @@ static DRIVER_INIT( airduel )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, airduel_sample_trigger_w);
 }
 
+#if 0
 static DRIVER_INIT( dkgenm72 )
 {
 	install_protection_handler(machine, dkgenm72_code,dkgenm72_crc);
 
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, dkgenm72_sample_trigger_w);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( gallop )
 {
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0xc0, 0xc1, 0, 0, gallop_sample_trigger_w);
 }
-
-
+#endif
 
 
 static UINT8 *soundram;
@@ -797,7 +846,7 @@ static WRITE16_HANDLER( soundram_w )
 		soundram[offset * 2 + 1] = data >> 8;
 }
 
-
+#if 0
 static READ16_HANDLER( poundfor_trackball_r )
 {
 	static int prev[4],diff[4];
@@ -828,7 +877,7 @@ static READ16_HANDLER( poundfor_trackball_r )
 			return ((diff[1] >> 8) & 0x1f) | (diff[3] & 0x1f00);
 	}
 }
-
+#endif
 
 #define CPU1_MEMORY(NAME,ROMSIZE,WORKRAM) 								\
 static ADDRESS_MAP_START( NAME##_map, ADDRESS_SPACE_PROGRAM, 16 )		\
@@ -847,8 +896,10 @@ ADDRESS_MAP_END
 /*                     ROMSIZE  WORKRAM */
 CPU1_MEMORY( rtype,    0x40000, 0x40000 )
 CPU1_MEMORY( m72,      0x80000, 0xa0000 )
+#if 0
 CPU1_MEMORY( xmultipl, 0x80000, 0x80000 )
 CPU1_MEMORY( dbreed72, 0x80000, 0x90000 )
+#endif
 
 static ADDRESS_MAP_START( dbreed_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x7ffff) AM_ROM
@@ -875,6 +926,7 @@ static ADDRESS_MAP_START( rtype2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( majtitle_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x7ffff) AM_ROM
 	AM_RANGE(0xa0000, 0xa03ff) AM_RAM AM_BASE(&majtitle_rowscrollram)
@@ -890,6 +942,7 @@ static ADDRESS_MAP_START( majtitle_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xec000, 0xec001) AM_WRITE(m72_dmaon_w)
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( hharry_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x7ffff) AM_ROM
@@ -903,6 +956,7 @@ static ADDRESS_MAP_START( hharry_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( hharryu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x7ffff) AM_ROM
 	AM_RANGE(0xa0000, 0xa0bff) AM_READWRITE(m72_palette1_r, m72_palette1_w) AM_BASE(&paletteram16)
@@ -916,6 +970,7 @@ static ADDRESS_MAP_START( hharryu_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe0000, 0xe3fff) AM_RAM	/* work RAM */
 	AM_RANGE(0xffff0, 0xfffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( kengo_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x7ffff) AM_ROM
@@ -960,6 +1015,7 @@ static ADDRESS_MAP_START( rtype2_portmap, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x86, 0x87) AM_WRITE(m72_scrollx2_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( poundfor_portmap, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x02, 0x03) AM_READ_PORT("IN1")
 	AM_RANGE(0x04, 0x05) AM_READ_PORT("DSW")
@@ -972,7 +1028,8 @@ static ADDRESS_MAP_START( poundfor_portmap, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x84, 0x85) AM_WRITE(m72_scrolly2_w)
 	AM_RANGE(0x86, 0x87) AM_WRITE(m72_scrollx2_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( majtitle_portmap, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x00, 0x01) AM_READ_PORT("IN0")
 	AM_RANGE(0x02, 0x03) AM_READ_PORT("IN1")
@@ -986,6 +1043,7 @@ static ADDRESS_MAP_START( majtitle_portmap, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x86, 0x87) AM_WRITE(m72_scrollx2_w)
 	AM_RANGE(0x8e, 0x8f) AM_WRITE(majtitle_gfx_ctrl_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( hharry_portmap, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0x00, 0x01) AM_READ_PORT("IN0")
@@ -1052,6 +1110,7 @@ static ADDRESS_MAP_START( rtype2_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x84, 0x84) AM_READ(m72_sample_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( poundfor_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x10, 0x13) AM_WRITE(poundfor_sample_addr_w)
@@ -1059,7 +1118,8 @@ static ADDRESS_MAP_START( poundfor_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x42, 0x42) AM_READ(soundlatch_r)
 	AM_RANGE(0x42, 0x42) AM_WRITE(m72_sound_irq_ack_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mcu_io_map, ADDRESS_SPACE_IO, 8 )
 	/* External access */
 	AM_RANGE(0x0000, 0x0000) AM_READWRITE(m72_mcu_sample_r, m72_mcu_low_w)
@@ -1071,6 +1131,7 @@ static ADDRESS_MAP_START( mcu_io_map, ADDRESS_SPACE_IO, 8 )
 	/* Ports */
 	AM_RANGE(MCS51_PORT_P0, MCS51_PORT_P3) AM_READWRITE(m72_mcu_port_r, m72_mcu_port_w)
 ADDRESS_MAP_END
+#endif
 
 #define COIN_MODE_1 \
 	PORT_DIPNAME( 0x00f0, 0x00f0, DEF_STR( Coinage ) ) PORT_CONDITION("DSW", 0x0400, PORTCOND_NOTEQUALS, 0x0000) PORT_DIPLOCATION("SW1:5,6,7,8") \
@@ -1138,7 +1199,7 @@ static INPUT_PORTS_START( rtype )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1179,6 +1240,7 @@ static INPUT_PORTS_START( rtype )
 INPUT_PORTS_END
 
 /* identical but Demo Sounds is inverted */
+#if 0
 static INPUT_PORTS_START( rtypep )
 	PORT_INCLUDE( rtype )
 
@@ -1187,12 +1249,13 @@ static INPUT_PORTS_START( rtypep )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0004, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bchopper )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
@@ -1236,7 +1299,7 @@ static INPUT_PORTS_START( nspirit )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1279,7 +1342,7 @@ static INPUT_PORTS_START( imgfight )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1318,7 +1381,7 @@ static INPUT_PORTS_START( loht )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -1355,6 +1418,7 @@ static INPUT_PORTS_START( loht )
 	PORT_SERVICE_DIPLOC( 0x8000, IP_ACTIVE_LOW, "SW2:8" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( xmultipl )
 	PORT_INCLUDE( common )
 
@@ -1364,7 +1428,7 @@ static INPUT_PORTS_START( xmultipl )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Easy ) )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x000c, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(      0x0008, "1" )
 	PORT_DIPSETTING(      0x0004, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
@@ -1396,12 +1460,13 @@ static INPUT_PORTS_START( xmultipl )
 	PORT_DIPUNUSED_DIPLOC( 0x4000, IP_ACTIVE_LOW, "SW2:7" )
 	PORT_SERVICE_DIPLOC( 0x8000, IP_ACTIVE_LOW, "SW2:8" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( dbreed )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1442,7 +1507,7 @@ static INPUT_PORTS_START( rtype2 )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1481,7 +1546,7 @@ static INPUT_PORTS_START( hharry )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1517,6 +1582,7 @@ static INPUT_PORTS_START( hharry )
 	IREM_COIN_MODE_2_HIGH
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( poundfor )
 	PORT_START("IN0")
 	PORT_BIT( 0x001f, IP_ACTIVE_HIGH, IPT_SPECIAL )	/* high bits of trackball X */
@@ -1604,12 +1670,13 @@ static INPUT_PORTS_START( poundfor )
 	PORT_START("TRACK1_Y")
 	PORT_BIT( 0xffff, 0x0000, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(30) PORT_PLAYER(2)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( airduel )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1659,7 +1726,7 @@ static INPUT_PORTS_START( gallop )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1697,7 +1764,7 @@ static INPUT_PORTS_START( kengo )
 	PORT_INCLUDE( common )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -1766,12 +1833,13 @@ static GFXDECODE_START( rtype2 )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout,     256, 16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( majtitle )
 	GFXDECODE_ENTRY( "gfx1", 0, spritelayout,     0, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout,     256, 16 )
 	GFXDECODE_ENTRY( "gfx3", 0, spritelayout,     0, 16 )
 GFXDECODE_END
-
+#endif
 
 
 static const ym2151_interface ym2151_config =
@@ -1862,7 +1930,7 @@ static MACHINE_DRIVER_START( m72 )
 							/* IRQs are generated by main Z80 and YM2151 */
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( m72_8751 )
 
 	MDRV_IMPORT_FROM(m72_base)
@@ -1872,8 +1940,8 @@ static MACHINE_DRIVER_START( m72_8751 )
 	MDRV_CPU_VBLANK_INT("screen", m72_mcu_int)
 
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dkgenm72 )
 
 	/* basic machine hardware */
@@ -1913,8 +1981,8 @@ static MACHINE_DRIVER_START( dkgenm72 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.40)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( xmultipl )
 
 	/* basic machine hardware */
@@ -1954,7 +2022,7 @@ static MACHINE_DRIVER_START( xmultipl )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.40)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( dbreed )
 
@@ -1996,6 +2064,7 @@ static MACHINE_DRIVER_START( dbreed )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( dbreed72 )
 
 	/* basic machine hardware */
@@ -2035,7 +2104,7 @@ static MACHINE_DRIVER_START( dbreed72 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.40)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( rtype2 )
 
@@ -2077,6 +2146,7 @@ static MACHINE_DRIVER_START( rtype2 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( majtitle )
 
 	/* basic machine hardware */
@@ -2116,6 +2186,7 @@ static MACHINE_DRIVER_START( majtitle )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.40)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( hharry )
 
@@ -2157,7 +2228,7 @@ static MACHINE_DRIVER_START( hharry )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( hharryu )
 
 	/* basic machine hardware */
@@ -2197,8 +2268,8 @@ static MACHINE_DRIVER_START( hharryu )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.40)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( poundfor )
 
 	/* basic machine hardware */
@@ -2238,6 +2309,7 @@ static MACHINE_DRIVER_START( poundfor )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.40)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( cosmccop )
 
@@ -2330,6 +2402,7 @@ ROM_START( rtype )
 	ROM_LOAD( "rt_b-b3.3f", 0x18000, 0x08000, CRC(ad89b072) SHA1(e2683d0e7415f3abd147e518bf6c87e44744cd4f) )
 ROM_END
 
+#if 0
 ROM_START( rtypej )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Roms located on the M72-ROM-C rom board */
 	ROM_LOAD16_BYTE( "rt_r-h0-.1b", 0x00001, 0x10000, CRC(c2940df2) SHA1(cbccd205ef81a0e39990a34d46e3f7d52b62e385) )
@@ -2365,7 +2438,8 @@ ROM_START( rtypej )
 	ROM_LOAD( "rt_b-b2.3h", 0x10000, 0x08000, CRC(433b229a) SHA1(14222eaa3e67e5a7f80eafcf22bac4eb2d485a9a) )
 	ROM_LOAD( "rt_b-b3.3f", 0x18000, 0x08000, CRC(ad89b072) SHA1(e2683d0e7415f3abd147e518bf6c87e44744cd4f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rtypejp )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Roms located on the M72-ROM-C rom board */
 	ROM_LOAD16_BYTE( "db_b1.bin", 0x00001, 0x10000, CRC(c1865141) SHA1(3302b6529aa903d81eb2196d745eb4f7f8316857) )
@@ -2401,7 +2475,8 @@ ROM_START( rtypejp )
 	ROM_LOAD( "rt_b-b2.3h", 0x10000, 0x08000, CRC(433b229a) SHA1(14222eaa3e67e5a7f80eafcf22bac4eb2d485a9a) )
 	ROM_LOAD( "rt_b-b3.3f", 0x18000, 0x08000, CRC(ad89b072) SHA1(e2683d0e7415f3abd147e518bf6c87e44744cd4f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rtypeu )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Roms located on the M72-ROM-C rom board */
 	ROM_LOAD16_BYTE( "rt_r-h0-a.1b", 0x00001, 0x10000, CRC(36008a4e) SHA1(832006cb14a34e1671e305cc8ae606c3c6185a6a) )
@@ -2448,7 +2523,8 @@ ROM_START( rtypeu )
 	ROM_LOAD( "m72_a-3d-.bin",  0x0000, 0x0001, NO_DUMP ) /* PAL16L8 at IC11 */
 	ROM_LOAD( "m72_a-4d-.bin",  0x0000, 0x0001, NO_DUMP ) /* PAL16L8 at IC19 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( rtypeb )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* Roms located on the M72-ROM-C rom board */
 	ROM_LOAD16_BYTE( "7.512", 0x00001, 0x10000, CRC(eacc8024) SHA1(6bcf1d4ea182b7341eac736d2a5d5f70deec0758) )
@@ -2484,6 +2560,7 @@ ROM_START( rtypeb )
 	ROM_LOAD( "rt_b-b2.3h", 0x10000, 0x08000, CRC(433b229a) SHA1(14222eaa3e67e5a7f80eafcf22bac4eb2d485a9a) )
 	ROM_LOAD( "rt_b-b3.3f", 0x18000, 0x08000, CRC(ad89b072) SHA1(e2683d0e7415f3abd147e518bf6c87e44744cd4f) )
 ROM_END
+#endif
 
 ROM_START( bchopper )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -2525,6 +2602,7 @@ ROM_START( bchopper )
 	ROM_LOAD( "c-v0-b.rom",   0x00000, 0x10000, CRC(d0c27e58) SHA1(fec76217cc0c04c723989c3ec127a2bd33d64c60) )
 ROM_END
 
+#if 0
 ROM_START( mrheli )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mh-c-h0.bin",  0x00001, 0x10000, CRC(e2ca5646) SHA1(9f4fe2f0a45233325bd9336cabb925a1f625453b) )
@@ -2560,6 +2638,7 @@ ROM_START( mrheli )
 	ROM_REGION( 0x10000, "samples", 0 )	/* samples */
 	ROM_LOAD( "c-v0-b.rom",   0x00000, 0x10000, CRC(d0c27e58) SHA1(fec76217cc0c04c723989c3ec127a2bd33d64c60) )
 ROM_END
+#endif
 
 ROM_START( nspirit )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -2599,6 +2678,7 @@ ROM_START( nspirit )
 	ROM_LOAD( "nin-v0.rom",   0x00000, 0x10000, CRC(a32e8caf) SHA1(63d56ad3a63fb089056e4a170159120287594ea8) )
 ROM_END
 
+#if 0
 ROM_START( nspiritj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "c-h0",         0x00001, 0x10000, CRC(8603fab2) SHA1(2c5bc97b6c9648156969b4a9f139081dca19fa24) )
@@ -2636,6 +2716,7 @@ ROM_START( nspiritj )
 	ROM_REGION( 0x10000, "samples", 0 )	/* samples */
 	ROM_LOAD( "nin-v0.rom",   0x00000, 0x10000, CRC(a32e8caf) SHA1(63d56ad3a63fb089056e4a170159120287594ea8) )
 ROM_END
+#endif
 
 ROM_START( imgfight )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -2672,6 +2753,7 @@ ROM_START( imgfight )
 	ROM_LOAD( "if-c-v1.bin",  0x10000, 0x10000, CRC(45b68bf5) SHA1(2fb28793019ca85b3b6d7c4c31eedff1d71f2d83) )
 ROM_END
 
+#if 0
 ROM_START( imgfighto )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "if-c-h0.bin",  0x00001, 0x10000, CRC(592d2d80) SHA1(d54916a9bfe4b65a972b62202af706135e73518d) )
@@ -2706,6 +2788,7 @@ ROM_START( imgfighto )
 	ROM_LOAD( "if-c-v0.bin",  0x00000, 0x10000, CRC(cb64a194) SHA1(940fad6b9147bccc8290e112f5973f8ea062b52f) )
 	ROM_LOAD( "if-c-v1.bin",  0x10000, 0x10000, CRC(45b68bf5) SHA1(2fb28793019ca85b3b6d7c4c31eedff1d71f2d83) )
 ROM_END
+#endif
 
 ROM_START( loht )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -2800,7 +2883,7 @@ R2A3.A3
 081.B3
 
 */
-
+#if 0
 ROM_START( lohtj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "tom_c-h0-", 0x00001, 0x20000, CRC(2a752998) SHA1(a88c3c75a1106665c94ddd0945bfaa7696a21b75) )
@@ -2834,7 +2917,7 @@ ROM_START( lohtj )
 	ROM_REGION( 0x10000, "samples", 0 )	/* samples */
 	ROM_LOAD( "082",  0x00000, 0x10000, CRC(3ed51d1f) SHA1(84f3aa17d640df91387e5f1f5b5971cf8dcd4e17) )
 ROM_END
-
+#endif
 /*
 CPU cpu: nec v30
 cpu: z80 (sharp LH0080B z80b-cpu)
@@ -2842,7 +2925,7 @@ cpu: 2x YM2203C
 
 quarzi: 16mhz vicino al v30 e 28mhz vicino allo z80 e ym2203c
 */
-
+#if 0
 ROM_START( lohtb )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "lohtb03.b", 0x00001, 0x20000, CRC(8b845a70) SHA1(902c623310cd77b25592496745f9c6121149b516) )
@@ -2879,8 +2962,8 @@ ROM_START( lohtb )
 
 	ROM_REGION( 0x10000, "samples", ROMREGION_ERASEFF )	/* -- no sample roms on bootleg, included with z80 code */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( lohtb2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "loht-a2.bin", 0x00001, 0x10000, CRC(ccc90e54) SHA1(860da001d9b0782adc25cfc3b453383225253d9e) )
@@ -2926,8 +3009,8 @@ ROM_START( lohtb2 )
 	ROM_REGION( 0x10000, "samples", 0 )	/* samples */
 	ROM_LOAD( "loht-a1.bin",  0x00000, 0x10000, CRC(3ed51d1f) SHA1(84f3aa17d640df91387e5f1f5b5971cf8dcd4e17) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( xmultipl )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ch3.h3",       0x00001, 0x20000, CRC(20685021) SHA1(92f4216320bf525045223b9454fb5bb224c536d8) )
@@ -2965,6 +3048,7 @@ ROM_START( xmultipl )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "t52.v0",       0x00000, 0x20000, CRC(2db1bd80) SHA1(657006d0642ec7fb949bb52821d78fe51a599415) )
 ROM_END
+#endif
 
 ROM_START( dbreed )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -2994,6 +3078,7 @@ ROM_START( dbreed )
 	ROM_LOAD( "db_a-v0.rom", 0x00000, 0x20000, CRC(312f7282) SHA1(742d56980b4618180e9a0e02051c5aec4d5cdae4) )
 ROM_END
 
+#if 0
 ROM_START( dbreedm72 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "db_c-h3.rom",  0x00001, 0x20000, CRC(4bf3063c) SHA1(3f970c9ece2ac700738e217e0b31b3aba2848ab2) )
@@ -3027,6 +3112,7 @@ ROM_START( dbreedm72 )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "db_c-v0.rom",  0x00000, 0x20000, CRC(312f7282) SHA1(742d56980b4618180e9a0e02051c5aec4d5cdae4) )
 ROM_END
+#endif
 
 ROM_START( rtype2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -3060,6 +3146,7 @@ ROM_START( rtype2 )
 	ROM_LOAD( "ic14.4c",      0x00000, 0x20000, CRC(637172d5) SHA1(9dd0dc409306287238826bf301e2a7a12d6cd9ce) )
 ROM_END
 
+#if 0
 ROM_START( rtype2j )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "rt2-a-h0.54",  0x00001, 0x20000, CRC(7857ccf6) SHA1(9f6774a8128ee2dbb5b6c42289095275337bc73e) )
@@ -3091,7 +3178,8 @@ ROM_START( rtype2j )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "ic14.4c",      0x00000, 0x20000, CRC(637172d5) SHA1(9dd0dc409306287238826bf301e2a7a12d6cd9ce) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( majtitle )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mt_h0-a.bin",    0x00001, 0x20000, CRC(36aadb67) SHA1(11cb9f190431ef7b68bcad691191c810b00452be) )
@@ -3125,7 +3213,8 @@ ROM_START( majtitle )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "mt_vo.bin",    0x00000, 0x20000, CRC(eb24bb2c) SHA1(9fca04fba0249e8213dd164eb6829e1a5acbee65) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( majtitlej )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mt_h0.bin",    0x00001, 0x20000, CRC(b9682c70) SHA1(b979c0a630397f2a2eb73709cf12c5262c973782) )
@@ -3159,6 +3248,7 @@ ROM_START( majtitlej )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "mt_vo.bin",    0x00000, 0x20000, CRC(eb24bb2c) SHA1(9fca04fba0249e8213dd164eb6829e1a5acbee65) )
 ROM_END
+#endif
 
 ROM_START( hharry )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -3188,6 +3278,7 @@ ROM_START( hharry )
 	ROM_LOAD( "a-v0-0.rom",   0x00000, 0x20000, CRC(faaacaff) SHA1(ea3a3920255c07aa9c0a7e0191eae257a9f7f558) )
 ROM_END
 
+#if 0
 ROM_START( hharryu )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "a-ho-u.8d",    0x00001, 0x20000, CRC(ede7f755) SHA1(adcec83d6b936ab1a14d039792b9375e9f803a08) )
@@ -3215,7 +3306,8 @@ ROM_START( hharryu )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "a-v0-0.rom",   0x00000, 0x20000, CRC(faaacaff) SHA1(ea3a3920255c07aa9c0a7e0191eae257a9f7f558) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkgensan )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "gen-a-h0.bin", 0x00001, 0x20000, CRC(07a45f6d) SHA1(8ffbd395aad244747d9f87062d2b062f41a4829c) )
@@ -3243,7 +3335,8 @@ ROM_START( dkgensan )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "gen-vo.bin",   0x00000, 0x20000, CRC(d8595c66) SHA1(97920c9947fbac609fb901415e5471c6e4ca066c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkgensanm72 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ge72-h0.bin",  0x00001, 0x20000, CRC(a0ad992c) SHA1(6de4105d8454c4e4e62762fdd7e22829acc2442b) )
@@ -3277,7 +3370,8 @@ ROM_START( dkgensanm72 )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "gen-vo.bin",   0x00000, 0x20000, CRC(d8595c66) SHA1(97920c9947fbac609fb901415e5471c6e4ca066c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( poundfor )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ppa-h0-b.9e",  0x00001, 0x20000, CRC(50d4a2d8) SHA1(7fd62c6613cb58b512c6c3670fa66a5b9906e6a1) )
@@ -3305,7 +3399,8 @@ ROM_START( poundfor )
 	ROM_REGION( 0x40000, "samples", 0 )	/* samples */
 	ROM_LOAD( "ppa-v0.bin",   0x00000, 0x40000, CRC(03321664) SHA1(51f2b2b712385c1cd55fd069829efac01838d603) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( poundforj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ppa-h0-.9e",  0x00001, 0x20000, CRC(f0165e3b) SHA1(a0482b34c0d05d8f48d1b16f2bc2d5d9ec465dc8) )
@@ -3333,7 +3428,8 @@ ROM_START( poundforj )
 	ROM_REGION( 0x40000, "samples", 0 )	/* samples */
 	ROM_LOAD( "ppa-v0.bin",   0x00000, 0x40000, CRC(03321664) SHA1(51f2b2b712385c1cd55fd069829efac01838d603) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( poundforu )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ppa-ho-a.9e",  0x00001, 0x20000, CRC(ff4c83a4) SHA1(1b7791c784bf7c4774e3200b76d65ab0bf0ff93b) )
@@ -3361,6 +3457,7 @@ ROM_START( poundforu )
 	ROM_REGION( 0x40000, "samples", 0 )	/* samples */
 	ROM_LOAD( "ppa-v0.bin",   0x00000, 0x40000, CRC(03321664) SHA1(51f2b2b712385c1cd55fd069829efac01838d603) )
 ROM_END
+#endif
 
 ROM_START( airduel )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -3422,6 +3519,7 @@ ROM_START( cosmccop )
 	ROM_LOAD( "cc-c-v0.bin", 0x00000, 0x20000, CRC(6247bade) SHA1(4bc9f86acd09908c74b1ab0e7817c4ff1cad6f0b) )	// cc-d-v0
 ROM_END
 
+#if 0
 ROM_START( gallop )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "cc-c-h0.bin",  0x00001, 0x20000, CRC(2217dcd0) SHA1(9485b6c3eec99e720439e69dcbe0e55798bbff1c) )
@@ -3452,6 +3550,7 @@ ROM_START( gallop )
 	ROM_REGION( 0x20000, "samples", 0 )	/* samples */
 	ROM_LOAD( "cc-c-v0.bin",  0x00000, 0x20000, CRC(6247bade) SHA1(4bc9f86acd09908c74b1ab0e7817c4ff1cad6f0b) )
 ROM_END
+#endif
 
 ROM_START( kengo )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -3483,35 +3582,35 @@ ROM_END
 
 
 GAME( 1987, rtype,       0,        rtype,    rtype,    0,        ROT0,   "Irem", "R-Type (World)", GAME_NO_COCKTAIL )
-GAME( 1987, rtypej,      rtype,    rtype,    rtype,    0,        ROT0,   "Irem", "R-Type (Japan)", GAME_NO_COCKTAIL )
-GAME( 1987, rtypejp,     rtype,    rtype,    rtypep,   0,        ROT0,   "Irem", "R-Type (Japan prototype)", GAME_NO_COCKTAIL )
-GAME( 1987, rtypeu,      rtype,    rtype,    rtype,    0,        ROT0,   "Irem (Nintendo of America license)", "R-Type (US)", GAME_NO_COCKTAIL )
-GAME( 1987, rtypeb,      rtype,    rtype,    rtype,    0,        ROT0,   "bootleg", "R-Type (World bootleg)", GAME_NO_COCKTAIL )
+//GAME( 1987, rtypej,      rtype,    rtype,    rtype,    0,        ROT0,   "Irem", "R-Type (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1987, rtypejp,     rtype,    rtype,    rtypep,   0,        ROT0,   "Irem", "R-Type (Japan prototype)", GAME_NO_COCKTAIL )
+//GAME( 1987, rtypeu,      rtype,    rtype,    rtype,    0,        ROT0,   "Irem (Nintendo of America license)", "R-Type (US)", GAME_NO_COCKTAIL )
+//GAME( 1987, rtypeb,      rtype,    rtype,    rtype,    0,        ROT0,   "bootleg", "R-Type (World bootleg)", GAME_NO_COCKTAIL )
 GAME( 1987, bchopper,    0,        m72,      bchopper, bchopper, ROT0,   "Irem", "Battle Chopper", GAME_NO_COCKTAIL )
-GAME( 1987, mrheli,      bchopper, m72,      bchopper, mrheli,   ROT0,   "Irem", "Mr. HELI no Dai-Bouken", GAME_NO_COCKTAIL )
+//GAME( 1987, mrheli,      bchopper, m72,      bchopper, mrheli,   ROT0,   "Irem", "Mr. HELI no Dai-Bouken", GAME_NO_COCKTAIL )
 GAME( 1988, nspirit,     0,        m72,      nspirit,  nspirit,  ROT0,   "Irem", "Ninja Spirit", GAME_NO_COCKTAIL )
-GAME( 1988, nspiritj,    nspirit,  m72_8751, nspirit,  m72_8751, ROT0,   "Irem", "Saigo no Nindou (Japan)", GAME_NO_COCKTAIL ) /* some corruption on warning screen (layer enable?) */
+//GAME( 1988, nspiritj,    nspirit,  m72_8751, nspirit,  m72_8751, ROT0,   "Irem", "Saigo no Nindou (Japan)", GAME_NO_COCKTAIL ) /* some corruption on warning screen (layer enable?) */
 GAME( 1988, imgfight,    0,        m72,      imgfight, imgfight, ROT270, "Irem", "Image Fight (revision A, Japan)", 0 )
-GAME( 1988, imgfighto,   imgfight, m72,      imgfight, imgfight, ROT270, "Irem", "Image Fight (Japan)", 0 )
+//GAME( 1988, imgfighto,   imgfight, m72,      imgfight, imgfight, ROT270, "Irem", "Image Fight (Japan)", 0 )
 GAME( 1989, loht,        0,        m72,      loht,     loht,     ROT0,   "Irem", "Legend of Hero Tonma", GAME_NO_COCKTAIL )
-GAME( 1989, lohtj,       loht,     m72,      loht,     loht,     ROT0,   "Irem", "Legend of Hero Tonma (Japan)", GAME_NO_COCKTAIL )
-GAME( 1989, lohtb,       loht,     m72,      loht,     0,        ROT0,   "Irem", "Legend of Hero Tonma (bootleg, set 1)", GAME_NOT_WORKING| GAME_NO_COCKTAIL )
-GAME( 1989, lohtb2,      loht,     m72_8751, loht,     m72_8751, ROT0,   "Irem", "Legend of Hero Tonma (bootleg, set 2)", GAME_NO_COCKTAIL )
-GAME( 1989, xmultipl,    0,        xmultipl, xmultipl, xmultipl, ROT0,   "Irem", "X Multiply (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1989, lohtj,       loht,     m72,      loht,     loht,     ROT0,   "Irem", "Legend of Hero Tonma (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1989, lohtb,       loht,     m72,      loht,     0,        ROT0,   "Irem", "Legend of Hero Tonma (bootleg, set 1)", GAME_NOT_WORKING| GAME_NO_COCKTAIL )
+//GAME( 1989, lohtb2,      loht,     m72_8751, loht,     m72_8751, ROT0,   "Irem", "Legend of Hero Tonma (bootleg, set 2)", GAME_NO_COCKTAIL )
+//GAME( 1989, xmultipl,    0,        xmultipl, xmultipl, xmultipl, ROT0,   "Irem", "X Multiply (Japan)", GAME_NO_COCKTAIL )
 GAME( 1989, dbreed,      0,        dbreed,   dbreed,   0,        ROT0,   "Irem", "Dragon Breed (M81 pcb version)", GAME_NO_COCKTAIL )
-GAME( 1989, dbreedm72,   dbreed,   dbreed72, dbreed,   dbreed72, ROT0,   "Irem", "Dragon Breed (M72 pcb version)", GAME_NO_COCKTAIL )
+//GAME( 1989, dbreedm72,   dbreed,   dbreed72, dbreed,   dbreed72, ROT0,   "Irem", "Dragon Breed (M72 pcb version)", GAME_NO_COCKTAIL )
 GAME( 1989, rtype2,      0,        rtype2,   rtype2,   0,        ROT0,   "Irem", "R-Type II", GAME_NO_COCKTAIL )
-GAME( 1989, rtype2j,     rtype2,   rtype2,   rtype2,   0,        ROT0,   "Irem", "R-Type II (Japan)", GAME_NO_COCKTAIL )
-GAME( 1990, majtitle,    0,        majtitle, rtype2,   0,        ROT0,   "Irem", "Major Title (World)", GAME_NO_COCKTAIL )
-GAME( 1990, majtitlej,   majtitle, majtitle, rtype2,   0,        ROT0,   "Irem", "Major Title (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1989, rtype2j,     rtype2,   rtype2,   rtype2,   0,        ROT0,   "Irem", "R-Type II (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1990, majtitle,    0,        majtitle, rtype2,   0,        ROT0,   "Irem", "Major Title (World)", GAME_NO_COCKTAIL )
+//GAME( 1990, majtitlej,   majtitle, majtitle, rtype2,   0,        ROT0,   "Irem", "Major Title (Japan)", GAME_NO_COCKTAIL )
 GAME( 1990, hharry,      0,        hharry,   hharry,   0,        ROT0,   "Irem", "Hammerin' Harry (World)", GAME_NO_COCKTAIL )
-GAME( 1990, hharryu,     hharry,   hharryu,  hharry,   0,        ROT0,   "Irem America", "Hammerin' Harry (US)", GAME_NO_COCKTAIL )
-GAME( 1990, dkgensan,    hharry,   hharryu,  hharry,   0,        ROT0,   "Irem", "Daiku no Gensan (Japan)", GAME_NO_COCKTAIL )
-GAME( 1990, dkgensanm72, hharry,   dkgenm72, hharry,   dkgenm72, ROT0,   "Irem", "Daiku no Gensan (Japan, M72)", GAME_NO_COCKTAIL )
-GAME( 1990, poundfor,    0,        poundfor, poundfor, 0,        ROT270, "Irem", "Pound for Pound (World)", GAME_NO_COCKTAIL )
-GAME( 1990, poundforj,   poundfor, poundfor, poundfor, 0,        ROT270, "Irem", "Pound for Pound (Japan)", GAME_NO_COCKTAIL )
-GAME( 1990, poundforu,   poundfor, poundfor, poundfor, 0,        ROT270, "Irem America", "Pound for Pound (US)", GAME_NO_COCKTAIL )
+//GAME( 1990, hharryu,     hharry,   hharryu,  hharry,   0,        ROT0,   "Irem America", "Hammerin' Harry (US)", GAME_NO_COCKTAIL )
+//GAME( 1990, dkgensan,    hharry,   hharryu,  hharry,   0,        ROT0,   "Irem", "Daiku no Gensan (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1990, dkgensanm72, hharry,   dkgenm72, hharry,   dkgenm72, ROT0,   "Irem", "Daiku no Gensan (Japan, M72)", GAME_NO_COCKTAIL )
+//GAME( 1990, poundfor,    0,        poundfor, poundfor, 0,        ROT270, "Irem", "Pound for Pound (World)", GAME_NO_COCKTAIL )
+//GAME( 1990, poundforj,   poundfor, poundfor, poundfor, 0,        ROT270, "Irem", "Pound for Pound (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1990, poundforu,   poundfor, poundfor, poundfor, 0,        ROT270, "Irem America", "Pound for Pound (US)", GAME_NO_COCKTAIL )
 GAME( 1990, airduel,     0,        m72,      airduel,  airduel,  ROT270, "Irem", "Air Duel (Japan)", 0 )
 GAME( 1991, cosmccop,    0,        cosmccop, gallop,   0,        ROT0,   "Irem", "Cosmic Cop (World)", GAME_NO_COCKTAIL )
-GAME( 1991, gallop,      cosmccop, m72,      gallop,   gallop,   ROT0,   "Irem", "Gallop - Armed police Unit (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1991, gallop,      cosmccop, m72,      gallop,   gallop,   ROT0,   "Irem", "Gallop - Armed police Unit (Japan)", GAME_NO_COCKTAIL )
 GAME( 1991, kengo,       0,        kengo,    kengo,    0,        ROT0,   "Irem", "Ken-Go", GAME_NO_COCKTAIL )

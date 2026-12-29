@@ -7,7 +7,7 @@ Atari Boxer (prototype) driver
   This game had some weird controls that don't work well in MAME.
 
 ***************************************************************************/
-
+#if 0
 #include "driver.h"
 #include "cpu/m6502/m6502.h"
 
@@ -342,6 +342,6 @@ ROM_START( boxer )
 	ROM_REGION( 0x0100, "proms", 0 ) /* sync prom */
 	ROM_LOAD( "9402.m3", 0x0000, 0x0100, CRC(00e224a0) SHA1(1a384ef488791c62566c91b18d6a1fb4a5def2ba) )
 ROM_END
+#endif
 
-
-GAME( 1978, boxer, 0, boxer, boxer, 0, 0, "Atari", "Boxer (prototype)", GAME_NO_SOUND )
+//GAME( 1978, boxer, 0, boxer, boxer, 0, 0, "Atari", "Boxer (prototype)", GAME_NO_SOUND )

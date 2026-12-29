@@ -102,9 +102,10 @@ VIDEO_UPDATE(moo)
 {
 	static const int K053251_CI[4] = { K053251_CI1, K053251_CI2, K053251_CI3, K053251_CI4 };
 	int layers[3];
-	int bg_colorbase, new_colorbase, plane, dirty, alpha;
+//	int bg_colorbase;
+	int new_colorbase, plane, dirty, alpha;
 
-	bg_colorbase       = K053251_get_palette_index(K053251_CI1);
+//	bg_colorbase       = K053251_get_palette_index(K053251_CI1);
 	sprite_colorbase   = K053251_get_palette_index(K053251_CI0);
 	layer_colorbase[0] = 0x70;
 

@@ -917,7 +917,7 @@ static read16_space_func custom_io_r;
 static write16_space_func custom_io_w;
 
 static UINT8 disable_screen_blanking;
-static UINT8 mj_input_num;
+//static UINT8 mj_input_num;
 static UINT8 hwc_input_value;
 
 static void (*i8751_vblank_hook)(running_machine *machine);
@@ -1404,22 +1404,25 @@ static void altbeast_common_i8751_sim(running_machine *machine, offs_t soundoffs
 	workram[inputoffs] = ~input_port_read(machine, "SERVICE") << 8;
 }
 
+#if 0
 static void altbeasj_i8751_sim(running_machine *machine)
 {
 	altbeast_common_i8751_sim(machine, 0x30d4/2, 0x30d0/2);
 }
-
+#endif
+#if 0
 static void altbeas5_i8751_sim(running_machine *machine)
 {
 	altbeast_common_i8751_sim(machine, 0x3098/2, 0x3096/2);
 }
+#endif
 
 static void altbeast_i8751_sim(running_machine *machine)
 {
 	altbeast_common_i8751_sim(machine, 0x30c4/2, 0x30c2/2);
 }
 
-
+#if 0
 static void ddux_i8751_sim(running_machine *machine)
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1436,7 +1439,7 @@ static void ddux_i8751_sim(running_machine *machine)
 		workram[0x0bd0/2] = temp & 0x00ff;
 	}
 }
-
+#endif
 
 static void goldnaxe_i8751_init(running_machine *machine)
 {
@@ -1527,7 +1530,7 @@ static void wb3_i8751_sim(running_machine *machine)
 	}
 }
 
-
+#if 0
 static void wrestwar_i8751_sim(running_machine *machine)
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1547,7 +1550,7 @@ static void wrestwar_i8751_sim(running_machine *machine)
 	/* read inputs */
 	workram[0x2082/2] = input_port_read(machine, "SERVICE");
 }
-
+#endif
 
 
 /*************************************
@@ -1651,7 +1654,7 @@ static WRITE16_HANDLER( hwchamp_custom_io_w )
  *  Passing Shot custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( passshtj_custom_io_r )
 {
 	switch (offset & (0x3000/2))
@@ -1668,7 +1671,7 @@ static READ16_HANDLER( passshtj_custom_io_r )
 	}
 	return standard_io_r(space, offset, mem_mask);
 }
-
+#endif
 
 
 /*************************************
@@ -1676,7 +1679,7 @@ static READ16_HANDLER( passshtj_custom_io_r )
  *  SDI custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( sdi_custom_io_r )
 {
 	switch (offset & (0x3000/2))
@@ -1693,7 +1696,7 @@ static READ16_HANDLER( sdi_custom_io_r )
 	}
 	return standard_io_r(space, offset, mem_mask);
 }
-
+#endif
 
 
 /*************************************
@@ -1701,7 +1704,7 @@ static READ16_HANDLER( sdi_custom_io_r )
  *  Sukeban Jansi Ryuko custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( sjryuko_custom_io_r )
 {
 	static const char *const portname[] = { "MJ0", "MJ1", "MJ2", "MJ3", "MJ4", "MJ5" };
@@ -1722,8 +1725,8 @@ static READ16_HANDLER( sjryuko_custom_io_r )
 	}
 	return standard_io_r(space, offset, mem_mask);
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( sjryuko_custom_io_w )
 {
 	static UINT8 last_val;
@@ -1736,7 +1739,7 @@ static WRITE16_HANDLER( sjryuko_custom_io_w )
 	}
 	standard_io_w(space, offset, data, mem_mask);
 }
-
+#endif
 
 
 /*************************************
@@ -2128,7 +2131,7 @@ static INPUT_PORTS_START( bayroute )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( bullet )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2179,7 +2182,7 @@ static INPUT_PORTS_START( bullet )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x04, "5" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( cotton )
 	PORT_INCLUDE( system16b_generic )
@@ -2319,7 +2322,7 @@ static INPUT_PORTS_START( eswat )
 	PORT_DIPSETTING(    0x80, "4" )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( exctleag )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2395,8 +2398,8 @@ static INPUT_PORTS_START( exctleag )
 	PORT_START("ANALOGY2")				/* fake analog Y */
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(75) PORT_KEYDELTA(5) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( fpoint )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2418,7 +2421,7 @@ static INPUT_PORTS_START( fpoint )
 	PORT_DIPSETTING(    0x80, DEF_STR( Yes ) )
 	/* Switches 1, 3, 4 & 7 are listed as "Always off" */
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( goldnaxe )
 	PORT_INCLUDE( system16b_generic )
@@ -2494,7 +2497,7 @@ static INPUT_PORTS_START( hwchamp )
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(70) PORT_KEYDELTA(32)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( mvp )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2523,8 +2526,8 @@ static INPUT_PORTS_START( mvp )
 	PORT_DIPSETTING(    0xc0, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( passsht )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2558,8 +2561,8 @@ static INPUT_PORTS_START( passsht )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( passshtj )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2631,8 +2634,7 @@ static INPUT_PORTS_START( passshtj )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
 
 static INPUT_PORTS_START( riotcity )
 	PORT_INCLUDE( system16b_generic )
@@ -2662,7 +2664,7 @@ static INPUT_PORTS_START( riotcity )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( ryukyu )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2696,8 +2698,8 @@ static INPUT_PORTS_START( ryukyu )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( sdi )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2756,8 +2758,8 @@ static INPUT_PORTS_START( sdi )
 	PORT_START("ANALOGY2")				/* fake analog Y */
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(75) PORT_KEYDELTA(5) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( shinobi )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2785,8 +2787,8 @@ static INPUT_PORTS_START( shinobi )
 	PORT_DIPSETTING(    0x80, DEF_STR( Japanese ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( English ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( sjryuko )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2837,7 +2839,7 @@ static INPUT_PORTS_START( sjryuko )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_MAHJONG_RON )
 	PORT_BIT( 0xf8, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( sonicbom )
 	PORT_INCLUDE( system16b_generic )
@@ -2867,7 +2869,7 @@ static INPUT_PORTS_START( sonicbom )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( tetris )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2890,7 +2892,7 @@ static INPUT_PORTS_START( tetris )
 	PORT_DIPSETTING(    0x10, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( timescan )
 	PORT_INCLUDE( system16b_generic )
@@ -2957,7 +2959,7 @@ static INPUT_PORTS_START( timescan )
 	PORT_DIPSETTING(    0x00, "5" )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( toryumon )
 	PORT_INCLUDE( system16b_generic )
 
@@ -2978,7 +2980,7 @@ static INPUT_PORTS_START( toryumon )
 	PORT_DIPSETTING(    0x20, "Hard+4" )
 	PORT_DIPSETTING(    0x00, "Hard+5" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( tturf )
 	PORT_INCLUDE( system16b_generic )
@@ -3032,7 +3034,7 @@ static INPUT_PORTS_START( wb3 )
 	/* Switches 1 & 8 are listed as "Always off" */
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( wrestwar )
 	PORT_INCLUDE( system16b_generic )
 
@@ -3054,7 +3056,7 @@ static INPUT_PORTS_START( wrestwar )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
+#endif
 
 /* we use common sys16b tags to simplify port reads */
 static INPUT_PORTS_START( atomicp )
@@ -3405,6 +3407,7 @@ ROM_END
     CPU: FD1089A (317-0033)
     ROM Board: 171-5358?
 */
+#if 0
 ROM_START( aliensyn3 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10816.a4",  0x00000, 0x8000, CRC(17bf5304) SHA1(f6318c6c4a606d21ba43354229b60a51d8a3baa6) )
@@ -3438,7 +3441,7 @@ ROM_START( aliensyn3 )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0033.key", 0x0000, 0x2000, CRC(49e882e5) SHA1(29d87af8fc775b22a9a546c112f8f5e7f700ac1a) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
     Alien Syndrome, Sega System 16B
@@ -3530,6 +3533,7 @@ ROM_END
     CPU: 68000 + i8751 (317-0077)
     ROM Board: 171-5521
 */
+#if 0 
 ROM_START( altbeastj )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11885.a7", 0x000000, 0x20000, CRC(5bb715aa) SHA1(ad69ea126a366274a696cf0e11f50829031e5581) )
@@ -3567,12 +3571,13 @@ ROM_START( altbeastj )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* Intel i8751 protection MCU */
 	ROM_LOAD( "317-0077.mcu", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Altered Beast, Sega System 16B
     CPU: 68000 + i8751 (317-0076)
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( altbeast5 )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11883.a7", 0x000000, 0x20000, CRC(c5b3e8f7) SHA1(06c59d38093330b74f685cb02f8c7311e4a7b38c) )
@@ -3610,12 +3615,13 @@ ROM_START( altbeast5 )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* Intel i8751 protection MCU */
 	ROM_LOAD( "317-0076.mcu", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Altered Beast, Sega System 16B
     CPU: 68000 + MC-8123B 317-0066
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( altbeast4 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11740.a7", 0x000000, 0x20000, CRC(ce227542) SHA1(54adcc1246943360bb68498e971809a0d4f9fe0c) )
@@ -3653,12 +3659,13 @@ ROM_START( altbeast4 )
 	ROM_REGION( 0x2000, "user2", 0 ) /* MC8123 key */
 	ROM_LOAD( "317-0066.key",  0x0000, 0x2000, CRC(ed85a054) SHA1(dcc84ec077a8a489f45abfd2bf4a9ba377da28a5) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Jyuohki (Altered Beast), Sega System 16B
     CPU: FD1094 (317-0068)
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( altbeastj3 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11721.a7", 0x000000, 0x20000, CRC(1c5d11de) SHA1(106def35c274382d851b803c4b9058fbe5a613ff) )
@@ -3696,12 +3703,13 @@ ROM_START( altbeastj3 )
 	ROM_LOAD( "opr-11672.a11",    0x10000, 0x20000, CRC(bbd7f460) SHA1(bbc5c2219cb3a827d84062b19affd9780da2a3cf) )
 	ROM_LOAD( "opr-11673.a12",    0x30000, 0x20000, CRC(400c4a36) SHA1(de4bdfa91734410e0a7f6a16bf8336db172f458a) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Altered Beast, Sega System 16B
     CPU: 68000 + MC8123B (317-0066)
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( altbeast2 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11705.a7", 0x000000, 0x20000, CRC(57dc5c7a) SHA1(a5cc9b10a00778f5163fc915b956fa5d0d7a37ce) )
@@ -3730,12 +3738,13 @@ ROM_START( altbeast2 )
 	ROM_REGION( 0x2000, "user2", 0 ) /* MC8123 key */
 	ROM_LOAD( "317-0066.key",  0x0000, 0x2000, CRC(ed85a054) SHA1(dcc84ec077a8a489f45abfd2bf4a9ba377da28a5) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Jyuohki (Altered Beast), Sega System 16B
     CPU: FD1094 (317-0065)
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( altbeastj1 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11670.a7", 0x000000, 0x20000, CRC(b748eb07) SHA1(f3663831610bcb358340f14c2c96833dd7591bfb) )
@@ -3766,7 +3775,7 @@ ROM_START( altbeastj1 )
 	ROM_LOAD( "opr-11672.a11",    0x10000, 0x20000, CRC(bbd7f460) SHA1(bbc5c2219cb3a827d84062b19affd9780da2a3cf) )
 	ROM_LOAD( "opr-11673.a12",    0x30000, 0x20000, CRC(400c4a36) SHA1(de4bdfa91734410e0a7f6a16bf8336db172f458a) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3865,6 +3874,7 @@ ROM_END
     CPU: FD1089B (317-0168)
     ROM Board: 171-????
 */
+#if 0
 ROM_START( aurail1 )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-13469.a7", 0x000000, 0x20000, CRC(c628b69d) SHA1(839cefe5ab1c58fb3e6af8cba245194d5d672223) )
@@ -3907,7 +3917,7 @@ ROM_START( aurail1 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0168.key", 0x0000, 0x2000, CRC(bc2d1792) SHA1(e66d2582eb74ae35f27715fcc9df3e77aba67509) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Aurail, Sega System 16B
     CPU: FD1089A (317-0167)
@@ -3933,6 +3943,7 @@ ROM_END
     S18 - -
     S19 - -
 */
+#if 0
 ROM_START( aurailj )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-13446.a7", 0x000000, 0x20000, CRC(d1f57b2a) SHA1(6d7c64ce7634e1661ab5833385055b360c313494) )
@@ -3975,7 +3986,7 @@ ROM_START( aurailj )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0167.key", 0x0000, 0x2000, CRC(bc2d1792) SHA1(e66d2582eb74ae35f27715fcc9df3e77aba67509) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4017,6 +4028,7 @@ ROM_END
     CPU: FD1094 (317-0115)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( bayroutej )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12457.a7", 0x000000, 0x20000, CRC(bc726255) SHA1(2fcf190dab944ea09e7e7574c0dda101bb55424e) )
@@ -4044,12 +4056,13 @@ ROM_START( bayroutej )
 	ROM_LOAD( "mpr-12460.a11", 0x10000, 0x20000, CRC(0bae570d) SHA1(05fa4a3405666342ab66e696a7344cca97569f19) )
 	ROM_LOAD( "mpr-12461.a12", 0x30000, 0x20000, CRC(b03b8b46) SHA1(b0283ac377d464f3d9374a992192ec6c515a3c2f) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Bay Route, Sega System 16B
     CPU: 68000
     ROM Board: 171-5358
 */
+#if 0
 ROM_START( bayroute1 )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "br.a4", 0x000000, 0x10000, CRC(91c6424b) SHA1(79a968ade7690d5944ee815e19586cb82c3aa562) )
@@ -4082,7 +4095,7 @@ ROM_START( bayroute1 )
 	ROM_LOAD( "sound.a10", 0x30000, 0x10000, NO_DUMP )
 	ROM_LOAD( "sound.a11", 0x40000, 0x10000, NO_DUMP )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4100,6 +4113,7 @@ ROM_END
     J5 512
     J6 256
 */
+#if 0
 ROM_START( bullet )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11010.a4",  0x000000, 0x08000, CRC(dd9001de) SHA1(6f6775104b7a9779c32da1dc72b92e03373af704) )
@@ -4133,7 +4147,7 @@ ROM_START( bullet )
 	ROM_LOAD( "epr-10997.a7", 0x00000, 0x8000, CRC(5dd9cab5) SHA1(b9b27bbdc19feacb83cc5b33a74d910d86ac8f33) )
 	ROM_LOAD( "epr-10998.a8", 0x10000, 0x8000, CRC(f971a817) SHA1(502c95638e4fd5f87e5fc837cb44b39a5d62f4e4) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4189,6 +4203,7 @@ ROM_END
     CPU: FD1094 (317-0180T) // T could be wrong, it was handwritten
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( cottonu )
  	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "cotton.a7", 0x000000, 0x20000, CRC(e7ef7d10) SHA1(de70ebf04d78e938bf568df158a47b377ddb3dc5) )
@@ -4230,12 +4245,13 @@ ROM_START( cottonu )
 	ROM_LOAD( "epr-13892.a10", 0x00000, 0x08000, CRC(fdfbe6ad) SHA1(9ebb94889c0e96e6af9cdced084804ca98612d61) )
 	ROM_LOAD( "opr-13893.a11", 0x10000, 0x20000, CRC(384233df) SHA1(dfdf94697587a5ee45e97700f3741be54b90742b) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Cotton (Japan), Sega System 16B
     CPU: FD1094 (317-0179A)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( cottonj )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-13858.a7", 0x000000, 0x20000, CRC(276f42fe) SHA1(47d2f910f6f101628cb0c660e5fd12c0e331bd99) )
@@ -4277,7 +4293,7 @@ ROM_START( cottonj )
 	ROM_LOAD( "epr-13860.a10", 0x00000, 0x08000, CRC(6a57b027) SHA1(8f9de548df203605bb4ab9eececf09739b55adf1) )
 	ROM_LOAD( "opr-13061.a11", 0x10000, 0x20000, CRC(4d21153f) SHA1(173ddd9633f255c39ca508c37d0562e374704e7b) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4391,7 +4407,7 @@ Rom Number  834-6767-09
 Rom Board Type 171-5704
 
 */
-
+#if 0
 ROM_START( ddux1 )
 	ROM_REGION( 0x0c0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12189.a7", 0x000000, 0x20000, CRC(558e9b5d) SHA1(d092fe114578d84a7dbfe7c9591c2c44bf5c46f8) )
@@ -4417,7 +4433,7 @@ ROM_START( ddux1 )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* protection MCU */
 	ROM_LOAD( "317-0095.bin", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4463,6 +4479,7 @@ ROM_END
     CPU: FD1094 (317-0129)
     ROM Board: 171-5797
 */
+#if 0
 ROM_START( eswatu )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12657.a2", 0x000000, 0x40000, CRC(43ca72aa) SHA1(4c6c536f0ef50570992116b50ca816bbc7d42801) )
@@ -4494,13 +4511,14 @@ ROM_START( eswatu )
 	ROM_LOAD( "epr-12617.a13", 0x00000, 0x08000, CRC(7efecf23) SHA1(2b87af7cfaab5942a3f7b38c987fcba01d3475ab) )
 	ROM_LOAD( "mpr-12616.a11", 0x10000, 0x40000, CRC(254347c2) SHA1(bf2d83a69a5be375c7e42e9f7d6e65c1095a354c) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     E-Swat (Japan), Sega System 16B
     Game board : 837-7166/833-7164/834-7165
     CPU: FD1094 (317-0128)
     ROM Board: 171-5797
 */
+#if 0
 ROM_START( eswatj )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12615.a2", 0x000000, 0x40000, CRC(388c2ea7) SHA1(a1a8ef973dfe3055981c998d780e36a1488e4052) )
@@ -4532,7 +4550,7 @@ ROM_START( eswatj )
 	ROM_LOAD( "epr-12617.a13", 0x00000, 0x08000, CRC(7efecf23) SHA1(2b87af7cfaab5942a3f7b38c987fcba01d3475ab) )
 	ROM_LOAD( "mpr-12616.a11", 0x10000, 0x40000, CRC(254347c2) SHA1(bf2d83a69a5be375c7e42e9f7d6e65c1095a354c) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4541,6 +4559,7 @@ ROM_END
     CPU: FD1094 (317-0079)
     ROM Board: 171-5358
 */
+#if 0
 ROM_START( exctleag )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11939.a04", 0x00000, 0x10000, CRC(117dd98f) SHA1(0234c2cf3421849854bec3711ab64f50f12cc5dd) )
@@ -4575,7 +4594,7 @@ ROM_START( exctleag )
 	ROM_LOAD( "epr-11142.a10", 0x30000, 0x8000, CRC(25d26c66) SHA1(2485afb859f84a9cc90b2091e9ae4eef263f42b3) )
 	ROM_LOAD( "epr-11143.a11", 0x40000, 0x8000, CRC(848b7b77) SHA1(8903a39f8f0ffb4ce32117d33282876196516c30) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4610,6 +4629,7 @@ ROM_END
     SCR 10  12594
     SCR 11  12595
 */
+#if 0
 ROM_START( fpoint )
 	ROM_REGION( 0x020000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12599b.a4", 0x000000, 0x10000, CRC(26e3f354) SHA1(5be263a7d66f09508651c661f90cd4f55ac9631c) )
@@ -4630,7 +4650,7 @@ ROM_START( fpoint )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12592.a10", 0x0000, 0x8000, CRC(9a8c11bb) SHA1(399f8e9bdd7aaa4d25817fa9cd4bbf413e5baebe) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Flash Point, Sega System 16B
     CPU: FD1094 (317-0127A)
@@ -4654,6 +4674,7 @@ ROM_END
     A15    SCR02       OPR-12594   27C512       B15    SCR12       Unused
     A16    SCR03       OPR-12595   27C512       B16    SCR13       Unused
 */
+#if 0
 ROM_START( fpoint1 )
 	ROM_REGION( 0x020000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12591b.a7", 0x000000, 0x10000, CRC(248b3e1b) SHA1(b473c2a057a61896596ac4761e875d72c4f91529) )
@@ -4674,7 +4695,7 @@ ROM_START( fpoint1 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12592.a10", 0x0000, 0x8000, CRC(9a8c11bb) SHA1(399f8e9bdd7aaa4d25817fa9cd4bbf413e5baebe) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4720,6 +4741,7 @@ ROM_END
     CPU: FD1094 (317-0122)
     ROM Board: 171-5797
 */
+#if 0
 ROM_START( goldnaxeu )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12543.a2", 0x00000, 0x40000, CRC(b0df9ca4) SHA1(240f3c2998f969569d992f796e006f5ea4434e55) )
@@ -4751,12 +4773,13 @@ ROM_START( goldnaxeu )
 	ROM_LOAD( "epr-12390",     0x00000, 0x08000, CRC(399fc5f5) SHA1(6f290b36dc71ff4759598e2a9c185a8945a3c9e7) )
 	ROM_LOAD( "mpr-12384.a11", 0x10000, 0x20000, CRC(6218d8e7) SHA1(5a745c750efb4a61716f99befb7ed14cc84e9973) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Golden Axe (Japan), Sega System 16B
     CPU: FD1094 (317-0121)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( goldnaxej )
 	ROM_REGION( 0x0c0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12540.a7", 0x00000, 0x20000, CRC(0c7ccc6d) SHA1(25bc29eee731befc665472c2c1998cac8447cc21) )
@@ -4791,12 +4814,13 @@ ROM_START( goldnaxej )
 	ROM_LOAD( "epr-12390",     0x00000, 0x08000, CRC(399fc5f5) SHA1(6f290b36dc71ff4759598e2a9c185a8945a3c9e7) )
 	ROM_LOAD( "mpr-12384.a11", 0x10000, 0x20000, CRC(6218d8e7) SHA1(5a745c750efb4a61716f99befb7ed14cc84e9973) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Golden Axe (Japan), Sega System 16B
     CPU: FD1094 (317-0120)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( goldnaxe3 )
 	ROM_REGION( 0xc0000, "maincpu", 0) /* 68000 code */
 	/* fails rom test on 8 & 6 ?! */
@@ -4832,12 +4856,13 @@ ROM_START( goldnaxe3 )
 	ROM_LOAD( "epr-12390",     0x00000, 0x08000, CRC(399fc5f5) SHA1(6f290b36dc71ff4759598e2a9c185a8945a3c9e7) )
 	ROM_LOAD( "mpr-12384.a11", 0x10000, 0x20000, CRC(6218d8e7) SHA1(5a745c750efb4a61716f99befb7ed14cc84e9973) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Golden Axe (Japan), Sega System 16B
     CPU: 68000 + i8751 (317-0112)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( goldnaxe2 )
 	ROM_REGION( 0x0c0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12523.a7", 0x00000, 0x20000, CRC(8e6128d7) SHA1(b8de216f4ca08815ca98d39a773024d191d21b4d) )
@@ -4872,12 +4897,13 @@ ROM_START( goldnaxe2 )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* protection MCU */
 	ROM_LOAD( "317-0112.bin", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Golden Axe, Sega System 16B
     CPU: FD1094 (317-0110)
     ROM Board: 171-5797
 */
+#if 0
 ROM_START( goldnaxe1 )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12389.a2", 0x00000, 0x40000, CRC(35d5fa77) SHA1(b16b312eb1c91c412fee61002599812e30e321ee) )
@@ -4909,7 +4935,7 @@ ROM_START( goldnaxe1 )
 	ROM_LOAD( "epr-12390",     0x00000, 0x08000, CRC(399fc5f5) SHA1(6f290b36dc71ff4759598e2a9c185a8945a3c9e7) )
 	ROM_LOAD( "mpr-12384.a11", 0x10000, 0x20000, CRC(6218d8e7) SHA1(5a745c750efb4a61716f99befb7ed14cc84e9973) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -4966,6 +4992,7 @@ ROM_END
     CPU: FD1094 (317-0143)
     ROM Board: 171-5797
 */
+#if 0
 ROM_START( mvp )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "13000.rom", 0x000000, 0x40000, CRC(2e0e21ec) SHA1(3b72da0746fb0ece4311d6e935bc6b9ece3549ec) )
@@ -5001,12 +5028,13 @@ ROM_START( mvp )
 	ROM_LOAD( "13002.rom",	 0x00000, 0x08000, CRC(1b6e1515) SHA1(1816d48dcb1bfd819a2cfa55fb51e1ca04ad4feb) )
 	ROM_LOAD( "13001.rom",   0x10000, 0x40000, CRC(e8cace8c) SHA1(5f47b935d927f2aa5f7a5f6dc52f5380baebe1bb) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     MVP (Japan), Sega System 16B
     Cpu Custom No. 317-0142
     Rom Board No. 171-5704 (834-7002-04)
 */
+#if 0
 ROM_START( mvpj )
 	ROM_REGION( 0x0c0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12967.a7", 0x00000, 0x20000, CRC(e53ac137) SHA1(0e8e48621b9ece4e65b70b2bd0deaf4f5dec719a) )
@@ -5045,7 +5073,7 @@ ROM_START( mvpj )
 	ROM_LOAD( "epr-12969.a10", 0x00000, 0x08000, CRC(ec621893) SHA1(39fe8e7a05ca43ebf9689f5faf1487064aa43263) )
 	ROM_LOAD( "epr-12970.a11", 0x10000, 0x20000, CRC(8f7d7657) SHA1(c8d7ef4b227ed73b8f7b98104818cba3e3015933) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5061,6 +5089,7 @@ ROM_END
     J5 512
     J6 512
 */
+#if 0
 ROM_START( passsht )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11871.a4", 0x000000, 0x10000, CRC(0f9ccea5) SHA1(515a2721a35332df0303f4b9616122194b5c7170) )
@@ -5089,7 +5118,7 @@ ROM_START( passsht )
 	ROM_LOAD( "epr-11860.a10", 0x30000, 0x08000, CRC(10263746) SHA1(1f981fb185c6a9795208ecdcfba36cf892a99ed5) )
 	ROM_LOAD( "epr-11861.a11", 0x40000, 0x08000, CRC(38b54a71) SHA1(68ec4ef5b115844214ff2213be1ce6678904fbd2) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -5097,7 +5126,7 @@ ROM_END
     CPU: FD1094 No. 317-0074
     ROM Board No. 171-5358
 */
-
+#if 0
 ROM_START( passshta )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "8.4a", 0x000000, 0x10000, CRC(b84dc139) SHA1(6cd65a62bf092d8c4785ad8b2618c77d2cfca8e0) ) // no epr# on chips
@@ -5126,7 +5155,7 @@ ROM_START( passshta )
 	ROM_LOAD( "epr-11860.a10", 0x30000, 0x08000, CRC(10263746) SHA1(1f981fb185c6a9795208ecdcfba36cf892a99ed5) )
 	ROM_LOAD( "epr-11861.a11", 0x40000, 0x08000, CRC(38b54a71) SHA1(68ec4ef5b115844214ff2213be1ce6678904fbd2) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5142,6 +5171,7 @@ ROM_END
     J5 512
     J6 512
 */
+#if 0
 ROM_START( passshtj )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11853.a4", 0x000000, 0x10000, CRC(fab337e7) SHA1(dc2d13f31b4f8c834e669262395d5d37958108b1) )
@@ -5170,7 +5200,7 @@ ROM_START( passshtj )
 	ROM_LOAD( "epr-11860.a10", 0x30000, 0x08000, CRC(10263746) SHA1(1f981fb185c6a9795208ecdcfba36cf892a99ed5) )
 	ROM_LOAD( "epr-11861.a11", 0x40000, 0x08000, CRC(38b54a71) SHA1(68ec4ef5b115844214ff2213be1ce6678904fbd2) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -5221,6 +5251,7 @@ ROM_END
     CPU: FD1094 8J2 (317-5023)
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( ryukyu )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-13347.a5", 0x00001, 0x10000, CRC(398031fa) SHA1(5c118c85b7af1a83726b95bbeb85cb5020254f57) )
@@ -5244,7 +5275,7 @@ ROM_START( ryukyu )
 	ROM_LOAD( "epr-13349.a10", 0x00000, 0x08000, CRC(b83183f8) SHA1(9d6127f51c04a16bb2637dc9992b843b94613c2b) )
 	ROM_LOAD( "opr-13350.a11", 0x10000, 0x20000, CRC(3c59a658) SHA1(2cef13ee9e666bb850fe6c6e6954d7b75df665a9) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -5252,7 +5283,7 @@ ROM_END
     CPU: FD1089A 317-0028
     ROM Board: 171-5358
 */
-
+#if 0
 ROM_START( defense )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10917a.a4", 0x000000, 0x8000, CRC(d91ac47c) SHA1(298e4a9c1b00bd6090e7c4f42efd4c6e20b69d62) )
@@ -5281,7 +5312,7 @@ ROM_START( defense )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0028.key", 0x0000, 0x2000, BAD_DUMP CRC(9a5307b2) SHA1(2fcc576ed95b96ff6ea71252c3fab33b8b3fc1f5) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -5289,7 +5320,7 @@ ROM_END
     CPU: FD1089A 317-0028
     ROM Board: 171-5358
 */
-
+#if 0
 ROM_START( sdib )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	/* the ic positions given (at the end of the line) can't be right?? */
@@ -5319,7 +5350,7 @@ ROM_START( sdib )
 	ROM_REGION( 0x2000, "fd1089a", 0 ) /* decryption key */
 	ROM_LOAD( "317-0028.key", 0x0000, 0x2000, BAD_DUMP CRC(9a5307b2) SHA1(2fcc576ed95b96ff6ea71252c3fab33b8b3fc1f5) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
@@ -5328,6 +5359,7 @@ ROM_END
     ROM Board: 171-5358
     Note: decrypted bootleg
 */
+#if 0
 ROM_START( sdibl )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "a4.rom", 0x000000, 0x8000, CRC(f2c41dd6) SHA1(7fdbf819e42c7af0efe3976ffd919ee142efe1bc) )
@@ -5353,7 +5385,7 @@ ROM_START( sdibl )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "a7.rom", 0x0000, 0x8000, CRC(793f9f7f) SHA1(9e4fde376db9e99a83eb2fc734c6721c122ba9af) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5363,6 +5395,7 @@ ROM_END
     CPU: 68000
     ROM Board: 171-5521
 */
+#if 0
 ROM_START( shinobi5 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11360.a7", 0x00000, 0x20000, CRC(b1f67ab9) SHA1(83eddd1ef3fbe58f1f8e8d57229fabf1907fc371) )
@@ -5383,7 +5416,7 @@ ROM_START( shinobi5 )
 	ROM_LOAD( "epr-11361.a10", 0x00000, 0x08000, CRC(1f47ebcb) SHA1(32837f3f1dd5ff309d1d955c1a738c444b248d3d) )
 	ROM_LOAD( "epr-11362.a11", 0x10000, 0x20000, CRC(256af749) SHA1(041bd007ea7708c6d69f07865828b9bd17a139f5) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
 
@@ -5392,6 +5425,7 @@ ROM_END
     ROM Board: 171-5521
  Game Nunmber: 834-6499-03
 */
+#if 0
 ROM_START( shinobi4 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11360.a7", 0x00000, 0x20000, CRC(b1f67ab9) SHA1(83eddd1ef3fbe58f1f8e8d57229fabf1907fc371) )
@@ -5415,13 +5449,14 @@ ROM_START( shinobi4 )
 	ROM_REGION( 0x2000, "user2", 0 ) /* MC8123 key */
 	ROM_LOAD( "317-0054.key",  0x0000, 0x2000, CRC(39fd4535) SHA1(93bbb139d2d5acc6a1e338d92077e79a5e880b2e) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Shinobi, Sega System 16B
     CPU: 68000 + MC8123B (317-0054)
     ROM Board: 171-5358
  Game Nunmber: 834-6496-04
 */
+#if 0
 ROM_START( shinobi3 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11299.a4", 0x00000, 0x10000, CRC(b930399d) SHA1(955ff2948e1990463631b0bc5c7f5275384236cc) )
@@ -5452,12 +5487,13 @@ ROM_START( shinobi3 )
 	ROM_REGION( 0x2000, "user2", 0 ) /* MC8123 key */
 	ROM_LOAD( "317-0054.key",  0x0000, 0x2000, CRC(39fd4535) SHA1(93bbb139d2d5acc6a1e338d92077e79a5e880b2e) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Shinobi, Sega System 16B
     CPU: FD1094 (317-0049)
     ROM Board: 171-5358
 */
+#if 0
 ROM_START( shinobi2 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11282.a4", 0x00000, 0x10000, CRC(5f2e5524) SHA1(9e5fcabb95abbe6c8178e82f4971abdbc92bff73) )
@@ -5488,7 +5524,7 @@ ROM_START( shinobi2 )
 	ROM_LOAD( "epr-11288.a8", 0x10000, 0x8000, CRC(c8df8460) SHA1(0aeb41a493df155edb5f600f53ec43b798927dff) )
 	ROM_LOAD( "epr-11289.a9", 0x20000, 0x8000, CRC(e5a4cf30) SHA1(d1982da7a550c11ab2253f5d64ac6ab847da0a04) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5557,6 +5593,7 @@ ROM_END
     IC61:   839-0068 (16A)
     IC69:   315-5150 (16A)
 */
+#if 0
 ROM_START( sjryuko )
 	ROM_REGION( 0x020000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12256.a4",  0x000000, 0x08000, CRC(5987ee1b) SHA1(70a4e8603491d60a687c10980db02e60f4239779) )
@@ -5591,7 +5628,7 @@ ROM_START( sjryuko )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-5021.key", 0x0000, 0x2000, BAD_DUMP CRC(4a3422e4) SHA1(69a32a6987ff2481f6d6cbbe399269a2461b8bad) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5600,6 +5637,7 @@ ROM_END
     CPU: FD1094 (317-0045)
     ROM Board: 171-5358
 */
+#if 0
 ROM_START( suprleag )
 	ROM_REGION( 0x060000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-11133.a04", 0x00000, 0x10000, CRC(eed72f37) SHA1(80b68abdb90a63b30754dd031e85b1020dcc0cc4) )
@@ -5634,7 +5672,7 @@ ROM_START( suprleag )
 	ROM_LOAD( "epr-11142.a10", 0x30000, 0x08000, CRC(25d26c66) SHA1(2485afb859f84a9cc90b2091e9ae4eef263f42b3) )
 	ROM_LOAD( "epr-11143.a11", 0x40000, 0x08000, CRC(848b7b77) SHA1(8903a39f8f0ffb4ce32117d33282876196516c30) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5643,6 +5681,7 @@ ROM_END
     CPU: FD1094 (317-0092)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( tetris2 )
 	ROM_REGION( 0x040000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12193.a7", 0x000000, 0x20000, CRC(44466ed4) SHA1(ddb4f0310987e54ce4cd9ffa2813e2d1309aeaaa) )
@@ -5663,7 +5702,7 @@ ROM_START( tetris2 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12168.a7", 0x0000, 0x8000, CRC(bd9ba01b) SHA1(fafa7dc36cc057a50ae4cdf7a35f3594292336f4) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Tetris, Sega System 16B
     CPU: FD1094 (317-0091)
@@ -5682,6 +5721,7 @@ ROM_END
     A10    Unused                  Z80 sample data     B10    EPR-12166   27C512      Tile data
     A11    Unused                  Z80 sample data     B11    EPR-12167   27C512      Tile data
  */
+#if 0
 ROM_START( tetris1 )
 	ROM_REGION( 0x010000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12163.a1", 0x000001, 0x08000, CRC(d372d3f3) SHA1(e88fa5e66cc2d3cb9eb6d0f60d81c537e4642500) )
@@ -5702,7 +5742,7 @@ ROM_START( tetris1 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12168.a7", 0x0000, 0x8000, CRC(bd9ba01b) SHA1(fafa7dc36cc057a50ae4cdf7a35f3594292336f4) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5748,6 +5788,7 @@ ROM_END
     CPU: 68000
     ROM Board: 171-5797
  */
+#if 0
 ROM_START( toryumon )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-17689.a2",  0x00000, 0x20000, CRC(4f0dee19) SHA1(efb5bf29e27029e9ea3fdd57ad7af54b4e1e9a97) )
@@ -5772,7 +5813,7 @@ ROM_START( toryumon )
 	ROM_LOAD( "epr-17691.a13", 0x00000,  0x08000, CRC(14205388) SHA1(0b580d4ef52eab2d71541d44fbd32676b2277aa1) )
 	ROM_LOAD( "epr-17690.a11", 0x10000,  0x40000, CRC(4f9ba4e4) SHA1(450d821ef12dbb24cf85ac10c77e9b31c03112b1) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -5781,6 +5822,7 @@ ROM_END
     CPU: 68000 + i8751 (317-0104, 317-0100 also known to be exist)
     ROM Board: 171-5704
  */
+#if 0
 ROM_START( tturf )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "12327.a7",  0x00000, 0x20000, CRC(0376c593) SHA1(3057828b16ee3b7cbb57a76047eecf74d1d8b465) )
@@ -5809,7 +5851,7 @@ ROM_START( tturf )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* protection MCU */
 	ROM_LOAD( "317-0104.bin", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Tough Turf, Sega System 16B
     CPU: 68000 + i8751 (317-0099)
@@ -5889,6 +5931,7 @@ ROM_END
     CPU: FD1094 (317-0087)
     ROM Board: 171-5704
  */
+#if 0
 ROM_START( wb34 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12131.a7", 0x000000, 0x20000, CRC(b95ecf88) SHA1(a431f8ecfffc0090047a6dda23e1f3bf9a46124e) )
@@ -5915,12 +5958,13 @@ ROM_START( wb34 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12127.a10", 0x0000, 0x8000, CRC(0bb901bb) SHA1(c81b198df8e3b0ec568032c76addf0d1a1711194) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Wonder Boy III, Sega System 16B
     CPU: FD1094 (317-0089)
     ROM Board: 171-5704
  */
+#if 0
 ROM_START( wb33 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12137.a7", 0x000000, 0x20000, CRC(6f81238e) SHA1(b578165c1624f8a112e9eea098fb4551cc38faa1) )
@@ -5947,7 +5991,7 @@ ROM_START( wb33 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12127.a10", 0x0000, 0x8000, CRC(0bb901bb) SHA1(c81b198df8e3b0ec568032c76addf0d1a1711194) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Wonder Boy III, Sega System 16B
     CPU: FD1094 (317-0085)
@@ -5966,6 +6010,7 @@ ROM_END
     A10    Unused                  Z80 sample data     B10    EPR-12125   27C512      Tile data
     A11    Unused                  Z80 sample data     B11    EPR-12126   27C512      Tile data
  */
+#if 0
 ROM_START( wb32 )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12098.a1", 0x000001, 0x10000, CRC(d998e5e5) SHA1(a7398b7338a33451a650c2f1d382dad2e5130528) )
@@ -5994,7 +6039,7 @@ ROM_START( wb32 )
 	ROM_REGION( 0x10000, "soundcpu", 0 ) /* sound CPU */
 	ROM_LOAD( "epr-12127.a7", 0x0000, 0x8000, CRC(0bb901bb) SHA1(c81b198df8e3b0ec568032c76addf0d1a1711194) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -6022,6 +6067,7 @@ ROM_END
     A15   MPR-12151    B15   -
     A16   MPR-12152    B6    -
  */
+#if 0
 ROM_START( wrestwar )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12372.a7", 0x00000, 0x20000, CRC(eeaba126) SHA1(ca1f630ff0cfc301205d2b8226d7614eadc117b7) )
@@ -6057,12 +6103,13 @@ ROM_START( wrestwar )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* protection MCU */
 	ROM_LOAD( "317-0103.bin", 0x00000, 0x1000, NO_DUMP )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Wrestle War, Sega System 16B
     CPU: FD1094 (317-0102)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( wrestwar2 )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12370.a7", 0x00000, 0x20000, CRC(cb5dbb76) SHA1(c6d8599020b2ce311d1d1cdbdac1f4830327ec9a) )
@@ -6098,12 +6145,13 @@ ROM_START( wrestwar2 )
 	ROM_LOAD( "mpr-12148.a11", 0x10000, 0x20000, CRC(fb9a7f29) SHA1(7ba79c18ab4e586be2deccd78e4479d55eb75a7e) )
 	ROM_LOAD( "mpr-12149.a12", 0x30000, 0x20000, CRC(d6617b19) SHA1(aa36d257eaa52c8c871a39aaa2f29c203525dbaf) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Wrestle War, Sega System 16B
     CPU: FD1094 (317-0090)
     ROM Board: 171-5704
 */
+#if 0
 ROM_START( wrestwar1 )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12145.a7", 0x00000, 0x20000, CRC(2af51e2e) SHA1(b9299f17a7b945a8c96a52288e6da8e20651e4e5) )
@@ -6139,7 +6187,7 @@ ROM_START( wrestwar1 )
 	ROM_LOAD( "mpr-12148.a11", 0x10000, 0x20000, CRC(fb9a7f29) SHA1(7ba79c18ab4e586be2deccd78e4479d55eb75a7e) )
 	ROM_LOAD( "mpr-12149.a12", 0x30000, 0x20000, CRC(d6617b19) SHA1(aa36d257eaa52c8c871a39aaa2f29c203525dbaf) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -6147,12 +6195,12 @@ ROM_END
  *  Generic driver initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( generic_5358_small )
 {
 	system16b_generic_init(machine, ROM_BOARD_171_5358_SMALL);
 }
-
+#endif
 
 static DRIVER_INIT( generic_5358 )
 {
@@ -6198,48 +6246,48 @@ static DRIVER_INIT( altbeast_5521 )
 	i8751_vblank_hook = altbeast_i8751_sim;
 }
 
-
+#if 0
 static DRIVER_INIT( altbeasj_5521 )
 {
 	DRIVER_INIT_CALL(generic_5521);
 	i8751_vblank_hook = altbeasj_i8751_sim;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( altbeas5_5521 )
 {
 	DRIVER_INIT_CALL(generic_5521);
 	i8751_vblank_hook = altbeas5_i8751_sim;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( altbeas4_5521 )
 {
 	DRIVER_INIT_CALL(generic_5521);
 	mc8123_decrypt_rom(machine, "soundcpu", "user2", 0, 0);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( aurail1_5704 )
 {
 	DRIVER_INIT_CALL(generic_5704);
 	fd1089b_decrypt(machine);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( aurailj_5704 )
 {
 	DRIVER_INIT_CALL(generic_5704);
 	fd1089a_decrypt(machine);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( ddux_5704 )
 {
 	DRIVER_INIT_CALL(generic_5704);
 	i8751_vblank_hook = ddux_i8751_sim;
 }
-
+#endif
 
 static DRIVER_INIT( dunkshot_5358 )
 {
@@ -6248,21 +6296,21 @@ static DRIVER_INIT( dunkshot_5358 )
 	custom_io_r = dunkshot_custom_io_r;
 }
 
-
+#if 0
 static DRIVER_INIT( exctleag_5358 )
 {
 	DRIVER_INIT_CALL(generic_5358);
 	custom_io_r = sdi_custom_io_r;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( goldnaxe_5704 )
 {
 	DRIVER_INIT_CALL(generic_5704);
 	goldnaxe_i8751_init(machine);
 	i8751_vblank_hook = goldnaxe_i8751_sim;
 }
-
+#endif
 
 static DRIVER_INIT( goldnaxe_5797 )
 {
@@ -6279,35 +6327,36 @@ static DRIVER_INIT( hwchamp_5521 )
 	custom_io_w = hwchamp_custom_io_w;
 }
 
-
+#if 0
 static DRIVER_INIT( sdi_5358 )
 {
 	DRIVER_INIT_CALL(generic_5358);
 	custom_io_r = sdi_custom_io_r;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( defense_5358 )
 {
 	DRIVER_INIT_CALL(generic_5358);
 	fd1089a_decrypt(machine);
 	custom_io_r = sdi_custom_io_r;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( shinobi4_5521 )
 {
 	DRIVER_INIT_CALL(generic_5521);
 	mc8123_decrypt_rom(machine, "soundcpu", "user2", 0, 0);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( shinobi3_5358 )
 {
 	DRIVER_INIT_CALL(generic_5358);
 	mc8123_decrypt_rom(machine, "soundcpu", "user2", 0, 0);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( sjryuko_5358 )
 {
 	DRIVER_INIT_CALL(generic_5358);
@@ -6315,20 +6364,21 @@ static DRIVER_INIT( sjryuko_5358 )
 	custom_io_r = sjryuko_custom_io_r;
 	custom_io_w = sjryuko_custom_io_w;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( passshtj_5358 )
 {
 	DRIVER_INIT_CALL(generic_5358);
 	custom_io_r = passshtj_custom_io_r;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( tturf_5704 )
 {
 	DRIVER_INIT_CALL(generic_5704);
 	i8751_vblank_hook = tturf_i8751_sim;
 }
-
+#endif
 
 static DRIVER_INIT( tturf_5358 )
 {
@@ -6343,13 +6393,13 @@ static DRIVER_INIT( wb3_5704 )
 	i8751_vblank_hook = wb3_i8751_sim;
 }
 
-
+#if 0
 static DRIVER_INIT( wrestwar_8751 )
 {
 	DRIVER_INIT_CALL(generic_5704);
 	i8751_vblank_hook = wrestwar_i8751_sim;
 }
-
+#endif
 
 static DRIVER_INIT( atomicp )
 {
@@ -6379,98 +6429,98 @@ static DRIVER_INIT( snapper )
 GAME( 1988, aceattac,   0,        system16b,      aceattac, generic_5358,       ROT0,   "Sega",           "Ace Attacker (FD1094 317-0059)", GAME_NOT_WORKING )
 
 GAME( 1987, aliensyn,   0,        system16b,      aliensyn, generic_5358,       ROT0,   "Sega",           "Alien Syndrome (set 4, System 16B, unprotected)", 0 )
-GAME( 1987, aliensyn3,  aliensyn, system16b,      aliensyn, aliensy3_5358,      ROT0,   "Sega",           "Alien Syndrome (set 3, System 16B, FD1089A 317-0033)", 0 )
+//GAME( 1987, aliensyn3,  aliensyn, system16b,      aliensyn, aliensy3_5358,      ROT0,   "Sega",           "Alien Syndrome (set 3, System 16B, FD1089A 317-0033)", 0 )
 GAME( 1987, aliensynj,  aliensyn, system16b,      aliensynj,aliensy3_5358,      ROT0,   "Sega",           "Alien Syndrome (set 6, Japan, new, System 16B, FD1089A 317-0033)", 0 )
 
 GAME( 1988, altbeast,   0,        system16b_8751, altbeast, altbeast_5521,      ROT0,   "Sega",           "Altered Beast (set 7, 8751 317-0078)", 0 )
-GAME( 1988, altbeastj,  altbeast, system16b_8751, altbeast, altbeasj_5521,      ROT0,   "Sega",           "Juuouki (set 6, Japan, 8751 317-0077)", 0 )
-GAME( 1988, altbeast5,  altbeast, system16b_8751, altbeast, altbeas5_5521,      ROT0,   "Sega",           "Altered Beast (set 5, 8751 317-0076)", 0 )
-GAME( 1988, altbeast4,  altbeast, system16b,      altbeast, altbeas4_5521,      ROT0,   "Sega",           "Altered Beast (set 4, MC-8123B 317-0066)", 0 )
-GAME( 1988, altbeastj3, altbeast, system16b,      altbeast, generic_5521,       ROT0,   "Sega",           "Juuouki (set 3, Japan, FD1094 317-0068)", 0 )
-GAME( 1988, altbeast2,  altbeast, system16b,      altbeast, altbeas4_5521,      ROT0,   "Sega",           "Altered Beast (set 2, MC-8123B 317-0066)", 0 )
-GAME( 1988, altbeastj1, altbeast, system16b,      altbeast, generic_5521,       ROT0,   "Sega",           "Juuouki (set 1, Japan, FD1094 317-0065)", GAME_NOT_WORKING )
+//GAME( 1988, altbeastj,  altbeast, system16b_8751, altbeast, altbeasj_5521,      ROT0,   "Sega",           "Juuouki (set 6, Japan, 8751 317-0077)", 0 )
+//GAME( 1988, altbeast5,  altbeast, system16b_8751, altbeast, altbeas5_5521,      ROT0,   "Sega",           "Altered Beast (set 5, 8751 317-0076)", 0 )
+//GAME( 1988, altbeast4,  altbeast, system16b,      altbeast, altbeas4_5521,      ROT0,   "Sega",           "Altered Beast (set 4, MC-8123B 317-0066)", 0 )
+//GAME( 1988, altbeastj3, altbeast, system16b,      altbeast, generic_5521,       ROT0,   "Sega",           "Juuouki (set 3, Japan, FD1094 317-0068)", 0 )
+//GAME( 1988, altbeast2,  altbeast, system16b,      altbeast, altbeas4_5521,      ROT0,   "Sega",           "Altered Beast (set 2, MC-8123B 317-0066)", 0 )
+//GAME( 1988, altbeastj1, altbeast, system16b,      altbeast, generic_5521,       ROT0,   "Sega",           "Juuouki (set 1, Japan, FD1094 317-0065)", GAME_NOT_WORKING )
 
 GAME( 1990, aurail,     0,        system16b,      aurail,   generic_5704,       ROT0,   "Sega / Westone", "Aurail (set 3, US, unprotected)", 0 )
-GAME( 1990, aurail1,    aurail,   system16b,      aurail,   aurail1_5704,       ROT0,   "Sega / Westone", "Aurail (set 2, World, FD1089B 317-0168)", 0 )
-GAME( 1990, aurailj,    aurail,   system16b,      aurail,   aurailj_5704,       ROT0,   "Sega / Westone", "Aurail (set 1, Japan, FD1089A 317-0167)", 0 )
+//GAME( 1990, aurail1,    aurail,   system16b,      aurail,   aurail1_5704,       ROT0,   "Sega / Westone", "Aurail (set 2, World, FD1089B 317-0168)", 0 )
+//GAME( 1990, aurailj,    aurail,   system16b,      aurail,   aurailj_5704,       ROT0,   "Sega / Westone", "Aurail (set 1, Japan, FD1089A 317-0167)", 0 )
 
 GAME( 1989, bayroute,   0,        system16b,      bayroute, generic_5704,       ROT0,   "Sunsoft / Sega", "Bay Route (set 3, World, FD1094 317-0116)", 0 )
-GAME( 1989, bayroutej,  bayroute, system16b,      bayroute, generic_5704,       ROT0,   "Sunsoft / Sega", "Bay Route (set 2, Japan, FD1094 317-0115)", 0 )
-GAME( 1989, bayroute1,  bayroute, system16b,      bayroute, generic_5358,       ROT0,   "Sunsoft / Sega", "Bay Route (set 1, US, unprotected)", 0 )
+//GAME( 1989, bayroutej,  bayroute, system16b,      bayroute, generic_5704,       ROT0,   "Sunsoft / Sega", "Bay Route (set 2, Japan, FD1094 317-0115)", 0 )
+//GAME( 1989, bayroute1,  bayroute, system16b,      bayroute, generic_5358,       ROT0,   "Sunsoft / Sega", "Bay Route (set 1, US, unprotected)", 0 )
 
-GAME( 1987, bullet,     0,        system16b,      bullet,   generic_5358_small, ROT0,   "Sega",           "Bullet (FD1094 317-0041)", GAME_UNEMULATED_PROTECTION )
+//GAME( 1987, bullet,     0,        system16b,      bullet,   generic_5358_small, ROT0,   "Sega",           "Bullet (FD1094 317-0041)", GAME_UNEMULATED_PROTECTION )
 /* Charon */
 GAME( 1991, cotton,     0,        system16b,      cotton,   generic_5704,       ROT0,   "Sega / Success", "Cotton (set 3, World, FD1094 317-0181a)", 0 )
-GAME( 1991, cottonu,    cotton,   system16b,      cotton,   generic_5704,       ROT0,   "Sega / Success", "Cotton (set 2, US, FD1094 317-0180)", 0 )
-GAME( 1991, cottonj,    cotton,   system16b,      cotton,   generic_5704,       ROT0,   "Sega / Success", "Cotton (set 1, Japan, FD1094 317-0179a)", 0 )
+//GAME( 1991, cottonu,    cotton,   system16b,      cotton,   generic_5704,       ROT0,   "Sega / Success", "Cotton (set 2, US, FD1094 317-0180)", 0 )
+//GAME( 1991, cottonj,    cotton,   system16b,      cotton,   generic_5704,       ROT0,   "Sega / Success", "Cotton (set 1, Japan, FD1094 317-0179a)", 0 )
 
 GAME( 1988, ddux,       0,        system16b,      ddux,     generic_5521,       ROT0,   "Sega",           "Dynamite Dux (set 2, FD1094 317-0096)", 0 )
-GAME( 1988, ddux1,      ddux,     system16b_8751, ddux,     ddux_5704,          ROT0,   "Sega",           "Dynamite Dux (set 1, 8751 317-0095)", 0 )
+//GAME( 1988, ddux1,      ddux,     system16b_8751, ddux,     ddux_5704,          ROT0,   "Sega",           "Dynamite Dux (set 1, 8751 317-0095)", 0 )
 
 GAME( 1986, dunkshot,   0,        timescan,       dunkshot, dunkshot_5358,      ROT0,   "Sega",           "Dunk Shot (FD1089A 317-0022)", 0 )
 
 GAME( 1989, eswat,      0,        system16b,      eswat,    generic_5797,       ROT0,   "Sega",           "E-Swat - Cyber Police (set 3, World, FD1094 317-0130)", 0 )
-GAME( 1989, eswatu,     eswat,    system16b,      eswat,    generic_5797,       ROT0,   "Sega",           "E-Swat - Cyber Police (set 2, US, FD1094 317-0129)", 0 )
-GAME( 1989, eswatj,     eswat,    system16b,      eswat,    generic_5797,       ROT0,   "Sega",           "E-Swat - Cyber Police (set 1, Japan, FD1094 317-0128)", 0 )
+//GAME( 1989, eswatu,     eswat,    system16b,      eswat,    generic_5797,       ROT0,   "Sega",           "E-Swat - Cyber Police (set 2, US, FD1094 317-0129)", 0 )
+//GAME( 1989, eswatj,     eswat,    system16b,      eswat,    generic_5797,       ROT0,   "Sega",           "E-Swat - Cyber Police (set 1, Japan, FD1094 317-0128)", 0 )
 
-GAME( 1988, exctleag,   0,        system16b,      exctleag, exctleag_5358,      ROT0,   "Sega",           "Excite League (FD1094 317-0079)", 0 )
+//GAME( 1988, exctleag,   0,        system16b,      exctleag, exctleag_5358,      ROT0,   "Sega",           "Excite League (FD1094 317-0079)", 0 )
 
-GAME( 1989, fpoint,     0,        system16b,      fpoint,   generic_5358,       ROT0,   "Sega",           "Flash Point (set 2, Japan, FD1094 317-0127A)", 0 )
-GAME( 1989, fpoint1,    fpoint,   system16b,      fpoint,   generic_5704,       ROT0,   "Sega",           "Flash Point (set 1, Japan, FD1094 317-0127A)", 0 )
+//GAME( 1989, fpoint,     0,        system16b,      fpoint,   generic_5358,       ROT0,   "Sega",           "Flash Point (set 2, Japan, FD1094 317-0127A)", 0 )
+//GAME( 1989, fpoint1,    fpoint,   system16b,      fpoint,   generic_5704,       ROT0,   "Sega",           "Flash Point (set 1, Japan, FD1094 317-0127A)", 0 )
 
 GAME( 1989, goldnaxe,   0,        system16b_8751, goldnaxe, goldnaxe_5797,      ROT0,   "Sega",           "Golden Axe (set 6, US, 8751 317-123A)", 0 )
-GAME( 1989, goldnaxeu,  goldnaxe, system16b,      goldnaxe, generic_5797,       ROT0,   "Sega",           "Golden Axe (set 5, US, FD1094 317-0122)", 0 )
-GAME( 1989, goldnaxej,  goldnaxe, system16b,      goldnaxe, generic_5704,       ROT0,   "Sega",           "Golden Axe (set 4, Japan, FD1094 317-0121)", 0 )
-GAME( 1989, goldnaxe3,  goldnaxe, system16b,      goldnaxe, generic_5704,       ROT0,   "Sega",           "Golden Axe (set 3, World, FD1094 317-0120)" , 0) // set was labeled japan but doesn't seem to be
-GAME( 1989, goldnaxe2,  goldnaxe, system16b_8751, goldnaxe, goldnaxe_5704,      ROT0,   "Sega",           "Golden Axe (set 2, US, 8751 317-0112)", 0 )
-GAME( 1989, goldnaxe1,  goldnaxe, system16b,      goldnaxe, generic_5797,       ROT0,   "Sega",           "Golden Axe (set 1, World, FD1094 317-0110)", 0 )
+//GAME( 1989, goldnaxeu,  goldnaxe, system16b,      goldnaxe, generic_5797,       ROT0,   "Sega",           "Golden Axe (set 5, US, FD1094 317-0122)", 0 )
+//GAME( 1989, goldnaxej,  goldnaxe, system16b,      goldnaxe, generic_5704,       ROT0,   "Sega",           "Golden Axe (set 4, Japan, FD1094 317-0121)", 0 )
+//GAME( 1989, goldnaxe3,  goldnaxe, system16b,      goldnaxe, generic_5704,       ROT0,   "Sega",           "Golden Axe (set 3, World, FD1094 317-0120)" , 0) // set was labeled japan but doesn't seem to be
+//GAME( 1989, goldnaxe2,  goldnaxe, system16b_8751, goldnaxe, goldnaxe_5704,      ROT0,   "Sega",           "Golden Axe (set 2, US, 8751 317-0112)", 0 )
+//GAME( 1989, goldnaxe1,  goldnaxe, system16b,      goldnaxe, generic_5797,       ROT0,   "Sega",           "Golden Axe (set 1, World, FD1094 317-0110)", 0 )
 
 GAME( 1987, hwchamp,    0,        system16b,      hwchamp,  hwchamp_5521,       ROT0,   "Sega",           "Heavyweight Champ", 0 )
 
-GAME( 1989, mvp,        0,        system16b,      mvp,      generic_5797,       ROT0,   "Sega",           "MVP (set 2, US, FD1094 317-0143)", 0 )
-GAME( 1989, mvpj,       mvp,      system16b,      mvp,      generic_5704,       ROT0,   "Sega",           "MVP (set 1, Japan, FD1094 317-0142)", 0 )
+//GAME( 1989, mvp,        0,        system16b,      mvp,      generic_5797,       ROT0,   "Sega",           "MVP (set 2, US, FD1094 317-0143)", 0 )
+//GAME( 1989, mvpj,       mvp,      system16b,      mvp,      generic_5704,       ROT0,   "Sega",           "MVP (set 1, Japan, FD1094 317-0142)", 0 )
 
-GAME( 1988, passsht,    0,        system16b,      passsht,  generic_5358,       ROT270, "Sega",           "Passing Shot (World, 2 Players, FD1094 317-0080)", 0 )
-GAME( 1988, passshta,   passsht,  system16b,      passshtj, passshtj_5358,      ROT270, "Sega",           "Passing Shot (World, 4 Players, FD1094 317-0074)", 0 )
-GAME( 1988, passshtj,   passsht,  system16b,      passshtj, passshtj_5358,      ROT270, "Sega",           "Passing Shot (Japan, 4 Players, FD1094 317-0070)", 0 )
+//GAME( 1988, passsht,    0,        system16b,      passsht,  generic_5358,       ROT270, "Sega",           "Passing Shot (World, 2 Players, FD1094 317-0080)", 0 )
+//GAME( 1988, passshta,   passsht,  system16b,      passshtj, passshtj_5358,      ROT270, "Sega",           "Passing Shot (World, 4 Players, FD1094 317-0074)", 0 )
+//GAME( 1988, passshtj,   passsht,  system16b,      passshtj, passshtj_5358,      ROT270, "Sega",           "Passing Shot (Japan, 4 Players, FD1094 317-0070)", 0 )
 
 GAME( 1991, riotcity,   0,        system16b,      riotcity, generic_5704,       ROT0,   "Sega / Westone", "Riot City (Japan)", 0 )
 
-GAME( 1990, ryukyu,     0,        system16b,      ryukyu,   generic_5704,       ROT0,   "Success / Sega", "RyuKyu (Japan, FD1094 317-5023)", 0 )
+//GAME( 1990, ryukyu,     0,        system16b,      ryukyu,   generic_5704,       ROT0,   "Success / Sega", "RyuKyu (Japan, FD1094 317-5023)", 0 )
 
-GAME( 1987, defense,    sdi,      system16b,      sdi,      defense_5358,       ROT0,   "Sega",           "Defense (System 16B, FD1089A 317-0028)", 0 )
-GAME( 1987, sdib,       sdi,      system16b,      sdi,      defense_5358,       ROT0,   "Sega",           "SDI - Strategic Defense Initiative (System 16B, FD1089A 317-0028)", 0 )
-GAME( 1987, sdibl,      sdi,      system16b,      sdi,      sdi_5358,           ROT0,   "bootleg",        "SDI - Strategic Defense Initiative (bootleg)", 0 )
+//GAME( 1987, defense,    sdi,      system16b,      sdi,      defense_5358,       ROT0,   "Sega",           "Defense (System 16B, FD1089A 317-0028)", 0 )
+//GAME( 1987, sdib,       sdi,      system16b,      sdi,      defense_5358,       ROT0,   "Sega",           "SDI - Strategic Defense Initiative (System 16B, FD1089A 317-0028)", 0 )
+//GAME( 1987, sdibl,      sdi,      system16b,      sdi,      sdi_5358,           ROT0,   "bootleg",        "SDI - Strategic Defense Initiative (bootleg)", 0 )
 
-GAME( 1987, shinobi5,   shinobi,  system16b,      shinobi,  generic_5521,       ROT0,   "Sega",           "Shinobi (set 5, System 16B, unprotected)", 0 )
-GAME( 1987, shinobi4,   shinobi,  system16b,      shinobi,  shinobi4_5521,      ROT0,   "Sega",           "Shinobi (set 4, System 16B, MC-8123B 317-0054)", 0 )
-GAME( 1987, shinobi3,   shinobi,  system16b,      shinobi,  shinobi3_5358,      ROT0,   "Sega",           "Shinobi (set 3, System 16B, MC-8123B 317-0054)", 0 )
-GAME( 1987, shinobi2,   shinobi,  system16b,      shinobi,  generic_5358,       ROT0,   "Sega",           "Shinobi (set 2, System 16B, FD1094 317-0049)", 0 )
+//GAME( 1987, shinobi5,   shinobi,  system16b,      shinobi,  generic_5521,       ROT0,   "Sega",           "Shinobi (set 5, System 16B, unprotected)", 0 )
+//GAME( 1987, shinobi4,   shinobi,  system16b,      shinobi,  shinobi4_5521,      ROT0,   "Sega",           "Shinobi (set 4, System 16B, MC-8123B 317-0054)", 0 )
+//GAME( 1987, shinobi3,   shinobi,  system16b,      shinobi,  shinobi3_5358,      ROT0,   "Sega",           "Shinobi (set 3, System 16B, MC-8123B 317-0054)", 0 )
+//GAME( 1987, shinobi2,   shinobi,  system16b,      shinobi,  generic_5358,       ROT0,   "Sega",           "Shinobi (set 2, System 16B, FD1094 317-0049)", 0 )
 
 GAME( 1987, sonicbom,   0,        system16b,      sonicbom, generic_5358,       ROT270, "Sega",           "Sonic Boom (FD1094 317-0053)", 0 )
 
-GAME( 1988, sjryuko,    0,        timescan,       sjryuko,  sjryuko_5358,       ROT0,   "White Board",    "Sukeban Jansi Ryuko (set 2, System 16B, FD1089B 317-5021)", 0 )
+//GAME( 1988, sjryuko,    0,        timescan,       sjryuko,  sjryuko_5358,       ROT0,   "White Board",    "Sukeban Jansi Ryuko (set 2, System 16B, FD1089B 317-5021)", 0 )
 
-GAME( 1987, suprleag,   0,        system16b,      exctleag, exctleag_5358,      ROT0,   "Sega",           "Super League (FD1094 317-0045)", 0 )
+//GAME( 1987, suprleag,   0,        system16b,      exctleag, exctleag_5358,      ROT0,   "Sega",           "Super League (FD1094 317-0045)", 0 )
 
-GAME( 1988, tetris2,    tetris,   system16b,      tetris,   generic_5704,       ROT0,   "Sega",           "Tetris (set 2, Japan, System 16B, FD1094 317-0092)", 0 )
-GAME( 1988, tetris1,    tetris,   system16b,      tetris,   generic_5358,       ROT0,   "Sega",           "Tetris (set 1, Japan, System 16B, FD1094 317-0091)", 0 )
+//GAME( 1988, tetris2,    tetris,   system16b,      tetris,   generic_5704,       ROT0,   "Sega",           "Tetris (set 2, Japan, System 16B, FD1094 317-0092)", 0 )
+//GAME( 1988, tetris1,    tetris,   system16b,      tetris,   generic_5358,       ROT0,   "Sega",           "Tetris (set 1, Japan, System 16B, FD1094 317-0091)", 0 )
 
 GAME( 1987, timescan,   0,        timescan,       timescan, generic_5358,       ROT270, "Sega",           "Time Scanner (set 2, System 16B)", 0 )
 
-GAME( 1994, toryumon,   0,        system16b,      toryumon, generic_5797,       ROT0,   "Sega",           "Toryumon", 0 )
+//GAME( 1994, toryumon,   0,        system16b,      toryumon, generic_5797,       ROT0,   "Sega",           "Toryumon", 0 )
 
-GAME( 1989, tturf,      0,        system16b_8751, tturf,    tturf_5704,         ROT0,   "Sega / Sunsoft", "Tough Turf (set 2, Japan, 8751 317-0104)", GAME_NO_SOUND /* due to missing ROM only */)
+//GAME( 1989, tturf,      0,        system16b_8751, tturf,    tturf_5704,         ROT0,   "Sega / Sunsoft", "Tough Turf (set 2, Japan, 8751 317-0104)", GAME_NO_SOUND /* due to missing ROM only */)
 GAME( 1989, tturfu,     tturf,    system16b_8751, tturf,    tturf_5358,         ROT0,   "Sega / Sunsoft", "Tough Turf (set 1, US, 8751 317-0099)", 0)
 
 GAME( 1988, wb3,        0,        system16b_8751, wb3,      wb3_5704,           ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 5, World, System 16B, 8751 317-0098)", 0 )
-GAME( 1988, wb34,       wb3,      system16b,      wb3,      generic_5704,       ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 4, Japan, System 16B, FD1094 317-0087)", 0 )
-GAME( 1988, wb33,       wb3,      system16b,      wb3,      generic_5704,       ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 3, World, System 16B, FD1094 317-0089)", 0 )
-GAME( 1988, wb32,       wb3,      system16b,      wb3,      generic_5358,       ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 2, Japan, System 16B, FD1094 317-0085)", 0 )
+//GAME( 1988, wb34,       wb3,      system16b,      wb3,      generic_5704,       ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 4, Japan, System 16B, FD1094 317-0087)", 0 )
+//GAME( 1988, wb33,       wb3,      system16b,      wb3,      generic_5704,       ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 3, World, System 16B, FD1094 317-0089)", 0 )
+//GAME( 1988, wb32,       wb3,      system16b,      wb3,      generic_5358,       ROT0,   "Sega / Westone", "Wonder Boy III - Monster Lair (set 2, Japan, System 16B, FD1094 317-0085)", 0 )
 
-GAME( 1989, wrestwar,   0,        system16b_8751, wrestwar, wrestwar_8751,      ROT270, "Sega",           "Wrestle War (set 3, World, 8751 317-0103)", 0 )
-GAME( 1989, wrestwar2,  wrestwar, system16b,      wrestwar, generic_5704,       ROT270, "Sega",           "Wrestle War (set 2, World, FD1094 317-0102)", 0 )
-GAME( 1989, wrestwar1,  wrestwar, system16b,      wrestwar, generic_5704,       ROT270, "Sega",           "Wrestle War (set 1, Japan, FD1094 317-0090)", 0 )
+//GAME( 1989, wrestwar,   0,        system16b_8751, wrestwar, wrestwar_8751,      ROT270, "Sega",           "Wrestle War (set 3, World, 8751 317-0103)", 0 )
+//GAME( 1989, wrestwar2,  wrestwar, system16b,      wrestwar, generic_5704,       ROT270, "Sega",           "Wrestle War (set 2, World, FD1094 317-0102)", 0 )
+//GAME( 1989, wrestwar1,  wrestwar, system16b,      wrestwar, generic_5704,       ROT270, "Sega",           "Wrestle War (set 1, Japan, FD1094 317-0090)", 0 )
 
 /* Custom Korean Board - these probably belong with the bootlegs... */
 GAME( 1990, atomicp,    0,        atomicp,        atomicp,  atomicp,            ROT0,   "Philko",         "Atomic Point (Korea)" , 0) // korean clone board..

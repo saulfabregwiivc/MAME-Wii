@@ -7,6 +7,7 @@
     thanks to David Haywood for some precious advice
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -437,5 +438,7 @@ static DRIVER_INIT( cultures )
 {
 	paletteram = auto_alloc_array(machine, UINT8, 0x4000);
 }
+#endif
 
-GAME( 1994, cultures, 0, cultures, cultures, cultures, ROT0, "Face", "Jibun wo Migaku Culture School Mahjong Hen", 0 )
+
+//GAME( 1994, cultures, 0, cultures, cultures, cultures, ROT0, "Face", "Jibun wo Migaku Culture School Mahjong Hen", 0 )

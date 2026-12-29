@@ -10,6 +10,8 @@
 
     This only loads the basic stuff - there needs to be more done to make this run.
 ******************************************************************************************/
+#if 0
+
 #include "driver.h"
 #include "cpu/m6809/m6809.h"
 #include "video/awpvid.h"		//Fruit Machines Only
@@ -822,5 +824,7 @@ ROM_START( m_sptlgt )
 	ROM_REGION( 0x10000, "maincpu", ROMREGION_ERASE00  )
 	ROM_LOAD( "sa2-412.bin",0x0000, 0x10000,  CRC(17531aad) SHA1(decec517b89be9019913be59c5fC2aa2ee6e3f8f))
 ROM_END
+#endif
 
-GAME( 199?, m_sptlgt,0,  m1,m1,0, ROT0, "Maygay Machines Ltd.", "Spotlight",GAME_NOT_WORKING|GAME_NO_SOUND|GAME_REQUIRES_ARTWORK )
+
+//GAME( 199?, m_sptlgt,0,  m1,m1,0, ROT0, "Maygay Machines Ltd.", "Spotlight",GAME_NOT_WORKING|GAME_NO_SOUND|GAME_REQUIRES_ARTWORK )

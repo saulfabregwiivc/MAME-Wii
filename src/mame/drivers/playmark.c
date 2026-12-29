@@ -122,6 +122,7 @@ static WRITE16_HANDLER( wbeachvl_coin_eeprom_w )
 	}
 }
 
+#if 0
 static WRITE16_HANDLER( hotmind_coin_eeprom_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -133,6 +134,7 @@ static WRITE16_HANDLER( hotmind_coin_eeprom_w )
 		eeprom_set_clock_line((data & 2) ? ASSERT_LINE : CLEAR_LINE );
 	}
 }
+#endif
 
 static WRITE16_HANDLER( hrdtimes_coin_w )
 {
@@ -296,6 +298,7 @@ static ADDRESS_MAP_START( excelsr_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( hotmind_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM_WRITE(hrdtimes_bgvideoram_w) AM_BASE(&wbeachvl_videoram3)
@@ -313,6 +316,7 @@ static ADDRESS_MAP_START( hotmind_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x304000, 0x304001) AM_WRITENOP		/* watchdog? irq ack? */
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( hrdtimes_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -532,7 +536,7 @@ static INPUT_PORTS_START( excelsr )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START2 )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -594,6 +598,7 @@ static INPUT_PORTS_START( excelsr )
 	PORT_SERVICE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hotmind )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -690,6 +695,7 @@ static INPUT_PORTS_START( hotmind )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( hrdtimes )
 	PORT_START("SYSTEM")
@@ -723,7 +729,7 @@ static INPUT_PORTS_START( hrdtimes )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START2 )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -1019,6 +1025,7 @@ static MACHINE_DRIVER_START( excelsr )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( hotmind )
 
 	/* basic machine hardware */
@@ -1053,6 +1060,7 @@ static MACHINE_DRIVER_START( hotmind )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) /* verified on pcb */
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( hrdtimes )
 
@@ -1166,6 +1174,7 @@ ROM_START( wbeachvl )
 	ROM_COPY( "user2", 0x0e0000, 0x1a0000, 0x020000)
 ROM_END
 
+#if 0
 ROM_START( wbeachvl2 )
 	ROM_REGION( 0x80000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "2.bin",   0x000000, 0x40000, CRC(8993487e) SHA1(c927ae655807f9046f66ff96a30bd2c6fa671566) )
@@ -1210,6 +1219,7 @@ ROM_START( wbeachvl2 )
 	ROM_COPY( "user2", 0x000000, 0x180000, 0x020000)
 	ROM_COPY( "user2", 0x0e0000, 0x1a0000, 0x020000)
 ROM_END
+#endif
 
 ROM_START( excelsr )
 	ROM_REGION( 0x300000, "maincpu", 0 )	/* 68000 code */
@@ -1292,7 +1302,7 @@ Notes:
       VSync           - 58Hz
       HSync           - 14.25kHz
 */
-
+#if 0
 ROM_START( hotmind )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "21.u87",       0x00000, 0x20000, CRC(e9000f7f) SHA1(c19fee7b774d3f30f4d4025a63ec396ec119c855) )
@@ -1325,6 +1335,7 @@ ROM_START( hotmind )
 	ROM_REGION( 0xc0000, "oki", 0 ) /* Samples */
 	ROM_LOAD( "20.io13",      0x00000, 0x40000, CRC(0bf3a3e5) SHA1(2ae06f37a6bcd20bc5fbaa90d970aba2ebf3cf5a) )
 ROM_END
+#endif
 
 ROM_START( hrdtimes )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
@@ -1361,7 +1372,7 @@ ROM_START( hrdtimes )
 ROM_END
 
 /* Different revision of the PCB, uses larger gfx ROMs, however the content is the same */
-
+#if 0
 ROM_START( hrdtimesa )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "u67.bin",       0x00000, 0x80000, CRC(3e1334cb) SHA1(9523c04f92371a35c297280b42b1604e23790a1e) )
@@ -1391,7 +1402,7 @@ ROM_START( hrdtimesa )
 	ROM_COPY( "user2", 0x000000, 0x080000, 0x020000)
 	ROM_COPY( "user2", 0x060000, 0x0a0000, 0x020000)
 ROM_END
-
+#endif
 
 static UINT8 playmark_asciitohex(UINT8 data)
 {
@@ -1471,8 +1482,8 @@ static DRIVER_INIT( bigtwin )
 
 GAME( 1995, bigtwin,  0,        bigtwin,  bigtwin,  bigtwin, ROT0, "Playmark", "Big Twin", GAME_NO_COCKTAIL )
 GAME( 1995, wbeachvl, 0,        wbeachvl, wbeachvl, 0,       ROT0, "Playmark", "World Beach Volley (set 1)", GAME_NO_COCKTAIL | GAME_NO_SOUND )
-GAME( 1995, wbeachvl2,wbeachvl, wbeachvl, wbeachvl, 0,       ROT0, "Playmark", "World Beach Volley (set 2)",  GAME_NO_COCKTAIL | GAME_NO_SOUND )
+//GAME( 1995, wbeachvl2,wbeachvl, wbeachvl, wbeachvl, 0,       ROT0, "Playmark", "World Beach Volley (set 2)",  GAME_NO_COCKTAIL | GAME_NO_SOUND )
 GAME( 1996, excelsr,  0,        excelsr,  excelsr,  bigtwin, ROT0, "Playmark", "Excelsior", 0 )
-GAME( 1995, hotmind,  0,        hotmind,  hotmind,  bigtwin, ROT0, "Playmark", "Hot Mind", 0 )
+//GAME( 1995, hotmind,  0,        hotmind,  hotmind,  bigtwin, ROT0, "Playmark", "Hot Mind", 0 )
 GAME( 1994, hrdtimes, 0,        hrdtimes, hrdtimes, 0,       ROT0, "Playmark", "Hard Times (set 1)", GAME_NO_SOUND )
-GAME( 1994, hrdtimesa,hrdtimes, hrdtimes, hrdtimes, 0,       ROT0, "Playmark", "Hard Times (set 2)", GAME_NO_SOUND )
+//GAME( 1994, hrdtimesa,hrdtimes, hrdtimes, hrdtimes, 0,       ROT0, "Playmark", "Hard Times (set 2)", GAME_NO_SOUND )

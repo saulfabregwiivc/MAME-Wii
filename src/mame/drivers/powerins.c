@@ -84,11 +84,12 @@ static WRITE16_HANDLER( powerins_soundlatch_w )
 		soundlatch_w(space, 0, data & 0xff);
 }
 
+#if 0
 static READ8_HANDLER( powerinb_fake_ym2203_r )
 {
 	return 0x01;
 }
-
+#endif
 
 static ADDRESS_MAP_START( powerins_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
@@ -110,6 +111,7 @@ static ADDRESS_MAP_START( powerins_map, ADDRESS_SPACE_PROGRAM, 16 )
 ADDRESS_MAP_END
 
 /* powerina: same as the original one but without the sound cpu (and inferior sound HW) */
+#if 0
 static ADDRESS_MAP_START( powerina_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x100001) AM_READ_PORT("SYSTEM")
@@ -129,6 +131,7 @@ static ADDRESS_MAP_START( powerina_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x171000, 0x171fff) AM_WRITE(powerins_vram_1_w)									// Mirror of VRAM 1?
 	AM_RANGE(0x180000, 0x18ffff) AM_RAM AM_BASE(&spriteram16)									// RAM + Sprites
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( powerins_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
@@ -146,6 +149,7 @@ static ADDRESS_MAP_START( powerins_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x90, 0x97) AM_WRITE(NMK112_okibank_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( powerinb_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READ(powerinb_fake_ym2203_r) AM_WRITENOP
@@ -154,7 +158,7 @@ static ADDRESS_MAP_START( powerinb_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x88, 0x88) AM_DEVREADWRITE("oki2", okim6295_r, okim6295_w)
 	AM_RANGE(0x90, 0x97) AM_WRITE(NMK112_okibank_w)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
 
@@ -254,6 +258,7 @@ static INPUT_PORTS_START( powerins )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( powerinj )
 	PORT_INCLUDE(powerins)
 
@@ -262,7 +267,7 @@ static INPUT_PORTS_START( powerinj )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 
 /***************************************************************************
@@ -396,6 +401,7 @@ static MACHINE_DRIVER_START( powerins )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 2.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( powerina )
 
 	/* basic machine hardware */
@@ -416,7 +422,8 @@ static MACHINE_DRIVER_START( powerina )
 	MDRV_DEVICE_REMOVE("oki2")
 	MDRV_DEVICE_REMOVE("ym2203")
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( powerinb )
 
 	/* basic machine hardware */
@@ -431,7 +438,7 @@ static MACHINE_DRIVER_START( powerinb )
 
 	MDRV_DEVICE_REMOVE("ym2203")	// Sound code talks to one, but it's not fitted on the board
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -535,6 +542,7 @@ ROM_START( powerins )
 	ROM_LOAD( "20.u54",       0x000100, 0x0100, CRC(38bd0e2f) SHA1(20d311869642cd96bb831fdf4a458e0d872f03eb) )
 ROM_END
 
+#if 0
 ROM_START( powerinsj )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_WORD_SWAP( "93095-3j.u108", 0x00000, 0x80000, CRC(3050a3fb) SHA1(e7e729bf62266e2e78ccd84cf937abb99de18ad5) )
@@ -574,7 +582,7 @@ ROM_START( powerinsj )
 	ROM_LOAD( "21.u71",       0x000020, 0x0100, CRC(182cd81f) SHA1(3a76bea81b34ea7ccf56044206721058aa5b03e6) )
 	ROM_LOAD( "20.u54",       0x000100, 0x0100, CRC(38bd0e2f) SHA1(20d311869642cd96bb831fdf4a458e0d872f03eb) )
 ROM_END
-
+#endif
 /***************************************************************************
 
                                 Power Instinct
@@ -604,7 +612,7 @@ Sound processor -  Main processor
                 -  K-665-9249      (M6295)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( powerinsa )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_WORD_SWAP( "rom1", 0x000000, 0x080000, CRC(b86c84d6) SHA1(2ec0933130925dfae859ea6abe62a8c92385aee8) )
@@ -627,6 +635,7 @@ ROM_START( powerinsa )
 	ROM_LOAD( "rom5", 0x000000, 0x030000, CRC(88579c8f) SHA1(13083934ab294c9b08d3e36f55c00a6a2e5a0507) )
 	ROM_CONTINUE(     0x040000, 0x050000 )
 ROM_END
+#endif
 
 /***************************************************************************
 
@@ -678,7 +687,7 @@ Notes:
       82S123 and 82S147 are PROMs.
 
 ***************************************************************************/
-
+#if 0
 ROM_START( powerinsb )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "2q.bin", 0x000000, 0x80000, CRC(11bf3f2a) SHA1(c840add78da9b19839c667f9bbd77e0a7c560ed7) )
@@ -731,10 +740,10 @@ ROM_START( powerinsb )
 	ROM_LOAD( "82s123.bin", 0x0000, 0x0020, CRC(67d5ec4b) SHA1(87d32948a0c88277dcdd0eaa035bde40fc7db5fe) )
 	ROM_LOAD( "82s147.bin", 0x0020, 0x0200, CRC(d7818542) SHA1(e94f8004c804f260874a117d59dfa0637c5d3d73) )
 ROM_END
-
+#endif
 
 /* all supported sets give a 93.10.20 date */
 GAME( 1993, powerins, 0,        powerins, powerins, 0, ROT0, "Atlus", "Power Instinct (USA)", 0 )
-GAME( 1993, powerinsj, powerins, powerins, powerinj, 0, ROT0, "Atlus", "Gouketsuji Ichizoku (Japan)", 0 )
-GAME( 1993, powerinsa, powerins, powerina, powerins, 0, ROT0, "Atlus", "Power Instinct (USA, bootleg set 1)", 0 )
-GAME( 1993, powerinsb, powerins, powerinb, powerins, 0, ROT0, "Atlus", "Power Instinct (USA, bootleg set 2)", 0 )
+//GAME( 1993, powerinsj, powerins, powerins, powerinj, 0, ROT0, "Atlus", "Gouketsuji Ichizoku (Japan)", 0 )
+//GAME( 1993, powerinsa, powerins, powerina, powerins, 0, ROT0, "Atlus", "Power Instinct (USA, bootleg set 1)", 0 )
+//GAME( 1993, powerinsb, powerins, powerinb, powerins, 0, ROT0, "Atlus", "Power Instinct (USA, bootleg set 2)", 0 )

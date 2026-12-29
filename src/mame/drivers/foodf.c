@@ -424,7 +424,7 @@ ROM_START( foodf )
 	ROM_LOAD( "136020-112.2p",   0x000000, 0x000100, CRC(0aa962d6) SHA1(efb51e4c95efb1b85206c416c1d6d35c6f4ff35c) )
 ROM_END
 
-
+#if 0
 ROM_START( foodf2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for 68000 code */
 	ROM_LOAD16_BYTE( "136020-201.8c",   0x000001, 0x002000, CRC(4ee52d73) SHA1(ff4ab8169a9b260bbd1f49023a30064e2f0b6686) )
@@ -446,8 +446,8 @@ ROM_START( foodf2 )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136020-112.2p",   0x000000, 0x000100, CRC(0aa962d6) SHA1(efb51e4c95efb1b85206c416c1d6d35c6f4ff35c) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( foodfc )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for 68000 code */
 	ROM_LOAD16_BYTE( "136020-113.8c",   0x000001, 0x002000, CRC(193a299f) SHA1(58bbf714eff22d8a47b174e4b121f14a8dcb4ef9) )
@@ -469,7 +469,7 @@ ROM_START( foodfc )
 	ROM_REGION( 0x100, "proms", 0 )
 	ROM_LOAD( "136020-112.2p",   0x000000, 0x000100, CRC(0aa962d6) SHA1(efb51e4c95efb1b85206c416c1d6d35c6f4ff35c) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -479,5 +479,5 @@ ROM_END
  *************************************/
 
 GAME( 1982, foodf,  0,     foodf, foodf, 0, ROT0, "Atari", "Food Fight (rev 3)", GAME_SUPPORTS_SAVE )
-GAME( 1982, foodf2, foodf, foodf, foodf, 0, ROT0, "Atari", "Food Fight (rev 2)", GAME_SUPPORTS_SAVE )
-GAME( 1982, foodfc, foodf, foodf, foodf, 0, ROT0, "Atari", "Food Fight (cocktail)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, foodf2, foodf, foodf, foodf, 0, ROT0, "Atari", "Food Fight (rev 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, foodfc, foodf, foodf, foodf, 0, ROT0, "Atari", "Food Fight (cocktail)", GAME_SUPPORTS_SAVE )

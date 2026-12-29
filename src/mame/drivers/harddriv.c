@@ -267,7 +267,7 @@ static const tms34010_config gsp_config_multisync_stunrun =
 	hdgsp_read_from_shiftreg		/* read from shiftreg function */
 };
 
-
+#if 0
 static const tms34010_config msp_config =
 {
 	TRUE,							/* halt on reset */
@@ -277,13 +277,13 @@ static const tms34010_config msp_config =
 	NULL,							/* scanline callback */
 	hdmsp_irq_gen					/* generate interrupt */
 };
-
-
+#endif
+#if 0
 static const dsp32_config dsp32c_config =
 {
 	hddsk_update_pif				/* a change has occurred on an output pin */
 };
-
+#endif
 
 
 /*************************************
@@ -323,7 +323,7 @@ static ADDRESS_MAP_START( driver_gsp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xff800000, 0xffffffff) AM_RAM AM_BASE((UINT16 **)&hdgsp_vram) AM_SIZE(&hdgsp_vram_size)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( driver_msp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x00000000, 0x000fffff) AM_RAM AM_SHARE(1) AM_BASE(&hdmsp_ram)
@@ -331,7 +331,7 @@ static ADDRESS_MAP_START( driver_msp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc0000000, 0xc00001ff) AM_READWRITE(tms34010_io_register_r, tms34010_io_register_w)
 	AM_RANGE(0xfff00000, 0xffffffff) AM_RAM AM_SHARE(1)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -378,7 +378,7 @@ ADDRESS_MAP_END
  *  Multisync II board memory maps
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( multisync2_68k_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000000, 0x1fffff) AM_ROM
@@ -395,9 +395,10 @@ static ADDRESS_MAP_START( multisync2_68k_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfd0000, 0xfd0fff) AM_MIRROR(0x004000) AM_READWRITE(hd68k_zram_r, hd68k_zram_w) AM_BASE(&atarigen_eeprom) AM_SIZE(&atarigen_eeprom_size)
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 /* GSP is identical to original multisync */
+#if 0
 static ADDRESS_MAP_START( multisync2_gsp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x00000000, 0x0000200f) AM_NOP					/* hit during self-test */
@@ -409,7 +410,7 @@ static ADDRESS_MAP_START( multisync2_gsp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xf5800000, 0xf5800fff) AM_READWRITE(hdgsp_paletteram_hi_r, hdgsp_paletteram_hi_w) AM_BASE(&hdgsp_paletteram_hi)
 	AM_RANGE(0xff800000, 0xffffffff) AM_RAM AM_BASE((UINT16 **)&hdgsp_vram) AM_SIZE(&hdgsp_vram_size)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -437,13 +438,13 @@ ADDRESS_MAP_END
  *  DS III/IV board memory maps
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( ds3_program_map, ADDRESS_SPACE_PROGRAM, 32 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x0000, 0x3fff) AM_RAM AM_BASE(&hdadsp_pgm_memory)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ds3_data_map, ADDRESS_SPACE_DATA, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x0000, 0x1fff) AM_RAM AM_BASE(&hdadsp_data_memory)
@@ -451,7 +452,7 @@ static ADDRESS_MAP_START( ds3_data_map, ADDRESS_SPACE_DATA, 16 )
 	AM_RANGE(0x3fe0, 0x3fff) AM_READWRITE(hdds3_control_r, hdds3_control_w)	/* adsp control regs */
 	AM_RANGE(0x2000, 0x3fff) AM_READWRITE(hdds3_special_r, hdds3_special_w)
 ADDRESS_MAP_END
-
+#endif
 #if 0
 static ADDRESS_MAP_START( ds3snd_program_map, ADDRESS_SPACE_PROGRAM, 32 )
 	ADDRESS_MAP_UNMAP_HIGH
@@ -495,14 +496,14 @@ ADDRESS_MAP_END
  *  DSK board memory maps
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( dsk_dsp32_map, ADDRESS_SPACE_PROGRAM, 32 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000000, 0x001fff) AM_RAM
 	AM_RANGE(0x600000, 0x63ffff) AM_RAM
 	AM_RANGE(0xfff800, 0xffffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -510,7 +511,7 @@ ADDRESS_MAP_END
  *  DSK II board memory maps
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( dsk2_dsp32_map, ADDRESS_SPACE_PROGRAM, 32 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000000, 0x001fff) AM_RAM
@@ -518,7 +519,7 @@ static ADDRESS_MAP_START( dsk2_dsp32_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x400000, 0x5fffff) AM_ROM AM_REGION("user4", 0)
 	AM_RANGE(0xfff800, 0xffffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -526,7 +527,7 @@ ADDRESS_MAP_END
  *  Driver sound board memory maps
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( driversnd_68k_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000000, 0x01ffff) AM_ROM
@@ -539,17 +540,17 @@ static ADDRESS_MAP_START( driversnd_68k_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xff8000, 0xffbfff) AM_READWRITE(hdsnd68k_320com_r, hdsnd68k_320com_w)
 	AM_RANGE(0xffc000, 0xffffff) AM_RAM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( driversnd_dsp_program_map, ADDRESS_SPACE_PROGRAM, 16 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000, 0xfff) AM_RAM AM_BASE(&hdsnddsp_ram)
 ADDRESS_MAP_END
-
+#endif
 
 	/* $000 - 08F  TMS32010 Internal Data RAM in Data Address Space */
 
-
+#if 0
 static ADDRESS_MAP_START( driversnd_dsp_io_map, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(0, 0) AM_READ(hdsnddsp_rom_r) AM_DEVWRITE("dac", hdsnddsp_dac_w)
 	AM_RANGE(1, 1) AM_READ(hdsnddsp_comram_r)
@@ -561,7 +562,7 @@ static ADDRESS_MAP_START( driversnd_dsp_io_map, ADDRESS_SPACE_IO, 16 )
 	AM_RANGE(6, 7) AM_WRITE(hdsnddsp_soundaddr_w)
 	AM_RANGE(TMS32010_BIO, TMS32010_BIO) AM_READ(hdsnddsp_get_bio)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -569,7 +570,7 @@ ADDRESS_MAP_END
  *  Port definitions
  *
  *************************************/
-
+#if 0
 static INPUT_PORTS_START( harddriv )
 	PORT_START("IN0")		/* 600000 */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNUSED )	/* diagnostic switch */
@@ -624,8 +625,8 @@ static INPUT_PORTS_START( harddriv )
 	PORT_START("12BADC3")		/* b80000 - 12 bit ADC 3 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( racedriv )
 	PORT_START("IN0")		/* 600000 */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNUSED )	/* diagnostic switch */
@@ -680,8 +681,8 @@ static INPUT_PORTS_START( racedriv )
 	PORT_START("12BADC3")		/* b80000 - 12 bit ADC 3 */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( racedrvc )
 	PORT_START("IN0")		/* 60c000 */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNUSED )	/* diagnostic switch */
@@ -742,7 +743,7 @@ static INPUT_PORTS_START( racedrvc )
 	PORT_START("12BADC3")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( stunrun )
 	PORT_START("IN0")		/* 60c000 */
@@ -805,7 +806,7 @@ static INPUT_PORTS_START( stunrun )
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( steeltal )
 	PORT_START("IN0")		/* 60c000 */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -867,8 +868,8 @@ static INPUT_PORTS_START( steeltal )
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_UNUSED )
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( strtdriv )
 	PORT_START("IN0")		/* 60c000 */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -930,8 +931,8 @@ static INPUT_PORTS_START( strtdriv )
 	PORT_START("12BADC3")		/* FAKE */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( hdrivair )
 	PORT_START("IN0")		/* 60c000 */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -993,7 +994,7 @@ static INPUT_PORTS_START( hdrivair )
 	PORT_START("12BADC3")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -1035,6 +1036,7 @@ MACHINE_DRIVER_END
 
 
 /* Driver board with MSP (used by Hard Drivin' cockpit) */
+#if 0
 static MACHINE_DRIVER_START( driver_msp )
 	MDRV_IMPORT_FROM(driver_nomsp)
 
@@ -1043,7 +1045,7 @@ static MACHINE_DRIVER_START( driver_msp )
 	MDRV_CPU_PROGRAM_MAP(driver_msp_map)
 	MDRV_CPU_CONFIG(msp_config)
 MACHINE_DRIVER_END
-
+#endif
 
 /* Multisync board without MSP (used by STUN Runner, Steel Talons, Race Drivin' compact) */
 static MACHINE_DRIVER_START( multisync_nomsp )
@@ -1064,6 +1066,7 @@ MACHINE_DRIVER_END
 
 
 /* Multisync board with MSP (used by Hard Drivin' compact) */
+#if 0
 static MACHINE_DRIVER_START( multisync_msp )
 	MDRV_IMPORT_FROM(multisync_nomsp)
 
@@ -1072,9 +1075,10 @@ static MACHINE_DRIVER_START( multisync_msp )
 	MDRV_CPU_PROGRAM_MAP(driver_msp_map)
 	MDRV_CPU_CONFIG(msp_config)
 MACHINE_DRIVER_END
-
+#endif
 
 /* Multisync II board (used by Hard Drivin's Airborne) */
+#if 0
 static MACHINE_DRIVER_START( multisync2 )
 	MDRV_IMPORT_FROM(multisync_nomsp)
 
@@ -1085,7 +1089,7 @@ static MACHINE_DRIVER_START( multisync2 )
 	MDRV_CPU_MODIFY("gsp")
 	MDRV_CPU_PROGRAM_MAP(multisync2_gsp_map)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1105,6 +1109,7 @@ MACHINE_DRIVER_END
 
 
 /* DS III board (used by Steel Talons) */
+#if 0
 static MACHINE_DRIVER_START( ds3 )
 
 	/* basic machine hardware */
@@ -1114,9 +1119,10 @@ static MACHINE_DRIVER_START( ds3 )
 
 	MDRV_QUANTUM_TIME(HZ(60000))
 MACHINE_DRIVER_END
-
+#endif
 
 /* DS IV board (used by Hard Drivin's Airborne) */
+#if 0
 static MACHINE_DRIVER_START( ds4 )
 
 	/* basic machine hardware */
@@ -1138,7 +1144,7 @@ static MACHINE_DRIVER_START( ds4 )
 	MDRV_SOUND_ADD("dac2", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1148,6 +1154,7 @@ MACHINE_DRIVER_END
  *************************************/
 
 /* DSK board (used by Race Drivin') */
+#if 0
 static MACHINE_DRIVER_START( dsk )
 
 	/* basic machine hardware */
@@ -1158,9 +1165,10 @@ static MACHINE_DRIVER_START( dsk )
 	/* ASIC65 */
 	MDRV_IMPORT_FROM( asic65 )
 MACHINE_DRIVER_END
-
+#endif
 
 /* DSK II board (used by Hard Drivin's Airborne) */
+#if 0
 static MACHINE_DRIVER_START( dsk2 )
 
 	/* basic machine hardware */
@@ -1171,7 +1179,7 @@ static MACHINE_DRIVER_START( dsk2 )
 	/* ASIC65 */
 	MDRV_IMPORT_FROM( asic65 )
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1179,7 +1187,7 @@ MACHINE_DRIVER_END
  *  Sound board pieces
  *
  *************************************/
-
+#if 0
 static MACHINE_DRIVER_START( driversnd )
 
 	/* basic machine hardware */
@@ -1197,7 +1205,7 @@ static MACHINE_DRIVER_START( driversnd )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1205,7 +1213,7 @@ MACHINE_DRIVER_END
  *  Machine drivers
  *
  *************************************/
-
+#if 0
 static MACHINE_DRIVER_START( harddriv )
 
 	/* basic machine hardware */
@@ -1213,8 +1221,8 @@ static MACHINE_DRIVER_START( harddriv )
 	MDRV_IMPORT_FROM( adsp )			/* ADSP board */
 	MDRV_IMPORT_FROM( driversnd )		/* driver sound board */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( harddrvc )
 
 	/* basic machine hardware */
@@ -1222,8 +1230,8 @@ static MACHINE_DRIVER_START( harddrvc )
 	MDRV_IMPORT_FROM( adsp )			/* ADSP board */
 	MDRV_IMPORT_FROM( driversnd )		/* driver sound board */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( racedriv )
 
 	/* basic machine hardware */
@@ -1232,8 +1240,8 @@ static MACHINE_DRIVER_START( racedriv )
 	MDRV_IMPORT_FROM( dsk )				/* DSK board */
 	MDRV_IMPORT_FROM( driversnd )		/* driver sound board */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( racedrvc )
 
 	/* basic machine hardware */
@@ -1242,7 +1250,7 @@ static MACHINE_DRIVER_START( racedrvc )
 	MDRV_IMPORT_FROM( dsk )				/* DSK board */
 	MDRV_IMPORT_FROM( driversnd )		/* driver sound board */
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( stunrun )
 
@@ -1258,7 +1266,7 @@ static MACHINE_DRIVER_START( stunrun )
 	MDRV_SCREEN_RAW_PARAMS(5000000*2, 317*2, 0, 256*2, 262, 0, 228)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( strtdriv )
 
 	/* basic machine hardware */
@@ -1266,8 +1274,8 @@ static MACHINE_DRIVER_START( strtdriv )
 	MDRV_IMPORT_FROM( ds3 )				/* DS III board */
 	MDRV_IMPORT_FROM( dsk )				/* DSK board */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( steeltal )
 
 	/* basic machine hardware */
@@ -1276,8 +1284,8 @@ static MACHINE_DRIVER_START( steeltal )
 	MDRV_IMPORT_FROM( jsa_iii_mono )	/* JSA III sound board */
 	MDRV_IMPORT_FROM( asic65 )			/* ASIC65 on DSPCOM board */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hdrivair )
 
 	/* basic machine hardware */
@@ -1285,7 +1293,7 @@ static MACHINE_DRIVER_START( hdrivair )
 	MDRV_IMPORT_FROM( ds4 )				/* DS IV board */
 	MDRV_IMPORT_FROM( dsk2 )			/* DSK II board */
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1300,7 +1308,7 @@ MACHINE_DRIVER_END
         ROM_LOAD16_BYTE( "hd_s.45n", 0x00001, 0x08000, CRC(54d6dd5f) SHA1(b93e918a395f6cdea787650d4b7beffba1a77b8f) )
     they look legit, but I can't find any official record of them
 */
-
+#if 0
 ROM_START( harddriv )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-7105.200r", 0x000000, 0x010000, CRC(af5d5c3e) SHA1(09ccf4aa933413b71b6a42796d42299e1334902f) )
@@ -1328,8 +1336,8 @@ ROM_START( harddriv )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivg )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-7205.200r", 0x000000, 0x010000, CRC(b50b1968) SHA1(b6fd9f0600cba995bf31fd0f30f15f091bbbfb09) )
@@ -1357,8 +1365,8 @@ ROM_START( harddrivg )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivj )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-7805.200r", 0x000000, 0x010000, CRC(f170c842) SHA1(842cef66646a664300a7e2b827c0bbd53e5f27ad) )
@@ -1388,8 +1396,8 @@ ROM_START( harddrivj )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivb )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-7905.200r", 0x000000, 0x010000, CRC(c4379a2e) SHA1(41dc66c1576c591520543343a798e0d80def2188) )
@@ -1417,8 +1425,8 @@ ROM_START( harddrivb )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivb6 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-6905.200r", 0x000000, 0x010000, CRC(b1f38593) SHA1(958622128c7c687071211343ef657c38f928e25a) )
@@ -1446,8 +1454,8 @@ ROM_START( harddrivb6 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivj6 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-6805.200r", 0x000000, 0x010000, CRC(e61ce7af) SHA1(38115a5a44f330abf1f7d684e630a1a232769f7c) )
@@ -1477,8 +1485,8 @@ ROM_START( harddrivj6 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivb5 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-5905.200r", 0x000000, 0x010000, CRC(6dd28313) SHA1(c1f860470070dad7d8865aca508ecf5eb92fa8c5) )
@@ -1506,8 +1514,8 @@ ROM_START( harddrivb5 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivg4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-4205.200r", 0x000000, 0x010000, CRC(94db6d9e) SHA1(98a509daacb9f18c7171246d1782d09a6456e241) )
@@ -1535,8 +1543,8 @@ ROM_START( harddrivg4 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddriv3 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-3105.200r", 0x000000, 0x010000, CRC(a42a2c69) SHA1(66233f25533106aab69df21db69f96368f1399a9) )
@@ -1564,8 +1572,8 @@ ROM_START( harddriv3 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddriv2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-2105.200r", 0x000000, 0x010000, CRC(967903b9) SHA1(4363f3b3f08d00819f47a3682462fd0e5dc4e0ac) )
@@ -1593,8 +1601,8 @@ ROM_START( harddriv2 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddriv1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136052-1105.200r", 0x000000, 0x010000, CRC(1dfda789) SHA1(83be0d66fe21e974f8d4582b0ab60245f1db7e55) )
@@ -1622,8 +1630,8 @@ ROM_START( harddriv1 )
 	ROM_LOAD( "136052-1125.45a", 0x020000, 0x010000, CRC(ebf391af) SHA1(3c4097db8d625b994b39d46fe652585a74378ca0) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivc )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136068-2102.200r", 0x000000, 0x010000, CRC(6252048b) SHA1(64caf3adfad6965768fc6d39a8bcde62fe6dfa9e) )
@@ -1651,8 +1659,8 @@ ROM_START( harddrivc )
 	ROM_LOAD( "136052-3125.45a", 0x020000, 0x010000, CRC(856548ff) SHA1(e8a17b274185c5e4ecf5f9f1c211e18b3ef2456d) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivcg )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136068-2202.200r", 0x000000, 0x010000, CRC(ea09bdc2) SHA1(9e38ed0a47a2bfb6b80cbf1e0b3e891b94f30c10) )
@@ -1680,8 +1688,8 @@ ROM_START( harddrivcg )
 	ROM_LOAD( "136052-3125.45a", 0x020000, 0x010000, CRC(856548ff) SHA1(e8a17b274185c5e4ecf5f9f1c211e18b3ef2456d) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivcb )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136068-2102.200r", 0x000000, 0x010000, CRC(6252048b) SHA1(64caf3adfad6965768fc6d39a8bcde62fe6dfa9e) )
@@ -1709,8 +1717,8 @@ ROM_START( harddrivcb )
 	ROM_LOAD( "136052-3125.45a", 0x020000, 0x010000, CRC(856548ff) SHA1(e8a17b274185c5e4ecf5f9f1c211e18b3ef2456d) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( harddrivc1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136068-1102.200r", 0x000000, 0x010000, CRC(f1d3779f) SHA1(1ab84fc920f6810aa7c1af80b0472ea17d07e58b) )
@@ -1738,7 +1746,7 @@ ROM_START( harddrivc1 )
 	ROM_LOAD( "136052-3125.45a", 0x020000, 0x010000, CRC(856548ff) SHA1(e8a17b274185c5e4ecf5f9f1c211e18b3ef2456d) )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 ROM_END
-
+#endif
 
 ROM_START( stunrun )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
@@ -1774,7 +1782,7 @@ ROM_START( stunrun )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
 
-
+#if 0
 ROM_START( stunrunj )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-3402.200r", 0x000000, 0x010000, CRC(d8d56923) SHA1(248b22dab791c2d9ee6e6097dac9f3bf85d572be) )
@@ -1808,8 +1816,8 @@ ROM_START( stunrunj )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun5 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -1843,8 +1851,8 @@ ROM_START( stunrun5 )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrune )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -1878,8 +1886,8 @@ ROM_START( stunrune )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -1913,8 +1921,8 @@ ROM_START( stunrun4 )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun3 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -1948,8 +1956,8 @@ ROM_START( stunrun3 )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun3e )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -1983,8 +1991,8 @@ ROM_START( stunrun3e )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -2018,8 +2026,8 @@ ROM_START( stunrun2 )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun2e )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -2053,8 +2061,8 @@ ROM_START( stunrun2e )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrun0 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -2088,8 +2096,8 @@ ROM_START( stunrun0 )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( stunrunp )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136070-2102.200r", 0x000000, 0x010000, CRC(e0ed54d8) SHA1(15850568d8308b6499cbe55b5d8308041d906a29) )
@@ -2123,8 +2131,8 @@ ROM_START( stunrunp )
 	ROM_LOAD( "136070-2126.1de", 0x020000, 0x010000, CRC(b973d9d1) SHA1(a74a3c981497a9c5557f793d49381a9b776cb025) )
 	ROM_LOAD( "136070-2127.1cd", 0x030000, 0x010000, CRC(3e419f4e) SHA1(e382e047f02591a934a53e5fbf07cccf285abb29) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedriv )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-5002.200r", 0x000000, 0x010000, CRC(0a78adca) SHA1(a44722340ff7c99253107be092bec2e87cae340b) )
@@ -2168,8 +2176,8 @@ ROM_START( racedriv )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivb )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-5002.200r", 0x000000, 0x010000, CRC(0a78adca) SHA1(a44722340ff7c99253107be092bec2e87cae340b) )
@@ -2213,8 +2221,8 @@ ROM_START( racedrivb )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivg )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-5202.200r", 0x000000, 0x010000, CRC(69016b69) SHA1(8da1314b4b6da6fc95479b9034190181bf778b25) )
@@ -2258,8 +2266,8 @@ ROM_START( racedrivg )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedriv4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-4002.200r", 0x000000, 0x010000, CRC(afe1beb5) SHA1(66dba58f2a02eaa2d6306e53adffb662a8021031) )
@@ -2303,8 +2311,8 @@ ROM_START( racedriv4 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivb4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-4002.200r", 0x000000, 0x010000, CRC(afe1beb5) SHA1(66dba58f2a02eaa2d6306e53adffb662a8021031) )
@@ -2348,8 +2356,8 @@ ROM_START( racedrivb4 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivg4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-4202.200r", 0x000000, 0x010000, CRC(a8c7e15e) SHA1(6aa4b819e5c8562c8eef92a411b2dc91ed35ae4c) )
@@ -2393,8 +2401,8 @@ ROM_START( racedrivg4 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedriv3 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-3002.200r", 0x000000, 0x010000, CRC(78771253) SHA1(88fdae99eb4feb40db8ad171b3435315db3adedb) )
@@ -2438,8 +2446,8 @@ ROM_START( racedriv3 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedriv2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-2002.200r", 0x000000, 0x010000, CRC(6b440e10) SHA1(8074a1de01e2cdc497a51339f9c05329d6f540b0) )
@@ -2483,8 +2491,8 @@ ROM_START( racedriv2 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedriv1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-1002.200r", 0x000000, 0x010000, CRC(d39f6d53) SHA1(c278cd4109a65304a21dd1d8ba27375713a8b107) )
@@ -2528,8 +2536,8 @@ ROM_START( racedriv1 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivg1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-1202.200r", 0x000000, 0x010000, CRC(bd363903) SHA1(8f0937725adabf5ee9e0ac015c83916e2575670a) )
@@ -2573,8 +2581,8 @@ ROM_START( racedrivg1 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivb1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136077-2002.200r", 0x000000, 0x010000, CRC(6b440e10) SHA1(8074a1de01e2cdc497a51339f9c05329d6f540b0) )
@@ -2618,8 +2626,8 @@ ROM_START( racedrivb1 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivc )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-5002.200r", 0x000000, 0x010000, CRC(ae8f79bd) SHA1(054f2d1948d6d03832c4557c3dd7667c0784716d) )
@@ -2663,8 +2671,8 @@ ROM_START( racedrivc )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivcb )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-5002.200r", 0x000000, 0x010000, CRC(ae8f79bd) SHA1(054f2d1948d6d03832c4557c3dd7667c0784716d) )
@@ -2708,8 +2716,8 @@ ROM_START( racedrivcb )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivcg )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-5202.200r", 0x000000, 0x010000, CRC(c37b5281) SHA1(1ff7a879853dd1e10881fd56e8ae0962676ef319) )
@@ -2753,8 +2761,8 @@ ROM_START( racedrivcg )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivc4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-4002.200r", 0x000000, 0x010000, CRC(d6522b97) SHA1(0e4c4ce9f6147cc3878a3f1e60cf58f00bfe9e4c) )
@@ -2798,8 +2806,8 @@ ROM_START( racedrivc4 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivcb4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-4002.200r", 0x000000, 0x010000, CRC(d6522b97) SHA1(0e4c4ce9f6147cc3878a3f1e60cf58f00bfe9e4c) )
@@ -2843,8 +2851,8 @@ ROM_START( racedrivcb4 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivcg4 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-4202.200r", 0x000000, 0x010000, CRC(be58215d) SHA1(0497efbd696e8d2db4e42678dd6cfe6cd3f78688) )
@@ -2888,8 +2896,8 @@ ROM_START( racedrivcg4 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivc2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-2002.200r", 0x000000, 0x010000, CRC(669fe6fe) SHA1(1775ee3ef4817f553113772cf0fb35cbbe2e73a5) )
@@ -2933,8 +2941,8 @@ ROM_START( racedrivc2 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( racedrivc1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136078-1002.200r", 0x000000, 0x010000, CRC(ed997f08) SHA1(9512f347120174345dbe8c756e5c239fdce438a5) )
@@ -2978,8 +2986,8 @@ ROM_START( racedrivc1 )
 	ROM_LOAD( "136052-1126.30a", 0x030000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.45c", 0x040000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( steeltal )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136087-1002.200r", 0x000000, 0x010000, CRC(31bf01a9) SHA1(cd08a839dbb5283a6e2bb35bc9e1578a14e3c2e6) )
@@ -3036,8 +3044,8 @@ ROM_START( steeltal )
     /* GAL's located on "Multisync" board */
     ROM_LOAD( "136087-9001.bin", 0x0000, 0x0001, NO_DUMP ) /* GAL6001 at location 200K (SLOOP) */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( steeltalg )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136087-1002.200r", 0x000000, 0x010000, CRC(31bf01a9) SHA1(cd08a839dbb5283a6e2bb35bc9e1578a14e3c2e6) )
@@ -3094,8 +3102,8 @@ ROM_START( steeltalg )
     /* GAL's located on "Multisync" board */
     ROM_LOAD( "136087-9001.bin", 0x0000, 0x0001, NO_DUMP ) /* GAL6001 at location 200K (SLOOP) */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( steeltal1 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "136087-1002.200r", 0x000000, 0x010000, CRC(31bf01a9) SHA1(cd08a839dbb5283a6e2bb35bc9e1578a14e3c2e6) )
@@ -3152,8 +3160,8 @@ ROM_START( steeltal1 )
     /* GAL's located on "Multisync" board */
     ROM_LOAD( "136087-9001.bin", 0x0000, 0x0001, NO_DUMP ) /* GAL6001 at location 200K (SLOOP) */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( steeltalp )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 1MB for 68000 code */
 	ROM_LOAD16_BYTE( "rom-200r.bin", 0x00000, 0x10000, CRC(72a9ce3b) SHA1(6706ff32173735d16d9da1321b64a4a9bb317b2e) )
@@ -3210,8 +3218,8 @@ ROM_START( steeltalp )
     /* GAL's located on "Multisync" board */
     ROM_LOAD( "136087-9001.bin", 0x0000, 0x0001, NO_DUMP ) /* GAL6001 at location 200K (SLOOP) */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( strtdriv )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* 2MB for 68000 code */
 	ROM_LOAD16_BYTE( "136091-0002.200r", 0x000000, 0x010000, CRC(d28f2629) SHA1(266b4a80fd366fec2329ed2cec7fb570cef34291) )
@@ -3255,8 +3263,8 @@ ROM_START( strtdriv )
 	ROM_LOAD( "136052-1126.12h", 0x000000, 0x010000, CRC(f46ef09c) SHA1(ba62f73ee3b33d8f26b430ffa468f8792dca23de) )
 	ROM_LOAD( "136077-1017.12t", 0x000000, 0x010000, CRC(e93129a3) SHA1(1221b08c8efbfd8cf6bfbfd956545f10bef48663) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( hdrivair )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* 2MB for 68000 code */
 	ROM_LOAD16_BYTE( "stesthi.bin", 0x000000, 0x20000, CRC(b4bfa451) SHA1(002a5d213ba8ec76ad83a87d76aefbd98b1e4c94) )
@@ -3307,8 +3315,8 @@ ROM_START( hdrivair )
 	ROM_LOAD16_BYTE( "ds3rom6.bin", 0x00001, 0x80000, CRC(ce7edbae) SHA1(58e9d8379157bb69e323eb79332d644a32c70a6f) )
 	ROM_LOAD16_BYTE( "ds3rom7.bin", 0x00000, 0x80000, CRC(323eff0b) SHA1(5d4945d77191ee44b4fbf125bc0816217321829e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( hdrivairp )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* 2MB for 68000 code */
 	ROM_LOAD16_BYTE( "stest.0h",    0x000000, 0x20000, CRC(bf4bb6a0) SHA1(e38ec5ce245f98bfe8084ba684bffc85dc19d3be) )
@@ -3359,7 +3367,7 @@ ROM_START( hdrivairp )
 	ROM_LOAD16_BYTE( "ds3rom.6",    0x00001, 0x80000, CRC(cd4cd6bc) SHA1(95689ab7cb18af54ff09aebf223f6346f13dfd7b) )
 	ROM_LOAD16_BYTE( "ds3rom.7",    0x00000, 0x80000, CRC(3d695e1f) SHA1(4e5dd009ed11d299c546451141920dc1dc74a529) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -3391,6 +3399,7 @@ static const UINT16 default_eeprom[] =
 
 
 /* COMMON INIT: initialize the original "driver" main board */
+#if 0
 static void init_driver(running_machine *machine)
 {
 	/* assume we're first to be called */
@@ -3400,7 +3409,7 @@ static void init_driver(running_machine *machine)
 	hdgsp_multisync = 0;
 	atarigen_eeprom_default = default_eeprom;
 }
-
+#endif
 
 /* COMMON INIT: initialize the later "multisync" main board */
 static void init_multisync(running_machine *machine, int compact_inputs)
@@ -3442,6 +3451,7 @@ static void init_adsp(running_machine *machine)
 
 
 /* COMMON INIT: initialize the DS3 board */
+#if 0
 static void init_ds3(running_machine *machine)
 {
 	/* install ADSP program RAM */
@@ -3535,9 +3545,10 @@ static void init_ds3(running_machine *machine)
 
 */
 }
-
+#endif
 
 /* COMMON INIT: initialize the DSK add-on board */
+#if 0
 static void init_dsk(running_machine *machine)
 {
 	UINT8 *usr3 = memory_region(machine, "user3");
@@ -3568,9 +3579,10 @@ static void init_dsk(running_machine *machine)
 	/* set up the ASIC65 */
 	asic65_config(machine, ASIC65_STANDARD);
 }
-
+#endif
 
 /* COMMON INIT: initialize the DSK II add-on board */
+#if 0
 static void init_dsk2(running_machine *machine)
 {
 	UINT8 *usr3 = memory_region(machine, "user3");
@@ -3597,9 +3609,10 @@ static void init_dsk2(running_machine *machine)
 	/* set up the ASIC65 */
 	asic65_config(machine, ASIC65_STANDARD);
 }
-
+#endif
 
 /* COMMON INIT: initialize the DSPCOM add-on board */
+#if 0
 static void init_dspcom(running_machine *machine)
 {
 	/* install ASIC65 */
@@ -3613,9 +3626,10 @@ static void init_dspcom(running_machine *machine)
 	/* install DSPCOM control */
 	memory_install_write16_handler(cpu_get_address_space(hdcpu_main, ADDRESS_SPACE_PROGRAM), 0x904000, 0x90401f, 0, 0, hddspcom_control_w);
 }
-
+#endif
 
 /* COMMON INIT: initialize the original "driver" sound board */
+#if 0
 static void init_driver_sound(running_machine *machine)
 {
 	hdsnd_init(machine);
@@ -3625,7 +3639,7 @@ static void init_driver_sound(running_machine *machine)
 	memory_install_read16_handler(cpu_get_address_space(hdcpu_main, ADDRESS_SPACE_PROGRAM), 0x844000, 0x844001, 0, 0, hd68k_snd_status_r);
 	memory_install_write16_handler(cpu_get_address_space(hdcpu_main, ADDRESS_SPACE_PROGRAM), 0x84c000, 0x84c001, 0, 0, hd68k_snd_reset_w);
 }
-
+#endif
 
 
 
@@ -3634,7 +3648,7 @@ static void init_driver_sound(running_machine *machine)
  *  Driver initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( harddriv )
 {
 	/* initialize the boards */
@@ -3656,8 +3670,8 @@ static DRIVER_INIT( harddriv )
 	/* set up adsp speedup handlers */
 	memory_install_read16_handler(cpu_get_address_space(hdcpu_adsp, ADDRESS_SPACE_DATA), 0x1fff, 0x1fff, 0, 0, hdadsp_speedup_r);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( harddrvc )
 {
 	/* initialize the boards */
@@ -3679,7 +3693,7 @@ static DRIVER_INIT( harddrvc )
 	/* set up adsp speedup handlers */
 	memory_install_read16_handler(cpu_get_address_space(hdcpu_adsp, ADDRESS_SPACE_DATA), 0x1fff, 0x1fff, 0, 0, hdadsp_speedup_r);
 }
-
+#endif
 
 static DRIVER_INIT( stunrun )
 {
@@ -3698,9 +3712,12 @@ static DRIVER_INIT( stunrun )
 	memory_install_read16_handler(cpu_get_address_space(hdcpu_adsp, ADDRESS_SPACE_DATA), 0x1fff, 0x1fff, 0, 0, hdadsp_speedup_r);
 }
 
-
+#if 0
 static UINT32 *rddsp32_speedup;
 static offs_t rddsp32_speedup_pc;
+#endif
+
+#if 0
 static READ32_HANDLER( rddsp32_speedup_r )
 {
 	if (cpu_get_pc(space->cpu) == rddsp32_speedup_pc && (*rddsp32_speedup >> 16) == 0)
@@ -3720,8 +3737,8 @@ static READ32_HANDLER( rddsp32_speedup_r )
 	}
 	return *rddsp32_speedup;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( racedriv )
 {
 	/* initialize the boards */
@@ -3745,8 +3762,8 @@ static DRIVER_INIT( racedriv )
 	rddsp32_speedup = memory_install_read32_handler(cpu_get_address_space(hdcpu_dsp32, ADDRESS_SPACE_PROGRAM), 0x613e04, 0x613e07, 0, 0, rddsp32_speedup_r);
 	rddsp32_speedup_pc = 0x6054b0;
 }
-
-
+#endif
+#if 0
 static void racedrvc_init_common(running_machine *machine, offs_t gsp_protection)
 {
 	/* initialize the boards */
@@ -3778,18 +3795,19 @@ static void racedrvc_init_common(running_machine *machine, offs_t gsp_protection
 	rddsp32_speedup = memory_install_read32_handler(cpu_get_address_space(hdcpu_dsp32, ADDRESS_SPACE_PROGRAM), 0x613e04, 0x613e07, 0, 0, rddsp32_speedup_r);
 	rddsp32_speedup_pc = 0x6054b0;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( racedrvc ) { racedrvc_init_common(machine, 0xfff95cd0); }
 static DRIVER_INIT( racedrc1 ) { racedrvc_init_common(machine, 0xfff7ecd0); }
-
-
+#endif
+#if 0
 static READ16_HANDLER( steeltal_dummy_r )
 {
 	/* this is required so that INT 4 is recongized as a sound INT */
 	return ~0;
 }
-
-
+#endif
+#if 0
 static void steeltal_init_common(running_machine *machine, offs_t ds3_transfer_pc, int proto_sloop)
 {
 	/* initialize the boards */
@@ -3830,13 +3848,15 @@ static void steeltal_init_common(running_machine *machine, offs_t ds3_transfer_p
 	hdds3_speedup_pc = 0xff;
 	hdds3_transfer_pc = ds3_transfer_pc;
 }
+#endif
 
-
+#if 0
 static DRIVER_INIT( steeltal ) { steeltal_init_common(machine, 0x4fc18, 0); }
 static DRIVER_INIT( steelta1 ) { steeltal_init_common(machine, 0x4f9c6, 0); }
 static DRIVER_INIT( steeltap ) { steeltal_init_common(machine, 0x52290, 1); }
+#endif
 
-
+#if 0
 static DRIVER_INIT( strtdriv )
 {
 	/* initialize the boards */
@@ -3864,8 +3884,8 @@ static DRIVER_INIT( strtdriv )
 	hdds3_speedup_pc = 0xff;
 	hdds3_transfer_pc = 0x43672;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( hdrivair )
 {
 	/* initialize the boards */
@@ -3889,8 +3909,8 @@ static DRIVER_INIT( hdrivair )
 	hdds3_speedup_pc = 0x2da;
 	hdds3_transfer_pc = 0x407b8;
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( hdrivaip )
 {
 	/* initialize the boards */
@@ -3914,7 +3934,7 @@ static DRIVER_INIT( hdrivaip )
 	hdds3_speedup_pc = 0x2d9;
 	hdds3_transfer_pc = 0X407da;
 }
-
+#endif
 
 
 /*************************************
@@ -3923,62 +3943,62 @@ static DRIVER_INIT( hdrivaip )
  *
  *************************************/
 
-GAME( 1988, harddriv,   0,        harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 7)", 0 )
-GAME( 1988, harddrivb,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, British, rev 7)", 0 )
-GAME( 1988, harddrivg,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, German, rev 7)", 0 )
-GAME( 1988, harddrivj,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, Japan, rev 7)", 0 )
-GAME( 1988, harddrivb6, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, British, rev 6)", 0 )
-GAME( 1988, harddrivj6, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, Japan, rev 6)", 0 )
-GAME( 1988, harddrivb5, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, British, rev 5)", 0 )
-GAME( 1988, harddrivg4, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, German, rev 4)", 0 )
-GAME( 1988, harddriv3,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 3)", 0 )
-GAME( 1988, harddriv2,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 2)", 0 )
-GAME( 1988, harddriv1,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 1)", GAME_NOT_WORKING )
+//GAME( 1988, harddriv,   0,        harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 7)", 0 )
+//GAME( 1988, harddrivb,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, British, rev 7)", 0 )
+//GAME( 1988, harddrivg,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, German, rev 7)", 0 )
+//GAME( 1988, harddrivj,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, Japan, rev 7)", 0 )
+//GAME( 1988, harddrivb6, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, British, rev 6)", 0 )
+//GAME( 1988, harddrivj6, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, Japan, rev 6)", 0 )
+//GAME( 1988, harddrivb5, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, British, rev 5)", 0 )
+//GAME( 1988, harddrivg4, harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, German, rev 4)", 0 )
+//GAME( 1988, harddriv3,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 3)", 0 )
+//GAME( 1988, harddriv2,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 2)", 0 )
+//GAME( 1988, harddriv1,  harddriv, harddriv, harddriv, harddriv, ROT0, "Atari Games", "Hard Drivin' (cockpit, rev 1)", GAME_NOT_WORKING )
 
-GAME( 1990, harddrivc,  harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, rev 2)", 0 )
-GAME( 1990, harddrivcg, harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, German, rev 2)", 0 )
-GAME( 1990, harddrivcb, harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, British, rev 2)", 0 )
-GAME( 1990, harddrivc1, harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, rev 1)", 0 )
+//GAME( 1990, harddrivc,  harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, rev 2)", 0 )
+//GAME( 1990, harddrivcg, harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, German, rev 2)", 0 )
+//GAME( 1990, harddrivcb, harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, British, rev 2)", 0 )
+//GAME( 1990, harddrivc1, harddriv, harddrvc, racedrvc, harddrvc, ROT0, "Atari Games", "Hard Drivin' (compact, rev 1)", 0 )
 
 GAME( 1989, stunrun,   0,        stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 6)", 0 )
-GAME( 1989, stunrunj,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 7, Japan)", 0 )
-GAME( 1989, stunrun5,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 5)", 0 )
-GAME( 1989, stunrune,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 5, Europe)", 0 )
-GAME( 1989, stunrun4,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 4)", 0 )
-GAME( 1989, stunrun3,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 3)", 0 )
-GAME( 1989, stunrun3e, stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 3, Europe)", 0 )
-GAME( 1989, stunrun2,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 2)", 0 )
-GAME( 1989, stunrun2e, stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 2, Europe)", 0 )
-GAME( 1989, stunrun0,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 0)", 0 )
-GAME( 1989, stunrunp,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (upright prototype)", 0 )
+//GAME( 1989, stunrunj,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 7, Japan)", 0 )
+//GAME( 1989, stunrun5,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 5)", 0 )
+//GAME( 1989, stunrune,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 5, Europe)", 0 )
+//GAME( 1989, stunrun4,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 4)", 0 )
+//GAME( 1989, stunrun3,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 3)", 0 )
+//GAME( 1989, stunrun3e, stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 3, Europe)", 0 )
+//GAME( 1989, stunrun2,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 2)", 0 )
+//GAME( 1989, stunrun2e, stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 2, Europe)", 0 )
+//GAME( 1989, stunrun0,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (rev 0)", 0 )
+//GAME( 1989, stunrunp,  stunrun,  stunrun,  stunrun,  stunrun,  ROT0, "Atari Games", "S.T.U.N. Runner (upright prototype)", 0 )
 
-GAME( 1990, racedriv,   0,        racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 5)", 0 )
-GAME( 1990, racedrivb,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, British, rev 5)", 0 )
-GAME( 1990, racedrivg,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, German, rev 5)", 0 )
-GAME( 1990, racedriv4,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 4)", 0 )
-GAME( 1990, racedrivb4, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, British, rev 4)", 0 )
-GAME( 1990, racedrivg4, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, German, rev 4)", 0 )
-GAME( 1990, racedriv3,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 3)", 0 )
-GAME( 1990, racedriv2,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 2)", GAME_NOT_WORKING )
-GAME( 1990, racedriv1,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 1)", GAME_NOT_WORKING )
-GAME( 1990, racedrivb1, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, British, rev 1)", GAME_NOT_WORKING )
-GAME( 1990, racedrivg1, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, German, rev 2)", GAME_NOT_WORKING )
+//GAME( 1990, racedriv,   0,        racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 5)", 0 )
+//GAME( 1990, racedrivb,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, British, rev 5)", 0 )
+//GAME( 1990, racedrivg,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, German, rev 5)", 0 )
+//GAME( 1990, racedriv4,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 4)", 0 )
+//GAME( 1990, racedrivb4, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, British, rev 4)", 0 )
+//GAME( 1990, racedrivg4, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, German, rev 4)", 0 )
+//GAME( 1990, racedriv3,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 3)", 0 )
+//GAME( 1990, racedriv2,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 2)", GAME_NOT_WORKING )
+//GAME( 1990, racedriv1,  racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, rev 1)", GAME_NOT_WORKING )
+//GAME( 1990, racedrivb1, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, British, rev 1)", GAME_NOT_WORKING )
+//GAME( 1990, racedrivg1, racedriv, racedriv, racedriv, racedriv, ROT0, "Atari Games", "Race Drivin' (cockpit, German, rev 2)", GAME_NOT_WORKING )
 
-GAME( 1990, racedrivc,   racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, rev 5)", 0 )
-GAME( 1990, racedrivcb,  racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, British, rev 5)", 0 )
-GAME( 1990, racedrivcg,  racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, German, rev 5)", 0 )
-GAME( 1990, racedrivc4,  racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, rev 4)", 0 )
-GAME( 1990, racedrivcb4, racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, British, rev 4)", 0 )
-GAME( 1990, racedrivcg4, racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, German, rev 4)", 0 )
-GAME( 1990, racedrivc2,  racedriv, racedrvc, racedrvc, racedrc1, ROT0, "Atari Games", "Race Drivin' (compact, rev 2)", 0 )
-GAME( 1990, racedrivc1,  racedriv, racedrvc, racedrvc, racedrc1, ROT0, "Atari Games", "Race Drivin' (compact, rev 1)", 0 )
+//GAME( 1990, racedrivc,   racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, rev 5)", 0 )
+//GAME( 1990, racedrivcb,  racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, British, rev 5)", 0 )
+//GAME( 1990, racedrivcg,  racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, German, rev 5)", 0 )
+//GAME( 1990, racedrivc4,  racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, rev 4)", 0 )
+//GAME( 1990, racedrivcb4, racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, British, rev 4)", 0 )
+//GAME( 1990, racedrivcg4, racedriv, racedrvc, racedrvc, racedrvc, ROT0, "Atari Games", "Race Drivin' (compact, German, rev 4)", 0 )
+//GAME( 1990, racedrivc2,  racedriv, racedrvc, racedrvc, racedrc1, ROT0, "Atari Games", "Race Drivin' (compact, rev 2)", 0 )
+//GAME( 1990, racedrivc1,  racedriv, racedrvc, racedrvc, racedrc1, ROT0, "Atari Games", "Race Drivin' (compact, rev 1)", 0 )
 
-GAME( 1991, steeltal,  0,        steeltal, steeltal, steeltal, ROT0, "Atari Games", "Steel Talons (rev 2)", 0 )
-GAME( 1991, steeltalg, steeltal, steeltal, steeltal, steeltal, ROT0, "Atari Games", "Steel Talons (German, rev 2)", 0 )
-GAME( 1991, steeltal1, steeltal, steeltal, steeltal, steelta1, ROT0, "Atari Games", "Steel Talons (rev 1)", 0 )
-GAME( 1991, steeltalp, steeltal, steeltal, steeltal, steeltap, ROT0, "Atari Games", "Steel Talons (prototype)", GAME_NOT_WORKING )
+//GAME( 1991, steeltal,  0,        steeltal, steeltal, steeltal, ROT0, "Atari Games", "Steel Talons (rev 2)", 0 )
+//GAME( 1991, steeltalg, steeltal, steeltal, steeltal, steeltal, ROT0, "Atari Games", "Steel Talons (German, rev 2)", 0 )
+//GAME( 1991, steeltal1, steeltal, steeltal, steeltal, steelta1, ROT0, "Atari Games", "Steel Talons (rev 1)", 0 )
+//GAME( 1991, steeltalp, steeltal, steeltal, steeltal, steeltap, ROT0, "Atari Games", "Steel Talons (prototype)", GAME_NOT_WORKING )
 
-GAME( 1993, strtdriv, 0,        strtdriv, strtdriv, strtdriv, ROT0, "Atari Games", "Street Drivin' (prototype)", GAME_NO_SOUND )
+//GAME( 1993, strtdriv, 0,        strtdriv, strtdriv, strtdriv, ROT0, "Atari Games", "Street Drivin' (prototype)", GAME_NO_SOUND )
 
-GAME( 1993, hdrivair,  0,        hdrivair, hdrivair, hdrivair, ROT0, "Atari Games", "Hard Drivin's Airborne (prototype)", GAME_NO_SOUND )
-GAME( 1993, hdrivairp, hdrivair, hdrivair, hdrivair, hdrivaip, ROT0, "Atari Games", "Hard Drivin's Airborne (prototype, early rev)", GAME_NOT_WORKING | GAME_NO_SOUND )
+//GAME( 1993, hdrivair,  0,        hdrivair, hdrivair, hdrivair, ROT0, "Atari Games", "Hard Drivin's Airborne (prototype)", GAME_NO_SOUND )
+//GAME( 1993, hdrivairp, hdrivair, hdrivair, hdrivair, hdrivaip, ROT0, "Atari Games", "Hard Drivin's Airborne (prototype, early rev)", GAME_NOT_WORKING | GAME_NO_SOUND )

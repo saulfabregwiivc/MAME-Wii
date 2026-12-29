@@ -405,7 +405,7 @@ static INPUT_PORTS_START( tehkanwc )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( gridiron )
 	PORT_START("DSW1")	/* DSW1 - Active LOW */
 	PORT_DIPNAME( 0x03, 0x03, "Start Credits (P1&P2)/Extra" )
@@ -506,8 +506,8 @@ static INPUT_PORTS_START( gridiron )
 	PORT_START("FAKE")	/* no fake port here */
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( teedoff )
 	PORT_START("DSW1")	/* DSW1 - Active LOW */
 	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Coin_A ) )
@@ -581,9 +581,7 @@ static INPUT_PORTS_START( teedoff )
 	PORT_START("FAKE")	/* no fake port here */
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -703,7 +701,7 @@ static MACHINE_DRIVER_START( tehkanwc )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.45)
 MACHINE_DRIVER_END
 
-
+#if 0
 static DRIVER_INIT( teedoff )
 {
 	/* Patch to avoid the game jumping in shared memory */
@@ -729,8 +727,7 @@ static DRIVER_INIT( teedoff )
 	ROM[0x0239] = 0x00;
 	ROM[0x023a] = 0x00;
 }
-
-
+#endif
 
 /***************************************************************************
 
@@ -804,7 +801,7 @@ Notes:
         2x 50 pins flat cable connectors to roms board
 
 */
-
+#if 0
 ROM_START( tehkanwcb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "e-1.3-18.ic32",    0x0000, 0x4000, CRC(ac9d851b) SHA1(38a799cec4f29a88ed22c7a1e35fd2287cee869a) )
@@ -831,8 +828,9 @@ ROM_START( tehkanwcb )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "e-5.4-3.ic35",    0x0000, 0x4000, CRC(444b5544) SHA1(0786d6d9ada7fe49c8ab9751b049095474d2e598) )
 ROM_END
-
+#endif
 /* only rom e1 is changed from above bootleg */
+#if 0
 ROM_START( tehkanwcc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "e1.bin",    0x0000, 0x4000, CRC(7aaaddef) SHA1(10f1f8c86504e5b13a6358b633789f9a27be85e3) )
@@ -859,8 +857,8 @@ ROM_START( tehkanwcc )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "e5.bin",    0x0000, 0x4000, CRC(444b5544) SHA1(0786d6d9ada7fe49c8ab9751b049095474d2e598) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gridiron )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "gfight1.bin",  0x0000, 0x4000, CRC(51612741) SHA1(a0417a35f0ce51ba7fc81f27b356852a97f52a58) )
@@ -890,7 +888,8 @@ ROM_START( gridiron )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "gfight6.bin",  0x0000, 0x4000, CRC(d05d463d) SHA1(30f2bce0ad75c4a7d8344cff16bce27f5e3a3f5d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( teedoff )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "to-1.bin",     0x0000, 0x4000, CRC(cc2aebc5) SHA1(358e77e53b35dd89fcfdb3b2484b8c4fbc34c1be) )
@@ -917,11 +916,11 @@ ROM_START( teedoff )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "to-5.bin",     0x0000, 0x8000, CRC(e5e4246b) SHA1(b2fe2e68fa86163ebe1ef00ecce73fb62cef6b19) )
 ROM_END
-
+#endif
 
 
 GAME( 1985, tehkanwc,  0,        tehkanwc, tehkanwc, 0,        ROT0,  "Tehkan", "Tehkan World Cup (set 1)", 0 )
-GAME( 1985, tehkanwcb, tehkanwc, tehkanwc, tehkanwc, 0,        ROT0,  "Tehkan", "Tehkan World Cup (set 2, bootleg?)", 0 )
-GAME( 1985, tehkanwcc, tehkanwc, tehkanwc, tehkanwc, 0,        ROT0,  "bootleg", "Tehkan World Cup (set 3, bootleg)", GAME_NOT_WORKING ) // aka 'World Cup 85', different inputs?
-GAMEL(1985, gridiron,  0,        tehkanwc, gridiron, 0,        ROT0,  "Tehkan", "Gridiron Fight", 0, layout_gridiron )
-GAME( 1986, teedoff,   0,        tehkanwc, teedoff,  teedoff,  ROT90, "Tecmo", "Tee'd Off (Japan)", 0 )
+//GAME( 1985, tehkanwcb, tehkanwc, tehkanwc, tehkanwc, 0,        ROT0,  "Tehkan", "Tehkan World Cup (set 2, bootleg?)", 0 )
+//GAME( 1985, tehkanwcc, tehkanwc, tehkanwc, tehkanwc, 0,        ROT0,  "bootleg", "Tehkan World Cup (set 3, bootleg)", GAME_NOT_WORKING ) // aka 'World Cup 85', different inputs?
+//GAMEL(1985, gridiron,  0,        tehkanwc, gridiron, 0,        ROT0,  "Tehkan", "Gridiron Fight", 0, layout_gridiron )
+//GAME( 1986, teedoff,   0,        tehkanwc, teedoff,  teedoff,  ROT90, "Tecmo", "Tee'd Off (Japan)", 0 )

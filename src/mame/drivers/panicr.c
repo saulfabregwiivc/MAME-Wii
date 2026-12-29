@@ -58,6 +58,7 @@ D.9B         [f99cac4b] /
 12D.BPR      [0df8aa3c] /
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -547,6 +548,7 @@ static DRIVER_INIT( panicr )
 
 	free(buf);
 }
+#endif
 
 
-GAME( 1986, panicr,  0,       panicr,  panicr,  panicr, ROT270, "Taito", "Panic Road", GAME_NOT_WORKING )
+//GAME( 1986, panicr,  0,       panicr,  panicr,  panicr, ROT270, "Taito", "Panic Road", GAME_NOT_WORKING )

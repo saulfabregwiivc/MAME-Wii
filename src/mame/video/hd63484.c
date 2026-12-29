@@ -632,21 +632,15 @@ static void ptn(int opcode,int src_x,int src_y,INT16 _ax,INT16 _ay)
 	int src_step1_x,src_step1_y,src_step2_x,src_step2_y;
 	int ax = _ax;
 	int ay = _ay;
-	int ax_neg,ay_neg;
+	int ax_neg;	// ay_neg;
 	int xxs = src_x;
 	int yys = src_y;
 	int xxd = cpx;
 	int yyd = cpy;
 	int getpixel;
 
-	if (ax < 0)
-		ax_neg = -1;
-	else
-		ax_neg = 1;
-	if (ay < 0)
-		ay_neg = -1;
-	else
-		ay_neg = 1;
+	ax_neg = (ax < 0) ? (-1) : 1;
+//	ay_neg = (ay < 0) ? (-1) : 1;
 
 	if (opcode & 0x0800)
 		switch (opcode & 0x0700)

@@ -87,11 +87,14 @@ static const struct namcoio_interface intf0_coin =
 	{ in1_h, in0_l, in0_h, in1_l },	/* port read handlers */
 	{ out_coin0, out_coin1 }		/* port write handlers */
 };
+
+#if 0
 static const struct namcoio_interface intf0 =
 {
 	{ in1_h, in0_l, in0_h, in1_l },	/* port read handlers */
 	{ NULL, NULL }					/* port write handlers */
 };
+#endif
 
 /* chip #1: dip switches */
 static const struct namcoio_interface intf1 =
@@ -114,13 +117,14 @@ static DRIVER_INIT( 58c_56_56 )
 	namcoio_init(machine, 2, NAMCOIO_56XX, &intf2, NULL);
 }
 
+#if 0
 static DRIVER_INIT( 58_56_56 )
 {
 	namcoio_init(machine, 0, NAMCOIO_58XX, &intf0, NULL);
 	namcoio_init(machine, 1, NAMCOIO_56XX, &intf1, NULL);
 	namcoio_init(machine, 2, NAMCOIO_56XX, &intf2, NULL);
 }
-
+#endif
 
 /***************************************************************************/
 
@@ -326,8 +330,7 @@ static ADDRESS_MAP_START( m68k_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x380000, 0x380001) AM_WRITE(toypop_m68000_interrupt_disable_w)/* interrupt disable */
 ADDRESS_MAP_END
 
-
-
+#if 0
 static INPUT_PORTS_START( liblrabl )
 	/* The inputs are not memory mapped, they are handled by three I/O chips. */
 	PORT_START("INPUT_RIGHT")	/* 58XX #0 pins 22-29 */
@@ -352,7 +355,7 @@ static INPUT_PORTS_START( liblrabl )
 
 	PORT_START("DSW1")	/* 56XX #1 pins 22-29 */
 	/* default setting: all OFF */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:8,7")
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:8,7")
 	PORT_DIPSETTING(    0x02, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -426,6 +429,7 @@ static INPUT_PORTS_START( liblrabl )
 	PORT_DIPSETTING(    0x00, DEF_STR( Cocktail ) )
 	PORT_SERVICE( 0x08, IP_ACTIVE_LOW )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( toypop )
 	/* The inputs are not memory mapped, they are handled by three I/O chips. */
@@ -451,7 +455,7 @@ static INPUT_PORTS_START( toypop )
 
 	PORT_START("DSW1")	/* 56XX #1 pins 22-29 */
 	/* default setting: all OFF */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:8,7")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:8,7")
 	PORT_DIPSETTING(    0x02, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -604,7 +608,7 @@ MACHINE_DRIVER_END
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( liblrabl )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for the first CPU */
 	ROM_LOAD( "5b.rom",   0x8000, 0x4000, CRC(da7a93c2) SHA1(fe4a02cdab66722eb7b8cf58825f899b1949a6a2) )
@@ -634,6 +638,7 @@ ROM_START( liblrabl )
 	ROM_REGION( 0x0100, "namco", 0 )	/* sound prom */
 	ROM_LOAD( "lr1-4.3d", 0x0000, 0x0100, CRC(16a9166a) SHA1(847cbaf7c88616576c410177e066ae1d792ac0ba) )
 ROM_END
+#endif
 
 ROM_START( toypop )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for the first CPU */
@@ -667,5 +672,5 @@ ROM_END
 
 
 
-GAME( 1983, liblrabl, 0, liblrabl, liblrabl, 58_56_56,  ROT0, "Namco", "Libble Rabble", 0 )
+//GAME( 1983, liblrabl, 0, liblrabl, liblrabl, 58_56_56,  ROT0, "Namco", "Libble Rabble", 0 )
 GAME( 1986, toypop,   0, toypop,   toypop,   58c_56_56, ROT0, "Namco", "Toypop", 0 )

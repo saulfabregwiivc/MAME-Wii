@@ -468,7 +468,7 @@ static MACHINE_RESET( centiped )
 	control_select = 0;
 }
 
-
+#if 0
 static MACHINE_RESET( magworm )
 {
 	MACHINE_RESET_CALL(centiped);
@@ -476,7 +476,7 @@ static MACHINE_RESET( magworm )
 	/* kludge: clear RAM so that magworm can be reset cleanly */
 	memset(rambase, 0, 0x400);
 }
-
+#endif
 
 static WRITE8_HANDLER( irq_ack_w )
 {
@@ -599,6 +599,7 @@ static WRITE8_HANDLER( mazeinv_input_select_w )
 	control_select = offset & 3;
 }
 
+#if 0
 static READ8_HANDLER( bullsdrt_data_port_r )
 {
 	switch (cpu_get_pc(space->cpu))
@@ -610,8 +611,7 @@ static READ8_HANDLER( bullsdrt_data_port_r )
 
 	return 0;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -624,24 +624,24 @@ static WRITE8_HANDLER( led_w )
 	set_led_status(offset, ~data & 0x80);
 }
 
-
+#if 0
 static READ8_DEVICE_HANDLER( caterplr_rand_r )
 {
 	return mame_rand(device->machine) % 0xff;
 }
-
+#endif
 
 static WRITE8_HANDLER( coin_count_w )
 {
 	coin_counter_w(offset, data);
 }
 
-
+#if 0
 static WRITE8_HANDLER( bullsdrt_coin_count_w )
 {
 	coin_counter_w(0, data);
 }
-
+#endif
 
 
 /*************************************
@@ -649,20 +649,20 @@ static WRITE8_HANDLER( bullsdrt_coin_count_w )
  *  Bootleg sound
  *
  *************************************/
-
+#if 0
 static WRITE8_DEVICE_HANDLER( caterplr_AY8910_w )
 {
 	ay8910_address_w(device, 0, offset);
 	ay8910_data_w(device, 0, data);
 }
-
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( caterplr_AY8910_r )
 {
 	ay8910_address_w(device, 0, offset);
 	return ay8910_r(device, 0);
 }
-
+#endif
 
 
 /*************************************
@@ -695,7 +695,7 @@ static ADDRESS_MAP_START( centiped_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x2000, 0x3fff) AM_ROM
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( centipdb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0x7fff)
 	AM_RANGE(0x0000, 0x03ff) AM_MIRROR(0x4000) AM_RAM
@@ -721,7 +721,7 @@ static ADDRESS_MAP_START( centipdb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x2800, 0x3fff) AM_MIRROR(0x4000) AM_ROM
 	AM_RANGE(0x6000, 0x67ff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -821,7 +821,7 @@ ADDRESS_MAP_END
  *  Bulls Eye Darts CPU memory handlers
  *
  ****************************************/
-
+#if 0
 static ADDRESS_MAP_START( bullsdrt_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM
 	AM_RANGE(0x1000, 0x1000) AM_MIRROR(0x6000) AM_READ_PORT("DSW1")
@@ -844,13 +844,14 @@ static ADDRESS_MAP_START( bullsdrt_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x4fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bullsdrt_port_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x00) AM_WRITE(bullsdrt_sprites_bank_w)
 	AM_RANGE(0x20, 0x3f) AM_WRITE(bullsdrt_tilesbank_w) AM_BASE(&bullsdrt_tiles_bankram)
 	AM_RANGE(S2650_DATA_PORT, S2650_DATA_PORT) AM_READ(bullsdrt_data_port_r) AM_DEVWRITE("sn", sn76496_w)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -903,12 +904,12 @@ static INPUT_PORTS_START( centiped )
 	PORT_DIPSETTING(    0x01, DEF_STR( German ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( French ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( Spanish ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )	PORT_DIPLOCATION("N9:3,4")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )	PORT_DIPLOCATION("N9:3,4")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x0c, "5" )
-	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("N9:5,6")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("N9:5,6")
 	PORT_DIPSETTING(    0x00, "10000" )
 	PORT_DIPSETTING(    0x10, "12000" )
 	PORT_DIPSETTING(    0x20, "15000" )
@@ -955,6 +956,7 @@ static INPUT_PORTS_START( centiped )
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(10) PORT_REVERSE PORT_COCKTAIL
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( caterplr )
 	PORT_INCLUDE( centiped )
 
@@ -965,8 +967,8 @@ static INPUT_PORTS_START( caterplr )
 	PORT_DIPSETTING(    0x02, DEF_STR( French ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( Italian ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( centtime )
 	PORT_INCLUDE( centiped )
 
@@ -986,12 +988,12 @@ static INPUT_PORTS_START( centtime )
 	PORT_DIPSETTING(    0x01, DEF_STR( German ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( French ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( Spanish ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x0c, "5" )
-	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(    0x00, "10000" )
 	PORT_DIPSETTING(    0x10, "12000" )
 	PORT_DIPSETTING(    0x20, "15000" )
@@ -1032,8 +1034,8 @@ static INPUT_PORTS_START( centtime )
 	PORT_MODIFY("TRACK1_Y")	/* IN9, place for cocktail trackball (not used) */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( magworm )
 	PORT_INCLUDE( centiped )
 
@@ -1060,7 +1062,7 @@ static INPUT_PORTS_START( magworm )
 	PORT_DIPSETTING(    0x10, DEF_STR( German ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( French ) )
 	PORT_DIPSETTING(    0x30, DEF_STR( Spanish ) )
-	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:7,8")
+	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:7,8")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
 	PORT_DIPSETTING(    0x80, "4" )
@@ -1089,7 +1091,7 @@ static INPUT_PORTS_START( magworm )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x80, "2" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( milliped )
 	PORT_START("IN0")	/* $2000 */ /* see port 6 for x trackball */
@@ -1153,12 +1155,12 @@ static INPUT_PORTS_START( milliped )
 	PORT_DIPNAME(0x02, 0x00, "Beetle" ) PORT_DIPLOCATION("D5:2")
 	PORT_DIPSETTING(   0x00, DEF_STR( Easy ) )
 	PORT_DIPSETTING(   0x02, DEF_STR( Hard ) )
-	PORT_DIPNAME(0x0c, 0x04, DEF_STR( Lives ) ) PORT_DIPLOCATION("D5:3,4")
+	PORT_DIPNAME(0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("D5:3,4")
 	PORT_DIPSETTING(   0x00, "2" )
 	PORT_DIPSETTING(   0x04, "3" )
 	PORT_DIPSETTING(   0x08, "4" )
 	PORT_DIPSETTING(   0x0c, "5" )
-	PORT_DIPNAME(0x30, 0x10, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("D5:5,6")
+	PORT_DIPNAME(0x30, 0x00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("D5:5,6")
 	PORT_DIPSETTING(   0x00, "12000" )
 	PORT_DIPSETTING(   0x10, "15000" )
 	PORT_DIPSETTING(   0x20, "20000" )
@@ -1333,7 +1335,7 @@ static INPUT_PORTS_START( mazeinv )
 	PORT_DIPSETTING(    0x01, "12" )
 	PORT_DIPSETTING(    0x02, "14" )
 	PORT_DIPSETTING(    0x03, "16" )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -1384,7 +1386,7 @@ static INPUT_PORTS_START( mazeinv )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( bullsdrt )
 	PORT_START("IN0")
 	PORT_BIT( 0x0f, IP_ACTIVE_HIGH, IPT_SPECIAL )	/* trackball data */
@@ -1472,7 +1474,7 @@ static INPUT_PORTS_START( bullsdrt )
 	PORT_START("TRACK1_Y")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -1545,14 +1547,14 @@ GFXDECODE_END
  *  Sound interfaces
  *
  *************************************/
-
+#if 0
 static const ay8910_interface centipdb_ay8910_interface =
 {
 	AY8910_LEGACY_OUTPUT,
 	AY8910_DEFAULT_LOADS,
 	DEVCB_HANDLER(caterplr_rand_r)
 };
-
+#endif
 
 static const pokey_interface milliped_pokey_interface_1 =
 {
@@ -1620,7 +1622,7 @@ static MACHINE_DRIVER_START( centiped )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( caterplr )
 
 	/* basic machine hardware */
@@ -1630,8 +1632,8 @@ static MACHINE_DRIVER_START( caterplr )
 	MDRV_SOUND_REPLACE("pokey", AY8910, 12096000/8)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( centipdb )
 
 	/* basic machine hardware */
@@ -1644,8 +1646,8 @@ static MACHINE_DRIVER_START( centipdb )
 	MDRV_SOUND_CONFIG(centipdb_ay8910_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 2.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( magworm )
 
 	/* basic machine hardware */
@@ -1657,7 +1659,7 @@ static MACHINE_DRIVER_START( magworm )
 	MDRV_SOUND_CONFIG(centipdb_ay8910_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 2.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( milliped )
 
@@ -1715,7 +1717,7 @@ static MACHINE_DRIVER_START( mazeinv )
 	MDRV_VIDEO_UPDATE(centiped)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( bullsdrt )
 
 	/* basic machine hardware */
@@ -1744,7 +1746,7 @@ static MACHINE_DRIVER_START( bullsdrt )
 	MDRV_SOUND_ADD("sn", SN76496, 12096000/8)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1768,7 +1770,7 @@ ROM_START( centiped )
 	ROM_LOAD( "136001-213.p4",   0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) )
 ROM_END
 
-
+#if 0
 ROM_START( centipdd ) /* Centipede "Dux" graphics hack by Two Bit Score */
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136001-307.d1",  0x2000, 0x0800, CRC(5ab0d9de) SHA1(8ea6e3304202831aabaf31dbd0f970a7b3bfe421) )
@@ -1783,8 +1785,8 @@ ROM_START( centipdd ) /* Centipede "Dux" graphics hack by Two Bit Score */
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "136001-213.p4",   0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( centiped2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136001-207.d1",  0x2000, 0x0800, CRC(b2909e2f) SHA1(90ec90bd1e262861730afd5b113ec8dddd958ed8) )
@@ -1799,8 +1801,8 @@ ROM_START( centiped2 )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "136001-213.p4",   0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( centtime )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "cent_d1.bin",  0x2000, 0x0800, CRC(c4d995eb) SHA1(d0b2f0461cfa35842045d40ffb65e777703b773e) )
@@ -1815,8 +1817,8 @@ ROM_START( centtime )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "136001-213.p4",   0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( caterplr )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "olympia.c28",  0x2000, 0x0800, CRC(8a744e57) SHA1(0bc83fe01d929af4e5c7f2a8d1236560df41f9ce) )
@@ -1831,8 +1833,8 @@ ROM_START( caterplr )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "136001-213.p4",   0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( centipdb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "d1",  0x2000, 0x0800, CRC(b17b8e0b) SHA1(01944cf040cf23aeb4c50d4f2e63181e08a07310) )
@@ -1848,8 +1850,8 @@ ROM_START( centipdb )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "136001-213.p4",   0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( millpac )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "millpac1.1d",  0x2000, 0x0800, CRC(4dd6913d) SHA1(9eca634e1a827f9bbcf3c532d44e175ac4751755) )
@@ -1865,8 +1867,8 @@ ROM_START( millpac )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "millpac.4p",   0x0000, 0x0100, CRC(ba40e1a9) SHA1(f7914ba974e5bdd0c24d415a537b5fe567a4de50) ) /* not used */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( magworm )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "11005-0.k0",  0x2000, 0x0800, CRC(a88e970a) SHA1(f0cc6fdcdecf05f11cef7ebae4e11783a8bbc5ba) )
@@ -1878,7 +1880,7 @@ ROM_START( magworm )
 	ROM_LOAD( "11005-4.c4",  0x0000, 0x0800, CRC(cea64e1a) SHA1(9022102124e1ad93f912ce8bdf85f8a886b0879b) )
 	ROM_LOAD( "11005-5.c5",  0x0800, 0x0800, CRC(24558ea5) SHA1(8cd7131e19afd7a96191b1b3c3fba7ae9a140f4b) )
 ROM_END
-
+#endif
 
 ROM_START( milliped )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1895,7 +1897,7 @@ ROM_START( milliped )
 	ROM_LOAD( "136001-213.7e", 0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) ) /* not used */
 ROM_END
 
-
+#if 0
 ROM_START( millipdd ) /* Millipede "Dux" graphics hack by Two Bit Score */
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "136013-104.1mn", 0x4000, 0x1000, CRC(40711675) SHA1(b595d6a0f5d3c611ade1b83a94c3b909d2124dc4) )
@@ -1910,7 +1912,7 @@ ROM_START( millipdd ) /* Millipede "Dux" graphics hack by Two Bit Score */
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "136001-213.7e", 0x0000, 0x0100, CRC(6fa3093a) SHA1(2b7aeca74c1ae4156bf1878453a047330f96f0a8) ) /* not used */
 ROM_END
-
+#endif
 
 ROM_START( mazeinv )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1950,7 +1952,7 @@ ROM_START( warlords )
 	ROM_LOAD( "warlord.clr",  0x0000, 0x0100, CRC(a2c5c277) SHA1(f04de9fb6ee9619b4a4aae10c92b16b3123046cf) )
 ROM_END
 
-
+#if 0
 ROM_START( bullsdrt )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "27128.bin", 0x0000, 0x1000, CRC(2729f585) SHA1(6ffbfa5b62c497c3932ab71d0e3f407cae99cb59) )
@@ -1965,7 +1967,7 @@ ROM_START( bullsdrt )
 	ROM_REGION( 0x0200, "proms", 0 ) /* unknown */
 	ROM_LOAD( "82s147.bin",   0x0000, 0x0200, CRC(d841b7e0) SHA1(aab32645a613cd027aed98437db24704763cc147) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -1973,7 +1975,7 @@ ROM_END
  *  Driver initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( caterplr )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1981,8 +1983,8 @@ static DRIVER_INIT( caterplr )
 	memory_install_readwrite8_device_handler(space, device, 0x1000, 0x100f, 0, 0, caterplr_AY8910_r, caterplr_AY8910_w);
 	memory_install_read8_device_handler(space, device, 0x1780, 0x1780, 0, 0, caterplr_rand_r);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( magworm )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1990,13 +1992,13 @@ static DRIVER_INIT( magworm )
 	memory_install_write8_device_handler(space, device, 0x1001, 0x1001, 0, 0, ay8910_address_w);
 	memory_install_readwrite8_device_handler(space, device, 0x1003, 0x1003, 0, 0, ay8910_r, ay8910_data_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( bullsdrt )
 {
 	dsw_select = 0;
 }
-
+#endif
 
 
 /*************************************
@@ -2006,17 +2008,17 @@ static DRIVER_INIT( bullsdrt )
  *************************************/
 
 GAME( 1980, centiped, 0,        centiped, centiped, 0,        ROT270, "Atari",   "Centipede (revision 3)", GAME_SUPPORTS_SAVE)
-GAME( 1980, centiped2,centiped, centiped, centiped, 0,        ROT270, "Atari",   "Centipede (revision 2)", GAME_SUPPORTS_SAVE )
-GAME( 1980, centtime, centiped, centiped, centtime, 0,        ROT270, "Atari",   "Centipede (1 player, timed)", GAME_SUPPORTS_SAVE )
-GAME( 1980, centipdb, centiped, centipdb, centiped, 0,        ROT270, "bootleg", "Centipede (bootleg)", GAME_SUPPORTS_SAVE )
-GAME( 1980, centipdd, centiped, centiped, centiped, 0,        ROT270, "hack",    "Centipede Dux (hack)", GAME_SUPPORTS_SAVE )
-GAME( 1980, caterplr, centiped, caterplr, caterplr, caterplr, ROT270, "bootleg", "Caterpillar", GAME_SUPPORTS_SAVE )
-GAME( 1980, millpac,  centiped, centipdb, centiped, 0,        ROT270, "Valadon Automation", "Millpac", GAME_SUPPORTS_SAVE )
-GAME( 1980, magworm,  centiped, magworm,  magworm,  magworm,  ROT270, "bootleg", "Magic Worm (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, centiped2,centiped, centiped, centiped, 0,        ROT270, "Atari",   "Centipede (revision 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, centtime, centiped, centiped, centtime, 0,        ROT270, "Atari",   "Centipede (1 player, timed)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, centipdb, centiped, centipdb, centiped, 0,        ROT270, "bootleg", "Centipede (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, centipdd, centiped, centiped, centiped, 0,        ROT270, "hack",    "Centipede Dux (hack)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, caterplr, centiped, caterplr, caterplr, caterplr, ROT270, "bootleg", "Caterpillar", GAME_SUPPORTS_SAVE )
+//GAME( 1980, millpac,  centiped, centipdb, centiped, 0,        ROT270, "Valadon Automation", "Millpac", GAME_SUPPORTS_SAVE )
+//GAME( 1980, magworm,  centiped, magworm,  magworm,  magworm,  ROT270, "bootleg", "Magic Worm (bootleg)", GAME_SUPPORTS_SAVE )
 GAME( 1982, milliped, 0,        milliped, milliped, 0,        ROT270, "Atari",   "Millipede", GAME_SUPPORTS_SAVE )
-GAME( 1982, millipdd, milliped, milliped, milliped, 0,        ROT270, "hack",    "Millipede Dux (hack)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, millipdd, milliped, milliped, milliped, 0,        ROT270, "hack",    "Millipede Dux (hack)", GAME_SUPPORTS_SAVE )
 
 GAME( 1980, warlords, 0,        warlords, warlords, 0,        ROT0,   "Atari",   "Warlords", GAME_SUPPORTS_SAVE )
 GAME( 1981, mazeinv,  0,        mazeinv,  mazeinv,  0,        ROT270, "Atari",   "Maze Invaders (prototype)", 0 )
 
-GAME( 1985, bullsdrt, 0,        bullsdrt, bullsdrt, bullsdrt, ROT270, "Shinkai Inc. (Magic Eletronics Inc. licence)", "Bulls Eye Darts", GAME_WRONG_COLORS | GAME_SUPPORTS_SAVE )
+//GAME( 1985, bullsdrt, 0,        bullsdrt, bullsdrt, bullsdrt, ROT270, "Shinkai Inc. (Magic Eletronics Inc. licence)", "Bulls Eye Darts", GAME_WRONG_COLORS | GAME_SUPPORTS_SAVE )

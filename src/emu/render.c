@@ -2584,7 +2584,7 @@ static int texture_get_scaled(render_texture *texture, UINT32 dwidth, UINT32 dhe
 		scaled = &texture->scaled[scalenum];
 
 		/* we need a non-NULL bitmap with matching dest size */
-		if (scaled->bitmap != NULL && dwidth == scaled->bitmap->width && dheight == scaled->bitmap->height)
+		if (scaled != NULL && scaled->bitmap != NULL && dwidth == scaled->bitmap->width && dheight == scaled->bitmap->height)
 			break;
 	}
 
@@ -2601,6 +2601,7 @@ static int texture_get_scaled(render_texture *texture, UINT32 dwidth, UINT32 dhe
 
 		/* throw out any existing entries */
 		scaled = &texture->scaled[lowest];
+
 		if (scaled->bitmap != NULL)
 		{
 			invalidate_all_render_ref(scaled->bitmap);

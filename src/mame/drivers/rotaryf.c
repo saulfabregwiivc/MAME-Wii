@@ -48,23 +48,21 @@ static INTERRUPT_GEN( rotaryf_interrupt )
 static VIDEO_UPDATE( rotaryf )
 {
 	offs_t offs;
-
+	UINT8 *data = (UINT8 *)rotaryf_videoram;
+	
 	for (offs = 0; offs < rotaryf_videoram_size; offs++)
 	{
 		int i;
 
 		UINT8 x = offs << 3;
 		int y = offs >> 5;
-		UINT8 data = rotaryf_videoram[offs];
 
 		for (i = 0; i < 8; i++)
 		{
-			pen_t pen = (data & 0x01) ? RGB_WHITE : RGB_BLACK;
-			*BITMAP_ADDR32(bitmap, y, x) = pen;
-
-			data = data >> 1;
+			*BITMAP_ADDR32(bitmap, y, x) = (*data & (1 << i)) ? RGB_WHITE : RGB_BLACK;
 			x = x + 1;
 		}
+		data++;
 	}
 
 	return 0;

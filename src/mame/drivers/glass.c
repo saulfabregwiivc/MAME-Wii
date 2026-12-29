@@ -7,6 +7,7 @@ Driver by Manuel Abadia <manu@teleline.es>
 The DS5002FP has up to 128KB undumped gameplay code making the game unplayable :_(
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -145,7 +146,7 @@ static INPUT_PORTS_START( glass )
 	PORT_DIPSETTING(       0x03, DEF_STR( Normal ) )
 	PORT_DIPSETTING(       0x01, DEF_STR( Hard ) )
 	PORT_DIPSETTING(       0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c,    0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0c,    0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(       0x0c, "3" )
 	PORT_DIPSETTING(       0x08, "1" )
 	PORT_DIPSETTING(       0x04, "2" )
@@ -322,7 +323,9 @@ static DRIVER_INIT( glass )
 	/* split ROM H11 */
 	glass_ROM16_split_gfx(machine, "gfx2", "gfx1", 0x0200000, 0x0200000, 0x0200000, 0x0300000);
 }
+#endif
 
-GAME( 1993, glass,    0,     glass, glass, glass, ROT0, "Gaelco", "Glass (Ver 1.1)",                GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1993, glass10,  glass, glass, glass, glass, ROT0, "Gaelco", "Glass (Ver 1.0)",                GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1993, glassbrk, glass, glass, glass, glass, ROT0, "Gaelco", "Glass (Ver 1.0, Break Edition)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+
+//GAME( 1993, glass,    0,     glass, glass, glass, ROT0, "Gaelco", "Glass (Ver 1.1)",                GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1993, glass10,  glass, glass, glass, glass, ROT0, "Gaelco", "Glass (Ver 1.0)",                GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1993, glassbrk, glass, glass, glass, glass, ROT0, "Gaelco", "Glass (Ver 1.0, Break Edition)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )

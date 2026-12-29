@@ -97,6 +97,7 @@ device_config *device_list_add(device_config **listheadptr, const device_config 
 	device_config **devptr, **tempdevptr;
 	device_config *device, *tempdevice;
 	UINT32 configlen;
+	int tag_len;
 
 	assert(listheadptr != NULL);
 	assert(type != NULL);
@@ -106,12 +107,17 @@ device_config *device_list_add(device_config **listheadptr, const device_config 
 	for (devptr = listheadptr; *devptr != NULL; devptr = &(*devptr)->next)
 		if (strcmp(tag, (*devptr)->tag) == 0)
 			fatalerror("Attempted to add duplicate device: type=%s tag=%s\n", device_get_name(*devptr), tag);
-
+	
+	/* tag len must be multiple of sizeof(int) to avoid device->inline_config spare address */
+	tag_len = strlen(tag) + 1;
+	if(tag_len % sizeof(int))
+		tag_len += (sizeof(int) -  (tag_len % sizeof(int)));
+	
 	/* get the size of the inline config */
 	configlen = (UINT32)devtype_get_info_int(type, DEVINFO_INT_INLINE_CONFIG_BYTES);
 
 	/* allocate a new device */
-	device = (device_config *)alloc_array_or_die(UINT8, sizeof(*device) + strlen(tag));
+	device = (device_config *)alloc_array_or_die(UINT8, sizeof(*device) + tag_len + configlen);
 
 	/* populate device relationships */
 	device->next = NULL;
@@ -132,9 +138,8 @@ device_config *device_list_add(device_config **listheadptr, const device_config 
 		device->clock = device->owner->clock * ((device->clock >> 12) & 0xfff) / ((device->clock >> 0) & 0xfff);
 	}
 	device->static_config = NULL;
-	/* this can hold floating point values, so make sure it's aligned properly */
-	device->inline_config = (configlen == 0) ? NULL : alloc_array_or_die(UINT8, configlen);
-
+	device->inline_config = (configlen == 0) ? NULL : (device->tag + tag_len);
+	
 	/* ensure live fields are all cleared */
 	device->machine = NULL;
 	device->started = DEVICE_STOPPED;

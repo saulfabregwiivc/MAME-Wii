@@ -33,7 +33,7 @@
 #define UI_MENU_POOL_SIZE		65536
 #define UI_MENU_ALLOC_ITEMS		256
 
-#define VISIBLE_GAMES_IN_LIST	10000
+#define VISIBLE_GAMES_IN_LIST	15
 
 #define MAX_PHYSICAL_DIPS		10
 #define MAX_INPUT_PORTS			32
@@ -295,6 +295,7 @@ static void menu_quit_game(running_machine *machine, ui_menu *menu, void *parame
 static void menu_select_game(running_machine *machine, ui_menu *menu, void *parameter, void *state);
 static void menu_select_game_populate(running_machine *machine, ui_menu *menu, select_game_state *menustate);
 static int CLIB_DECL menu_select_game_driver_compare(const void *elem1, const void *elem2);
+static int CLIB_DECL menu_select_game_name_compare(const void *elem1, const void *elem2);
 static void menu_select_game_build_driver_list(ui_menu *menu, select_game_state *menustate);
 static void menu_select_game_custom_render(running_machine *machine, ui_menu *menu, void *state, void *selectedref, float top, float bottom, float x, float y, float x2, float y2);
 
@@ -1517,9 +1518,10 @@ static void menu_main_populate(running_machine *machine, ui_menu *menu, void *st
 	/* add memory card menu */
 	if (machine->config->memcard_handler != NULL)
 		ui_menu_item_append(menu, "Memory Card", NULL, 0, (void *)menu_memory_card);
-
+#ifndef __WII__
 	/* add reset and exit menus */
 	ui_menu_item_append(menu, "Select New " CAPSTARTGAMENOUN, NULL, 0, (void *)menu_select_game);
+#endif
 }
 
 
@@ -2222,12 +2224,12 @@ static void menu_analog(running_machine *machine, ui_menu *menu, void *parameter
 
 			/* left decrements */
 			case IPT_UI_LEFT:
-				newval -= input_code_pressed(machine, KEYCODE_LSHIFT) ? 10 : 1;
+				newval -= 1;
 				break;
 
 			/* right increments */
 			case IPT_UI_RIGHT:
-				newval += input_code_pressed(machine, KEYCODE_LSHIFT) ? 10 : 1;
+				newval += 1;
 				break;
 		}
 
@@ -2739,26 +2741,12 @@ static void menu_sliders(running_machine *machine, ui_menu *menu, void *paramete
 
 				/* decrease value */
 				case IPT_UI_LEFT:
-					if (input_code_pressed(machine, KEYCODE_LALT) || input_code_pressed(machine, KEYCODE_RALT))
-						increment = -1;
-					else if (input_code_pressed(machine, KEYCODE_LSHIFT) || input_code_pressed(machine, KEYCODE_RSHIFT))
-						increment = (slider->incval > 10) ? -(slider->incval / 10) : -1;
-					else if (input_code_pressed(machine, KEYCODE_LCONTROL) || input_code_pressed(machine, KEYCODE_RCONTROL))
-						increment = -slider->incval * 10;
-					else
-						increment = -slider->incval;
+					increment = -slider->incval;
 					break;
 
 				/* increase value */
 				case IPT_UI_RIGHT:
-					if (input_code_pressed(machine, KEYCODE_LALT) || input_code_pressed(machine, KEYCODE_RALT))
-						increment = 1;
-					else if (input_code_pressed(machine, KEYCODE_LSHIFT) || input_code_pressed(machine, KEYCODE_RSHIFT))
-						increment = (slider->incval > 10) ? (slider->incval / 10) : 1;
-					else if (input_code_pressed(machine, KEYCODE_LCONTROL) || input_code_pressed(machine, KEYCODE_RCONTROL))
-						increment = slider->incval * 10;
-					else
-						increment = slider->incval;
+					increment = slider->incval;
 					break;
 
 				/* restore default */
@@ -3102,7 +3090,7 @@ static void menu_crosshair(running_machine *machine, ui_menu *menu, void *parame
 		crosshair_user_settings settings;
 		crosshair_item_data *data = (crosshair_item_data *)event->itemref;
 		int changed = FALSE;
-		int set_def = FALSE;
+	//	int set_def = FALSE;
 		int newval = data->cur;
 
 		/* retreive the user settings */
@@ -3113,7 +3101,7 @@ static void menu_crosshair(running_machine *machine, ui_menu *menu, void *parame
 			/* if selected, reset to default value */
 			case IPT_UI_SELECT:
 				newval = data->defvalue;
-				set_def = TRUE;
+			//	set_def = TRUE;
 				break;
 
 			/* left decrements */
@@ -3483,9 +3471,10 @@ static void menu_select_game_populate(running_machine *machine, ui_menu *menu, s
 	/* update our driver list if necessary */
 	if (menustate->driverlist[0] == NULL)
 		menu_select_game_build_driver_list(menu, menustate);
-	for (curitem = matchcount = 0; menustate->driverlist[curitem] != NULL && matchcount < VISIBLE_GAMES_IN_LIST; curitem++)
+	for (curitem = matchcount = 0; menustate->driverlist[curitem] != NULL && matchcount < VISIBLE_GAMES_IN_LIST; curitem++) {
 		if (!(menustate->driverlist[curitem]->flags & GAME_NO_STANDALONE))
 			matchcount++;
+	}
 
 	/* if nothing there, add a single multiline item and return */
 	if (matchcount == 0)
@@ -3497,8 +3486,11 @@ static void menu_select_game_populate(running_machine *machine, ui_menu *menu, s
 	}
 
 	/* otherwise, rebuild the match list */
-	if (menustate->search[0] != 0 || menustate->matchlist[0] == NULL || menustate->rerandomize)
+	if (menustate->search[0] != 0 || menustate->matchlist[0] == NULL || menustate->rerandomize) {
 		driver_list_get_approx_matches(menustate->driverlist, menustate->search, matchcount, menustate->matchlist);
+		if(!menustate->rerandomize)
+			qsort(menustate->matchlist,matchcount,sizeof(menustate->matchlist[0]),menu_select_game_name_compare);
+	}
 	menustate->rerandomize = FALSE;
 
 	/* iterate over entries */
@@ -3508,7 +3500,16 @@ static void menu_select_game_populate(running_machine *machine, ui_menu *menu, s
 		if (driver != NULL)
 		{
 			const game_driver *cloneof = driver_get_clone(driver);
-			ui_menu_item_append(menu, driver->name, driver->description, (cloneof == NULL || (cloneof->flags & GAME_IS_BIOS_ROOT)) ? 0 : MENU_FLAG_INVERT, (void *)driver);
+			char tmp_desc[128];
+			char *s;
+			
+			snprintf(tmp_desc,sizeof(tmp_desc),"%s",driver->description);
+			if( (s = strchr(tmp_desc,'(')) != NULL)
+				*s = '\0';
+			if( (s = strchr(tmp_desc,'/')) != NULL)
+				*s = '\0';
+
+			ui_menu_item_append(menu, tmp_desc, driver->name, (cloneof == NULL || (cloneof->flags & GAME_IS_BIOS_ROOT)) ? 0 : MENU_FLAG_INVERT, (void *)driver);
 		}
 	}
 
@@ -3528,13 +3529,24 @@ static void menu_select_game_populate(running_machine *machine, ui_menu *menu, s
     menu_select_game_driver_compare - compare the
     names of two drivers
 -------------------------------------------------*/
-
 static int CLIB_DECL menu_select_game_driver_compare(const void *elem1, const void *elem2)
 {
 	const game_driver **driver1_ptr = (const game_driver **)elem1;
 	const game_driver **driver2_ptr = (const game_driver **)elem2;
 	const char *driver1 = (*driver1_ptr)->name;
 	const char *driver2 = (*driver2_ptr)->name;
+	
+	while (*driver1 == *driver2 && *driver1 != 0)
+		driver1++, driver2++;
+	return *driver1 - *driver2;
+}
+
+static int CLIB_DECL menu_select_game_name_compare(const void *elem1, const void *elem2)
+{
+	const game_driver **driver1_ptr = (const game_driver **)elem1;
+	const game_driver **driver2_ptr = (const game_driver **)elem2;
+	const char *driver1 = (*driver1_ptr)->description;
+	const char *driver2 = (*driver2_ptr)->description;
 
 	while (*driver1 == *driver2 && *driver1 != 0)
 		driver1++, driver2++;
@@ -3615,7 +3627,9 @@ static void menu_select_game_build_driver_list(ui_menu *menu, select_game_state 
 
 static void menu_select_game_custom_render(running_machine *machine, ui_menu *menu, void *state, void *selectedref, float top, float bottom, float origx1, float origy1, float origx2, float origy2)
 {
+#ifndef __WII__
 	select_game_state *menustate = (select_game_state *)state;
+#endif
 	const game_driver *driver;
 	float width, maxwidth;
 	float x1, y1, x2, y2;
@@ -3624,10 +3638,14 @@ static void menu_select_game_custom_render(running_machine *machine, ui_menu *me
 	int line;
 
 	/* display the current typeahead */
+#ifndef __WII__
 	if (menustate->search[0] != 0)
 		sprintf(&tempbuf[0][0], "Type name or select: %s_", menustate->search);
 	else
-		sprintf(&tempbuf[0][0], "Type name or select: _");
+		sprintf(&tempbuf[0][0], "Type name or select: (random)");
+#else
+	sprintf(&tempbuf[0][0], "Choose the game: ");
+#endif
 
 	/* get the size of the text */
 	ui_draw_text_full(&tempbuf[0][0], 0.0f, 0.0f, 1.0f, JUSTIFY_CENTER, WRAP_TRUNCATE,

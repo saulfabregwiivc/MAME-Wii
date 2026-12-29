@@ -96,10 +96,12 @@ static WRITE32_HANDLER( fg_videoram_w )
 	tilemap_mark_tile_dirty(fg_tilemap,offset);
 }
 
+#if 0
 static WRITE32_HANDLER( spotty_soundlatch_w )
 {
 	soundlatch_w(space, 0, (data >> 16) & 0xff);
 }
+#endif
 
 static CUSTOM_INPUT( spriteram_bit_r )
 {
@@ -163,9 +165,8 @@ static ADDRESS_MAP_START( limenko_io_map, ADDRESS_SPACE_IO, 32 )
 	AM_RANGE(0x5000, 0x5003) AM_WRITENOP // sound latch
 ADDRESS_MAP_END
 
-
 /* Spotty memory map */
-
+#if 0
 static ADDRESS_MAP_START( spotty_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x00000000, 0x001fffff) AM_RAM	AM_BASE(&mainram)
 	AM_RANGE(0x40002000, 0x400024d3) AM_RAM //?
@@ -180,7 +181,8 @@ static ADDRESS_MAP_START( spotty_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x8003e000, 0x8003e003) AM_WRITE(spriteram_buffer_w)
 	AM_RANGE(0xfff00000, 0xffffffff) AM_ROM AM_REGION("user1",0)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( spotty_io_map, ADDRESS_SPACE_IO, 32 )
 	AM_RANGE(0x0000, 0x0003) AM_READ_PORT("IN0")
 	AM_RANGE(0x0800, 0x0803) AM_READ_PORT("IN1")
@@ -189,18 +191,22 @@ static ADDRESS_MAP_START( spotty_io_map, ADDRESS_SPACE_IO, 32 )
 	AM_RANGE(0x4800, 0x4803) AM_WRITE(eeprom_w)
 	AM_RANGE(0x5000, 0x5003) AM_WRITE(spotty_soundlatch_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static UINT8 spotty_sound_cmd=0;
+
 static WRITE8_HANDLER( spotty_sound_cmd_w )
 {
 	spotty_sound_cmd = data;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( spotty_sound_cmd_r )
 {
 	return 0; //??? some status bit? if set it executes a jump in the code
 }
-
+#endif
+#if 0
 static READ8_HANDLER( spotty_sound_r )
 {
 	// check spotty_sound_cmd bits...
@@ -210,11 +216,13 @@ static READ8_HANDLER( spotty_sound_r )
 	else
 		return okim6295_r(devtag_get_device(space->machine, "oki"),0);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( spotty_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(MCS51_PORT_P1, MCS51_PORT_P1) AM_READ(spotty_sound_r) AM_DEVWRITE("oki", okim6295_w) //? sound latch and ?
 	AM_RANGE(MCS51_PORT_P3, MCS51_PORT_P3) AM_READWRITE(spotty_sound_cmd_r, spotty_sound_cmd_w) //not sure about anything...
 ADDRESS_MAP_END
+#endif
 
 /*****************************************************************************************************
   VIDEO HARDWARE EMULATION
@@ -567,6 +575,7 @@ static INPUT_PORTS_START( sb2003 )
 	PORT_BIT( 0x5f00ffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spotty )
 	PORT_START("IN0")
 	PORT_BIT( 0x00010000, IP_ACTIVE_LOW, IPT_JOYSTICK_UP )    PORT_NAME("Hold 1")
@@ -604,6 +613,7 @@ static INPUT_PORTS_START( spotty )
 	PORT_BIT( 0x80000000, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0x5f10ffff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 /*****************************************************************************************************
   GRAPHICS DECODES
@@ -656,6 +666,7 @@ static MACHINE_DRIVER_START( limenko )
 	/* sound hardware */
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( spotty )
 	MDRV_CPU_ADD("maincpu", GMS30C2232, 20000000)	/* 20 MHz, no internal multiplier */
 	MDRV_CPU_PROGRAM_MAP(spotty_map)
@@ -688,7 +699,7 @@ static MACHINE_DRIVER_START( spotty )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /*****************************************************************************************************
   ROM LOADING
@@ -776,6 +787,7 @@ ROM_START( sb2003 ) /* No specific Country/Region */
 	// u20 (S-ROM) empty
 ROM_END
 
+#if 0
 ROM_START( sb2003a ) /* Asia Region */
 	ROM_REGION32_BE( 0x200000, "user1", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD16_WORD_SWAP( "sb2003a_05.u6", 0x000000, 0x200000, CRC(265e45a7) SHA1(b9c8b63aa89c08f3d9d404621e301b122f85389a) )
@@ -800,7 +812,7 @@ ROM_START( sb2003a ) /* Asia Region */
 
 	// u20 (S-ROM) empty
 ROM_END
-
+#endif
 /*
 
 Legend Of Heroes
@@ -934,7 +946,7 @@ SW2 = Reset
 * Unpopulated
 
 */
-
+#if 0
 ROM_START( spotty )
 	ROM_REGION32_BE( 0x100000, "user1", ROMREGION_ERASEFF ) /* Hyperstone CPU Code */
 	/* sys_rom1 empty */
@@ -954,8 +966,7 @@ ROM_START( spotty )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "sou_rom1",     0x000000, 0x40000, CRC(5791195b) SHA1(de0df8f89f395cbf3508b01aeea05675e110ad04) )
 ROM_END
-
-
+#endif
 
 static READ32_HANDLER( dynabomb_speedup_r )
 {
@@ -987,6 +998,7 @@ static READ32_HANDLER( sb2003_speedup_r )
 	return mainram[0x135800/4];
 }
 
+#if 0
 static READ32_HANDLER( spotty_speedup_r )
 {
 	if(cpu_get_pc(space->cpu) == 0x8560)
@@ -996,6 +1008,7 @@ static READ32_HANDLER( spotty_speedup_r )
 
 	return mainram[0x6626c/4];
 }
+#endif
 
 static DRIVER_INIT( dynabomb )
 {
@@ -1018,6 +1031,7 @@ static DRIVER_INIT( sb2003 )
 	spriteram_bit = 1;
 }
 
+#if 0
 static DRIVER_INIT( spotty )
 {
 	UINT8 *dst    = memory_region(machine, "gfx1");
@@ -1037,11 +1051,13 @@ static DRIVER_INIT( spotty )
 
 	spriteram_bit = 1;
 }
+#endif
+
 
 GAME( 2000, dynabomb, 0,      limenko, sb2003,   dynabomb, ROT0, "Limenko", "Dynamite Bomber (Korea, Rev 1.5)",   GAME_NO_SOUND )
 GAME( 2000, legendoh, 0,      limenko, legendoh, legendoh, ROT0, "Limenko", "Legend of Heroes",                   GAME_NO_SOUND )
 GAME( 2003, sb2003,   0,      limenko, sb2003,   sb2003,   ROT0, "Limenko", "Super Bubble 2003 (World, Ver 1.0)", GAME_NO_SOUND )
-GAME( 2003, sb2003a,  sb2003, limenko, sb2003,   sb2003,   ROT0, "Limenko", "Super Bubble 2003 (Asia, Ver 1.0)",  GAME_NO_SOUND )
+//GAME( 2003, sb2003a,  sb2003, limenko, sb2003,   sb2003,   ROT0, "Limenko", "Super Bubble 2003 (Asia, Ver 1.0)",  GAME_NO_SOUND )
 
 // this game only use the same graphics chip used in limenko's system
-GAME( 2001, spotty,   0,      spotty,  spotty,   spotty,   ROT0, "Prince Co.", "Spotty (Ver. 2.0.2)",             GAME_NO_SOUND )
+//GAME( 2001, spotty,   0,      spotty,  spotty,   spotty,   ROT0, "Prince Co.", "Spotty (Ver. 2.0.2)",             GAME_NO_SOUND )

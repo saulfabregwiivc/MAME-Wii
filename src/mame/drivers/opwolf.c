@@ -285,8 +285,9 @@ register. So what is controlling priority.
 #include "includes/cchip.h"
 
 int opwolf_region;
-
+#if 0
 static UINT8 *cchip_ram;
+#endif
 static UINT8 adpcm_b[0x08];
 static UINT8 adpcm_c[0x08];
 static UINT32 adpcm_pos[2],adpcm_end[2];
@@ -298,16 +299,18 @@ WRITE16_HANDLER( rainbow_spritectrl_w );
 VIDEO_START( opwolf );
 VIDEO_UPDATE( opwolf );
 
+#if 0
 static READ16_HANDLER( cchip_r )
 {
 	return cchip_ram[offset];
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( cchip_w )
 {
 	cchip_ram[offset] = data &0xff;
 }
-
+#endif
 /**********************************************************
                 GAME INPUTS
 **********************************************************/
@@ -315,11 +318,13 @@ static WRITE16_HANDLER( cchip_w )
 #define P1X_PORT_TAG     "P1X"
 #define P1Y_PORT_TAG     "P1Y"
 
+#if 0
 static READ16_HANDLER( opwolf_in_r )
 {
 	static const char *const inname[2] = { "IN0", "IN1" };
 	return input_port_read(space->machine, inname[offset]);
 }
+#endif
 
 static READ16_HANDLER( opwolf_dsw_r )
 {
@@ -343,16 +348,18 @@ static READ16_HANDLER( opwolf_lightgun_r )
 	return 0xff;
 }
 
+#if 0
 static READ8_HANDLER( z80_input1_r )
 {
 	return input_port_read(space->machine, "IN0");	/* irrelevant mirror ? */
 }
-
+#endif
+#if 0
 static READ8_HANDLER( z80_input2_r )
 {
 	return input_port_read(space->machine, "IN0");	/* needed for coins */
 }
-
+#endif
 
 /******************************************************
                 SOUND
@@ -391,7 +398,7 @@ static ADDRESS_MAP_START( opwolf_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd00000, 0xd03fff) AM_READWRITE(PC090OJ_word_0_r,PC090OJ_word_0_w)	/* sprite ram */
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( opwolfb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x0f0008, 0x0f000b) AM_READ(opwolf_in_r)			/* coins and buttons */
@@ -411,12 +418,12 @@ static ADDRESS_MAP_START( opwolfb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc50000, 0xc50003) AM_WRITE(PC080SN_ctrl_word_0_w)
 	AM_RANGE(0xd00000, 0xd03fff) AM_READWRITE(PC090OJ_word_0_r,PC090OJ_word_0_w)	/* sprite ram */
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
     This extra Z80 substitutes for the c-chip in the bootleg
  */
-
+#if 0
 static ADDRESS_MAP_START( opwolfb_sub_z80_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8800, 0x8800) AM_READ(z80_input1_r)	/* read at PC=$637: poked to $c004 */
@@ -425,7 +432,7 @@ static ADDRESS_MAP_START( opwolfb_sub_z80_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa000) AM_WRITENOP	/* IRQ acknowledge (unimplemented) */
 	AM_RANGE(0xc000, 0xc7ff) AM_RAM AM_BASE(&cchip_ram)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************/
 
@@ -604,20 +611,22 @@ static INPUT_PORTS_START( opwolf )
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, 1.0, 0.0, 0) PORT_SENSITIVITY(25) PORT_KEYDELTA(15) PORT_PLAYER(1)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( opwolfu )
 	PORT_INCLUDE( opwolf )
 
 	PORT_MODIFY( "DSWA" )
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( opwolfb )
 	PORT_INCLUDE( opwolf )
 
 	PORT_MODIFY( "DSWB" )
 	PORT_DIPUNUSED( 0x80, IP_ACTIVE_LOW )                        /* see notes */
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************
                 GFX DECODING
@@ -645,6 +654,7 @@ static const gfx_layout tilelayout =
 	128*8	/* every sprite takes 128 consecutive bytes */
 };
 
+#if 0
 static const gfx_layout charlayout_b =
 {
 	8,8,	/* 8*8 characters */
@@ -655,7 +665,8 @@ static const gfx_layout charlayout_b =
 	{ 0*32, 1*32, 2*32, 3*32, 4*32, 5*32, 6*32, 7*32 },
 	32*8	/* every sprite takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout tilelayout_b =
 {
 	16,16,	/* 16*16 sprites */
@@ -666,17 +677,19 @@ static const gfx_layout tilelayout_b =
 	{ 0*64, 1*64, 2*64, 3*64, 4*64, 5*64, 6*64, 7*64, 8*64, 9*64, 10*64, 11*64, 12*64, 13*64, 14*64, 15*64 },
 	128*8	/* every sprite takes 128 consecutive bytes */
 };
+#endif
 
 static GFXDECODE_START( opwolf )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout,  0, 256 )	/* sprites */
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,  0, 256 )	/* scr tiles */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( opwolfb )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout_b,  0, 256 )	/* sprites */
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout_b,  0, 256 )	/* scr tiles */
 GFXDECODE_END
-
+#endif
 
 /**************************************************************
                  YM2151 (SOUND)
@@ -757,7 +770,7 @@ static MACHINE_DRIVER_START( opwolf )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.60)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( opwolfb ) /* OSC clocks unknown for the bootleg, but changed to match original sets */
 
 	/* basic machine hardware */
@@ -808,7 +821,7 @@ static MACHINE_DRIVER_START( opwolfb ) /* OSC clocks unknown for the bootleg, bu
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.60)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.60)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                     DRIVERS
@@ -839,7 +852,7 @@ ROM_END
    copyright strings, however, it is not the region byte.  This set came from a 100% legitimate Taito PCB with
    original labels.  It would be easy just to write this off as a bad read / hacked rom but the bootleg version
    has exactly the same change and the label is different (b20-17 instead of b20-20) so this seems unlikely */
-
+#if 0
 ROM_START( opwolfa )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "b20-05-02.40",  0x00000, 0x10000, CRC(3ffbfe3a) SHA1(e41257e6af18bab4e36267a0c25a6aaa742972d2) )
@@ -860,7 +873,8 @@ ROM_START( opwolfa )
 	ROM_REGION( 0x80000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "b20-08.21",  0x00000, 0x80000, CRC(f3e19c64) SHA1(39d48645f776c9c2ade537d959ecc6f9dc6dfa1b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( opwolfj )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "b20-05-02.40",  0x00000, 0x10000, CRC(3ffbfe3a) SHA1(e41257e6af18bab4e36267a0c25a6aaa742972d2) )
@@ -881,7 +895,8 @@ ROM_START( opwolfj )
 	ROM_REGION( 0x80000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "b20-08.21",  0x00000, 0x80000, CRC(f3e19c64) SHA1(39d48645f776c9c2ade537d959ecc6f9dc6dfa1b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( opwolfu ) /* Taito TC0030 C-Chip labeled B20-18 (yes, it has a specific label on it) */
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "b20-05-02.40",  0x00000, 0x10000, CRC(3ffbfe3a) SHA1(e41257e6af18bab4e36267a0c25a6aaa742972d2) )
@@ -902,7 +917,8 @@ ROM_START( opwolfu ) /* Taito TC0030 C-Chip labeled B20-18 (yes, it has a specif
 	ROM_REGION( 0x80000, "adpcm", 0 )	/* ADPCM samples */
 	ROM_LOAD( "b20-08.21",  0x00000, 0x80000, CRC(f3e19c64) SHA1(39d48645f776c9c2ade537d959ecc6f9dc6dfa1b) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( opwolfb )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 256k for 68000 code */
 	ROM_LOAD16_BYTE( "opwlfb.12",  0x00000, 0x10000, CRC(d87e4405) SHA1(de8a7763acd57293fbbff609e949ecd66c0f9234) )
@@ -947,7 +963,7 @@ ROM_START( opwolfb )
 	ROM_LOAD16_BYTE( "opwlfb.23",   0x40001, 0x10000, CRC(a874c703) SHA1(c9d6074265f5d5028c69c81eaba29fa178943341) )
 	ROM_LOAD16_BYTE( "opwlfb.22",   0x60001, 0x10000, CRC(9228481f) SHA1(8160f919f5e6a347c915a2bd7488b488fe2401bc) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( opwolf )
 {
@@ -964,7 +980,7 @@ static DRIVER_INIT( opwolf )
 	memory_configure_bank(machine, 10, 0, 4, memory_region(machine, "audiocpu") + 0x10000, 0x4000);
 }
 
-
+#if 0
 static DRIVER_INIT( opwolfb )
 {
 	UINT16* rom=(UINT16*)memory_region(machine, "maincpu");
@@ -977,11 +993,12 @@ static DRIVER_INIT( opwolfb )
 
 	memory_configure_bank(machine, 10, 0, 4, memory_region(machine, "audiocpu") + 0x10000, 0x4000);
 }
+#endif
 
 
 /*    year  rom       parent    machine   inp       init */
 GAME( 1987, opwolf,   0,        opwolf,   opwolf,   opwolf,   ROT0, "Taito Corporation Japan", "Operation Wolf (World, set 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1987, opwolfa,  opwolf,   opwolf,   opwolf,   opwolf,   ROT0, "Taito Corporation Japan", "Operation Wolf (World, set 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1987, opwolfj,  opwolf,   opwolf,   opwolf,   opwolf,   ROT0, "Taito Corporation", "Operation Wolf (Japan)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1987, opwolfu,  opwolf,   opwolf,   opwolfu,  opwolf,   ROT0, "Taito America Corporation", "Operation Wolf (US)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1987, opwolfb,  opwolf,   opwolfb,  opwolfb,  opwolfb,  ROT0, "[Taito] (Bear Corporation Korea bootleg)", "Operation Bear (bootleg of Operation Wolf)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1987, opwolfa,  opwolf,   opwolf,   opwolf,   opwolf,   ROT0, "Taito Corporation Japan", "Operation Wolf (World, set 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1987, opwolfj,  opwolf,   opwolf,   opwolf,   opwolf,   ROT0, "Taito Corporation", "Operation Wolf (Japan)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1987, opwolfu,  opwolf,   opwolf,   opwolfu,  opwolf,   ROT0, "Taito America Corporation", "Operation Wolf (US)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1987, opwolfb,  opwolf,   opwolfb,  opwolfb,  opwolfb,  ROT0, "[Taito] (Bear Corporation Korea bootleg)", "Operation Bear (bootleg of Operation Wolf)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )

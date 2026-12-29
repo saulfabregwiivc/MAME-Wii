@@ -7,6 +7,7 @@ Driver by Manuel Abadia <manu@teleline.es>
 The DS5002FP has 32KB undumped gameplay code making the game unplayable :_(
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -240,6 +241,8 @@ ROM_START( targetha )
 	ROM_RELOAD(					0x040000, 0x080000 )
 	ROM_LOAD( "targeth.c3",		0x0c0000, 0x080000, CRC(d4c771df) SHA1(7cc0a86ef6aa3d26ab8f19d198f62112bf012870) )
 ROM_END
+#endif
 
-GAME( 1994, targeth,  0,       targeth, targeth, 0, ROT0, "Gaelco", "Target Hits (ver 1.1)", GAME_UNEMULATED_PROTECTION )
-GAME( 1994, targetha, targeth, targeth, targeth, 0, ROT0, "Gaelco", "Target Hits (ver 1.0)", GAME_UNEMULATED_PROTECTION )
+
+//GAME( 1994, targeth,  0,       targeth, targeth, 0, ROT0, "Gaelco", "Target Hits (ver 1.1)", GAME_UNEMULATED_PROTECTION )
+//GAME( 1994, targetha, targeth, targeth, targeth, 0, ROT0, "Gaelco", "Target Hits (ver 1.0)", GAME_UNEMULATED_PROTECTION )

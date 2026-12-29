@@ -14,6 +14,7 @@ RAM: 411A (x48)
 XTal: 20.0
 
 **********************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/i8085/i8085.h"
@@ -457,7 +458,8 @@ static DRIVER_INIT( wldarrow )
 	for (i = 0; i < 0x3000; i++)
 		rom[i] ^= 0xff;
 }
+#endif
 
 
-GAME( 1982, wldarrow,  0, wldarrow, wldarrow, wldarrow, ROT0, "Meyco Games", "Wild Arrow (Standard V4.8)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 198?, mdrawpkr,  0, wldarrow, mdrawpkr, wldarrow, ROT0, "Meyco Games", "Draw Poker Joker's Wild", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
+//GAME( 1982, wldarrow,  0, wldarrow, wldarrow, wldarrow, ROT0, "Meyco Games", "Wild Arrow (Standard V4.8)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 198?, mdrawpkr,  0, wldarrow, mdrawpkr, wldarrow, ROT0, "Meyco Games", "Draw Poker Joker's Wild", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )

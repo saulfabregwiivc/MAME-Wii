@@ -272,27 +272,31 @@ static INTERRUPT_GEN( karatour_interrupt )
 	}
 }
 
+#if 0
 static emu_timer *mouja_irq_timer;
-
+#endif
+#if 0
 static TIMER_CALLBACK( mouja_irq_callback )
 {
 	requested_int[0] = 1;
 	update_irq_state(machine);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( mouja_irq_timer_ctrl_w )
 {
 	double freq = 58.0 + (0xff - (data & 0xff)) / 2.2;					/* 0xff=58Hz, 0x80=116Hz? */
 	timer_adjust_periodic(mouja_irq_timer, attotime_zero, 0, ATTOTIME_IN_HZ(freq));
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( mouja_interrupt )
 {
 	requested_int[1] = 1;
 	update_irq_state(device->machine);
 }
-
-
+#endif
+#if 0
 static INTERRUPT_GEN( gakusai_interrupt )
 {
 	switch ( cpu_getiloops(device) )
@@ -303,7 +307,8 @@ static INTERRUPT_GEN( gakusai_interrupt )
 			break;
 	}
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( dokyusei_interrupt )
 {
 	switch ( cpu_getiloops(device) )
@@ -318,6 +323,7 @@ static INTERRUPT_GEN( dokyusei_interrupt )
 			break;
 	}
 }
+#endif
 
 static void ymf278b_interrupt(const device_config *device, int active)
 {
@@ -899,8 +905,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                     Daitoride (alt hardware)
 ***************************************************************************/
-
-
+#if 0
 static ADDRESS_MAP_START( daitoa_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM													// ROM
 	AM_RANGE(0xf00000, 0xf0ffff) AM_RAM 												// RAM
@@ -929,7 +934,7 @@ static ADDRESS_MAP_START( daitoa_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x200006, 0x200007) AM_READNOP												//
 	AM_RANGE(0x200002, 0x200009) AM_WRITE(metro_coin_lockout_4words_w)					// Coin Lockout
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Bang Bang Ball
@@ -969,7 +974,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                 Battle Bubble
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( batlbubl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM													// ROM
 	AM_RANGE(0x100000, 0x11ffff) AM_RAM_WRITE(metro_vram_0_w) AM_BASE(&metro_vram_0)	// Layer 0
@@ -999,7 +1004,7 @@ static ADDRESS_MAP_START( batlbubl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xf00000, 0xf0ffff) AM_RAM													// RAM
 	AM_RANGE(0xf10000, 0xf10fff) AM_RAM													// RAM (bug in the ram test routine)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Dai Toride
@@ -1037,7 +1042,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                 Dharma Doujou
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( dharma_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM													// ROM
 	AM_RANGE(0x400000, 0x40ffff) AM_RAM													// RAM
@@ -1065,7 +1070,7 @@ static ADDRESS_MAP_START( dharma_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00006, 0xc00007) AM_READ_PORT("IN2")
 	AM_RANGE(0xc00002, 0xc00009) AM_WRITE(metro_coin_lockout_4words_w)					// Coin Lockout
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Karate Tournament
@@ -1127,7 +1132,7 @@ ADDRESS_MAP_END
 ***************************************************************************/
 
 /* same limited tilemap access as karatour */
-
+#if 0
 static ADDRESS_MAP_START( kokushi_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM													// ROM
 	AM_RANGE(0x7fc000, 0x7fffff) AM_RAM													// RAM
@@ -1154,12 +1159,12 @@ static ADDRESS_MAP_START( kokushi_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00004, 0xc00005) AM_READ_PORT("DSW0")
 	AM_RANGE(0xc00002, 0xc00009) AM_WRITE(metro_coin_lockout_4words_w	)				// Coin Lockout
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Last Fortress
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( lastfort_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM													// ROM
 	AM_RANGE(0x400000, 0x40ffff) AM_RAM													// RAM
@@ -1190,10 +1195,11 @@ static ADDRESS_MAP_START( lastfort_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc0000c, 0xc0000d) AM_READ_PORT("DSW1")									//
 	AM_RANGE(0xc0000e, 0xc0000f) AM_READ_PORT("IN3")									//
 ADDRESS_MAP_END
-
+#endif
 /* the German version is halfway between lastfort and ladykill (karatour) memory maps */
 
 /* todo: clean up input reads etc. */
+#if 0
 static ADDRESS_MAP_START( lastforg_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM													// ROM
 	AM_RANGE(0x400000, 0x400001) AM_READWRITE(metro_soundstatus_r,metro_soundstatus_w)	// From / To Sound CPU
@@ -1223,20 +1229,22 @@ static ADDRESS_MAP_START( lastforg_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x8f88ac, 0x8f88ad) AM_WRITEONLY AM_BASE(&metro_screenctrl)				// Screen Control
 	AM_RANGE(0xc00000, 0xc0ffff) AM_RAM 												// RAM
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Mahjong Gakuensai
 ***************************************************************************/
-
+#if 0
 static int gakusai_oki_bank_lo, gakusai_oki_bank_hi;
-
+#endif
+#if 0
 static void gakusai_oki_bank_set(const device_config *device)
 {
 	int bank = (gakusai_oki_bank_lo & 7) + (gakusai_oki_bank_hi & 1) * 8;
 	okim6295_set_bank_base(device, bank * 0x40000);
 }
-
+#endif
+#if 0
 static WRITE16_DEVICE_HANDLER( gakusai_oki_bank_hi_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1245,7 +1253,8 @@ static WRITE16_DEVICE_HANDLER( gakusai_oki_bank_hi_w )
 		gakusai_oki_bank_set(device);
 	}
 }
-
+#endif
+#if 0
 static WRITE16_DEVICE_HANDLER( gakusai_oki_bank_lo_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1254,9 +1263,11 @@ static WRITE16_DEVICE_HANDLER( gakusai_oki_bank_lo_w )
 		gakusai_oki_bank_set(device);
 	}
 }
-
+#endif
+#if 0
 static UINT16 *gakusai_input_sel;
-
+#endif
+#if 0
 static READ16_HANDLER( gakusai_input_r )
 {
 	UINT16 input_sel = (*gakusai_input_sel) ^ 0x3e;
@@ -1268,12 +1279,14 @@ static READ16_HANDLER( gakusai_input_r )
 	if (input_sel & 0x0020)	return input_port_read(space->machine, "KEY4");
 	return 0xffff;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( gakusai_eeprom_r )
 {
 	return eeprom_read_bit() & 1;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( gakusai_eeprom_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1288,7 +1301,8 @@ static WRITE16_HANDLER( gakusai_eeprom_w )
 		eeprom_set_clock_line((data & 0x02) ? ASSERT_LINE : CLEAR_LINE );
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( gakusai_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM													// ROM
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM													// RAM
@@ -1320,12 +1334,12 @@ static ADDRESS_MAP_START( gakusai_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00000, 0xc00001) AM_READWRITE(gakusai_eeprom_r,gakusai_eeprom_w)		// EEPROM
 	AM_RANGE(0xd00000, 0xd00001) AM_DEVWRITE("oki", gakusai_oki_bank_hi_w)
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Mahjong Gakuensai 2
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( gakusai2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM													// ROM
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM													// RAM
@@ -1358,12 +1372,12 @@ static ADDRESS_MAP_START( gakusai2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00000, 0xc00003) AM_DEVWRITE8("ym", ym2413_w, 0x00ff)
 	AM_RANGE(0xe00000, 0xe00001) AM_READWRITE(gakusai_eeprom_r,gakusai_eeprom_w)		// EEPROM
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                         Mahjong Doukyuusei Special
 ***************************************************************************/
-
+#if 0
 static READ16_HANDLER( dokyusp_eeprom_r )
 {
 	// clock line asserted: write latch or select next bit to read
@@ -1372,7 +1386,8 @@ static READ16_HANDLER( dokyusp_eeprom_r )
 
 	return eeprom_read_bit() & 1;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( dokyusp_eeprom_bit_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1385,7 +1400,8 @@ static WRITE16_HANDLER( dokyusp_eeprom_bit_w )
 		eeprom_set_clock_line(ASSERT_LINE);
 	}
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( dokyusp_eeprom_reset_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1394,7 +1410,8 @@ static WRITE16_HANDLER( dokyusp_eeprom_reset_w )
 		eeprom_set_cs_line((data & 0x01) ? CLEAR_LINE : ASSERT_LINE);
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( dokyusp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM													// ROM
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM													// RAM
@@ -1426,12 +1443,12 @@ static ADDRESS_MAP_START( dokyusp_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00000, 0xc00001) AM_WRITE(dokyusp_eeprom_reset_w)						// EEPROM
 	AM_RANGE(0xd00000, 0xd00001) AM_READWRITE(dokyusp_eeprom_r,dokyusp_eeprom_bit_w)	// EEPROM
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Mahjong Doukyuusei
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( dokyusei_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM													// ROM
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM													// RAM
@@ -1466,7 +1483,7 @@ static ADDRESS_MAP_START( dokyusei_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc00000, 0xc00003) AM_DEVWRITE8("ym", ym2413_w, 0x00ff)					//
 	AM_RANGE(0xd00000, 0xd00001) AM_DEVREADWRITE8("oki", okim6295_r,okim6295_w, 0x00ff)	// Sound
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Pang Pom's
@@ -1507,7 +1524,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                 Poitto!
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( poitto_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM													// ROM
 	AM_RANGE(0x400000, 0x40ffff) AM_RAM													// RAM
@@ -1535,7 +1552,7 @@ static ADDRESS_MAP_START( poitto_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800006, 0x800007) AM_READ_PORT("IN2")
 	AM_RANGE(0x800002, 0x800009) AM_WRITE(metro_coin_lockout_4words_w)					// Coin Lockout
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Sky Alert
@@ -1609,7 +1626,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                             Toride II Adauchi Gaiden
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( toride2g_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM													// ROM
 	AM_RANGE(0x400000, 0x4cffff) AM_RAM													// RAM (4xc000-4xffff mirrored?)
@@ -1639,7 +1656,7 @@ static ADDRESS_MAP_START( toride2g_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800002, 0x800009) AM_WRITE(metro_coin_lockout_4words_w)					// Coin Lockout
 
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Blazing Tornado
@@ -1719,13 +1736,14 @@ ADDRESS_MAP_END
 /***************************************************************************
                                     Mouja
 ***************************************************************************/
-
+#if 0
 static WRITE16_DEVICE_HANDLER( mouja_sound_rombank_w )
 {
 	if (ACCESSING_BITS_0_7)
 		okim6295_set_bank_base(devtag_get_device(device->machine, "oki"), ((data >> 3) & 0x07) * 0x40000);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mouja_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM													// ROM
 	AM_RANGE(0xf00000, 0xf0ffff) AM_RAM													// RAM
@@ -1752,7 +1770,7 @@ static ADDRESS_MAP_START( mouja_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x479700, 0x479713) AM_WRITEONLY AM_BASE(&metro_videoregs)					// Video Registers
 	AM_RANGE(0x800000, 0x800001) AM_DEVWRITE("oki", mouja_sound_rombank_w)
 	AM_RANGE(0xc00000, 0xc00003) AM_DEVWRITE8("ym", ym2413_w, 0x00ff)
-	AM_RANGE(0xd00000, 0xd00001) AM_DEVREADWRITE8("oki", okim6295_r,okim6295_w, 0x00ff)
+	AM_RANGE(0xd00000, 0xd00001) AM_DEVREADWRITE8("oki", okim6295_r,okim6295_w, 0xffff)
 #if 0
 	AM_RANGE(0x460000, 0x46ffff) AM_READ(metro_bankedrom_r)								// Banked ROM
 	AM_RANGE(0x478840, 0x47884d) AM_WRITE(metro_blitter_w) AM_BASE(&metro_blitter_regs)	// Tiles Blitter
@@ -1760,19 +1778,20 @@ static ADDRESS_MAP_START( mouja_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x800002, 0x800009) AM_WRITE(metro_coin_lockout_4words_w)					// Coin Lockout
 #endif
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Puzzlet
 ***************************************************************************/
-
+#if 0
 static WRITE16_HANDLER( puzzlet_irq_enable_w )
 {
 	if (ACCESSING_BITS_0_7)
 		*metro_irq_enable = data^0xffff;
 }
-
+#endif
 // H8/3007 CPU
+#if 0
 static ADDRESS_MAP_START( puzzlet_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x1fffff ) AM_ROM
 	AM_RANGE( 0x430000, 0x433fff ) AM_RAM
@@ -1813,19 +1832,20 @@ static ADDRESS_MAP_START( puzzlet_map, ADDRESS_SPACE_PROGRAM, 16 )
 
 	AM_RANGE( 0x7f88a2, 0x7f88a3 ) AM_READ( metro_irq_cause_r )	// IRQ Cause
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( puzzlet_portb_w )
 {
 //  popmessage("PORTB %02x",data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( puzzlet_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE( H8_PORT_7,	H8_PORT_7	)	AM_READ_PORT("IN2")
 	AM_RANGE( H8_SERIAL_1,	H8_SERIAL_1	)	AM_READ_PORT("IN0")		// coin
 	AM_RANGE( H8_PORT_B,	H8_PORT_B	)	AM_READ_PORT("DSW0") AM_WRITE( puzzlet_portb_w )
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
 
@@ -1927,7 +1947,7 @@ static INPUT_PORTS_START( balcube )
 	PORT_DIPNAME( 0x0400, 0x0400, "2 Players Game" )
 	PORT_DIPSETTING(      0x0000, "1 Credit" )
 	PORT_DIPSETTING(      0x0400, "2 Credits" )
-	PORT_DIPNAME( 0x0800, 0x0800, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0800, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0800, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPNAME( 0x1000, 0x1000, DEF_STR( Allow_Continue ) )
@@ -1967,7 +1987,7 @@ static INPUT_PORTS_START( bangball )
 	PORT_DIPSETTING(      0x0300, DEF_STR( Normal )  )
 	PORT_DIPSETTING(      0x0100, DEF_STR( Hard )    )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c00, 0x0c00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c00, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0800, "2" )
 	PORT_DIPSETTING(      0x0400, "3" )
 	PORT_DIPSETTING(      0x0c00, "4" )
@@ -1992,7 +2012,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Battle Bubble
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( batlbubl )
 	PORT_START("IN1")
 	JOY_LSB(1, BUTTON1, UNKNOWN, UNKNOWN, UNKNOWN)
@@ -2004,7 +2024,7 @@ static INPUT_PORTS_START( batlbubl )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal )  )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Hard )    )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x000c, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x0004, "3" )
 	PORT_DIPSETTING(      0x000c, "4" )
@@ -2097,7 +2117,7 @@ static INPUT_PORTS_START( batlbubl )
     PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
     PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                             Blazing Tornado
 ***************************************************************************/
@@ -2218,7 +2238,7 @@ INPUT_PORTS_END
 /***************************************************************************
                             Grand Striker 2
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( gstrik2 )
 	PORT_START("DSW0")
 	PORT_DIPNAME( 0x0003, 0x0003, "Player Vs Com" )
@@ -2350,7 +2370,7 @@ static INPUT_PORTS_START( gstrik2 )
 	PORT_BIT( 0x0040, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                                 Dai Toride
 ***************************************************************************/
@@ -2366,6 +2386,7 @@ INPUT_PORTS_END
      On  On    Continue, Retry level
 
 */
+#if 0
 static INPUT_PORTS_START( daitorid )
 	PORT_START("IN0") // $c00000
 	COINS_SOUND
@@ -2404,7 +2425,7 @@ static INPUT_PORTS_START( daitorid )
 	PORT_START("IN2") // $c00006
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Dharma Doujou
@@ -2417,6 +2438,7 @@ INPUT_PORTS_END
 
    Even if there are 4 "tables" the 2 first ones and the 2 last ones
    contains the same values for the timer. */
+#if 0
 static INPUT_PORTS_START( dharma )
 	PORT_START("IN0") //$c00000
 	COINS_SOUND
@@ -2454,7 +2476,7 @@ static INPUT_PORTS_START( dharma )
 	PORT_START("IN2") // $c00006
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                                 Gun Master
 ***************************************************************************/
@@ -2484,7 +2506,7 @@ static INPUT_PORTS_START( gunmast )
 	PORT_DIPNAME( 0x1000, 0x1000, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x1000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x2000, 0x2000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x2000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x2000, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPNAME( 0x4000, 0x4000, DEF_STR( Unused ) ) /* Listed as "Unused" */
@@ -2512,7 +2534,7 @@ static INPUT_PORTS_START( karatour )
 	COINS
 
 	PORT_START("DSW0") // $400006
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0001, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
@@ -2576,7 +2598,7 @@ static INPUT_PORTS_START( ladykill )
 	COINS
 
 	PORT_START("DSW0")	// $400006
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0001, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
@@ -2628,6 +2650,7 @@ static INPUT_PORTS_START( ladykill )
 INPUT_PORTS_END
 
 /* Same as 'ladykill' but NO "Nudity" Dip Switch */
+#if 0
 static INPUT_PORTS_START( moegonta )
 	PORT_INCLUDE( ladykill )
 
@@ -2636,7 +2659,7 @@ static INPUT_PORTS_START( moegonta )
 	PORT_DIPSETTING(      0x0010, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Last Fortress
@@ -2646,7 +2669,7 @@ INPUT_PORTS_END
    So WHY can't the game display cards instead of mahjong tiles ?
    Is it due to different GFX ROMS or to an emulation bug ?
 */
-
+#if 0
 static INPUT_PORTS_START( lastfort )
 	PORT_START("IN0")	/*$c00004*/
 	COINS
@@ -2688,13 +2711,14 @@ static INPUT_PORTS_START( lastfort )
 	PORT_START("IN3")	// $c0000e
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Last Fortress (Erotic)
 ***************************************************************************/
 
 /* Same as 'lastfort' but WORKING "Tiles" Dip Switch */
+#if 0
 static INPUT_PORTS_START( lastfero )
 	PORT_INCLUDE( lastfort )
 
@@ -2708,12 +2732,12 @@ static INPUT_PORTS_START( lastfero )
 	PORT_DIPSETTING(      0x0080, "Mahjong" )
 	PORT_DIPSETTING(      0x0000, "Cards" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Mahjong Doukyuusei
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( mj_panel )
 	PORT_START("KEY0")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -2773,7 +2797,8 @@ static INPUT_PORTS_START( mj_panel )
 	PORT_BIT( 0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dokyusei )
 	PORT_INCLUDE( mj_panel )
 
@@ -2826,25 +2851,25 @@ static INPUT_PORTS_START( dokyusei )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                         Mahjong Gakuensai 1 & 2
 ***************************************************************************/
 
 /* Same as dokyusei, without the DSWs (these games have an eeprom) */
-
+#if 0
 static INPUT_PORTS_START( gakusai )
 
 	PORT_INCLUDE( mj_panel )
 
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                     Mouja
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( mouja )
 	PORT_START("IN0") //$478880
 	PORT_BIT(  0x0001, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -2924,7 +2949,7 @@ static INPUT_PORTS_START( mouja )
 	PORT_START("IN2") //$478886
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Pang Pom's
@@ -2949,7 +2974,7 @@ static INPUT_PORTS_START( pangpoms )
 	PORT_DIPSETTING(      0x0001, "Slow"    )	// 90
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal )  )	// 120
 	PORT_DIPSETTING(      0x0002, "Fast"    )	// 150
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x000c, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0008, "1" )
 	PORT_DIPSETTING(      0x0004, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
@@ -2974,7 +2999,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Poitto!
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( poitto )
 	PORT_START("IN0") //$800000
 	COINS_SOUND
@@ -3013,12 +3038,12 @@ static INPUT_PORTS_START( poitto )
 	PORT_START("IN2") //$800006
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Puzzlet
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( puzzlet )
 	PORT_START("IN0")		// IN0 - ser B
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -3078,7 +3103,7 @@ static INPUT_PORTS_START( puzzlet )
 	PORT_DIPUNKNOWN( 0x4000, 0x4000 )
 	PORT_DIPUNKNOWN( 0x8000, 0x8000 )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Puzzli
@@ -3127,7 +3152,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Sankokushi
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( 3kokushi )
 	PORT_START("IN0") //$c00000
 	COINS_SOUND
@@ -3184,12 +3209,12 @@ static INPUT_PORTS_START( 3kokushi )
 	PORT_DIPSETTING(      0xc000, "3" )
 	PORT_DIPSETTING(      0x8000, "4" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Pururun
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( pururun )
 	PORT_START("IN0") //$400000
 	COINS_SOUND
@@ -3228,7 +3253,7 @@ static INPUT_PORTS_START( pururun )
 	PORT_START("IN2")	// IN3 - $400006
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Sky Alert
@@ -3268,7 +3293,7 @@ static INPUT_PORTS_START( skyalert )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x000c, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0008, "1" )
 	PORT_DIPSETTING(      0x0004, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
@@ -3298,6 +3323,7 @@ INPUT_PORTS_END
    All I can tell is that is that it affects the levels which are
    proposed, but there is no evidence that one "table" is harder
    than another. */
+#if 0
 static INPUT_PORTS_START( toride2g )
 	PORT_START("IN0") //$800000
 	COINS_SOUND
@@ -3336,7 +3362,7 @@ static INPUT_PORTS_START( toride2g )
 	PORT_START("IN2") //$800006
 	PORT_BIT(  0xffff, IP_ACTIVE_LOW, IPT_UNKNOWN )	// BIT 6 !?
 INPUT_PORTS_END
-
+#endif
 
 
 /***************************************************************************
@@ -3355,10 +3381,13 @@ static GFXLAYOUT_RAW( layout_8x8x4, 4, 8, 8, 4*8, 32*8 )
 static GFXLAYOUT_RAW( layout_8x8x8h, 8, 8, 8, 8*8, 32*8 )
 
 /* 16x16x4 tiles for later games */
+#if 0
 static GFXLAYOUT_RAW( layout_16x16x4q, 4, 16, 16, 8*8, 32*8 )
-
+#endif
 /* 16x16x8 tiles for later games */
+#if 0
 static GFXLAYOUT_RAW( layout_16x16x8o, 8, 16, 16, 16*8, 32*8 )
+#endif
 
 static const gfx_layout layout_053936 =
 {
@@ -3371,6 +3400,7 @@ static const gfx_layout layout_053936 =
 	8*8*8
 };
 
+#if 0
 static const gfx_layout layout_053936_16 =
 {
 	16,16,
@@ -3386,6 +3416,7 @@ static const gfx_layout layout_053936_16 =
 	},
 	8*8*8*4
 };
+#endif
 
 static GFXDECODE_START( 14100 )
 	GFXDECODE_ENTRY( "gfx1", 0, layout_8x8x4,    0x0, 0x200 ) // [0] 4 Bit Tiles
@@ -3402,19 +3433,21 @@ static GFXDECODE_START( blzntrnd )
 	GFXDECODE_ENTRY( "gfx3", 0, layout_053936,   0x0,  0x20 ) // [2] 053936 Tiles
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( gstrik2 )
 	GFXDECODE_ENTRY( "gfx1", 0, layout_8x8x4,    0x0, 0x200 ) // [0] 4 Bit Tiles
 	GFXDECODE_ENTRY( "gfx1", 0, layout_8x8x8h,   0x0,  0x20 ) // [1] 8 Bit Tiles
 	GFXDECODE_ENTRY( "gfx3", 0, layout_053936_16,0x0,  0x20 ) // [2] 053936 Tiles
 GFXDECODE_END
-
+#endif
+#if 0
 static GFXDECODE_START( 14300 )
 	GFXDECODE_ENTRY( "gfx1", 0, layout_8x8x4,    0x0, 0x200 ) // [0] 4 Bit Tiles
 	GFXDECODE_ENTRY( "gfx1", 0, layout_8x8x8h,   0x0,  0x20 ) // [1] 8 Bit Tiles
 	GFXDECODE_ENTRY( "gfx1", 0, layout_16x16x4q, 0x0, 0x200 ) // [2] 4 Bit Tiles 16x16
 	GFXDECODE_ENTRY( "gfx1", 0, layout_16x16x8o, 0x0, 0x200 ) // [2] 8 Bit Tiles 16x16
 GFXDECODE_END
-
+#endif
 
 /***************************************************************************
 
@@ -3462,7 +3495,7 @@ static MACHINE_DRIVER_START( balcube )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( daitoa )
 
 	/* basic machine hardware */
@@ -3494,6 +3527,7 @@ static MACHINE_DRIVER_START( daitoa )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( bangball )
 
@@ -3527,7 +3561,7 @@ static MACHINE_DRIVER_START( bangball )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( batlbubl )
 
 	/* basic machine hardware */
@@ -3559,6 +3593,7 @@ static MACHINE_DRIVER_START( batlbubl )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( daitorid )
 
@@ -3602,7 +3637,7 @@ static MACHINE_DRIVER_START( daitorid )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.40)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( dharma )
 
 	/* basic machine hardware */
@@ -3643,7 +3678,7 @@ static MACHINE_DRIVER_START( dharma )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( karatour )
 
@@ -3686,7 +3721,7 @@ static MACHINE_DRIVER_START( karatour )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( 3kokushi )
 
 	/* basic machine hardware */
@@ -3727,8 +3762,8 @@ static MACHINE_DRIVER_START( 3kokushi )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( lastfort )
 
 	/* basic machine hardware */
@@ -3769,7 +3804,8 @@ static MACHINE_DRIVER_START( lastfort )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( lastforg )
 
 	/* basic machine hardware */
@@ -3810,7 +3846,8 @@ static MACHINE_DRIVER_START( lastforg )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dokyusei )
 
 	/* basic machine hardware */
@@ -3846,7 +3883,8 @@ static MACHINE_DRIVER_START( dokyusei )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static NVRAM_HANDLER( dokyusp )
 {
 	static const UINT8 def_data[] = {0x00,0xe0};
@@ -3860,7 +3898,8 @@ static NVRAM_HANDLER( dokyusp )
 		else		eeprom_set_data(def_data,sizeof(def_data)/sizeof(def_data[0]));
 	}
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dokyusp )
 
 	/* basic machine hardware */
@@ -3897,8 +3936,8 @@ static MACHINE_DRIVER_START( dokyusp )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( gakusai )
 
 	/* basic machine hardware */
@@ -3935,8 +3974,8 @@ static MACHINE_DRIVER_START( gakusai )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( gakusai2 )
 
 	/* basic machine hardware */
@@ -3973,7 +4012,7 @@ static MACHINE_DRIVER_START( gakusai2 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( pangpoms )
 
@@ -4016,7 +4055,7 @@ static MACHINE_DRIVER_START( pangpoms )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( poitto )
 
 	/* basic machine hardware */
@@ -4057,7 +4096,7 @@ static MACHINE_DRIVER_START( poitto )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( pururun )
 
@@ -4143,7 +4182,7 @@ static MACHINE_DRIVER_START( skyalert )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( toride2g )
 
 	/* basic machine hardware */
@@ -4184,8 +4223,8 @@ static MACHINE_DRIVER_START( toride2g )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mouja )
 
 	/* basic machine hardware */
@@ -4220,7 +4259,7 @@ static MACHINE_DRIVER_START( mouja )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 1.00)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 1.00)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( blzntrnd )
 
@@ -4261,6 +4300,7 @@ static MACHINE_DRIVER_START( blzntrnd )
 MACHINE_DRIVER_END
 
 /* like blzntrnd but new vidstart / gfxdecode for the different bg tilemap */
+#if 0
 static MACHINE_DRIVER_START( gstrik2 )
 
 	/* basic machine hardware */
@@ -4298,8 +4338,8 @@ static MACHINE_DRIVER_START( gstrik2 )
 	MDRV_SOUND_ROUTE(1, "lspeaker",  1.0)
 	MDRV_SOUND_ROUTE(2, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static INTERRUPT_GEN( puzzlet_interrupt )
 {
 	switch ( cpu_getiloops(device) )
@@ -4330,6 +4370,8 @@ static INTERRUPT_GEN( puzzlet_interrupt )
 			break;
 	}
 }
+#endif
+#if 0
 static MACHINE_DRIVER_START( puzzlet )
 
 	/* basic machine hardware */
@@ -4366,7 +4408,7 @@ static MACHINE_DRIVER_START( puzzlet )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 0.90)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.90)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -4410,12 +4452,12 @@ static DRIVER_INIT( metro )
 static DRIVER_INIT( karatour )
 {
 	UINT16 *RAM = auto_alloc_array(machine, UINT16, 0x20000*3/2);
-int i;
+	int i;
 	metro_vram_0 = RAM + (0x20000/2) * 0;
 	metro_vram_1 = RAM + (0x20000/2) * 1;
 	metro_vram_2 = RAM + (0x20000/2) * 2;
-for (i = 0;i < (0x20000*3)/2;i++)
-	RAM[i] = mame_rand(machine);
+	for (i = 0;i < (0x20000*3)/2;i++)
+		RAM[i] = mame_rand(machine);
 
 	DRIVER_INIT_CALL(metro);
 }
@@ -4456,7 +4498,7 @@ static DRIVER_INIT( balcube )
 	irq_line = 1;
 }
 
-
+#if 0
 static DRIVER_INIT( dharmak )
 {
 	UINT8 *src = memory_region( machine, "gfx1" );
@@ -4475,6 +4517,7 @@ static DRIVER_INIT( dharmak )
 
 	DRIVER_INIT_CALL(metro);
 }
+#endif
 
 static DRIVER_INIT( blzntrnd )
 {
@@ -4482,27 +4525,30 @@ static DRIVER_INIT( blzntrnd )
 	irq_line = 1;
 }
 
+#if 0
 static DRIVER_INIT( mouja )
 {
 	metro_common();
 	irq_line = -1;	/* split interrupt handlers */
 	mouja_irq_timer = timer_alloc(machine, mouja_irq_callback, NULL);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( gakusai )
 {
 	metro_common();
 	irq_line = -1;
 	blitter_bit = 3;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( puzzlet )
 {
 	metro_common();
 	irq_line = 0;
 	blitter_bit = 0;
 }
-
+#endif
 /***************************************************************************
 
 Bal Cube
@@ -4542,8 +4588,7 @@ ROM_END
 /***************************************************************************
 Daitoride (YMF278B version)
 ***************************************************************************/
-
-
+#if 0
 ROM_START( daitoa )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "dt_ja-6.6", 0x000000, 0x040000, CRC(c753954e) SHA1(f895c776ec6e2da063d3fbf9630f4812ba7bc455) )
@@ -4559,8 +4604,7 @@ ROM_START( daitoa )
 	ROM_LOAD( "yrw801-m", 0x000000, 0x200000, CRC(2a9d8d43) SHA1(32760893ce06dbe3930627755ba065cc3d8ec6ca) )	    // Yamaha YRW801 2MB ROM with samples for the OPL4.
 	ROM_LOAD( "dt_ja-7.7",        0x200000, 0x080000, CRC(7a2d3222) SHA1(1a16bf483a5a086ad48029dd23dd16ad47c3740e) )	    // PCM 16 Bit (Signed)
 ROM_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -4631,6 +4675,7 @@ ROM_START( bangball )
 	ROM_LOAD( "rom#007.u49", 0x200000, 0x080000, CRC(04cc91a9) SHA1(e5cf6055a0803f4ad44919090cd147702e805d88) )
 ROM_END
 
+#if 0
 ROM_START( batlbubl )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_WORD_SWAP( "lm-01.u11", 0x000000, 0x080000, CRC(1d562807) SHA1(3e5dbe6f4b04aa9e01b7b8938d0b46d4862054bf) )
@@ -4646,7 +4691,7 @@ ROM_START( batlbubl )
 	ROM_LOAD( "lm-08.u40", 0x000000, 0x200000, CRC(2a9d8d43) SHA1(32760893ce06dbe3930627755ba065cc3d8ec6ca) ) /* PCB labeled YRM801, Sticker says lm-08 */
 	ROM_LOAD( "lm-03.u42", 0x200000, 0x080000, CRC(04cc91a9) SHA1(e5cf6055a0803f4ad44919090cd147702e805d88) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Blazing Tornado
@@ -4740,7 +4785,7 @@ Notes:
              HSync: 15.11kHz
 
 */
-
+#if 0
 ROM_START( gstrik2 )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* 68000 */
 	ROM_LOAD16_BYTE( "prg0.107", 0x000000, 0x80000, CRC(e60a8c19) SHA1(19be6cfcb60ede6fd4eb2e14914b174107c4b52d) )
@@ -4780,7 +4825,8 @@ ROM_START( gstrik2 )
 	ROM_LOAD( "sndpcm-a.23", 0x000000, 0x200000, CRC(e6d32373) SHA1(8a79d4ea8b27d785fffd80e38d5ae73b7cea7304) )
 	/* ROM7.27 not populated?  */
 ROM_END
-
+#endif
+#if 0
 ROM_START( gstrik2e )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* 68000 */
 	ROM_LOAD16_BYTE( "hum_003_g2f.rom1.u107", 0x000000, 0x80000, CRC(2712d9ca) SHA1(efa967de931728534a663fa1529e92003afbb3e9) )
@@ -4820,7 +4866,7 @@ ROM_START( gstrik2e )
 	ROM_LOAD( "sndpcm-a.23", 0x000000, 0x200000, BAD_DUMP CRC(e6d32373) SHA1(8a79d4ea8b27d785fffd80e38d5ae73b7cea7304) )
 	/* ROM7.27 not populated?  */
 ROM_END
-
+#endif
 /***************************************************************************
 
 Daitoride
@@ -4841,7 +4887,7 @@ MTR5260-A
    SW2            DT6  DT5             DT4
 
 ***************************************************************************/
-
+#if 0
 ROM_START( daitorid )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "dt-ja-5.19e", 0x000000, 0x020000, CRC(441efd77) SHA1(18b255f42ba7a180535f0897aaeebe5d2a33df46) )
@@ -4860,7 +4906,7 @@ ROM_START( daitorid )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "dt-ja-7.3f", 0x000000, 0x040000, CRC(0d888cde) SHA1(fa871fc34f8b8ff0eebe47f338733e4f9fe65b76) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -4900,7 +4946,7 @@ Notes:
 Korean version of Dharma runs on Metro hardware PCB Number - METRO CORP. MTR527
 
 ***************************************************************************/
-
+#if 0
 ROM_START( dharma )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "jc-5", 0x000000, 0x020000, CRC(b5d44426) SHA1(d68aaf6b9976ccf5cb665d7ec0afa44e2453094d) )
@@ -4919,7 +4965,8 @@ ROM_START( dharma )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "ja-7", 0x000000, 0x040000, CRC(7ce817eb) SHA1(9dfb79021a552877fbc26049cca853c0b93735b5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dharmak )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "5.bin", 0x000000, 0x020000, CRC(7dec1f77) SHA1(86cda990392e738f1bacec9d7a232d27887c1135) )
@@ -4938,8 +4985,7 @@ ROM_START( dharmak )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "7.bin", 0x000000, 0x040000, CRC(8af698d7) SHA1(9f8b2ecc07c19f38088cd4be05a498ae4f5af6f5) )
 ROM_END
-
-
+#endif
 
 /*
 
@@ -5109,6 +5155,7 @@ ROM_START( ladykill )
 	ROM_LOAD( "e8.bin",   0x000000, 0x040000, CRC(da88244d) SHA1(90c0cc275b69afffd9a0126985fd3fe16d44dced) )
 ROM_END
 
+#if 0
 ROM_START( moegonta )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "j2.8g",     0x000000, 0x040000, CRC(aa18d130) SHA1(6e0fd3b95d8589665b418bcae4fe64b288289c78) )
@@ -5127,7 +5174,7 @@ ROM_START( moegonta )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "e8j.1d",   0x000000, 0x040000, CRC(f66c2a80) SHA1(d95ddc8fe4144a6ad4a92385ff962d0b9391d53b) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5150,7 +5197,7 @@ VG420
     JC08 JC07 JC06 JC05 JC04 JC03 JC02 JC01
 
 ***************************************************************************/
-
+#if 0
 ROM_START( lastfort )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "tr_jc09", 0x000000, 0x020000, CRC(8b98a49a) SHA1(15adca78d54973820d04f8b308dc58d0784eb900) )
@@ -5173,7 +5220,8 @@ ROM_START( lastfort )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "tr_jb11", 0x000000, 0x020000, CRC(83786a09) SHA1(910cf0ccf4493f2a80062149f6364dbb6a1c2a5d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( lastfortk )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "7f-9",  0x000000, 0x020000, CRC(d2894c1f) SHA1(4f4ab6d8ce69999cd7c4a9ddabec8d1e8fefc6fc) )
@@ -5196,9 +5244,9 @@ ROM_START( lastfortk )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "tr_jb11", 0x000000, 0x020000, CRC(83786a09) SHA1(910cf0ccf4493f2a80062149f6364dbb6a1c2a5d) )
 ROM_END
-
+#endif
 /* German version on PCB VG460-(A) */
-
+#if 0
 ROM_START( lastfortg )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "trma02.bin",    0x000000, 0x020000, CRC(e6f40918) SHA1(c8c9369103530b2214c779c8a643ba9349b3eac5) )
@@ -5217,7 +5265,7 @@ ROM_START( lastfortg )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "trma08.bin",   0x000000, 0x020000, CRC(83786a09) SHA1(910cf0ccf4493f2a80062149f6364dbb6a1c2a5d) ) /* Same as parent set, but different label */
 ROM_END
-
+#endif
 /***************************************************************************
 
 Last Fortress - Toride (Erotic)
@@ -5231,7 +5279,7 @@ DSW: see manual (scanned in sub-directory Manual)
 OSC: 24.000 MHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( lastforte )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "tre_jc09", 0x000000, 0x020000, CRC(32f43390) SHA1(b5bad9d80f2155f277265fe487a59f0f4ec6575d) )
@@ -5254,7 +5302,7 @@ ROM_START( lastforte )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "tr_jb11", 0x000000, 0x020000, CRC(83786a09) SHA1(910cf0ccf4493f2a80062149f6364dbb6a1c2a5d) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5269,7 +5317,7 @@ OSC   :16.0000MHz 3.579545MHz 26.666MHz
 Board Name?:VG330-B
 
 ***************************************************************************/
-
+#if 0
 ROM_START( dokyusei )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "330_a06.bin", 0x000000, 0x020000, CRC(36157c2e) SHA1(f855175143caf476dcbee5a8aaec802a8fdb64fa) )
@@ -5284,7 +5332,7 @@ ROM_START( dokyusei )
 	ROM_REGION( 0x100000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "7.bin", 0x000000, 0x100000, CRC(c572aee1) SHA1(2a3baf962617577f8ac3f9e58fb4e5a0dae4f0e8) )	// 4 x 0x40000
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5302,7 +5350,7 @@ EEPROM: 93C46
 Custom: 14300 095
 
 ***************************************************************************/
-
+#if 0
 ROM_START( dokyusp )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "6.bin", 0x000000, 0x020000, CRC(01729b7f) SHA1(42a60f034ee5d5c2a42856b97d0d4c499b24627b) )
@@ -5317,7 +5365,7 @@ ROM_START( dokyusp )
 	ROM_REGION( 0x200000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "7.bin", 0x000000, 0x200000, CRC(763985e1) SHA1(395d925b79922de5060a3f59de99fbcc9bd40fad) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5335,7 +5383,7 @@ OSC:    26.6660MHz
 Custom: 14300 095
 
 ***************************************************************************/
-
+#if 0
 ROM_START( gakusai )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "6.bin", 0x000000, 0x040000, CRC(6f8ab082) SHA1(18caf49a0c65f831d375f089f27b8570b094f029) )
@@ -5354,7 +5402,7 @@ ROM_START( gakusai )
 	ROM_REGION( 0x400000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "7.bin", 0x000000, 0x400000, CRC(34575a14) SHA1(53d458513f208f07844e1727d5889e85dcd4f0ed) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5372,7 +5420,7 @@ OSC:    26.6660MHz
 Custom: 14300 095
 
 ***************************************************************************/
-
+#if 0
 ROM_START( gakusai2 )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "mg2a06.bin", 0x000000, 0x020000, CRC(8b006dd4) SHA1(893ec0e7c367d79bc99e65ab8abd0d290f2ede58) )
@@ -5391,7 +5439,7 @@ ROM_START( gakusai2 )
 	ROM_REGION( 0x400000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "mg2-7.bin", 0x000000, 0x400000, CRC(2f1c041e) SHA1(a72720b3d7f816e23452775f2fd4223cf2d02985) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5405,7 +5453,7 @@ OSC     :16000.00KHz,3.579545MHz,26.666MHz
 other   :Imagetek Inc 14300 095
 
 ***************************************************************************/
-
+#if 0
 ROM_START( mouja )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "10.bin",      0x000000, 0x040000, CRC(f9742b69) SHA1(f8c6508b227403a82413ceeb0651922759d7e0f4) )
@@ -5440,7 +5488,7 @@ ROM_START( mouja )
 	ROM_COPY( "user1", 0x000000, 0x1c0000, 0x020000)
 	ROM_COPY( "user1", 0x0e0000, 0x1e0000, 0x020000)
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5479,6 +5527,7 @@ ROM_START( pangpoms )
 	ROM_LOAD( "ppoms11.bin", 0x000000, 0x020000, CRC(e89bd565) SHA1(6c7c1ad67ba708dbbe9654c1d290af290207d2be) )
 ROM_END
 
+#if 0
 ROM_START( pangpomsm )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "pa.c09", 0x000000, 0x020000, CRC(e01a7a08) SHA1(1890b290dfb1521ab73b2392409aaf44b99d63bb) )
@@ -5501,7 +5550,7 @@ ROM_START( pangpomsm )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "ppoms11.bin", 0x000000, 0x020000, CRC(e89bd565) SHA1(6c7c1ad67ba708dbbe9654c1d290af290207d2be) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5533,7 +5582,7 @@ Imagetek 14100 052 9309EK701 (208pin PQFP)
 AMD MACH110-20 (CPLD)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( poitto )
 	ROM_REGION( 0x040000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "pt-jd05.20e", 0x000000, 0x020000, CRC(6b1be034) SHA1(270c94f6017c5ce77f562bfe17273c79d4455053) )
@@ -5552,7 +5601,7 @@ ROM_START( poitto )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "pt-jc07.3g", 0x000000, 0x040000, CRC(5ae28b8d) SHA1(5e5f80ebbc4e3726ac8dbbfbefb9217f2e3e3563) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5596,7 +5645,7 @@ Notes:
       All ROMs 27C160
 
 ***************************************************************************/
-
+#if 0
 ROM_START( puzzlet )
 	ROM_REGION( 0x200000, "maincpu", 0 )	/* H8/3007 Code */
 	ROM_LOAD16_WORD_SWAP( "prg1_ver2.u9", 0x000000, 0x200000, CRC(592760da) SHA1(08f7493d2e50831438f53bbf0ae211ec40057da7) )
@@ -5608,7 +5657,7 @@ ROM_START( puzzlet )
 	ROM_REGION( 0x200000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "sound4.u23", 0x000000, 0x200000, CRC(9a611369) SHA1(97b9188354292b120a1bd0f01b4d884461bfa298) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5662,7 +5711,7 @@ Board:  MTR5260-A
 sound: YM2413 + M6295
 
 ***************************************************************************/
-
+#if 0
 ROM_START( 3kokushi )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "5.bin",        0x000000, 0x040000, CRC(6104ea35) SHA1(efb4a9a98577894fac720028f18cb9877a00239a) )
@@ -5681,7 +5730,7 @@ ROM_START( 3kokushi )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "7.bin",       0x000000, 0x040000, CRC(78fe9d44) SHA1(365a2d51daa24741957fa619bbbbf96e8f370701) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5713,7 +5762,7 @@ Imagetek 14220 071 9338EK707 (208pin PQFP)
 AMD MACH110-20 (CPLD)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( pururun )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "pu9-19-5.20e", 0x000000, 0x020000, CRC(5a466a1b) SHA1(032eeaf66ce1b601385a8e76d2efd9ea6fd34680) )
@@ -5732,7 +5781,7 @@ ROM_START( pururun )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "pu9-19-7.3g", 0x000000, 0x040000, CRC(51ae4926) SHA1(1a69a00e960bda399aaf051b3dcc9e0a108c8047) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -5801,7 +5850,7 @@ Imagetek 14220 071 9338EK700 (208pin PQFP)
 AMD MACH110-20 (CPLD)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( toride2g )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "tr2aja-5.20e", 0x000000, 0x040000, CRC(b96a52f6) SHA1(353b5599d50d96b96bdd6352c046ad669cf8da44) )
@@ -5820,7 +5869,8 @@ ROM_START( toride2g )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "tr2aja-7.3g", 0x000000, 0x020000, CRC(630c6193) SHA1(ddb63724e0b0f7264cb02904e49b24b87beb35a9) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( toride2gg )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "trii_ge_5", 0x000000, 0x040000, CRC(5e0815a8) SHA1(574c1bf1149b7e98222876b402b20d824f207c79) )
@@ -5839,7 +5889,8 @@ ROM_START( toride2gg )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "trii_ja_7", 0x000000, 0x020000, CRC(6ee32315) SHA1(ef4d59576929deab0aa459a67be21d97c2803dea) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( toride2j )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "tr2_jk-5.20e", 0x000000, 0x040000, CRC(f2668578) SHA1(1dd18a5597efb25c937697b50fb1262f50580a63) )
@@ -5858,7 +5909,7 @@ ROM_START( toride2j )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "pcm.3g", 0x000000, 0x020000, CRC(6ee32315) SHA1(ef4d59576929deab0aa459a67be21d97c2803dea) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 
@@ -5869,35 +5920,35 @@ ROM_END
 
 GAME( 1992, karatour, 0,        karatour, karatour, karatour, ROT0,   "Mitchell",                               "The Karate Tournament",             GAME_IMPERFECT_GRAPHICS )
 GAME( 1992, pangpoms, 0,        pangpoms, pangpoms, metro,    ROT0,   "Metro",                                  "Pang Pom's",                        0 )
-GAME( 1992, pangpomsm,pangpoms, pangpoms, pangpoms, metro,    ROT0,   "Metro (Mitchell license)",               "Pang Pom's (Mitchell)",             0 )
+//GAME( 1992, pangpomsm,pangpoms, pangpoms, pangpoms, metro,    ROT0,   "Metro (Mitchell license)",               "Pang Pom's (Mitchell)",             0 )
 GAME( 1992, skyalert, 0,        skyalert, skyalert, metro,    ROT270, "Metro",                                  "Sky Alert",                         0 )
 GAME( 1993, ladykill, 0,        karatour, ladykill, karatour, ROT90,  "Yanyaka (Mitchell license)",             "Lady Killer",                       GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, moegonta, ladykill, karatour, moegonta, karatour, ROT90,  "Yanyaka",                                "Moeyo Gonta!! (Japan)",             GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, poitto,   0,        poitto,   poitto,   metro,    ROT0,   "Metro / Able Corp.",                     "Poitto!",                           0 )
+//GAME( 1993, moegonta, ladykill, karatour, moegonta, karatour, ROT90,  "Yanyaka",                                "Moeyo Gonta!! (Japan)",             GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, poitto,   0,        poitto,   poitto,   metro,    ROT0,   "Metro / Able Corp.",                     "Poitto!",                           0 )
 GAME( 1994, blzntrnd, 0,        blzntrnd, blzntrnd, blzntrnd, ROT0,   "Human Amusement",                        "Blazing Tornado",                   GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, dharma,   0,        dharma,   dharma,   metro,    ROT0,   "Metro",                                  "Dharma Doujou",                     0 )
-GAME( 1994, dharmak,  dharma,   dharma,   dharma,   dharmak,  ROT0,   "Metro",                                  "Dharma Doujou (Korea)",             0 )
-GAME( 1994, lastfort, 0,        lastfort, lastfort, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride",            0 )
-GAME( 1994, lastforte,lastfort, lastfort, lastfero, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride (Erotic)",   0 )
-GAME( 1994, lastfortk,lastfort, lastfort, lastfero, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride (Korea)",    0 )
-GAME( 1994, lastfortg,lastfort, lastforg, ladykill, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride (German)",   0 )
-GAME( 1994, toride2g, 0,        toride2g, toride2g, metro,    ROT0,   "Metro",                                  "Toride II Adauchi Gaiden",          GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, toride2gg,toride2g, toride2g, toride2g, metro,    ROT0,   "Metro",                                  "Toride II Adauchi Gaiden (German)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, toride2j, toride2g, toride2g, toride2g, metro,    ROT0,   "Metro",                                  "Toride II (Japan)",                 GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, dharma,   0,        dharma,   dharma,   metro,    ROT0,   "Metro",                                  "Dharma Doujou",                     0 )
+//GAME( 1994, dharmak,  dharma,   dharma,   dharma,   dharmak,  ROT0,   "Metro",                                  "Dharma Doujou (Korea)",             0 )
+//GAME( 1994, lastfort, 0,        lastfort, lastfort, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride",            0 )
+//GAME( 1994, lastforte,lastfort, lastfort, lastfero, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride (Erotic)",   0 )
+//GAME( 1994, lastfortk,lastfort, lastfort, lastfero, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride (Korea)",    0 )
+//GAME( 1994, lastfortg,lastfort, lastforg, ladykill, metro,    ROT0,   "Metro",                                  "Last Fortress - Toride (German)",   0 )
+//GAME( 1994, toride2g, 0,        toride2g, toride2g, metro,    ROT0,   "Metro",                                  "Toride II Adauchi Gaiden",          GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, toride2gg,toride2g, toride2g, toride2g, metro,    ROT0,   "Metro",                                  "Toride II Adauchi Gaiden (German)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, toride2j, toride2g, toride2g, toride2g, metro,    ROT0,   "Metro",                                  "Toride II (Japan)",                 GAME_IMPERFECT_GRAPHICS )
 GAME( 1994, gunmast,  0,        pururun,  gunmast,  daitorid, ROT0,   "Metro",                                  "Gun Master",                        0 )
-GAME( 1995, daitorid, 0,        daitorid, daitorid, daitorid, ROT0,   "Metro",                                  "Daitoride",                         GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, daitoa,   daitorid, daitoa,   daitorid, balcube,  ROT0,   "Metro",                                  "Daitoride (YMF278B version)",                          0 )
-GAME( 1995, dokyusei, 0,        dokyusei, dokyusei, gakusai,  ROT0,   "Make Software / Elf / Media Trading",    "Mahjong Doukyuusei",                0 )
-GAME( 1995, dokyusp,  0,        dokyusp,  gakusai,  gakusai,  ROT0,   "Make Software / Elf / Media Trading",    "Mahjong Doukyuusei Special",        0 )
-GAME( 1995, pururun,  0,        pururun,  pururun,  daitorid, ROT0,   "Metro / Banpresto",                      "Pururun",                           0 )
+//GAME( 1995, daitorid, 0,        daitorid, daitorid, daitorid, ROT0,   "Metro",                                  "Daitoride",                         GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, daitoa,   daitorid, daitoa,   daitorid, balcube,  ROT0,   "Metro",                                  "Daitoride (YMF278B version)",                          0 )
+//GAME( 1995, dokyusei, 0,        dokyusei, dokyusei, gakusai,  ROT0,   "Make Software / Elf / Media Trading",    "Mahjong Doukyuusei",                0 )
+//GAME( 1995, dokyusp,  0,        dokyusp,  gakusai,  gakusai,  ROT0,   "Make Software / Elf / Media Trading",    "Mahjong Doukyuusei Special",        0 )
+//GAME( 1995, pururun,  0,        pururun,  pururun,  daitorid, ROT0,   "Metro / Banpresto",                      "Pururun",                           0 )
 GAME( 1995, puzzli,   0,        daitorid, puzzli,   daitorid, ROT0,   "Metro / Banpresto",                      "Puzzli",                            GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, 3kokushi, 0,        3kokushi, 3kokushi, karatour, ROT0,   "Mitchell",                               "Sankokushi (Japan)",                GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, 3kokushi, 0,        3kokushi, 3kokushi, karatour, ROT0,   "Mitchell",                               "Sankokushi (Japan)",                GAME_IMPERFECT_GRAPHICS )
 GAME( 1996, balcube,  0,        balcube,  balcube,  balcube,  ROT0,   "Metro",                                  "Bal Cube",                          0 )
 GAME( 1996, bangball, 0,        bangball, bangball, balcube,  ROT0,   "Banpresto / Kunihiko Tashiro+Goodhouse", "Bang Bang Ball (v1.05)",            0 )
-GAME( 1996, gstrik2,  0,        gstrik2,  gstrik2,  blzntrnd, ROT0,   "Human Amusement",                        "Grand Striker 2 (Japan)",           GAME_IMPERFECT_GRAPHICS ) // priority between rounds
-GAME( 1996, gstrik2e, gstrik2,  gstrik2,  gstrik2,  blzntrnd, ROT0,   "Human Amusement",                        "Grand Striker 2 (Europe and Oceania)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1999, batlbubl, bangball, batlbubl, batlbubl, balcube,  ROT0,   "Limenko",                                "Battle Bubble (v2.00)",             0 )
-GAME( 1996, mouja,    0,        mouja,    mouja,    mouja,    ROT0,   "Etona",                                  "Mouja (Japan)",                     GAME_NO_COCKTAIL )
-GAME( 1997, gakusai,  0,        gakusai,  gakusai,  gakusai,  ROT0,   "MakeSoft",                               "Mahjong Gakuensai (Japan)",         GAME_IMPERFECT_GRAPHICS )
-GAME( 1998, gakusai2, 0,        gakusai2, gakusai,  gakusai,  ROT0,   "MakeSoft",                               "Mahjong Gakuensai 2 (Japan)",       0 )
-GAME( 2000, puzzlet,  0,        puzzlet,  puzzlet,  puzzlet,  ROT0,   "Unies Corporation",                      "Puzzlet (Japan)",                   GAME_NOT_WORKING | GAME_NO_SOUND )
+//GAME( 1996, gstrik2,  0,        gstrik2,  gstrik2,  blzntrnd, ROT0,   "Human Amusement",                        "Grand Striker 2 (Japan)",           GAME_IMPERFECT_GRAPHICS ) // priority between rounds
+//GAME( 1996, gstrik2e, gstrik2,  gstrik2,  gstrik2,  blzntrnd, ROT0,   "Human Amusement",                        "Grand Striker 2 (Europe and Oceania)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1999, batlbubl, bangball, batlbubl, batlbubl, balcube,  ROT0,   "Limenko",                                "Battle Bubble (v2.00)",             0 )
+//GAME( 1996, mouja,    0,        mouja,    mouja,    mouja,    ROT0,   "Etona",                                  "Mouja (Japan)",                     GAME_NO_COCKTAIL )
+//GAME( 1997, gakusai,  0,        gakusai,  gakusai,  gakusai,  ROT0,   "MakeSoft",                               "Mahjong Gakuensai (Japan)",         GAME_IMPERFECT_GRAPHICS )
+//GAME( 1998, gakusai2, 0,        gakusai2, gakusai,  gakusai,  ROT0,   "MakeSoft",                               "Mahjong Gakuensai 2 (Japan)",       0 )
+//GAME( 2000, puzzlet,  0,        puzzlet,  puzzlet,  puzzlet,  ROT0,   "Unies Corporation",                      "Puzzlet (Japan)",                   GAME_NOT_WORKING | GAME_NO_SOUND )

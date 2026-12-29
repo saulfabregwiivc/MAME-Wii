@@ -211,6 +211,7 @@ Racing Jam 2 888A13  -       888A14  -
 Thrill Drive 713A13  -       713A14  -
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -532,18 +533,19 @@ WRITE32_HANDLER(K001604_tile_w)
 {
 	int chip = get_cgboard_id();
 
-	int x, y;
+	int x;
+//	int y;
 	COMBINE_DATA(K001604_tile_ram[chip] + offset);
 
 	if (K001604_layer_size)
 	{
 		x = offset & 0xff;
-		y = offset / 256;
+//		y = offset / 256;
 	}
 	else
 	{
 		x = offset & 0x7f;
-		y = offset / 128;
+//		y = offset / 128;
 	}
 
 	if (K001604_layer_size)
@@ -1178,9 +1180,10 @@ ROM_START(thrilld)
 	ROM_REGION(0x2000, "m48t58",0)
 	ROM_LOAD( "m48t58y-70pc1", 0x000000, 0x002000, CRC(5d8fbcb2) SHA1(74ad91544d2a200cf599a565005476623075e7d6) )
 ROM_END
+#endif
 
 /*****************************************************************************/
 
-GAME( 1998, racingj,    0,       nwktr, nwktr, nwktr, ROT0, "Konami", "Racing Jam", GAME_NOT_WORKING|GAME_NO_SOUND )
-GAME( 1999, racingj2,   racingj, nwktr, nwktr, nwktr, ROT0, "Konami", "Racing Jam: Chapter 2", GAME_NOT_WORKING|GAME_NO_SOUND )
-GAME( 1998, thrilld,    0,       nwktr, nwktr, nwktr, ROT0, "Konami", "Thrill Drive", GAME_NOT_WORKING|GAME_IMPERFECT_SOUND )
+//GAME( 1998, racingj,    0,       nwktr, nwktr, nwktr, ROT0, "Konami", "Racing Jam", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1999, racingj2,   racingj, nwktr, nwktr, nwktr, ROT0, "Konami", "Racing Jam: Chapter 2", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1998, thrilld,    0,       nwktr, nwktr, nwktr, ROT0, "Konami", "Thrill Drive", GAME_NOT_WORKING|GAME_IMPERFECT_SOUND )

@@ -36,6 +36,7 @@ ROMs  : 2716 x3, 2732 x1
 PROMs : NEC B406 (1kx4) x2
 
 ***********************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/i8085/i8085.h"
@@ -373,6 +374,7 @@ ROM_START( sbowling )
 	ROM_LOAD( "kb08.7m",        0x0000, 0x0400, CRC(e949e441) SHA1(8e0fe71ed6d4e6f94a703c27a8364da27b443730))
 	ROM_LOAD( "kb09.6m",        0x0400, 0x0400, CRC(e29191a6) SHA1(9a2c78a96ef6d118f4dacbea0b7d454b66a452ae))
 ROM_END
+#endif
 
-GAME( 1982, sbowling, 0, sbowling, sbowling, 0, ROT90, "Taito Corporation", "Strike Bowling",GAME_IMPERFECT_SOUND)
 
+//GAME( 1982, sbowling, 0, sbowling, sbowling, 0, ROT90, "Taito Corporation", "Strike Bowling",GAME_IMPERFECT_SOUND)

@@ -64,7 +64,6 @@ On SegaC2 the VDP never turns on the IRQ6 enable register
 
 */
 
-
 #include "driver.h"
 #include "cpu/z80/z80.h"
 #include "deprecat.h"
@@ -776,16 +775,16 @@ static void megadrive_do_insta_68k_to_vsram_dma(running_machine *machine,UINT32 
 /* This can be simplified quite a lot.. */
 static void handle_dma_bits(running_machine *machine)
 {
-
+#if 0
 	if (megadrive_vdp_code&0x20)
 	{
 		UINT32 source;
 		UINT16 length;
 		source = (MEGADRIVE_REG15_DMASOURCE1 | (MEGADRIVE_REG16_DMASOURCE2<<8) | ((MEGADRIVE_REG17_DMASOURCE3&0xff)<<16))<<1;
 		length = (MEGADRIVE_REG13_DMALENGTH1 | (MEGADRIVE_REG14_DMALENGTH2<<8))<<1;
-	//  mame_printf_debug("%s 68k DMAtran set source %06x length %04x dest %04x enabled %01x code %02x %02x\n", cpuexec_describe_context(machine), source, length, megadrive_vdp_address,MEGADRIVE_REG01_DMA_ENABLE, megadrive_vdp_code,MEGADRIVE_REG0F_AUTO_INC);
-
+		mame_printf_debug("%s 68k DMAtran set source %06x length %04x dest %04x enabled %01x code %02x %02x\n", cpuexec_describe_context(machine), source, length, megadrive_vdp_address,MEGADRIVE_REG01_DMA_ENABLE, megadrive_vdp_code,MEGADRIVE_REG0F_AUTO_INC);
 	}
+#endif
 
 	if (megadrive_vdp_code==0x20)
 	{
@@ -3923,7 +3922,8 @@ static void genesis_render_spriteline_to_spritebuffer(int scanline)
 		int spritenum;
 		int ypos,xpos,addr;
 		int drawypos;
-		int drawwidth,drawheight;
+//		int drawwidth;
+		int drawheight;
 		int spritemask = 0;
 		UINT8 height,width=0,link=0,xflip,yflip,colour,pri;
 
@@ -3979,7 +3979,7 @@ static void genesis_render_spriteline_to_spritebuffer(int scanline)
 					addr &=0x7ff;
 				}
 
-				drawwidth = (width+1)*8;
+//				drawwidth = (width+1)*8;
 				if (pri==1) pri = 0x80;
 				else pri = 0x40;
 
@@ -4096,12 +4096,12 @@ static void genesis_render_videoline_to_videobuffer(int scanline)
 	UINT16 hsize = 64;
 	UINT16 vsize = 64;
 	UINT16 window_right;
-	UINT16 window_hpos;
+//	UINT16 window_hpos;
 	UINT16 window_down;
-	UINT16 window_vpos;
+//	UINT16 window_vpos;
 	UINT16 hscroll_base;
-	UINT8  vscroll_mode;
-	UINT8  hscroll_mode;
+//	UINT8  vscroll_mode;
+//	UINT8  hscroll_mode;
 	int window_firstline;
 	int window_lastline;
 	int window_firstcol;
@@ -4146,9 +4146,9 @@ static void genesis_render_videoline_to_videobuffer(int scanline)
 	base_b = MEGADRIVE_REG04_PATTERN_ADDR_B << 13;
 	size  = MEGADRIVE_REG10_HSCROLL_SIZE | (MEGADRIVE_REG10_VSCROLL_SIZE<<4);
 	window_right = MEGADRIVE_REG11_WINDOW_RIGHT;
-	window_hpos = MEGADRIVE_REG11_WINDOW_HPOS;
+//	window_hpos = MEGADRIVE_REG11_WINDOW_HPOS;
 	window_down = MEGADRIVE_REG12_WINDOW_DOWN;
-	window_vpos = MEGADRIVE_REG12_WINDOW_VPOS;
+//	window_vpos = MEGADRIVE_REG12_WINDOW_VPOS;
 
 	screenwidth = MEGADRIVE_REG0C_RS0 | (MEGADRIVE_REG0C_RS1 << 1);
 
@@ -4208,8 +4208,8 @@ static void genesis_render_videoline_to_videobuffer(int scanline)
 	}
 
 
-    vscroll_mode = MEGADRIVE_REG0B_VSCROLL_MODE;
-    hscroll_mode = MEGADRIVE_REG0B_HSCROLL_MODE;
+//	vscroll_mode = MEGADRIVE_REG0B_VSCROLL_MODE;
+//	hscroll_mode = MEGADRIVE_REG0B_HSCROLL_MODE;
     hscroll_base = MEGADRIVE_REG0D_HSCROLL_ADDR<<10;
 
 	switch (size)
@@ -5091,12 +5091,12 @@ static void genesis_render_videoline_to_videobuffer(int scanline)
 					if (spritedata==0x3e)
 					{
 						/* set flag 0x8000 to indicate highlight */
-						video_renderline[x] = video_renderline[x]|0x8000;
+						video_renderline[x] |= 0x8000;
 					}
 					else if (spritedata==0x3f)
 					{
 						/* This is a Shadow operator set shadow bit */
-						video_renderline[x] = video_renderline[x]|=0x2000;
+						video_renderline[x] |= 0x2000;
 					}
 					else
 					{
@@ -6013,10 +6013,10 @@ int megadrive_z80irq_hpos = 320;
 	if (0)
 	{
 		//int xxx;
-		UINT64 frametime;
+		//UINT64 frametime;
 
-	//  /* reference */
-		frametime = ATTOSECONDS_PER_SECOND/megadriv_framerate;
+		/* reference */
+		//frametime = ATTOSECONDS_PER_SECOND/megadriv_framerate;
 
 		//time_elapsed_since_crap = timer_timeelapsed(frame_timer);
 		//xxx = cputag_attotime_to_clocks(machine, "maincpu",time_elapsed_since_crap);

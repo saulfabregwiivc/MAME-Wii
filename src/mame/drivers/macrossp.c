@@ -515,7 +515,7 @@ static INPUT_PORTS_START( macrossp )
 	PORT_DIPSETTING(          0x03000000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(          0x01000000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c000000, 0x0c000000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x0c000000, 0x04000000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(          0x00000000, "2" )
 	PORT_DIPSETTING(          0x0c000000, "3" )
 	PORT_DIPSETTING(          0x08000000, "4" )
@@ -532,7 +532,7 @@ static INPUT_PORTS_START( macrossp )
 	PORT_SERVICE_DIPLOC(  0x80000000, IP_ACTIVE_LOW, "SW2:8" )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( quizmoon )
 	PORT_INCLUDE(macrossp)
 
@@ -547,7 +547,7 @@ static INPUT_PORTS_START( quizmoon )
 	PORT_MODIFY("DSW")
 	PORT_DIPUNUSED_DIPLOC( 0x40000000, 0x40000000, "SW2:7" ) /* no Language dipswitch for this game */
 INPUT_PORTS_END
-
+#endif
 /*** GFX DECODE **************************************************************/
 
 static const gfx_layout macrossp_char16x16x4layout =
@@ -636,13 +636,14 @@ static MACHINE_DRIVER_START( macrossp )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( quizmoon )
 	MDRV_IMPORT_FROM(macrossp)
 
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 24*16-1, 0*8, 14*16-1)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*** ROM LOADING *************************************************************/
@@ -689,6 +690,7 @@ ROM_START( macrossp )
 	ROM_COPY( "ensoniq.0", 0x400000, 0x000000, 0x400000 )
 ROM_END
 
+#if 0
 ROM_START( quizmoon )
 	ROM_REGION( 0x400000, "maincpu", 0 )
 	ROM_LOAD32_BYTE( "u1.bin",  0x000003, 0x020000, CRC(ea404553) SHA1(123bb8e399a5b54c43f4eb41d3e5f52c6947900f) )
@@ -739,7 +741,7 @@ ROM_START( quizmoon )
 	ROM_REGION16_BE( 0x400000, "ensoniq.3", 0 )
 	ROM_COPY( "ensoniq.2", 0x400000, 0x000000, 0x400000 )
 ROM_END
-
+#endif
 
 
 static WRITE32_HANDLER( macrossp_speedup_w )
@@ -766,12 +768,15 @@ static DRIVER_INIT( macrossp )
 	memory_install_write32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xf10158, 0xf1015b, 0, 0, macrossp_speedup_w );
 }
 
+#if 0
 static DRIVER_INIT( quizmoon )
 {
 #ifdef UNUSED_FUNCTION
 	memory_install_write32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xf00020, 0xf00023, 0, 0, quizmoon_speedup_w );
 #endif
 }
+#endif
+
 
 GAME( 1996, macrossp, 0, macrossp, macrossp, macrossp, ROT270, "Banpresto", "Macross Plus", GAME_IMPERFECT_GRAPHICS )
-GAME( 1997, quizmoon, 0, quizmoon, quizmoon, quizmoon, ROT0,   "Banpresto", "Quiz Bisyoujo Senshi Sailor Moon - Chiryoku Tairyoku Toki no Un", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1997, quizmoon, 0, quizmoon, quizmoon, quizmoon, ROT0,   "Banpresto", "Quiz Bisyoujo Senshi Sailor Moon - Chiryoku Tairyoku Toki no Un", GAME_IMPERFECT_GRAPHICS )

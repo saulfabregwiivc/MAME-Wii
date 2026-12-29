@@ -661,8 +661,8 @@ static TIMER_CALLBACK( sprite_line_timer_callback )
 
 	/* we are at the beginning of a scanline -
        we need to draw the previous scanline and parse the sprites on the current one */
-    if (scanline != 0)
-    	video_screen_update_partial(machine->primary_screen, scanline - 1);
+	if (scanline != 0)
+		video_screen_update_partial(machine->primary_screen, scanline - 1);
 
 	parse_sprites(scanline);
 

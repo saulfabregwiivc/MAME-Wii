@@ -80,50 +80,67 @@ static WRITE8_HANDLER( panic_sound_output_w )
     {
         switch (offset)
         {
-		case 0:  if (data) sample_start(samples, 0, 0, 0); break;  	/* Walk */
-        case 1:  if (data) sample_start(samples, 0, 5, 0); break;  	/* Enemy Die 1 */
-        case 2:  if (data)								  	/* Drop 1 */
-				 {
-					 if (!sample_playing(samples, 1))
-					 {
-						 sample_stop(samples, 2);
-						 sample_start(samples, 1, 3, 0);
-					 }
-				 }
-				 else
-				 	sample_stop(samples, 1);
-				 	break;
-
-		case 3:	 if (data && !sample_playing(samples, 6))			/* Oxygen */
-					sample_start(samples, 6, 9, 1);
-                 break;
-
-        case 4:  break;										/* Drop 2 */
-        case 5:  if (data) sample_start(samples, 0, 5, 0); break;	/* Enemy Die 2 (use same sample as 1) */
-        case 6:  if (data && !sample_playing(samples, 1) && !sample_playing(samples, 3))   /* Hang */
-                 	sample_start(samples, 2, 2, 0);
-                    break;
-
-		case 7:  if (data) 									/* Escape */
-				 {
-					 sample_stop(samples, 2);
-					 sample_start(samples, 3, 4, 0);
-				 }
-				 else
-				 	 sample_stop(samples, 3);
-                     break;
-
-    	case 8:  if (data) sample_start(samples, 0, 1, 0); break;	/* Stairs */
-    	case 9:  if (data)									/* Extend */
-				 	sample_start(samples, 4, 8, 0);
-				 else
-					sample_stop(samples, 4);
-	  			 break;
-
-        case 10: dac_data_w(devtag_get_device(space->machine, "dac"), data); break;/* Bonus */
-		case 15: if (data) sample_start(samples, 0, 6, 0); break;	/* Player Die */
-		case 16: if (data) sample_start(samples, 5, 7, 0); break;	/* Enemy Laugh */
-        case 17: if (data) sample_start(samples, 0, 10, 0); break;	/* Coin - Not triggered by software */
+		case 0:	/* Walk */	
+			if (data) sample_start(samples, 0, 0, 0);			
+			break;  	
+        case 1: /* Enemy Die 1 */ 
+			if (data) sample_start(samples, 0, 5, 0); 
+			break;  	
+        case 2:	/* Drop 1 */
+			if (data)								  	
+			{
+				if (!sample_playing(samples, 1))
+				{
+					sample_stop(samples, 2);
+					sample_start(samples, 1, 3, 0);
+				}
+			}
+			else
+				sample_stop(samples, 1);
+			break;
+		case 3:	/* Oxygen */ 
+			if (data && !sample_playing(samples, 6))			
+				sample_start(samples, 6, 9, 1);
+			break;
+        case 4:	/* Drop 2 */
+			break;										
+        case 5:	/* Enemy Die 2 (use same sample as 1) */
+			if (data) sample_start(samples, 0, 5, 0); 
+			break;	
+        case 6:	/* Hang */
+			if (data && !sample_playing(samples, 1) && !sample_playing(samples, 3))   
+				sample_start(samples, 2, 2, 0);
+			break;
+		case 7:	/* Escape */
+			if (data) 									
+			{
+				sample_stop(samples, 2);
+				sample_start(samples, 3, 4, 0);
+			}
+			else
+				sample_stop(samples, 3);
+			break;
+    	case 8:	/* Stairs */	  
+			if (data) sample_start(samples, 0, 1, 0); 
+			break;	
+    	case 9:	/* Extend */ 
+			if (data)									
+				sample_start(samples, 4, 8, 0);
+			else
+				sample_stop(samples, 4);
+			break;
+        case 10:/* Bonus */
+			dac_data_w(devtag_get_device(space->machine, "dac"), data); 
+			break;
+		case 15:/* Player Die */
+			if (data) sample_start(samples, 0, 6, 0); 
+			break;	
+		case 16:/* Enemy Laugh */
+			if (data) sample_start(samples, 5, 7, 0); 
+			break;	
+        case 17:/* Coin - Not triggered by software */
+			if (data) sample_start(samples, 0, 10, 0); 
+			break;	
         }
     }
 
@@ -223,124 +240,83 @@ static WRITE8_HANDLER( cosmica_sound_output_w )
     {
         switch (offset)
         {
-		case 0: if (data) sample_start(samples, 1, 2, 0); break; /*Dive Bombing Type A*/
-
-		case 2:	/*Dive Bombing Type B (Main Control)*/
-
-
+		case 0:	/* Dive Bombing Type A */
+			if (data) sample_start(samples, 1, 2, 0); 
+			break;
+		case 2:	/* Dive Bombing Type B (Main Control) */
 			if (data)
 			{
-
-			  switch(dive_bomb_b_select)
-			  {
-
-			    case 2:
-
+				switch(dive_bomb_b_select)
+				{
+				case 2:
 					if (sample_playing(samples, 2))
-					{
-					  sample_stop(samples, 2);
-	   				  sample_start(samples, 2, 3, 0); break;
-					}
-					else
- 		    			 sample_start(samples, 2, 3, 0); break;
-
-
-			    case 3:
-
+						sample_stop(samples, 2);
+					sample_start(samples, 2, 3, 0); 
+					break;
+				case 3:
 					if (sample_playing(samples, 3))
-					{
-					  sample_stop(samples, 3);
-	   				  sample_start(samples, 3, 4, 0); break;
-					}
-					else
- 		    			 sample_start(samples, 3, 4, 0); break;
-
-
-			    case 4:
+						sample_stop(samples, 3);
+					sample_start(samples, 3, 4, 0); 
+					break;
+				case 4:
 					if (sample_playing(samples, 4))
-					{
-					  sample_stop(samples, 4);
-	   				  sample_start(samples, 4, 5, 0); break;
-					}
-					else
-	 	    			 sample_start(samples, 4, 5, 0); break;
-
-
-
-			    case 5:
+						sample_stop(samples, 4);
+					sample_start(samples, 4, 5, 0); 
+					break;
+				case 5:
 					if (sample_playing(samples, 5))
-					{
-					  sample_stop(samples, 5);
-	   				  sample_start(samples, 5, 6, 0); break;
-					}
-					else
- 		    			 sample_start(samples, 5, 6, 0); break;
-
-
-			    case 6:
+						sample_stop(samples, 5);
+					sample_start(samples, 5, 6, 0); 
+					break;
+				case 6:
 					if (sample_playing(samples, 6))
-					{
-					  sample_stop(samples, 6);
-	   				  sample_start(samples, 6, 7, 0); break;
-					}
-					else
- 		    			 sample_start(samples, 6, 7, 0); break;
-
-			    case 7:
-
+						sample_stop(samples, 6);
+					sample_start(samples, 6, 7, 0); 
+					break;
+				case 7:
 					if (sample_playing(samples, 7))
-					{
-					  sample_stop(samples, 7);
-	   				  sample_start(samples, 7, 8, 0); break;
-					}
-					else
- 		    			 sample_start(samples, 7, 8, 0); break;
-			  }
+						sample_stop(samples, 7);
+					sample_start(samples, 7, 8, 0);
+					break;
+				}
 			}
-
-		case 3: /*Dive Bombing Type B (G.S.B)*/
-
-			if (data)
-			  dive_bomb_b_select |= 0x04;
-			else
-			  dive_bomb_b_select &= 0xFB;
 			break;
-
-
+		case 3: /*Dive Bombing Type B (G.S.B)*/
+			if (data)
+				dive_bomb_b_select |= 0x04;
+			else
+				dive_bomb_b_select &= 0xFB;
+			break;
 		case 4: /*Dive Bombing Type B (M.S.B)*/
 			if (data)
-			  dive_bomb_b_select |= 0x02;
+				dive_bomb_b_select |= 0x02;
 			else
-			  dive_bomb_b_select &= 0xFD;
-
+				dive_bomb_b_select &= 0xFD;
 			break;
-
 		case 5: /*Dive Bombing Type B (L.S.B)*/
-
-
 			if (data)
-			  dive_bomb_b_select |= 0x01;
+				dive_bomb_b_select |= 0x01;
 			else
-			  dive_bomb_b_select &= 0xFE;
+				dive_bomb_b_select &= 0xFE;
 			break;
-
-
-		case 6: if (data) sample_start(samples, 8, 9, 0); break; /*Fire Control*/
-
-		case 7: if (data) sample_start(samples, 9, 10, 0); break; /*Small Explosion*/
-
-		case 8: if (data) sample_start(samples, 10, 11, 0); break; /*Loud Explosion*/
-
-		case 9:
-		 if (data)
-		  sample_start(samples, 11, 1, 1);
-		else
-		 sample_stop(samples, 11);
-
-		break; /*Extend Sound control*/
-
-		case 12:
-		 if (data) sample_start(samples, 11,12, 0); break; /*Insert Coin*/
+		case 6: /*Fire Control*/
+			if (data) sample_start(samples, 8, 9, 0); 
+			break; 
+		case 7: /*Small Explosion*/
+			if (data) sample_start(samples, 9, 10, 0); 
+			break; 
+		case 8: /*Loud Explosion*/
+			if (data) sample_start(samples, 10, 11, 0); 
+			break; 
+		case 9: /*Extend Sound control*/
+			if (data) 
+				sample_start(samples, 11, 1, 1);
+			else
+				sample_stop(samples, 11);
+			break; 
+		case 12: /*Insert Coin*/
+			if (data) sample_start(samples, 11,12, 0); 
+			break; 
         }
     }
 
@@ -349,25 +325,21 @@ static WRITE8_HANDLER( cosmica_sound_output_w )
 	#endif
 }
 
-
-
-
 static INTERRUPT_GEN( panic_interrupt )
 {
 	if (cpu_getiloops(device) != 0)
 	{
-    	/* Coin insert - Trigger Sample */
+		/* Coin insert - Trigger Sample */
 
-        /* mostly not noticed since sound is */
+		/* mostly not noticed since sound is */
 		/* only enabled if game in progress! */
-
-    	if ((input_port_read(device->machine, "SYSTEM") & 0xc0) != 0xc0)
-        	panic_sound_output_w(cpu_get_address_space(device, ADDRESS_SPACE_PROGRAM), 17, 1);
+		if ((input_port_read(device->machine, "SYSTEM") & 0xc0) != 0xc0)
+			panic_sound_output_w(cpu_get_address_space(device, ADDRESS_SPACE_PROGRAM), 17, 1);
 
 		cpu_set_input_line_and_vector(device, 0, HOLD_LINE, 0xcf);	/* RST 08h */
     }
-    else
-        cpu_set_input_line_and_vector(device, 0, HOLD_LINE, 0xd7);	/* RST 10h */
+	else
+		cpu_set_input_line_and_vector(device, 0, HOLD_LINE, 0xd7);	/* RST 10h */
 }
 
 static INTERRUPT_GEN( cosmica_interrupt )
@@ -560,7 +532,7 @@ static INPUT_PORTS_START( panic )
 	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW:2")
 	PORT_DIPSETTING(    0x00, "3000" )
 	PORT_DIPSETTING(    0x10, "5000" )
-	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:1")
+	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:1")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Coin_B ) ) PORT_DIPLOCATION("SW:7,8")
@@ -606,7 +578,7 @@ static INPUT_PORTS_START( cosmica )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Cabinet ) ) PORT_DIPLOCATION("SW:6")
 	PORT_DIPSETTING(    0x00, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Cocktail ) )
-	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:5")
+	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:5")
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW:4,3")
@@ -658,7 +630,7 @@ static INPUT_PORTS_START( cosmicg )
 	PORT_DIPNAME( 0x40, 0x00, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW:3")
 	PORT_DIPSETTING(    0x40, DEF_STR( 2C_1C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
-	PORT_DIPNAME( 0x80, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:4")
+	PORT_DIPNAME( 0x80, 0x80, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:4")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x80, "5" )
 
@@ -720,7 +692,7 @@ static INPUT_PORTS_START( magspot )
 //  PORT_DIPSETTING(    0x00, "2" )
 //  PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x04, 0x00, "SWA:4" )
-	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:2,3")
+	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWA:2,3")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -864,7 +836,7 @@ static INPUT_PORTS_START( devzone )
 	PORT_DIPSETTING(    0x40, DEF_STR( 1C_5C ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( devzone2 )
 	PORT_INCLUDE( devzone )
 
@@ -875,7 +847,7 @@ static INPUT_PORTS_START( devzone2 )
 	PORT_DIPSETTING(    0x03, "5000" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( nomnlnd )
 	PORT_START("IN0")	/* Controls - Remapped for game */
@@ -903,7 +875,7 @@ static INPUT_PORTS_START( nomnlnd )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 4C_4C ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:2")
+	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW:2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "5" )
 	PORT_DIPNAME( 0x20, 0x00, DEF_STR( Cabinet ) ) PORT_DIPLOCATION("SW:1")
@@ -924,7 +896,7 @@ static INPUT_PORTS_START( nomnlnd )
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 ) PORT_IMPULSE(1)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( nomnlndg )
 	PORT_INCLUDE( nomnlnd )
 
@@ -938,7 +910,7 @@ static INPUT_PORTS_START( nomnlndg )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout cosmic_spritelayout16 =
 {
@@ -1248,6 +1220,7 @@ ROM_START( panic )
 	ROM_LOAD( "spcpanic.8",   0x0000, 0x0800, CRC(7da0b321) SHA1(b450cc02de9cc27e3f336c626221c90c6961b51e) )
 ROM_END
 
+#if 0
 ROM_START( panic2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "spcpanic.1",   0x0000, 0x0800, CRC(405ae6f9) SHA1(92000f5f9bc1384ebae36dd30e715764747504d8) )
@@ -1270,7 +1243,8 @@ ROM_START( panic2 )
 	ROM_REGION( 0x0800, "user1", 0 ) /* color map */
 	ROM_LOAD( "spcpanic.8",   0x0000, 0x0800, CRC(7da0b321) SHA1(b450cc02de9cc27e3f336c626221c90c6961b51e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( panic3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "panica.1",     0x0000, 0x0800, CRC(289720ce) SHA1(8601bda95ac32a55f17fe9c723796bfe8b2b2fa7) )
@@ -1293,7 +1267,8 @@ ROM_START( panic3 )
 	ROM_REGION( 0x0800, "user1", 0 ) /* color map */
 	ROM_LOAD( "spcpanic.8",   0x0000, 0x0800, CRC(7da0b321) SHA1(b450cc02de9cc27e3f336c626221c90c6961b51e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( panich )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "sph1",         0x0000, 0x0800, CRC(f6e9c6ef) SHA1(90b5bba0fd726e4c6618793467eba8c18c63fd43) )
@@ -1316,7 +1291,8 @@ ROM_START( panich )
 	ROM_REGION( 0x0800, "user1", 0 ) /* color map */
 	ROM_LOAD( "spcpanic.8",   0x0000, 0x0800, CRC(7da0b321) SHA1(b450cc02de9cc27e3f336c626221c90c6961b51e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( panicger )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "spacepan.001", 0x0000, 0x0800, CRC(a6d9515a) SHA1(20fe6fa4cb10e83f97b77e19d9d4f883aba73d1a) )
@@ -1339,6 +1315,7 @@ ROM_START( panicger )
 	ROM_REGION( 0x0800, "user1", 0 ) /* color map */
 	ROM_LOAD( "spcpanic.8",   0x0000, 0x0800, CRC(7da0b321) SHA1(b450cc02de9cc27e3f336c626221c90c6961b51e) )
 ROM_END
+#endif
 
 ROM_START( cosmica )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1362,6 +1339,7 @@ ROM_START( cosmica )
 	ROM_LOAD( "ca.sub",       0x0000, 0x0400, CRC(acbd4e98) SHA1(d33fe8bdc77bb18a3ffb369ea692210d1b890771) )
 ROM_END
 
+#if 0
 ROM_START( cosmica2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ca.e3",        0x0000, 0x0800, CRC(535ee0c5) SHA1(3ec3056b7fabe07ef49a9179114aa74be44a943e) )
@@ -1385,6 +1363,7 @@ ROM_START( cosmica2 )
 	ROM_REGION( 0x0400, "user2", 0 ) /* starfield generator */
 	ROM_LOAD( "ca.sub",       0x0000, 0x0400, CRC(acbd4e98) SHA1(d33fe8bdc77bb18a3ffb369ea692210d1b890771) )
 ROM_END
+#endif
 
 ROM_START( cosmicg )
 	ROM_REGION( 0x10000, "maincpu", 0 )  /* 8k for code */
@@ -1468,6 +1447,7 @@ ROM_START( devzone )
 	ROM_LOAD( "ic1.sub",      0x0000, 0x0020, CRC(df974878) SHA1(2ef2e1b771923f9a0bfe1841444de61200298605) )
 ROM_END
 
+#if 0
 ROM_START( devzone2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "p10_1.e3",     0x0000, 0x0800, BAD_DUMP CRC(38bd45a4) SHA1(192eee64ff53c20fb5b369703b52a5bb3976ba1d)  )
@@ -1493,6 +1473,7 @@ ROM_START( devzone2 )
 	ROM_REGION( 0x0020, "user3", 0 ) /* grid vertical line positions */
 	ROM_LOAD( "ic1.sub",      0x0000, 0x0020, CRC(df974878) SHA1(2ef2e1b771923f9a0bfe1841444de61200298605) )
 ROM_END
+#endif
 
 ROM_START( nomnlnd )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1518,6 +1499,7 @@ ROM_START( nomnlnd )
 	ROM_LOAD( "nl11.ic7",     0x0400, 0x0400, CRC(e717b241) SHA1(6d234a75514e22d484dc027db5bb85cf8b58f4f2) )
 ROM_END
 
+#if 0
 ROM_START( nomnlndg )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "nml1.e3",      0x0000, 0x0800, CRC(e212ed91) SHA1(135c20fc97790769d5e1619d7ac844a1d3f6aace) )
@@ -1541,7 +1523,7 @@ ROM_START( nomnlndg )
 	ROM_LOAD( "nl10.ic4",     0x0000, 0x0400, CRC(5b13f64e) SHA1(b04d2423fb443d46fff69c031b0312d956a5b789) )
 	ROM_LOAD( "nl11.ic7",     0x0400, 0x0400, CRC(e717b241) SHA1(6d234a75514e22d484dc027db5bb85cf8b58f4f2) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( cosmicg )
 {
@@ -1599,15 +1581,15 @@ static DRIVER_INIT( panic )
 
 GAME( 1979, cosmicg,  0,       cosmicg,  cosmicg,  cosmicg, ROT270, "Universal", "Cosmic Guerilla", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL )
 GAME( 1979, cosmica,  0,       cosmica,  cosmica,  cosmica, ROT270, "Universal", "Cosmic Alien", GAME_IMPERFECT_SOUND )
-GAME( 1979, cosmica2, cosmica, cosmica,  cosmica,  cosmica, ROT270, "Universal", "Cosmic Alien (older)", GAME_IMPERFECT_SOUND )
+//GAME( 1979, cosmica2, cosmica, cosmica,  cosmica,  cosmica, ROT270, "Universal", "Cosmic Alien (older)", GAME_IMPERFECT_SOUND )
 GAME( 1980, nomnlnd,  0,       nomnlnd,  nomnlnd,  nomnlnd, ROT270, "Universal", "No Man's Land", GAME_IMPERFECT_SOUND )
-GAME( 1980, nomnlndg, nomnlnd, nomnlnd,  nomnlndg, nomnlnd, ROT270, "Universal (Gottlieb license)", "No Man's Land (Gottlieb)", GAME_IMPERFECT_SOUND )
+//GAME( 1980, nomnlndg, nomnlnd, nomnlnd,  nomnlndg, nomnlnd, ROT270, "Universal (Gottlieb license)", "No Man's Land (Gottlieb)", GAME_IMPERFECT_SOUND )
 GAME( 1980, magspot,  0,       magspot,  magspot,  0,       ROT270, "Universal", "Magical Spot", GAME_IMPERFECT_SOUND )
 GAME( 1980, magspot2, 0,       magspot,  magspot,  0,       ROT270, "Universal", "Magical Spot II", GAME_IMPERFECT_SOUND )
 GAME( 1980, panic,    0,       panic,    panic,    panic,   ROT270, "Universal", "Space Panic (version E)", GAME_IMPERFECT_SOUND )
-GAME( 1980, panic2,   panic,   panic,    panic,    panic,   ROT270, "Universal", "Space Panic (set 2)", GAME_IMPERFECT_SOUND )
-GAME( 1980, panic3,   panic,   panic,    panic,    panic,   ROT270, "Universal", "Space Panic (set 3)", GAME_IMPERFECT_SOUND )
-GAME( 1980, panich,   panic,   panic,    panic,    panic,   ROT270, "Universal", "Space Panic (harder)", GAME_IMPERFECT_SOUND )
-GAME( 1980, panicger, panic,   panic,    panic,    panic,   ROT270, "Universal (ADP Automaten license)", "Space Panic (German)", GAME_IMPERFECT_SOUND )
+//GAME( 1980, panic2,   panic,   panic,    panic,    panic,   ROT270, "Universal", "Space Panic (set 2)", GAME_IMPERFECT_SOUND )
+//GAME( 1980, panic3,   panic,   panic,    panic,    panic,   ROT270, "Universal", "Space Panic (set 3)", GAME_IMPERFECT_SOUND )
+//GAME( 1980, panich,   panic,   panic,    panic,    panic,   ROT270, "Universal", "Space Panic (harder)", GAME_IMPERFECT_SOUND )
+//GAME( 1980, panicger, panic,   panic,    panic,    panic,   ROT270, "Universal (ADP Automaten license)", "Space Panic (German)", GAME_IMPERFECT_SOUND )
 GAME( 1980, devzone,  0,       devzone,  devzone,  devzone, ROT270, "Universal", "Devil Zone", GAME_IMPERFECT_SOUND )
-GAME( 1980, devzone2, devzone, devzone,  devzone2, devzone, ROT270, "Universal", "Devil Zone (easier)", GAME_IMPERFECT_SOUND )
+//GAME( 1980, devzone2, devzone, devzone,  devzone2, devzone, ROT270, "Universal", "Devil Zone (easier)", GAME_IMPERFECT_SOUND )

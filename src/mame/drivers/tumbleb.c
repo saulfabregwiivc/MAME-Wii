@@ -327,7 +327,7 @@ UINT16* jumppop_control;
 UINT16* suprtrio_control;
 
 /******************************************************************************/
-
+#if 0
 static WRITE16_DEVICE_HANDLER( tumblepb_oki_w )
 {
 	if (mem_mask==0xffff)
@@ -342,11 +342,13 @@ static WRITE16_DEVICE_HANDLER( tumblepb_oki_w )
 	}
     /* STUFF IN OTHER BYTE TOO..*/
 }
-
+#endif
+#if 0
 static READ16_HANDLER( tumblepb_prot_r )
 {
 	return ~0;
 }
+#endif
 
 #ifdef UNUSED_FUNCTION
 static WRITE16_HANDLER( tumblepb_sound_w )
@@ -659,7 +661,7 @@ static WRITE16_DEVICE_HANDLER( tumbleb2_soundmcu_w )
 }
 
 /******************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( tumblepopb_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_READ(SMH_ROM)
 #if TUMBLEP_HACK
@@ -683,6 +685,7 @@ static ADDRESS_MAP_START( tumblepopb_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x342000, 0x3421ff) AM_WRITENOP
 	AM_RANGE(0x342400, 0x34247f) AM_WRITENOP
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( fncywld_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_READ(SMH_ROM)
@@ -944,7 +947,7 @@ static INPUT_PORTS_START( tumblepb )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc000, 0x4000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x8000, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
@@ -1008,7 +1011,7 @@ static INPUT_PORTS_START( metlsavr )
 	PORT_START("DSW")
 	PORT_DIPUNUSED_DIPLOC( 0x0001, IP_ACTIVE_LOW, "SW1:8" )
 	PORT_DIPUNUSED_DIPLOC( 0x0002, IP_ACTIVE_LOW, "SW1:7" )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW1:6,5")
+	PORT_DIPNAME( 0x000c, 0x0004, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW1:6,5")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
 	PORT_DIPSETTING(      0x0008, "4" )
@@ -1081,7 +1084,7 @@ static INPUT_PORTS_START( suprtrio )
 	PORT_DIPSETTING(      0x0001, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(      0x0002, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(      0x0007, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x0018, 0x0010, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW:5,4")
+	PORT_DIPNAME( 0x0018, 0x0018, DEF_STR( Lives ) )        PORT_DIPLOCATION("SW:5,4")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0008, "2" )
 	PORT_DIPSETTING(      0x0010, "3" )
@@ -1151,7 +1154,7 @@ static INPUT_PORTS_START( fncywld )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc000, 0x4000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x8000, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
@@ -1383,6 +1386,7 @@ static INPUT_PORTS_START( chokchok )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( wlstar )
 	PORT_START("PLAYERS")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -1452,7 +1456,8 @@ static INPUT_PORTS_START( wlstar )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( wondl96 )
 	PORT_START("PLAYERS")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -1529,6 +1534,7 @@ static INPUT_PORTS_START( wondl96 )
 	PORT_DIPSETTING(      0x1000, DEF_STR( 1C_3C ) )
 	PORT_DIPUNUSED_DIPLOC( 0x8000, IP_ACTIVE_LOW, "SW2:1" )                                 // See notes
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( sdfight )
 	PORT_START("PLAYERS")
@@ -1679,6 +1685,7 @@ static INPUT_PORTS_START( bcstory )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( semibase )
 	PORT_START("PLAYERS")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -1749,7 +1756,8 @@ static INPUT_PORTS_START( semibase )
 	PORT_DIPSETTING(      0x0000, "4 Credits" )
 	PORT_DIPSETTING(      0x8000, "6 Credits" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dquizgo )
 	PORT_START("PLAYERS")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
@@ -1812,12 +1820,13 @@ static INPUT_PORTS_START( dquizgo )
 	PORT_DIPUNUSED_DIPLOC( 0x0800, IP_ACTIVE_LOW, "SW2:5" )
 	PORT_DIPUNUSED_DIPLOC( 0x1000, IP_ACTIVE_LOW, "SW2:4" )
 	PORT_DIPUNUSED_DIPLOC( 0x2000, IP_ACTIVE_LOW, "SW2:3" )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW2:2,1")   // See notes
+	PORT_DIPNAME( 0xc000, 0x8000, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW2:2,1")   // See notes
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
 	PORT_DIPSETTING(      0x4000, "4" )
 	PORT_DIPSETTING(      0x8000, "5" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( jumppop )
 	PORT_START("PLAYERS")
@@ -1885,7 +1894,7 @@ static INPUT_PORTS_START( jumppop )
 	PORT_DIPSETTING(      0x3000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x1000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )        PORT_DIPLOCATION("SWB:7,8")
+	PORT_DIPNAME( 0xc000, 0x4000, DEF_STR( Lives ) )        PORT_DIPLOCATION("SWB:7,8")
 	PORT_DIPSETTING(      0x8000, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
@@ -1990,8 +1999,7 @@ GFXDECODE_END
 
 
 /******************************************************************************/
-
-
+#if 0
 static MACHINE_DRIVER_START( tumblepb )
 
 	/* basic machine hardware */
@@ -2020,8 +2028,8 @@ static MACHINE_DRIVER_START( tumblepb )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.70)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( tumbleb2 )
 
 	/* basic machine hardware */
@@ -2050,6 +2058,7 @@ static MACHINE_DRIVER_START( tumbleb2 )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.70)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( jumpkids )
 
@@ -2196,10 +2205,12 @@ static MACHINE_DRIVER_START( bcstory )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 0.10)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( semibase )
 	MDRV_IMPORT_FROM(bcstory)
 	MDRV_VIDEO_UPDATE(semibase )
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( sdfight )
 	MDRV_IMPORT_FROM(bcstory)
@@ -2317,7 +2328,7 @@ static MACHINE_DRIVER_START( pangpang )
 MACHINE_DRIVER_END
 
 /******************************************************************************/
-
+#if 0
 ROM_START( tumbleb )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE ("thumbpop.12", 0x00000, 0x40000, CRC(0c984703) SHA1(588d2b2464e0027c8d0703a2b62ebda225ba4276) )
@@ -2334,7 +2345,8 @@ ROM_START( tumbleb )
 	ROM_REGION( 0x80000, "oki", 0 ) /* Oki samples */
 	ROM_LOAD( "thumbpop.snd", 0x00000, 0x80000, CRC(fabbf15d) SHA1(de60be43a5cd1d4b93c142bde6cbfc48a25545a3) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tumbleb2 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE ("thumbpop.2", 0x00000, 0x40000, CRC(34b016e1) SHA1(b4c496358d48469d170a69e8bba58e0ea919b418) )
@@ -2355,7 +2367,7 @@ ROM_START( tumbleb2 )
 	ROM_LOAD( "thumbpop.snd", 0x00000, 0x80000, CRC(fabbf15d) SHA1(de60be43a5cd1d4b93c142bde6cbfc48a25545a3) )
 	ROM_RELOAD(0x80000,0x80000)
 ROM_END
-
+#endif
 /*
 
 CPU
@@ -2690,6 +2702,7 @@ ROM_START( bcstry )
 	ROM_LOAD16_BYTE( "bcstry_u.107", 0x300001, 0x80000, CRC(ab3c923a) SHA1(aaca1d2ed7b53e0933e0bd94a19458dd1598f204) ) // a
 ROM_END
 
+#if 0
 ROM_START( bcstrya )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "prg1.ic35",  0x40001, 0x20000, CRC(2c55100a) SHA1(bc98a0015c99ef84ebd3fc3f7b7a3bdfd700e1da) )
@@ -2741,7 +2754,7 @@ ROM_START( bcstrya )
 	ROM_LOAD16_BYTE( "bcstry_u.102", 0x300000, 0x80000, CRC(71b40ece) SHA1(1a13dfd7615a6f61851897ebcb10fa69bc8ae525) ) // a
 	ROM_LOAD16_BYTE( "bcstry_u.107", 0x300001, 0x80000, CRC(ab3c923a) SHA1(aaca1d2ed7b53e0933e0bd94a19458dd1598f204) ) // a
 ROM_END
-
+#endif
 /*
 
 Hatch Catch
@@ -2888,7 +2901,7 @@ ROM_START( chokchok )
 ROM_END
 
 /* Date Quiz Go Go */
-
+#if 0
 ROM_START( dquizgo )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "ub18",     0x00001, 0x80000, CRC(07f869f2) SHA1(1e69f8a6ce3bcf0feaeb43cc7c0fc3fa324466b2) )
@@ -2920,7 +2933,7 @@ ROM_START( dquizgo )
 	ROM_LOAD16_BYTE( "uor3",     0x100000, 0x80000, CRC(d96c3582) SHA1(6b313462fd8985fae60bc59cd9c99c97ab70fdcc) )
 	ROM_LOAD16_BYTE( "uor4",     0x100001, 0x80000, CRC(77ff23eb) SHA1(7fc891810591458fd62f3d4b9b4c966662e90403) )
 ROM_END
-
+#endif
 /*
 
 SD Fighters (c) 1996 SemiCom
@@ -3058,7 +3071,7 @@ Second in a series of Baseball games:
 4. MuHanSeungBu (1997)
 
 */
-
+#if 0
 ROM_START( wlstar )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "n-3.u818", 0x00001, 0x40000, CRC(f01bc623) SHA1(ef9d32071bd259fad8243ff4622a82062e67c196) )
@@ -3093,9 +3106,9 @@ ROM_START( wlstar )
 	ROM_LOAD16_BYTE( "9.udr3",  0x100000, 0x80000, CRC(3ec064f0) SHA1(642c49acfe8388717666d423ae94789eb61105a6) )
 	ROM_LOAD16_BYTE( "10.udr4", 0x100001, 0x80000, CRC(b4693cdd) SHA1(031290586321b95436b30a3339a10dd8df12b245) )
 ROM_END
-
+#endif
 /* Wonderleague '96 */
-
+#if 0
 ROM_START( wondl96 )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "ub17.bin", 0x00000, 0x40000, CRC(41d8e03c) SHA1(a3ff92ac2ef9b829cf89ceff606f8dd913025bef) )
@@ -3130,7 +3143,7 @@ ROM_START( wondl96 )
 	ROM_LOAD16_BYTE( "uor3.bin",  0x100000, 0x80000, CRC(7efe4d67) SHA1(b96d42cbb9c62502aac6aad9122b44c165149707) )
 	ROM_LOAD16_BYTE( "uor4.bin",  0x100001, 0x80000, CRC(7b1596d1) SHA1(2fab7d6c82318aa335a82af50835139f61e04a3d) )
 ROM_END
-
+#endif
 
 /*
 
@@ -3183,7 +3196,7 @@ Fourth in a series of Baseball games:
 4. MuHanSeungBu (1997)
 
 */
-
+#if 0
 ROM_START( semibase )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "ic35.68k",  0x40001, 0x20000, CRC(d2249605) SHA1(ab3faa832f14f799e4a975673495d30160c6eae5) )
@@ -3237,7 +3250,7 @@ ROM_START( semibase )
 	ROM_LOAD16_BYTE( "ic102.gfx", 0x300000, 0x80000, CRC(3caefe97) SHA1(e60c6ef9e1dd6abdd763648dbcebefa4f19364c4) ) // a
 	ROM_LOAD16_BYTE( "ic107.gfx", 0x300001, 0x80000, CRC(68109898) SHA1(dbc0d431da33e22b8d0f918b9c8a3c1667bc4f8e) ) // a
 ROM_END
-
+#endif
 
 /******************************************************************************/
 
@@ -3273,6 +3286,7 @@ static void tumblepb_gfx1_rearrange(running_machine *machine)
 	}
 }
 
+#if 0
 static DRIVER_INIT( tumblepb )
 {
 	tumblepb_gfx1_rearrange(machine);
@@ -3281,6 +3295,7 @@ static DRIVER_INIT( tumblepb )
 	tumblepb_patch_code(machine, 0x000132);
 	#endif
 }
+#endif
 
 static DRIVER_INIT( tumbleb2 )
 {
@@ -3646,6 +3661,7 @@ static DRIVER_INIT( chokchok )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x100002, 0x100003, 0, 0, chokchok_tilebank_w);
 }
 
+#if 0
 static DRIVER_INIT( wlstar )
 {
 	DRIVER_INIT_CALL(htchctch);
@@ -3653,17 +3669,18 @@ static DRIVER_INIT( wlstar )
 	/* slightly different banking */
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x100002, 0x100003, 0, 0, wlstar_tilebank_w);
 }
-
+#endif
+#if 0
 static DRIVER_INIT ( dquizgo )
 {
 	tumblepb_gfx1_rearrange(machine);
 }
-
+#endif
 
 /******************************************************************************/
 
-GAME( 1991, tumbleb,  tumblep, tumblepb,  tumblepb, tumblepb, ROT0, "bootleg", "Tumble Pop (bootleg set 1)", GAME_IMPERFECT_SOUND )
-GAME( 1991, tumbleb2, tumblep, tumbleb2,  tumblepb, tumbleb2, ROT0, "bootleg", "Tumble Pop (bootleg set 2)", GAME_IMPERFECT_SOUND ) // PIC is protected, sound simulation not 100%
+//GAME( 1991, tumbleb,  tumblep, tumblepb,  tumblepb, tumblepb, ROT0, "bootleg", "Tumble Pop (bootleg set 1)", GAME_IMPERFECT_SOUND )
+//GAME( 1991, tumbleb2, tumblep, tumbleb2,  tumblepb, tumbleb2, ROT0, "bootleg", "Tumble Pop (bootleg set 2)", GAME_IMPERFECT_SOUND ) // PIC is protected, sound simulation not 100%
 GAME( 1993, jumpkids, 0,       jumpkids,  tumblepb, jumpkids, ROT0, "Comad", "Jump Kids", 0 )
 GAME( 1994, metlsavr, 0,       metlsavr,  metlsavr, chokchok, ROT0, "First Amusement", "Metal Saver", 0 )
 GAME( 1994, pangpang, 0,       pangpang,  tumblepb, tumbleb2, ROT0, "Dong Gue La Mi Ltd.", "Pang Pang", GAME_IMPERFECT_SOUND ) // PIC is protected, sound simulation not 100%
@@ -3672,12 +3689,12 @@ GAME( 1994, suprtrio, 0,       suprtrio,  suprtrio, suprtrio, ROT0, "Gameace", "
 GAME( 1995, htchctch, 0,       htchctch,  htchctch, htchctch, ROT0, "SemiCom", "Hatch Catch" , 0 ) // not 100% sure about gfx offsets
 GAME( 1995, cookbib,  0,       cookbib,   cookbib,  htchctch, ROT0, "SemiCom", "Cookie & Bibi" , 0 ) // not 100% sure about gfx offsets
 GAME( 1995, chokchok, 0,       cookbib,   chokchok, chokchok, ROT0, "SemiCom", "Choky! Choky!", GAME_IMPERFECT_GRAPHICS ) // corruption during attract mode (tmap disable?)
-GAME( 1995, wlstar,   0,       cookbib,   wlstar,   wlstar,   ROT0, "Mijin", "Wonder League Star - Sok-Magicball Fighting (Korea)", 0) // translates to 'Wonder League Star - Return of Magicball Fighting'
-GAME( 1996, wondl96,  0,       cookbib,   wondl96,  wlstar,   ROT0, "SemiCom", "Wonder League '96 (Korea)", 0)
+//GAME( 1995, wlstar,   0,       cookbib,   wlstar,   wlstar,   ROT0, "Mijin", "Wonder League Star - Sok-Magicball Fighting (Korea)", 0) // translates to 'Wonder League Star - Return of Magicball Fighting'
+//GAME( 1996, wondl96,  0,       cookbib,   wondl96,  wlstar,   ROT0, "SemiCom", "Wonder League '96 (Korea)", 0)
 GAME( 1996, fncywld,  0,       fncywld,   fncywld,  fncywld,  ROT0, "Unico", "Fancy World - Earth of Crisis" , 0 ) // game says 1996, testmode 1995?
 GAME( 1996, sdfight,  0,       sdfight,   sdfight,  bcstory,  ROT0, "SemiCom", "SD Fighters (Korea)", 0)
 GAME( 1997, bcstry,   0,       bcstory,   bcstory,  bcstory,  ROT0, "SemiCom", "B.C. Story (set 1)", GAME_IMPERFECT_GRAPHICS) // gfx offsets?
-GAME( 1997, bcstrya,  bcstry,  bcstory,   bcstory,  bcstory,  ROT0, "SemiCom", "B.C. Story (set 2)", GAME_IMPERFECT_GRAPHICS) // gfx offsets?
-GAME( 1997, semibase, 0,       semibase,  semibase, bcstory,  ROT0, "SemiCom", "MuHanSeungBu (SemiCom Baseball) (Korea)", GAME_IMPERFECT_GRAPHICS)// sprite offsets..
-GAME( 1998, dquizgo,  0,       cookbib,   dquizgo,  dquizgo,  ROT0, "SemiCom", "Date Quiz Go Go (Korea)", GAME_IMPERFECT_GRAPHICS) // check layer offsets
+//GAME( 1997, bcstrya,  bcstry,  bcstory,   bcstory,  bcstory,  ROT0, "SemiCom", "B.C. Story (set 2)", GAME_IMPERFECT_GRAPHICS) // gfx offsets?
+//GAME( 1997, semibase, 0,       semibase,  semibase, bcstory,  ROT0, "SemiCom", "MuHanSeungBu (SemiCom Baseball) (Korea)", GAME_IMPERFECT_GRAPHICS)// sprite offsets..
+//GAME( 1998, dquizgo,  0,       cookbib,   dquizgo,  dquizgo,  ROT0, "SemiCom", "Date Quiz Go Go (Korea)", GAME_IMPERFECT_GRAPHICS) // check layer offsets
 GAME( 2001, jumppop,  0,       jumppop,   jumppop,  0,        ORIENTATION_FLIP_X, "ESD", "Jumping Pop", 0 )

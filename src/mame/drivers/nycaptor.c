@@ -376,10 +376,12 @@ static READ8_HANDLER(cyclshtg_mcu_r)
   return 7;
 }
 
+#if 0
 static WRITE8_HANDLER(cyclshtg_mcu_w)
 {
 
 }
+#endif
 
 static READ8_HANDLER(cyclshtg_mcu_status_r1)
 {
@@ -393,7 +395,7 @@ static WRITE8_HANDLER( cyclshtg_generic_control_w )
 	memory_set_bankptr(space->machine, 1, memory_region(space->machine, "maincpu") + 0x10000 + bank*0x4000 );
 }
 
-
+#if 0
 static ADDRESS_MAP_START( cyclshtg_master_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)
@@ -418,7 +420,8 @@ static ADDRESS_MAP_START( cyclshtg_master_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xdf03, 0xdf03) AM_READ(nycaptor_gfxctrl_r) AM_WRITE(nycaptor_gfxctrl_w)
 	AM_RANGE(0xe000, 0xffff) AM_READ(nycaptor_sharedram_r) AM_WRITE(nycaptor_sharedram_w) AM_BASE(&nycaptor_sharedram)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( cyclshtg_slave_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xcfff) AM_READ(nycaptor_videoram_r) AM_WRITE(nycaptor_videoram_w) AM_BASE(&videoram) AM_SIZE(&videoram_size)
@@ -437,6 +440,7 @@ static ADDRESS_MAP_START( cyclshtg_slave_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xdf03, 0xdf03) AM_WRITENOP
 	AM_RANGE(0xe000, 0xffff) AM_READ(nycaptor_sharedram_r) AM_WRITE(nycaptor_sharedram_w)
 ADDRESS_MAP_END
+#endif
 
 static READ8_HANDLER(unk_r)
 {
@@ -554,7 +558,7 @@ static INPUT_PORTS_START( nycaptor )
 	PORT_DIPNAME( 0x04, 0x04, "Infinite Bullets (Cheat)")
 	PORT_DIPSETTING( 	0x04, DEF_STR( Off ) )
 	PORT_DIPSETTING( 	0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x18, 0x18, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING( 	0x08, "1" )
 	PORT_DIPSETTING( 	0x00, "2" )
 	PORT_DIPSETTING( 	0x18, "3" )
@@ -744,6 +748,7 @@ static MACHINE_DRIVER_START( nycaptor )
 	// pin 22 Noise Output  not mapped
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( cyclshtg )
 	MDRV_CPU_ADD("maincpu", Z80,8000000/2)
 	MDRV_CPU_PROGRAM_MAP(cyclshtg_master_map)
@@ -802,7 +807,7 @@ static MACHINE_DRIVER_START( cyclshtg )
 	// pin 2 SOLO 16'       not mapped
 	// pin 22 Noise Output  not mapped
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( bronx )
 	MDRV_CPU_ADD("maincpu", Z80,8000000/2)
@@ -894,6 +899,7 @@ ROM_START( nycaptor )
 	ROM_LOAD( "a50_14",   0x1c000, 0x4000, CRC(24b2f1bf) SHA1(4757aec2e4b99ce33d993ce1e19ee46a4eb76e86) )
 ROM_END
 
+#if 0
 ROM_START( cyclshtg )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "a97_01.i17",   0x00000, 0x4000, CRC(686fac1a) SHA1(46d17cb98f064413bb76c5d869f8061d2771cda0) )
@@ -923,7 +929,7 @@ ROM_START( cyclshtg )
 	ROM_LOAD( "a80_13.u33",   0x18000, 0x4000, CRC(96a67c6b) SHA1(3bed4313d6b8d554b35abb1515ab94e78c2718c5) )
 	ROM_LOAD( "a80_12.u23",   0x1c000, 0x4000, CRC(9ff04c85) SHA1(a5edc50bbe6e2c976895c97400c75088bc90a1fc) )
 ROM_END
-
+#endif
 /*
 Bronx (Cycle Shooting bootleg)
 Taito, 1986
@@ -1212,13 +1218,16 @@ static DRIVER_INIT(nycaptor)
 	nyc_gametype=0;
 }
 
+#if 0
 static DRIVER_INIT(cyclshtg)
 {
 	nyc_gametype=1;
 }
+#endif
+
 
 GAME( 1985, nycaptor, 0,       nycaptor,  nycaptor, nycaptor, ROT0,  "Taito", "N.Y. Captor", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
-GAME( 1986, cyclshtg, 0,       cyclshtg,  cyclshtg, cyclshtg, ROT90, "Taito", "Cycle Shooting", GAME_NOT_WORKING)
+//GAME( 1986, cyclshtg, 0,       cyclshtg,  cyclshtg, cyclshtg, ROT90, "Taito", "Cycle Shooting", GAME_NOT_WORKING)
 /* bootlegs */
 GAME( 1986, bronx, cyclshtg,       bronx,  cyclshtg, bronx, ROT90, "bootleg", "Bronx",GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND)
 GAME( 1986, colt , nycaptor,       bronx,  nycaptor, colt, ROT0, "bootleg", "Colt",GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND|GAME_WRONG_COLORS)

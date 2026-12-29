@@ -163,11 +163,11 @@ READ8_HANDLER( tlc34076_r )
 
 WRITE8_HANDLER( tlc34076_w )
 {
-	UINT8 oldval;
+//	UINT8 oldval;
 
 	/* keep in range */
 	offset &= 0x0f;
-	oldval = regs[offset];
+//	oldval = regs[offset];
 	regs[offset] = data;
 
 	/* switch off the offset */

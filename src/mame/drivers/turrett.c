@@ -56,6 +56,7 @@ Windows showed a 5.94 gig partion empty and a 12.74 unallocated partition
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/mips/r3000.h"
@@ -135,6 +136,6 @@ ROM_START( turrett )
 	DISK_REGION( "disks" )
 	DISK_IMAGE( "turrett", 0, SHA1(b0c98c5876870dd8b3e37a38fe35846c9e011df4) )
 ROM_END
+#endif
 
-
-GAME( 2001, turrett, 0, turrett, turrett, 0, ROT0, "Dell Electronics (Namco license)", "Turret Tower", GAME_NOT_WORKING | GAME_NO_SOUND )
+//GAME( 2001, turrett, 0, turrett, turrett, 0, ROT0, "Dell Electronics (Namco license)", "Turret Tower", GAME_NOT_WORKING | GAME_NO_SOUND )

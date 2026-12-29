@@ -611,12 +611,14 @@ void amiga_render_scanline(running_machine *machine, bitmap_t *bitmap, int scanl
 {
 	UINT16 save_color0 = CUSTOM_REG(REG_COLOR00);
 	int ddf_start_pixel = 0, ddf_stop_pixel = 0;
-	int hires = 0, dualpf = 0, lace = 0, ham = 0;
+	int hires = 0, dualpf = 0, ham = 0;
 	int hstart = 0, hstop = 0;
 	int vstart = 0, vstop = 0;
 	int pf1pri = 0, pf2pri = 0;
 	int planes = 0;
-
+#if 0
+	int lace = 0;
+#endif
 	int x;
 	UINT16 *dst = NULL;
 	int ebitoffs = 0, obitoffs = 0;
@@ -669,8 +671,9 @@ void amiga_render_scanline(running_machine *machine, bitmap_t *bitmap, int scanl
 			hires = CUSTOM_REG(REG_BPLCON0) & BPLCON0_HIRES;
 			ham = CUSTOM_REG(REG_BPLCON0) & BPLCON0_HOMOD;
 			dualpf = CUSTOM_REG(REG_BPLCON0) & BPLCON0_DBLPF;
+#if 0
 			lace = CUSTOM_REG(REG_BPLCON0) & BPLCON0_LACE;
-
+#endif
 			/* compute the pixel fetch parameters */
 			ddf_start_pixel = ( CUSTOM_REG(REG_DDFSTRT) & 0xfc ) * 2 + (hires ? 9 : 17);
 			ddf_stop_pixel = ( CUSTOM_REG(REG_DDFSTOP) & 0xfc ) * 2 + (hires ? (9 + 15) : (17 + 15));

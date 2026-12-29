@@ -378,7 +378,7 @@ static INPUT_PORTS_START( kamikaze )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNUSED )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -403,11 +403,12 @@ static INPUT_PORTS_START( kamikaze )
 	PORT_DIPSETTING(    0xff, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( astinvad )
 	PORT_INCLUDE(kamikaze)
 
 	PORT_MODIFY("IN1")
-	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:2")
+	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Bonus_Life ) )       PORT_DIPLOCATION("SW:1")
@@ -419,13 +420,13 @@ static INPUT_PORTS_START( astinvad )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spcking2 )
 	PORT_INCLUDE(kamikaze)
 
 	PORT_MODIFY("IN1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -452,7 +453,7 @@ static INPUT_PORTS_START( spaceint )
 
 	PORT_START("IN1")
 	PORT_DIPUNUSED( 0x01, IP_ACTIVE_HIGH )
-	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ) )            /* code at 0x0d4a */
+	PORT_DIPNAME( 0x06, 0x02, DEF_STR( Lives ) )            /* code at 0x0d4a */
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -470,18 +471,18 @@ static INPUT_PORTS_START( spaceint )
 	PORT_DIPSETTING(    0xff, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spaceinj )
 	PORT_INCLUDE( spaceint )
 
 	PORT_MODIFY("IN1")
-	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ) )            /* code at 0x0d37 */
+	PORT_DIPNAME( 0x06, 0x02, DEF_STR( Lives ) )            /* code at 0x0d37 */
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
 //  PORT_DIPSETTING(    0x04, "5" )                         /* duplicate settings */
 //  PORT_DIPSETTING(    0x06, "5" )                         /* duplicate settings */
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
@@ -600,6 +601,7 @@ ROM_START( kamikaze )
 	ROM_LOAD( "ai_vid_c.rom", 0x0000, 0x0400, BAD_DUMP CRC(b45287ff) SHA1(7e558eaf402641d7ff60171f854030219fbf9a59)  )
 ROM_END
 
+#if 0
 ROM_START( astinvad )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ai_cpu_1.rom", 0x0000, 0x0400, CRC(20e3ec41) SHA1(7e77fa3c51d1e83ce91a24808301d9f1e0bed18e) )
@@ -613,7 +615,8 @@ ROM_START( astinvad )
 	ROM_REGION( 0x0400, "proms", 0 )
 	ROM_LOAD( "ai_vid_c.rom", 0x0000, 0x0400, CRC(b45287ff) SHA1(7e558eaf402641d7ff60171f854030219fbf9a59) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kosmokil )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1.bin",     0x0000, 0x0400, CRC(8d851fb2) SHA1(06b3816ecb45c5d034447a875669a96f443339f5) )
@@ -627,6 +630,7 @@ ROM_START( kosmokil )
 	ROM_REGION( 0x0400, "proms", 0 )
 	ROM_LOAD( "40.bin", 0x0000, 0x0400,  CRC(d62a3e62) SHA1(00d42988203fbf167791cf5b887f06d1d015e942) )
 ROM_END
+#endif
 
 ROM_START( spcking2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -654,6 +658,7 @@ ROM_START( spaceint )
 	ROM_LOAD( "clr",		  0x0000, 0x0100, CRC(13c1803f) SHA1(da59bf63d9e84aca32904c107674bc89974648eb) )
 ROM_END
 
+#if 0
 ROM_START( spaceintj )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "3j",			  0x0000, 0x0800, CRC(b26c57a1) SHA1(456330c09130f910e847ef4bfe773421615d1448) )
@@ -664,8 +669,7 @@ ROM_START( spaceintj )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "clr",		  0x0000, 0x0100, BAD_DUMP CRC(13c1803f) SHA1(da59bf63d9e84aca32904c107674bc89974648eb) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -695,8 +699,8 @@ static DRIVER_INIT( spcking2 )
  *************************************/
 
 GAME( 1979, kamikaze, 0,        kamikaze, kamikaze, kamikaze, ROT270, "Leijac Corporation", "Kamikaze", GAME_IMPERFECT_SOUND )
-GAME( 1980, astinvad, kamikaze, kamikaze, astinvad, kamikaze, ROT270, "Stern",              "Astro Invader", GAME_IMPERFECT_SOUND )
-GAME( 19??, kosmokil, kamikaze, kamikaze, kamikaze, kamikaze, ROT270, "bootleg",            "Kosmo Killer", GAME_IMPERFECT_SOUND ) // says >BEM< Mi Italy but it looks hacked in, dif revision of game tho.
+//GAME( 1980, astinvad, kamikaze, kamikaze, astinvad, kamikaze, ROT270, "Stern",              "Astro Invader", GAME_IMPERFECT_SOUND )
+//GAME( 19??, kosmokil, kamikaze, kamikaze, kamikaze, kamikaze, ROT270, "bootleg",            "Kosmo Killer", GAME_IMPERFECT_SOUND ) // says >BEM< Mi Italy but it looks hacked in, dif revision of game tho.
 GAME( 1979, spcking2, 0,        spcking2, spcking2, spcking2, ROT270, "Konami",             "Space King 2", GAME_IMPERFECT_SOUND )
 GAME( 1980, spaceint, 0,        spaceint, spaceint, 0,        ROT90,  "Shoei",              "Space Intruder", GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS )
-GAME( 1980, spaceintj,spaceint, spaceint, spaceinj, 0,        ROT90,  "Shoei",              "Space Intruder (Japan)", GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS )
+//GAME( 1980, spaceintj,spaceint, spaceint, spaceinj, 0,        ROT90,  "Shoei",              "Space Intruder (Japan)", GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS )

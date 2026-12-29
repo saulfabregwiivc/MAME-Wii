@@ -53,16 +53,18 @@ extern VIDEO_START( deadang );
 extern VIDEO_UPDATE( deadang );
 
 /* Read/Write Handlers */
-
+#if 0
 static READ16_HANDLER( ghunter_trackball_low_r )
 {
 	return (input_port_read(space->machine, "TRACKX") & 0xff) | ((input_port_read(space->machine, "TRACKY") & 0xff) << 8);
 }
+#endif
+#if 0
 static READ16_HANDLER( ghunter_trackball_high_r )
 {
 	return ((input_port_read(space->machine, "TRACKX") & 0x0f00) >> 4) | (input_port_read(space->machine, "TRACKY") & 0x0f00);
 }
-
+#endif
 /* Memory Maps */
 
 static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 16 )
@@ -148,7 +150,7 @@ static INPUT_PORTS_START( deadang )
 	PORT_DIPSETTING(    0x0c00, "30K 100K" )
 	PORT_DIPSETTING(    0x0400, "50K 150K" )
 	PORT_DIPSETTING(    0x0000, "100K 200K" )
-	PORT_DIPNAME( 0x3000, 0x3000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x3000, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(    0x2000, "1" )
 	PORT_DIPSETTING(    0x1000, "2" )
 	PORT_DIPSETTING(    0x3000, "3" )
@@ -161,6 +163,7 @@ static INPUT_PORTS_START( deadang )
 	PORT_DIPSETTING(    0x8000, "Overseas" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( ghunter )
 	PORT_INCLUDE( deadang )
 
@@ -178,7 +181,7 @@ static INPUT_PORTS_START( ghunter )
 	PORT_START("TRACKY")
 	PORT_BIT( 0x0fff, 0x0000, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(30) PORT_PLAYER(1)
 INPUT_PORTS_END
-
+#endif
 /* Graphics Layouts */
 
 static const gfx_layout charlayout =
@@ -308,6 +311,7 @@ ROM_START( deadang )
 	ROM_LOAD( "16.11a", 0x010000, 0x10000, CRC(a8d46fc9) SHA1(3ba51bdec4057413396a152b35015f9d95253e3f) )
 ROM_END
 
+#if 0
 ROM_START( leadang )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* v20 main cpu */
 	ROM_LOAD16_BYTE("2.18h",   0x0c0000, 0x10000, CRC(611247e0) SHA1(1b9ad50f67ba3a3a9e5a0d6e33f4d4be2fc20446) )
@@ -352,7 +356,8 @@ ROM_START( leadang )
 	ROM_LOAD( "15.b11", 0x000000, 0x10000, CRC(fabd74f2) SHA1(ac70e952a8b38287613b384cdc7ca00a7f155a13) )
 	ROM_LOAD( "16.11a", 0x010000, 0x10000, CRC(a8d46fc9) SHA1(3ba51bdec4057413396a152b35015f9d95253e3f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ghunter )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* v20 main cpu */
 	ROM_LOAD16_BYTE("ggh-2.h18",   0x0c0000, 0x10000, CRC(7ccc6fee) SHA1(bccc283d82f080157f0521457b04fdd1d63caafe) )
@@ -397,7 +402,7 @@ ROM_START( ghunter )
 	ROM_LOAD( "15.b11", 0x000000, 0x10000, CRC(fabd74f2) SHA1(ac70e952a8b38287613b384cdc7ca00a7f155a13) )
 	ROM_LOAD( "16.11a", 0x010000, 0x10000, CRC(a8d46fc9) SHA1(3ba51bdec4057413396a152b35015f9d95253e3f) )
 ROM_END
-
+#endif
 /* Driver Initialization */
 
 static DRIVER_INIT( deadang )
@@ -406,6 +411,7 @@ static DRIVER_INIT( deadang )
 	seibu_adpcm_decrypt(machine, "adpcm");
 }
 
+#if 0
 static DRIVER_INIT( ghunter )
 {
 	seibu_sound_decrypt(machine, "audiocpu", 0x2000);
@@ -414,9 +420,11 @@ static DRIVER_INIT( ghunter )
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x80000, 0x80001, 0, 0, ghunter_trackball_low_r);
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xb0000, 0xb0001, 0, 0, ghunter_trackball_high_r);
 }
+#endif
+
 
 /* Game Drivers */
 
 GAME( 1988, deadang, 0,       deadang, deadang, deadang, ROT0, "Seibu Kaihatsu", "Dead Angle", 0 )
-GAME( 1988, leadang, deadang, deadang, deadang, deadang, ROT0, "Seibu Kaihatsu", "Lead Angle (Japan)", 0 )
-GAME( 1988, ghunter, deadang, deadang, ghunter, ghunter, ROT0, "Seibu Kaihatsu (Segasa/Sonic license)", "Gang Hunter (Spain)", 0 )
+//GAME( 1988, leadang, deadang, deadang, deadang, deadang, ROT0, "Seibu Kaihatsu", "Lead Angle (Japan)", 0 )
+//GAME( 1988, ghunter, deadang, deadang, ghunter, ghunter, ROT0, "Seibu Kaihatsu (Segasa/Sonic license)", "Gang Hunter (Spain)", 0 )

@@ -19,6 +19,7 @@ insert a new coin after the game is over if you want another play.
 
 According to Alexandre, there are more games for this board, but not
 found/dumped yet. */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -170,5 +171,7 @@ ROM_START( pesadelo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "epr2764.15", 0x00000, 0x10000, CRC(1ae2f724) SHA1(12880dd7ad82acf04861843fb9d4f0f926d18f6b) )
 ROM_END
+#endif
 
-GAME( 1989, pesadelo, 0,      pesadelo, pesadelo, pesadelo, ROT0, "bootleg", "Pesadelo (Brazilian bootleg of Konami's Knightmare on MSX)", GAME_SUPPORTS_SAVE )
+
+//GAME( 1989, pesadelo, 0,      pesadelo, pesadelo, pesadelo, ROT0, "bootleg", "Pesadelo (Brazilian bootleg of Konami's Knightmare on MSX)", GAME_SUPPORTS_SAVE )

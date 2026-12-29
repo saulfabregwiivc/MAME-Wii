@@ -573,7 +573,7 @@ static INPUT_PORTS_START( gametngk )
 	PORT_DIPNAME( 0x00000002, 0x00000002, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SW2:7")
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Off ) )
 	PORT_DIPSETTING(          0x00000002, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00000030, 0x00000030, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:4,3")
+	PORT_DIPNAME( 0x00000030, 0x00000020, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:4,3")
 	PORT_DIPSETTING(          0x00000000, "1" )
 	PORT_DIPSETTING(          0x00000030, "3" )
 	PORT_DIPSETTING(          0x00000010, "4" )
@@ -647,6 +647,7 @@ static INPUT_PORTS_START( tetrisp )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( English ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tp2m32 )
 	PORT_INCLUDE( ms32 )
 
@@ -694,6 +695,7 @@ static INPUT_PORTS_START( tp2m32 )
 	PORT_DIPSETTING(          0x00800000, DEF_STR( Japanese ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( English ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( p47aces )
 	PORT_INCLUDE( ms32 )
@@ -709,7 +711,7 @@ static INPUT_PORTS_START( p47aces )
 	PORT_DIPNAME( 0x00000004, 0x00000004, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:6")
 	PORT_DIPSETTING(          0x00000004, "500k" )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( None ) )
-	PORT_DIPNAME( 0x00000030, 0x00000030, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:4,3")
+	PORT_DIPNAME( 0x00000030, 0x00000010, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:4,3")
 	PORT_DIPSETTING(          0x00000000, "1" )
 	PORT_DIPSETTING(          0x00000020, "2" )
 	PORT_DIPSETTING(          0x00000030, "3" )
@@ -749,7 +751,7 @@ static INPUT_PORTS_START( gratia )
 	PORT_DIPNAME( 0x00000008, 0x00000008, "Invulnerability (Cheat)") PORT_DIPLOCATION("SW2:5")
 	PORT_DIPSETTING(          0x00000008, DEF_STR( Off ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x00000030, 0x00000030, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:4,3")
+	PORT_DIPNAME( 0x00000030, 0x00000010, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:4,3")
 	PORT_DIPSETTING(          0x00000000, "1" )
 	PORT_DIPSETTING(          0x00000020, "2" )
 	PORT_DIPSETTING(          0x00000030, "3" )
@@ -769,6 +771,7 @@ static INPUT_PORTS_START( gratia )
 
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hayaosi2 )
 	PORT_INCLUDE( ms32 )
 
@@ -826,7 +829,8 @@ static INPUT_PORTS_START( hayaosi2 )
 	PORT_DIPSETTING(          0x00000080, DEF_STR( High ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( Highest ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( hayaosi3 )
 	PORT_INCLUDE( hayaosi2 )
 
@@ -836,6 +840,7 @@ static INPUT_PORTS_START( hayaosi3 )
 	PORT_DIPSETTING(          0x00000002, DEF_STR( On ) )
 	PORT_DIPUNKNOWN_DIPLOC( 0x00000004, 0x00000004, "SW2:6" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( kirarast )	// player 1 inputs done? others?
 	PORT_INCLUDE( ms32_mahjong )
@@ -907,7 +912,7 @@ static INPUT_PORTS_START( 47pie2 )	// player 1 inputs done? others?
 	PORT_DIPSETTING(          0x00000080, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( wpksocv2 )
 	PORT_INCLUDE( ms32 )
 
@@ -957,8 +962,8 @@ static INPUT_PORTS_START( wpksocv2 )
 //  PORT_DIPSETTING(          0x00800000, "?" )
 	PORT_DIPSETTING(          0x00c00000, DEF_STR( Japan ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( f1superb )	// Mostly wrong !
 	PORT_INCLUDE( ms32 )
 
@@ -1033,7 +1038,7 @@ static INPUT_PORTS_START( f1superb )	// Mostly wrong !
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 INPUT_PORTS_END
-
+#endif
 /********** GFX DECODE **********/
 
 /* sprites are contained in 256x256 "tiles" */
@@ -1245,6 +1250,7 @@ ROM_START( bbbxing )
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
 
+#if 0
 ROM_START( 47pie2 )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
 	ROM_LOAD32_BYTE( "93166-26.v11", 0x000003, 0x80000, CRC(e4e62134) SHA1(224b3e8dba56009bf2af6eceb7495e60302a6360) )
@@ -1282,7 +1288,8 @@ ROM_START( 47pie2 )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
-
+#endif
+#if 0
 ROM_START( 47pie2o )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
 	ROM_LOAD32_BYTE( "93166-26.v10", 0x000003, 0x80000, CRC(21dc94dd) SHA1(faf2eea891cb061d5df47ef31d9538feb0c1233c) )
@@ -1320,6 +1327,7 @@ ROM_START( 47pie2o )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
+#endif
 
 ROM_START( desertwr )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
@@ -1361,6 +1369,7 @@ ROM_START( desertwr )
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
 
+#if 0
 ROM_START( f1superb )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
  	ROM_LOAD32_BYTE( "f1sb26.bin", 0x000003, 0x80000, CRC(042fccd5) SHA1(4a69de3aef51adad502d54987468170b9e7bb8ac) )
@@ -1415,6 +1424,7 @@ ROM_START( f1superb )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
+#endif
 
 ROM_START( gratia )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
@@ -1453,6 +1463,7 @@ ROM_START( gratia )
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
 
+#if 0
 ROM_START( gratiaa )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
  	ROM_LOAD32_BYTE( "94019.026", 0x000003, 0x80000, CRC(f398cba5) SHA1(11e06abebfdfc8a99b5c56e9f6ed389f645b6c72) )
@@ -1489,6 +1500,7 @@ ROM_START( gratiaa )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
+#endif
 
 ROM_START( gametngk )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
@@ -1530,6 +1542,7 @@ ROM_START( gametngk )
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
 
+#if 0
 ROM_START( hayaosi2 )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
  	ROM_LOAD32_BYTE( "mb93138a.25", 0x000003, 0x80000, CRC(563c6f2f) SHA1(bc2a61fd2e0adf58256feeef8491b67af6d6eacf) )
@@ -1565,7 +1578,7 @@ ROM_START( hayaosi2 )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
-
+#endif
 /*
 
 Hayaoshi Quiz Nettou Namahousou
@@ -1632,7 +1645,7 @@ Lithium battery + LH5168D-10L(SRAM)
 
 */
 
-
+#if 0
 ROM_START( hayaosi3 )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
  	ROM_LOAD32_BYTE( "mb93138.25", 0x000003, 0x80000, CRC(ba8cec03) SHA1(edaa52e0b07307bb21168205ee0d5d6ff8168de9) )
@@ -1670,7 +1683,8 @@ ROM_START( hayaosi3 )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
-
+#endif
+#if 0
 ROM_START( kirarast )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
  	ROM_LOAD32_BYTE( "mr95025.26", 0x000003, 0x80000, CRC(eb7faf5f) SHA1(5b79ff3043db5ef2622ae1665145462d949c9bb8) )
@@ -1709,7 +1723,8 @@ ROM_START( kirarast )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
-
+#endif
+#if 0
 ROM_START( akiss )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
  	ROM_LOAD32_BYTE( "93166.26", 0x000003, 0x80000, CRC(5bdd01ee) SHA1(21b8e07bb7ef6b437a43719b02deeba970330900) )
@@ -1747,6 +1762,7 @@ ROM_START( akiss )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
+#endif
 
 ROM_START( p47aces )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
@@ -1820,6 +1836,7 @@ ROM_START( tetrisp )
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
 
+#if 0
 ROM_START( tp2m32 )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
 	ROM_LOAD32_BYTE( "tp2m3226.26", 0x000003, 0x80000, CRC(152f0ccf) SHA1(1e318e125a54216ebf3f85740db1dd85aacac819) )
@@ -1850,8 +1867,7 @@ ROM_START( tp2m32 )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
-
-
+#endif
 
 ROM_START( bnstars ) /* ver 1.1 */
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
@@ -1927,7 +1943,7 @@ SE-93139 EB91022-30056
 Custom chip: SS92046-01 9338EV 436091 06441
 
 */
-
+#if 0
 ROM_START( wpksocv2 )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* V70 code */
 	ROM_LOAD32_BYTE( "25", 0x000003, 0x80000, CRC(6c22a56c) SHA1(a03cbcfc024b39d2776f9e9897d1da07df6ae2d7) )
@@ -1963,7 +1979,7 @@ ROM_START( wpksocv2 )
     ROM_REGION( 0x000001, "motherbrd_pals", 0) /* Motherboard PAL */
     ROM_LOAD( "91022-01.ic83", 0x00000, 0x00001, NO_DUMP ) /* AMI 18CV8-15. */
 ROM_END
-
+#endif
 
 /********** DECRYPT **********/
 
@@ -2157,16 +2173,19 @@ static DRIVER_INIT (ss92048_01)
 	decrypt_ms32_bg(machine, 0x20400,0xd4, "gfx3");
 }
 
+#if 0
 static DRIVER_INIT (kirarast)
 {
 	DRIVER_INIT_CALL(ss92047_01);
 }
-
+#endif
+#if 0
 static DRIVER_INIT (47pie2)
 {
 	DRIVER_INIT_CALL(ss92048_01);
 }
-
+#endif
+#if 0
 static DRIVER_INIT (f1superb)
 {
 #if 0 // we shouldn't need this hack, something else is wrong, and the x offsets are never copied either, v70 problems??
@@ -2175,6 +2194,7 @@ static DRIVER_INIT (f1superb)
 #endif
 	DRIVER_INIT_CALL(ss92046_01);
 }
+#endif
 
 static DRIVER_INIT (bnstars)
 {
@@ -2185,23 +2205,23 @@ static DRIVER_INIT (bnstars)
 
 
 
-GAME( 1994, hayaosi2, 0,        ms32, hayaosi2, ss92046_01, ROT0,   "Jaleco", "Hayaoshi Quiz Grand Champion Taikai", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
-GAME( 1994, hayaosi3, 0,        ms32, hayaosi3, ss92046_01, ROT0,   "Jaleco", "Hayaoshi Quiz Nettou Namahousou", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1994, hayaosi2, 0,        ms32, hayaosi2, ss92046_01, ROT0,   "Jaleco", "Hayaoshi Quiz Grand Champion Taikai", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1994, hayaosi3, 0,        ms32, hayaosi3, ss92046_01, ROT0,   "Jaleco", "Hayaoshi Quiz Nettou Namahousou", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
 GAME( 1994, bbbxing,  0,        ms32, bbbxing,  ss92046_01, ROT0,   "Jaleco", "Best Bout Boxing", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
-GAME( 1994, 47pie2,   0,        ms32, 47pie2,   47pie2,     ROT0,   "Jaleco", "Idol Janshi Su-Chi-Pie 2 (v1.1)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1994, 47pie2o,  47pie2,   ms32, 47pie2,   47pie2,     ROT0,   "Jaleco", "Idol Janshi Su-Chi-Pie 2 (v1.0)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1994, 47pie2,   0,        ms32, 47pie2,   47pie2,     ROT0,   "Jaleco", "Idol Janshi Su-Chi-Pie 2 (v1.1)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1994, 47pie2o,  47pie2,   ms32, 47pie2,   47pie2,     ROT0,   "Jaleco", "Idol Janshi Su-Chi-Pie 2 (v1.0)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1995, desertwr, 0,        ms32, desertwr, ss91022_10, ROT270, "Jaleco", "Desert War / Wangan Sensou", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1995, gametngk, 0,        ms32, gametngk, ss91022_10, ROT270, "Jaleco", "The Game Paradise - Master of Shooting! / Game Tengoku - The Game Paradise", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1995, tetrisp,  0,        ms32, tetrisp,  ss92046_01, ROT0,   "Jaleco / BPS", "Tetris Plus", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1995, p47aces,  0,        ms32, p47aces,  ss92048_01, ROT0,   "Jaleco", "P-47 Aces", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1995, akiss,    0,        ms32, 47pie2,   kirarast,   ROT0,   "Jaleco", "Mahjong Angel Kiss", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1995, akiss,    0,        ms32, 47pie2,   kirarast,   ROT0,   "Jaleco", "Mahjong Angel Kiss", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1996, gratia,   0,        ms32, gratia,   ss92047_01, ROT0,   "Jaleco", "Gratia - Second Earth (92047-01 version)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1996, gratiaa,  gratia,   ms32, gratia,   ss91022_10, ROT0,   "Jaleco", "Gratia - Second Earth (91022-10 version)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1996, kirarast, 0,        ms32, kirarast, kirarast,   ROT0,   "Jaleco", "Ryuusei Janshi Kirara Star", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1997, tp2m32,   tetrisp2, ms32, tp2m32,   ss91022_10, ROT0,   "Jaleco", "Tetris Plus 2 (MegaSystem 32 Version)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1996, gratiaa,  gratia,   ms32, gratia,   ss91022_10, ROT0,   "Jaleco", "Gratia - Second Earth (91022-10 version)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1996, kirarast, 0,        ms32, kirarast, kirarast,   ROT0,   "Jaleco", "Ryuusei Janshi Kirara Star", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1997, tp2m32,   tetrisp2, ms32, tp2m32,   ss91022_10, ROT0,   "Jaleco", "Tetris Plus 2 (MegaSystem 32 Version)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1997, bnstars,  bnstars1, ms32, 47pie2,   bnstars,    ROT0,   "Jaleco", "Vs. Janshi Brandnew Stars (MegaSystem32 Version)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1996, wpksocv2, 0,        ms32, wpksocv2, ss92046_01, ROT0,   "Jaleco", "World PK Soccer V2 (ver 1.1)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1996, wpksocv2, 0,        ms32, wpksocv2, ss92046_01, ROT0,   "Jaleco", "World PK Soccer V2 (ver 1.1)", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 
 
 /* these boot and show something */
-GAME( 1994, f1superb, 0,        ms32, f1superb, f1superb, ROT0,   "Jaleco", "F1 Super Battle", GAME_NOT_WORKING | GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1994, f1superb, 0,        ms32, f1superb, f1superb, ROT0,   "Jaleco", "F1 Super Battle", GAME_NOT_WORKING | GAME_NO_SOUND | GAME_SUPPORTS_SAVE )

@@ -93,6 +93,7 @@ p2 ink doesn't always light up in test mode
     after p1 ink pressed, p2 ink doesn't light up
     this is correct behavior if DSW set as Upright mode
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -349,7 +350,7 @@ static INPUT_PORTS_START( marinedt )
 	PORT_DIPNAME( 0x20, 0x00, "Year Display" )
 	PORT_DIPSETTING(    0x20, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
 	PORT_DIPSETTING(    0x80, "5" )
@@ -625,6 +626,8 @@ ROM_START( marinedt )
 	ROM_LOAD( "mg16.bpr", 0x0040, 0x0020, CRC(92c868bc) SHA1(483ae6f47845ddacb701528e82bd388d7d66a0fb) )	//?? collisions
 	ROM_LOAD( "mg17.bpr", 0x0060, 0x0020, CRC(13261a02) SHA1(050edd18e4f79d19d5206f55f329340432fd4099) )	//?? table of increasing values
 ROM_END
+#endif
 
-GAME( 1981, marinedt, 0, marinedt, marinedt, 0, ROT270, "Taito", "Marine Date", GAME_NO_SOUND )
+
+//GAME( 1981, marinedt, 0, marinedt, marinedt, 0, ROT270, "Taito", "Marine Date", GAME_NO_SOUND )
 

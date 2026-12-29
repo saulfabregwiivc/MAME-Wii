@@ -196,7 +196,7 @@ static INPUT_PORTS_START( tumblep )
 	PORT_DIPSETTING(    0x0001, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x0000, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc000, 0x4000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x8000, "1" )
 	PORT_DIPSETTING(    0x0000, "2" )
 	PORT_DIPSETTING(    0xc000, "3" )
@@ -341,6 +341,7 @@ ROM_START( tumblep )
 	ROM_LOAD( "hl03-.j15",    0x00000, 0x20000, CRC(01b81da0) SHA1(914802f3206dc59a720af9d57eb2285bc8ba822b) )
 ROM_END
 
+#if 0
 ROM_START( tumblepj )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE("hk00-1.f12", 0x00000, 0x40000, CRC(2d3e4d3d) SHA1(0acc8b93bd49395904dff11c582bdbaccdbd3eef) )
@@ -359,7 +360,7 @@ ROM_START( tumblepj )
 	ROM_REGION( 0x40000, "oki", 0 ) /* Oki samples */
 	ROM_LOAD( "hl03-.j15",    0x00000, 0x20000, CRC(01b81da0) SHA1(914802f3206dc59a720af9d57eb2285bc8ba822b) )
 ROM_END
-
+#endif
 /******************************************************************************/
 
 #if TUMBLEP_HACK
@@ -384,5 +385,5 @@ static DRIVER_INIT( tumblep )
 /******************************************************************************/
 
 GAME( 1991, tumblep,  0,       tumblep,   tumblep,  tumblep,  ROT0, "Data East Corporation", "Tumble Pop (World)", 0 )
-GAME( 1991, tumblepj, tumblep, tumblep,   tumblep,  tumblep,  ROT0, "Data East Corporation", "Tumble Pop (Japan)", 0 )
+//GAME( 1991, tumblepj, tumblep, tumblep,   tumblep,  tumblep,  ROT0, "Data East Corporation", "Tumble Pop (Japan)", 0 )
 /* for bootlegs and games on similar hardware see tumbleb.c */

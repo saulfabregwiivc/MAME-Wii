@@ -1143,12 +1143,13 @@ static void spc7110_mmio_write(running_machine *machine, UINT32 addr, UINT8 data
 		case 0x4805: snes_spc7110.r4805 = data; break;
 		case 0x4806:
 		{
-			UINT32 table, index, length, addr, mode, offset;
+			UINT32 table, index, addr, mode, offset;
+//			UINT32 length;
 			snes_spc7110.r4806 = data;
 
 			table   = (snes_spc7110.r4801 + (snes_spc7110.r4802 << 8) + (snes_spc7110.r4803 << 16));
 			index   = (snes_spc7110.r4804 << 2);
-			length  = (snes_spc7110.r4809 + (snes_spc7110.r480a << 8));
+//			length  = (snes_spc7110.r4809 + (snes_spc7110.r480a << 8));
 			addr    = spc7110_datarom_addr(table + index);
 			mode    = (ROM[addr + 0]);
 			offset  = (ROM[addr + 1] << 16)

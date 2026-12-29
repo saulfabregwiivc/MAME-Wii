@@ -328,14 +328,10 @@ static WRITE8_HANDLER( gladiatr_irq_patch_w )
 	cputag_set_input_line(space->machine, "sub", 0, HOLD_LINE);
 }
 #endif
-
-
-
-
-
-
+#if 0
 static int data1,data2,flag1,flag2;
-
+#endif
+#if 0
 static WRITE8_HANDLER(qx0_w)
 {
 	if(!offset)
@@ -344,7 +340,8 @@ static WRITE8_HANDLER(qx0_w)
 		flag2=1;
 	}
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER(qx1_w)
 {
 	if(!offset)
@@ -353,15 +350,14 @@ static WRITE8_HANDLER(qx1_w)
 		flag1=1;
 	}
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER(qx2_w){ }
-
 static WRITE8_HANDLER(qx3_w){ }
-
 static READ8_HANDLER(qx2_r){ return mame_rand(space->machine); }
-
 static READ8_HANDLER(qx3_r){ return mame_rand(space->machine)&0xf; }
-
+#endif
+#if 0
 static READ8_HANDLER(qx0_r)
 {
 	if(!offset)
@@ -369,7 +365,8 @@ static READ8_HANDLER(qx0_r)
 	else
 		return flag2;
 }
-
+#endif
+#if 0
 static READ8_HANDLER(qx1_r)
 {
 	if(!offset)
@@ -377,13 +374,15 @@ static READ8_HANDLER(qx1_r)
 	else
 		return flag1;
 }
-
+#endif
+#if 0
 static MACHINE_RESET( ppking )
 {
 	data1 = data2 = 0;
 	flag1 = flag2 = 1;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ppking_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xcbff) AM_RAM AM_BASE(&spriteram)
@@ -394,13 +393,14 @@ static ADDRESS_MAP_START( ppking_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe800, 0xefff) AM_RAM_WRITE(gladiatr_textram_w) AM_BASE(&gladiatr_textram)
 	AM_RANGE(0xf000, 0xf7ff) AM_RAM AM_BASE(&generic_nvram) AM_SIZE(&generic_nvram_size) /* battery backed RAM */
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ppking_cpu3_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x2000, 0x2fff) AM_ROM
 	AM_RANGE(0xc000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ppking_cpu1_io, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_WRITE(gladiatr_spritebuffer_w)
@@ -408,7 +408,8 @@ static ADDRESS_MAP_START( ppking_cpu1_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x9e, 0x9f) AM_READ(qx0_r) AM_WRITE(qx0_w)
 	AM_RANGE(0xbf, 0xbf) AM_NOP
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ppking_cpu2_io, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x01) AM_DEVREADWRITE("ym", ym2203_r, ym2203_w)
@@ -417,9 +418,7 @@ static ADDRESS_MAP_START( ppking_cpu2_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x60, 0x61) AM_READ(qx2_r) AM_WRITE(qx2_w)
 	AM_RANGE(0x80, 0x81) AM_READ(qx3_r) AM_WRITE(qx3_w)
 ADDRESS_MAP_END
-
-
-
+#endif
 
 static ADDRESS_MAP_START( gladiatr_cpu1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
@@ -482,7 +481,7 @@ static INPUT_PORTS_START( gladiatr )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW1:4")   /*NOTE: Actual manual has these settings reversed(typo?)! */
 	PORT_DIPSETTING(    0x00, "Only at 100000" )
 	PORT_DIPSETTING(    0x00, "Every 100000" )
-	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(    0x30, "1" )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
@@ -621,11 +620,13 @@ static const gfx_layout spritelayout  =
 	64*8
 };
 
+#if 0
 static GFXDECODE_START( ppking )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout, 0, 1 )
 	GFXDECODE_ENTRY( "gfx2", 0, tilelayout, 0, 32 )
 	GFXDECODE_ENTRY( "gfx3", 0, spritelayout, 0x100, 32 )
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( gladiatr )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout,   0x200, 1 )
@@ -633,13 +634,13 @@ static GFXDECODE_START( gladiatr )
 	GFXDECODE_ENTRY( "gfx3", 0, spritelayout, 0x100, 32 )
 GFXDECODE_END
 
-
-
+#if 0
 static READ8_DEVICE_HANDLER(f1_r)
 {
 	return mame_rand(device->machine);
 }
-
+#endif
+#if 0
 static const ym2203_interface ppking_ym2203_interface =
 {
 	{
@@ -652,6 +653,7 @@ static const ym2203_interface ppking_ym2203_interface =
 	},
 	NULL
 };
+#endif
 
 static const ym2203_interface gladiatr_ym2203_interface =
 {
@@ -672,8 +674,7 @@ static const msm5205_interface msm5205_config =
 	MSM5205_SEX_4B	/* vclk input mode    */
 };
 
-
-
+#if 0
 static MACHINE_DRIVER_START( ppking )
 
 	/* basic machine hardware */
@@ -723,6 +724,7 @@ static MACHINE_DRIVER_START( ppking )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( gladiatr )
 
@@ -778,7 +780,7 @@ MACHINE_DRIVER_END
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( ppking )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "q1_1.a1",        0x00000, 0x2000, CRC(b74b2718) SHA1(29833439211076873324ccfa5897eb1e6aa9d134) )
@@ -817,7 +819,7 @@ ROM_START( ppking )
 	ROM_LOAD( "q1",             0x0000, 0x0020, CRC(cca9ae7b) SHA1(e18416fbe2a5b09db749cc9a14fa89186ed8f4ba) )
 	ROM_LOAD( "q2",             0x0020, 0x0020, CRC(da952b5e) SHA1(0863ad8fdcf69435a7455cd345d3d0af0b0c0a0a) )
 ROM_END
-
+#endif
 
 ROM_START( gladiatr )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
@@ -862,6 +864,7 @@ ROM_START( gladiatr )
 	ROM_LOAD( "q4.5s",          0x00020, 0x0020, CRC(e325808e) SHA1(5fd92ad4eff24f6ccf2df19d268a6cafba72202e) )
 ROM_END
 
+#if 0
 ROM_START( ogonsiro )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "qb0-5",          0x00000, 0x4000, CRC(25b19efb) SHA1(c41344278f6c7f3d6527aced3e459ed1ba86dea5) )
@@ -904,7 +907,8 @@ ROM_START( ogonsiro )
 	ROM_LOAD( "q3.2b",          0x00000, 0x0020, CRC(6a7c3c60) SHA1(5125bfeb03752c8d76b140a4e74d5cac29dcdaa6) )	/* address decoding */
 	ROM_LOAD( "q4.5s",          0x00020, 0x0020, CRC(e325808e) SHA1(5fd92ad4eff24f6ccf2df19d268a6cafba72202e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( greatgur )
 	ROM_REGION( 0x1c000, "maincpu", 0 )
 	ROM_LOAD( "qb0-5",          0x00000, 0x4000, CRC(25b19efb) SHA1(c41344278f6c7f3d6527aced3e459ed1ba86dea5) )
@@ -953,7 +957,7 @@ ROM_START( greatgur )
 	ROM_LOAD( "gladucpu.17",    0x00000, 0x0400, CRC(3c5ca4c6) SHA1(0d8c2e1c2142ada11e30cfb9a48663386fee9cb8) )
 	ROM_LOAD( "gladcsnd.18",    0x00000, 0x0400, CRC(3c5ca4c6) SHA1(0d8c2e1c2142ada11e30cfb9a48663386fee9cb8) )
 ROM_END
-
+#endif
 
 static void swap_block(UINT8 *src1,UINT8 *src2,int len)
 {
@@ -1007,7 +1011,7 @@ static DRIVER_INIT( gladiatr )
 	memory_set_bankptr(machine, 2,rom);
 }
 
-
+#if 0
 static READ8_HANDLER(f6a3_r)
 {
 	if(cpu_get_previouspc(space->cpu)==0x8e)
@@ -1015,7 +1019,8 @@ static READ8_HANDLER(f6a3_r)
 
 	return generic_nvram[0x6a3];
 }
-
+#endif
+#if 0
 static DRIVER_INIT(ppking)
 {
 	UINT8 *rom;
@@ -1041,10 +1046,10 @@ static DRIVER_INIT(ppking)
 
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xf6a3,0xf6a3,0,0, f6a3_r );
 }
+#endif
 
 
-
-GAME( 1985, ppking,   0,        ppking,   0,        ppking,   ROT90, "Taito America Corporation", "Ping-Pong King", GAME_NOT_WORKING)
+//GAME( 1985, ppking,   0,        ppking,   0,        ppking,   ROT90, "Taito America Corporation", "Ping-Pong King", GAME_NOT_WORKING)
 GAME( 1986, gladiatr, 0,        gladiatr, gladiatr, gladiatr, ROT0,  "Taito America Corporation", "Gladiator (US)", 0 )
-GAME( 1986, ogonsiro, gladiatr, gladiatr, gladiatr, gladiatr, ROT0,  "Taito Corporation", "Ohgon no Siro (Japan)", 0 )
-GAME( 1986, greatgur, gladiatr, gladiatr, gladiatr, gladiatr, ROT0,  "Taito Corporation", "Great Gurianos (Japan?)", 0 )
+//GAME( 1986, ogonsiro, gladiatr, gladiatr, gladiatr, gladiatr, ROT0,  "Taito Corporation", "Ohgon no Siro (Japan)", 0 )
+//GAME( 1986, greatgur, gladiatr, gladiatr, gladiatr, gladiatr, ROT0,  "Taito Corporation", "Great Gurianos (Japan?)", 0 )

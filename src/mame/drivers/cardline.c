@@ -14,7 +14,7 @@
  XTAL  4 MHz
 
 ***********************************/
-
+#if 0
 
 #include "driver.h"
 #include "cpu/mcs51/mcs51.h"
@@ -245,5 +245,7 @@ ROM_START( cardline )
 	ROM_LOAD( "82s147.u33",   0x0000, 0x0200, CRC(a3b95911) SHA1(46850ea38950cdccbc2ad91d968218ac964c0eb5) )
 
 ROM_END
+#endif
 
-GAME( 199?, cardline,  0,       cardline,  cardline,  0, ROT0, "Veltmeijer", "Card Line" , 0)
+
+//GAME( 199?, cardline,  0,       cardline,  cardline,  0, ROT0, "Veltmeijer", "Card Line" , 0)

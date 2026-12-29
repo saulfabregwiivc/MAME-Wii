@@ -48,6 +48,7 @@ Notes:
             B1 - Macronix MX261000  (GFX?? or PRG/data for 89C51?)
             S1 - Macronix MX27C2000 (OKI samples)
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -532,6 +533,7 @@ ROM_START( rbmk )
 	ROM_REGION( 0x80, "user2", 0 ) /* eeprom */
 	ROM_LOAD16_WORD_SWAP( "93c46.u51", 0x00, 0x080, CRC(4ca6ff01) SHA1(66c456eac5b0d1176ef9130baf2e746efdf30152) )
 ROM_END
+#endif
 
 
-GAME( 1995, rbmk, 0, rbmk, rbmk,0, ROT0,  "GMS", "Real Battle Mahjong King", GAME_NOT_WORKING )
+//GAME( 1995, rbmk, 0, rbmk, rbmk,0, ROT0,  "GMS", "Real Battle Mahjong King", GAME_NOT_WORKING )

@@ -12,6 +12,7 @@ Also, the OKI M6295 seems to be playing the wrong samples, however the current
 OKI M6295 sound ROM dump is bad.
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -85,12 +86,12 @@ static VIDEO_UPDATE( missb2 )
 
 			for (xc = 0;xc < 2;xc++)
 			{
-				int goffs,code,color,flipx,flipy,x,y;
+				int goffs,code,flipx,flipy,x,y;	// color,
 
 				goffs = gfx_offs + xc * 0x40 + (yc & 7) * 0x02 +
 						(prom_line[yc/2] & 0x03) * 0x10;
 				code = videoram[goffs] + 256 * (videoram[goffs + 1] & 0x03) + 1024 * (gfx_attr & 0x0f);
-				color = (videoram[goffs + 1] & 0x3c) >> 2;
+//				color = (videoram[goffs + 1] & 0x3c) >> 2;
 				flipx = videoram[goffs + 1] & 0x40;
 				flipy = videoram[goffs + 1] & 0x80;
 				x = sx + xc * 8;
@@ -224,7 +225,7 @@ static INPUT_PORTS_START( missb2 )
 	PORT_DIPSETTING(    0x0c, "30K 100K" )
 	PORT_DIPSETTING(    0x04, "40K 200K" )
 	PORT_DIPSETTING(    0x00, "50K 250K" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -439,7 +440,9 @@ static DRIVER_INIT( missb2 )
 {
 	configure_banks(machine);
 }
+#endif
+
 
 /* Game Drivers */
 
-GAME( 1996, missb2, 0, missb2, missb2, missb2, ROT0,  "Alpha Co", "Miss Bubble 2", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1996, missb2, 0, missb2, missb2, missb2, ROT0,  "Alpha Co", "Miss Bubble 2", GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )

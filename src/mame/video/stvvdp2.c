@@ -2851,8 +2851,8 @@ static void stv_vdp2_draw_basic_bitmap(running_machine *machine, bitmap_t *bitma
 	//popmessage("%04x",STV_VDP2_SCRCTL);
 
 	int xsize = 0, xsizemask = 0;
-	int ysize = 0, ysizemask = 0;
-	int xlinesize = 0, xpixelsize = 0;
+	int ysize = 0; // ysizemask = 0;
+	int xlinesize = 0; 	// xpixelsize = 0;
 	int xcnt,ycnt;
 	UINT8* gfxdata = stv_vdp2_gfx_decode;
 	static UINT16 *destline;
@@ -2873,14 +2873,14 @@ static void stv_vdp2_draw_basic_bitmap(running_machine *machine, bitmap_t *bitma
 		case 3: xsize=1024; ysize=512; break;
 	}
 	xsizemask = xsize - 1;
-	ysizemask = ysize - 1;
+//	ysizemask = ysize - 1;
 
 	switch( stv2_current_tilemap.colour_depth )
 	{
-		case 0: xlinesize = xsize / 2; xpixelsize = 0; break;
-		case 1: xlinesize = xsize; xpixelsize = 1; break;
-		case 2: case 3: xlinesize = xsize * 2; xpixelsize = 2; break;
-		case 4: xlinesize = xsize * 4; xpixelsize = 4; break;
+		case 0: xlinesize = xsize / 2; break;			// xpixelsize = 0; 
+		case 1: xlinesize = xsize; break;				// xpixelsize = 1; 
+		case 2: case 3: xlinesize = xsize * 2; break;	// xpixelsize = 2; 
+		case 4: xlinesize = xsize * 4; break;			// xpixelsize = 4;
 	}
 
 	if(stv2_current_tilemap.colour_depth == 0)
@@ -3361,7 +3361,7 @@ static void stv_vdp2_draw_basic_tilemap(running_machine *machine, bitmap_t *bitm
 	/* Plane Variables */
 	int pltiles_x, plpixels_x;
 	int pltiles_y, plpixels_y;
-	int plsize_bytes, plsize_dwords;
+	int plsize_bytes; // plsize_dwords;
 
 	/* Map Variables */
 	int mptiles_x, mppixels_x;
@@ -3560,7 +3560,7 @@ static void stv_vdp2_draw_basic_tilemap(running_machine *machine, bitmap_t *bitm
 	stv2_current_tilemap.scrolly &= mppixels_y-1;
 
 	pgsize_dwords = pgsize_bytes /4;
-	plsize_dwords = plsize_bytes /4;
+//	plsize_dwords = plsize_bytes /4;
 	mpsize_dwords = mpsize_bytes /4;
 
 //  if (stv2_current_tilemap.layer_name==3) popmessage ("well this is a bit  %08x", stv2_current_tilemap.map_offset[0]);
@@ -3833,14 +3833,14 @@ static void stv_vdp2_check_tilemap_with_linescroll(running_machine *machine, bit
 	int scroll_values_equal;
 	int lines;
 	INT16 scrollx, scrolly;
-	INT32 incx;
+//	INT32 incx;
 	int linescroll_enable, vertical_linescroll_enable, linezoom_enable;
 	int vertical_linescroll_index = -1;
 
 	// read original scroll values
 	scrollx = stv2_current_tilemap.scrollx;
 	scrolly = stv2_current_tilemap.scrolly;
-	incx = stv2_current_tilemap.incx;
+//	incx = stv2_current_tilemap.incx;
 
 	// prepare linescroll flags
 	linescroll_enable = stv2_current_tilemap.linescroll_enable;
@@ -4022,7 +4022,7 @@ static void stv_vdp2_copy_roz_bitmap(bitmap_t *bitmap,
 	UINT32 address;
 	UINT16 *line;
 	UINT16 pix;
-	UINT32 coeff_line_color_screen_data;
+//	UINT32 coeff_line_color_screen_data;
 	INT32 clipxmask = 0, clipymask = 0;
 
 
@@ -4186,7 +4186,7 @@ static void stv_vdp2_copy_roz_bitmap(bitmap_t *bitmap,
 					case 0:
 						address = coeff_table_offset + ((RP.kast + RP.dkast*(vcnt>>vcnt_shift)) >> 16) * 4;
 						coeff_table_val = coeff_table_base[ address / 4 ];
-						coeff_line_color_screen_data = (coeff_table_val & 0x7f000000) >> 24;
+//						coeff_line_color_screen_data = (coeff_table_val & 0x7f000000) >> 24;
 						coeff_msb = (coeff_table_val & 0x80000000) > 0;
 						if ( coeff_table_val & 0x00800000 )
 						{
@@ -4205,7 +4205,7 @@ static void stv_vdp2_copy_roz_bitmap(bitmap_t *bitmap,
 							coeff_table_val >>= 16;
 						}
 						coeff_table_val &= 0xffff;
-						coeff_line_color_screen_data = 0;
+//						coeff_line_color_screen_data = 0;
 						coeff_msb = (coeff_table_val & 0x8000) > 0;
 						if ( coeff_table_val & 0x4000 )
 						{
@@ -4283,7 +4283,7 @@ static void stv_vdp2_copy_roz_bitmap(bitmap_t *bitmap,
 					case 0:
 						address = coeff_table_offset + ((RP.kast + RP.dkast*(vcnt>>vcnt_shift) + RP.dkax*hcnt) >> 16) * 4;
 						coeff_table_val = coeff_table_base[ address / 4 ];
-						coeff_line_color_screen_data = (coeff_table_val & 0x7f000000) >> 24;
+//						coeff_line_color_screen_data = (coeff_table_val & 0x7f000000) >> 24;
 						coeff_msb = (coeff_table_val & 0x80000000) > 0;
 						if ( coeff_table_val & 0x00800000 )
 						{
@@ -4302,7 +4302,7 @@ static void stv_vdp2_copy_roz_bitmap(bitmap_t *bitmap,
 							coeff_table_val >>= 16;
 						}
 						coeff_table_val &= 0xffff;
-						coeff_line_color_screen_data = 0;
+//						coeff_line_color_screen_data = 0;
 						coeff_msb = (coeff_table_val & 0x8000) > 0;
 						if ( coeff_table_val & 0x4000 )
 						{

@@ -18,6 +18,7 @@ GP1 HDD data contents:
     0x000-0x52D intro quiz musics
     0x52E-0x535 not used quiz (system music or invalid data)
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -725,7 +726,7 @@ ROM_START( qdrmfgp2 )
 	DISK_REGION( "ide" )			/* IDE HARD DRIVE */
 	DISK_IMAGE( "ge557a09", 0, SHA1(1ef8093b542fe0bf8240a5fd64e5af3839b6a04c) )
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -734,5 +735,5 @@ ROM_END
  *************************************/
 
 /*     year  rom       clone     machine   inputs    init */
-GAME(  1994, qdrmfgp,  0,        qdrmfgp,  qdrmfgp,  0,        ROT0, "Konami", "Quiz Do Re Mi Fa Grand Prix (Japan)", 0 )
-GAME(  1995, qdrmfgp2, 0,        qdrmfgp2, qdrmfgp2, 0,        ROT0, "Konami", "Quiz Do Re Mi Fa Grand Prix2 - Shin-Kyoku Nyuukadayo (Japan)", 0 )
+//GAME(  1994, qdrmfgp,  0,        qdrmfgp,  qdrmfgp,  0,        ROT0, "Konami", "Quiz Do Re Mi Fa Grand Prix (Japan)", 0 )
+//GAME(  1995, qdrmfgp2, 0,        qdrmfgp2, qdrmfgp2, 0,        ROT0, "Konami", "Quiz Do Re Mi Fa Grand Prix2 - Shin-Kyoku Nyuukadayo (Japan)", 0 )

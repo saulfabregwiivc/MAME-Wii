@@ -2352,9 +2352,9 @@ static void MonochromeLine( void )
 	PAIR n_y;
 	INT32 n_dx;
 	INT32 n_dy;
-	INT32 n_dr;
-	INT32 n_dg;
-	INT32 n_db;
+//	INT32 n_dr;
+//	INT32 n_dg;
+//	INT32 n_db;
 	INT32 n_len;
 	INT32 n_xlen;
 	INT32 n_ylen;
@@ -2423,9 +2423,9 @@ static void MonochromeLine( void )
 
 	n_dx = (INT32)( ( n_xend << 16 ) - n_x.d ) / n_len;
 	n_dy = (INT32)( ( n_yend << 16 ) - n_y.d ) / n_len;
-	n_dr = 0;
-	n_dg = 0;
-	n_db = 0;
+//	n_dr = 0;
+//	n_dg = 0;
+//	n_db = 0;
 
 	while( n_len > 0 )
 	{

@@ -862,13 +862,14 @@ static ADDRESS_MAP_START( tnzsb_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x02, 0x02) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( i8742_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(MCS48_PORT_P1, MCS48_PORT_P1) AM_READ(tnzs_port1_r)
 	AM_RANGE(MCS48_PORT_P2, MCS48_PORT_P2) AM_READWRITE(tnzs_port2_r, tnzs_port2_w)
 	AM_RANGE(MCS48_PORT_T0, MCS48_PORT_T0) AM_READ_PORT("COIN1")
 	AM_RANGE(MCS48_PORT_T1, MCS48_PORT_T1) AM_READ_PORT("COIN2")
 ADDRESS_MAP_END
-
+#endif
 
 static WRITE8_HANDLER( jpopnics_palette_w )
 {
@@ -961,12 +962,12 @@ static INPUT_PORTS_START( plumppop )
 	/* 0xb001 (CPU1) port 1 -> 0xef0f (shared RAM) */
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* table at 0x2b86 */
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )            /* table at 0x2b86 */
 	PORT_DIPSETTING(    0x08, "50k 200k 150k+" )
 	PORT_DIPSETTING(    0x0c, "50k 250k 200k+" )
 	PORT_DIPSETTING(    0x04, "100k 300k 200k+" )
 	PORT_DIPSETTING(    0x00, "100k 400k 300k+" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -1064,12 +1065,12 @@ static INPUT_PORTS_START( arknoid2 )
 	/* 0xb001 (CPU1) port 1 -> 0xe002 (shared RAM) */
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* table at 0x6f1e (W and J) or 0x6f1b (Romstar) */
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Bonus_Life ) )            /* table at 0x6f1e (W and J) or 0x6f1b (Romstar) */
 	PORT_DIPSETTING(    0x00, "50k 150k 150k+" )
 	PORT_DIPSETTING(    0x0c, "100k 200k 200k+" )
 	PORT_DIPSETTING(    0x04, "50k only" )
 	PORT_DIPSETTING(    0x08, "100k only" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -1108,13 +1109,14 @@ static INPUT_PORTS_START( arknoid2 )
 	PORT_BIT   ( 0xf000, IP_ACTIVE_LOW,  IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( arknid2u )
 	PORT_INCLUDE( arknoid2 )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( drtoppel )
 	/* 0xb001 (CPU1) port 0 -> 0xe042 (shared RAM) */
@@ -1130,7 +1132,7 @@ static INPUT_PORTS_START( drtoppel )
 	PORT_DIPSETTING(    0x00, "50k 100k 200k 200k+" )            /* 50k  100k  200k  400k  600k  800k 1000k 1200k */
 	PORT_DIPSETTING(    0x04, "30k 100k" )
 	PORT_DIPSETTING(    0x08, "30k only" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
@@ -1149,13 +1151,14 @@ static INPUT_PORTS_START( drtoppel )
 	COMMON_COIN2(IP_ACTIVE_HIGH)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( drtopplu )
 	PORT_INCLUDE( drtoppel )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( kageki )
 	/* special (see kageki_csport_* handlers) -> 0xe03b (shared RAM) */
@@ -1192,14 +1195,15 @@ static INPUT_PORTS_START( kageki )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( kagekij )
 	PORT_INCLUDE( kageki )
 
 	PORT_MODIFY("DSWA")
 	TAITO_MACHINE_COCKTAIL                                       /* see notes */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( chukatai )
 	/* 0xb001 (CPU1) port 0 -> 0xe015 (shared RAM) */
 	PORT_START("DSWA")
@@ -1209,12 +1213,12 @@ static INPUT_PORTS_START( chukatai )
 	/* 0xb001 (CPU1) port 1 -> 0xe016 (shared RAM) */
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* tables : 1st at 0xb070 (bank = 0x02) and inc. at 0x09df */
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )            /* tables : 1st at 0xb070 (bank = 0x02) and inc. at 0x09df */
 	PORT_DIPSETTING(    0x08, "40k 240k 200k+" )
 	PORT_DIPSETTING(    0x0c, "60k 360k 300k+" )
 	PORT_DIPSETTING(    0x04, "100k 500k 400k+" )
 	PORT_DIPSETTING(    0x00, "150k 650k 500k+" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -1232,14 +1236,15 @@ static INPUT_PORTS_START( chukatai )
 	COMMON_COIN1(IP_ACTIVE_HIGH)
 	COMMON_COIN2(IP_ACTIVE_HIGH)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( chukatau )
 	PORT_INCLUDE( chukatai )
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( tnzs )
 	/* 0xb002 (CPU1) -> 0xef0e (shared RAM) */
@@ -1259,12 +1264,12 @@ static INPUT_PORTS_START( tnzs )
 	/* 0xb003 (CPU1) -> 0xef0f (shared RAM) */
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* table at 0x09c84 */
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Bonus_Life ) )            /* table at 0x09c84 */
 	PORT_DIPSETTING(    0x00, "50k 150k 150k+" )
 	PORT_DIPSETTING(    0x0c, "70k 200k 200k+" )
 	PORT_DIPSETTING(    0x04, "100k 250k 250k+" )
 	PORT_DIPSETTING(    0x08, "200k 300k 300k+" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
@@ -1298,6 +1303,7 @@ static INPUT_PORTS_START( tnzsj )
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tnzsjo )
 	/* 0xb001 (CPU1) port 0 -> 0xef0e (shared RAM) */
 	PORT_START("DSWA")
@@ -1316,12 +1322,12 @@ static INPUT_PORTS_START( tnzsjo )
 	/* 0xb001 (CPU1) port 1 -> 0xef0f (shared RAM) */
 	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* table at 0x09caf */
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Bonus_Life ) )            /* table at 0x09caf */
 	PORT_DIPSETTING(    0x00, "50k 150k 150k+" )
 	PORT_DIPSETTING(    0x0c, "70k 200k 200k+" )
 	PORT_DIPSETTING(    0x04, "100k 250k 250k+" )
 	PORT_DIPSETTING(    0x08, "200k 300k 300k+" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
@@ -1341,7 +1347,8 @@ static INPUT_PORTS_START( tnzsjo )
 	COMMON_COIN1(IP_ACTIVE_LOW)
 	COMMON_COIN2(IP_ACTIVE_LOW)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( tnzsop )
 	PORT_INCLUDE( tnzsjo )
 
@@ -1356,7 +1363,7 @@ static INPUT_PORTS_START( tnzsop )
 	PORT_DIPSETTING(    0x04, "10k 200k 200k+" )
 	PORT_DIPSETTING(    0x08, "10k 300k 300k+" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( kabukiz )
 	/* 0xb002 (CPU1) */
@@ -1393,13 +1400,14 @@ static INPUT_PORTS_START( kabukiz )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( kabukizj )
 	PORT_INCLUDE( kabukiz )
 
 	PORT_MODIFY("DSWB")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( insectx )
 	/* 0xb001 (CPU1) port 0 -> 0xec06 (shared RAM) */
@@ -1414,12 +1422,12 @@ static INPUT_PORTS_START( insectx )
 	PORT_DIPSETTING(    0x03, DEF_STR( Medium ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* code at 0xaacc - bank = 0x02 */
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )            /* code at 0xaacc - bank = 0x02 */
 	PORT_DIPSETTING(    0x08, "40k 240k 200k+" )
 	PORT_DIPSETTING(    0x0c, "60k 360k 300k+" )
 	PORT_DIPSETTING(    0x04, "100k 500k 400k+" )
 	PORT_DIPSETTING(    0x00, "150k 650k 500k+" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -1460,12 +1468,12 @@ static INPUT_PORTS_START( jpopnics )
 	/* 0xc601 (CPU1) -> 0xef0f (shared RAM) */
   	PORT_START("DSWB")
 	TAITO_DIFFICULTY
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )            /* table at 0x2b86 */
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Bonus_Life ) )            /* table at 0x2b86 */
 	PORT_DIPSETTING(    0x08, "50k 200k 150k+" )
 	PORT_DIPSETTING(    0x0c, "50k 250k 200k+" )
 	PORT_DIPSETTING(    0x04, "100k 300k 200k+" )
 	PORT_DIPSETTING(    0x00, "100k 400k 300k+" )
-  	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+  	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
   	PORT_DIPSETTING(    0x20, "2" )
   	PORT_DIPSETTING(    0x30, "3" )
   	PORT_DIPSETTING(    0x10, "4" )
@@ -1682,7 +1690,7 @@ static MACHINE_DRIVER_START( drtoppel )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.30)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( tnzs )
 
 	/* basic machine hardware */
@@ -1722,7 +1730,7 @@ static MACHINE_DRIVER_START( tnzs )
 	MDRV_SOUND_CONFIG(ym2203_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.30)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( insectx )
 
@@ -1997,6 +2005,7 @@ ROM_START( extrmatn )
 	ROM_LOAD( "b06-08.17f", 0x00200, 0x200, CRC(10c9aac3) SHA1(09d6f791dea358e78099af7a370b00b8504ffc97) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
 
+#if 0
 ROM_START( extrmatnu )
 	ROM_REGION( 0x30000, "maincpu", 0 )				/* Region 0 - main cpu */
 	ROM_LOAD( "b06-20.11c", 0x00000, 0x08000, CRC(04e3fc1f) SHA1(b1cf2f79f43fa33d6175368c897f84ec6aa6e746) )
@@ -2020,7 +2029,8 @@ ROM_START( extrmatnu )
 	ROM_LOAD( "b06-09.15f", 0x00000, 0x200, CRC(f388b361) SHA1(f00db6ad6994cfe9b7ad76e30b7049b11f8c16e4) )	/* hi bytes, AM27S29 or compatible like MB7124 */
 	ROM_LOAD( "b06-08.17f", 0x00200, 0x200, CRC(10c9aac3) SHA1(09d6f791dea358e78099af7a370b00b8504ffc97) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( extrmatnj )
 	ROM_REGION( 0x30000, "maincpu", 0 )				/* Region 0 - main cpu */
 	ROM_LOAD( "b06-05.11c", 0x00000, 0x08000, CRC(918e1fe3) SHA1(1aa69e7ae393f275d440b3d5bf817475e443045d) )
@@ -2044,6 +2054,7 @@ ROM_START( extrmatnj )
 	ROM_LOAD( "b06-09.15f", 0x00000, 0x200, CRC(f388b361) SHA1(f00db6ad6994cfe9b7ad76e30b7049b11f8c16e4) )	/* hi bytes, AM27S29 or compatible like MB7124 */
 	ROM_LOAD( "b06-08.17f", 0x00200, 0x200, CRC(10c9aac3) SHA1(09d6f791dea358e78099af7a370b00b8504ffc97) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
+#endif
 
 ROM_START( arknoid2 )
 	ROM_REGION( 0x30000, "maincpu", 0 )				/* Region 0 - main cpu */
@@ -2069,6 +2080,7 @@ ROM_START( arknoid2 )
 	ROM_LOAD( "b08-07.16f",	0x00200, 0x200, CRC(ea34d9f7) SHA1(9a46edc64f961bd96908419cabd92445d300fc19) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
 
+#if 0
 ROM_START( arknoid2u )
 	ROM_REGION( 0x30000, "maincpu", 0 )				/* Region 0 - main cpu */
 	ROM_LOAD( "b08_11.11c", 0x00000, 0x08000, CRC(99555231) SHA1(2798f3f5b3f1fa27598fe7a6e95c75d9142c8d34) )
@@ -2092,7 +2104,8 @@ ROM_START( arknoid2u )
 	ROM_LOAD( "b08-08.15f",	0x00000, 0x200, CRC(a4f7ebd9) SHA1(094eb63c18898c6ee8d722492bdfd28091c61773) )	/* hi bytes, AM27S29 or compatible like MB7124 */
 	ROM_LOAD( "b08-07.16f",	0x00200, 0x200, CRC(ea34d9f7) SHA1(9a46edc64f961bd96908419cabd92445d300fc19) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( arknoid2j )
 	ROM_REGION( 0x30000, "maincpu", 0 )				/* Region 0 - main cpu */
 	ROM_LOAD( "b08_05.11c", 0x00000, 0x08000, CRC(136edf9d) SHA1(f632321650897eee585511a84f451a205d1f7704) )
@@ -2116,6 +2129,7 @@ ROM_START( arknoid2j )
 	ROM_LOAD( "b08-08.15f",	0x00000, 0x200, CRC(a4f7ebd9) SHA1(094eb63c18898c6ee8d722492bdfd28091c61773) )	/* hi bytes, AM27S29 or compatible like MB7124 */
 	ROM_LOAD( "b08-07.16f",	0x00200, 0x200, CRC(ea34d9f7) SHA1(9a46edc64f961bd96908419cabd92445d300fc19) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
+#endif
 
 ROM_START( drtoppel )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
@@ -2145,6 +2159,7 @@ ROM_START( drtoppel )
 	ROM_LOAD( "b19-12.16f", 0x0200, 0x200, CRC(5754e9d8) SHA1(8c7d29e22c90b1f72929b95675dc15e431aae044) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
 
+#if 0
 ROM_START( drtoppelu )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b19-09.11c", 0x00000, 0x08000, CRC(3e654f82) SHA1(d9e351d82546b08eb7887ea1d976fa97a259db6e) )
@@ -2172,7 +2187,8 @@ ROM_START( drtoppelu )
 	ROM_LOAD( "b19-13.15f", 0x0000, 0x200, CRC(6a547980) SHA1(c82f8dfad028565b4b4e5be1167f2f290c929090) )	/* hi bytes, AM27S29 or compatible like MB7124 */
 	ROM_LOAD( "b19-12.16f", 0x0200, 0x200, CRC(5754e9d8) SHA1(8c7d29e22c90b1f72929b95675dc15e431aae044) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( drtoppelj )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b19-09.11c", 0x00000, 0x08000, CRC(3e654f82) SHA1(d9e351d82546b08eb7887ea1d976fa97a259db6e) )
@@ -2200,6 +2216,7 @@ ROM_START( drtoppelj )
 	ROM_LOAD( "b19-13.15f", 0x0000, 0x200, CRC(6a547980) SHA1(c82f8dfad028565b4b4e5be1167f2f290c929090) )	/* hi bytes, AM27S29 or compatible like MB7124 */
 	ROM_LOAD( "b19-12.16f", 0x0200, 0x200, CRC(5754e9d8) SHA1(8c7d29e22c90b1f72929b95675dc15e431aae044) )	/* lo bytes, AM27S29 or compatible like MB7124 */
 ROM_END
+#endif
 
 ROM_START( kageki )
 	ROM_REGION( 0x30000, "maincpu", 0 )
@@ -2225,6 +2242,7 @@ ROM_START( kageki )
 	ROM_LOAD( "b35-15.98g",  0x00000, 0x10000, CRC(e6212a0f) SHA1(43891f4fd141b00ed458be47a107a2550a0534c2) )	/* US ver */
 ROM_END
 
+#if 0
 ROM_START( kagekij )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "b35-09.11c", 0x00000, 0x08000, CRC(829637d5) SHA1(0239ae925968336a90cbe16e23519773b6f2f2ac) )	/* JP ver */
@@ -2248,11 +2266,11 @@ ROM_START( kagekij )
 	ROM_REGION( 0x10000, "samples", 0 )	/* samples */
 	ROM_LOAD( "b35-12.98g", 0x00000, 0x10000, CRC(184409f1) SHA1(711bdd499670e86630ebb6820262b1d8d651c987) )	/* JP ver */
 ROM_END
-
+#endif
 /* Board ID is M6100309A - program rom has been hacked to say 1992 :/
     supported because it appears to be a different code revision to the other supported sets
 */
-
+#if 0
 ROM_START( kagekih )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "b35_16.11c", 0x00000, 0x08000, CRC(1cf67603) SHA1(0627285ac69e44312d7694c64b96a81489d8663c) )	/* hacked ver */
@@ -2276,7 +2294,7 @@ ROM_START( kagekih )
 	ROM_REGION( 0x10000, "samples", 0 )	/* samples */
 	ROM_LOAD( "b35-12.98g", 0x00000, 0x10000, CRC(184409f1) SHA1(711bdd499670e86630ebb6820262b1d8d651c987) )	/* JP ver */
 ROM_END
-
+#endif
 
 /*
 Chuka Taisen
@@ -2316,7 +2334,7 @@ Notes:
       6264: 8K x8 SRAM
       6116: 2K x8 SRAM
 */
-
+#if 0
 ROM_START( chukatai )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b44-10", 0x00000, 0x08000, CRC(8c69e008) SHA1(7825965f517f3562a508345b7c0d32b8a57bd38a) )
@@ -2340,7 +2358,8 @@ ROM_START( chukatai )
 	ROM_LOAD( "b44-07.a04", 0xc0000, 0x20000, CRC(3e0e737e) SHA1(f8d62c7b69c79da9df7ef5ce454060d3645e5884) )
 	ROM_LOAD( "b44-08.a02", 0xe0000, 0x20000, CRC(6cb1e8fc) SHA1(4ab0c2cce1de2616044a9bfb9bf17f95a49baffd) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( chukataiu )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b44-10", 0x00000, 0x08000, CRC(8c69e008) SHA1(7825965f517f3562a508345b7c0d32b8a57bd38a) )
@@ -2364,7 +2383,8 @@ ROM_START( chukataiu )
 	ROM_LOAD( "b44-07.a04", 0xc0000, 0x20000, CRC(3e0e737e) SHA1(f8d62c7b69c79da9df7ef5ce454060d3645e5884) )
 	ROM_LOAD( "b44-08.a02", 0xe0000, 0x20000, CRC(6cb1e8fc) SHA1(4ab0c2cce1de2616044a9bfb9bf17f95a49baffd) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( chukataij )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b44-10", 0x00000, 0x08000, CRC(8c69e008) SHA1(7825965f517f3562a508345b7c0d32b8a57bd38a) )
@@ -2388,7 +2408,7 @@ ROM_START( chukataij )
 	ROM_LOAD( "b44-07.a04", 0xc0000, 0x20000, CRC(3e0e737e) SHA1(f8d62c7b69c79da9df7ef5ce454060d3645e5884) )
 	ROM_LOAD( "b44-08.a02", 0xe0000, 0x20000, CRC(6cb1e8fc) SHA1(4ab0c2cce1de2616044a9bfb9bf17f95a49baffd) )
 ROM_END
-
+#endif
 
 /*
 The New Zealand Story
@@ -2511,7 +2531,7 @@ ROM_START( tnzsj )
 ROM_END
 
 /* tnzs - old style PCB sets */
-
+#if 0
 ROM_START( tnzsjo )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b53-10.32", 0x00000, 0x08000, CRC(a73745c6) SHA1(73eb38e75e08312d752332f988dc655084b4a86d) )
@@ -2535,8 +2555,9 @@ ROM_START( tnzsjo )
 	ROM_LOAD( "b53-02.2",	0xc0000, 0x20000, CRC(095d0dc0) SHA1(ced2937d0594fa00ae344a4e3a3cba23772dc160) )
 	ROM_LOAD( "b53-01.1",	0xe0000, 0x20000, CRC(9800c54d) SHA1(761647177d621ac2cdd8b009876eed35809f3c92) )
 ROM_END
-
- ROM_START( tnzso )
+#endif
+#if 0
+ROM_START( tnzso )
  	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "u32", 0x00000, 0x08000, CRC(edf3b39e) SHA1(be221c99e50795d569611dba454c3954a259a859) )
 	ROM_CONTINUE(          0x18000, 0x18000 )		/* banked at 8000-bfff */
@@ -2559,7 +2580,8 @@ ROM_END
 	ROM_LOAD( "b53-02.2",	0xc0000, 0x20000, CRC(095d0dc0) SHA1(ced2937d0594fa00ae344a4e3a3cba23772dc160) )
 	ROM_LOAD( "b53-01.1",	0xe0000, 0x20000, CRC(9800c54d) SHA1(761647177d621ac2cdd8b009876eed35809f3c92) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tnzsop )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "ns_c-11.rom", 0x00000, 0x08000, CRC(3c1dae7b) SHA1(0004fccc171714c80565326f8690f9662c5b75d9) )
@@ -2582,7 +2604,7 @@ ROM_START( tnzsop )
 	ROM_LOAD( "ns_a04.rom",   0xc0000, 0x20000, CRC(e1fd1b9d) SHA1(6027491b927c2ab9c77fbf8895da1abcfbe32d62) )
 	ROM_LOAD( "ns_a02.rom",   0xe0000, 0x20000, CRC(2ab06bda) SHA1(2b208b564e55c258665e1f66b26fe14a6c68eb96) )
 ROM_END
-
+#endif
 /*
 Kabuki Z
 Taito, 1988
@@ -2648,6 +2670,7 @@ ROM_START( kabukiz )
 	ROM_LOAD( "b50-01.u46", 0x180000, 0x80000, CRC(f4277751) SHA1(8f50f843f0eda30d639ba397889236ff0a3edce5) )
 ROM_END
 
+#if 0
 ROM_START( kabukizj )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
 	ROM_LOAD( "b50-05.u1",  0x00000, 0x08000, CRC(9cccb129) SHA1(054faf7657bad7237182e36bcc4388b1748af935) )
@@ -2667,6 +2690,7 @@ ROM_START( kabukizj )
 	ROM_LOAD( "b50-02.u43", 0x100000, 0x80000, CRC(90b8a8e7) SHA1(a55e327307606142fbb9d500e757655b35e1f252) )
 	ROM_LOAD( "b50-01.u46", 0x180000, 0x80000, CRC(f4277751) SHA1(8f50f843f0eda30d639ba397889236ff0a3edce5) )
 ROM_END
+#endif
 
 ROM_START( insectx )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k + bankswitch areas for the first CPU */
@@ -2686,26 +2710,26 @@ ROM_END
 /*  ( YEAR  NAME      PARENT    MACHINE   INPUT     INIT      MONITOR COMPANY    FULLNAME     FLAGS ) */
 GAME( 1987, plumppop, 0,        drtoppel, plumppop, plumpop,  ROT0,   "Taito Corporation", "Plump Pop (Japan)", 0 )
 GAME( 1987, extrmatn, 0,        arknoid2, extrmatn, extrmatn, ROT270, "Taito Corporation Japan", "Extermination (World)", 0 )
-GAME( 1987, extrmatnu,extrmatn, arknoid2, extrmatn, extrmatn, ROT270, "[Taito] World Games", "Extermination (US)", 0 )
-GAME( 1987, extrmatnj,extrmatn, arknoid2, extrmatn, extrmatn, ROT270, "Taito Corporation", "Extermination (Japan)", 0 )
+//GAME( 1987, extrmatnu,extrmatn, arknoid2, extrmatn, extrmatn, ROT270, "[Taito] World Games", "Extermination (US)", 0 )
+//GAME( 1987, extrmatnj,extrmatn, arknoid2, extrmatn, extrmatn, ROT270, "Taito Corporation", "Extermination (Japan)", 0 )
 GAME( 1987, arknoid2, 0,        arknoid2, arknoid2, arknoid2, ROT270, "Taito Corporation Japan", "Arkanoid - Revenge of DOH (World)", 0 )
-GAME( 1987, arknoid2u,arknoid2, arknoid2, arknid2u, arknoid2, ROT270, "Taito America Corporation (Romstar license)", "Arkanoid - Revenge of DOH (US)", 0 )
-GAME( 1987, arknoid2j,arknoid2, arknoid2, arknid2u, arknoid2, ROT270, "Taito Corporation", "Arkanoid - Revenge of DOH (Japan)", 0 )
+//GAME( 1987, arknoid2u,arknoid2, arknoid2, arknid2u, arknoid2, ROT270, "Taito America Corporation (Romstar license)", "Arkanoid - Revenge of DOH (US)", 0 )
+//GAME( 1987, arknoid2j,arknoid2, arknoid2, arknid2u, arknoid2, ROT270, "Taito Corporation", "Arkanoid - Revenge of DOH (Japan)", 0 )
 GAME( 1987, drtoppel, 0,        drtoppel, drtoppel, drtoppel, ROT90,  "Taito Corporation Japan", "Dr. Toppel's Adventure (World)", 0 ) /* Possible region hack */
-GAME( 1987, drtoppelu,drtoppel, drtoppel, drtopplu, drtoppel, ROT90,  "Taito America Corporation", "Dr. Toppel's Adventure (US)", 0 ) /* Possible region hack */
-GAME( 1987, drtoppelj,drtoppel, drtoppel, drtopplu, drtoppel, ROT90,  "Taito Corporation", "Dr. Toppel's Tankentai (Japan)", 0 )
+//GAME( 1987, drtoppelu,drtoppel, drtoppel, drtopplu, drtoppel, ROT90,  "Taito America Corporation", "Dr. Toppel's Adventure (US)", 0 ) /* Possible region hack */
+//GAME( 1987, drtoppelj,drtoppel, drtoppel, drtopplu, drtoppel, ROT90,  "Taito Corporation", "Dr. Toppel's Tankentai (Japan)", 0 )
 GAME( 1988, kageki,   0,        kageki,   kageki,   kageki,   ROT90,  "Taito America Corporation (Romstar license)", "Kageki (US)", 0 )
-GAME( 1988, kagekij,  kageki,   kageki,   kagekij,  kageki,   ROT90,  "Taito Corporation", "Kageki (Japan)", 0 )
-GAME( 1992, kagekih,  kageki,   kageki,   kageki,   kageki,   ROT90,  "Taito Corporation", "Kageki (hack)", 0 ) // date is hacked at least, might also be a Japan set hacked to show english
-GAME( 1988, chukatai, 0,        tnzs,     chukatai, chukatai, ROT0,   "Taito Corporation Japan", "Chuka Taisen (World)", 0 ) /* Possible region hack */
-GAME( 1988, chukataiu,chukatai, tnzs,     chukatau, chukatai, ROT0,   "Taito America Corporation", "Chuka Taisen (US)", 0 ) /* Possible region hack */
-GAME( 1988, chukataij,chukatai, tnzs,     chukatau, chukatai, ROT0,   "Taito Corporation", "Chuka Taisen (Japan)", 0 )
+//GAME( 1988, kagekij,  kageki,   kageki,   kagekij,  kageki,   ROT90,  "Taito Corporation", "Kageki (Japan)", 0 )
+//GAME( 1992, kagekih,  kageki,   kageki,   kageki,   kageki,   ROT90,  "Taito Corporation", "Kageki (hack)", 0 ) // date is hacked at least, might also be a Japan set hacked to show english
+//GAME( 1988, chukatai, 0,        tnzs,     chukatai, chukatai, ROT0,   "Taito Corporation Japan", "Chuka Taisen (World)", 0 ) /* Possible region hack */
+//GAME( 1988, chukataiu,chukatai, tnzs,     chukatau, chukatai, ROT0,   "Taito America Corporation", "Chuka Taisen (US)", 0 ) /* Possible region hack */
+//GAME( 1988, chukataij,chukatai, tnzs,     chukatau, chukatai, ROT0,   "Taito Corporation", "Chuka Taisen (Japan)", 0 )
 GAME( 1988, tnzs,     0,        tnzsb,    tnzs,     tnzsb,    ROT0,   "Taito Corporation Japan", "The NewZealand Story (World, new version) (newer PCB)", 0 )
 GAME( 1988, tnzsj,    tnzs,     tnzsb,    tnzsj,    tnzsb,    ROT0,   "Taito Corporation", "The NewZealand Story (Japan, new version) (newer PCB)", 0 )
-GAME( 1988, tnzsjo,   tnzs,     tnzs,     tnzsjo,   tnzs,     ROT0,   "Taito Corporation", "The NewZealand Story (Japan, old version) (older PCB)", 0 )
-GAME( 1988, tnzso,    tnzs,     tnzs,     tnzsop,   tnzs,     ROT0,   "Taito Corporation Japan", "The NewZealand Story (World, old version) (older PCB)", 0 )
-GAME( 1988, tnzsop,   tnzs,     tnzs,     tnzsop,   tnzs,     ROT0,   "Taito Corporation Japan", "The NewZealand Story (World, prototype?) (older PCB)", 0 )
+//GAME( 1988, tnzsjo,   tnzs,     tnzs,     tnzsjo,   tnzs,     ROT0,   "Taito Corporation", "The NewZealand Story (Japan, old version) (older PCB)", 0 )
+//GAME( 1988, tnzso,    tnzs,     tnzs,     tnzsop,   tnzs,     ROT0,   "Taito Corporation Japan", "The NewZealand Story (World, old version) (older PCB)", 0 )
+//GAME( 1988, tnzsop,   tnzs,     tnzs,     tnzsop,   tnzs,     ROT0,   "Taito Corporation Japan", "The NewZealand Story (World, prototype?) (older PCB)", 0 )
 GAME( 1988, kabukiz,  0,        kabukiz,  kabukiz,  kabukiz,  ROT0,   "Taito Corporation Japan", "Kabuki-Z (World)", 0 )
-GAME( 1988, kabukizj, kabukiz,  kabukiz,  kabukizj, kabukiz,  ROT0,   "Taito Corporation", "Kabuki-Z (Japan)", 0 )
+//GAME( 1988, kabukizj, kabukiz,  kabukiz,  kabukizj, kabukiz,  ROT0,   "Taito Corporation", "Kabuki-Z (Japan)", 0 )
 GAME( 1989, insectx,  0,        insectx,  insectx,  insectx,  ROT0,   "Taito Corporation Japan", "Insector X (World)", 0 )
 GAME( 1992, jpopnics, 0,        jpopnics, jpopnics, 0,        ROT0,   "Nics", "Jumping Pop (Nics, Korean bootleg of Plump Pop)", GAME_IMPERFECT_GRAPHICS )

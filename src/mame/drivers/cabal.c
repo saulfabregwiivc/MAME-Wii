@@ -57,17 +57,18 @@ WRITE16_HANDLER( cabal_flipscreen_w );
 WRITE16_HANDLER( cabal_background_videoram16_w );
 WRITE16_HANDLER( cabal_text_videoram16_w );
 
-
+#if 0
 static int cabal_sound_command1, cabal_sound_command2;
-
+#endif
+#if 0
 static MACHINE_RESET( cabalbl )
 {
 	cabal_sound_command1 = cabal_sound_command2 = 0xff;
 }
-
+#endif
 
 /******************************************************************************************/
-
+#if 0
 static WRITE16_HANDLER( cabalbl_sndcmd_w )
 {
 	switch (offset)
@@ -81,8 +82,7 @@ static WRITE16_HANDLER( cabalbl_sndcmd_w )
 			break;
 	}
 }
-
-
+#endif
 
 static int last[4];
 
@@ -116,12 +116,12 @@ static WRITE16_HANDLER( cabal_sound_irq_trigger_word_w )
 	cpu_spinuntil_time(space->cpu, ATTOTIME_IN_USEC(50));
 }
 
+#if 0
 static WRITE16_HANDLER( cabalbl_sound_irq_trigger_word_w )
 {
 	cputag_set_input_line(space->machine, "audiocpu", INPUT_LINE_NMI, PULSE_LINE );
 }
-
-
+#endif
 
 static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x3ffff) AM_ROM
@@ -142,6 +142,7 @@ static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe8000, 0xe800d) AM_READWRITE(seibu_main_word_r, seibu_main_word_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( cabalbl_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x00000, 0x3ffff) AM_ROM
 	AM_RANGE(0x40000, 0x437ff) AM_RAM
@@ -160,20 +161,22 @@ static ADDRESS_MAP_START( cabalbl_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe8004, 0xe8005) AM_READ(soundlatch2_word_r)
 	AM_RANGE(0xe8008, 0xe8009) AM_WRITE(cabalbl_sound_irq_trigger_word_w)
 ADDRESS_MAP_END
-
+#endif
 /*********************************************************************/
 
-
+#if 0
 static READ8_HANDLER( cabalbl_snd2_r )
 {
 	return BITSWAP8(cabal_sound_command2, 7,2,4,5,3,6,1,0);
 }
-
+#endif
+#if 0
 static READ8_HANDLER( cabalbl_snd1_r )
 {
 	return BITSWAP8(cabal_sound_command1, 7,2,4,5,3,6,1,0);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( cabalbl_coin_w )
 {
 	coin_counter_w(0, data & 1);
@@ -181,6 +184,7 @@ static WRITE8_HANDLER( cabalbl_coin_w )
 
 	//data & 0x40? video enable?
 }
+#endif
 
 static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
@@ -201,6 +205,7 @@ static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( cabalbl_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
 	AM_RANGE(0x2000, 0x2fff) AM_RAM
@@ -215,9 +220,9 @@ static ADDRESS_MAP_START( cabalbl_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6000, 0x6000) AM_WRITENOP  /* ??? */
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 /* the bootleg has 2x z80 sample players */
-
+#if 0
 static WRITE8_DEVICE_HANDLER( cabalbl_adpcm_w )
 {
 	msm5205_reset_w(device,(data>>7)&1);
@@ -226,27 +231,31 @@ static WRITE8_DEVICE_HANDLER( cabalbl_adpcm_w )
 	msm5205_vclk_w(device,1);
 	msm5205_vclk_w(device,0);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( cabalbl_talk1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_ROM AM_WRITENOP
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( cabalbl_talk1_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READ(soundlatch3_r)
 	AM_RANGE(0x01, 0x01) AM_DEVWRITE("msm1", cabalbl_adpcm_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( cabalbl_talk2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_ROM AM_WRITENOP
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( cabalbl_talk2_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_READ(soundlatch4_r)
 	AM_RANGE(0x01, 0x01) AM_DEVWRITE("msm2", cabalbl_adpcm_w)
 ADDRESS_MAP_END
-
+#endif
 /***************************************************************************/
 
 static INPUT_PORTS_START( common )
@@ -290,7 +299,7 @@ static INPUT_PORTS_START( common )
 	PORT_DIPNAME( 0x0080, 0x0080, DEF_STR( Trackball ) ) PORT_DIPLOCATION("SW1:8")
 	PORT_DIPSETTING(      0x0080, "Small" )
 	PORT_DIPSETTING(      0x0000, "Large" )
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0100, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0200, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0100, "5" )
@@ -315,6 +324,7 @@ static INPUT_PORTS_START( common )
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_COIN2 ) PORT_IMPULSE(4)	/* read through sound cpu */
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( cabalt )
 	PORT_INCLUDE( common )
 
@@ -341,8 +351,7 @@ static INPUT_PORTS_START( cabalt )
 	PORT_START("IN3")
 	PORT_BIT( 0x0fff, 0x0000, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(30) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
 
 static INPUT_PORTS_START( cabalj )
 	PORT_INCLUDE( common )
@@ -389,6 +398,7 @@ static INPUT_PORTS_START( cabalj )
   	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( cabalbl )
 	PORT_INCLUDE( common )
 
@@ -415,6 +425,7 @@ static INPUT_PORTS_START( cabalbl )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_8WAY PORT_PLAYER(2)
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_8WAY PORT_PLAYER(2)
 INPUT_PORTS_END
+#endif
 
 static const gfx_layout text_layout =
 {
@@ -461,28 +472,32 @@ static GFXDECODE_START( cabal )
 	GFXDECODE_ENTRY( "gfx3", 0x000000, sprite_layout, 16*16, 16 )
 GFXDECODE_END
 
-
+#if 0
 static void irqhandler(const device_config *device, int irq)
 {
 	cputag_set_input_line(device->machine, "audiocpu", 0, irq ? ASSERT_LINE : CLEAR_LINE);
 }
-
+#endif
+#if 0
 static const ym2151_interface cabalbl_ym2151_interface =
 {
 	irqhandler
 };
-
+#endif
+#if 0
 static const msm5205_interface msm5205_interface_1 =
 {
 	0,
 	MSM5205_SEX_4B
 };
-
+#endif
+#if 0
 static const msm5205_interface msm5205_interface_2 =
 {
 	0,
 	MSM5205_SEX_4B
 };
+#endif
 
 static MACHINE_DRIVER_START( cabal )
 
@@ -526,6 +541,7 @@ MACHINE_DRIVER_END
 
 
 /* the bootleg has different sound hardware (2 extra Z80s for ADPCM playback) */
+#if 0
 static MACHINE_DRIVER_START( cabalbl )
 
 	/* basic machine hardware */
@@ -580,6 +596,7 @@ static MACHINE_DRIVER_START( cabalbl )
 	MDRV_SOUND_CONFIG(msm5205_interface_2)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
+#endif
 
 ROM_START( cabal )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64k for cpu code */
@@ -622,6 +639,7 @@ ROM_START( cabal )
 	ROM_LOAD( "1-1u",           0x10000, 0x10000, CRC(8b3e0789) SHA1(b1450db1b1bada237c90930623e4def321099f13) )
 ROM_END
 
+#if 0
 ROM_START( cabala )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64k for cpu code */
 	ROM_LOAD16_BYTE( "epr-a-9.7h",    0x00000, 0x10000, CRC(00abbe0c) SHA1(bacf17444abfb4f56248ff56e37b0aa2b1a3800d) )
@@ -648,7 +666,8 @@ ROM_START( cabala )
 	ROM_LOAD( "epr-a-2.1s",           0x00000, 0x10000, CRC(850406b4) SHA1(23ac1650c6d6f35607a5264b3aa89868401a645a) )
 	ROM_LOAD( "epr-a-1.1u",           0x10000, 0x10000, CRC(8b3e0789) SHA1(b1450db1b1bada237c90930623e4def321099f13) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cabalus )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64k for cpu code */
 	ROM_LOAD16_BYTE( "h7_512.bin",      0x00000, 0x10000, CRC(8fe16fb4) SHA1(fedb2d0c6c21516f68cfa99093772fe8fa862389) )
@@ -677,7 +696,8 @@ ROM_START( cabalus )
 	ROM_LOAD( "prom05.8e",      0x0000, 0x0100, CRC(a94b18c2) SHA1(e7db4c1efc9e313e36eef3f53ae5b2e573a38920) )
 	ROM_LOAD( "prom10.4j",      0x0100, 0x0100, CRC(261c93bc) SHA1(942470198143d584d3766f28587d1879abd912c1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cabalus2 )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64k for cpu code */
 	ROM_LOAD16_BYTE( "9-7h",            0x00000, 0x10000, CRC(ebbb9484) SHA1(2c77d5b4acdc37720dc7ccab526862981bf8da51) )
@@ -706,7 +726,7 @@ ROM_START( cabalus2 )
 	ROM_LOAD( "prom05.8e",      0x0000, 0x0100, CRC(a94b18c2) SHA1(e7db4c1efc9e313e36eef3f53ae5b2e573a38920) )
 	ROM_LOAD( "prom10.4j",      0x0100, 0x0100, CRC(261c93bc) SHA1(942470198143d584d3766f28587d1879abd912c1) )
 ROM_END
-
+#endif
 /*
 
 cabal - tad corporation ? - (clone)
@@ -742,7 +762,7 @@ from cabal_01 to cabal_08
 Note: The bootleg has *3* Z80s
 
 */
-
+#if 0
 ROM_START( cabalbl )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64k for cpu code */
 	ROM_LOAD16_BYTE( "cabal_24.bin",    0x00000, 0x10000, CRC(00abbe0c) SHA1(bacf17444abfb4f56248ff56e37b0aa2b1a3800d) )
@@ -784,13 +804,13 @@ ROM_START( cabalbl )
 	ROM_REGION( 0x10000, "adpcm2", 0 )
 	ROM_LOAD( "cabal_10.bin",   0x00000, 0x10000, CRC(958789b6) SHA1(344c3ee8a1e272b56499e5c0415bb714aec0ddcf) ) /* Z80 code/adpcm data */
 ROM_END
-
+#endif
 
 // alternate bootleg
 // this is much closer to the original, the only real difference is the soundcpu has been pre-decrypted,
 // with the encrypted/decrypted data split across the rom
 // based on stickers present on the board it appears to have been manufactured by 'TAB-Austria' and is marked 'CA02'
-
+#if 0
 ROM_START( cabalbl2 )
 	ROM_REGION( 0x50000, "maincpu", 0 )	/* 64k for cpu code */
 	ROM_LOAD16_BYTE( "c9.bin",    0x00000, 0x10000, CRC(00abbe0c) SHA1(bacf17444abfb4f56248ff56e37b0aa2b1a3800d) )
@@ -832,9 +852,8 @@ ROM_START( cabalbl2 )
 	ROM_LOAD( "c2.bin",           0x00000, 0x10000, CRC(850406b4) SHA1(23ac1650c6d6f35607a5264b3aa89868401a645a) )
 	ROM_LOAD( "c1.bin",           0x10000, 0x10000, CRC(8b3e0789) SHA1(b1450db1b1bada237c90930623e4def321099f13) )
 ROM_END
-
-
-
+#endif
+#if 0
 static void seibu_sound_bootleg(running_machine *machine,const char *cpu,int length)
 {
 	const address_space *space = cputag_get_address_space(machine, cpu, ADDRESS_SPACE_PROGRAM);
@@ -848,8 +867,7 @@ static void seibu_sound_bootleg(running_machine *machine,const char *cpu,int len
 	if (length > 0x10000)
 		memory_configure_bank_decrypted(machine, 1, 0, (length - 0x10000) / 0x8000, decrypt + 0x10000, 0x8000);
 }
-
-
+#endif
 
 static DRIVER_INIT( cabal )
 {
@@ -857,17 +875,19 @@ static DRIVER_INIT( cabal )
 	seibu_adpcm_decrypt(machine,"adpcm");
 }
 
+#if 0
 static DRIVER_INIT( cabalbl2 )
 {
 	seibu_sound_bootleg(machine,"audiocpu",0x2000);
 	seibu_adpcm_decrypt(machine,"adpcm");
 }
+#endif
 
 
 GAME( 1988, cabal,   0,     cabal,   cabalj,   cabal,   ROT0, "Tad Corporation", "Cabal (World, Joystick version)", 0 )
-GAME( 1989, cabala,  cabal, cabal,   cabalj,   cabal,   ROT0, "Tad Corporation (Alpha Trading license)", "Cabal (Alpha Trading)", 0 ) // korea?
-GAME( 1988, cabalbl, cabal, cabalbl, cabalbl,  0,       ROT0, "[Tad Corporation] (Red Corporation bootleg)", "Cabal (bootleg of Joystick version, set 1, alternate sound hardware)", GAME_IMPERFECT_SOUND )
-GAME( 1988, cabalbl2,cabal, cabal,   cabalj,   cabalbl2,ROT0, "bootleg", "Cabal (bootleg of Joystick version, set 2)", 0 )
+//GAME( 1989, cabala,  cabal, cabal,   cabalj,   cabal,   ROT0, "Tad Corporation (Alpha Trading license)", "Cabal (Alpha Trading)", 0 ) // korea?
+//GAME( 1988, cabalbl, cabal, cabalbl, cabalbl,  0,       ROT0, "[Tad Corporation] (Red Corporation bootleg)", "Cabal (bootleg of Joystick version, set 1, alternate sound hardware)", GAME_IMPERFECT_SOUND )
+//GAME( 1988, cabalbl2,cabal, cabal,   cabalj,   cabalbl2,ROT0, "bootleg", "Cabal (bootleg of Joystick version, set 2)", 0 )
 
-GAME( 1988, cabalus, cabal, cabal,   cabalt,   cabal,  ROT0, "Tad (Fabtek license)", "Cabal (US set 1, Trackball version)", 0 )
-GAME( 1988, cabalus2,cabal, cabal,   cabalt,   cabal,  ROT0, "Tad (Fabtek license)", "Cabal (US set 2, Trackball version)", 0 )
+//GAME( 1988, cabalus, cabal, cabal,   cabalt,   cabal,  ROT0, "Tad (Fabtek license)", "Cabal (US set 1, Trackball version)", 0 )
+//GAME( 1988, cabalus2,cabal, cabal,   cabalt,   cabal,  ROT0, "Tad (Fabtek license)", "Cabal (US set 2, Trackball version)", 0 )

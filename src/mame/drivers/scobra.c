@@ -68,8 +68,7 @@ static GFXDECODE_START( scobra )
 	GFXDECODE_ENTRY( "gfx1", 0x0000, scobra_spritelayout, 0, 8 )
 GFXDECODE_END
 
-
-
+#if 0
 static const ay8910_interface hustler_ay8910_interface =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -79,6 +78,7 @@ static const ay8910_interface hustler_ay8910_interface =
 	DEVCB_NULL,
 	DEVCB_NULL
 };
+#endif
 
 static READ8_DEVICE_HANDLER(scobra_type2_ppi8255_r)
 {
@@ -90,15 +90,18 @@ static WRITE8_DEVICE_HANDLER(scobra_type2_ppi8255_w)
 	ppi8255_w(device, offset >> 2, data);
 }
 
+#if 0
 static READ8_DEVICE_HANDLER(hustler_ppi8255_r)
 {
 	return ppi8255_r(device, offset >> 3);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER(hustler_ppi8255_w)
 {
 	ppi8255_w(device, offset >> 3, data);
 }
+#endif
 
 static ADDRESS_MAP_START( type1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -140,6 +143,7 @@ static ADDRESS_MAP_START( type2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb00e, 0xb00e) AM_WRITE(galaxold_flip_screen_x_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( hustler_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
@@ -156,7 +160,8 @@ static ADDRESS_MAP_START( hustler_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xd000, 0xd01f) AM_DEVREADWRITE("ppi8255_0", hustler_ppi8255_r, hustler_ppi8255_w)
 	AM_RANGE(0xe000, 0xe01f) AM_DEVREADWRITE("ppi8255_1", hustler_ppi8255_r, hustler_ppi8255_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hustlerb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_RAM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
@@ -173,6 +178,7 @@ static ADDRESS_MAP_START( hustlerb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc100, 0xc103) AM_DEVREADWRITE("ppi8255_0", ppi8255_r, ppi8255_w)
 	AM_RANGE(0xc200, 0xc203) AM_DEVREADWRITE("ppi8255_1", ppi8255_r, ppi8255_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( mimonkey_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -193,62 +199,73 @@ static ADDRESS_MAP_START( mimonkey_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
-
+#if 0
 static READ8_DEVICE_HANDLER( anteatg_ppi8255_0_reg0_r )
 {
 	return ppi8255_r(device, 0);
 }
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( anteatg_ppi8255_0_reg1_r )
 {
 	return ppi8255_r(device, 1);
 }
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( anteatg_ppi8255_0_reg2_r )
 {
 	return ppi8255_r(device, 2);
 }
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( anteatg_ppi8255_0_reg3_r )
 {
 	return ppi8255_r(device, 3);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_0_reg0_w )
 {
 	ppi8255_w(device, 0, data);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_0_reg1_w )
 {
 	ppi8255_w(device, 1, data);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_0_reg2_w )
 {
 	ppi8255_w(device, 2, data);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_0_reg3_w )
 {
 	ppi8255_w(device, 3, data);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_1_reg0_w )
 {
 	ppi8255_w(device, 0, data);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_1_reg1_w )
 {
 	ppi8255_w(device, 1, data);
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( anteatg_ppi8255_1_reg3_w )
 {
 	ppi8255_w(device, 3, data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( anteatg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_ROM
 	AM_RANGE(0x0400, 0x0bff) AM_RAM
@@ -277,7 +294,8 @@ static ADDRESS_MAP_START( anteatg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf710, 0xf710) AM_DEVREADWRITE("ppi8255_0", anteatg_ppi8255_0_reg2_r, anteatg_ppi8255_0_reg2_w)
 	AM_RANGE(0xf753, 0xf753) AM_DEVREADWRITE("ppi8255_0", anteatg_ppi8255_0_reg3_r, anteatg_ppi8255_0_reg3_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( anteatgb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_ROM
 	AM_RANGE(0x0400, 0x0bff) AM_RAM
@@ -300,6 +318,7 @@ static ADDRESS_MAP_START( anteatgb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf300, 0xf303) AM_DEVREADWRITE("ppi8255_0", ppi8255_r, ppi8255_w)
 	AM_RANGE(0xfe00, 0xfe03) AM_DEVREADWRITE("ppi8255_1", ppi8255_r, ppi8255_w)
 ADDRESS_MAP_END
+#endif
 
 static UINT8 *scobra_soundram;
 
@@ -320,13 +339,13 @@ static ADDRESS_MAP_START( scobra_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x9000, 0x9fff) AM_WRITE(scramble_filter_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( hustlerb_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x2fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_WRITE(frogger_filter_w)
 	AM_RANGE(0x8000, 0x8fff) AM_READWRITE(scobra_soundram_r, SMH_RAM) AM_BASE(&scobra_soundram)  /* only here to initialize pointer */
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( scobra_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -336,25 +355,27 @@ static ADDRESS_MAP_START( scobra_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x80, 0x80) AM_DEVREADWRITE("ay2", ay8910_r, ay8910_data_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( hustler_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
 	AM_RANGE(0x4000, 0x43ff) AM_RAM
     AM_RANGE(0x6000, 0x6fff) AM_WRITE(frogger_filter_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hustler_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x40, 0x40) AM_DEVREADWRITE("ay", ay8910_r, ay8910_data_w)
 	AM_RANGE(0x80, 0x80) AM_DEVWRITE("ay", ay8910_address_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hustlerb_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x40, 0x40) AM_DEVWRITE("ay", ay8910_address_w)
 	AM_RANGE(0x80, 0x80) AM_DEVREADWRITE("ay", ay8910_r, ay8910_data_w)
 ADDRESS_MAP_END
-
+#endif
 /* stratgyx coinage DIPs are spread accross two input ports */
 static CUSTOM_INPUT( stratgyx_coinage_r )
 {
@@ -375,7 +396,7 @@ static INPUT_PORTS_START( stratgyx )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -457,7 +478,7 @@ static INPUT_PORTS_START( darkplnt )
 	PORT_DIPNAME( 0x01, 0x01, "Bonus Occurrence" )
 	PORT_DIPSETTING(    0x01, "Once" )
 	PORT_DIPSETTING(    0x00, "Every" )
-	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
 	PORT_BIT( 0xfc, 0x00, IPT_SPECIAL ) PORT_CUSTOM(darkplnt_custom_r, "DIAL")	/* scrambled dial */
@@ -481,6 +502,7 @@ static INPUT_PORTS_START( darkplnt )
 	PORT_BIT( 0xfc, 0x00, IPT_DIAL ) PORT_SENSITIVITY(25) PORT_KEYDELTA(10)	/* scrambled dial */
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tazmania )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON2 )
@@ -493,7 +515,7 @@ static INPUT_PORTS_START( tazmania )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Demo_Sounds ) )
@@ -527,15 +549,15 @@ static INPUT_PORTS_START( tazmania )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( anteatg )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_4WAY PORT_COCKTAIL
 	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Coinage ) )
 	PORT_DIPSETTING(    0x02, "Coin A 1/1 Coin B 1/5" )
 	PORT_DIPSETTING(    0x00, "Coin A 2/1 Coin B 1/3" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x04, "5" )
@@ -579,7 +601,8 @@ static INPUT_PORTS_START( anteatg )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN2 )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( anteatgb )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_4WAY PORT_COCKTAIL
@@ -616,7 +639,7 @@ static INPUT_PORTS_START( anteatgb )
 	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Coinage ) )
 	PORT_DIPSETTING(    0x02, "Coin A 1/1 Coin B 1/5" )
 	PORT_DIPSETTING(    0x00, "Coin A 2/1 Coin B 1/3" )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x04, "5" )
@@ -630,7 +653,7 @@ static INPUT_PORTS_START( anteatgb )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /* cocktail mode is N/A */
 static INPUT_PORTS_START( rescue )
 	PORT_START("IN0")
@@ -646,7 +669,7 @@ static INPUT_PORTS_START( rescue )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Demo_Sounds ) )
@@ -700,7 +723,7 @@ static INPUT_PORTS_START( minefld )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Demo_Sounds ) )
@@ -739,7 +762,7 @@ static INPUT_PORTS_START( minefld )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( hustler )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_COCKTAIL
@@ -780,6 +803,7 @@ static INPUT_PORTS_START( hustler )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_8WAY
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( mimonkey )
 	PORT_START("IN0")
@@ -793,7 +817,7 @@ static INPUT_PORTS_START( mimonkey )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -826,17 +850,18 @@ static INPUT_PORTS_START( mimonkey )
 INPUT_PORTS_END
 
 /* Same as 'mimonkey' but different "Lives" Dip Switch */
+#if 0
 static INPUT_PORTS_START( mimonsco )
 	PORT_INCLUDE( mimonkey )
 
 	PORT_MODIFY("IN1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x03, "4" )
 INPUT_PORTS_END
-
+#endif
 
 static const ay8910_interface scobra_ay8910_interface_2 =
 {
@@ -972,7 +997,7 @@ static MACHINE_DRIVER_START( darkplnt )
 	MDRV_VIDEO_START(darkplnt)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( hustler )
 
 	/* basic machine hardware */
@@ -1010,8 +1035,8 @@ static MACHINE_DRIVER_START( hustler )
 	MDRV_SOUND_CONFIG(hustler_ay8910_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hustlerb )
 
 	/* basic machine hardware */
@@ -1023,9 +1048,9 @@ static MACHINE_DRIVER_START( hustlerb )
 	MDRV_CPU_PROGRAM_MAP(hustlerb_sound_map)
 	MDRV_CPU_IO_MAP(hustlerb_sound_io_map)
 MACHINE_DRIVER_END
-
-
+#endif
 /* same as type1 but with a strange memory map, maybe a kind of protection */
+#if 0
 static MACHINE_DRIVER_START( anteatg )
 
 	/* basic machine hardware */
@@ -1033,8 +1058,9 @@ static MACHINE_DRIVER_START( anteatg )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(anteatg_map)
 MACHINE_DRIVER_END
-
+#endif
 /* same as type1 but with a strange memory map, maybe a kind of protection */
+#if 0
 static MACHINE_DRIVER_START( anteatgb )
 
 	/* basic machine hardware */
@@ -1042,7 +1068,7 @@ static MACHINE_DRIVER_START( anteatgb )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(anteatgb_map)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -1074,6 +1100,7 @@ ROM_START( stratgyx )
 	ROM_LOAD( "strategy.10k", 0x0000, 0x0020, CRC(d95c0318) SHA1(83e5355fdca7b4e1fb5a0e6eeaacfbf9561e2c36) )	/* background color map */
 ROM_END
 
+#if 0
 ROM_START( stratgys )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "2c.cpu",       0x0000, 0x1000, CRC(f2aaaf2b) SHA1(1aa5d0696961bcd43a4659db0a53f443cd3d3985) )
@@ -1097,7 +1124,8 @@ ROM_START( stratgys )
 	ROM_REGION( 0x0020, "user1", 0 )
 	ROM_LOAD( "strategy.10k", 0x0000, 0x0020, CRC(d95c0318) SHA1(83e5355fdca7b4e1fb5a0e6eeaacfbf9561e2c36) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( strongx )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "strongx.2d",   0x0000, 0x1000, CRC(c2f7268c) SHA1(2943198d82d4bc7990b327c44bbce7e7eb011886) )
@@ -1121,6 +1149,7 @@ ROM_START( strongx )
 	ROM_REGION( 0x0020, "user1", 0 )
 	ROM_LOAD( "strategy.10k", 0x0000, 0x0020, CRC(d95c0318) SHA1(83e5355fdca7b4e1fb5a0e6eeaacfbf9561e2c36) )	/* background color map */
 ROM_END
+#endif
 
 ROM_START( darkplnt )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1144,6 +1173,7 @@ ROM_START( darkplnt )
 	ROM_LOAD( "6e.cpu",       0x0000, 0x0020, CRC(86b6e124) SHA1(76cc422aeb53a4970f91bd5eb00a3e24a76c09d1) )
 ROM_END
 
+#if 0
 ROM_START( tazmani2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "2ck.cpu",      0x0000, 0x1000, CRC(bf0492bf) SHA1(e665be8b36eb00388daca1bc3a4e4b93b943e2bd) )
@@ -1163,7 +1193,8 @@ ROM_START( tazmani2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "colr6f.cpu",   0x0000, 0x0020, CRC(fce333c7) SHA1(f63a214dc47c5e7c80db000b0b6a261ca8da6629) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( anteatg )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "prg_2.bin",    0x0000, 0x0400, CRC(2ba793a8) SHA1(a97c96dcd55804d3b41856ece6477ec1c1e45892) )
@@ -1184,7 +1215,8 @@ ROM_START( anteatg )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "colr6f.cpu",   0x0000, 0x0020, CRC(fce333c7) SHA1(f63a214dc47c5e7c80db000b0b6a261ca8da6629) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( anteatgb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ant1.bin",     0x0000, 0x0400, CRC(69debc90) SHA1(2ad4c86a1cbaf86d0b76bb07b885f61bc6604009) )
@@ -1205,6 +1237,7 @@ ROM_START( anteatgb )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "colr6f.cpu",   0x0000, 0x0020, CRC(fce333c7) SHA1(f63a214dc47c5e7c80db000b0b6a261ca8da6629) )
 ROM_END
+#endif
 
 ROM_START( rescue )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1226,6 +1259,7 @@ ROM_START( rescue )
 	ROM_LOAD( "rescue.clr",   0x0000, 0x0020, CRC(40c6bcbd) SHA1(cb0c058eadc37eba4b1a99be095da81a14099d8d) )
 ROM_END
 
+#if 0
 ROM_START( aponow )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "aponow01.rom", 0x0000, 0x1000, CRC(33011579) SHA1(62bd821f6e0968a5ed9cbab26a8bff31e707f07a) )
@@ -1245,6 +1279,7 @@ ROM_START( aponow )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "rescue.clr",   0x0000, 0x0020, CRC(40c6bcbd) SHA1(cb0c058eadc37eba4b1a99be095da81a14099d8d) )
 ROM_END
+#endif
 
 ROM_START( minefld )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1267,6 +1302,7 @@ ROM_START( minefld )
 	ROM_LOAD( "minefld.clr",  0x0000, 0x0020, CRC(1877368e) SHA1(5850e03debe572f72abd91c756c0f8613018a962) )
 ROM_END
 
+#if 0
 ROM_START( hustler )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "hustler.1",    0x0000, 0x1000, CRC(94479a3e) SHA1(ea3a1a3f6bee3d35a6a0fb0ba689a25f6b919e5d) )
@@ -1285,7 +1321,8 @@ ROM_START( hustler )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "hustler.clr",  0x0000, 0x0020, CRC(aa1f7f5e) SHA1(311dd17aa11490a1173c76223e4ccccf8ea29850) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( billiard )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a",            0x0000, 0x1000, CRC(b7eb50c0) SHA1(213d177d2b2af648a18d196b83e96d804947fd40) )
@@ -1304,8 +1341,9 @@ ROM_START( billiard )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "hustler.clr",  0x0000, 0x0020, CRC(aa1f7f5e) SHA1(311dd17aa11490a1173c76223e4ccccf8ea29850) )
 ROM_END
-
+#endif
 /* this is identical to billiard, but with a different memory map */
+#if 0
 ROM_START( hustlerb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "hustler.2c",   0x0000, 0x1000, CRC(3a1ac6a9) SHA1(f9a6137bab78ce64ec119f199b2bd5ed37e61099) )
@@ -1324,6 +1362,7 @@ ROM_START( hustlerb )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "hustler.clr",  0x0000, 0x0020, CRC(aa1f7f5e) SHA1(311dd17aa11490a1173c76223e4ccccf8ea29850) )
 ROM_END
+#endif
 
 ROM_START( mimonkey )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1350,6 +1389,7 @@ ROM_START( mimonkey )
 	ROM_LOAD( "82s123.6e",    0x0000, 0x0020, CRC(4e3caeab) SHA1(a25083c3e36d28afdefe4af6e6d4f3155e303625) )
 ROM_END
 
+#if 0
 ROM_START( mimonsco )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "fra_1a",       0x0000, 0x1000, CRC(8e7a7379) SHA1(06b945a5d237384bfd1b4c9a7449f5a1701a352c) )
@@ -1372,21 +1412,20 @@ ROM_START( mimonsco )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.6e",    0x0000, 0x0020, CRC(4e3caeab) SHA1(a25083c3e36d28afdefe4af6e6d4f3155e303625) )
 ROM_END
-
+#endif
 
 GAME( 1981, stratgyx, 0,        stratgyx, stratgyx, stratgyx,     ROT0,   "Konami", "Strategy X", GAME_SUPPORTS_SAVE )
-GAME( 1981, stratgys, stratgyx, stratgyx, stratgyx, stratgyx,     ROT0,   "[Konami] (Stern license)", "Strategy X (Stern)", GAME_SUPPORTS_SAVE )
-GAME( 1982, strongx,  stratgyx, stratgyx, stratgyx, stratgyx,	  ROT0,	  "bootleg", "Strong X", GAME_SUPPORTS_SAVE )
+//GAME( 1981, stratgys, stratgyx, stratgyx, stratgyx, stratgyx,     ROT0,   "[Konami] (Stern license)", "Strategy X (Stern)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, strongx,  stratgyx, stratgyx, stratgyx, stratgyx,	  ROT0,	  "bootleg", "Strong X", GAME_SUPPORTS_SAVE )
 GAME( 1982, darkplnt, 0,        darkplnt, darkplnt, darkplnt,     ROT180, "Stern", "Dark Planet", GAME_SUPPORTS_SAVE )
-GAME( 1982, tazmani2, tazmania, type2,    tazmania, tazmani2,     ROT90,  "Stern", "Tazz-Mania (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1983, anteatg,  anteater, anteatg,  anteatg,  scramble_ppi, ROT90,  "TV-Tuning (F.E.G. license)", "Ameisenbaer (German)", GAME_SUPPORTS_SAVE )
-GAME( 1983, anteatgb, anteater, anteatgb, anteatgb, scramble_ppi, ROT90,  "Free Enterprise Games", "The Anteater (UK)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, tazmani2, tazmania, type2,    tazmania, tazmani2,     ROT90,  "Stern", "Tazz-Mania (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, anteatg,  anteater, anteatg,  anteatg,  scramble_ppi, ROT90,  "TV-Tuning (F.E.G. license)", "Ameisenbaer (German)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, anteatgb, anteater, anteatgb, anteatgb, scramble_ppi, ROT90,  "Free Enterprise Games", "The Anteater (UK)", GAME_SUPPORTS_SAVE )
 GAME( 1982, rescue,   0,        rescue,   rescue,   rescue,       ROT90,  "Stern", "Rescue", GAME_SUPPORTS_SAVE )
-GAME( 1982, aponow,   rescue,   rescue,   rescue,   rescue,       ROT90,  "bootleg", "Apocaljpse Now", GAME_SUPPORTS_SAVE )
+//GAME( 1982, aponow,   rescue,   rescue,   rescue,   rescue,       ROT90,  "bootleg", "Apocaljpse Now", GAME_SUPPORTS_SAVE )
 GAME( 1983, minefld,  0,        minefld,  minefld,  minefld,      ROT90,  "Stern", "Minefield", GAME_SUPPORTS_SAVE )
-GAME( 1981, hustler,  0,        hustler,  hustler,  hustler,      ROT90,  "Konami", "Video Hustler", GAME_SUPPORTS_SAVE )
-GAME( 1981, billiard, hustler,  hustler,  hustler,  billiard,     ROT90,  "bootleg", "The Billiards", GAME_SUPPORTS_SAVE )
-GAME( 1981, hustlerb, hustler,  hustlerb, hustler,  scramble_ppi, ROT90,  "bootleg", "Video Hustler (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, hustler,  0,        hustler,  hustler,  hustler,      ROT90,  "Konami", "Video Hustler", GAME_SUPPORTS_SAVE )
+//GAME( 1981, billiard, hustler,  hustler,  hustler,  billiard,     ROT90,  "bootleg", "The Billiards", GAME_SUPPORTS_SAVE )
+//GAME( 1981, hustlerb, hustler,  hustlerb, hustler,  scramble_ppi, ROT90,  "bootleg", "Video Hustler (bootleg)", GAME_SUPPORTS_SAVE )
 GAME( 1982, mimonkey, 0,	mimonkey, mimonkey, mimonkey,	  ROT90,  "Universal Video Games", "Mighty Monkey", GAME_SUPPORTS_SAVE )
-GAME( 1982, mimonsco, mimonkey, mimonkey, mimonsco, mimonsco,     ROT90,  "bootleg", "Mighty Monkey (bootleg on Super Cobra hardware)", GAME_SUPPORTS_SAVE )
-
+//GAME( 1982, mimonsco, mimonkey, mimonkey, mimonsco, mimonsco,     ROT90,  "bootleg", "Mighty Monkey (bootleg on Super Cobra hardware)", GAME_SUPPORTS_SAVE )

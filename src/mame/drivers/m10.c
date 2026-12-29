@@ -299,7 +299,7 @@ static WRITE8_HANDLER( m10_ctrl_w )
  *              0x00: 2 or more credits
  *              Will be updated only in attract mode
  */
-
+#if 0
 static WRITE8_HANDLER( m11_ctrl_w )
 {
 	m10_state *state = (m10_state *)space->machine->driver_data;
@@ -317,7 +317,7 @@ static WRITE8_HANDLER( m11_ctrl_w )
 	if (!(input_port_read(space->machine, "CAB") & 0x02))
 		sound_global_enable(space->machine, ~data & 0x80);
 }
-
+#endif
 /*
  * M15 Ctrl Port
  *
@@ -332,7 +332,7 @@ static WRITE8_HANDLER( m11_ctrl_w )
  *              0x00: 2 or more credits
  *              Will be updated only in attract mode
  */
-
+#if 0
 static WRITE8_HANDLER( m15_ctrl_w )
 {
 	m10_state *state = (m10_state *)space->machine->driver_data;
@@ -346,7 +346,7 @@ static WRITE8_HANDLER( m15_ctrl_w )
 	if (!(input_port_read(space->machine, "CAB") & 0x02))
 		sound_global_enable(space->machine, ~data & 0x08);
 }
-
+#endif
 
 /*
  * M10 A500
@@ -369,6 +369,7 @@ static WRITE8_HANDLER( m10_a500_w )
 #endif
 }
 
+#if 0
 static WRITE8_HANDLER( m11_a100_w )
 {
 	static int last = 0x00;
@@ -403,7 +404,8 @@ static WRITE8_HANDLER( m11_a100_w )
 		sample_stop(samples, 4);
 
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( m15_a100_w )
 {
 	static int last = 0x00;
@@ -462,6 +464,7 @@ static WRITE8_HANDLER( m15_a100_w )
 
 	last = data;
 }
+#endif
 
 static READ8_HANDLER( m10_a700_r )
 {
@@ -472,6 +475,7 @@ static READ8_HANDLER( m10_a700_r )
 	return 0x00;
 }
 
+#if 0
 static READ8_HANDLER( m11_a700_r )
 {
    	//LOG(("rd:%d\n",video_screen_get_vpos(space->machine->primary_screen)));
@@ -481,7 +485,7 @@ static READ8_HANDLER( m11_a700_r )
 	ttl74123_clear_w(devtag_get_device(space->machine, "ic8j1"), 0, 1);
 	return 0x00;
 }
-
+#endif
 /*************************************
  *
  *  Interrupt handling
@@ -494,7 +498,7 @@ static INPUT_CHANGED( coin_inserted )
 	cputag_set_input_line(field->port->machine, "maincpu", INPUT_LINE_NMI, newval ? ASSERT_LINE : CLEAR_LINE);
 }
 
-
+#if 0
 static TIMER_CALLBACK( interrupt_callback )
 {
     if (param==0)
@@ -511,7 +515,7 @@ static TIMER_CALLBACK( interrupt_callback )
 	    cputag_set_input_line(machine, "maincpu", 0, CLEAR_LINE);
 
 }
-
+#endif
 #if 0
 static INTERRUPT_GEN( m11_interrupt )
 {
@@ -524,13 +528,13 @@ static INTERRUPT_GEN( m10_interrupt )
 	cpu_set_input_line(device, 0, ASSERT_LINE);
 }
 #endif
-
+#if 0
 static INTERRUPT_GEN( m15_interrupt )
 {
 	cpu_set_input_line(device, 0, ASSERT_LINE);
    	timer_set(device->machine, video_screen_get_time_until_pos(device->machine->primary_screen, IREMM10_VBSTART+1, 80), NULL, -1,interrupt_callback);
 }
-
+#endif
 /*************************************
  *
  *  Main CPU memory handlers
@@ -551,6 +555,7 @@ static ADDRESS_MAP_START( m10_main, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xfc00, 0xffff) AM_READ(SMH_ROM)	/* for the reset / interrupt vectors */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( m11_main, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x02ff) AM_RAM AM_BASE_MEMBER(m10_state, memory) /* scratch ram */
 	AM_RANGE(0x1000, 0x2fff) AM_READ(SMH_ROM) AM_BASE_MEMBER(m10_state, rom)
@@ -564,7 +569,8 @@ static ADDRESS_MAP_START( m11_main, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa700, 0xa700) AM_READ(m11_a700_r)
 	AM_RANGE(0xfc00, 0xffff) AM_READ(SMH_ROM)	/* for the reset / interrupt vectors */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( m15_main, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x02ff) AM_RAM AM_BASE_MEMBER(m10_state, memory) /* scratch ram */
 	AM_RANGE(0x1000, 0x33ff) AM_READ(SMH_ROM) AM_BASE_MEMBER(m10_state, rom)
@@ -578,7 +584,7 @@ static ADDRESS_MAP_START( m15_main, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa400, 0xa400) AM_WRITE(m15_ctrl_w)	/* sound, flip screen */
 	AM_RANGE(0xfc00, 0xffff) AM_READ(SMH_ROM)	/* for the reset / interrupt vectors */
 ADDRESS_MAP_END
-
+#endif
 /*************************************
  *
  *  Port definitions
@@ -596,7 +602,7 @@ ADDRESS_MAP_END
 	PORT_CONFSETTING(    0x02, DEF_STR( On ) )	\
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 
-
+#if 0
 static INPUT_PORTS_START( skychut )
 	PORT_START("INPUTS")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_START1 )
@@ -609,7 +615,7 @@ static INPUT_PORTS_START( skychut )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_JOYSTICK_LEFT ) PORT_COCKTAIL
 
 	PORT_START("DSW")
-	PORT_DIPNAME(0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME(0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING (  0x00, "3" )
 	PORT_DIPSETTING (  0x01, "4" )
 	PORT_DIPSETTING (  0x02, "5" )
@@ -637,6 +643,7 @@ static INPUT_PORTS_START( skychut )
 
 	CAB_PORTENV
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( ipminvad )
 	PORT_START("INPUTS")
@@ -650,7 +657,7 @@ static INPUT_PORTS_START( ipminvad )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_JOYSTICK_LEFT ) PORT_COCKTAIL
 
 	PORT_START("DSW")
-	PORT_DIPNAME(0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME(0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING (  0x00, "3" )
 	PORT_DIPSETTING (  0x01, "4" )
 	PORT_DIPSETTING (  0x02, "5" )
@@ -679,6 +686,7 @@ static INPUT_PORTS_START( ipminvad )
 	CAB_PORTENV
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spacbeam )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_START1 )
@@ -694,7 +702,7 @@ static INPUT_PORTS_START( spacbeam )
 	PORT_BIT( 0x40, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_COCKTAIL
 
 	PORT_START("DSW")
-	PORT_DIPNAME(0x03, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME(0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING (  0x00, "2" )
 	PORT_DIPSETTING (  0x01, "3" )
 	PORT_DIPSETTING (  0x02, "4" )
@@ -712,7 +720,8 @@ static INPUT_PORTS_START( spacbeam )
 
 	CAB_PORTENV
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( headoni )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_START1 )
@@ -734,7 +743,7 @@ static INPUT_PORTS_START( headoni )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 
 	PORT_START("DSW")
-	PORT_DIPNAME(0x03, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME(0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING (  0x00, "2" )
 	PORT_DIPSETTING (  0x01, "3" )
 	PORT_DIPSETTING (  0x02, "4" )
@@ -752,7 +761,7 @@ static INPUT_PORTS_START( headoni )
 
 	CAB_PORTENV
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -851,6 +860,7 @@ static MACHINE_DRIVER_START( m10 )
 
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( m11 )
 
 	MDRV_DRIVER_DATA(m10_state)
@@ -864,7 +874,8 @@ static MACHINE_DRIVER_START( m11 )
 
 	/* sound hardware */
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( m15 )
 
 	MDRV_DRIVER_DATA(m10_state)
@@ -896,13 +907,13 @@ static MACHINE_DRIVER_START( m15 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( headoni )
 	MDRV_IMPORT_FROM(m15)
 	MDRV_CPU_REPLACE("maincpu", M6502,11730000/16)
 MACHINE_DRIVER_END
-
+#endif
 /*************************************
  *
  *  Driver Initialization
@@ -913,6 +924,7 @@ MACHINE_DRIVER_END
  * Hacks to work around missing roms to get at least some
  * video output
  */
+#if 0
 static DRIVER_INIT( andromed )
 {
 	int i;
@@ -921,7 +933,8 @@ static DRIVER_INIT( andromed )
 	for (i = 0x1c00; i < 0x2000; i++)
 		state->rom[i] = 0x60;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( ipminva1 )
 {
 	int i;
@@ -930,13 +943,13 @@ static DRIVER_INIT( ipminva1 )
 	for (i = 0x1400; i < 0x17ff; i++)
 		state->rom[i] = 0x60;
 }
-
+#endif
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( andromed )//Jumps to an unmapped sub-routine at $2fc9
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "am1",  0x1000, 0x0400, CRC(53df0152) SHA1(d27113740094d219b0e05a930d8daa4c22129183) )
@@ -953,6 +966,7 @@ ROM_START( andromed )//Jumps to an unmapped sub-routine at $2fc9
 	ROM_LOAD( "am9",  0x0000, 0x0400, CRC(a1c8f4db) SHA1(bedf5d7126c7e9b91ad595188c69aa2c043c71e8) )
 	ROM_LOAD( "am10", 0x0400, 0x0400, CRC(be2de8f3) SHA1(7eb3d1eb88b4481b0dcb7d001207f516a5db32b3) )
 ROM_END
+#endif
 
 ROM_START( ipminvad )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -970,6 +984,7 @@ ROM_START( ipminvad )
 	ROM_LOAD( "b10r", 0x0400, 0x0400, CRC(be4b8585) SHA1(0154eae62585e154cf20edcf4599bda8bd333aa9) )
 ROM_END
 
+#if 0
 ROM_START( ipminvad1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b1g",  0x1000, 0x0400, CRC(069102e2) SHA1(90affe384a688b0d42154633e80b708371117fc2) )
@@ -985,7 +1000,8 @@ ROM_START( ipminvad1 )
 	ROM_LOAD( "b9",  0x0000, 0x0400, CRC(f6cfa53c) SHA1(ec1076982edee95efb24a1bb08e733bcccacb922) )
 	ROM_LOAD( "b10", 0x0400, 0x0400, CRC(63672cd2) SHA1(3d9fa15509a363e1a32e58a2242b266b1162e9a6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( skychut )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "sc1d",  0x1000, 0x0400, CRC(30b5ded1) SHA1(3a8b4fa344522404661b062808a2ea1d5858fdd0) )
@@ -1002,7 +1018,8 @@ ROM_START( skychut )
 	ROM_LOAD( "sc9d",  0x0000, 0x0400, CRC(2101029e) SHA1(34cddf076d3d860aa03043db14837f42449aefe7) )
 	ROM_LOAD( "sc10d", 0x0400, 0x0400, CRC(2f81c70c) SHA1(504935c89a4158a067cbf1dcdb27f7421678915d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( spacbeam )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "m1b", 0x1000, 0x0400, CRC(5a1c3e0b) SHA1(1c9c58359d74b14ce96934fcc6acefbdfaf1e1be) )
@@ -1013,7 +1030,8 @@ ROM_START( spacbeam )
 	ROM_LOAD( "m5b", 0x2000, 0x0400, CRC(afdf1242) SHA1(e26a8e91edb3d8ba96b3d225813760f42238b003) )
 	ROM_LOAD( "m6b", 0x2400, 0x0400, CRC(12afb0c2) SHA1(bf6ed90cf4815f0fb41d435954d4c346a55098f5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( headoni )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "e1.9a", 0x1000, 0x0400, CRC(05da5265) SHA1(17e0c9261978770325a0befdcdd8a1b07ed39df0) )
@@ -1024,7 +1042,8 @@ ROM_START( headoni )
 	ROM_LOAD( "e5.9f", 0x2000, 0x0400, CRC(b5232439) SHA1(39b8fb4bbd00a73b9a2b68bc3e88fb45d3f62d7c) )
 	ROM_LOAD( "e6.9g", 0x2400, 0x0400, CRC(99acd1a6) SHA1(799382c1b079aad3034a1cc738dc06954978a0ac) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( greenber )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "gb1", 0x1000, 0x0400, CRC(018ff672) SHA1(54d082a332831afc28b47704a5656da0a8a902fa) ) // ok
@@ -1038,11 +1057,13 @@ ROM_START( greenber )
 	ROM_LOAD( "gb8", 0x2c00, 0x0400, CRC(34700b31) SHA1(c148e2475eaaa0e9d1e2412eea359a7ba744e563) )
 	ROM_LOAD( "gb9", 0x3000, 0x0400, CRC(c27b9ba3) SHA1(a2f4f0c4b61eb03bba13ae5d25dc01009a4f86ee) ) // ok ?
 ROM_END
+#endif
 
-GAME( 1979, andromed,  0,        m11,     skychut,  andromed, ROT270, "Irem", "Andromeda (Japan?)", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS | GAME_NOT_WORKING )
+
+//GAME( 1979, andromed,  0,        m11,     skychut,  andromed, ROT270, "Irem", "Andromeda (Japan?)", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS | GAME_NOT_WORKING )
 GAME( 1979, ipminvad,  0,        m10,     ipminvad, 0,        ROT270, "Irem", "I P M Invader", GAME_IMPERFECT_SOUND | GAME_NO_COCKTAIL | GAME_IMPERFECT_COLORS )
-GAME( 1979, ipminvad1, ipminvad, m10,     ipminvad, ipminva1, ROT270, "Irem", "I P M Invader (Incomplete Dump)", GAME_IMPERFECT_SOUND | GAME_NOT_WORKING )
-GAME( 1980, skychut,   0,        m11,     skychut,  0,        ROT270, "Irem", "Sky Chuter", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS )
-GAME( 1979, spacbeam,  0,        m15,     spacbeam, 0,        ROT270, "Irem", "Space Beam", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS )
-GAME( 1979, headoni,   0,        headoni, headoni,  0,        ROT270, "Irem", "Head On (Irem, M-15 Hardware)", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS )
-GAME( 1980, greenber,  0,        m15,     spacbeam, 0,        ROT270, "Irem", "Green Beret (Irem)", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS | GAME_NOT_WORKING )
+//GAME( 1979, ipminvad1, ipminvad, m10,     ipminvad, ipminva1, ROT270, "Irem", "I P M Invader (Incomplete Dump)", GAME_IMPERFECT_SOUND | GAME_NOT_WORKING )
+//GAME( 1980, skychut,   0,        m11,     skychut,  0,        ROT270, "Irem", "Sky Chuter", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS )
+//GAME( 1979, spacbeam,  0,        m15,     spacbeam, 0,        ROT270, "Irem", "Space Beam", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS )
+//GAME( 1979, headoni,   0,        headoni, headoni,  0,        ROT270, "Irem", "Head On (Irem, M-15 Hardware)", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS )
+//GAME( 1980, greenber,  0,        m15,     spacbeam, 0,        ROT270, "Irem", "Green Beret (Irem)", GAME_NO_COCKTAIL | GAME_NO_SOUND | GAME_IMPERFECT_COLORS | GAME_NOT_WORKING )

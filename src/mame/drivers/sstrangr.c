@@ -61,7 +61,7 @@ static VIDEO_UPDATE( sstrangr )
 	return 0;
 }
 
-
+#if 0
 static void get_pens(pen_t *pens)
 {
 	offs_t i;
@@ -71,8 +71,8 @@ static void get_pens(pen_t *pens)
 		pens[i] = MAKE_RGB(pal1bit(i >> 0), pal1bit(i >> 2), pal1bit(i >> 1));
 	}
 }
-
-
+#endif
+#if 0
 static VIDEO_UPDATE( sstrngr2 )
 {
 	pen_t pens[NUM_PENS];
@@ -118,7 +118,7 @@ static VIDEO_UPDATE( sstrngr2 )
 
 	return 0;
 }
-
+#endif
 
 static WRITE8_HANDLER( port_w )
 {
@@ -150,7 +150,7 @@ static INPUT_PORTS_START( sstrangr )
 	PORT_DIPSETTING(    0x01, "3000" )
 	PORT_DIPSETTING(    0x02, "4000" )
 	PORT_DIPSETTING(    0x03, "5000" )
-	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Bonus_Life ) )
@@ -209,7 +209,7 @@ MACHINE_DRIVER_END
 /*******************************************************/
 
 /* color version of Space Stranger, board has Stranger 2 written on it */
-
+#if 0
 static INPUT_PORTS_START( sstrngr2 )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x03, 0x01, "Extra Play" )
@@ -217,7 +217,7 @@ static INPUT_PORTS_START( sstrngr2 )
 	PORT_DIPSETTING(    0x01, "3000" )
 	PORT_DIPSETTING(    0x02, "4000" )
 	PORT_DIPSETTING(    0x03, "5000" )
-	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Bonus_Life ) )
@@ -249,8 +249,8 @@ static INPUT_PORTS_START( sstrngr2 )
 	PORT_DIPSETTING(    0x02, "Fast" )
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( sstrngr2 )
 
 	/* basic machine hardware */
@@ -260,7 +260,7 @@ static MACHINE_DRIVER_START( sstrngr2 )
 	MDRV_VIDEO_UPDATE(sstrngr2)
 
 MACHINE_DRIVER_END
-
+#endif
 
 
 ROM_START( sstrangr )
@@ -275,6 +275,7 @@ ROM_START( sstrangr )
 	ROM_LOAD( "hss-08.65",     0x1c00, 0x0400, CRC(bd14d0b0) SHA1(9665f639afef9c1291f2efc054216ff44c595b45) )
 ROM_END
 
+#if 0
 ROM_START( sstrangr2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "4764.09",      0x0000, 0x2000, CRC(d88f86cc) SHA1(9f284ee50caf3c64bd04a79a798de620348881bc) )
@@ -283,7 +284,7 @@ ROM_START( sstrangr2 )
 	ROM_REGION( 0x0400, "proms", 0 )		/* color maps player 1/player 2 */
 	ROM_LOAD( "2708.15",      0x0000, 0x0400, CRC(c176a89d) SHA1(955dd540dc3787091c3f34ae122a13e6b7523414) )
 ROM_END
-
+#endif
 
 GAME( 1978, sstrangr, 0,        sstrangr, sstrangr, 0, ROT270, "Yachiyo Electronics, Ltd.", "Space Stranger", GAME_NO_SOUND )
-GAME( 1979, sstrangr2,sstrangr, sstrngr2, sstrngr2, 0, ROT270, "Yachiyo Electronics, Ltd.", "Space Stranger 2", GAME_NO_SOUND )
+//GAME( 1979, sstrangr2,sstrangr, sstrngr2, sstrngr2, 0, ROT270, "Yachiyo Electronics, Ltd.", "Space Stranger 2", GAME_NO_SOUND )

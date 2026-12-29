@@ -253,7 +253,7 @@ static INPUT_PORTS_START( bwing )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1")
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1")
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:2,3") /* Listed as "Not Used" in the manual */
@@ -449,7 +449,7 @@ ROM_START( bwings )
 	ROM_FILL(0x00000, 0x08000, 0)
 ROM_END
 
-
+#if 0
 ROM_START( bwingso )
 	// Top Board(SCU-01)
 	ROM_REGION( 0x10000, "maincpu", 0 ) // main CPU
@@ -479,8 +479,8 @@ ROM_START( bwingso )
 	ROM_REGION( 0x08000, "gpu", 0 )
 	ROM_FILL(0x00000, 0x08000, 0)
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bwingsa )
 	// Top Board(SCU-01)
 	ROM_REGION( 0x10000, "maincpu", 0 ) // main CPU
@@ -511,6 +511,7 @@ ROM_START( bwingsa )
 	ROM_REGION( 0x08000, "gpu", 0 )
 	ROM_FILL(0x00000, 0x08000, 0)
 ROM_END
+#endif
 
 ROM_START( zaviga )
 	// Top Board(DE-0169-0)
@@ -542,7 +543,7 @@ ROM_START( zaviga )
 	ROM_FILL(0x00000, 0x08000, 0)
 ROM_END
 
-
+#if 0
 ROM_START( zavigaj )
 	// Top Board(DE-0169-0)
 	ROM_REGION( 0x10000, "maincpu", 0 ) // main CPU
@@ -572,7 +573,7 @@ ROM_START( zavigaj )
 	ROM_REGION( 0x08000, "gpu", 0 )
 	ROM_FILL(0x00000, 0x08000, 0)
 ROM_END
-
+#endif
 //****************************************************************************
 // Initializations
 
@@ -604,8 +605,8 @@ static DRIVER_INIT( bwing )
 // Game Entries
 
 GAME( 1984, bwings,       0, bwing, bwing, bwing, ROT90, "Data East Corporation", "B-Wings (Japan new Ver.)", 0 )
-GAME( 1984, bwingso, bwings, bwing, bwing, bwing, ROT90, "Data East Corporation", "B-Wings (Japan old Ver.)", 0 )
-GAME( 1984, bwingsa, bwings, bwing, bwing, bwing, ROT90, "Data East Corporation", "B-Wings (Alt Ver.?)", 0 )
+//GAME( 1984, bwingso, bwings, bwing, bwing, bwing, ROT90, "Data East Corporation", "B-Wings (Japan old Ver.)", 0 )
+//GAME( 1984, bwingsa, bwings, bwing, bwing, bwing, ROT90, "Data East Corporation", "B-Wings (Alt Ver.?)", 0 )
 
 GAME( 1984, zaviga,       0, bwing, bwing, bwing, ROT90, "Data East Corporation", "Zaviga", 0 )
-GAME( 1984, zavigaj, zaviga, bwing, bwing, bwing, ROT90, "Data East Corporation", "Zaviga (Japan)", 0 )
+//GAME( 1984, zavigaj, zaviga, bwing, bwing, bwing, ROT90, "Data East Corporation", "Zaviga (Japan)", 0 )

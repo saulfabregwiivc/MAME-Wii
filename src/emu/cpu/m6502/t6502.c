@@ -32,7 +32,8 @@
  *
  *****************************************************************************
  * op    temp     cycles             rdmem   opc  wrmem   ********************/
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 OP(00) {                  BRK;                 } /* 7 BRK */
 OP(20) {                  JSR;                 } /* 6 JSR */
 OP(40) {                  RTI;                 } /* 6 RTI */
@@ -320,7 +321,7 @@ OP(9f) { int tmp; EA_ABY_NP; SAH; WB_EA;        } /* 5 SAH ABY */
 OP(bf) { int tmp; RD_ABY_P; LAX;                } /* 4 LAX ABY page penalty */
 OP(df) { int tmp; RD_ABX_NP; WB_EA; DCP; WB_EA; } /* 7 DCP ABX */
 OP(ff) { int tmp; RD_ABX_NP; WB_EA; ISB; WB_EA; } /* 7 ISB ABX */
-
+#pragma GCC diagnostic pop
 /* and here's the array of function pointers */
 
 static void (*const insn6502[0x100])(m6502_Regs *cpustate) = {

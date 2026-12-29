@@ -51,7 +51,7 @@
 /***************************************************************************
 
     Compressed Hunks of Data header format. All numbers are stored in
-    Motorola (big-endian) byte ordering. The header is 76 (V1) or 80 (V2)
+    Motorola (big-endian) byte ordering.
     bytes long.
 
     V1 header:
@@ -137,7 +137,7 @@
 #define CHD_V2_HEADER_SIZE			80
 #define CHD_V3_HEADER_SIZE			120
 #define CHD_V4_HEADER_SIZE			108
-#define CHD_MAX_HEADER_SIZE			CHD_V4_HEADER_SIZE
+#define CHD_MAX_HEADER_SIZE			CHD_V3_HEADER_SIZE	// need to be the max value
 
 /* checksumming information */
 #define CHD_MD5_BYTES				16

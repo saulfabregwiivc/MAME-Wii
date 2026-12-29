@@ -448,7 +448,7 @@ static INPUT_PORTS_START( scontra )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(	0x03, "2" )
 	PORT_DIPSETTING(	0x02, "3" ) // factory default
 	PORT_DIPSETTING(	0x01, "5" )
@@ -499,7 +499,7 @@ static INPUT_PORTS_START( thunderx )
 	/* "No Coin B" = coins produce sound, but no effect on coin counter */
 
  	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" ) // factory default
 	PORT_DIPSETTING(    0x01, "5" )
@@ -531,6 +531,7 @@ static INPUT_PORTS_START( thunderx )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( thnderxj )
 	PORT_INCLUDE( thunderx )
 
@@ -542,7 +543,7 @@ static INPUT_PORTS_START( thnderxj )
 	PORT_DIPSETTING(    0x08, "30000" )
 	PORT_DIPSETTING(    0x00, "50000" )
 INPUT_PORTS_END
-
+#endif
 /*
 static INPUT_PORTS_START( thndrxja ) // for Japanese later revision (not dumped yet)
     PORT_INCLUDE( thnderxj )
@@ -712,6 +713,7 @@ ROM_START( scontra )
 	ROM_LOAD( "775a09.b19",   0x0000, 0x0100, CRC(46d1e0df) SHA1(65dad04a124cc49cbc9bb271f865d77efbc4d57c) )	/* priority encoder (not used) */
 ROM_END
 
+#if 0
 ROM_START( scontraj )
 	ROM_REGION( 0x30800, "maincpu", 0 )	/* ROMs + banked RAM */
 	ROM_LOAD( "775-f02.bin", 0x10000, 0x08000, CRC(8d5933a7) SHA1(e13ec62a4209b790b609429d98620ec0d07bd0ee) )	/* banked ROM */
@@ -766,6 +768,7 @@ ROM_START( scontraj )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "775a09.b19",   0x0000, 0x0100, CRC(46d1e0df) SHA1(65dad04a124cc49cbc9bb271f865d77efbc4d57c) )	/* priority encoder (not used) */
 ROM_END
+#endif
 
 ROM_START( thunderx )
 	ROM_REGION( 0x29000, "maincpu", 0 )	/* ROMs + banked RAM */
@@ -800,6 +803,7 @@ ROM_START( thunderx )
 	ROM_LOAD( "873a08.f20",   0x0000, 0x0100, CRC(e2d09a1b) SHA1(a9651e137486b2df367c39eb43f52d0833589e87) )	/* priority encoder (not used) */
 ROM_END
 
+#if 0
 ROM_START( thunderxa ) /* Alternate Starting stage then the other 2 sets, Perhaps a US set? */
 	ROM_REGION( 0x29000, "maincpu", 0 )	/* ROMs + banked RAM */
 	ROM_LOAD( "873-k03.k15", 0x10000, 0x10000, CRC(276817ad) SHA1(34b1beecf2a4c54dd7cd150c5d83b44f67be288a) )
@@ -832,7 +836,8 @@ ROM_START( thunderxa ) /* Alternate Starting stage then the other 2 sets, Perhap
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "873a08.f20",   0x0000, 0x0100, CRC(e2d09a1b) SHA1(a9651e137486b2df367c39eb43f52d0833589e87) )	/* priority encoder (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( thunderxb ) /* Set had no labels, same starting stage as parent set */
 	ROM_REGION( 0x29000, "maincpu", 0 )	/* ROMs + banked RAM */
 	ROM_LOAD( "873-03.k15", 0x10000, 0x10000, CRC(36680a4e) SHA1(9b3b6bf75a9c04e764448cd958277bd081cc4a53) )
@@ -865,7 +870,8 @@ ROM_START( thunderxb ) /* Set had no labels, same starting stage as parent set *
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "873a08.f20",   0x0000, 0x0100, CRC(e2d09a1b) SHA1(a9651e137486b2df367c39eb43f52d0833589e87) )	/* priority encoder (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( thunderxj )
 	ROM_REGION( 0x29000, "maincpu", 0 )	/* ROMs + banked RAM */
 	ROM_LOAD( "873-n03.k15", 0x10000, 0x10000, CRC(a01e2e3e) SHA1(eba0d95dc0c5eed18743a96e4bbda5e60d5d9c97) )
@@ -898,6 +904,7 @@ ROM_START( thunderxj )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "873a08.f20",   0x0000, 0x0100, CRC(e2d09a1b) SHA1(a9651e137486b2df367c39eb43f52d0833589e87) )	/* priority encoder (not used) */
 ROM_END
+#endif
 
 /***************************************************************************/
 
@@ -940,9 +947,9 @@ static DRIVER_INIT( scontra )
 
 
 GAME( 1988, scontra,  0,        scontra,  scontra,  scontra, ROT90, "Konami", "Super Contra", 0 )
-GAME( 1988, scontraj, scontra,  scontra,  scontra,  scontra, ROT90, "Konami", "Super Contra (Japan)", 0 )
+//GAME( 1988, scontraj, scontra,  scontra,  scontra,  scontra, ROT90, "Konami", "Super Contra (Japan)", 0 )
 GAME( 1988, thunderx, 0,        thunderx, thunderx, scontra, ROT0,  "Konami", "Thunder Cross (set 1)", 0 )
-GAME( 1988, thunderxa,thunderx, thunderx, thunderx, scontra, ROT0,  "Konami", "Thunder Cross (set 2)", 0 )
-GAME( 1988, thunderxb,thunderx, thunderx, thunderx, scontra, ROT0,  "Konami", "Thunder Cross (set 3)", 0 )
-GAME( 1988, thunderxj,thunderx, thunderx, thnderxj, scontra, ROT0,  "Konami", "Thunder Cross (Japan)", 0 )
+//GAME( 1988, thunderxa,thunderx, thunderx, thunderx, scontra, ROT0,  "Konami", "Thunder Cross (set 2)", 0 )
+//GAME( 1988, thunderxb,thunderx, thunderx, thunderx, scontra, ROT0,  "Konami", "Thunder Cross (set 3)", 0 )
+//GAME( 1988, thunderxj,thunderx, thunderx, thnderxj, scontra, ROT0,  "Konami", "Thunder Cross (Japan)", 0 )
 //GAME( 1988, thndrxja, thunderx, thunderx, thndrxja, scontra, ROT0,  "Konami", "Thunder Cross (Japan, newer revision)", 0 )

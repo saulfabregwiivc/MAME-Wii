@@ -146,6 +146,9 @@ INLINE objtype_entry *get_object_type(object_pool *pool, object_type type)
 {
 	objtype_entry *entry;
 
+	if(pool == NULL)
+		return NULL;
+		
 	for (entry = pool->typelist; entry != NULL; entry = entry->next)
 		if (entry->type == type)
 			return entry;
@@ -290,7 +293,7 @@ void pool_free(object_pool *pool)
 void *pool_object_add_file_line(object_pool *pool, object_type _type, void *object, size_t size, const char *file, int line)
 {
 	objtype_entry *type = get_object_type(pool, _type);
-	int hashnum = hash_object(object);
+	int hashnum;
 	object_entry *entry;
 
 	/* if we have an invalid type, fail */
@@ -306,7 +309,8 @@ void *pool_object_add_file_line(object_pool *pool, object_type _type, void *obje
 		report_failure(pool, "pool_object_add (via %s:%d): Attempted to add a NULL object of size %d", file, line, (int)size);
 		return object;
 	}
-
+	hashnum = hash_object(object);
+	
 	/* allocate a new entry */
 	if (pool->freelist == NULL)
 	{
@@ -497,11 +501,8 @@ void pool_iterate_end(object_pool_iterator *iter)
 
 void *pool_malloc_file_line(object_pool *pool, size_t size, const char *file, int line)
 {
-#ifdef MALLOC_DEBUG
-	void *ptr = malloc_file_line(size, file, line);
-#else
-	void *ptr = malloc(size);
-#endif
+	void *ptr = _wii_malloc(size,file,line);
+
 	return pool_object_add_file_line(pool, OBJTYPE_MEMORY, ptr, size, file, line);
 }
 
@@ -589,7 +590,7 @@ static void report_failure(object_pool *pool, const char *format, ...)
 /***************************************************************************
     TESTING FUNCTIONS
 ***************************************************************************/
-
+#if 0
 static int has_memory_error;
 
 
@@ -650,3 +651,4 @@ int test_memory_pools(void)
 	pool_free(pool);
 	return has_memory_error;
 }
+#endif

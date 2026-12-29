@@ -359,7 +359,7 @@ MACHINE_DRIVER_END
  *  Input ports
  *
  *************************************/
-
+#if 0
 static INPUT_PORTS_START( hitme )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )					/* Start button */
@@ -435,7 +435,7 @@ static INPUT_PORTS_START( hitme )
 	PORT_START("WIDTH")
 	PORT_ADJUSTER(50, "Card Width")
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( barricad )
 	PORT_START("IN0")
@@ -520,7 +520,7 @@ INPUT_PORTS_END
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( hitme )
 	ROM_REGION( 0x2000, "maincpu", ROMREGION_INVERT )
 	ROM_LOAD( "hm0.b7", 0x0000, 0x0200, CRC(6c48c50f) SHA1(42dc7c3461687e5be4393cc21d695bc84ae4f5dc) )
@@ -531,8 +531,8 @@ ROM_START( hitme )
 	ROM_REGION( 0x0400, "gfx1", ROMREGION_ERASE00 )
     ROM_LOAD( "hmcg.h7", 0x0000, 0x0200, CRC(818f5fbe) SHA1(e2b3349e51ba57d14f3388ba93891bc6274b7a14) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( m21 )
 	ROM_REGION( 0x2000, "maincpu", ROMREGION_INVERT )
 	ROM_LOAD( "mirco1.bin", 0x0000, 0x0200, CRC(aa796ad7) SHA1(2908bdb4ab17a2f5bc4da2f957906bf2b57afa50) )
@@ -543,7 +543,7 @@ ROM_START( m21 )
 	ROM_REGION( 0x0400, "gfx1", ROMREGION_ERASE00 )
     ROM_LOAD( "hmcg.h7", 0x0000, 0x0200, CRC(818f5fbe) SHA1(e2b3349e51ba57d14f3388ba93891bc6274b7a14) )
 ROM_END
-
+#endif
 
 ROM_START( barricad )
    ROM_REGION( 0x2000, "maincpu", ROMREGION_INVERT )
@@ -556,7 +556,7 @@ ROM_START( barricad )
    ROM_LOAD( "550805.7h",   0x0000, 0x0200, CRC(35197599) SHA1(3c49af89b1bc1d495e1d6265ff3feaf33c56facb) )
 ROM_END
 
-
+#if 0
 ROM_START( brickyrd )
    ROM_REGION( 0x2000, "maincpu", ROMREGION_INVERT )
    ROM_LOAD( "550806.7b",   0x0000, 0x0200, CRC(ea7f5da7) SHA1(c0ad37a0ffdb0500e8adc8fb9c4369e461307f84) )
@@ -567,7 +567,7 @@ ROM_START( brickyrd )
    ROM_REGION( 0x0400, "gfx1", 0 )
    ROM_LOAD( "barricad.7h", 0x0000, 0x0200, CRC(c676fd22) SHA1(c37bf92f5a146a93bd977b2a05485addc00ab066) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -576,7 +576,7 @@ ROM_END
  *
  *************************************/
 
-GAME( 1976, hitme,    0,        hitme,    hitme,    0, ROT0, "RamTek", "Hit Me", 0 )
-GAME( 1976, m21,      hitme,    hitme,    hitme,    0, ROT0, "Mirco", "21 (Mirco)", 0 )
+//GAME( 1976, hitme,    0,        hitme,    hitme,    0, ROT0, "RamTek", "Hit Me", 0 )
+//GAME( 1976, m21,      hitme,    hitme,    hitme,    0, ROT0, "Mirco", "21 (Mirco)", 0 )
 GAME( 1976, barricad, 0,        barricad, barricad, 0, ROT0, "RamTek", "Barricade", GAME_IMPERFECT_SOUND  )
-GAME( 1976, brickyrd, barricad, barricad, barricad, 0, ROT0, "RamTek", "Brickyard", GAME_IMPERFECT_SOUND  )
+//GAME( 1976, brickyrd, barricad, barricad, barricad, 0, ROT0, "RamTek", "Brickyard", GAME_IMPERFECT_SOUND  )

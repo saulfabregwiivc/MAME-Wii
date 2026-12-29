@@ -387,7 +387,7 @@ ADDRESS_MAP_END
 /**************************************************************************
                             Scud Hammer
 **************************************************************************/
-
+#if 0
 static WRITE16_HANDLER( scudhamm_paletteram16_w )
 {
 	int newword = COMBINE_DATA(&paletteram16[offset]);
@@ -403,7 +403,7 @@ static WRITE16_HANDLER( scudhamm_paletteram16_w )
 	// Sprites
 	if ( (offset >= 0x3000/2) && (offset <= 0x3fff/2) ) { palette_set_color(space->machine, 0x200 + offset - 0x3000/2, MAKE_RGB(r,g,b) ); return;}
 }
-
+#endif
 
 UINT16 scudhamm_motor_command;
 
@@ -434,12 +434,12 @@ READ16_HANDLER( scudhamm_motor_pos_r )
     ---- ---- ---- ---0     Move Down
 
     Within $20 vblanks the motor must reach the target. */
-
+#if 0
 static WRITE16_HANDLER( scudhamm_motor_command_w )
 {
 	COMBINE_DATA( &scudhamm_motor_command );
 }
-
+#endif
 
 READ16_HANDLER( scudhamm_analog_r )
 {
@@ -468,6 +468,7 @@ READ16_HANDLER( scudhamm_analog_r )
     port (coins, tilt, buttons, select etc.) triggers the corresponding bit
     in this word. I mapped the 3 buttons to the first 3 led.
 */
+#if 0
 static WRITE16_HANDLER( scudhamm_leds_w )
 {
 	if (ACCESSING_BITS_8_15)
@@ -483,17 +484,18 @@ static WRITE16_HANDLER( scudhamm_leds_w )
 //      set_led_status(4, data & 0x0020);
 	}
 }
-
+#endif
 
 /*
     $FFFC during self test, $FFFF onwards.
     It could be audio(L/R) or layers(0/2) enable.
 */
+#if 0
 static WRITE16_HANDLER( scudhamm_enable_w )
 {
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( scudhamm_oki_bank_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -502,7 +504,8 @@ static WRITE16_HANDLER( scudhamm_oki_bank_w )
 		okim6295_set_bank_base(devtag_get_device(space->machine, "oki2"), 0x40000 * ((data >> 4) & 0x3) );
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( scudhamm_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM																	// ROM
 	AM_RANGE(0x082000, 0x082fff) AM_RAM_WRITE(scudhamm_vregs_w) AM_BASE(&megasys1_vregs)				// Video Registers + RAM
@@ -520,22 +523,24 @@ static ADDRESS_MAP_START( scudhamm_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x100050, 0x100051) AM_READWRITE(scudhamm_motor_status_r, scudhamm_motor_command_w)		// Motor Limit Switches
 	AM_RANGE(0x10005c, 0x10005d) AM_READ_PORT("IN2")													// 2 x DSW
 ADDRESS_MAP_END
-
+#endif
 
 /**************************************************************************
                             Arm Champs II
 **************************************************************************/
-
+#if 0
 static READ16_HANDLER( armchmp2_motor_status_r )
 {
 	return 0x11;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( armchmp2_motor_command_w )
 {
 	COMBINE_DATA( &scudhamm_motor_command );
 }
-
+#endif
+#if 0
 static READ16_HANDLER( armchmp2_analog_r )
 {
 	int armdelta;
@@ -546,7 +551,8 @@ static READ16_HANDLER( armchmp2_analog_r )
 
 	return ~( scudhamm_motor_command + armdelta );	// + x : x<=0 and player loses, x>0 and player wins
 }
-
+#endif
+#if 0
 static READ16_HANDLER( armchmp2_buttons_r )
 {
 	int arm_x = input_port_read(space->machine, "IN1");
@@ -559,7 +565,7 @@ static READ16_HANDLER( armchmp2_buttons_r )
 
 	return ret;
 }
-
+#endif
 /*
     f--- ---- ---- ----
     -edc ---- ---- ----     Leds
@@ -568,6 +574,7 @@ static READ16_HANDLER( armchmp2_buttons_r )
     ---- ---- 76-- ----     Coin counters
     ---- ---- --54 3210
 */
+#if 0
 static WRITE16_HANDLER( armchmp2_leds_w )
 {
 	if (ACCESSING_BITS_8_15)
@@ -584,7 +591,8 @@ static WRITE16_HANDLER( armchmp2_leds_w )
 		coin_counter_w(1, data & 0x0080);
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( armchmp2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM 																// ROM
 	AM_RANGE(0x082000, 0x082fff) AM_RAM_WRITE(scudhamm_vregs_w) AM_BASE(&megasys1_vregs)				// Video Registers + RAM
@@ -600,7 +608,7 @@ static ADDRESS_MAP_START( armchmp2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x100014, 0x100015) AM_DEVREADWRITE8("oki1", okim6295_r, okim6295_w, 0x00ff	)			// Sound
 	AM_RANGE(0x100018, 0x100019) AM_DEVREADWRITE8("oki2", okim6295_r, okim6295_w, 0x00ff	)			//
 ADDRESS_MAP_END
-
+#endif
 
 /**************************************************************************
 
@@ -802,7 +810,7 @@ ADDRESS_MAP_END
 //  Input Ports:    [0] Fake: Buttons Status
 //                  [1] Coins       [2] Controls    [3] Unknown
 //                  [4] DSW 1 & 2   [5] DSW 3       [6] Driving Wheel
-
+#if 0
 static INPUT_PORTS_START( bigrun )
   	PORT_START("FAKE")	// IN0 - Fake input port - Buttons status
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 ) PORT_NAME("P1 Accelerator")
@@ -926,7 +934,7 @@ static INPUT_PORTS_START( bigrun )
 	PORT_START("IN6")	// Driving Wheel - $80010.w(0)
 	PORT_BIT( 0xff, 0x80, IPT_PADDLE ) PORT_SENSITIVITY(30) PORT_KEYDELTA(30)
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************************
                                 Cisco Heat
@@ -1196,7 +1204,7 @@ INPUT_PORTS_END
 /**************************************************************************
                                 Wild Pilot
 **************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( wildplt )
 	PORT_START("IN0")	// DSW 1 & 2
 	PORT_DIPNAME( 0x0007, 0x0007, DEF_STR( Coinage ) )
@@ -1238,7 +1246,7 @@ static INPUT_PORTS_START( wildplt )
 	PORT_DIPNAME( 0x1000, 0x1000, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x1000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x2000, 0x2000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x2000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x2000, "2" )
 	PORT_DIPSETTING(      0x0000, "4" )
 	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Region ) )
@@ -1271,12 +1279,12 @@ static INPUT_PORTS_START( wildplt )
 	PORT_START("IN3")
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_X ) PORT_SENSITIVITY(35) PORT_KEYDELTA(15)
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************************
                                 Scud Hammer
 **************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( scudhamm )
 	PORT_START("IN0")	// Buttons
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 ) PORT_IMPULSE(1)
@@ -1314,7 +1322,7 @@ static INPUT_PORTS_START( scudhamm )
 	PORT_DIPNAME( 0x0010, 0x0010, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SW3:5")
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0010, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0020, 0x0020, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW3:6")
+	PORT_DIPNAME( 0x0020, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW3:6")
 	PORT_DIPSETTING(      0x0020, "3" )
 	PORT_DIPSETTING(      0x0000, "5" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0040, 0x0040, "SW3:7" )
@@ -1335,12 +1343,12 @@ static INPUT_PORTS_START( scudhamm )
 	PORT_DIPUNKNOWN_DIPLOC( 0x4000, 0x4000, "SW4:7" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x8000, 0x8000, "SW4:8" )
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************************
                             Arm Champs II
 **************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( armchmp2 )
 	PORT_START("IN0")	// Buttons + Sensors
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_SPECIAL ) // left   sensor
@@ -1365,7 +1373,7 @@ static INPUT_PORTS_START( armchmp2 )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0002, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x000c, 0x0004, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x000c, "2" )
 	PORT_DIPSETTING(      0x0008, "3" )
@@ -1407,7 +1415,7 @@ static INPUT_PORTS_START( armchmp2 )
 	PORT_DIPSETTING(    0x80, "Center" )
 	PORT_DIPSETTING(    0x00, "Side" )
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************************
 
@@ -1442,6 +1450,7 @@ static const gfx_layout tiles_16x16 =
 };
 
 /* 16x16x4, made of four 8x8 tiles */
+#if 0
 static const gfx_layout tiles_16x16_quad =
 {
 	16,16,
@@ -1452,6 +1461,7 @@ static const gfx_layout tiles_16x16_quad =
 	{ STEP16(0,4*8) },
 	16*16*4
 };
+#endif
 
 static const UINT32 road_layout_xoffset[64] =
 {
@@ -1515,7 +1525,7 @@ GFXDECODE_END
 /**************************************************************************
                                 Scud Hammer
 **************************************************************************/
-
+#if 0
 static GFXDECODE_START( scudhamm )
 	GFXDECODE_ENTRY( "gfx1", 0, tiles_8x8,			0x0000, 16  )	// [0] Scroll 0
 	GFXDECODE_ENTRY( "gfx1", 0, tiles_8x8,			0x0000, 16  )	// [1] UNUSED
@@ -1523,7 +1533,7 @@ static GFXDECODE_START( scudhamm )
 	GFXDECODE_ENTRY( "gfx4", 0, tiles_16x16_quad,	0x0200, 128 )	// [3] sprites
 	// No Road Layers
 GFXDECODE_END
-
+#endif
 
 /***************************************************************************
 
@@ -1695,6 +1705,7 @@ MACHINE_DRIVER_END
     4]          == 3
 */
 #define INTERRUPT_NUM_SCUDHAMM		30
+#if 0
 static INTERRUPT_GEN( interrupt_scudhamm )
 {
 	switch ( cpu_getiloops(device) )
@@ -1705,8 +1716,8 @@ static INTERRUPT_GEN( interrupt_scudhamm )
 		default: break;
 	}
 }
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( scudhamm )
 
 	/* basic machine hardware */
@@ -1743,12 +1754,12 @@ static MACHINE_DRIVER_START( scudhamm )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /**************************************************************************
                             Arm Champs II
 **************************************************************************/
-
+#if 0
 static INTERRUPT_GEN( interrupt_armchmp2)
 {
 	switch ( cpu_getiloops(device) )
@@ -1759,7 +1770,8 @@ static INTERRUPT_GEN( interrupt_armchmp2)
 		default: break;
 	}
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( armchmp2 )
 
 	/* basic machine hardware */
@@ -1769,7 +1781,7 @@ static MACHINE_DRIVER_START( armchmp2 )
 	MDRV_CPU_VBLANK_INT_HACK(interrupt_armchmp2,INTERRUPT_NUM_SCUDHAMM)
 
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -1875,7 +1887,7 @@ BR8950c
                                 6295    8  T51
 
 ***************************************************************************/
-
+#if 0
 ROM_START( bigrun )
 	ROM_REGION( 0x80000, "cpu1", 0 )
 	ROM_LOAD16_BYTE( "br8950b.e1",  0x000000, 0x040000, CRC(bfb54a62) SHA1(49f78e162e8bc19a75c62029737acd665b9b124b) )
@@ -1942,7 +1954,8 @@ ROM_START( bigrun )
 	ROM_LOAD( "br8951b.22",  0x000000, 0x020000, CRC(c112a803) SHA1(224a2ed690b78caef266958a93524211ff4a8e70) )	// x00xxxxxxxxxxxxx
 	ROM_LOAD( "br8951b.23",  0x000000, 0x010000, CRC(b9474fec) SHA1(f1f0eab014e8f52572484b83f56189e0ff6f2b0d) )	// 000xxxxxxxxxxxxx
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( bigrun )
 {
 	/* Split ROMs */
@@ -1951,7 +1964,7 @@ static DRIVER_INIT( bigrun )
 	cischeat_untangle_sprites(machine, "gfx4");	// Untangle sprites
 	phantasm_rom_decode(machine, "soundcpu");					// Decrypt sound cpu code
 }
-
+#endif
 
 /***************************************************************************
 
@@ -2423,7 +2436,7 @@ GFX & Misc         - GS90015-02 (100 pin PQFP)
                    - GS90015-11 (100 pin PQFP)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( wildplt )
 	ROM_REGION( 0x100000, "cpu1", 0 )
 	ROM_LOAD16_BYTE( "gp-9188a_27_ver1-4.bin", 0x000000, 0x40000, CRC(4754f023) SHA1(32865343d633fef7d3e081d52b423fbf4e5f2053) )
@@ -2506,14 +2519,15 @@ ROM_START( wildplt )
 	ROM_LOAD( "pr90015a.bin", 0x000000, 0x0800, CRC(777583db) SHA1(8fd060a68fbb6156feb55afcfc5afd95999a8a62) )
 	ROM_LOAD( "pr90015b.bin", 0x000000, 0x0100, CRC(be240dac) SHA1(6203b73c1a5e09e525380a78b555c3818929d5eb) )
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( wildplt )
 {
 	memory_install_read16_handler(cputag_get_address_space(machine, "cpu1", ADDRESS_SPACE_PROGRAM), 0x080000, 0x087fff, 0, 0, wildplt_vregs_r );
 
 	DRIVER_INIT_CALL(f1gpstar);
 }
-
+#endif
 
 /***************************************************************************
 
@@ -2757,7 +2771,7 @@ GP-9189:
                       MR90015-35              GS90015-09
 
 ***************************************************************************/
-
+#if 0
 ROM_START( scudhamm )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "3", 0x000000, 0x040000, CRC(a908e7bd) SHA1(be0a8f959ab5c19122eee6c3def6137f37f1a9c6) )
@@ -2792,7 +2806,7 @@ ROM_START( scudhamm )
 	ROM_LOAD( "1.l",  0x000000, 0x080000, CRC(3c94aa90) SHA1(f9278fec9d93dac0309f30e35c727bd481f347d4) )
 	ROM_LOAD( "1.h",  0x080000, 0x080000, CRC(5caee787) SHA1(267f4d3c28e71e53180a5d0ff27a6555ac6fa4a0) )	// 1xxxxxxxxxxxxxxxxxx = 0xFF
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2929,7 +2943,7 @@ Notes:
             MR91042-06-R65_6.IC12 - 4M MASKROM
 
 ***************************************************************************/
-
+#if 0
 ROM_START( armchmp2 )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "ac-91106v2.6_4.ic63", 0x000000, 0x020000, CRC(e0cec032) SHA1(743b022b6de3efb045c4f1cca49caed0259ccfff) )
@@ -2974,7 +2988,8 @@ ROM_START( armchmp2 )
 
 	ROM_LOAD( "pr91042_5.ic91", 0x000000, 0x000100, CRC(e71de4aa) SHA1(d06e5a35ad2127df2d6328cce153073380ee7819) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( armchmp2o )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* Main CPU Code */
 	ROM_LOAD16_BYTE( "ac91106_ver1.7_4.ic63", 0x000000, 0x020000, CRC(aaa11bc7) SHA1(ac6186f45a006074d3a86d7437c5a3411bf27188) )
@@ -3019,7 +3034,7 @@ ROM_START( armchmp2o )
 
 	ROM_LOAD( "pr91042_5.ic91", 0x000000, 0x000100, CRC(e71de4aa) SHA1(d06e5a35ad2127df2d6328cce153073380ee7819) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 
@@ -3028,11 +3043,11 @@ ROM_END
 
 ***************************************************************************/
 
-GAME( 1989, bigrun,   0,        bigrun,   bigrun,   bigrun,   ROT0,   "Jaleco", "Big Run (11th Rallye version)", GAME_IMPERFECT_GRAPHICS )	// there's a 13th Rallye version (1991)
+//GAME( 1989, bigrun,   0,        bigrun,   bigrun,   bigrun,   ROT0,   "Jaleco", "Big Run (11th Rallye version)", GAME_IMPERFECT_GRAPHICS )	// there's a 13th Rallye version (1991)
 GAME( 1990, cischeat, 0,        cischeat, cischeat, cischeat, ROT0,   "Jaleco", "Cisco Heat",                    GAME_IMPERFECT_GRAPHICS )
 GAME( 1991, f1gpstar, 0,        f1gpstar, f1gpstar, f1gpstar, ROT0,   "Jaleco", "Grand Prix Star",               GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, armchmp2, 0,        armchmp2, armchmp2, 0,        ROT270, "Jaleco", "Arm Champs II v2.6",            GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, armchmp2o,armchmp2, armchmp2, armchmp2, 0,        ROT270, "Jaleco", "Arm Champs II v1.7",            GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, wildplt,  0,        f1gpstr2, wildplt,  wildplt,  ROT0,   "Jaleco", "Wild Pilot",                    GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, armchmp2, 0,        armchmp2, armchmp2, 0,        ROT270, "Jaleco", "Arm Champs II v2.6",            GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, armchmp2o,armchmp2, armchmp2, armchmp2, 0,        ROT270, "Jaleco", "Arm Champs II v1.7",            GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, wildplt,  0,        f1gpstr2, wildplt,  wildplt,  ROT0,   "Jaleco", "Wild Pilot",                    GAME_IMPERFECT_GRAPHICS )
 GAME( 1993, f1gpstr2, 0,        f1gpstr2, f1gpstar, f1gpstar, ROT0,   "Jaleco", "F-1 Grand Prix Star II",        GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, scudhamm, 0,        scudhamm, scudhamm, 0,        ROT270, "Jaleco", "Scud Hammer",                   GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, scudhamm, 0,        scudhamm, scudhamm, 0,        ROT270, "Jaleco", "Scud Hammer",                   GAME_IMPERFECT_GRAPHICS )

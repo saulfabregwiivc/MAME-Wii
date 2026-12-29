@@ -87,7 +87,7 @@ static INPUT_PORTS_START( fcombat )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START2 )
 
 	PORT_START("DSW0")      /* dip switches (0xe100) */
-	PORT_DIPNAME( 0x07, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x07, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x02, "3" )

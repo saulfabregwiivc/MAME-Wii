@@ -102,6 +102,7 @@ Notes:
       *       : Unpopulated position for 16M DIP42 MASKROM (PCB labelled 'ZPRO1')
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -374,12 +375,11 @@ ROM_START( speglsht )
 
 ROM_END
 
-
-
 static DRIVER_INIT(speglsht)
 {
 	st0016_game=3;
 }
+#endif
 
 
-GAME( 1994, speglsht, 0, speglsht, speglsht, speglsht, ROT0, "Seta",  "Super Eagle Shot", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, speglsht, 0, speglsht, speglsht, speglsht, ROT0, "Seta",  "Super Eagle Shot", GAME_IMPERFECT_GRAPHICS )

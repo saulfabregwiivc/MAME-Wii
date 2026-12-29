@@ -174,6 +174,7 @@ static INPUT_PORTS_START( crospang )
 	PORT_DIPUNKNOWN_DIPLOC( 0x8000, 0x8000, "SW2:8" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( heuksun )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_4WAY PORT_PLAYER(1)
@@ -220,6 +221,7 @@ static INPUT_PORTS_START( heuksun )
 	PORT_DIPUNKNOWN_DIPLOC( 0x4000, 0x4000, "SW2:7" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x8000, 0x8000, "SW2:8" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bestri )
 	PORT_START("P1_P2")
@@ -423,7 +425,7 @@ YM3812/YM3014 (badged as UA010 & 5A14)
 OKI M6295
 
 */
-
+#if 0
 ROM_START( heuksun )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "ua02.j3", 0x00001, 0x80000, CRC(db2b9c8e) SHA1(aa37e3a056957a12888e2e3112fe78a6bff7d76f) )
@@ -452,7 +454,7 @@ ROM_START( heuksun )
 	ROM_LOAD16_BYTE( "ud16.l11", 0x80000, 0x40000, CRC(eabec43e) SHA1(fa0a7886ccaf90e9ed59dc283e27f9e8e9aa7d29) )
 	ROM_LOAD16_BYTE( "ud17.j11", 0x80001, 0x40000, CRC(c6b04171) SHA1(4d142cad4e0d62764144784634fabeef97d07630) )
 ROM_END
-
+#endif
 
 /*
 
@@ -564,6 +566,6 @@ static DRIVER_INIT( crospang )
 }
 
 GAME( 1998, crospang, 0, crospang, crospang, crospang, ROT0, "F2 System", "Cross Pang", 0 )
-GAME( 199?, heuksun,  0, crospang, heuksun,  crospang, ROT0, "Oksan / F2 System", "Heuk Sun Baek Sa (Korea)", 0 )
+//GAME( 199?, heuksun,  0, crospang, heuksun,  crospang, ROT0, "Oksan / F2 System", "Heuk Sun Baek Sa (Korea)", 0 )
 GAME( 1998, bestri,   0, bestri,   bestri,   crospang, ROT0, "F2 System", "Bestri (Korea)", 0 )
 

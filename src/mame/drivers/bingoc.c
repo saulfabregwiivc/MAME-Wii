@@ -26,6 +26,7 @@ SOUND : YM2151 uPD7759C
 12639.EPR   ; SOUND PRG
 
 *******************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -178,5 +179,7 @@ ROM_START( bingoc )
 	ROM_LOAD( "12638.epr", 0x20000, 0x20000, CRC(ef52ab73) SHA1(d14593ef88ac2acd00daaf522008405f65f67548) )
 	ROM_COPY( "upd",       0x20000, 0x00000, 0x20000 )
 ROM_END
+#endif
 
-GAME( 1989, bingoc,  0,    bingoc, bingoc,  0, ROT0, "Sega", "Bingo Circus (Rev. A 891001)", GAME_NOT_WORKING )
+
+//GAME( 1989, bingoc,  0,    bingoc, bingoc,  0, ROT0, "Sega", "Bingo Circus (Rev. A 891001)", GAME_NOT_WORKING )

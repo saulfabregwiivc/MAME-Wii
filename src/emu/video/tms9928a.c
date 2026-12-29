@@ -577,7 +577,7 @@ static void draw_mode2 (const device_config *screen, bitmap_t *bitmap, const rec
 
 static void draw_mode3 (const device_config *screen, bitmap_t *bitmap, const rectangle *cliprect) {
     int x,y,yy,yyy,name,charcode;
-    UINT8 fg,bg,*patternptr;
+    UINT8 fg,*patternptr;	// bg,
     const pen_t *pens;
 
     pens = screen->machine->pens;
@@ -589,16 +589,16 @@ static void draw_mode3 (const device_config *screen, bitmap_t *bitmap, const rec
             patternptr = tms.vMem+tms.pattern+charcode*8+(y&3)*2;
             for (yy=0;yy<2;yy++) {
                 fg = pens[(*patternptr / 16)];
-                bg = pens[((*patternptr++) & 15)];
+            //	bg = pens[((*patternptr++) & 15)];
                 for (yyy=0;yyy<4;yyy++) {
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+0) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+1) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+2) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+3) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+4) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+5) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+6) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+7) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+0) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+1) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+2) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+3) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+4) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+5) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+6) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+7) = fg;
                 }
             }
         }
@@ -607,7 +607,7 @@ static void draw_mode3 (const device_config *screen, bitmap_t *bitmap, const rec
 
 static void draw_mode23 (const device_config *screen, bitmap_t *bitmap, const rectangle *cliprect) {
     int x,y,yy,yyy,name,charcode;
-    UINT8 fg,bg,*patternptr;
+    UINT8 fg,*patternptr;	// bg,
     const pen_t *pens;
 
     pens = screen->machine->pens;
@@ -620,16 +620,16 @@ static void draw_mode23 (const device_config *screen, bitmap_t *bitmap, const re
                 ((charcode+(y&3)*2+(y/8)*256)&tms.patternmask)*8;
             for (yy=0;yy<2;yy++) {
                 fg = pens[(*patternptr / 16)];
-                bg = pens[((*patternptr++) & 15)];
+			//	bg = pens[((*patternptr++) & 15)];
                 for (yyy=0;yyy<4;yyy++) {
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+0) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+1) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+2) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+3) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+4) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+5) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+6) = fg;
-			*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+7) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+0) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+1) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+2) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+3) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+4) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+5) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+6) = fg;
+					*BITMAP_ADDR16(bitmap, y*8+yy*4+yyy, x*8+7) = fg;
                 }
             }
         }

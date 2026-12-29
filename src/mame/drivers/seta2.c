@@ -576,6 +576,7 @@ static WRITE16_HANDLER( grdians_lockout_w )
 //  popmessage("%04X", data & 0xffff);
 }
 
+#if 0
 static ADDRESS_MAP_START( grdians_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x1fffff) AM_ROM								// ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM								// RAM
@@ -595,7 +596,7 @@ static ADDRESS_MAP_START( grdians_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xe00010, 0xe0001f) AM_WRITE(seta2_sound_bank_w)		// Samples Banks
 	AM_RANGE(0xfffc00, 0xffffff) AM_RAM_WRITE(tmp68301_regs_w) AM_BASE(&tmp68301_regs)	// TMP68301 Registers
 ADDRESS_MAP_END
-
+#endif
 /***************************************************************************
                         Mobile Suit Gundam EX Revue
 ***************************************************************************/
@@ -721,7 +722,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                             Kosodate Quiz My Angel
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( myangel_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x1fffff) AM_ROM								// ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM								// RAM
@@ -739,12 +740,12 @@ static ADDRESS_MAP_START( myangel_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc60000, 0xc6003f) AM_WRITE(seta2_vregs_w) AM_BASE(&seta2_vregs)				// Video Registers
 	AM_RANGE(0xfffc00, 0xffffff) AM_RAM_WRITE(tmp68301_regs_w) AM_BASE(&tmp68301_regs)		// TMP68301 Registers
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Kosodate Quiz My Angel 2
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( myangel2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x1fffff) AM_ROM								// ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM								// RAM
@@ -762,7 +763,7 @@ static ADDRESS_MAP_START( myangel2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd60000, 0xd6003f) AM_WRITE(seta2_vregs_w) AM_BASE(&seta2_vregs	)			// Video Registers
 	AM_RANGE(0xfffc00, 0xffffff) AM_RAM_WRITE(tmp68301_regs_w) AM_BASE(&tmp68301_regs)		// TMP68301 Registers
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Puzzle De Bowling
@@ -770,17 +771,20 @@ ADDRESS_MAP_END
 
 /*  The game checks for a specific value read from the ROM region.
     The offset to use is stored in RAM at address 0x20BA16 */
+#if 0
 static READ16_HANDLER( pzlbowl_protection_r )
 {
 	UINT32 address = (memory_read_word(space, 0x20ba16) << 16) | memory_read_word(space, 0x20ba18);
 	return memory_region(space->machine, "maincpu")[address - 2];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( pzlbowl_coins_r )
 {
 	return input_port_read(space->machine, "SYSTEM") | (mame_rand(space->machine) & 0x80 );
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( pzlbowl_coin_counter_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -789,7 +793,8 @@ static WRITE16_HANDLER( pzlbowl_coin_counter_w )
 		coin_counter_w(1,data & 0x20);
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( pzlbowl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM									// ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM									// RAM
@@ -807,12 +812,12 @@ static ADDRESS_MAP_START( pzlbowl_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x900000, 0x903fff) AM_DEVREADWRITE("x1", seta_sound_word_r,seta_sound_word_w)	// Sound
 	AM_RANGE(0xfffc00, 0xffffff) AM_RAM_WRITE(tmp68301_regs_w) AM_BASE(&tmp68301_regs)		// TMP68301 Registers
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Penguin Bros
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( penbros_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM								// ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM								// RAM
@@ -833,12 +838,12 @@ static ADDRESS_MAP_START( penbros_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa03fff) AM_DEVREADWRITE("x1", seta_sound_word_r,seta_sound_word_w)	// Sound
 	AM_RANGE(0xfffc00, 0xffffff) AM_RAM_WRITE(tmp68301_regs_w) AM_BASE(&tmp68301_regs)		// TMP68301 Registers
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                             Sammy Outdoor Shooting
 ***************************************************************************/
-
+#if 0
 static WRITE16_HANDLER( samshoot_coin_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -851,7 +856,8 @@ static WRITE16_HANDLER( samshoot_coin_w )
 	}
 //  popmessage("%04x",data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( samshoot_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x1fffff ) AM_ROM
 	AM_RANGE( 0x200000, 0x20ffff ) AM_RAM
@@ -879,31 +885,33 @@ static ADDRESS_MAP_START( samshoot_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0xfffd0a, 0xfffd0b ) AM_READ_PORT("DSW2")				// parallel data register (DSW 2)
 	AM_RANGE( 0xfffc00, 0xffffff ) AM_RAM_WRITE( tmp68301_regs_w) AM_BASE(&tmp68301_regs )	// TMP68301 Registers
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                   Funcube
 ***************************************************************************/
 
+#if 0
 static UINT8 *funcube_outputs;
 static UINT8 *funcube_leds;
-
 static UINT64 funcube_coin_start_cycles;
 static UINT8 funcube_hopper_motor;
 static UINT8 funcube_press;
-
 static UINT8 funcube_serial_fifo[4];
 static UINT8 funcube_serial_count;
+#endif
 
 // Bus conversion functions:
 
 // RAM shared with the sub CPU
+#if 0
 static READ32_HANDLER( funcube_nvram_dword_r )
 {
 	UINT16 val = generic_nvram16[offset];
 	return ((val & 0xff00) << 8) | (val & 0x00ff);
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( funcube_nvram_dword_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -915,30 +923,32 @@ static WRITE32_HANDLER( funcube_nvram_dword_w )
 		generic_nvram16[offset] = (generic_nvram16[offset] & 0x00ff) | ((data & 0x00ff0000) >> 8);
 	}
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( spriteram16_word_w )
 {
 	COMBINE_DATA( &spriteram16[offset] );
 }
-
+#endif
+#if 0
 static READ16_HANDLER( spriteram16_word_r )
 {
 	return spriteram16[offset];
 }
-
+#endif
+#if 0
 static READ16_HANDLER( paletteram16_word_r )
 {
 	return paletteram16[offset];
 }
-
+#endif
+#if 0
 static READ16BETO32BE( spriteram32_dword, spriteram16_word_r );
 static WRITE16BETO32BE( spriteram32_dword, spriteram16_word_w );
-
 static READ16BETO32BE( paletteram32_dword, paletteram16_word_r );
 static WRITE16BETO32BE( paletteram32_dword, paletteram16_xRRRRRGGGGGBBBBB_word_w );
-
 static WRITE16BETO32BE( seta2_vregs_dword, seta2_vregs_w );
-
+#endif
 // Main CPU
 
 // ColdFire peripherals
@@ -948,13 +958,16 @@ enum {
 	CF_MBSR		=	0x1ec/4
 };
 
+#if 0
 static UINT32 *coldfire_regs;
-
+#endif
+#if 0
 static WRITE32_HANDLER( coldfire_regs_w )
 {
 	COMBINE_DATA( &coldfire_regs[offset] );
 }
-
+#endif
+#if 0
 static READ32_HANDLER( coldfire_regs_r )
 {
 	switch( offset )
@@ -968,7 +981,8 @@ static READ32_HANDLER( coldfire_regs_r )
 
 	return coldfire_regs[offset];
 }
-
+#endif
+#if 0
 static READ32_HANDLER( funcube_debug_r )
 {
 	UINT32 ret = input_port_read(space->machine,"DEBUG");
@@ -979,8 +993,8 @@ static READ32_HANDLER( funcube_debug_r )
 
 	return ret;
 }
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( funcube_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE( 0x00000000, 0x0007ffff ) AM_ROM
 	AM_RANGE( 0x00200000, 0x0020ffff ) AM_RAM
@@ -999,21 +1013,19 @@ static ADDRESS_MAP_START( funcube_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xf0000000, 0xf00001ff ) AM_READWRITE( coldfire_regs_r, coldfire_regs_w ) AM_BASE(&coldfire_regs)	// Module
 	AM_RANGE(0xffffe000, 0xffffffff ) AM_RAM	// SRAM
 ADDRESS_MAP_END
-
+#endif
 // Sub CPU
-
+#if 0
 static ADDRESS_MAP_START( funcube_sub_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x01ffff ) AM_ROM
 	AM_RANGE( 0x200000, 0x20017f ) AM_RAM AM_BASE(&generic_nvram16) AM_SIZE(&generic_nvram_size)
 ADDRESS_MAP_END
-
-
-
+#endif
 
 // Simulate coin drop through two sensors
 
 #define FUNCUBE_SUB_CPU_CLOCK (XTAL_14_7456MHz)
-
+#if 0
 static READ8_HANDLER( funcube_coins_r )
 {
 	UINT8 ret = input_port_read(space->machine,"SWITCH");
@@ -1043,7 +1055,8 @@ static READ8_HANDLER( funcube_coins_r )
 
 	return (ret & ~7) | (hopper_bit << 2) | (coin_bit1 << 1) | coin_bit0;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( funcube_serial_r )
 {
 	UINT8 ret = 0xff;
@@ -1061,14 +1074,16 @@ static READ8_HANDLER( funcube_serial_r )
 
 	return ret;
 }
-
+#endif
+#if 0
 static void funcube_debug_outputs(void)
 {
 #ifdef MAME_DEBUG
 //  popmessage("LED: %02x OUT: %02x", (int)*funcube_leds, (int)*funcube_outputs);
 #endif
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( funcube_leds_w )
 {
 	*funcube_leds = data;
@@ -1084,13 +1099,15 @@ static WRITE8_HANDLER( funcube_leds_w )
 
 	funcube_debug_outputs();
 }
-
+#endif
+#if 0
 static READ8_HANDLER( funcube_outputs_r )
 {
 	// Bits 1,2,3 read
 	return *funcube_outputs;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( funcube_outputs_w )
 {
 	*funcube_outputs = data;
@@ -1107,8 +1124,8 @@ static WRITE8_HANDLER( funcube_outputs_w )
 
 	funcube_debug_outputs();
 }
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( funcube_sub_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE( H8_PORT_7,   H8_PORT_7   )	AM_READ( funcube_coins_r )
 	AM_RANGE( H8_PORT_4,   H8_PORT_4   )	AM_NOP	// unused
@@ -1117,9 +1134,7 @@ static ADDRESS_MAP_START( funcube_sub_io, ADDRESS_SPACE_IO, 8 )
 //  AM_RANGE( H8_SERIAL_0, H8_SERIAL_0 )    // cabinets linking (jpunit)
 	AM_RANGE( H8_SERIAL_1, H8_SERIAL_1 )	AM_READ( funcube_serial_r )
 ADDRESS_MAP_END
-
-
-
+#endif
 
 /***************************************************************************
 
@@ -1242,7 +1257,7 @@ INPUT_PORTS_END
 /***************************************************************************
                                 Guardians
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( grdians )
 	PORT_START("DSW1")	// $600000.w
 	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Difficulty ) ) PORT_DIPLOCATION("SW1:1,2")
@@ -1256,7 +1271,7 @@ static INPUT_PORTS_START( grdians )
 	PORT_DIPNAME( 0x0008, 0x0008, "Title" ) PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(      0x0008, "Guardians" )
 	PORT_DIPSETTING(      0x0000, "Denjin Makai II" )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(      0x0020, "1" )
 	PORT_DIPSETTING(      0x0030, "2" )
 	PORT_DIPSETTING(      0x0010, "3" )
@@ -1337,12 +1352,12 @@ static INPUT_PORTS_START( grdians )
 	PORT_BIT(  0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT(  0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                       Wakakusamonogatari Mahjong Yonshimai
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( mj4simai )
 	PORT_START("DSW1")	// $600300.w
 	PORT_DIPNAME( 0x0007, 0x0007, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW1:1,2,3")
@@ -1493,12 +1508,12 @@ static INPUT_PORTS_START( mj4simai )
 	PORT_BIT( 0x00c0, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Kosodate Quiz My Angel
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( myangel )
 	PORT_START("DSW1")	// $700300.w
 	PORT_SERVICE_DIPLOC(  0x0001, IP_ACTIVE_LOW, "SW1:1" )
@@ -1507,7 +1522,7 @@ static INPUT_PORTS_START( myangel )
 	PORT_DIPNAME( 0x0008, 0x0008, "Increase Lives While Playing" ) PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(      0x0000, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x0008, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(      0x0020, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0010, "4" )
@@ -1579,12 +1594,12 @@ static INPUT_PORTS_START( myangel )
 	PORT_BIT(  0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT(  0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Kosodate Quiz My Angel 2
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( myangel2 )
 	PORT_START("DSW1") //$600300.w
 	PORT_SERVICE_DIPLOC(  0x0001, IP_ACTIVE_LOW, "SW1:1" )
@@ -1593,7 +1608,7 @@ static INPUT_PORTS_START( myangel2 )
 	PORT_DIPNAME( 0x0008, 0x0008, "Increase Lives While Playing" ) PORT_DIPLOCATION("SW1:4")
 	PORT_DIPSETTING(      0x0000, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x0008, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:5,6")
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:5,6")
 	PORT_DIPSETTING(      0x0020, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0010, "4" )
@@ -1663,12 +1678,12 @@ static INPUT_PORTS_START( myangel2 )
 	PORT_BIT(  0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT(  0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Puzzle De Bowling
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( pzlbowl )
 	PORT_START("DSW1") //$400300.w
 	PORT_SERVICE_DIPLOC(  0x0001, IP_ACTIVE_LOW, "SW1:1" )
@@ -1757,12 +1772,12 @@ static INPUT_PORTS_START( pzlbowl )
 	PORT_BIT(  0x0080, IP_ACTIVE_HIGH, IPT_SPECIAL )	// Protection?
 	PORT_BIT(  0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Penguin Bros
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( penbros )
 	PORT_START("DSW1") //$500300.w
 	PORT_SERVICE_DIPLOC(  0x0001, IP_ACTIVE_LOW, "SW1:1" )
@@ -1791,12 +1806,12 @@ static INPUT_PORTS_START( penbros )
 	PORT_DIPSETTING(      0x0003, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x000c, 0x000c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c, 0x0008, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x000c, "3" )
 	PORT_DIPSETTING(      0x0004, "4" )
 	PORT_DIPSETTING(      0x0008, "5" )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030, 0x0010, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(      0x0010, "150k and 500k" )
 	PORT_DIPSETTING(      0x0030, "200k and 700k" )
 	PORT_DIPSETTING(      0x0000, "Every 250k" )	// no extra life after the one at 1500k
@@ -1841,12 +1856,12 @@ static INPUT_PORTS_START( penbros )
 	PORT_BIT(  0x0080, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT(  0xff00, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Sammy Outdoor Shooting
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( deerhunt )
 	PORT_START("DSW1") // $400000.w
 	PORT_DIPNAME( 0x0007, 0x0007, DEF_STR( Coin_A ) ) PORT_DIPLOCATION("SW1:1,2,3")
@@ -1891,7 +1906,7 @@ static INPUT_PORTS_START( deerhunt )
 	PORT_DIPNAME( 0x0020, 0x0020, "Blood Color" ) PORT_DIPLOCATION("SW2:6")
 	PORT_DIPSETTING(      0x0020, "Red" )
 	PORT_DIPSETTING(      0x0000, "Yellow" )
-	PORT_DIPNAME( 0x0040, 0x0040, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7")
+	PORT_DIPNAME( 0x0040, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7")
 	PORT_DIPSETTING(      0x0040, "3" )
 	PORT_DIPSETTING(      0x0000, "4" )
 	PORT_DIPNAME( 0x0080, 0x0080, "Gun Type" ) PORT_DIPLOCATION("SW2:8")
@@ -1927,18 +1942,18 @@ static INPUT_PORTS_START( deerhunt )
 	PORT_BIT( 0x0002, IP_ACTIVE_LOW, IPT_BUTTON2 )	// pump
 	PORT_BIT( 0xfffc, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( turkhunt )
 	PORT_INCLUDE(deerhunt)
 
 	PORT_MODIFY("DSW2") // fffd0a.w
-	PORT_DIPNAME( 0x0040, 0x0040, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7")
+	PORT_DIPNAME( 0x0040, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7")
 	PORT_DIPSETTING(      0x0040, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( wschamp )
 	PORT_INCLUDE(deerhunt)
 
@@ -1968,7 +1983,7 @@ static INPUT_PORTS_START( wschamp )
 
 	PORT_MODIFY("DSW2") // fffd0a.w
 	PORT_DIPUNUSED_DIPLOC( 0x0020, 0x0020, "SW2:6" )
-	PORT_DIPNAME( 0x0040, 0x0040, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7")
+	PORT_DIPNAME( 0x0040, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7")
 	PORT_DIPSETTING(      0x0040, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 
@@ -2002,7 +2017,8 @@ static INPUT_PORTS_START( wschamp )
 	PORT_BIT( 0x0020, IP_ACTIVE_LOW, IPT_BUTTON2 )	PORT_PLAYER(2)	// pump P2
 	PORT_BIT( 0xffcc, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( trophyh )
 	PORT_INCLUDE(wschamp)
 
@@ -2011,12 +2027,12 @@ static INPUT_PORTS_START( trophyh )
 	PORT_DIPSETTING(      0x0020, "Red" )
 	PORT_DIPSETTING(      0x0000, "Yellow" )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                   Funcube
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( funcube )
 	PORT_START("TOUCH_PRESS")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_BUTTON1 ) PORT_NAME( "Touch Screen" )
@@ -2077,7 +2093,7 @@ static INPUT_PORTS_START( funcube )
 	PORT_DIPSETTING( 0x00000000, DEF_STR( Off ) )
 	PORT_DIPSETTING( 0x00800000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
 
@@ -2176,7 +2192,7 @@ GFXDECODE_END
 /***************************************************************************
                                   Funcube
 ***************************************************************************/
-
+#if 0
 static const gfx_layout funcube_layout_4bpp_lo =
 {
 	8,8,
@@ -2187,7 +2203,8 @@ static const gfx_layout funcube_layout_4bpp_lo =
 	{ STEP8(0, 8*8) },
 	8*8*8
 };
-
+#endif
+#if 0
 static const gfx_layout funcube_layout_4bpp_hi =
 {
 	8,8,
@@ -2198,7 +2215,8 @@ static const gfx_layout funcube_layout_4bpp_hi =
 	{ STEP8(0, 8*8) },
 	8*8*8
 };
-
+#endif
+#if 0
 static const gfx_layout funcube_layout_6bpp =
 {
 	8,8,
@@ -2209,7 +2227,8 @@ static const gfx_layout funcube_layout_6bpp =
 	{ STEP8(0, 8*8) },
 	8*8*8
 };
-
+#endif
+#if 0
 static const gfx_layout funcube_layout_8bpp =
 {
 	8,8,
@@ -2220,7 +2239,8 @@ static const gfx_layout funcube_layout_8bpp =
 	{ STEP8(0, 8*8) },
 	8*8*8
 };
-
+#endif
+#if 0
 static const gfx_layout funcube_layout_3bpp_lo =
 {
 	8,8,
@@ -2231,7 +2251,8 @@ static const gfx_layout funcube_layout_3bpp_lo =
 	{ STEP8(0, 8*8) },
 	8*8*8
 };
-
+#endif
+#if 0
 static const gfx_layout funcube_layout_2bpp_hi =
 {
 	8,8,
@@ -2242,9 +2263,10 @@ static const gfx_layout funcube_layout_2bpp_hi =
 	{ STEP8(0, 8*8) },
 	8*8*8
 };
-
+#endif
 /*  Tiles are 8bpp, but the hardware is additionally able to discard
     some bitplanes and use the low 4 bits only, or the high 4 bits only */
+#if 0
 static GFXDECODE_START( funcube )
 	GFXDECODE_ENTRY( "gfx1", 0, funcube_layout_4bpp_lo, 0, 0x8000/16 )
 	GFXDECODE_ENTRY( "gfx1", 0, funcube_layout_4bpp_hi, 0, 0x8000/16 )
@@ -2253,7 +2275,7 @@ static GFXDECODE_START( funcube )
 	GFXDECODE_ENTRY( "gfx1", 0, funcube_layout_3bpp_lo, 0, 0x8000/16 )	// 3bpp, but 4bpp granularity
 	GFXDECODE_ENTRY( "gfx1", 0, funcube_layout_2bpp_hi, 0, 0x8000/16 )	// ???
 GFXDECODE_END
-
+#endif
 
 /***************************************************************************
 
@@ -2272,6 +2294,7 @@ static INTERRUPT_GEN( seta2_interrupt )
 	}
 }
 
+#if 0
 static INTERRUPT_GEN( samshoot_interrupt )
 {
 	switch ( cpu_getiloops(device) )
@@ -2284,6 +2307,7 @@ static INTERRUPT_GEN( samshoot_interrupt )
 			break;
 	}
 }
+#endif
 
 static const x1_010_interface x1_010_sound_intf =
 {
@@ -2338,6 +2362,7 @@ static MACHINE_DRIVER_START( gundamex )
 	MDRV_SCREEN_VISIBLE_AREA(0x00, 0x180-1, 0x100, 0x1e0-1)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( grdians )
 
 	MDRV_IMPORT_FROM(mj4simai)
@@ -2348,8 +2373,8 @@ static MACHINE_DRIVER_START( grdians )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0x80, 0x80 + 0x130 -1, 0x80, 0x80 + 0xe8 -1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( myangel )
 
 	/* basic machine hardware */
@@ -2363,8 +2388,8 @@ static MACHINE_DRIVER_START( myangel )
 
 	MDRV_VIDEO_START(seta2_offset)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( myangel2 )
 
 	/* basic machine hardware */
@@ -2378,8 +2403,8 @@ static MACHINE_DRIVER_START( myangel2 )
 
 	MDRV_VIDEO_START(seta2_offset)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( pzlbowl )
 
 	/* basic machine hardware */
@@ -2391,8 +2416,8 @@ static MACHINE_DRIVER_START( pzlbowl )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0x10, 0x190-1, 0x100, 0x1f0-1)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( penbros )
 
 	/* basic machine hardware */
@@ -2404,7 +2429,8 @@ static MACHINE_DRIVER_START( penbros )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0, 0x140-1, 0x80, 0x160-1)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( samshoot )
 
 	/* basic machine hardware */
@@ -2419,12 +2445,12 @@ static MACHINE_DRIVER_START( samshoot )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0x40, 0x180-1, 0x40, 0x130-1)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                   Funcube
 ***************************************************************************/
-
+#if 0
 static INTERRUPT_GEN( funcube_interrupt )
 {
 	switch ( cpu_getiloops(device) )
@@ -2433,7 +2459,8 @@ static INTERRUPT_GEN( funcube_interrupt )
 		case 0:  cpu_set_input_line(device, 1, HOLD_LINE); break;
 	}
 }
-
+#endif
+#if 0
 static INTERRUPT_GEN( funcube_sub_timer_irq )
 {
 	if ( funcube_serial_count )
@@ -2459,7 +2486,8 @@ static INTERRUPT_GEN( funcube_sub_timer_irq )
 
 	cpu_set_input_line(device, H8_METRO_TIMER_HACK, HOLD_LINE);
 }
-
+#endif
+#if 0
 static MACHINE_RESET( funcube )
 {
 	funcube_coin_start_cycles = 0;
@@ -2467,7 +2495,8 @@ static MACHINE_RESET( funcube )
 	funcube_press = 0;
 	funcube_hopper_motor = 0;
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( funcube )
 	MDRV_CPU_ADD("maincpu", M68040, XTAL_25_447MHz) // !! XCF5206 actually !!
 	MDRV_CPU_PROGRAM_MAP(funcube_map)
@@ -2502,7 +2531,7 @@ static MACHINE_DRIVER_START( funcube )
 	// MSM9810B
 
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -2535,6 +2564,7 @@ ROM_START( gundamex )
 	ROM_LOAD( "ka001015.u28", 0x100000, 0x200000, CRC(ada2843b) SHA1(09d06026031bc7558da511c3c0e29187ea0a0099) )
 ROM_END
 
+#if 0
 ROM_START( grdians )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "u2.bin", 0x000000, 0x080000, CRC(36adc6f2) SHA1(544e87f88179fe1342e7a06a8948ac1828e85108) )
@@ -2563,7 +2593,8 @@ ROM_START( grdians )
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "u32.bin", 0x100000, 0x100000, CRC(cf0f3017) SHA1(8376d3a674f71aec72f52c72758fbc53d9feb1a1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mj4simai )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "ll.u2",       0x000000, 0x080000, CRC(7be9c781) SHA1(d29e579706d98909933f6bed2ee292c88ed10d2c) )
@@ -2584,7 +2615,8 @@ ROM_START( mj4simai )
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "cha-07.u32",  0x100000, 0x400000, CRC(817519ee) SHA1(ed09740cdbf61a328f7b50eb569cf498fb749416) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( myangel )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "kq1-prge.u2", 0x000000, 0x080000, CRC(6137d4c0) SHA1(762341e11b56e4a7787a0662833b702b78aee0a9) )
@@ -2606,7 +2638,8 @@ ROM_START( myangel )
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "kq1-snd.u32", 0x100000, 0x200000, CRC(8ca1b449) SHA1(f54096fb5400843af4879135c96760485b6cb319) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( myangel2 )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "kqs1ezpr.u2", 0x000000, 0x080000, CRC(2469aac2) SHA1(7dade2de31252e305d24c659c4801dd4687ad1f6) )
@@ -2628,7 +2661,8 @@ ROM_START( myangel2 )
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "kqs1-snd.u32", 0x100000, 0x400000, CRC(792a6b49) SHA1(341b4e8f248b5032217733bada32e353c67e3888) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( pzlbowl )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "kup-u06.i03", 0x000000, 0x080000, CRC(314e03ac) SHA1(999398e55161dd75570d418f4c9899e3bf311cc8) )
@@ -2644,7 +2678,8 @@ ROM_START( pzlbowl )
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "kus-u18.i00", 0x100000, 0x400000, CRC(e2b1dfcf) SHA1(fb0b8be119531a1a27efa46ed7b86b05a37ed585) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( penbros )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "u06.bin", 0x000000, 0x080000, CRC(7bbdffac) SHA1(d5766cb171b8d2e4c04a6bae37181fa5ada9d797) )
@@ -2660,7 +2695,8 @@ ROM_START( penbros )
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "u18.bin", 0x100000, 0x200000, CRC(de4e65e2) SHA1(82d4e590c714b3e9bf0ffaf1500deb24fd315595) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( deerhunt ) /* Deer Hunting USA V4.3 (11/1/2000) - The "E05" breaks version label conventions but is correct & verified */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as0906e05.u06", 0x000000, 0x100000, CRC(20c81f17) SHA1(d41d93d6ee88738cec55f7bf3ce6be1dbec68e09) ) /* checksum 694E printed on label */
@@ -2676,7 +2712,8 @@ ROM_START( deerhunt ) /* Deer Hunting USA V4.3 (11/1/2000) - The "E05" breaks ve
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as0905m01.u18", 0x100000, 0x400000, CRC(8d8165bb) SHA1(aca7051613d260734ee787b4c3db552c336bd600) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( deerhunta ) /* Deer Hunting USA V4.2 (xx/x/2000) */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as0906e04-v4_2.u06", 0x000000, 0x100000, CRC(bb3af36f) SHA1(f04071347e8ad361bf666fcb6c0136e522f19d47) ) /* checksum 6640 printed on label */
@@ -2692,7 +2729,8 @@ ROM_START( deerhunta ) /* Deer Hunting USA V4.2 (xx/x/2000) */
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as0905m01.u18", 0x100000, 0x400000, CRC(8d8165bb) SHA1(aca7051613d260734ee787b4c3db552c336bd600) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( deerhuntb ) /* Deer Hunting USA V4.0 (6/15/2000) */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as0906e04.u06", 0x000000, 0x100000, CRC(07d9b64a) SHA1(f9aac644aab920bbac84b14836ee589ccd51f6db) ) /* checksum 7BBB printed on label */
@@ -2708,9 +2746,9 @@ ROM_START( deerhuntb ) /* Deer Hunting USA V4.0 (6/15/2000) */
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as0905m01.u18", 0x100000, 0x400000, CRC(8d8165bb) SHA1(aca7051613d260734ee787b4c3db552c336bd600) )
 ROM_END
-
+#endif
 	/* There are known versions 3.x of Deer Hunting USA.... just none are currently dumped.  roms should be "AS0906 E03 U06" & "AS0907 E03 U07" */
-
+#if 0
 ROM_START( deerhuntc ) /* Deer Hunting USA V2.x - No version number is printed to screen but "E02" in EPROM label signifies V2 */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as0906e02.u06", 0x000000, 0x100000, CRC(190cca42) SHA1(aef63f5e8c71ed0156b8b0104c5d23872c119167) ) /* Version in program code is listed as 0.00 */
@@ -2726,7 +2764,8 @@ ROM_START( deerhuntc ) /* Deer Hunting USA V2.x - No version number is printed t
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as0905m01.u18", 0x100000, 0x400000, CRC(8d8165bb) SHA1(aca7051613d260734ee787b4c3db552c336bd600) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( turkhunt ) /* V1.0 is currently the only known version */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "asx906e01.u06", 0x000000, 0x100000, CRC(c96266e1) SHA1(0ca462b3b0f27198e36384eee6ea5c5d4e7e1293) ) /* checksum E510 printed on label */
@@ -2742,7 +2781,8 @@ ROM_START( turkhunt ) /* V1.0 is currently the only known version */
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "asx905m01.u18", 0x100000, 0x400000, CRC(8d9dd9a9) SHA1(1fc2f3688d2c24c720dca7357bca6bf5f4016c53) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wschamp ) /* Wing Shootiong Championship V2.00 (01/23/2002) */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as1006e03.u06", 0x000000, 0x100000, CRC(0ad01677) SHA1(63e09b9f7cc8b781af1756f86caa0cc0962ae584) ) /* checksum 421E printed on label */
@@ -2758,7 +2798,8 @@ ROM_START( wschamp ) /* Wing Shootiong Championship V2.00 (01/23/2002) */
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as1005m01.u18", 0x100000, 0x400000, CRC(e4b137b8) SHA1(4d8d15073c51f7d383282cc5755ae5b2eab6226c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wschampa ) /* Wing Shootiong Championship V1.01 */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as1006e02.u06", 0x000000, 0x100000, CRC(d3d3b2b5) SHA1(2d036d795b40a4ed78bb9f7751f875cfc76276a9) ) /* checksum 31EF printed on label */
@@ -2774,7 +2815,8 @@ ROM_START( wschampa ) /* Wing Shootiong Championship V1.01 */
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as1005m01.u18", 0x100000, 0x400000, CRC(e4b137b8) SHA1(4d8d15073c51f7d383282cc5755ae5b2eab6226c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( trophyh ) /* V1.0 is currently the only known version */
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* TMP68301 Code */
 	ROM_LOAD16_BYTE( "as1106e01.u06", 0x000000, 0x100000, CRC(b4950882) SHA1(2749f7ffc5b543c9f39815f0913a1d1e385b63f4) ) /* checksum D8DA printed on label */
@@ -2790,7 +2832,8 @@ ROM_START( trophyh ) /* V1.0 is currently the only known version */
 	/* Leave 1MB empty (addressable by the chip) */
 	ROM_LOAD( "as1105m01.u18", 0x100000, 0x400000, CRC(633d0df8) SHA1(3401c424f5c207ef438a9269e0c0e7d482771fed) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( funcube2 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* XCF5206 Code */
 	ROM_LOAD( "fc21_prg-0b.u3", 0x00000, 0x80000, CRC(add1c8a6) SHA1(bf91518da659098a4bad4e756533525fcc910570) )
@@ -2808,7 +2851,8 @@ ROM_START( funcube2 )
 	ROM_REGION( 0x400000, "samples", 0 )
 	ROM_LOAD( "fc21_voi0.u47", 0x00000, 0x400000, CRC(25b5fc3f) SHA1(18b16a14e9ee62f3fea382e9d3fdcd43bdb165f5) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( funcube4 )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* XCF5206 Code */
 	ROM_LOAD( "fc41_prg-0.u3", 0x00000, 0x80000, CRC(ef870874) SHA1(dcb8dc3f780ca135df55e4b4f3c95620597ad28f) )
@@ -2826,7 +2870,8 @@ ROM_START( funcube4 )
 	ROM_REGION( 0x400000, "samples", 0 )
 	ROM_LOAD( "fc41_snd0.u47", 0x00000, 0x400000, CRC(48337257) SHA1(d1755024b824100070b489f48f6ae921765329e8) )
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( funcube2 )
 {
 	UINT32 *main_cpu = (UINT32 *) memory_region(machine, "maincpu");
@@ -2845,8 +2890,9 @@ static DRIVER_INIT( funcube2 )
 
 	sub_cpu[0x4d4/2] = 0x5470;	// rte -> rts
 }
-
+#endif
 // Note: same as funcube2
+#if 0
 static DRIVER_INIT( funcube4 )
 {
 	UINT32 *main_cpu = (UINT32 *) memory_region(machine, "maincpu");
@@ -2865,21 +2911,23 @@ static DRIVER_INIT( funcube4 )
 
 	sub_cpu[0x4d4/2] = 0x5470;	// rte -> rts
 }
+#endif
+
 
 GAME( 1994, gundamex, 0,        gundamex, gundamex, 0,        ROT0, "Banpresto",             "Mobile Suit Gundam EX Revue",                  0 )
-GAME( 1995, grdians,  0,        grdians,  grdians,  0,        ROT0, "Banpresto",             "Guardians / Denjin Makai II",                  GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )	// Displays (c) Winky Soft at game's end.
-GAME( 1996, mj4simai, 0,        mj4simai, mj4simai, 0,        ROT0, "Maboroshi Ware",        "Wakakusamonogatari Mahjong Yonshimai (Japan)", GAME_NO_COCKTAIL )
-GAME( 1996, myangel,  0,        myangel,  myangel,  0,        ROT0, "Namco",                 "Kosodate Quiz My Angel (Japan)",               GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1997, myangel2, 0,        myangel2, myangel2, 0,        ROT0, "Namco",                 "Kosodate Quiz My Angel 2 (Japan)",             GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 1999, pzlbowl,  0,        pzlbowl,  pzlbowl,  0,        ROT0, "Nihon System / Moss",   "Puzzle De Bowling (Japan)",                    GAME_NO_COCKTAIL )
-GAME( 2000, penbros,  0,        penbros,  penbros,  0,        ROT0, "Subsino",               "Penguin Brothers (Japan)",                     GAME_NO_COCKTAIL )
-GAME( 2000, deerhunt, 0,        samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V4.3",                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2000, deerhunta,deerhunt, samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V4.2",                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2000, deerhuntb,deerhunt, samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V4.0",                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2000, deerhuntc,deerhunt, samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V2",                          GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2001, turkhunt, 0,        samshoot, turkhunt, 0,        ROT0, "Sammy USA Corporation", "Turkey Hunting USA V1.0",                      GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2001, wschamp,  0,        samshoot, wschamp,  0,        ROT0, "Sammy USA Corporation", "Wing Shooting Championship V2.00",             GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2001, wschampa, wschamp,  samshoot, wschamp,  0,        ROT0, "Sammy USA Corporation", "Wing Shooting Championship V1.01",             GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2002, trophyh,  0,        samshoot, trophyh,  0,        ROT0, "Sammy USA Corporation", "Trophy Hunting - Bear & Moose V1.0",           GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
-GAME( 2001, funcube2, 0,        funcube,  funcube,  funcube2, ROT0, "Namco",                 "Funcube 2 (v1.1)",                             GAME_NO_SOUND )
-GAME( 2001, funcube4, 0,        funcube,  funcube,  funcube4, ROT0, "Namco",                 "Funcube 4 (v1.0)",                             GAME_NO_SOUND )
+//GAME( 1995, grdians,  0,        grdians,  grdians,  0,        ROT0, "Banpresto",             "Guardians / Denjin Makai II",                  GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )	// Displays (c) Winky Soft at game's end.
+//GAME( 1996, mj4simai, 0,        mj4simai, mj4simai, 0,        ROT0, "Maboroshi Ware",        "Wakakusamonogatari Mahjong Yonshimai (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1996, myangel,  0,        myangel,  myangel,  0,        ROT0, "Namco",                 "Kosodate Quiz My Angel (Japan)",               GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1997, myangel2, 0,        myangel2, myangel2, 0,        ROT0, "Namco",                 "Kosodate Quiz My Angel 2 (Japan)",             GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1999, pzlbowl,  0,        pzlbowl,  pzlbowl,  0,        ROT0, "Nihon System / Moss",   "Puzzle De Bowling (Japan)",                    GAME_NO_COCKTAIL )
+//GAME( 2000, penbros,  0,        penbros,  penbros,  0,        ROT0, "Subsino",               "Penguin Brothers (Japan)",                     GAME_NO_COCKTAIL )
+//GAME( 2000, deerhunt, 0,        samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V4.3",                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2000, deerhunta,deerhunt, samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V4.2",                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2000, deerhuntb,deerhunt, samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V4.0",                        GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2000, deerhuntc,deerhunt, samshoot, deerhunt, 0,        ROT0, "Sammy USA Corporation", "Deer Hunting USA V2",                          GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2001, turkhunt, 0,        samshoot, turkhunt, 0,        ROT0, "Sammy USA Corporation", "Turkey Hunting USA V1.0",                      GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2001, wschamp,  0,        samshoot, wschamp,  0,        ROT0, "Sammy USA Corporation", "Wing Shooting Championship V2.00",             GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2001, wschampa, wschamp,  samshoot, wschamp,  0,        ROT0, "Sammy USA Corporation", "Wing Shooting Championship V1.01",             GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2002, trophyh,  0,        samshoot, trophyh,  0,        ROT0, "Sammy USA Corporation", "Trophy Hunting - Bear & Moose V1.0",           GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS )
+//GAME( 2001, funcube2, 0,        funcube,  funcube,  funcube2, ROT0, "Namco",                 "Funcube 2 (v1.1)",                             GAME_NO_SOUND )
+//GAME( 2001, funcube4, 0,        funcube,  funcube,  funcube4, ROT0, "Namco",                 "Funcube 4 (v1.0)",                             GAME_NO_SOUND )

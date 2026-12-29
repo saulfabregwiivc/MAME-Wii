@@ -115,7 +115,7 @@ static READ8_HANDLER( gondo_player_2_r )
 * Hook-up for games that we have a proper MCU dump.
 *
 ***************************************************/
-
+#if 0
 static WRITE8_HANDLER( meikyuh_i8751_w )
 {
 	switch (offset)
@@ -129,6 +129,7 @@ static WRITE8_HANDLER( meikyuh_i8751_w )
 		break;
 	}
 }
+#endif
 
 /********************************
 *
@@ -582,6 +583,7 @@ static ADDRESS_MAP_START( ghostb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( meikyuh_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_RAM
 	AM_RANGE(0x1000, 0x17ff) AM_RAM
@@ -605,6 +607,7 @@ static ADDRESS_MAP_START( meikyuh_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x7fff) AM_ROMBANK(1)
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( srdarwin_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x05ff) AM_RAM
@@ -884,7 +887,7 @@ static ADDRESS_MAP_START( csilver_s_map, ADDRESS_SPACE_PROGRAM, 8 )
 ADDRESS_MAP_END
 
 /******************************************************************************/
-
+#if 0
 static READ8_HANDLER( dec8_mcu_from_main_r )
 {
 	switch (offset)
@@ -898,7 +901,8 @@ static READ8_HANDLER( dec8_mcu_from_main_r )
 
 	return 0; //compile safe.
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( dec8_mcu_to_main_w )
 {
 	switch (offset)
@@ -911,13 +915,14 @@ static WRITE8_HANDLER( dec8_mcu_to_main_w )
 			break;
 	}
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( dec8_mcu_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(MCS51_PORT_P0,MCS51_PORT_P1) AM_READWRITE(dec8_mcu_from_main_r,dec8_mcu_to_main_w)
 	AM_RANGE(MCS51_PORT_P2,MCS51_PORT_P2) AM_WRITENOP
 	AM_RANGE(MCS51_PORT_P3,MCS51_PORT_P3) AM_READ_PORT("I8751") AM_WRITENOP
 ADDRESS_MAP_END
-
+#endif
 /******************************************************************************/
 
 #define PLAYER1_JOYSTICK /* Player 1 controls */ \
@@ -982,7 +987,7 @@ static INPUT_PORTS_START( cobracom )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -1056,7 +1061,7 @@ static INPUT_PORTS_START( ghostb )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1079,6 +1084,7 @@ static INPUT_PORTS_START( ghostb )
 	PORT_DIPSETTING(    0x80, DEF_STR( Normal ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( ghostb3 )
 	PORT_INCLUDE(ghostb)
 
@@ -1093,14 +1099,17 @@ static INPUT_PORTS_START( ghostb3 )
 	PORT_MODIFY("DSW0")
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_START3 )
 INPUT_PORTS_END
+#endif
 
 /* same but with coin latches hooked up with the irqs since we have a MCU dump. */
+#if 0
 static INPUT_CHANGED( coin_inserted )
 {
 	if(newval)
 		cputag_set_input_line(field->port->machine, "maincpu", M6809_IRQ_LINE, HOLD_LINE);
 }
-
+#endif
+#if 0
 static INPUT_PORTS_START( meikyuh )
 	PORT_INCLUDE(ghostb)
 
@@ -1110,6 +1119,7 @@ static INPUT_PORTS_START( meikyuh )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN2 ) PORT_IMPULSE(1) PORT_CHANGED(coin_inserted, 0)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 ) PORT_IMPULSE(1) PORT_CHANGED(coin_inserted, 0)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( srdarwin )
 	PORT_START("IN0")
@@ -1157,7 +1167,7 @@ static INPUT_PORTS_START( srdarwin )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1248,7 +1258,7 @@ static INPUT_PORTS_START( gondo )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1322,7 +1332,7 @@ static INPUT_PORTS_START( oscar )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1345,6 +1355,7 @@ static INPUT_PORTS_START( oscar )
 	PORT_DIPSETTING(    0x80, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( oscaru )
 	PORT_START("IN0")
 	PLAYER1_JOYSTICK
@@ -1395,7 +1406,7 @@ static INPUT_PORTS_START( oscaru )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1417,6 +1428,7 @@ static INPUT_PORTS_START( oscaru )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( Yes ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( lastmisn )
 	PORT_START("IN0")
@@ -1468,7 +1480,7 @@ static INPUT_PORTS_START( lastmisn )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )
@@ -1492,6 +1504,7 @@ static INPUT_PORTS_START( lastmisn )
 	PORT_DIPSETTING(    0x00, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( lastmsnj )
 	PORT_START("IN0")
 	PLAYER1_JOYSTICK
@@ -1542,7 +1555,7 @@ static INPUT_PORTS_START( lastmsnj )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )
@@ -1565,6 +1578,7 @@ static INPUT_PORTS_START( lastmsnj )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( shackled )
 	PORT_START("IN0")
@@ -1695,7 +1709,7 @@ static INPUT_PORTS_START( csilver )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1763,7 +1777,7 @@ static INPUT_PORTS_START( garyoret )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Unused ) )
@@ -2074,6 +2088,7 @@ static MACHINE_DRIVER_START( ghostb )
 MACHINE_DRIVER_END
 
 /* these two will be unified one day... */
+#if 0
 static MACHINE_DRIVER_START( meikyuh )
 	MDRV_IMPORT_FROM( ghostb )
 	MDRV_CPU_MODIFY("maincpu")
@@ -2083,7 +2098,7 @@ static MACHINE_DRIVER_START( meikyuh )
 	MDRV_CPU_ADD("mcu", I8751, 3000000*4)
 	MDRV_CPU_IO_MAP(dec8_mcu_io_map)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( srdarwin )
 
@@ -2425,6 +2440,7 @@ ROM_START( cobracom )
 	ROM_CONTINUE(            0x60000, 0x08000 )
 ROM_END
 
+#if 0
 ROM_START( cobracomj )
 	ROM_REGION( 0x30000, "maincpu", 0 )
 	ROM_LOAD( "eh-11.rom",    0x08000, 0x08000, CRC(868637e1) SHA1(8b1e3e045e341bb94b1f6c7d89198b22e6c19de7) )
@@ -2455,6 +2471,7 @@ ROM_START( cobracomj )
 	ROM_LOAD( "el09.bin",    0x20000, 0x08000, CRC(1fae5be7) SHA1(be6e090b0b82648b385d9b6d11775f3ff40f0af3) )
 	ROM_CONTINUE(            0x60000, 0x08000 )
 ROM_END
+#endif
 
 ROM_START( ghostb )
 	ROM_REGION( 0x50000, "maincpu", 0 )
@@ -2494,6 +2511,7 @@ ROM_START( ghostb )
 	ROM_LOAD( "dz20a.11d", 0x0400, 0x0400, CRC(d8fe2d99) SHA1(56f8fcf2f871c7d52d4299a5b9988401ada4319d) )
 ROM_END
 
+#if 0
 ROM_START( ghostb3 )
 	ROM_REGION( 0x50000, "maincpu", 0 )
 	ROM_LOAD( "dz01-3b",   0x08000, 0x08000, CRC(c8cc862a) SHA1(e736107beb11a12cdf413655c6874df28d5a9c70) )
@@ -2531,7 +2549,7 @@ ROM_START( ghostb3 )
 	ROM_LOAD( "dz19a.10d", 0x0000, 0x0400, CRC(47e1f83b) SHA1(f073eea1f33ed7a4862e4efd143debf1e0ee64b4) )
 	ROM_LOAD( "dz20a.11d", 0x0400, 0x0400, CRC(d8fe2d99) SHA1(56f8fcf2f871c7d52d4299a5b9988401ada4319d) )
 ROM_END
-
+#endif
 
 /*
 Meikyuu Hunter G (also known as Maze Hunter)
@@ -2617,7 +2635,7 @@ Notes:
                         DECO HMC20 M60232 722001 (DIP28)
                         DATA EAST DRL40 TC17G042AF 8053 8702A (x2, QFP144)
 */
-
+#if 0
 ROM_START( meikyuh )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "dw-01-5.1d", 0x08000, 0x08000, CRC(87610c39) SHA1(47b83e7decd18f117d00a9f55c42da93b337c04a) )
@@ -2654,7 +2672,7 @@ ROM_START( meikyuh )
 	ROM_LOAD( "dw18.9d",  0x0000, 0x0400, CRC(75f1945f) SHA1(6fa436ae21851ec30847d57c31bdd2fd695e08af)  )
 	ROM_LOAD( "dw19.10d", 0x0400, 0x0400, CRC(cc16f3fa) SHA1(4562106ff752f5fc5ae00ff098141e5d74fe4700)  )
 ROM_END
-
+#endif
 /*
 
 Meikyuu Hunter G (Japan, set 2)
@@ -2713,6 +2731,7 @@ This boards looks like a legit PCB from Data East, even if a Data East logo is n
 ALL MEMORIES ARE MASKROMS!
 
 */
+#if 0
 ROM_START( meikyuha )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "27256.1d", 0x08000, 0x08000, CRC(d5b5e8a2) SHA1(0155d1d0ddbd764b960148c3c9ef34223e101659) ) // dw-01-5.1d matched 6.552124%
@@ -2749,6 +2768,7 @@ ROM_START( meikyuha )
 	ROM_LOAD( "dw18.9d",  0x0000, 0x0400, CRC(75f1945f) SHA1(6fa436ae21851ec30847d57c31bdd2fd695e08af)  )
 	ROM_LOAD( "dw19.10d", 0x0400, 0x0400, CRC(cc16f3fa) SHA1(4562106ff752f5fc5ae00ff098141e5d74fe4700)  )
 ROM_END
+#endif
 
 ROM_START( srdarwin )
 	ROM_REGION( 0x28000, "maincpu", 0 )
@@ -2787,6 +2807,7 @@ ROM_START( srdarwin )
 	ROM_LOAD( "dy12.f4",  0x00000,  0x100,  CRC(ebfaaed9) SHA1(5723dbfa3eb3fc4df8c8975b320a5c49848309d8) )	/* Priority (Not yet used) */
 ROM_END
 
+#if 0
 ROM_START( srdarwinj )
 	ROM_REGION( 0x28000, "maincpu", 0 )
 	ROM_LOAD( "dy_01.rom", 0x20000, 0x08000, CRC(1eeee4ff) SHA1(89a70de8bd61c671582b11773ce69b2edcd9c2f8) )
@@ -2823,6 +2844,7 @@ ROM_START( srdarwinj )
 	ROM_REGION( 256, "proms", 0 )
 	ROM_LOAD( "dy12.f4",  0x00000,  0x100,  CRC(ebfaaed9) SHA1(5723dbfa3eb3fc4df8c8975b320a5c49848309d8) )	/* Priority (Not yet used) */
 ROM_END
+#endif
 
 ROM_START( gondo )
 	ROM_REGION( 0x40000, "maincpu", 0 )
@@ -2868,6 +2890,7 @@ ROM_START( gondo )
 	ROM_LOAD( "mb7122e.10b", 0x00000,  0x400,  CRC(dcbfec4e) SHA1(a375caef4575746870e285d90ba991ea7daefad6) )	/* Priority (Not yet used) */
 ROM_END
 
+#if 0
 ROM_START( makyosen )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "ds00",      0x08000, 0x08000, CRC(33bb16fe) SHA1(5d3873b66e0d08b35d56a8b508c774b27368a100) )
@@ -2916,6 +2939,7 @@ ROM_START( makyosen )
 	ROM_LOAD( "pal16r4nc.11g", 0x0200, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16r4nc.1s",  0x0400, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
+#endif
 
 ROM_START( oscar )
 	ROM_REGION( 0x20000, "maincpu", 0 )
@@ -2947,6 +2971,7 @@ ROM_START( oscar )
 	ROM_LOAD( "ed02", 0x60000, 0x10000, CRC(7ddc5651) SHA1(f5ec5245cf3d9d4d9c1df6a8128c24565e331317) )
 ROM_END
 
+#if 0
 ROM_START( oscaru )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "ed10", 0x08000, 0x08000, CRC(f9b0d4d4) SHA1(dc2aba978ba96f365027c7be5714728d5d7fb802) )
@@ -2979,7 +3004,8 @@ ROM_START( oscaru )
 	ROM_REGION( 512, "proms", 0 )
 	ROM_LOAD( "du-13.bin", 0x00000,  0x200,  CRC(bea1f87e) SHA1(f5215992e4b53c9cd4c7e0b20ff5cfdce3ab6d02) )	/* Priority (Not yet used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( oscarj1 )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "oscr10-1.bin", 0x08000, 0x08000, CRC(4ebc9f7a) SHA1(df8fdc4b4b203dc1bdd048f069fb6b723bdea0d2) ) /* DU10-1 */
@@ -3012,7 +3038,8 @@ ROM_START( oscarj1 )
 	ROM_REGION( 512, "proms", 0 )
 	ROM_LOAD( "du-13.bin", 0x00000,  0x200,  CRC(bea1f87e) SHA1(f5215992e4b53c9cd4c7e0b20ff5cfdce3ab6d02) )	/* Priority (Not yet used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( oscarj2 )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "oscr10-2.bin", 0x08000, 0x08000, CRC(114e898d) SHA1(1072ccabe6d53c50cdfa1e27d5d848ecdd6559cc) ) /* DU10-2 */
@@ -3045,6 +3072,7 @@ ROM_START( oscarj2 )
 	ROM_REGION( 512, "proms", 0 )
 	ROM_LOAD( "du-13.bin", 0x00000,  0x200,  CRC(bea1f87e) SHA1(f5215992e4b53c9cd4c7e0b20ff5cfdce3ab6d02) )	/* Priority (Not yet used) */
 ROM_END
+#endif
 
 ROM_START( lastmisn )
 	ROM_REGION( 0x20000, "maincpu", 0 )
@@ -3082,6 +3110,7 @@ ROM_START( lastmisn )
 	ROM_LOAD( "dl-14.9c",    0x00000,  0x100,  CRC(2e55aa12) SHA1(c0f2b9649467eb9d2c1e47589b5990f5c5e8cc93) )	/* Priority (Not yet used) */
 ROM_END
 
+#if 0
 ROM_START( lastmisno )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "lm_dl03.13h", 0x08000, 0x08000, CRC(357f5f6b) SHA1(a114aac50db62a6bcb943681e517ad7c88ec47f4) ) /* Rev 5 roms */
@@ -3117,7 +3146,8 @@ ROM_START( lastmisno )
 	ROM_REGION( 256, "proms", 0 )
 	ROM_LOAD( "dl-14.9c",    0x00000,  0x100,  CRC(2e55aa12) SHA1(c0f2b9649467eb9d2c1e47589b5990f5c5e8cc93) )	/* Priority (Not yet used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( lastmisnj )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "dl03-.13h",   0x08000, 0x08000, CRC(4be5e7e1) SHA1(9f943658663da31947cebdcbcb5f4e2be0714c06) )
@@ -3153,6 +3183,7 @@ ROM_START( lastmisnj )
 	ROM_REGION( 256, "proms", 0 )
 	ROM_LOAD( "dl-14.9c",    0x00000,  0x100,  CRC(2e55aa12) SHA1(c0f2b9649467eb9d2c1e47589b5990f5c5e8cc93) )	/* Priority (Not yet used) */
 ROM_END
+#endif
 
 ROM_START( shackled )
 	ROM_REGION( 0x48000, "maincpu", 0 )
@@ -3191,6 +3222,7 @@ ROM_START( shackled )
 	ROM_LOAD( "dk-08.rom", 0x60000, 0x10000, CRC(5e54e9f5) SHA1(1ab41a3bde1f2c2be670e89cf402be28001c17d1) )
 ROM_END
 
+#if 0
 ROM_START( breywood )
 	ROM_REGION( 0x48000, "maincpu", 0 )
 	ROM_LOAD( "7.bin", 0x08000, 0x08000, CRC(c19856b9) SHA1(766994703bb59879c311675353d7231ad27c7c16) )
@@ -3227,7 +3259,7 @@ ROM_START( breywood )
 	ROM_LOAD( "11.bin", 0x40000, 0x10000, CRC(e37d5dbe) SHA1(ff79b4f6d8b0a3061e78d15480df0155650f347f) )
 	ROM_LOAD( "12.bin", 0x60000, 0x10000, CRC(beee880f) SHA1(9a818a75cbec425a13f629bda6d50aa341aa1896) )
 ROM_END
-
+#endif
 /*
 Main Compoennts
 ---------------
@@ -3313,6 +3345,7 @@ ROM_START( csilver )
 ROM_END
 
 /* Different IC positions to World set? */
+#if 0
 ROM_START( csilverj )
 	ROM_REGION( 0x48000, "maincpu", 0 )
 	ROM_LOAD( "dx03-3.a4", 0x08000, 0x08000, CRC(02dd8cfc) SHA1(f29c0d9dd03e8c52672c0f3dbee44a93c5b4261d) )
@@ -3349,6 +3382,7 @@ ROM_START( csilverj )
 	ROM_LOAD( "dx10.b1",  0x40000, 0x10000, CRC(3ef77a32) SHA1(97b97c35a6ca994d2e7a6e7a63101eda9709bcb1) )
 	ROM_LOAD( "dx11.b2",  0x50000, 0x10000, CRC(9cf3d5b8) SHA1(df4974f8412ab1cf65871b8e4e3dbee478bf4d21) )
 ROM_END
+#endif
 
 ROM_START( garyoret )
 	ROM_REGION( 0x58000, "maincpu", 0 )
@@ -3448,24 +3482,24 @@ static DRIVER_INIT( ghostb )
 /******************************************************************************/
 
 GAME( 1988, cobracom, 0,        cobracom, cobracom, dec8,    ROT0,   "Data East Corporation", "Cobra-Command (World revision 5)", 0 )
-GAME( 1988, cobracomj,cobracom, cobracom, cobracom, dec8,    ROT0,   "Data East Corporation", "Cobra-Command (Japan)", 0 )
+//GAME( 1988, cobracomj,cobracom, cobracom, cobracom, dec8,    ROT0,   "Data East Corporation", "Cobra-Command (Japan)", 0 )
 GAME( 1987, ghostb,   0,        ghostb,   ghostb,   ghostb,  ROT0,   "Data East USA", "The Real Ghostbusters (US 2 Players)", 0 )
-GAME( 1987, ghostb3,  ghostb,   ghostb,   ghostb3,  ghostb,  ROT0,   "Data East USA", "The Real Ghostbusters (US 3 Players)", 0 )
-GAME( 1987, meikyuh,  ghostb,   meikyuh,  meikyuh,  meikyuh, ROT0,   "Data East Corporation", "Meikyuu Hunter G (Japan, set 1)", 0 )
-GAME( 1987, meikyuha, ghostb,   meikyuh,  meikyuh,  meikyuh, ROT0,   "Data East Corporation", "Meikyuu Hunter G (Japan, set 2)", 0 )
+//GAME( 1987, ghostb3,  ghostb,   ghostb,   ghostb3,  ghostb,  ROT0,   "Data East USA", "The Real Ghostbusters (US 3 Players)", 0 )
+//GAME( 1987, meikyuh,  ghostb,   meikyuh,  meikyuh,  meikyuh, ROT0,   "Data East Corporation", "Meikyuu Hunter G (Japan, set 1)", 0 )
+//GAME( 1987, meikyuha, ghostb,   meikyuh,  meikyuh,  meikyuh, ROT0,   "Data East Corporation", "Meikyuu Hunter G (Japan, set 2)", 0 )
 GAME( 1987, srdarwin, 0,        srdarwin, srdarwin, deco222, ROT270, "Data East Corporation", "Super Real Darwin (World)", 0 )
-GAME( 1987, srdarwinj,srdarwin, srdarwin, srdarwin, deco222, ROT270, "Data East Corporation", "Super Real Darwin (Japan)", 0 )
+//GAME( 1987, srdarwinj,srdarwin, srdarwin, srdarwin, deco222, ROT270, "Data East Corporation", "Super Real Darwin (Japan)", 0 )
 GAME( 1987, gondo,    0,        gondo,    gondo,    dec8,    ROT270, "Data East USA", "Gondomania (US)", 0 )
-GAME( 1987, makyosen, gondo,    gondo,    gondo,    dec8,    ROT270, "Data East Corporation", "Makyou Senshi (Japan)", 0 )
+//GAME( 1987, makyosen, gondo,    gondo,    gondo,    dec8,    ROT270, "Data East Corporation", "Makyou Senshi (Japan)", 0 )
 GAME( 1988, oscar,    0,        oscar,    oscar,    deco222, ROT0,   "Data East Corporation", "Psycho-Nics Oscar (World revision 0)", 0 )
-GAME( 1987, oscaru,   oscar,    oscar,    oscaru,   deco222, ROT0,   "Data East USA", "Psycho-Nics Oscar (US)", 0 )
-GAME( 1987, oscarj1,  oscar,    oscar,    oscaru,   deco222, ROT0,   "Data East Corporation", "Psycho-Nics Oscar (Japan revision 1)", 0 )
-GAME( 1987, oscarj2,  oscar,    oscar,    oscaru,   deco222, ROT0,   "Data East Corporation", "Psycho-Nics Oscar (Japan revision 2)", 0 )
+//GAME( 1987, oscaru,   oscar,    oscar,    oscaru,   deco222, ROT0,   "Data East USA", "Psycho-Nics Oscar (US)", 0 )
+//GAME( 1987, oscarj1,  oscar,    oscar,    oscaru,   deco222, ROT0,   "Data East Corporation", "Psycho-Nics Oscar (Japan revision 1)", 0 )
+//GAME( 1987, oscarj2,  oscar,    oscar,    oscaru,   deco222, ROT0,   "Data East Corporation", "Psycho-Nics Oscar (Japan revision 2)", 0 )
 GAME( 1986, lastmisn, 0,        lastmiss, lastmisn, dec8,    ROT270, "Data East USA", "Last Mission (US revision 6)", 0 )
-GAME( 1986, lastmisno,lastmisn, lastmiss, lastmisn, dec8,    ROT270, "Data East USA", "Last Mission (US revision 5)", 0 )
-GAME( 1986, lastmisnj,lastmisn, lastmiss, lastmsnj, dec8,    ROT270, "Data East Corporation", "Last Mission (Japan)", 0 )
+//GAME( 1986, lastmisno,lastmisn, lastmiss, lastmisn, dec8,    ROT270, "Data East USA", "Last Mission (US revision 5)", 0 )
+//GAME( 1986, lastmisnj,lastmisn, lastmiss, lastmsnj, dec8,    ROT270, "Data East Corporation", "Last Mission (Japan)", 0 )
 GAME( 1986, shackled, 0,        shackled, shackled, dec8,    ROT0,   "Data East USA", "Shackled (US)", 0 )
-GAME( 1986, breywood, shackled, shackled, shackled, dec8,    ROT0,   "Data East Corporation", "Breywood (Japan revision 2)", 0 )
+//GAME( 1986, breywood, shackled, shackled, shackled, dec8,    ROT0,   "Data East Corporation", "Breywood (Japan revision 2)", 0 )
 GAME( 1987, csilver,  0,        csilver,  csilver,  dec8,    ROT0,   "Data East Corporation", "Captain Silver (World)", 0 )
-GAME( 1987, csilverj, csilver,  csilver,  csilver,  dec8,    ROT0,   "Data East Corporation", "Captain Silver (Japan)", 0 )
+//GAME( 1987, csilverj, csilver,  csilver,  csilver,  dec8,    ROT0,   "Data East Corporation", "Captain Silver (Japan)", 0 )
 GAME( 1987, garyoret, 0,        garyoret, garyoret, dec8,    ROT0,   "Data East Corporation", "Garyo Retsuden (Japan)", 0 )

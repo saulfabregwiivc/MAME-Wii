@@ -240,7 +240,7 @@ ADDRESS_MAP_END
  *  Alternate main CPU memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( liberat2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0000) AM_RAM AM_BASE(&liberatr_x)
 	AM_RANGE(0x0001, 0x0001) AM_RAM AM_BASE(&liberatr_y)
@@ -266,7 +266,7 @@ static ADDRESS_MAP_START( liberat2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6000, 0xbfff) AM_ROM
 	AM_RANGE(0xfffa, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -299,7 +299,7 @@ static INPUT_PORTS_START( liberatr )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH,IPT_VBLANK )
 
 	PORT_START("DSW1")			/* IN2  -  Game Option switches DSW @ D4 on PCB */
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPSETTING(    0x02, "6" )
@@ -412,7 +412,7 @@ static MACHINE_DRIVER_START( liberatr )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( liberat2 )
 
 	/* basic machine hardware */
@@ -420,7 +420,7 @@ static MACHINE_DRIVER_START( liberat2 )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(liberat2_map)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -459,7 +459,7 @@ ROM_START( liberatr )
     ROM_LOAD( "136012.022",   0x0100, 0x0100, CRC(3353edce) SHA1(915308b11096fc1d02acf9b4af806a2a935dd748) )	/* sync PROM */
 ROM_END
 
-
+#if 0
 ROM_START( liberatr2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )	/* 64k for code and data  */
 	ROM_LOAD( "l6.bin",       0x6000, 0x1000, CRC(78093d06) SHA1(0f6ca01e27b32aae384a6ab67a6f14eedd3f1d9c) )
@@ -488,7 +488,7 @@ ROM_START( liberatr2 )
     ROM_LOAD( "136012.021",   0x0000, 0x0100, CRC(ffdcd7bc) SHA1(2ce733203d628e299ec4fb93db8be1598b49142c) ) 	/* write protect PROM */
     ROM_LOAD( "136012.022",   0x0100, 0x0100, CRC(3353edce) SHA1(915308b11096fc1d02acf9b4af806a2a935dd748) )	/* sync PROM */
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -498,5 +498,5 @@ ROM_END
  *************************************/
 
 GAME( 1982, liberatr, 0,        liberatr, liberatr, 0, ROT0, "Atari", "Liberator (set 1)", GAME_NO_COCKTAIL )
-GAME( 1982, liberatr2,liberatr, liberat2, liberatr, 0, ROT0, "Atari", "Liberator (set 2)", GAME_NO_COCKTAIL )
+//GAME( 1982, liberatr2,liberatr, liberat2, liberatr, 0, ROT0, "Atari", "Liberator (set 2)", GAME_NO_COCKTAIL )
 

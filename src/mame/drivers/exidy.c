@@ -170,7 +170,7 @@ static CUSTOM_INPUT( teetert_input_r )
  *  Bankswitcher
  *
  *************************************/
-
+#if 0
 static WRITE8_HANDLER( fax_bank_select_w )
 {
 	UINT8 *RAM = memory_region(space->machine, "maincpu");
@@ -179,7 +179,7 @@ static WRITE8_HANDLER( fax_bank_select_w )
 	if ((data & 0x1f) > 0x17)
 		logerror("Banking to unpopulated ROM bank %02X!\n",data & 0x1f);
 }
-
+#endif
 
 
 /*************************************
@@ -234,7 +234,7 @@ static ADDRESS_MAP_START( spectar_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_IMPORT_FROM(exidy_map)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( rallys_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_RAM
 	AM_RANGE(0x0800, 0x3fff) AM_ROM
@@ -255,7 +255,7 @@ static ADDRESS_MAP_START( rallys_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x5301, 0x5301) AM_WRITE(SMH_RAM) AM_BASE(&exidy_sprite2_ypos)
 	AM_RANGE(0xff00, 0xffff) AM_ROM AM_REGION("maincpu", 0x3f00)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( venture_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4800, 0x4fff) AM_RAM AM_BASE(&exidy_characterram)
@@ -273,7 +273,7 @@ static ADDRESS_MAP_START( pepper2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_IMPORT_FROM(exidy_map)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( fax_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0400, 0x07ff) AM_RAM
 	AM_RANGE(0x1a00, 0x1a00) AM_READ_PORT("IN4")
@@ -286,8 +286,7 @@ static ADDRESS_MAP_START( fax_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 	AM_IMPORT_FROM(exidy_map)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
@@ -297,7 +296,7 @@ ADDRESS_MAP_END
 
 static INPUT_PORTS_START( sidetrac )
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
@@ -344,7 +343,7 @@ static INPUT_PORTS_START( targ )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x00, "1C/1C (no display)" )
 	PORT_DIPSETTING(    0x18, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x60, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
+	PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
 	PORT_DIPSETTING(    0x60, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
@@ -387,6 +386,7 @@ static INPUT_PORTS_START( spectar )
 	PORT_BIT( 0x1c, IP_ACTIVE_HIGH, IPT_SPECIAL )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( rallys )
 	PORT_INCLUDE(spectar)
 
@@ -409,7 +409,7 @@ static INPUT_PORTS_START( rallys )
 	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Unknown ) ) PORT_DIPLOCATION("SW1:5")
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( On ) )
-	PORT_DIPNAME( 0x60, 0x20, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
+	PORT_DIPNAME( 0x60, 0x60, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x20, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -427,7 +427,8 @@ static INPUT_PORTS_START( rallys )
 	PORT_BIT( 0x20, IP_ACTIVE_LOW, IPT_COIN2 )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN1 )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( phantoma )
 	PORT_INCLUDE(rallys)
 
@@ -442,7 +443,7 @@ static INPUT_PORTS_START( phantoma )
 	PORT_DIPSETTING(    0x02, "1F/2P, 5F Coin/12P" )	PORT_CONDITION("DSW", 0x80, PORTCOND_NOTEQUALS, 0x00)
 	PORT_DIPSETTING(    0x03, "1F/3P, 5F Coin/18P" )	PORT_CONDITION("DSW", 0x80, PORTCOND_NOTEQUALS, 0x00)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( mtrap )
 	PORT_START("DSW")
@@ -461,7 +462,7 @@ static INPUT_PORTS_START( mtrap )
 	PORT_DIPSETTING(    0x88, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x08, "Coin A 1C/3C Coin B 2C/7C" )
 	PORT_DIPSETTING(    0x80, DEF_STR( 1C_4C ) )
-	PORT_DIPNAME( 0x60, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
+	PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
 	PORT_DIPSETTING(    0x60, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
@@ -524,7 +525,7 @@ static INPUT_PORTS_START( venture )
 	PORT_DIPSETTING(    0x00, "Pence: A 2C/1C B 1C/3C" )
 	PORT_DIPSETTING(    0x18, "Pence: A 1C/1C B 1C/6C" )
 	/*0x10 same as 0x00 */
-	PORT_DIPNAME( 0x60, 0x20, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
+	PORT_DIPNAME( 0x60, 0x60, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x20, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -581,7 +582,7 @@ static INPUT_PORTS_START( teetert )
 	PORT_DIPSETTING(    0x88, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x08, "1C/3C, 2C/7C" )
 	PORT_DIPSETTING(    0x80, DEF_STR( 1C_4C ) )
-	PORT_DIPNAME( 0x60, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
+	PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPSETTING(    0x20, "4" )
 	PORT_DIPSETTING(    0x40, "3" )
@@ -631,7 +632,7 @@ static INPUT_PORTS_START( pepper2 )
 	PORT_DIPSETTING(    0x04, "50000" )
 	PORT_DIPSETTING(    0x02, "60000" )
 	PORT_DIPSETTING(    0x00, "70000" )
-        PORT_DIPNAME( 0x60, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
+        PORT_DIPNAME( 0x60, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:6,7")
 	PORT_DIPSETTING(    0x60, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
@@ -679,7 +680,7 @@ static INPUT_PORTS_START( pepper2 )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( fax )
 	PORT_START("DSW")
 	PORT_BIT ( 0x01, IP_ACTIVE_HIGH, IPT_COIN2 )
@@ -745,8 +746,7 @@ static INPUT_PORTS_START( fax )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
@@ -844,7 +844,7 @@ static MACHINE_DRIVER_START( spectar )
 	MDRV_IMPORT_FROM(spectar_audio)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( rallys )
 
 	/* basic machine hardware */
@@ -852,7 +852,7 @@ static MACHINE_DRIVER_START( rallys )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(rallys_map)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( venture )
 
@@ -900,7 +900,7 @@ static MACHINE_DRIVER_START( pepper2 )
 	MDRV_CPU_PROGRAM_MAP(pepper2_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( fax )
 
 	/* basic machine hardware */
@@ -908,8 +908,7 @@ static MACHINE_DRIVER_START( fax )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(fax_map)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -949,7 +948,7 @@ ROM_START( targ )
 	ROM_LOAD( "hra2b-1",  0x0000, 0x0020, CRC(38e8024b) SHA1(adf1c1770695f7614c95eceb803f662c5b096a76) )	/* unknown */
 ROM_END
 
-
+#if 0
 ROM_START( targc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ctl.10a",  0x1800, 0x0800, CRC(058b3983) SHA1(8079667613c9273e95131c3c68cd92ce34c18148) )
@@ -964,7 +963,7 @@ ROM_START( targc )
 	ROM_REGION( 0x0020, "targ", 0 )
 	ROM_LOAD( "hra2b-1",  0x0000, 0x0020, CRC(38e8024b) SHA1(adf1c1770695f7614c95eceb803f662c5b096a76) )	/* unknown */
 ROM_END
-
+#endif
 
 ROM_START( spectar )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -980,7 +979,7 @@ ROM_START( spectar )
 	ROM_CONTINUE(         0x0000, 0x0400 )  /* overwrite with the real one */
 ROM_END
 
-
+#if 0
 ROM_START( spectar1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "spl12a1",  0x0800, 0x0800, CRC(7002efb4) SHA1(fbb19ccd2aee49b78606eadcbef94e842e1be905) )
@@ -995,8 +994,8 @@ ROM_START( spectar1 )
 	ROM_LOAD( "hrl11d-2", 0x0000, 0x0400, CRC(c55b645d) SHA1(0c18277939d74e3e1281a7f114a34781d30c2baf) )  /* this is actually not used (all FF) */
 	ROM_CONTINUE(         0x0000, 0x0400 )  /* overwrite with the real one */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( rallys )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rallys.01",   0x1000, 0x0400, CRC(a192b22b) SHA1(aaae0b1822f934df30b354f787ffa8848c71b52f) )
@@ -1016,8 +1015,8 @@ ROM_START( rallys )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "targ82s.123", 0x0000, 0x0020, CRC(9eb9125c) SHA1(660ad9b2c7c28c3fda4b10c1401c03165d131c61) )	/* unknown */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( phantoma )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "156_a2",   0x1000, 0x0800, CRC(c5af9d34) SHA1(4c9f9a06cc7f6caf13a79fa8491db17b01b24774) )
@@ -1032,7 +1031,7 @@ ROM_START( phantoma )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "156_pal",  0x0000, 0x0020, CRC(9fb1daee) SHA1(2ec1189a57c95d7ad820eb12343fcf2c3fb08431) )
 ROM_END
-
+#endif
 
 ROM_START( mtrap )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1058,7 +1057,7 @@ ROM_START( mtrap )
 	ROM_LOAD( "mtl11d.bin",  0x0000, 0x0800, CRC(c6e4d339) SHA1(b091923e4d52e93d7c567afba217a10b2a3735fc) )
 ROM_END
 
-
+#if 0
 ROM_START( mtrap3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mtl-3.11a",   0xa000, 0x1000, CRC(4091be6e) SHA1(a4432f4588915276583f4b2e8db527fd24eb4291) )
@@ -1082,8 +1081,8 @@ ROM_START( mtrap3 )
 	ROM_REGION( 0x0800, "gfx1", 0 )
 	ROM_LOAD( "mtl11d.bin",  0x0000, 0x0800, CRC(c6e4d339) SHA1(b091923e4d52e93d7c567afba217a10b2a3735fc) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( mtrap4 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mta411a.bin",  0xa000, 0x1000, CRC(2879cb8d) SHA1(738bd3cd968fd733adcfe0fb5efdb2e2fcfb344e) )
@@ -1107,7 +1106,7 @@ ROM_START( mtrap4 )
 	ROM_REGION( 0x0800, "gfx1", 0 )
 	ROM_LOAD( "mtl11d.bin",   0x0000, 0x0800, CRC(c6e4d339) SHA1(b091923e4d52e93d7c567afba217a10b2a3735fc) )
 ROM_END
-
+#endif
 
 ROM_START( venture )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1131,7 +1130,7 @@ ROM_START( venture )
 	ROM_LOAD( "11d-cpu", 0x0000, 0x0800, CRC(b4bb2503) SHA1(67303603b7c5e6301e976ef19f81c7519648b179) )
 ROM_END
 
-
+#if 0
 ROM_START( venture2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "vent_a13.cpu", 0x8000, 0x1000, CRC(4c833f99) SHA1(1ff4eafe48b9f0ab8a123659d78c3dfa0bf56d7d) )
@@ -1153,8 +1152,8 @@ ROM_START( venture2 )
 	ROM_REGION( 0x0800, "gfx1", 0 )
 	ROM_LOAD( "11d-cpu",      0x0000, 0x0800, CRC(b4bb2503) SHA1(67303603b7c5e6301e976ef19f81c7519648b179) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( venture4 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "vel13a-4", 0x8000, 0x1000, CRC(1c5448f9) SHA1(59d3ca2a2d7048f5f7bd23fa5d9c9a2cc0734cb8) )
@@ -1176,7 +1175,7 @@ ROM_START( venture4 )
 	ROM_REGION( 0x0800, "gfx1", 0 )
 	ROM_LOAD( "vel11d-2", 0x0000, 0x0800, CRC(ea6fd981) SHA1(46b1658e1607423d5a073f14097c2a48d59057c0) )
 ROM_END
-
+#endif
 
 ROM_START( pepper2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1239,7 +1238,7 @@ ROM_START( teetert )
 	ROM_LOAD( "11d-cpu", 0x0000, 0x0800, CRC(0fe70b00) SHA1(6068be263d7a8e6b71af6f4dceec40bb8d246376) )
 ROM_END
 
-
+#if 0
 ROM_START( fax )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "fxl8-13a.32", 0x08000, 0x1000, CRC(8e30bf6b) SHA1(1fdf010da0258bc038554cf33c26e539a1f6b648) )
@@ -1285,8 +1284,8 @@ ROM_START( fax )
 	ROM_REGION( 0x0800, "gfx1", 0 )
 	ROM_LOAD( "fxl1-11d.32",  0x0000, 0x0800, CRC(62083db2) SHA1(0c6e90b73419bff53f991e66d4faa9495c7d8e09) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( fax2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "fxl8-13a.32",  0x08000, 0x1000, CRC(8e30bf6b) SHA1(1fdf010da0258bc038554cf33c26e539a1f6b648) )
@@ -1331,8 +1330,7 @@ ROM_START( fax2 )
 	ROM_REGION( 0x0800, "gfx1", 0 )
 	ROM_LOAD( "fxl1-11d.32",   0x0000, 0x0800, CRC(62083db2) SHA1(0c6e90b73419bff53f991e66d4faa9495c7d8e09) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -1372,6 +1370,7 @@ static DRIVER_INIT( spectar )
 	exidy_color_latch[0] = 0x09;
 }
 
+#if 0
 static DRIVER_INIT( rallys )
 {
 	exidy_video_config(0x00, 0x00, FALSE);
@@ -1381,7 +1380,8 @@ static DRIVER_INIT( rallys )
 	exidy_color_latch[1] = 0xee;
 	exidy_color_latch[0] = 0x09;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( phantoma )
 {
 	exidy_video_config(0x00, 0x00, FALSE);
@@ -1395,7 +1395,7 @@ static DRIVER_INIT( phantoma )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xf800, 0xffff, 0, 0, (read8_space_func)SMH_BANK(1));
 	memory_set_bankptr(machine, 1, memory_region(machine, "maincpu") + 0xf800);
 }
-
+#endif
 
 static DRIVER_INIT( mtrap )
 {
@@ -1420,7 +1420,7 @@ static DRIVER_INIT( pepper2 )
 	exidy_video_config(0x14, 0x04, TRUE);
 }
 
-
+#if 0
 static DRIVER_INIT( fax )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -1430,7 +1430,7 @@ static DRIVER_INIT( fax )
 	/* reset the ROM bank */
 	fax_bank_select_w(space,0,0);
 }
-
+#endif
 
 
 /*************************************
@@ -1441,20 +1441,20 @@ static DRIVER_INIT( fax )
 
 GAME( 1979, sidetrac, 0,       sidetrac, sidetrac, sidetrac, ROT0, "Exidy", "Side Track", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1980, targ,     0,       targ,     targ,     targ,     ROT0, "Exidy", "Targ", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1980, targc,    targ,    targ,     targ,     targ,     ROT0, "Exidy", "Targ (cocktail?)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1980, targc,    targ,    targ,     targ,     targ,     ROT0, "Exidy", "Targ (cocktail?)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1980, spectar,  0,       spectar,  spectar,  spectar,  ROT0, "Exidy", "Spectar (revision 3)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1980, spectar1, spectar, spectar,  spectar,  spectar,  ROT0, "Exidy", "Spectar (revision 1?)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1980, rallys,   spectar, rallys,   rallys,   rallys,   ROT0, "Novar", "Rallys (bootleg?)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1980, phantoma, spectar, rallys,   phantoma, phantoma, ROT0, "Jeutel","Phantomas", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1980, spectar1, spectar, spectar,  spectar,  spectar,  ROT0, "Exidy", "Spectar (revision 1?)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1980, rallys,   spectar, rallys,   rallys,   rallys,   ROT0, "Novar", "Rallys (bootleg?)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1980, phantoma, spectar, rallys,   phantoma, phantoma, ROT0, "Jeutel","Phantomas", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 
 GAME( 1981, mtrap,    0,       mtrap,    mtrap,    mtrap,    ROT0, "Exidy", "Mouse Trap (version 5)", GAME_SUPPORTS_SAVE )
-GAME( 1981, mtrap3,   mtrap,   mtrap,    mtrap,    mtrap,    ROT0, "Exidy", "Mouse Trap (version 3)", GAME_SUPPORTS_SAVE )
-GAME( 1981, mtrap4,   mtrap,   mtrap,    mtrap,    mtrap,    ROT0, "Exidy", "Mouse Trap (version 4)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, mtrap3,   mtrap,   mtrap,    mtrap,    mtrap,    ROT0, "Exidy", "Mouse Trap (version 3)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, mtrap4,   mtrap,   mtrap,    mtrap,    mtrap,    ROT0, "Exidy", "Mouse Trap (version 4)", GAME_SUPPORTS_SAVE )
 GAME( 1981, venture,  0,       venture,  venture,  venture,  ROT0, "Exidy", "Venture (version 5 set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1981, venture2, venture, venture,  venture,  venture,  ROT0, "Exidy", "Venture (version 5 set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1981, venture4, venture, venture,  venture,  venture,  ROT0, "Exidy", "Venture (version 4)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, venture2, venture, venture,  venture,  venture,  ROT0, "Exidy", "Venture (version 5 set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, venture4, venture, venture,  venture,  venture,  ROT0, "Exidy", "Venture (version 4)", GAME_SUPPORTS_SAVE )
 GAME( 1982, teetert,  0,       teetert,  teetert,  teetert,  ROT0, "Exidy", "Teeter Torture (prototype)", GAME_SUPPORTS_SAVE )
 GAME( 1982, pepper2,  0,       pepper2,  pepper2,  pepper2,  ROT0, "Exidy", "Pepper II", GAME_SUPPORTS_SAVE )
 GAME( 1982, hardhat,  0,       pepper2,  pepper2,  pepper2,  ROT0, "Exidy", "Hard Hat", GAME_SUPPORTS_SAVE )
-GAME( 1983, fax,      0,       fax,      fax,      fax,      ROT0, "Exidy", "FAX", GAME_SUPPORTS_SAVE )
-GAME( 1983, fax2,     fax,     fax,      fax,      fax,      ROT0, "Exidy", "FAX 2", GAME_SUPPORTS_SAVE )
+//GAME( 1983, fax,      0,       fax,      fax,      fax,      ROT0, "Exidy", "FAX", GAME_SUPPORTS_SAVE )
+//GAME( 1983, fax2,     fax,     fax,      fax,      fax,      ROT0, "Exidy", "FAX 2", GAME_SUPPORTS_SAVE )

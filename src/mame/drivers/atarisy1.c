@@ -622,7 +622,7 @@ static INPUT_PORTS_START( indytemp )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_SPECIAL )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( indytemc )
 	PORT_INCLUDE( indytemp )
 
@@ -633,7 +633,7 @@ static INPUT_PORTS_START( indytemc )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( roadrunn )
 	PORT_START("IN0")	/* F40000 */
@@ -918,7 +918,7 @@ ROM_START( marble )
     MOTHERBOARD_PROMS
 ROM_END
 
-
+#if 0
 ROM_START( marble2 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -959,8 +959,8 @@ ROM_START( marble2 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( marble3 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1001,8 +1001,8 @@ ROM_START( marble3 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( marble4 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1047,8 +1047,8 @@ ROM_START( marble4 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( marble5 ) /* LSI Cartridge */
  	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1083,7 +1083,7 @@ ROM_START( marble5 ) /* LSI Cartridge */
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
+#endif
 
 /*
     Peter Pack-Rat
@@ -1186,7 +1186,7 @@ ROM_START( indytemp )
     MOTHERBOARD_PROMS
 ROM_END
 
-
+#if 0
 ROM_START( indytemp2 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1235,8 +1235,8 @@ ROM_START( indytemp2 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( indytemp3 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1285,8 +1285,8 @@ ROM_START( indytemp3 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( indytemp4 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1335,8 +1335,8 @@ ROM_START( indytemp4 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( indytempc ) /* Dedicated boardset marked 'ATARI SYSTEM I LSI CARTRIDGE COCKTAIL A043310' */
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
 	ROM_LOAD16_BYTE( "136032.116",   0x00000, 0x04000, CRC(195c54ad) SHA1(d7cda3cd3db4c6f77074ca05e96ae11b62e048b7) )
@@ -1382,8 +1382,8 @@ ROM_START( indytempc ) /* Dedicated boardset marked 'ATARI SYSTEM I LSI CARTRIDG
 	ROM_LOAD( "136036.152",   0x000, 0x200, CRC(4f96e57c) SHA1(271633a0aacd1d1efe2917728b73e90010c64d2c) )  /* remap */
 	ROM_LOAD( "136036.160",   0x200, 0x200, CRC(88c65843) SHA1(81fef378b3dbf4d7228beb7427e2f75cae371808) )  /* color */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( indytempd )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1432,7 +1432,7 @@ ROM_START( indytempd )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
+#endif
 
 /*
     Road Runner
@@ -1500,7 +1500,7 @@ ROM_START( roadrunn )
     MOTHERBOARD_PROMS
 ROM_END
 
-
+#if 0
 ROM_START( roadrunn2 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1562,8 +1562,8 @@ ROM_START( roadrunn2 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadrunn1 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1625,7 +1625,7 @@ ROM_START( roadrunn1 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
+#endif
 
 /*
     Road Blasters
@@ -1705,7 +1705,7 @@ ROM_START( roadblst )
     MOTHERBOARD_PROMS
 ROM_END
 
-
+#if 0
 ROM_START( roadblstg )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1772,8 +1772,8 @@ ROM_START( roadblstg )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblst3 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1840,8 +1840,8 @@ ROM_START( roadblst3 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblstg2 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1908,8 +1908,8 @@ ROM_START( roadblstg2 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblst2 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -1976,8 +1976,8 @@ ROM_START( roadblst2 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblstg1 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -2044,8 +2044,8 @@ ROM_START( roadblstg1 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblst1 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -2112,8 +2112,8 @@ ROM_START( roadblst1 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblstc )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -2180,8 +2180,8 @@ ROM_START( roadblstc )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblstcg )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -2248,8 +2248,8 @@ ROM_START( roadblstcg )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( roadblstc1 )
 	ROM_REGION( 0x88000, "maincpu", 0 )	/* 8.5*64k for 68000 code & slapstic ROM */
     MOTHERBOARD_BIOS
@@ -2316,7 +2316,7 @@ ROM_START( roadblstc1 )
     ROM_REGION( 0x201, "motherbrd_proms", 0) /* Motherboard PROM's (Only used by TTL version.) */
     MOTHERBOARD_PROMS
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -2364,7 +2364,7 @@ static DRIVER_INIT( roadrunn )
 	trackball_type = 0;	/* none */
 }
 
-
+#if 0
 static DRIVER_INIT( roadb109 )
 {
 	atarigen_eeprom_default = NULL;
@@ -2373,7 +2373,7 @@ static DRIVER_INIT( roadb109 )
 	joystick_type = 3;	/* pedal */
 	trackball_type = 2;	/* steering wheel */
 }
-
+#endif
 
 static DRIVER_INIT( roadb110 )
 {
@@ -2395,31 +2395,31 @@ static DRIVER_INIT( roadb110 )
 GAME( 1984, atarisy1, 0,        atarisy1, peterpak, peterpak, ROT0, "Atari Games", "Atari System 1 BIOS", GAME_IS_BIOS_ROOT )
 
 GAME( 1984, marble,   atarisy1, atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 1)", 0 )
-GAME( 1984, marble2,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 2)", 0 )
-GAME( 1984, marble3,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 3)", 0 )
-GAME( 1984, marble4,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 4)", 0 )
-GAME( 1984, marble5,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 5 - LSI Cartridge)", 0 )
+//GAME( 1984, marble2,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 2)", 0 )
+//GAME( 1984, marble3,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 3)", 0 )
+//GAME( 1984, marble4,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 4)", 0 )
+//GAME( 1984, marble5,  marble,   atarisy1, marble,   marble,   ROT0, "Atari Games", "Marble Madness (set 5 - LSI Cartridge)", 0 )
 
 GAME( 1984, peterpak, atarisy1, atarisy1, peterpak, peterpak, ROT0, "Atari Games", "Peter Pack-Rat", 0 )
 
 GAME( 1985, indytemp, atarisy1, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 1)", 0 )
-GAME( 1985, indytemp2,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 2)", 0 )
-GAME( 1985, indytemp3,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 3)", 0 )
-GAME( 1985, indytemp4,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 4)", 0 )
-GAME( 1985, indytempd,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (German)", 0 )
-GAME( 1985, indytempc,indytemp, atarisy1, indytemc, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (Cocktail)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1985, indytemp2,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 2)", 0 )
+//GAME( 1985, indytemp3,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 3)", 0 )
+//GAME( 1985, indytemp4,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (set 4)", 0 )
+//GAME( 1985, indytempd,indytemp, atarisy1, indytemp, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (German)", 0 )
+//GAME( 1985, indytempc,indytemp, atarisy1, indytemc, indytemp, ROT0, "Atari Games", "Indiana Jones and the Temple of Doom (Cocktail)", GAME_IMPERFECT_GRAPHICS )
 
 GAME( 1985, roadrunn, atarisy1, atarisy1, roadrunn, roadrunn, ROT0, "Atari Games", "Road Runner (rev 2)", 0 )
-GAME( 1985, roadrunn2,roadrunn, atarisy1, roadrunn, roadrunn, ROT0, "Atari Games", "Road Runner (rev 1+)", 0 )
-GAME( 1985, roadrunn1,roadrunn, atarisy1, roadrunn, roadrunn, ROT0, "Atari Games", "Road Runner (rev 1)", 0 )
+//GAME( 1985, roadrunn2,roadrunn, atarisy1, roadrunn, roadrunn, ROT0, "Atari Games", "Road Runner (rev 1+)", 0 )
+//GAME( 1985, roadrunn1,roadrunn, atarisy1, roadrunn, roadrunn, ROT0, "Atari Games", "Road Runner (rev 1)", 0 )
 
 GAME( 1987, roadblst,   atarisy1, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (upright, rev 4)", 0 )
-GAME( 1987, roadblstg,  roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, German, rev 3)", 0 )
-GAME( 1987, roadblst3,  roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, rev 3)", 0 )
-GAME( 1987, roadblstg2, roadblst, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (upright, German, rev 2)", 0 )
-GAME( 1987, roadblst2,  roadblst, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (upright, rev 2)", 0 )
-GAME( 1987, roadblstg1, roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, German, rev 1)", 0 )
-GAME( 1987, roadblst1,  roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, rev 1)", 0 )
-GAME( 1987, roadblstc,  roadblst, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (cockpit, rev 2)", 0 )
-GAME( 1987, roadblstcg, roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (cockpit, German, rev 1)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1987, roadblstc1, roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (cockpit, rev 1)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1987, roadblstg,  roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, German, rev 3)", 0 )
+//GAME( 1987, roadblst3,  roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, rev 3)", 0 )
+//GAME( 1987, roadblstg2, roadblst, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (upright, German, rev 2)", 0 )
+//GAME( 1987, roadblst2,  roadblst, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (upright, rev 2)", 0 )
+//GAME( 1987, roadblstg1, roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, German, rev 1)", 0 )
+//GAME( 1987, roadblst1,  roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (upright, rev 1)", 0 )
+//GAME( 1987, roadblstc,  roadblst, atarisy1, roadblst, roadb110, ROT0, "Atari Games", "Road Blasters (cockpit, rev 2)", 0 )
+//GAME( 1987, roadblstcg, roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (cockpit, German, rev 1)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1987, roadblstc1, roadblst, atarisy1, roadblst, roadb109, ROT0, "Atari Games", "Road Blasters (cockpit, rev 1)", GAME_IMPERFECT_GRAPHICS )

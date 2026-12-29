@@ -6,6 +6,7 @@ Syusse Oozumou
 Driver by Takahiro Nogi (nogi@kt.rim.or.jp) 1999/10/04
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6502/m6502.h"
@@ -282,7 +283,7 @@ ROM_START( ssozumo )
 	ROM_LOAD( "ic32.gz1",	0x00040, 0x0020, CRC(6fbff4d2) SHA1(b2cd38fa8e9a74539b96d6e8e0375fff2dd77a20) )	/* char palette blue component */
 	ROM_LOAD( "ic31.gz3",	0x00060, 0x0020, CRC(18e7fe63) SHA1(b0834b94b22ead765ddac5591ab1dc66ec20f17f) )	/* tile palette blue component */
 ROM_END
+#endif
 
 
-
-GAME( 1984, ssozumo, 0, ssozumo, ssozumo, 0, ROT270, "Technos Japan", "Syusse Oozumou (Japan)", 0 )
+//GAME( 1984, ssozumo, 0, ssozumo, ssozumo, 0, ROT270, "Technos Japan", "Syusse Oozumou (Japan)", 0 )

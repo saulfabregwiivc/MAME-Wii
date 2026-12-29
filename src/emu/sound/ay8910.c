@@ -557,14 +557,20 @@ static STREAM_UPDATE( ay8910_update )
 	ay8910_context *psg = (ay8910_context *)param;
 	stream_sample_t *buf[NUM_CHANNELS];
 	int chan;
-
+	int noise_enableq[NUM_CHANNELS], tone_enableq[NUM_CHANNELS], tone_period[NUM_CHANNELS],
+	    tone_volume[NUM_CHANNELS], tone_envelope[NUM_CHANNELS], noise_period, envelope_period;
+	
 	buf[0] = outputs[0];
-	buf[1] = NULL;
-	buf[2] = NULL;
+
 	if (psg->streams == NUM_CHANNELS)
 	{
 		buf[1] = outputs[1];
 		buf[2] = outputs[2];
+	}
+	else 
+	{
+		buf[1] = NULL;
+		buf[2] = NULL;
 	}
 
 	/* hack to prevent us from hanging when starting filtered outputs */
@@ -574,6 +580,17 @@ static STREAM_UPDATE( ay8910_update )
 			if (buf[chan] != NULL)
 				memset(buf[chan], 0, samples * sizeof(*buf[chan]));
 	}
+
+	for (chan = 0; chan < NUM_CHANNELS; chan++)
+	{
+		noise_enableq[chan] = NOISE_ENABLEQ(psg, chan);
+		tone_enableq[chan] = TONE_ENABLEQ(psg, chan);
+		tone_period[chan] = TONE_PERIOD(psg, chan);
+		tone_volume[chan] = TONE_VOLUME(psg, chan);
+		tone_envelope[chan] = TONE_ENVELOPE(psg, chan);
+	}
+	noise_period = NOISE_PERIOD(psg);
+	envelope_period = ENVELOPE_PERIOD(psg);
 
 	/* The 8910 has three outputs, each output is the mix of one of the three */
 	/* tone generators and of the (single) noise generator. The two are mixed */
@@ -588,7 +605,7 @@ static STREAM_UPDATE( ay8910_update )
 		for (chan = 0; chan < NUM_CHANNELS; chan++)
 		{
 			psg->count[chan]++;
-			if (psg->count[chan] >= TONE_PERIOD(psg, chan))
+			if (psg->count[chan] >= tone_period[chan])
 			{
 				psg->output[chan] ^= 1;
 				psg->count[chan] = 0;;
@@ -596,7 +613,7 @@ static STREAM_UPDATE( ay8910_update )
 		}
 
 		psg->count_noise++;
-		if (psg->count_noise >= NOISE_PERIOD(psg))
+		if (psg->count_noise >= noise_period)
 		{
 			/* Is noise output going to change? */
 			if ((psg->rng + 1) & 2)	/* (bit0^bit1)? */
@@ -621,14 +638,14 @@ static STREAM_UPDATE( ay8910_update )
 
 		for (chan = 0; chan < NUM_CHANNELS; chan++)
 		{
-			psg->vol_enabled[chan] = (psg->output[chan] | TONE_ENABLEQ(psg, chan)) & (psg->output_noise | NOISE_ENABLEQ(psg, chan));
+			psg->vol_enabled[chan] = (psg->output[chan] | tone_enableq[chan]) & (psg->output_noise | noise_enableq[chan]);
 		}
 
 		/* update envelope */
 		if (psg->holding == 0)
 		{
 			psg->count_env++;
-			if (psg->count_env >= ENVELOPE_PERIOD(psg) * psg->step )
+			if (psg->count_env >= envelope_period * psg->step )
 			{
 				psg->count_env = 0;
 				psg->env_step--;
@@ -648,7 +665,7 @@ static STREAM_UPDATE( ay8910_update )
 						/* if CountEnv has looped an odd number of times (usually 1), */
 						/* invert the output. */
 						if (psg->alternate && (psg->env_step & (psg->env_step_mask + 1)))
- 							psg->attack ^= psg->env_step_mask;
+							psg->attack ^= psg->env_step_mask;
 
 						psg->env_step &= psg->env_step_mask;
 					}
@@ -661,14 +678,14 @@ static STREAM_UPDATE( ay8910_update )
 		if (psg->streams == 3)
 		{
 			for (chan = 0; chan < NUM_CHANNELS; chan++)
-				if (TONE_ENVELOPE(psg,chan))
+				if (tone_envelope[chan])
 				{
 					/* Envolope has no "off" state */
 					*(buf[chan]++) = psg->env_table[chan][psg->vol_enabled[chan] ? psg->env_volume : 0];
 				}
 				else
 				{
-					*(buf[chan]++) = psg->vol_table[chan][psg->vol_enabled[chan] ? TONE_VOLUME(psg, chan) : 0];
+					*(buf[chan]++) = psg->vol_table[chan][psg->vol_enabled[chan] ? tone_volume[chan] : 0];
 				}
 		}
 		else
@@ -684,7 +701,7 @@ static STREAM_UPDATE( ay8910_update )
 	}
 }
 
-static void build_mixer_table(ay8910_context *psg)
+static inline void build_mixer_table(ay8910_context *psg)
 {
 	int	normalize = 0;
 	int	chan;
@@ -707,7 +724,7 @@ static void build_mixer_table(ay8910_context *psg)
 	build_3D_table(psg->intf->res_load[0], psg->par, psg->par_env, normalize, 3, psg->zero_is_off, psg->vol3d_table);
 }
 
-static void ay8910_statesave(ay8910_context *psg, const device_config *device)
+static inline void ay8910_statesave(ay8910_context *psg, const device_config *device)
 {
 	state_save_register_device_item(device, 0, psg->register_latch);
 	state_save_register_device_item_array(device, 0, psg->regs);
@@ -799,12 +816,11 @@ void ay8910_reset_ym(void *chip)
 
 	psg->register_latch = 0;
 	psg->rng = 1;
-	psg->output[0] = 0;
-	psg->output[1] = 0;
-	psg->output[2] = 0;
-	psg->count[0] = 0;
-	psg->count[1] = 0;
-	psg->count[2] = 0;
+	for(i=0; i<NUM_CHANNELS; i++) 
+	{
+		psg->output[i] = 0;
+		psg->count[i] = 0;
+	}
 	psg->count_noise = 0;
 	psg->count_env = 0;
 	psg->output_noise = 0x01;
@@ -972,7 +988,7 @@ DEVICE_GET_INFO( ay8912 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ay8910 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "AY-3-8912A");					break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 
@@ -982,7 +998,7 @@ DEVICE_GET_INFO( ay8913 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ay8910 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "AY-3-8913A");					break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 
@@ -992,7 +1008,7 @@ DEVICE_GET_INFO( ay8930 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ay8910 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "AY8930");						break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 
@@ -1002,7 +1018,7 @@ DEVICE_GET_INFO( ym2149 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ym2149 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "YM2149");						break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 
@@ -1012,7 +1028,7 @@ DEVICE_GET_INFO( ym3439 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ym2149 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "YM3439");						break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 
@@ -1022,7 +1038,7 @@ DEVICE_GET_INFO( ymz284 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ym2149 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "YMZ284");						break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 
@@ -1032,7 +1048,7 @@ DEVICE_GET_INFO( ymz294 )
 	{
 		case DEVINFO_FCT_START:							info->start = DEVICE_START_NAME( ym2149 );			break;
 		case DEVINFO_STR_NAME:							strcpy(info->s, "YMZ294");						break;
-		default: 										DEVICE_GET_INFO_CALL(ay8910);						break;
+		default:										DEVICE_GET_INFO_CALL(ay8910);						break;
 	}
 }
 

@@ -355,7 +355,7 @@ static INPUT_PORTS_START( sentetst )
 	PORT_DIPSETTING(    0x01, "Every 15,000" )
 	PORT_DIPSETTING(    0x02, "Every 20,000" )
 	PORT_DIPSETTING(    0x03, "Every 25,000" )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )		PORT_DIPLOCATION("G1:3,4")
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )		PORT_DIPLOCATION("G1:3,4")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x04, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -621,7 +621,7 @@ static INPUT_PORTS_START( stocker )
     PORT_BIT( 0xff, 0, IPT_DIAL ) PORT_SENSITIVITY(100) PORT_KEYDELTA(20) PORT_RESET PORT_PLAYER(1)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( triviag1 )
 	PORT_INCLUDE( sentetst )
 
@@ -662,8 +662,8 @@ static INPUT_PORTS_START( triviag1 )
 	PORT_MODIFY("AN3")
 	UNUSED_ANALOG
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( triviaes )
 	PORT_INCLUDE( triviag1 )
 
@@ -681,8 +681,8 @@ static INPUT_PORTS_START( triviaes )
 	PORT_DIPSETTING(    0x08, "4" )
 	PORT_DIPSETTING(    0x0c, "5" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( gimeabrk )
 	PORT_INCLUDE( stocker )
 
@@ -725,7 +725,7 @@ static INPUT_PORTS_START( gimeabrk )
 	PORT_MODIFY("AN3")
 	UNUSED_ANALOG
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( minigolf )
 	PORT_INCLUDE( stocker )
@@ -765,7 +765,7 @@ static INPUT_PORTS_START( minigolf )
     PORT_BIT( 0xff, 0, IPT_TRACKBALL_X ) PORT_SENSITIVITY(100) PORT_KEYDELTA(20) PORT_RESET PORT_REVERSE PORT_PLAYER(1)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( minigol2 )
 	PORT_INCLUDE( minigolf )
 
@@ -777,7 +777,7 @@ static INPUT_PORTS_START( minigol2 )
 	PORT_DIPUNKNOWN_DIPLOC( 0x04, 0x04, "G1:3" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x08, 0x08, "G1:4" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( toggle )
 	PORT_INCLUDE( sentetst )
@@ -810,7 +810,7 @@ static INPUT_PORTS_START( toggle )
 	UNUSED_ANALOG
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( nametune )
 	PORT_INCLUDE( stocker )
 
@@ -847,7 +847,7 @@ static INPUT_PORTS_START( nametune )
 	PORT_MODIFY("AN3")
 	UNUSED_ANALOG
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( nstocker )
 	PORT_INCLUDE( stocker )
@@ -1269,7 +1269,7 @@ MACHINE_DRIVER_END
     ROM_REGION( 0x00001, "motherbrd_pals", 0) /* Motherboard PAL's */ \
     ROM_LOAD( "u01508001100b.u20f", 0x00000, 0x00001, NO_DUMP ) /* PAL16L8 */
 
-
+#if 0
 ROM_START( sentetst )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "sdiagef.bin",  0x2e000, 0x2000, CRC(2a39fc53) SHA1(04ea68bfad455cc928e57390eba5597c38bbab69) )
@@ -1282,7 +1282,7 @@ ROM_START( sentetst )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
 
 ROM_START( cshift )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
@@ -1462,7 +1462,7 @@ ROM_START( stocker )
     MOTHERBOARD_PALS
 ROM_END
 
-
+#if 0
 ROM_START( triviag1 )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "tpg1-ab0.bin", 0x10000, 0x2000, CRC(79fd3ac3) SHA1(52db0ba445f9a953f6ceb43c3d173b73c71af192) )
@@ -1487,7 +1487,8 @@ ROM_START( triviag1 )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
+#if 0
 ROM_START( trivia12 )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab0.u9a", 0x10000, 0x2000, CRC(41ca9a81) SHA1(127beee924d4213de874f7def9875fd3a26c6b5f) )
@@ -1512,8 +1513,8 @@ ROM_START( trivia12 )
 
     MOTHERBOARD_PALS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( triviag2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab01.bin",  0x10000, 0x4000, CRC(4fca20c5) SHA1(595b32ff035036cafbf49d75aa170f39e9f52b38) )
@@ -1533,8 +1534,8 @@ ROM_START( triviag2 )
 
     MOTHERBOARD_PALS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( triviasp )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "allsport.8a", 0x10000, 0x4000, CRC(54b7ff31) SHA1(1bdf9c9eb1a0fb4c1013680372d289882abf4b47) )
@@ -1554,8 +1555,8 @@ ROM_START( triviasp )
 
     MOTHERBOARD_PALS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( triviayp )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab01.bin",  0x10000, 0x4000, CRC(97d35a85) SHA1(3ee8400fc3a2bf8a2f6374ffc34a4d295ee13bab) )
@@ -1575,8 +1576,8 @@ ROM_START( triviayp )
 
     MOTHERBOARD_PALS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( triviabb )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab01.bin",  0x10000, 0x4000, CRC(1b7c439d) SHA1(8b3020dcb375b2f2e5e975a8067df6504aa8691e) )
@@ -1599,7 +1600,8 @@ ROM_START( triviabb )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
+#if 0
 ROM_START( triviaes )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "tp_a2.bin",  0x10000, 0x04000, CRC(b4d69463) SHA1(8d6b2024600ab0a5d76d2b8ec53cf4c6c6618901) )
@@ -1621,8 +1623,8 @@ ROM_START( triviaes )
 
     MOTHERBOARD_PALS
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( gimeabrk )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab01.u8a",  0x10000, 0x4000, CRC(18cc53db) SHA1(3bb47c349b3ab7b81e3557e3b4877617fb549c9e) )
@@ -1642,7 +1644,7 @@ ROM_START( gimeabrk )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
 
 ROM_START( minigolf )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
@@ -1666,7 +1668,7 @@ ROM_START( minigolf )
     MOTHERBOARD_PALS
 ROM_END
 
-
+#if 0
 ROM_START( minigolf2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab01.u8a",  0x10000, 0x4000, CRC(348f827f) SHA1(a013ef3068e14e0738bcfa4de26c0c2df4c0a7f6) )
@@ -1689,7 +1691,7 @@ ROM_START( minigolf2 )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
 
 ROM_START( toggle )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
@@ -1712,7 +1714,7 @@ ROM_START( toggle )
     MOTHERBOARD_PALS
 ROM_END
 
-
+#if 0
 ROM_START( nametune )
 	ROM_REGION( 0x70000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "nttab01.bin",  0x10000, 0x4000, CRC(f99054f1) SHA1(aaa3aae71f67be2df34b9682b1b4092a208fbf26) )
@@ -1740,7 +1742,7 @@ ROM_START( nametune )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
 
 /*
     Night Stocker
@@ -1781,6 +1783,7 @@ ROM_START( nstocker )
     MOTHERBOARD_PALS
 ROM_END
 
+#if 0
 ROM_START( nstocker2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab01.u8a",  0x10000, 0x4000, CRC(a635f973) SHA1(edb12469818a3114fb97d21e11c63eb37678a07b) )
@@ -1812,7 +1815,7 @@ ROM_START( nstocker2 )
 
     MOTHERBOARD_PALS
 ROM_END
-
+#endif
 
 ROM_START( sfootbal )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
@@ -1897,7 +1900,7 @@ ROM_START( rescraid )
     MOTHERBOARD_PALS
 ROM_END
 
-
+#if 0
 ROM_START( rescraida )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
 	ROM_LOAD( "ab1-sa.a10",   0x10000, 0x8000, CRC(aa0a9f48) SHA1(b871573df0abdba20de78f655da846423191f0b4) )
@@ -1912,7 +1915,7 @@ ROM_START( rescraida )
 	ROM_LOAD( "gr0.a5",    0x00000, 0x8000, CRC(e0dfc133) SHA1(0b120b4410098d8db26b5819043d4fe7c426b948) )
 	ROM_LOAD( "gr4.a7",    0x08000, 0x8000, CRC(952ade30) SHA1(f065368f645616d6d84be469ba45a9afa8788eda) )
 ROM_END
-
+#endif
 
 ROM_START( grudge )
 	ROM_REGION( 0x40000, "maincpu", 0 )     /* 64k for code for the first CPU, plus 128k of banked ROMs */
@@ -2047,7 +2050,9 @@ static void expand_roms(running_machine *machine, UINT8 cd_rom_mask)
 	}
 }
 
+#if 0
 static DRIVER_INIT( sentetst ) { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; /* noanalog */ }
+#endif
 static DRIVER_INIT( cshift )   { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; /* noanalog */ }
 static DRIVER_INIT( gghost )   { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; balsente_adc_shift = 1; }
 static DRIVER_INIT( hattrick ) { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; /* noanalog */ }
@@ -2055,7 +2060,10 @@ static DRIVER_INIT( otwalls )  { expand_roms(machine, EXPAND_ALL);  balsente_sho
 static DRIVER_INIT( snakepit ) { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; balsente_adc_shift = 1; }
 static DRIVER_INIT( snakjack ) { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; balsente_adc_shift = 1; }
 static DRIVER_INIT( stocker )  { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; balsente_adc_shift = 0; }
+#if 0
 static DRIVER_INIT( triviag1 ) { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; /* noanalog */ }
+#endif
+#if 0
 static DRIVER_INIT( triviag2 )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -2063,20 +2071,31 @@ static DRIVER_INIT( triviag2 )
 	memcpy(&rom[0x24000], &rom[0x28000], 0x4000);
 	expand_roms(machine, EXPAND_NONE); balsente_shooter = 0; /* noanalog */
 }
+#endif
+#if 0
 static DRIVER_INIT( triviaes )
 {
 	expand_roms(machine, EXPAND_NONE | SWAP_HALVES); balsente_shooter = 0; /* noanalog */
 }
+#endif
+#if 0
 static DRIVER_INIT( gimeabrk ) { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; balsente_adc_shift = 1; }
+#endif
 static DRIVER_INIT( minigolf ) { expand_roms(machine, EXPAND_NONE); balsente_shooter = 0; balsente_adc_shift = 2; }
+#if 0
 static DRIVER_INIT( minigol2 ) { expand_roms(machine, 0x0c);        balsente_shooter = 0; balsente_adc_shift = 2; }
+#endif
 static DRIVER_INIT( toggle )   { expand_roms(machine, EXPAND_ALL);  balsente_shooter = 0; /* noanalog */ }
+
+#if 0
 static DRIVER_INIT( nametune )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
 	memory_install_write8_handler(space, 0x9f00, 0x9f00, 0, 0, balsente_rombank2_select_w);
 	expand_roms(machine, EXPAND_NONE | SWAP_HALVES); balsente_shooter = 0; /* noanalog */
 }
+#endif
+
 static DRIVER_INIT( nstocker )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2128,7 +2147,7 @@ static DRIVER_INIT( shrike )
  *************************************/
 
 /* Board: Unknown */
-GAME( 1984, sentetst, 0,        balsente, sentetst, sentetst, ROT0, "Bally/Sente",  "Sente Diagnostic Cartridge", GAME_SUPPORTS_SAVE )
+//GAME( 1984, sentetst, 0,        balsente, sentetst, sentetst, ROT0, "Bally/Sente",  "Sente Diagnostic Cartridge", GAME_SUPPORTS_SAVE )
 GAME( 1984, cshift,   0,        balsente, cshift,   cshift,   ROT0, "Bally/Sente",  "Chicken Shift", GAME_SUPPORTS_SAVE )
 GAME( 1984, gghost,   0,        balsente, gghost,   gghost,   ROT0, "Bally/Sente",  "Goalie Ghost", GAME_SUPPORTS_SAVE )
 
@@ -2142,30 +2161,30 @@ GAME( 1984, snakjack, 0,        balsente, snakjack, snakjack, ROT0, "Bally/Sente
 
 /* Board: 006-8025-01-0B Rev B */
 GAMEL(1984, stocker,  0,        balsente, stocker,  stocker,  ROT0, "Bally/Sente",  "Stocker", GAME_SUPPORTS_SAVE, layout_stocker )
-GAME( 1985, gimeabrk, 0,        balsente, gimeabrk, gimeabrk, ROT0, "Bally/Sente",  "Gimme A Break", GAME_SUPPORTS_SAVE )
+//GAME( 1985, gimeabrk, 0,        balsente, gimeabrk, gimeabrk, ROT0, "Bally/Sente",  "Gimme A Break", GAME_SUPPORTS_SAVE )
 GAME( 1985, minigolf, 0,        balsente, minigolf, minigolf, ROT0, "Bally/Sente",  "Mini Golf (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1985, minigolf2,minigolf, balsente, minigol2, minigol2, ROT0, "Bally/Sente",  "Mini Golf (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, minigolf2,minigolf, balsente, minigol2, minigol2, ROT0, "Bally/Sente",  "Mini Golf (set 2)", GAME_SUPPORTS_SAVE )
 
 /* Board: Unknown (Baby Boomer Edition uses 006-8025-01-0B Rev B board.  Do the rest use it too? */
-GAME( 1984, triviag1, 0,        balsente, triviag1, triviag1, ROT0, "Bally/Sente",  "Trivial Pursuit (Genus I) (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1984, trivia12, 0,        balsente, triviag1, triviag1, ROT0, "Bally/Sente",  "Trivial Pursuit (Genus I) (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1984, triviag2, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (Genus II)", GAME_SUPPORTS_SAVE )
-GAME( 1984, triviasp, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (All Star Sports Edition)", GAME_SUPPORTS_SAVE )
-GAME( 1984, triviayp, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (Young Players Edition)", GAME_SUPPORTS_SAVE )
-GAME( 1984, triviabb, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (Baby Boomer Edition)", GAME_SUPPORTS_SAVE )
-GAME( 1987, triviaes, 0,        balsente, triviaes, triviaes, ROT0, "Bally/Sente",  "Trivial Pursuit (Spanish Edition)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, triviag1, 0,        balsente, triviag1, triviag1, ROT0, "Bally/Sente",  "Trivial Pursuit (Genus I) (set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, trivia12, 0,        balsente, triviag1, triviag1, ROT0, "Bally/Sente",  "Trivial Pursuit (Genus I) (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, triviag2, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (Genus II)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, triviasp, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (All Star Sports Edition)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, triviayp, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (Young Players Edition)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, triviabb, 0,        balsente, triviag1, triviag2, ROT0, "Bally/Sente",  "Trivial Pursuit (Baby Boomer Edition)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, triviaes, 0,        balsente, triviaes, triviaes, ROT0, "Bally/Sente",  "Trivial Pursuit (Spanish Edition)", GAME_SUPPORTS_SAVE )
 GAME( 1985, toggle,   0,        balsente, toggle,   toggle,   ROT0, "Bally/Sente",  "Toggle (prototype)", GAME_SUPPORTS_SAVE )
-GAME( 1986, nametune, 0,        balsente, nametune, nametune, ROT0, "Bally/Sente",  "Name That Tune", GAME_SUPPORTS_SAVE )
+//GAME( 1986, nametune, 0,        balsente, nametune, nametune, ROT0, "Bally/Sente",  "Name That Tune", GAME_SUPPORTS_SAVE )
 
 /* Board: 006-8027-01-0B Rev B */
 GAME( 1986, nstocker, 0,        balsente, nstocker, nstocker, ROT0, "Bally/Sente",  "Night Stocker (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1986, nstocker2,nstocker, balsente, nstocker, nstocker, ROT0, "Bally/Sente",  "Night Stocker (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, nstocker2,nstocker, balsente, nstocker, nstocker, ROT0, "Bally/Sente",  "Night Stocker (set 2)", GAME_SUPPORTS_SAVE )
 GAME( 1986, sfootbal, 0,        balsente, sfootbal, sfootbal, ROT0, "Bally/Sente",  "Street Football", GAME_SUPPORTS_SAVE )
 GAME( 1986, spiker,   0,        balsente, spiker,   spiker,   ROT0, "Bally/Sente",  "Spiker", GAME_SUPPORTS_SAVE )
 
 /* Board: Unknown */
 GAME( 1986, stompin,  0,        balsente, stompin,  stompin,  ROT0, "Bally/Sente",  "Stompin'", GAME_SUPPORTS_SAVE )
 GAME( 1987, rescraid, 0,        balsente, rescraid, rescraid, ROT0, "Bally/Midway", "Rescue Raider", GAME_SUPPORTS_SAVE )
-GAME( 1987, rescraida,rescraid, balsente, rescraid, rescraid, ROT0, "Bally/Midway", "Rescue Raider (stand-alone)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, rescraida,rescraid, balsente, rescraid, rescraid, ROT0, "Bally/Midway", "Rescue Raider (stand-alone)", GAME_SUPPORTS_SAVE )
 GAME( 198?, grudge,   0,        balsente, grudge,   grudge,   ROT0, "Bally/Midway", "Grudge Match (prototype)", GAME_SUPPORTS_SAVE )
 GAME( 198?, shrike,   0,        shrike,   shrike,   shrike,   ROT0, "Bally/Sente",  "Shrike Avenger (prototype)", GAME_SUPPORTS_SAVE )

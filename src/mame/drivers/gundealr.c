@@ -179,8 +179,7 @@ static ADDRESS_MAP_START( main_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x01) AM_DEVREADWRITE("ym", ym2203_r, ym2203_w)
 ADDRESS_MAP_END
 
-
-
+#if 0
 static INPUT_PORTS_START( gundealr )
 	PORT_START("DSW0")	/* DSW0 */
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )		PORT_DIPLOCATION("SW1:8") /* Listed in the manual as always OFF */
@@ -262,7 +261,8 @@ static INPUT_PORTS_START( gundealr )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )	/* probably unused */
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( gundealt )
 	PORT_START("DSW0")	/* DSW0 */
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -344,10 +344,11 @@ static INPUT_PORTS_START( gundealt )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( yamyam )
 	PORT_START("DSW0")	/* DSW0 */
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -495,7 +496,7 @@ MACHINE_DRIVER_END
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( gundealr )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k for code + 128k for banks */
 	ROM_LOAD( "gundealr.1",   0x00000, 0x10000, CRC(5797e830) SHA1(54bd9fbcafdf3fff55d73ecfe26d8e8df0dd55d9) )
@@ -507,7 +508,8 @@ ROM_START( gundealr )
 	ROM_REGION( 0x20000, "gfx2", 0 )
 	ROM_LOAD( "gundealr.2",   0x00000, 0x20000, CRC(7874ec41) SHA1(2d2ff013cc37ce5966aa4b6c6724234655196102) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gundealra )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k for code + 128k for banks */
 	ROM_LOAD( "gundeala.1",   0x00000, 0x10000, CRC(d87e24f1) SHA1(5ac3e20e5848b9cab2a23e083d2566bfd54502d4) )
@@ -519,7 +521,8 @@ ROM_START( gundealra )
 	ROM_REGION( 0x20000, "gfx2", 0 )
 	ROM_LOAD( "gundeala.2",   0x00000, 0x20000, CRC(4b5fb53c) SHA1(3b73d9aeed334aece75f551f5b7f3cec0aedbfaa) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gundealrt )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k for code + 128k for banks */
 	ROM_LOAD( "1.3j",         0x00000, 0x10000, CRC(1d951292) SHA1(a8bd34dfaf31c7dc4f9e0ec1fd7d4e10c5b29a85) )
@@ -531,6 +534,7 @@ ROM_START( gundealrt )
 	ROM_REGION( 0x20000, "gfx2", 0 )
 	ROM_LOAD( "2.6b",         0x00000, 0x20000, CRC(508ed0d0) SHA1(ea6b2d07e2e3d4f6c2a622a73b150ee7709b28de) )
 ROM_END
+#endif
 
 ROM_START( yamyam )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k for code + 128k for banks */
@@ -545,6 +549,7 @@ ROM_START( yamyam )
 ROM_END
 
 /* only gfx are different, code is the same */
+#if 0
 ROM_START( wiseguy )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* 64k for code + 128k for banks */
 	ROM_LOAD( "b3.f10",       0x00000, 0x20000, CRC(96ae9088) SHA1(a605882dcdcf1e8cf8b0112f614e696d59acfd97) )
@@ -556,13 +561,13 @@ ROM_START( wiseguy )
 	ROM_REGION( 0x20000, "gfx2", 0 )
 	ROM_LOAD( "b1.a16",       0x00000, 0x20000, CRC(b122828d) SHA1(90994ba548893a2eacdd58351cfa3952f4af926a) )
 ROM_END
-
-
-
+#endif
+#if 0
 static DRIVER_INIT( gundealr )
 {
 	input_ports_hack = 0;
 }
+#endif
 
 static DRIVER_INIT( yamyam )
 {
@@ -572,8 +577,8 @@ static DRIVER_INIT( yamyam )
 
 
 
-GAME( 1990, gundealr, 0,        gundealr, gundealr, gundealr, ROT270, "Dooyong", "Gun Dealer", 0 )
-GAME( 19??, gundealra,gundealr, gundealr, gundealr, gundealr, ROT270, "Dooyong", "Gun Dealer (Alt Card Set)", 0 )
-GAME( 1990, gundealrt,gundealr, gundealr, gundealt, gundealr, ROT270, "Tecmo",   "Gun Dealer (Korea)", 0 )
+//GAME( 1990, gundealr, 0,        gundealr, gundealr, gundealr, ROT270, "Dooyong", "Gun Dealer", 0 )
+//GAME( 19??, gundealra,gundealr, gundealr, gundealr, gundealr, ROT270, "Dooyong", "Gun Dealer (Alt Card Set)", 0 )
+//GAME( 1990, gundealrt,gundealr, gundealr, gundealt, gundealr, ROT270, "Tecmo",   "Gun Dealer (Korea)", 0 )
 GAME( 1990, yamyam,   0,        gundealr, yamyam,   yamyam,   ROT0,   "Dooyong", "Yam! Yam!?", 0 )
-GAME( 1990, wiseguy,  yamyam,   gundealr, yamyam,   yamyam,   ROT0,   "Dooyong", "Wise Guy", 0 )
+//GAME( 1990, wiseguy,  yamyam,   gundealr, yamyam,   yamyam,   ROT0,   "Dooyong", "Wise Guy", 0 )

@@ -130,7 +130,7 @@ static INPUT_PORTS_START( madalien )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNUSED )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives )) PORT_DIPLOCATION("SW:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives )) PORT_DIPLOCATION("SW:1,2")
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x01, "4" )
 	PORT_DIPSETTING(	0x02, "5" )
@@ -381,7 +381,7 @@ Notes:
       HSync - 15.43kHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( madaliena )
 	ROM_REGION( 0x10000, "maincpu", 0 )                   /* main CPU */
 	ROM_LOAD( "2716.4c", 0xb000, 0x0800, CRC(90be68af) SHA1(472ccfd2e04d6d49be47d919cba0c55d850b2887) )
@@ -416,8 +416,9 @@ ROM_START( madaliena )
 	ROM_REGION( 0x0020, "proms", 0 )                   /* color PROM */
 	ROM_LOAD( "mg-1.7f", 0x0000, 0x0020, CRC(e622396a) SHA1(8972704bd25fed462e25c453771cc5ca4fc74034) )
 ROM_END
+#endif
 
 
 /*          set       parent    machine   inp       init */
 GAME( 1980, madalien, 0,        madalien, madalien, 0, ROT270, "Data East Corporation", "Mad Alien", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME( 1980, madaliena, madalien, madalien, madalien, 0, ROT270, "Data East Corporation", "Mad Alien (Highway Chase)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME( 1980, madaliena, madalien, madalien, madalien, 0, ROT270, "Data East Corporation", "Mad Alien (Highway Chase)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )

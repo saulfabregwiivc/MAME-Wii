@@ -342,7 +342,7 @@ static INPUT_PORTS_START( burglarx )
 	PORT_DIPSETTING(      0x3000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x1000, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x8000, "2" )
 	PORT_DIPSETTING(      0xc000, "3" )
 	PORT_DIPSETTING(      0x4000, "4" )
@@ -421,7 +421,7 @@ static INPUT_PORTS_START( zeropnt )
 	PORT_DIPSETTING(      0x1000, DEF_STR( Easy ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x2000, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0xc000, 0x0000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc000, 0xc000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x4000, "2" )
 	PORT_DIPSETTING(      0x0000, "3" )
 	PORT_DIPSETTING(      0x8000, "4" )
@@ -495,7 +495,7 @@ static INPUT_PORTS_START( zeropnt2 )
 	PORT_DIPNAME( 0x02000000, 0x00000000, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(          0x02000000, DEF_STR( Off ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x1c000000, 0x1c000000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x1c000000, 0x14000000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(          0x10000000, "2" )
 	PORT_DIPSETTING(          0x0c000000, "3" )
 	PORT_DIPSETTING(          0x1c000000, "4" )
@@ -853,7 +853,7 @@ ROM_START( zeropnt )
 	ROM_RELOAD(            0x080000, 0x080000             )
 ROM_END
 
-
+#if 0
 ROM_START( zeropnta )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "zpa2.bin", 0x000000, 0x080000, CRC(285fbca3) SHA1(61f8d48388a666ed9300c0688fbf844e316b8892) )
@@ -875,7 +875,7 @@ ROM_START( zeropnta )
 	ROM_LOAD( "zero_1.bin", 0x000000, 0x080000, CRC(fd2384fa) SHA1(8ae83665fe952c5d03bd62d2abb507c351cf0fb5) )
 	ROM_RELOAD(            0x080000, 0x080000             )
 ROM_END
-
+#endif
 /***************************************************************************
 
                                     Zero Point 2
@@ -1074,5 +1074,5 @@ ROM_END
 
 GAME( 1997, burglarx, 0,       burglarx, burglarx, 0, ROT0, "Unico", "Burglar X" , 0 )
 GAME( 1998, zeropnt,  0,       zeropnt,  zeropnt,  0, ROT0, "Unico", "Zero Point (set 1)", 0 )
-GAME( 1998, zeropnta, zeropnt, zeropnt,  zeropnt,  0, ROT0, "Unico", "Zero Point (set 2)", 0 )
+//GAME( 1998, zeropnta, zeropnt, zeropnt,  zeropnt,  0, ROT0, "Unico", "Zero Point (set 2)", 0 )
 GAME( 1999, zeropnt2, 0,       zeropnt2, zeropnt2, 0, ROT0, "Unico", "Zero Point 2", 0 )

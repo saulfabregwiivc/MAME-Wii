@@ -11,6 +11,7 @@ TODO:
 - Puts a FDC error, needs a DASM investigation / work-around.
 
 *******************************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -542,6 +543,7 @@ ROM_START(photoply)
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "photoply", 0,NO_DUMP )
 ROM_END
+#endif
 
 
-GAME( 199?, photoply,  0,   photoply, photoply, 0, ROT0, "Funworld", "PhotoPlay", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 199?, photoply,  0,   photoply, photoply, 0, ROT0, "Funworld", "PhotoPlay", GAME_NOT_WORKING|GAME_NO_SOUND )

@@ -3,6 +3,7 @@
     Atari Cannonball (prototype) driver
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6800/m6800.h"
@@ -132,7 +133,7 @@ static INPUT_PORTS_START( cball )
 	PORT_DIPSETTING(    0x40, "1 Coin 2 Games" )
 
 	PORT_START("1003")
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x80, "5" )
 	PORT_DIPSETTING(    0x40, "7" )
@@ -241,6 +242,6 @@ ROM_START( cball )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "canball.6h", 0x0000, 0x0100, CRC(b8094b4c) SHA1(82dc6799a19984f3b204ee3aeeb007e55afc8be3) ) /* sync */
 ROM_END
+#endif
 
-
-GAME( 1976, cball, 0, cball, cball, 0, ROT0, "Atari", "Cannonball (Atari, prototype)", GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1976, cball, 0, cball, cball, 0, ROT0, "Atari", "Cannonball (Atari, prototype)", GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_IMPERFECT_GRAPHICS )

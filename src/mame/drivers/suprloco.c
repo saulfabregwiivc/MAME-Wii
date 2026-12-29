@@ -112,14 +112,14 @@ static INPUT_PORTS_START( suprloco )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x10, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(    0x18, DEF_STR( 1C_6C ) )
-	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x40, "3" )
 	PORT_DIPSETTING(    0x80, "4" )
 	PORT_DIPSETTING(    0xc0, "5" )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x00, "20000" )
 	PORT_DIPSETTING(    0x01, "30000" )
 	PORT_DIPSETTING(    0x02, "40000" )
@@ -236,6 +236,7 @@ ROM_START( suprloco )
 	ROM_LOAD( "pr-5221.7",       0x0600, 0x0020, CRC(89ba674f) SHA1(17c87840c8011968675a5a6f55966467df02364b) )	/* unknown */
 ROM_END
 
+#if 0
 ROM_START( suprlocoa )
 	ROM_REGION( 2*0x10000, "maincpu", 0 )	/* 64k for code + 64k for decrypted opcodes */
 	ROM_LOAD( "epr-5226a.37",    0x0000, 0x4000, CRC(33b02368) SHA1(c6e3116ad4b52bcc3174de5770f7a7ce024790d5) )	/* encrypted */
@@ -264,6 +265,7 @@ ROM_START( suprlocoa )
 	ROM_LOAD( "pr-5219.89",      0x0200, 0x0400, CRC(1d4b02cb) SHA1(00d822f1bc4f57f2f5d5a0615241f8136246a842) )  /* 3bpp to 4bpp table */
 	ROM_LOAD( "pr-5221.7",       0x0600, 0x0020, CRC(89ba674f) SHA1(17c87840c8011968675a5a6f55966467df02364b) )	/* unknown */
 ROM_END
+#endif
 
 static DRIVER_INIT( suprloco )
 {
@@ -306,4 +308,4 @@ static DRIVER_INIT( suprloco )
 
 
 GAME( 1982, suprloco,         0, suprloco, suprloco, suprloco, ROT0, "Sega", "Super Locomotive", 0 )
-GAME( 1982, suprlocoa, suprloco, suprloco, suprloco, suprloco, ROT0, "Sega", "Super Locomotive (Rev.A)", 0 )
+//GAME( 1982, suprlocoa, suprloco, suprloco, suprloco, suprloco, ROT0, "Sega", "Super Locomotive (Rev.A)", 0 )

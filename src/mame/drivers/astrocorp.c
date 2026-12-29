@@ -10,6 +10,7 @@ SOUND:  OKI M6295 (AD-65)
 OTHER:  ASTRO 0001B, EEPROM
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -443,6 +444,8 @@ static DRIVER_INIT( showhanc )
 	rom[0x139c/2] = 0x6000;	// rom error
 #endif
 }
+#endif
 
-GAME( 1999?, showhand, 0,        showhand, showhand, showhand, ROT0, "Astro Corp.", "Show Hand (Italy)", 0 )
-GAME( 1999?, showhanc, showhand, showhanc, showhanc, showhanc, ROT0, "Astro Corp.", "Wang Pai Dui Jue",  0 )
+
+//GAME( 1999?, showhand, 0,        showhand, showhand, showhand, ROT0, "Astro Corp.", "Show Hand (Italy)", 0 )
+//GAME( 1999?, showhanc, showhand, showhanc, showhanc, showhanc, ROT0, "Astro Corp.", "Wang Pai Dui Jue",  0 )

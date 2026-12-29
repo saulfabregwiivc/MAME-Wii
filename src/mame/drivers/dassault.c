@@ -368,6 +368,7 @@ static INPUT_PORTS_START( thndzone )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( dassault )
 	PORT_INCLUDE( common )
 
@@ -421,7 +422,8 @@ static INPUT_PORTS_START( dassault )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dassaul4 )
 	PORT_INCLUDE( common )
 
@@ -470,7 +472,7 @@ static INPUT_PORTS_START( dassaul4 )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /**********************************************************************************/
 
 static const gfx_layout charlayout =
@@ -583,7 +585,7 @@ static MACHINE_DRIVER_START( dassault )
 MACHINE_DRIVER_END
 
 /**********************************************************************************/
-
+#if 0
 ROM_START( dassault )
 	ROM_REGION(0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE("01.bin", 0x00000, 0x20000, CRC(14f17ea7) SHA1(0bb8b7dba05f1ea42e68838861f0d4c263eac6b3) )
@@ -649,7 +651,8 @@ ROM_START( dassault )
 	ROM_LOAD( "pal16l8b.9d",  0x0c00, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8b.10c", 0x0e00, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dassault4 )
 	ROM_REGION(0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE("gs01", 0x00000, 0x20000, CRC(8613634d) SHA1(69b64e54fde3b5f1ee3435d7327b84e7a7d43f6d) )
@@ -715,6 +718,7 @@ ROM_START( dassault4 )
 	ROM_LOAD( "pal16l8b.9d",  0x0c00, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8b.10c", 0x0e00, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
+#endif
 
 ROM_START( thndzone )
 	ROM_REGION(0x80000, "maincpu", 0 ) /* 68000 code */
@@ -783,7 +787,7 @@ ROM_START( thndzone )
 ROM_END
 
 /**********************************************************************************/
-
+#if 0
 static READ16_HANDLER( dassault_main_skip )
 {
 	int ret=dassault_ram[0];
@@ -793,6 +797,7 @@ static READ16_HANDLER( dassault_main_skip )
 
 	return ret;
 }
+#endif
 
 static READ16_HANDLER( thndzone_main_skip )
 {
@@ -804,6 +809,7 @@ static READ16_HANDLER( thndzone_main_skip )
 	return ret;
 }
 
+#if 0
 static DRIVER_INIT( dassault )
 {
 	const UINT8 *src = memory_region(machine, "gfx1");
@@ -823,6 +829,7 @@ static DRIVER_INIT( dassault )
 	/* Save time waiting on vblank bit */
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x3f8000, 0x3f8001, 0, 0, dassault_main_skip);
 }
+#endif
 
 static DRIVER_INIT( thndzone )
 {
@@ -847,5 +854,5 @@ static DRIVER_INIT( thndzone )
 /**********************************************************************************/
 
 GAME( 1991, thndzone, 0,        dassault, thndzone, thndzone, ROT0, "Data East Corporation", "Thunder Zone (World)", 0 )
-GAME( 1991, dassault, thndzone, dassault, dassault, dassault, ROT0, "Data East Corporation", "Desert Assault (US)", 0 )
-GAME( 1991, dassault4,thndzone, dassault, dassaul4, dassault, ROT0, "Data East Corporation", "Desert Assault (US 4 Players)", 0 )
+//GAME( 1991, dassault, thndzone, dassault, dassault, dassault, ROT0, "Data East Corporation", "Desert Assault (US)", 0 )
+//GAME( 1991, dassault4,thndzone, dassault, dassaul4, dassault, ROT0, "Data East Corporation", "Desert Assault (US 4 Players)", 0 )

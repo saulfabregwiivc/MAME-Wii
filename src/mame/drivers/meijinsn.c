@@ -58,6 +58,7 @@ ALPHA DENSHI CO.,LTD  JUNE / 24 / 1986  FOR
 SOFT  PSG & VOICE  BY M.C & S.H
 
 */
+#if 0
 #include "driver.h"
 #include "cpu/z80/z80.h"
 #include "cpu/m68000/m68000.h"
@@ -368,5 +369,5 @@ ROM_START( meijinsn )
 	ROM_REGION( 0x20, "proms", 0 ) /* Colour PROM */
 	ROM_LOAD( "clr", 0x00, 0x20, CRC(7b95b5a7) SHA1(c15be28bcd6f5ffdde659f2d352ae409f04b2557) )
 ROM_END
-
-GAME( 1986, meijinsn, 0, meijinsn, meijinsn, 0, ROT0, "SNK Electronics corp.", "Meijinsen", 0 )
+#endif
+//GAME( 1986, meijinsn, 0, meijinsn, meijinsn, 0, ROT0, "SNK Electronics corp.", "Meijinsen", 0 )

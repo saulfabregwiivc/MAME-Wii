@@ -587,10 +587,10 @@ WRITE8_HANDLER( ikari_unknown_video_w )
        hard flags test and the test grid.
        Changing palette bank is necessary to fix colors in test mode. */
 
-if (data != 0x20 &&	// normal
-	data != 0x31 &&	// ikari test
-	data != 0xaa)	// victroad spurious during boot
-	popmessage("attrs %02x contact MAMEDEV", data);
+	if (data != 0x20 &&	// normal
+		data != 0x31 &&	// ikari test
+		data != 0xaa)	// victroad spurious during boot
+		popmessage("attrs %02x contact MAMEDEV", data);
 
 	tilemap_set_palette_offset(tx_tilemap, (data & 0x01) << 4);
 	if (tx_tile_offset != ((data & 0x10) << 4))

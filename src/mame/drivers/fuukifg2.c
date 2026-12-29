@@ -209,7 +209,7 @@ static INPUT_PORTS_START( gogomile )
 	PORT_DIPSETTING(      0x0030, DEF_STR( Japanese ) ) /* Only setting to give a "For use only in...." Copyright Notice */
 	PORT_DIPSETTING(      0x0000, "Korean" )
 	PORT_DIPSETTING(      0x0020, DEF_STR( English ) )
-	PORT_DIPNAME( 0x00c0, 0x00c0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x00c0, 0x0040, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x00c0, "3" )
 	PORT_DIPSETTING(      0x0080, "4" )
@@ -240,6 +240,7 @@ static INPUT_PORTS_START( gogomile )
 INPUT_PORTS_END
 
 /* Same as gogomile, but the default country is different and the coinage settings too. */
+#if 0
 static INPUT_PORTS_START( gogomilj )
 	PORT_INCLUDE( gogomile )
 
@@ -269,7 +270,8 @@ static INPUT_PORTS_START( gogomilj )
 	PORT_DIPSETTING(      0x6000, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pbancho )
 	PORT_INCLUDE( gogomile )
 
@@ -287,7 +289,7 @@ static INPUT_PORTS_START( pbancho )
 //  PORT_DIPSETTING(      0x0000, DEF_STR( Normal )  )  // 3
 //  PORT_DIPSETTING(      0x000c, DEF_STR( Normal )  )  // 3
 //  PORT_DIPSETTING(      0x0014, DEF_STR( Normal )  )  // 3
-	PORT_DIPNAME( 0x0060, 0x0060, "Lives (Vs Mode)" )
+	PORT_DIPNAME( 0x0060, 0x0040, "Lives (Vs Mode)" )
 	PORT_DIPSETTING(      0x0000, "1" )	// 1 1
 	PORT_DIPSETTING(      0x0060, "2" )	// 2 3
 //  PORT_DIPSETTING(      0x0020, "2" ) // 2 3
@@ -321,8 +323,7 @@ static INPUT_PORTS_START( pbancho )
 	PORT_DIPSETTING(      0xc000, DEF_STR( 1C_4C ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -567,6 +568,7 @@ ROM_START( gogomile )
 	ROM_LOAD( "lh538n1d.25", 0x000000, 0x100000, CRC(01622a95) SHA1(8d414bfc6dcfab1cf9cfe5738eb5c2ff31b77df6) )	// 0x40000 * 4
 ROM_END
 
+#if 0
 ROM_START( gogomilej )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "fp2.2", 0x000000, 0x080000, CRC(28fd3e4e) SHA1(3303e5759c0781035c74354587e1916719695754) )	// 1xxxxxxxxxxxxxxxxxx = 0xFF
@@ -595,7 +597,7 @@ ROM_START( gogomilej )
 	ROM_REGION( 0x100000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "lh538n1d.25", 0x000000, 0x100000, CRC(01622a95) SHA1(8d414bfc6dcfab1cf9cfe5738eb5c2ff31b77df6) )	// 0x40000 * 4
 ROM_END
-
+#endif
 
 
 /***************************************************************************
@@ -629,7 +631,7 @@ Others:
 Mitsubishi M60067-0901FP 452100 (208pin PQFP, GA1)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( pbancho )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rom2.no1", 0x000000, 0x080000, CRC(1b4fd178) SHA1(02cf3d2554b29cd253470d68ea959738f3b98dbe) )	// 1xxxxxxxxxxxxxxxxxx = 0xFF
@@ -655,7 +657,7 @@ ROM_START( pbancho )
 	ROM_REGION( 0x040000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "rom25.no3", 0x000000, 0x040000, CRC(a7bfb5ea) SHA1(61937eae4f8855bc09c494aff52d76d41dc3b76a) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -666,6 +668,6 @@ ROM_END
 ***************************************************************************/
 
 GAME( 1995, gogomile, 0,        fuuki16, gogomile, 0, ROT0, "Fuuki", "Go Go! Mile Smile", GAME_IMPERFECT_SOUND )
-GAME( 1995, gogomilej,gogomile, fuuki16, gogomilj, 0, ROT0, "Fuuki", "Susume! Mile Smile (Japan)", GAME_IMPERFECT_SOUND )
-GAME( 1996, pbancho,  0,        fuuki16, pbancho,  0, ROT0, "Fuuki", "Gyakuten!! Puzzle Bancho (Japan)", 0)
+//GAME( 1995, gogomilej,gogomile, fuuki16, gogomilj, 0, ROT0, "Fuuki", "Susume! Mile Smile (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1996, pbancho,  0,        fuuki16, pbancho,  0, ROT0, "Fuuki", "Gyakuten!! Puzzle Bancho (Japan)", 0)
 

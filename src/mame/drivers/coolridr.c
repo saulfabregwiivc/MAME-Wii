@@ -48,6 +48,7 @@ SEGA CUSTOM IC :
 315-5864 GAL16V8B
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/sh2/sh2.h"
@@ -324,5 +325,7 @@ static DRIVER_INIT( coolridr )
 {
 	memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x60d88a4, 0x060d88a7, 0, 0, coolridr_hack_r );
 }
+#endif
 
-GAME( 1995, coolridr,    0, coolridr,    0,    coolridr, ROT0,  "Sega", "Cool Riders",GAME_NOT_WORKING|GAME_NO_SOUND )
+
+//GAME( 1995, coolridr,    0, coolridr,    0,    coolridr, ROT0,  "Sega", "Cool Riders",GAME_NOT_WORKING|GAME_NO_SOUND )

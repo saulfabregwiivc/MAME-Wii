@@ -338,6 +338,7 @@ static const gfx_layout spritelayout_4bpp =
 	16*32
 };
 
+#if 0
 static const gfx_layout spritelayout_5bpp =
 {
 	16,16,
@@ -349,6 +350,7 @@ static const gfx_layout spritelayout_5bpp =
 			8*32, 9*32, 10*32, 11*32, 12*32, 13*32, 14*32, 15*32 },
 	16*32
 };
+#endif
 
 static const gfx_layout spritelayout_6bpp =
 {
@@ -366,9 +368,11 @@ static GFXDECODE_START( deco_mlc )
 	GFXDECODE_ENTRY( "gfx1", 0, spritelayout_4bpp,   0, 256 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( 5bpp )
 	GFXDECODE_ENTRY( "gfx1", 0, spritelayout_5bpp,   0, 128 )
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( 6bpp )
 	GFXDECODE_ENTRY( "gfx1", 0, spritelayout_6bpp,   0,  64 )
@@ -401,6 +405,7 @@ static NVRAM_HANDLER( mlc )
 	}
 }
 
+#if 0
 static MACHINE_DRIVER_START( avengrgs )
 
 	/* basic machine hardware */
@@ -431,6 +436,7 @@ static MACHINE_DRIVER_START( avengrgs )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( mlc )
 
@@ -468,11 +474,12 @@ static MACHINE_DRIVER_START( mlc_6bpp )
 	MDRV_GFXDECODE(6bpp)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( mlc_5bpp )
 	MDRV_IMPORT_FROM(mlc)
 	MDRV_GFXDECODE(5bpp)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************/
 
 /*
@@ -489,7 +496,7 @@ Notes:
       - (mcg-01.1d read in 8 bit mode because this ROM had fixed bits when read in 16 bit
         mode, reading as 8 bit gave a good read. Others read in 16 bit mode)
 */
-
+#if 0
 ROM_START( avengrgs )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD_SWAP( "sf_00-0.7k", 0x000002, 0x80000, CRC(7d20e2df) SHA1(e8be1751029aea74680ac00cd7f3cf84e1adfc56) )
@@ -517,7 +524,8 @@ ROM_START( avengrgs )
 	ROM_LOAD( "mcg-13.9k",  0x200000, 0x200000, CRC(92301551) SHA1(a7891e7a3c8d7f165ca73f5d5a034501df46e9a2) ) // music
 	ROM_LOAD( "mcg-14.6a",  0x400000, 0x200000, CRC(c0d8b5f0) SHA1(08eecf6e7d0273e41cda3472709a67e2b16068c9) ) // music
 ROM_END
-
+#endif
+#if 0
 ROM_START( avengrgsj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD_SWAP( "sd_00-2.7k", 0x000002, 0x80000, CRC(136be46a) SHA1(7679f5f78f7983d43ecdb9bdd04e45792a13d9f2) )
@@ -545,7 +553,8 @@ ROM_START( avengrgsj )
 	ROM_LOAD( "mcg-13.9k",  0x200000, 0x200000, CRC(92301551) SHA1(a7891e7a3c8d7f165ca73f5d5a034501df46e9a2) ) // music
 	ROM_LOAD( "mcg-14.6a",  0x400000, 0x200000, CRC(c0d8b5f0) SHA1(08eecf6e7d0273e41cda3472709a67e2b16068c9) ) // music
 ROM_END
-
+#endif
+#if 0
 ROM_START( stadhr96 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD( "ead00-4.2a", 0x000000, 0x80000, CRC(b0adfc39) SHA1(3094dfb7c7f8fa9d7e10d98dff8fb8aba285d710) )
@@ -565,7 +574,8 @@ ROM_START( stadhr96 )
 	ROM_REGION( 0x800000, "ymz", 0 )
 	ROM_LOAD( "mcm-06.6a",  0x000000, 0x400000,  CRC(fbc178f3) SHA1(f44cb913177b6552b30c139505c3284bc445ba13) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( stadhr96a )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD( "sh-eaj.2a", 0x000000, 0x80000, CRC(10d1496a) SHA1(1dc151547463a38d717159b3dfce7ffd78a943ad) )
@@ -585,7 +595,8 @@ ROM_START( stadhr96a )
 	ROM_REGION( 0x400000, "ymz", 0 )
 	ROM_LOAD( "mcm-06.6a",  0x000000, 0x400000,  CRC(fbc178f3) SHA1(f44cb913177b6552b30c139505c3284bc445ba13) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hoops96 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD( "sz00-0.2a", 0x000000, 0x80000, CRC(971b4376) SHA1(e60d8d628bd1dc95d7f2b8840b0b188e68905c12) )
@@ -604,7 +615,8 @@ ROM_START( hoops96 )
 	ROM_REGION( 0x400000, "ymz", 0 )
 	ROM_LOAD( "mce-05.6a",  0x000000, 0x400000,  CRC(e7a9355a) SHA1(039b23666e224c33ebb02baa80e496f8bce0514f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hoops95 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD( "hoops.a2", 0x000000, 0x80000, CRC(02b8c61a) SHA1(ae49f6bd8a3bffa181fa6a2740d92287e9d5dc02) )
@@ -623,7 +635,8 @@ ROM_START( hoops95 )
 	ROM_REGION( 0x400000, "ymz", 0 )
 	ROM_LOAD( "mce-05.6a",  0x000000, 0x400000,  CRC(e7a9355a) SHA1(039b23666e224c33ebb02baa80e496f8bce0514f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ddream95 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD( "rl00-2.2a", 0x000000, 0x80000, CRC(07645092) SHA1(5f24bd6102b7e6212888b703f86bed5a19e08e85) )
@@ -642,6 +655,7 @@ ROM_START( ddream95 )
 	ROM_REGION( 0x400000, "ymz", 0 )
 	ROM_LOAD( "mce-05.6a",  0x000000, 0x400000,  CRC(e7a9355a) SHA1(039b23666e224c33ebb02baa80e496f8bce0514f) )
 ROM_END
+#endif
 
 ROM_START( skullfng )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -667,6 +681,7 @@ ROM_START( skullfng )
 	ROM_LOAD_OPTIONAL( "skullfng.eeprom",  0x00, 0x80, CRC(240d882e) SHA1(3c1a15ccac91d95b02a8c54b051aa64ff28ce2ab) )
 ROM_END
 
+#if 0
 ROM_START( skullfngj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD32_WORD( "sh00-0.2a", 0x000000, 0x80000, CRC(e50358e8) SHA1(e66ac5e1b16273cb905254c99b2bce435145a414) )
@@ -690,7 +705,7 @@ ROM_START( skullfngj )
 	ROM_REGION( 0x80, "defaults", ROMREGION_ERASE00 )
 	ROM_LOAD_OPTIONAL( "skullfng.eeprom",  0x00, 0x80, CRC(240d882e) SHA1(3c1a15ccac91d95b02a8c54b051aa64ff28ce2ab) )
 ROM_END
-
+#endif
 /***************************************************************************/
 
 static void descramble_sound( running_machine *machine )
@@ -721,6 +736,7 @@ static void descramble_sound( running_machine *machine )
 	free (buf1);
 }
 
+#if 0
 static READ32_HANDLER( avengrgs_speedup_r )
 {
 	UINT32 a=mlc_ram[0x89a0/4];
@@ -730,7 +746,8 @@ static READ32_HANDLER( avengrgs_speedup_r )
 
 	return a;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( avengrgs )
 {
 	// init options
@@ -744,6 +761,7 @@ static DRIVER_INIT( avengrgs )
 	memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x01089a0, 0x01089a3, 0, 0, avengrgs_speedup_r );
 	descramble_sound(machine);
 }
+#endif
 
 static DRIVER_INIT( mlc )
 {
@@ -758,12 +776,12 @@ static DRIVER_INIT( mlc )
 
 /***************************************************************************/
 
-GAME( 1995, avengrgs, 0,        avengrgs, mlc, avengrgs, ROT0,   "Data East Corporation", "Avengers In Galactic Storm (US)", 0 )
-GAME( 1995, avengrgsj,avengrgs, avengrgs, mlc, avengrgs, ROT0,   "Data East Corporation", "Avengers In Galactic Storm (Japan)", 0 )
-GAME( 1996, stadhr96, 0,        mlc_6bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Stadium Hero 96 (Version EAD)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1996, stadhr96a,stadhr96, mlc_6bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Stadium Hero 96 (Version EAJ)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1995, avengrgs, 0,        avengrgs, mlc, avengrgs, ROT0,   "Data East Corporation", "Avengers In Galactic Storm (US)", 0 )
+//GAME( 1995, avengrgsj,avengrgs, avengrgs, mlc, avengrgs, ROT0,   "Data East Corporation", "Avengers In Galactic Storm (Japan)", 0 )
+//GAME( 1996, stadhr96, 0,        mlc_6bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Stadium Hero 96 (Version EAD)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
+//GAME( 1996, stadhr96a,stadhr96, mlc_6bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Stadium Hero 96 (Version EAJ)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
 GAME( 1996, skullfng, 0,        mlc_6bpp, mlc, mlc,      ROT270, "Data East Corporation", "Skull Fang (World)", 0 ) /* Version 1.13, Europe, Master 96.02.19 */
-GAME( 1996, skullfngj,skullfng, mlc_6bpp, mlc, mlc,      ROT270, "Data East Corporation", "Skull Fang (Japan)", 0 ) /* Version 1.09, Japan, Master 96.02.08 */
-GAME( 1996, hoops96,  0,        mlc_5bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Hoops '96 (Europe/Asia 2.0)", 0 )
-GAME( 1995, ddream95, hoops96,  mlc_5bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Dunk Dream '95 (Japan 1.4 EAM)", 0 )
-GAME( 1995, hoops95,  hoops96,  mlc_5bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Hoops (Europe/Asia 1.7)", 0 )
+//GAME( 1996, skullfngj,skullfng, mlc_6bpp, mlc, mlc,      ROT270, "Data East Corporation", "Skull Fang (Japan)", 0 ) /* Version 1.09, Japan, Master 96.02.08 */
+//GAME( 1996, hoops96,  0,        mlc_5bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Hoops '96 (Europe/Asia 2.0)", 0 )
+//GAME( 1995, ddream95, hoops96,  mlc_5bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Dunk Dream '95 (Japan 1.4 EAM)", 0 )
+//GAME( 1995, hoops95,  hoops96,  mlc_5bpp, mlc, mlc,      ROT0,   "Data East Corporation", "Hoops (Europe/Asia 1.7)", 0 )

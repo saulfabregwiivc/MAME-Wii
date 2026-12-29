@@ -709,7 +709,7 @@ static INPUT_PORTS_START( tubep )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNUSED )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:6,5")
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:6,5")
 	PORT_DIPSETTING(    0x03, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
@@ -751,7 +751,7 @@ static INPUT_PORTS_START( tubep )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( tubepb )
 	PORT_INCLUDE(tubep )
 
@@ -765,7 +765,7 @@ static INPUT_PORTS_START( tubepb )
 	PORT_DIPSETTING(    0x10, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( rjammer )
 	PORT_START("P1")
@@ -945,7 +945,7 @@ static MACHINE_DRIVER_START( tubep )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.10)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( tubepb )
 	MDRV_IMPORT_FROM( tubep )
 
@@ -953,7 +953,7 @@ static MACHINE_DRIVER_START( tubepb )
 	MDRV_CPU_PROGRAM_MAP(nsc_map)
 	MDRV_CPU_VBLANK_INT("screen", nmi_line_pulse)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( rjammer )
 
@@ -1073,7 +1073,7 @@ ROM_START( tubep )
 	ROM_LOAD( "tp-1.c13", 0x0020, 0x0020, CRC(cd0910d6) SHA1(1e6dae16115d5a03bbaf76c695327a06eb6da602) ) /* color control prom */
 ROM_END
 
-
+#if 0
 ROM_START( tubepb )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* Z80 (master) cpu code */
 	ROM_LOAD( "a15.bin", 0x0000, 0x1000, CRC(806370a8) SHA1(c1915fae15bd766ffbd3c47d65ade51d36117eb8) )
@@ -1143,7 +1143,7 @@ ROM_START( tubepb )
 	ROM_LOAD( "prom6331.b", 0x0000, 0x0020, CRC(ac7e582f) SHA1(9d8f9eda7130b49b91d9c63bafa119b2a91eeda0) ) /* text and sprites palette */
 	ROM_LOAD( "prom6331.a", 0x0020, 0x0020, CRC(cd0910d6) SHA1(1e6dae16115d5a03bbaf76c695327a06eb6da602) ) /* color control prom */
 ROM_END
-
+#endif
 
 ROM_START( rjammer )
 	ROM_REGION( 0x10000,"maincpu", 0 ) /* Z80 (master) cpu code */
@@ -1209,5 +1209,5 @@ ROM_END
 
 /*     year  rom      parent  machine  inp   init */
 GAME( 1984, tubep,   0,      tubep,   tubep,   0, ROT0, "Nichibutsu + Fujitek", "Tube Panic", GAME_SUPPORTS_SAVE )
-GAME( 1984, tubepb,  tubep,  tubepb,  tubepb,  0, ROT0, "bootleg", "Tube Panic (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, tubepb,  tubep,  tubepb,  tubepb,  0, ROT0, "bootleg", "Tube Panic (bootleg)", GAME_SUPPORTS_SAVE )
 GAME( 1984, rjammer, 0,      rjammer, rjammer, 0, ROT0, "Nichibutsu + Alice", "Roller Jammer", GAME_SUPPORTS_SAVE )

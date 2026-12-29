@@ -288,33 +288,43 @@ static int h8_get_priority(h83xx_state *h8, UINT8 bit)
 	switch(bit)
 	{
 	case 12: // IRQ0
-		if (h8->per_regs[0xF8]&0x80) res = 1; break;
+		if (h8->per_regs[0xF8]&0x80) res = 1; 
+		break;
 	case 13: // IRQ1
-		if (h8->per_regs[0xF8]&0x40) res = 1; break;
+		if (h8->per_regs[0xF8]&0x40) res = 1; 
+		break;
 	case 14: // IRQ2
 	case 15: // IRQ3
-		if (h8->per_regs[0xF8]&0x20) res = 1; break;
+		if (h8->per_regs[0xF8]&0x20) res = 1; 
+		break;
 	case 16: // IRQ4
 	case 17: // IRQ5
-		if (h8->per_regs[0xF8]&0x10) res = 1; break;
+		if (h8->per_regs[0xF8]&0x10) res = 1; 
+		break;
 	case 53: // SCI0 Rx
 		if (!(h8->per_regs[0xB2]&0x40)) res = -2;
-		else if (h8->per_regs[0xF9]&0x08) res = 1; break;
+		else if (h8->per_regs[0xF9]&0x08) res = 1; 
+		break;
 	case 54: // SCI0 Tx Empty
 		if (!(h8->per_regs[0xB2]&0x80)) res = -2;
-		else if (h8->per_regs[0xF9]&0x08) res = 1; break;
+		else if (h8->per_regs[0xF9]&0x08) res = 1; 
+		break;
 	case 55: // SCI0 Tx End
 		if (!(h8->per_regs[0xB2]&0x04)) res = -2;
-		else if (h8->per_regs[0xF9]&0x08) res = 1; break;
+		else if (h8->per_regs[0xF9]&0x08) res = 1; 
+		break;
 	case 57: // SCI1 Rx
 		if (!(h8->per_regs[0xBA]&0x40)) res = -2;
-		else if (h8->per_regs[0xF9]&0x04) res = 1; break;
+		else if (h8->per_regs[0xF9]&0x04) res = 1; 
+		break;
 	case 58: // SCI1 Tx Empty
 		if (!(h8->per_regs[0xBA]&0x80)) res = -2;
-		else if (h8->per_regs[0xF9]&0x04) res = 1; break;
+		else if (h8->per_regs[0xF9]&0x04) res = 1; 
+		break;
 	case 59: // SCI1 Tx End
 		if (!(h8->per_regs[0xBA]&0x04)) res = -2;
-		else if (h8->per_regs[0xF9]&0x04) res = 1; break;
+		else if (h8->per_regs[0xF9]&0x04) res = 1; 
+		break;
 	}
 	return res;
 }

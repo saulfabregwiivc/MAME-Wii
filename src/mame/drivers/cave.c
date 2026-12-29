@@ -251,9 +251,8 @@ static READ16_HANDLER( soundlatch_ack_r )
 		soundbuf.len--;
 		return data;
 	}
-	else
-	{	logerror("CPU #1 - PC %04X: Sound Buffer 2 Underflow Error\n",cpu_get_pc(space->cpu));
-		return 0xff;	}
+	logerror("CPU #1 - PC %04X: Sound Buffer 2 Underflow Error\n",cpu_get_pc(space->cpu));
+	return 0xff;
 }
 
 
@@ -277,10 +276,12 @@ static WRITE8_HANDLER( soundlatch_ack_w )
 
 ***************************************************************************/
 
+static const UINT8 cave_default_eeprom_type2[16] =	{0x00,0x0C,0xFF,0xFB,0xFF,0xFF,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};  /* Esprade, DonPachi, DDonPachi */
+#if 0
 static const UINT8 cave_default_eeprom_type1[16] =	{0x00,0x0C,0x11,0x0D,0xFF,0xFF,0xFF,0xFF,0x00,0x00,0x11,0x11,0xFF,0xFF,0xFF,0xFF};  /* DFeveron, Guwange */
 static const UINT8 cave_default_eeprom_type1feversos[18] =	{0x00,0x0C,0x16,0x27,0xFF,0xFF,0xFF,0xFF,0x00,0x00,0x11,0x11,0xFF,0xFF,0xFF,0xFF,0x05,0x19};  /* Fever SOS (code checks for the 0x0519 or it won't boot) */
-static const UINT8 cave_default_eeprom_type2[16] =	{0x00,0x0C,0xFF,0xFB,0xFF,0xFF,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};  /* Esprade, DonPachi, DDonPachi */
 static const UINT8 cave_default_eeprom_type3[16] =	{0x00,0x03,0x08,0x00,0xFF,0xFF,0xFF,0xFF,0x08,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF};  /* UoPoko */
+#endif
 static const UINT8 cave_default_eeprom_type4[16] =	{0xF3,0xFE,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};  /* Hotdog Storm */
 static const UINT8 cave_default_eeprom_type5[16] =	{0xED,0xFF,0x00,0x00,0x12,0x31,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};  /* Mazinger Z (6th byte is country code) */
 static const UINT8 cave_default_eeprom_type6[18] =	{0xa5,0x00,0xa5,0x00,0xa5,0x00,0xa5,0x00,0xa5,0x01,0xa5,0x01,0xa5,0x04,0xa5,0x01,0xa5,0x02};	/* Sailor Moon (last byte is country code) */
@@ -337,6 +338,7 @@ static WRITE16_HANDLER( hotdogst_eeprom_msb_w )
 	}
 }
 
+#if 0
 static WRITE16_HANDLER( cave_eeprom_lsb_w )
 {
 	if (data & ~0x00ef)
@@ -359,8 +361,9 @@ static WRITE16_HANDLER( cave_eeprom_lsb_w )
 		eeprom_set_clock_line((data & 0x40) ? ASSERT_LINE : CLEAR_LINE );
 	}
 }
-
+#endif
 /*  - No eeprom or lockouts */
+#if 0
 static WRITE16_HANDLER( gaia_coin_lsb_w )
 {
 	if ( ACCESSING_BITS_0_7 )  // odd address
@@ -369,6 +372,7 @@ static WRITE16_HANDLER( gaia_coin_lsb_w )
 		coin_counter_w(0, data & 0x0001);
 	}
 }
+#endif
 
 /*  - No coin lockouts
     - Writing 0xcf00 shouldn't send a 1 bit to the eeprom   */
@@ -413,6 +417,7 @@ static NVRAM_HANDLER( cave )
 	}
 }
 
+#if 0
 static const eeprom_interface eeprom_interface_93C46_8bit =
 {
 	7,				// address bits 7
@@ -426,7 +431,9 @@ static const eeprom_interface eeprom_interface_93C46_8bit =
 //  "*10001xxxx"    // write all    1 00 01xxxx dddddddddddddddd
 //  "*10010xxxx"    // erase all    1 00 10xxxx
 };
+#endif
 
+#if 0
 static NVRAM_HANDLER( korokoro )
 {
 	if (read_or_write)
@@ -443,7 +450,7 @@ static NVRAM_HANDLER( korokoro )
 		}
 	}
 }
-
+#endif
 
 
 /***************************************************************************
@@ -461,7 +468,7 @@ static NVRAM_HANDLER( korokoro )
 /***************************************************************************
                                 Dangun Feveron
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( dfeveron_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM															// RAM
@@ -481,7 +488,7 @@ static ADDRESS_MAP_START( dfeveron_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xb00002, 0xb00003) AM_READ_PORT("IN1")											// Inputs + EEPROM
 	AM_RANGE(0xc00000, 0xc00001) AM_WRITE(cave_eeprom_msb_w)									// EEPROM
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Dodonpachi
@@ -587,7 +594,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                     Gaia Crusaders
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( gaia_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM															// RAM
@@ -612,12 +619,12 @@ static ADDRESS_MAP_START( gaia_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd00014, 0xd00015) AM_READ_PORT("DSW")											// Dips
 	AM_RANGE(0xd00014, 0xd00015) AM_WRITE(watchdog_reset16_w)									// Watchdog?
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                     Guwange
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( guwange_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x200000, 0x20ffff) AM_RAM															// RAM
@@ -639,7 +646,7 @@ static ADDRESS_MAP_START( guwange_map, ADDRESS_SPACE_PROGRAM, 16 )
 //  AM_RANGE(0xd00012, 0xd00013) AM_WRITE(SMH_NOP)                                              // ?
 //  AM_RANGE(0xd00014, 0xd00015) AM_WRITE(SMH_NOP)                                              // ? $800068 in dfeveron ? probably Watchdog
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Hotdog Storm
@@ -671,7 +678,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                Koro Koro Quest
 ***************************************************************************/
-
+#if 0
 static UINT16 leds[2];
 
 static void show_leds(void)
@@ -680,7 +687,8 @@ static void show_leds(void)
 //  popmessage("led %04X eep %02X",leds[0],(leds[1] >> 8) & ~0x70);
 #endif
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( korokoro_leds_w )
 {
 	COMBINE_DATA( &leds[0] );
@@ -703,9 +711,11 @@ static WRITE16_HANDLER( korokoro_leds_w )
 
 	show_leds();
 }
-
+#endif
+#if 0
 static int hopper;
-
+#endif
+#if 0
 static WRITE16_HANDLER( korokoro_eeprom_msb_w )
 {
 	if (data & ~0x7000)
@@ -729,12 +739,14 @@ static WRITE16_HANDLER( korokoro_eeprom_msb_w )
 		eeprom_set_clock_line((data & 0x2000) ? ASSERT_LINE : CLEAR_LINE );
 	}
 }
-
+#endif
+#if 0
 static CUSTOM_INPUT( korokoro_hopper_r )
 {
 	return hopper ? 1 : 0;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( korokoro_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM																		// ROM
 //  AM_RANGE(0x100000, 0x107fff) AM_READ(SMH_RAM)                                                           // Layer 0
@@ -756,7 +768,7 @@ static ADDRESS_MAP_START( korokoro_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x28000c, 0x28000d) AM_WRITE(SMH_NOP)															// 0 (watchdog?)
 	AM_RANGE(0x300000, 0x30ffff) AM_RAM																		// RAM
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
                                 Mazinger Z
@@ -927,7 +939,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                     Uo Poko
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( uopoko_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM															// RAM
@@ -943,7 +955,7 @@ static ADDRESS_MAP_START( uopoko_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x900002, 0x900003) AM_READ_PORT("IN1")											// Inputs + EEPROM
 	AM_RANGE(0xa00000, 0xa00001) AM_WRITE(cave_eeprom_msb_w)									// EEPROM
 ADDRESS_MAP_END
-
+#endif
 
 
 /***************************************************************************
@@ -1227,6 +1239,7 @@ static INPUT_PORTS_START( cave )
 INPUT_PORTS_END
 
 /* Gaia Crusaders, no EEPROM. Has DIPS */
+#if 0
 static INPUT_PORTS_START( gaia )
 	PORT_INCLUDE( cave )
 
@@ -1280,7 +1293,7 @@ static INPUT_PORTS_START( gaia )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
@@ -1310,7 +1323,8 @@ static INPUT_PORTS_START( gaia )
 	PORT_DIPSETTING(      0x4000, DEF_STR( Very_Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( theroes )
 	PORT_INCLUDE( gaia )
 
@@ -1331,6 +1345,7 @@ static INPUT_PORTS_START( theroes )
 	PORT_DIPSETTING(      0x4000, DEF_STR( Medium_Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
 INPUT_PORTS_END
+#endif
 
 /* Mazinger Z (has region stored in Eeprom) */
 static INPUT_PORTS_START( mazinger )
@@ -1368,6 +1383,7 @@ static INPUT_PORTS_START( metmqstr )
 INPUT_PORTS_END
 
 /* Different layout */
+#if 0
 static INPUT_PORTS_START( guwange )
 	PORT_START("IN0")	// IN0 - Player 1 & 2
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_START1 )
@@ -1405,8 +1421,8 @@ static INPUT_PORTS_START( guwange )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( korokoro )
 	PORT_START("IN0")	// IN0
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_COIN1 ) PORT_IMPULSE(10)	// bit 0x0010 of leds (coin)
@@ -1444,7 +1460,7 @@ static INPUT_PORTS_START( korokoro )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
 
@@ -1520,7 +1536,7 @@ static const gfx_layout layout_sprites =
 /***************************************************************************
                                 Dangun Feveron
 ***************************************************************************/
-
+#if 0
 static GFXDECODE_START( dfeveron )
 	/* There are only $800 colors here, the first half for sprites
        the second half for tiles. We use $8000 virtual colors instead
@@ -1531,7 +1547,7 @@ static GFXDECODE_START( dfeveron )
 	GFXDECODE_ENTRY( "gfx2", 0, layout_8x8x4,	0x4400, 0x40 ) // [0] Layer 0
 	GFXDECODE_ENTRY( "gfx3", 0, layout_8x8x4,	0x4400, 0x40 ) // [1] Layer 1
 GFXDECODE_END
-
+#endif
 /***************************************************************************
                                 Dodonpachi
 ***************************************************************************/
@@ -1595,12 +1611,12 @@ GFXDECODE_END
 /***************************************************************************
                                 Koro Koro Quest
 ***************************************************************************/
-
+#if 0
 static GFXDECODE_START( korokoro )
 //    "gfx1"                                       // Sprites
 	GFXDECODE_ENTRY( "gfx2", 0, layout_8x8x4,	0x4400, 0x40 ) // [0] Layer 0
 GFXDECODE_END
-
+#endif
 /***************************************************************************
                                 Mazinger Z
 ***************************************************************************/
@@ -1649,12 +1665,12 @@ GFXDECODE_END
 /***************************************************************************
                                 Uo Poko
 ***************************************************************************/
-
+#if 0
 static GFXDECODE_START( uopoko )
 //    "gfx1"                                       // Sprites
 	GFXDECODE_ENTRY( "gfx2", 0, layout_8x8x8,	0x4000, 0x40 ) // [0] Layer 0
 GFXDECODE_END
-
+#endif
 
 /***************************************************************************
 
@@ -1703,7 +1719,7 @@ static const ym2203_interface ym2203_config =
 /***************************************************************************
                                 Dangun Feveron
 ***************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( dfeveron )
 
 	/* basic machine hardware */
@@ -1737,7 +1753,7 @@ static MACHINE_DRIVER_START( dfeveron )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                 Dodonpachi
@@ -1864,7 +1880,7 @@ MACHINE_DRIVER_END
 /***************************************************************************
                                     Gaia Crusaders
 ***************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( gaia )
 
 	/* basic machine hardware */
@@ -1897,12 +1913,12 @@ static MACHINE_DRIVER_START( gaia )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                     Guwange
 ***************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( guwange )
 
 	/* basic machine hardware */
@@ -1936,6 +1952,7 @@ static MACHINE_DRIVER_START( guwange )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 /***************************************************************************
                                 Hotdog Storm
@@ -1994,7 +2011,7 @@ MACHINE_DRIVER_END
 /***************************************************************************
                                Koro Koro Quest
 ***************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( korokoro )
 
 	/* basic machine hardware */
@@ -2028,7 +2045,7 @@ static MACHINE_DRIVER_START( korokoro )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                 Mazinger Z
@@ -2259,7 +2276,7 @@ MACHINE_DRIVER_END
 /***************************************************************************
                                 Uo Poko
 ***************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( uopoko )
 
 	/* basic machine hardware */
@@ -2292,7 +2309,7 @@ static MACHINE_DRIVER_START( uopoko )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -2448,7 +2465,7 @@ Board:  CV01
 OSC:    28.0, 16.0, 16.9 MHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( dfeveron )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "cv01-u34.bin", 0x000000, 0x080000, CRC(be87f19d) SHA1(595239245df3835cdf5a99a6c62480465558d8d3) )
@@ -2467,6 +2484,7 @@ ROM_START( dfeveron )
 	ROM_REGION( 0x400000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "cv01-u19.bin", 0x000000, 0x400000, CRC(5f5514da) SHA1(53f27364aee544572a82649c9ff29bacc642b732) )
 ROM_END
+#endif
 
 /*
 
@@ -2551,7 +2569,7 @@ There is some "engrish" story inside the UD image but this is NOT
 present in the japanese images...
 
 */
-
+#if 0
 ROM_START( feversos )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "cv01-u34.sos", 0x000000, 0x080000, CRC(24ef3ce6) SHA1(42799eebbb2686a837b8972aec684143deadca59) )
@@ -2570,6 +2588,7 @@ ROM_START( feversos )
 	ROM_REGION( 0x400000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "cv01-u19.bin", 0x000000, 0x400000, CRC(5f5514da) SHA1(53f27364aee544572a82649c9ff29bacc642b732) )
 ROM_END
+#endif
 
 /***************************************************************************
 
@@ -2609,7 +2628,7 @@ ROM_START( ddonpach )
 	ROM_LOAD( "u7.bin", 0x200000, 0x200000, CRC(795b17d5) SHA1(cbfc29f1df9600c82e0fdae00edd00da5b73e14c) )
 ROM_END
 
-
+#if 0
 ROM_START( ddonpachj )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u27.bin", 0x000000, 0x080000, CRC(2432ff9b) SHA1(fbc826c30553f6553ead40b312b73c049e8f4bf6) )
@@ -2634,7 +2653,7 @@ ROM_START( ddonpachj )
 	ROM_LOAD( "u6.bin", 0x000000, 0x200000, CRC(9dfdafaf) SHA1(f5cb450cdc78a20c3a74c6dac05c9ac3cba08327) )
 	ROM_LOAD( "u7.bin", 0x200000, 0x200000, CRC(795b17d5) SHA1(cbfc29f1df9600c82e0fdae00edd00da5b73e14c) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2702,6 +2721,7 @@ ROM_START( donpachi )
 	ROM_LOAD( "atdp.u33", 0x140000, 0x200000, CRC(d749de00) SHA1(64a0acc23eb2515e7d0459f0289919e083c63afc) )
 ROM_END
 
+#if 0
 ROM_START( donpachij )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "prg.u29",     0x00000, 0x80000, CRC(6be14af6) SHA1(5b1158071f160efeded816ae4c4edca1d00d6e05) )
@@ -2728,7 +2748,8 @@ ROM_START( donpachij )
 	ROM_LOAD( "atdp.u32", 0x040000, 0x100000, CRC(0d89fcca) SHA1(e16ed15fa5e72537822f7b37e83ccfed0fa87338) )
 	ROM_LOAD( "atdp.u33", 0x140000, 0x200000, CRC(d749de00) SHA1(64a0acc23eb2515e7d0459f0289919e083c63afc) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( donpachikr )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "prgk.u26",    0x00000, 0x80000, CRC(bbaf4c8b) SHA1(0f9d42c8c4c5b69e3d39bf768bc4b663f66b4f36) )
@@ -2755,7 +2776,8 @@ ROM_START( donpachikr )
 	ROM_LOAD( "atdp.u32", 0x040000, 0x100000, CRC(0d89fcca) SHA1(e16ed15fa5e72537822f7b37e83ccfed0fa87338) )
 	ROM_LOAD( "atdp.u33", 0x140000, 0x200000, CRC(d749de00) SHA1(64a0acc23eb2515e7d0459f0289919e083c63afc) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( donpachihk )
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "37.u29",    0x00000, 0x80000, CRC(71f39f30) SHA1(08a028208f21c073d450a29061604f27775786a8) )
@@ -2782,7 +2804,7 @@ ROM_START( donpachihk )
 	ROM_LOAD( "atdp.u32", 0x040000, 0x100000, CRC(0d89fcca) SHA1(e16ed15fa5e72537822f7b37e83ccfed0fa87338) )
 	ROM_LOAD( "atdp.u33", 0x140000, 0x200000, CRC(d749de00) SHA1(64a0acc23eb2515e7d0459f0289919e083c63afc) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2819,6 +2841,7 @@ ROM_START( esprade )
 	ROM_LOAD( "u19.bin", 0x000000, 0x400000, CRC(f54b1cab) SHA1(34d70bb5798de85d892c062001d9ac1d6604fd9f) )
 ROM_END
 
+#if 0
 ROM_START( espradej )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u42.bin", 0x000000, 0x080000, CRC(75d03c42) SHA1(1c176185b6f1531752b633a97f705ffa0cfeb5ad) )
@@ -2844,7 +2867,8 @@ ROM_START( espradej )
 	ROM_REGION( 0x400000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "u19.bin", 0x000000, 0x400000, CRC(f54b1cab) SHA1(34d70bb5798de85d892c062001d9ac1d6604fd9f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( espradejo )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u42.old", 0x000000, 0x080000, CRC(0718c7e5) SHA1(c7d1f30bd2ef363cad15b6918f9980312a15809a) )
@@ -2870,7 +2894,7 @@ ROM_START( espradejo )
 	ROM_REGION( 0x400000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "u19.bin", 0x000000, 0x400000, CRC(f54b1cab) SHA1(34d70bb5798de85d892c062001d9ac1d6604fd9f) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -2911,7 +2935,7 @@ Notes:
       HSync        : 15.40kHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( gaia )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "prg1.127", 0x000000, 0x080000, CRC(47b904b2) SHA1(58b9b55f59cf00f70b690a0371096e86f4d723c2) )
@@ -2935,7 +2959,7 @@ ROM_START( gaia )
 	ROM_LOAD( "snd2.454", 0x400000, 0x400000, CRC(329ae1cf) SHA1(0c5e5074a5d8f4fb85ab4893bc953f192dcb301a) )
 	ROM_LOAD( "snd3.455", 0x800000, 0x400000, CRC(4048d64e) SHA1(5e4ec6d37e70484e2fcd04188385e79ef0b53026) )
 ROM_END
-
+#endif
 /*
 Thunder Heroes
 Primetek Investments Ltd. , 2001
@@ -2973,7 +2997,7 @@ Notes:
       VSync 58Hz
       038/013 = Same video chips used on some Banpresto games
 */
-
+#if 0
 ROM_START( theroes )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "t-hero-epm1.u0127", 0x000000, 0x080000, CRC(09db7195) SHA1(6aa5aa80e3b74e405ed8f1b9b801ce4367756986) )
@@ -2997,7 +3021,7 @@ ROM_START( theroes )
 	ROM_LOAD( "crvsaders-snd2.u0454", 0x400000, 0x400000, CRC(329ae1cf) SHA1(0c5e5074a5d8f4fb85ab4893bc953f192dcb301a) )
 	ROM_LOAD( "t-hero-snd3.u0455",    0x800000, 0x400000, CRC(52b0b2c0) SHA1(6e96698905391c21a4fedd60e2768734b58add4e) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3011,7 +3035,7 @@ OSC:    28.0000MHz
         16.9MHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( guwange )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "gu-u0127.bin", 0x000000, 0x080000, CRC(f86b5293) SHA1(f8b1cd77cc25328d5010889850e4b86c27d9e396) )
@@ -3045,7 +3069,7 @@ ROM_START( guwange )
     ROM_LOAD( "u108.bin",    0x0000, 0x0001, NO_DUMP ) /* XC9536-15PC44C Located at U108. */
     ROM_LOAD( "u084.bin",    0x0000, 0x0001, NO_DUMP ) /* XC9536-15PC44C Located at U084. */
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3141,7 +3165,7 @@ MP-001
  GAL16V8H (x5)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( korokoro )
 	ROM_REGION( 0x80000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_WORD_SWAP( "mp-001_ver07.u0130", 0x000000, 0x080000, CRC(86c7241f) SHA1(c9f0ab63c4fe36df1300445e9bb0d5c6a1bb733f) ) // 1xxxxxxxxxxxxxxxxxx = 0xFF
@@ -3156,7 +3180,7 @@ ROM_START( korokoro )
 	ROM_REGION( 0x100000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "mp-001_ver01.u1186", 0x000000, 0x100000, CRC(d16e7c5d) SHA1(1f825ace3ed2e23c8d3212320c4645d3d52214c7) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3295,6 +3319,7 @@ ROM_START( metmqstr )
 	ROM_CONTINUE(           0x040000, 0x100000             )
 ROM_END
 
+#if 0
 ROM_START( nmaster )
 	ROM_REGION( 0x280000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "bp947a_n.u25",0x000000, 0x80000, CRC(748cc514) SHA1(11d882e77a539407c314f087386e50d691a6bc0b) )
@@ -3333,7 +3358,7 @@ ROM_START( nmaster )
 	ROM_LOAD( "bp947a.u37", 0x040000, 0x100000, CRC(c3077c8f) SHA1(0a76316a81b7de78279b859549eb5161a721ac71) )	// FIRST AND SECOND HALF IDENTICAL
 	ROM_CONTINUE(           0x040000, 0x100000             )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3395,6 +3420,7 @@ ROM_START( pwrinst2 )
 	ROM_LOAD( "g02.u56", 0x240000, 0x200000, CRC(9ff50dda) SHA1(1121685e387c20e228032f2b0f5cbb606376fc15) )
 ROM_END
 
+#if 0
 ROM_START( pwrinst2j )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "g02j.u45", 0x000000, 0x80000, CRC(42d0abd7) SHA1(c58861d43c4539ccc8b2f93eabc56aab37d3aa34))
@@ -3440,6 +3466,7 @@ ROM_START( pwrinst2j )
 	ROM_LOAD( "g02.u55", 0x040000, 0x200000, CRC(2d102898) SHA1(bd81f4cd2ba100707db0c5bb1419f0b23c998574) )
 	ROM_LOAD( "g02.u56", 0x240000, 0x200000, CRC(9ff50dda) SHA1(1121685e387c20e228032f2b0f5cbb606376fc15) )
 ROM_END
+#endif
 
 /*
 
@@ -3542,6 +3569,7 @@ ROM_START( plegends )
 	ROM_LOAD( "g02.u56", 0x240000, 0x200000, CRC(9ff50dda) SHA1(1121685e387c20e228032f2b0f5cbb606376fc15) )
 ROM_END
 
+#if 0
 ROM_START( plegendsj )
 	ROM_REGION( 0x200000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_BYTE( "prog.u45", 0x000000, 0x80000, CRC(94f53db2) SHA1(34c671f160cfcb7d46cc964731ff2b77dc0be928) )
@@ -3589,7 +3617,7 @@ ROM_START( plegendsj )
 	ROM_LOAD( "g02.u55", 0x040000, 0x200000, CRC(2d102898) SHA1(bd81f4cd2ba100707db0c5bb1419f0b23c998574) )
 	ROM_LOAD( "g02.u56", 0x240000, 0x200000, CRC(9ff50dda) SHA1(1121685e387c20e228032f2b0f5cbb606376fc15) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3683,6 +3711,7 @@ ROM_START( sailormn )
 	ROM_RELOAD(           0x1c0000, 0x080000             )
 ROM_END
 
+#if 0
 ROM_START( sailormno )
 	ROM_REGION( 0x400000, "maincpu", 0 )		/* 68000 code */
 	ROM_LOAD16_WORD_SWAP( "smprg.u45",    0x000000, 0x080000, CRC(234f1152) SHA1(8fc6d4a8995d550862d328011d3357c09334f0fa) )
@@ -3726,7 +3755,7 @@ ROM_START( sailormno )
 	ROM_RELOAD(           0x140000, 0x080000             )
 	ROM_RELOAD(           0x1c0000, 0x080000             )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3735,7 +3764,7 @@ Board: CV02
 OSC:    28.0, 16.0, 16.9 MHz
 
 ***************************************************************************/
-
+#if 0
 ROM_START( uopoko )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u26.int", 0x000000, 0x080000, CRC(b445c9ac) SHA1(4dda1c6e19de629ea4d9061560c32a9f0deabd53) )
@@ -3750,7 +3779,8 @@ ROM_START( uopoko )
 	ROM_REGION( 0x200000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "u4.bin", 0x000000, 0x200000, CRC(a2d0d755) SHA1(f8493ef7f367f3dc2a229ba785ac67bc5c2c54c0) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( uopokoj )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "u26.bin", 0x000000, 0x080000, CRC(e7eec050) SHA1(cf3a77741029f96dbbec5ca7217a1723e4233cff) )
@@ -3765,10 +3795,7 @@ ROM_START( uopokoj )
 	ROM_REGION( 0x200000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "u4.bin", 0x000000, 0x200000, CRC(a2d0d755) SHA1(f8493ef7f367f3dc2a229ba785ac67bc5c2c54c0) )
 ROM_END
-
-
-
-
+#endif
 
 
 /***************************************************************************
@@ -3831,6 +3858,7 @@ static DRIVER_INIT( agallet )
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xb80000, 0xb80001, 0, 0, agallet_irq_cause_r);
 }
 
+#if 0
 static DRIVER_INIT( dfeveron )
 {
 	init_cave(machine);
@@ -3842,7 +3870,8 @@ static DRIVER_INIT( dfeveron )
 	unpack_sprites(machine);
 	cave_kludge = 2;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( feversos )
 {
 	init_cave(machine);
@@ -3854,6 +3883,7 @@ static DRIVER_INIT( feversos )
 	unpack_sprites(machine);
 	cave_kludge = 2;
 }
+#endif
 
 static DRIVER_INIT( ddonpach )
 {
@@ -3902,6 +3932,7 @@ static DRIVER_INIT( esprade )
 #endif
 }
 
+#if 0
 static DRIVER_INIT( gaia )
 {
 	init_cave(machine);
@@ -3912,7 +3943,8 @@ static DRIVER_INIT( gaia )
 	cave_spritetype = 2;	// Normal sprites with different position handling
 	time_vblank_irq = 2000;	/**/
 }
-
+#endif
+#if 0
 static DRIVER_INIT( guwange )
 {
 	init_cave(machine);
@@ -3924,6 +3956,7 @@ static DRIVER_INIT( guwange )
 	esprade_unpack_sprites(machine);
 	time_vblank_irq = 2000;	/**/
 }
+#endif
 
 static DRIVER_INIT( hotdogst )
 {
@@ -4057,6 +4090,7 @@ static DRIVER_INIT( sailormn )
 	time_vblank_irq = 2000;
 }
 
+#if 0
 static DRIVER_INIT( uopoko )
 {
 	init_cave(machine);
@@ -4069,7 +4103,8 @@ static DRIVER_INIT( uopoko )
 	cave_kludge = 2;
 	time_vblank_irq = 2000;	/**/
 }
-
+#endif
+#if 0
 static DRIVER_INIT( korokoro )
 {
 	init_cave(machine);
@@ -4079,6 +4114,7 @@ static DRIVER_INIT( korokoro )
 	unpack_sprites(machine);
 	time_vblank_irq = 2000;	/**/
 }
+#endif
 
 /***************************************************************************
 
@@ -4089,31 +4125,31 @@ static DRIVER_INIT( korokoro )
 ***************************************************************************/
 
 GAME( 1994, pwrinst2, 0,        pwrinst2, metmqstr, pwrinst2, ROT0,   "Atlus/Cave",                           "Power Instinct 2 (US, Ver. 94/04/08)"			, 0 )
-GAME( 1994, pwrinst2j,pwrinst2, pwrinst2, metmqstr, pwrins2j, ROT0,   "Atlus/Cave",                           "Gouketsuji Ichizoku 2 (Japan, Ver. 94/04/08)"		, 0 )
+//GAME( 1994, pwrinst2j,pwrinst2, pwrinst2, metmqstr, pwrins2j, ROT0,   "Atlus/Cave",                           "Gouketsuji Ichizoku 2 (Japan, Ver. 94/04/08)"		, 0 )
 GAME( 1994, mazinger, 0,        mazinger, mazinger, mazinger, ROT90,  "Banpresto/Dynamic Pl. Toei Animation", "Mazinger Z (International/Japan)"			, 0 ) // region in eeprom
 GAME( 1995, donpachi,   0,        donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (US)"						, 0 )
-GAME( 1995, donpachij,  donpachi, donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (Japan)"					, 0 )
-GAME( 1995, donpachikr, donpachi, donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (Korea)"					, 0 )
-GAME( 1995, donpachihk, donpachi, donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (Hong Kong)"					, 0 )
+//GAME( 1995, donpachij,  donpachi, donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (Japan)"					, 0 )
+//GAME( 1995, donpachikr, donpachi, donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (Korea)"					, 0 )
+//GAME( 1995, donpachihk, donpachi, donpachi, cave,     donpachi, ROT270, "Atlus/Cave",                           "DonPachi (Hong Kong)"					, 0 )
 GAME( 1995, metmqstr, 0,        metmqstr, metmqstr, metmqstr, ROT0,   "Banpresto/Pandorabox",                 "Metamoqester (International)"				, 0 )
-GAME( 1995, nmaster,  metmqstr, metmqstr, metmqstr, metmqstr, ROT0,   "Banpresto/Pandorabox",                 "Oni - The Ninja Master (Japan)"				, 0 )
+//GAME( 1995, nmaster,  metmqstr, metmqstr, metmqstr, metmqstr, ROT0,   "Banpresto/Pandorabox",                 "Oni - The Ninja Master (Japan)"				, 0 )
 GAME( 1995, plegends, 0,        pwrinst2, metmqstr, pwrins2j, ROT0,   "Atlus/Cave",                           "Power Instinct Legends (US, Ver. 95/06/20)"		, 0 )
-GAME( 1995, plegendsj,plegends, pwrinst2, metmqstr, pwrins2j, ROT0,   "Atlus/Cave",                           "Gouketsuji Ichizoku Saikyou Densetsu (Japan, Ver. 95/06/20)", 0 )
+//GAME( 1995, plegendsj,plegends, pwrinst2, metmqstr, pwrins2j, ROT0,   "Atlus/Cave",                           "Gouketsuji Ichizoku Saikyou Densetsu (Japan, Ver. 95/06/20)", 0 )
 GAME( 1995, sailormn, 0,        sailormn, sailormn, sailormn, ROT0,   "Banpresto",                            "Pretty Soldier Sailor Moon (JUEHTK, Ver. 95/03/22B)"	, 0 ) // region in eeprom
-GAME( 1995, sailormno,sailormn, sailormn, sailormn, sailormn, ROT0,   "Banpresto",                            "Pretty Soldier Sailor Moon (JUEHTK, Ver. 95/03/22)"	, 0 ) // region in eeprom
+//GAME( 1995, sailormno,sailormn, sailormn, sailormn, sailormn, ROT0,   "Banpresto",                            "Pretty Soldier Sailor Moon (JUEHTK, Ver. 95/03/22)"	, 0 ) // region in eeprom
 GAME( 1996, agallet,  0,        sailormn, sailormn, agallet,  ROT270, "Banpresto / Gazelle",                  "Air Gallet (JUEHTK)"					, 0 ) // board was taiwan, region in eeprom
 GAME( 1996, hotdogst, 0,        hotdogst, cave,     hotdogst, ROT90,  "Marble",                               "Hotdog Storm (International)"				, 0 )
 GAME( 1997, ddonpach, 0,        ddonpach, cave,     ddonpach, ROT270, "Atlus/Cave",                           "DoDonPachi (International, Master Ver. 97/02/05)"	, 0 )
-GAME( 1997, ddonpachj,ddonpach, ddonpach, cave,     ddonpach, ROT270, "Atlus/Cave",                           "DoDonPachi (Japan, Master Ver. 97/02/05)"		, 0 )
-GAME( 1998, dfeveron, feversos, dfeveron, cave,     dfeveron, ROT270, "Cave (Nihon System license)",          "Dangun Feveron (Japan, Ver. 98/09/17)"			, 0 )
-GAME( 1998, feversos, 0,        dfeveron, cave,     feversos, ROT270, "Cave (Nihon System license)",          "Fever SOS (International, Ver. 98/09/25)"		, 0 )
+//GAME( 1997, ddonpachj,ddonpach, ddonpach, cave,     ddonpach, ROT270, "Atlus/Cave",                           "DoDonPachi (Japan, Master Ver. 97/02/05)"		, 0 )
+//GAME( 1998, dfeveron, feversos, dfeveron, cave,     dfeveron, ROT270, "Cave (Nihon System license)",          "Dangun Feveron (Japan, Ver. 98/09/17)"			, 0 )
+//GAME( 1998, feversos, 0,        dfeveron, cave,     feversos, ROT270, "Cave (Nihon System license)",          "Fever SOS (International, Ver. 98/09/25)"		, 0 )
 GAME( 1998, esprade,  0,        esprade,  cave,     esprade,  ROT270, "Atlus/Cave",                           "ESP Ra.De. (International, Ver. 98/04/22)"		, 0 )
-GAME( 1998, espradej, esprade,  esprade,  cave,     esprade,  ROT270, "Atlus/Cave",                           "ESP Ra.De. (Japan, Ver. 98/04/21)"			, 0 )
-GAME( 1998, espradejo,esprade,  esprade,  cave,     esprade,  ROT270, "Atlus/Cave",                           "ESP Ra.De. (Japan, Ver. 98/04/14)"			, 0 )
-GAME( 1998, uopoko,   0,        uopoko,   cave,     uopoko,   ROT0,   "Cave (Jaleco license)",                "Puzzle Uo Poko (International)"				, 0 )
-GAME( 1998, uopokoj,  uopoko,   uopoko,   cave,     uopoko,   ROT0,   "Cave (Jaleco license)",                "Puzzle Uo Poko (Japan)"					, 0 )
-GAME( 1999, guwange,  0,        guwange,  guwange,  guwange,  ROT270, "Atlus/Cave",                           "Guwange (Japan, Master Ver. 99/06/24)"			, 0 )
-GAME( 1999, gaia,     0,        gaia,     gaia,     gaia,     ROT0,   "Noise Factory",                        "Gaia Crusaders",		GAME_IMPERFECT_SOUND ) // cuts out occasionally
-GAME( 2001, theroes,  0,        gaia,     theroes,  gaia,     ROT0,   "Primetek Investments",                 "Thunder Heroes",		GAME_IMPERFECT_SOUND ) // cuts out occasionally
+//GAME( 1998, espradej, esprade,  esprade,  cave,     esprade,  ROT270, "Atlus/Cave",                           "ESP Ra.De. (Japan, Ver. 98/04/21)"			, 0 )
+//GAME( 1998, espradejo,esprade,  esprade,  cave,     esprade,  ROT270, "Atlus/Cave",                           "ESP Ra.De. (Japan, Ver. 98/04/14)"			, 0 )
+//GAME( 1998, uopoko,   0,        uopoko,   cave,     uopoko,   ROT0,   "Cave (Jaleco license)",                "Puzzle Uo Poko (International)"				, 0 )
+//GAME( 1998, uopokoj,  uopoko,   uopoko,   cave,     uopoko,   ROT0,   "Cave (Jaleco license)",                "Puzzle Uo Poko (Japan)"					, 0 )
+//GAME( 1999, guwange,  0,        guwange,  guwange,  guwange,  ROT270, "Atlus/Cave",                           "Guwange (Japan, Master Ver. 99/06/24)"			, 0 )
+//GAME( 1999, gaia,     0,        gaia,     gaia,     gaia,     ROT0,   "Noise Factory",                        "Gaia Crusaders",		GAME_IMPERFECT_SOUND ) // cuts out occasionally
+//GAME( 2001, theroes,  0,        gaia,     theroes,  gaia,     ROT0,   "Primetek Investments",                 "Thunder Heroes",		GAME_IMPERFECT_SOUND ) // cuts out occasionally
 
-GAME( 1999, korokoro, 0,        korokoro, korokoro, korokoro, ROT0,   "Takumi",                               "Koro Koro Quest (Japan)"					, 0 )
+//GAME( 1999, korokoro, 0,        korokoro, korokoro, korokoro, ROT0,   "Takumi",                               "Koro Koro Quest (Japan)"					, 0 )

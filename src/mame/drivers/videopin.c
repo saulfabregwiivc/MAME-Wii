@@ -9,6 +9,7 @@
         - plunger doesn't work in test mode - bug in the game code?
 
 *************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6502/m6502.h"
@@ -390,7 +391,7 @@ ROM_START( videopin )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "9402-01.h4",  0x0000, 0x0100, CRC(b8094b4c) SHA1(82dc6799a19984f3b204ee3aeeb007e55afc8be3) ) /* sync */
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -399,4 +400,4 @@ ROM_END
  *
  *************************************/
 
-GAMEL( 1979, videopin, 0, videopin, videopin, 0, ROT270, "Atari", "Video Pinball", 0, layout_videopin )
+//GAMEL( 1979, videopin, 0, videopin, videopin, 0, ROT270, "Atari", "Video Pinball", 0, layout_videopin )

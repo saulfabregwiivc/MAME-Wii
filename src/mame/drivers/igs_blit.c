@@ -369,9 +369,9 @@ static READ16_HANDLER( igs_##NUM##_dips_r )												\
 // Games have 3 to 5 dips
 IGS_DIPS_R( 3 )
 IGS_DIPS_R( 4 )
+#if 0
 IGS_DIPS_R( 5 )
-
-
+#endif
 
 // Palette r5g5b5
 // offset+0x000: xRRRRRGG
@@ -418,7 +418,7 @@ static void grtwall_decrypt(running_machine *machine)
 	}
 }
 
-
+#if 0
 static void lhb_decrypt(running_machine *machine)
 {
 	int i;
@@ -442,8 +442,8 @@ static void lhb_decrypt(running_machine *machine)
 		src[i] = x;
 	}
 }
-
-
+#endif
+#if 0
 static void drgnwrld_type3_decrypt(running_machine *machine)
 {
 	int i;
@@ -471,7 +471,8 @@ static void drgnwrld_type3_decrypt(running_machine *machine)
 		src[i] = x;
 	}
 }
-
+#endif
+#if 0
 static void drgnwrld_type2_decrypt(running_machine *machine)
 {
 	int i;
@@ -504,7 +505,8 @@ static void drgnwrld_type2_decrypt(running_machine *machine)
 		src[i] = x;
 	}
 }
-
+#endif
+#if 0
 static void drgnwrld_type1_decrypt(running_machine *machine)
 {
 	int i;
@@ -532,7 +534,7 @@ static void drgnwrld_type1_decrypt(running_machine *machine)
 		src[i] = x;
 	}
 }
-
+#endif
 
 static void chmplst2_decrypt(running_machine *machine)
 {
@@ -564,7 +566,7 @@ static void chmplst2_decrypt(running_machine *machine)
 	free(result_data);
 }
 
-
+#if 0
 static void vbowlj_decrypt(running_machine *machine)
 {
 	int i;
@@ -597,8 +599,8 @@ static void vbowlj_decrypt(running_machine *machine)
 	    src[i] = x;
 	  }
 }
-
-
+#endif
+#if 0
 static void dbc_decrypt(running_machine *machine)
 {
 	int i;
@@ -647,7 +649,7 @@ static void dbc_decrypt(running_machine *machine)
 		src[i] = x;
 	}
 }
-
+#endif
 
 /***************************************************************************
 
@@ -671,6 +673,7 @@ static void chmplst2_decrypt_gfx(running_machine *machine)
 	free(result_data);
 }
 
+#if 0
 static void drgnwrld_gfx_decrypt(running_machine *machine)
 {
 	int i;
@@ -685,8 +688,7 @@ static void drgnwrld_gfx_decrypt(running_machine *machine)
 
 	free(result_data);
 }
-
-
+#endif
 
 /***************************************************************************
 
@@ -786,8 +788,7 @@ static READ16_HANDLER( chmplst2_magic_r )
 	return 0;
 }
 
-
-
+#if 0
 static WRITE16_HANDLER( drgnwrld_magic_w )
 {
 	COMBINE_DATA(&igs_magic[offset]);
@@ -812,7 +813,8 @@ static WRITE16_HANDLER( drgnwrld_magic_w )
 			logerror("%06x: warning, writing to igs_magic %02x = %02x\n", cpu_get_pc(space->cpu), igs_magic[0], data);
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( drgnwrld_magic_r )
 {
 	switch(igs_magic[0])
@@ -849,8 +851,7 @@ static READ16_HANDLER( drgnwrld_magic_r )
 
 	return 0;
 }
-
-
+#endif
 
 static WRITE16_HANDLER( grtwall_magic_w )
 {
@@ -915,8 +916,7 @@ static READ16_HANDLER( grtwall_magic_r )
 	return 0;
 }
 
-
-
+#if 0
 static WRITE16_DEVICE_HANDLER( lhb_okibank_w )
 {
 	if (ACCESSING_BITS_8_15)
@@ -929,7 +929,8 @@ static WRITE16_DEVICE_HANDLER( lhb_okibank_w )
 
 //  popmessage("oki %04x",data);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( lhb_inputs_w )
 {
 	COMBINE_DATA(&igs_input_sel);
@@ -946,7 +947,8 @@ static WRITE16_HANDLER( lhb_inputs_w )
 
 //  popmessage("sel2 %02x",igs_input_sel&~0x1f);
 }
-
+#endif
+#if 0
 static READ16_HANDLER( lhb_inputs_r )
 {
 	switch(offset)
@@ -965,9 +967,8 @@ static READ16_HANDLER( lhb_inputs_r )
 	}
 	return 0;
 }
-
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( vbowl_magic_w )
 {
 	COMBINE_DATA(&igs_magic[offset]);
@@ -994,7 +995,8 @@ static WRITE16_HANDLER( vbowl_magic_w )
 			logerror("%06x: warning, writing to igs_magic %02x = %02x\n", cpu_get_pc(space->cpu), igs_magic[0], data);
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( vbowl_magic_r )
 {
 	switch(igs_magic[0])
@@ -1030,9 +1032,8 @@ static READ16_HANDLER( vbowl_magic_r )
 
 	return 0;
 }
-
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( xymg_magic_w )
 {
 	COMBINE_DATA(&igs_magic[offset]);
@@ -1061,7 +1062,8 @@ static WRITE16_HANDLER( xymg_magic_w )
 			logerror("%06x: warning, writing to igs_magic %02x = %02x\n", cpu_get_pc(space->cpu), igs_magic[0], data);
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( xymg_magic_r )
 {
 	switch(igs_magic[0])
@@ -1105,15 +1107,14 @@ static READ16_HANDLER( xymg_magic_r )
 
 	return 0;
 }
-
-
+#endif
 
 /***************************************************************************
 
     Memory Maps
 
 ***************************************************************************/
-
+#if 0
 static ADDRESS_MAP_START( drgnwrld, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x07ffff ) AM_ROM
 	AM_RANGE( 0x100000, 0x103fff ) AM_RAM AM_BASE( &generic_nvram16 ) AM_SIZE( &generic_nvram_size )
@@ -1137,7 +1138,7 @@ static ADDRESS_MAP_START( drgnwrld, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0xa5c000, 0xa5c001 ) AM_WRITE( igs_blit_depth_w )
 	AM_RANGE( 0xa88000, 0xa88001 ) AM_READ( igs_3_dips_r )
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( chmplst2, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x07ffff ) AM_ROM
@@ -1189,14 +1190,17 @@ static ADDRESS_MAP_START( grtwall, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0xa88000, 0xa88001 ) AM_READ( igs_4_dips_r )
 ADDRESS_MAP_END
 
-
 // Only values 0 and 7 are written (1 bit per irq source?)
+#if 0
 static UINT16 lhb_irq_enable;
+#endif
+#if 0
 static WRITE16_HANDLER( lhb_irq_enable_w )
 {
 	COMBINE_DATA( &lhb_irq_enable );
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( lhb, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x010000, 0x010001 ) AM_DEVWRITE( "oki", lhb_okibank_w )
 	AM_RANGE( 0x000000, 0x07ffff ) AM_ROM
@@ -1222,10 +1226,8 @@ static ADDRESS_MAP_START( lhb, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x85c000, 0x85c001 ) AM_WRITE( igs_blit_depth_w )
 	AM_RANGE( 0x888000, 0x888001 ) AM_READ( igs_5_dips_r )
 ADDRESS_MAP_END
-
-
-
-
+#endif
+#if 0
 static READ16_DEVICE_HANDLER( ics2115_word_r )
 {
 	switch(offset)
@@ -1236,7 +1238,8 @@ static READ16_DEVICE_HANDLER( ics2115_word_r )
 	}
 	return 0xff;
 }
-
+#endif
+#if 0
 static WRITE16_DEVICE_HANDLER( ics2115_word_w )
 {
 	switch(offset)
@@ -1250,19 +1253,24 @@ static WRITE16_DEVICE_HANDLER( ics2115_word_w )
 			break;
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( vbowl_unk_r )
 {
 	return 0xffff;
 }
-
+#endif
+#if 0
 static UINT16 *vbowl_trackball;
+#endif
+#if 0
 static VIDEO_EOF( vbowl )
 {
 	vbowl_trackball[0] = vbowl_trackball[1];
 	vbowl_trackball[1] = (input_port_read(machine, "AN1") << 8) | input_port_read(machine, "AN0");
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( vbowl_pen_hi_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1273,12 +1281,14 @@ static WRITE16_HANDLER( vbowl_pen_hi_w )
 	if (data & ~0x7)
 		logerror("%06x: warning, unknown bits written to pen_hi = %04x\n", cpu_get_pc(space->cpu), igs_priority);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( vbowl_link_0_w )	{ }
 static WRITE16_HANDLER( vbowl_link_1_w )	{ }
 static WRITE16_HANDLER( vbowl_link_2_w )	{ }
 static WRITE16_HANDLER( vbowl_link_3_w )	{ }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( vbowl, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x07ffff ) AM_ROM
 	AM_RANGE( 0x100000, 0x103fff ) AM_RAM AM_BASE( &generic_nvram16 ) AM_SIZE( &generic_nvram_size )
@@ -1314,9 +1324,8 @@ static ADDRESS_MAP_START( vbowl, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0xa90000, 0xa90001 ) AM_READ( vbowl_unk_r )
 	AM_RANGE( 0xa98000, 0xa98001 ) AM_READ( vbowl_unk_r )
 ADDRESS_MAP_END
-
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( xymg, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x010000, 0x010001 ) AM_DEVWRITE( "oki", lhb_okibank_w )
 	AM_RANGE( 0x000000, 0x07ffff ) AM_ROM
@@ -1341,15 +1350,14 @@ static ADDRESS_MAP_START( xymg, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x888000, 0x888001 ) AM_READ( igs_3_dips_r )
 	AM_RANGE( 0x1f0000, 0x1f3fff ) AM_RAM AM_BASE( &generic_nvram16 ) AM_SIZE( &generic_nvram_size ) // extra ram
 ADDRESS_MAP_END
-
-
+#endif
 
 /***************************************************************************
 
     Input Ports
 
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( drgnwrldc )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) )
@@ -1444,8 +1452,8 @@ static INPUT_PORTS_START( drgnwrldc )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( drgnwrld )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) )
@@ -1536,7 +1544,7 @@ static INPUT_PORTS_START( drgnwrld )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( chmplst2 )
 	PORT_START("DSW1")
@@ -1666,7 +1674,7 @@ static INPUT_PORTS_START( chmplst2 )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( drgnwrldj )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) )
@@ -1759,7 +1767,7 @@ static INPUT_PORTS_START( drgnwrldj )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_PLAYER(2)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( grtwall )
 	PORT_START("DSW1")
@@ -1843,7 +1851,7 @@ static INPUT_PORTS_START( grtwall )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON3 )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( lhb )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x0f, 0x07, "Pay Out (%)" )
@@ -2018,8 +2026,8 @@ static INPUT_PORTS_START( lhb )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( vbowl )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) )
@@ -2126,8 +2134,8 @@ static INPUT_PORTS_START( vbowl )
 	PORT_START("AN1")
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(30) PORT_KEYDELTA(30) PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( vbowlj )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) )
@@ -2232,8 +2240,8 @@ static INPUT_PORTS_START( vbowlj )
 	PORT_START("AN1")
     PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(30) PORT_KEYDELTA(30) PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( xymg )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Coinage ) )
@@ -2345,8 +2353,7 @@ static INPUT_PORTS_START( xymg )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -2475,7 +2482,7 @@ static MACHINE_DRIVER_START( chmplst2 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 2.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( drgnwrld )
 	MDRV_IMPORT_FROM(igs_base)
 	MDRV_CPU_MODIFY("maincpu")
@@ -2485,7 +2492,7 @@ static MACHINE_DRIVER_START( drgnwrld )
 	MDRV_SOUND_ADD("ym", YM3812, 3579545)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 2.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static INTERRUPT_GEN( grtwall_interrupt )
 {
@@ -2503,8 +2510,7 @@ static MACHINE_DRIVER_START( grtwall )
 	MDRV_CPU_VBLANK_INT_HACK(grtwall_interrupt,2)
 MACHINE_DRIVER_END
 
-
-
+#if 0
 static INTERRUPT_GEN( lhb_interrupt )
 {
 	if (!lhb_irq_enable)
@@ -2519,25 +2525,27 @@ static INTERRUPT_GEN( lhb_interrupt )
 				cpu_set_input_line(device, 5, HOLD_LINE);	break;
 	}
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( lhb )
 	MDRV_IMPORT_FROM(igs_base)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(lhb)
 	MDRV_CPU_VBLANK_INT_HACK(lhb_interrupt,3+1)
 MACHINE_DRIVER_END
-
-
-
+#endif
+#if 0
 static void sound_irq(const device_config *device, int state)
 {
 //   cputag_set_input_line(machine, "maincpu", 3, state);
 }
-
+#endif
+#if 0
 static const ics2115_interface vbowl_ics2115_interface = {
 	sound_irq
 };
-
+#endif
+#if 0
 static INTERRUPT_GEN( vbowl_interrupt )
 {
 	switch (cpu_getiloops(device))
@@ -2549,7 +2557,8 @@ static INTERRUPT_GEN( vbowl_interrupt )
 		case 3:	cpu_set_input_line(device, 3, HOLD_LINE);	break;	// sound
 	}
 }
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( vbowl )
 	MDRV_IMPORT_FROM(igs_base)
 	MDRV_CPU_MODIFY("maincpu")
@@ -2564,17 +2573,15 @@ static MACHINE_DRIVER_START( vbowl )
 	MDRV_SOUND_CONFIG(vbowl_ics2115_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 5.0)
 MACHINE_DRIVER_END
-
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( xymg )
 	MDRV_IMPORT_FROM(igs_base)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(xymg)
 	MDRV_CPU_VBLANK_INT_HACK(grtwall_interrupt,2)
 MACHINE_DRIVER_END
-
-
+#endif
 
 static DRIVER_INIT( chmplst2 )
 {
@@ -2598,6 +2605,7 @@ static DRIVER_INIT( chmplst2 )
 	rom[0x44834/2]	=	0x6034;		// 044834: 6734    beq 4486a  (fills palette with black otherwise)
 }
 
+#if 0
 static DRIVER_INIT( drgnwrld )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2620,7 +2628,8 @@ static DRIVER_INIT( drgnwrld )
 	rom[0x25556/2]	=	0x6000;		// 025556: 6700 E584   beq 23adc    (ASIC12 CHECK PORT ERROR 1)
 	rom[0x2a16c/2]	=	0x606c;		// 02A16C: 676C        beq 2a1da    (ASIC11 CHECK PORT ERROR 2)
 }
-
+#endif
+#if 0
 static DRIVER_INIT( drgnwrldv30 )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2644,7 +2653,8 @@ static DRIVER_INIT( drgnwrldv30 )
 	// different from drgnwrld:
 	rom[0x2a162/2]	=	0x606c;		// 02A162: 676C        beq 2a1d0    (ASIC11 CHECK PORT ERROR 2)
 }
-
+#endif
+#if 0
 static DRIVER_INIT( drgnwrldv21 )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2670,8 +2680,8 @@ static DRIVER_INIT( drgnwrldv21 )
 	rom[0x2766a/2]	=	0x606c;		// ??
 	rom[0x2a830/2]	=	0x606c;		// ??
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( drgnwrldv10c )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2695,7 +2705,8 @@ static DRIVER_INIT( drgnwrldv10c )
 	rom[0x2a23a/2]	=	0x606c;		// 02A23A: 676C        beq 2a2a8    (ASIC11 CHECK PORT ERROR 2)
 
 }
-
+#endif
+#if 0
 static DRIVER_INIT( drgnwrldv11h )
 {
 	drgnwrld_type1_decrypt(machine);
@@ -2704,7 +2715,8 @@ static DRIVER_INIT( drgnwrldv11h )
 	// PROTECTION CHECKS
 	// the protection checks are already pathed out like we do!
 }
-
+#endif
+#if 0
 static DRIVER_INIT( drgnwrldv21j )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2730,7 +2742,8 @@ static DRIVER_INIT( drgnwrldv21j )
 	rom[0x276aa/2]	=	0x606c;		// 0276AA: 676C        beq 27718    (CHECK PORT ERROR 3)
 	rom[0x2a870/2]	=	0x606c;		// 02A870: 676C        beq 2a8de    (ASIC11 CHECK PORT ERROR 2)
 }
-
+#endif
+#if 0
 static DRIVER_INIT( drgnwrldv20j )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2757,7 +2770,7 @@ static DRIVER_INIT( drgnwrldv20j )
 	rom[0x276a0/2]	=	0x606c;		// 0276A0: 676C        beq 2770e    (CHECK PORT ERROR 3)
 	rom[0x2a86e/2]	=	0x606c;		// 02A86E: 676C        beq 2a8dc    (ASIC11 CHECK PORT ERROR 2)
 }
-
+#endif
 
 static DRIVER_INIT( grtwall )
 {
@@ -2781,6 +2794,7 @@ static DRIVER_INIT( grtwall )
 	rom[0x3052e/2]	=	0x6036;		// 03052E: 6736         beq 30566  (fills palette with green otherwise)
 }
 
+#if 0
 static DRIVER_INIT( lhb )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2790,7 +2804,8 @@ static DRIVER_INIT( lhb )
 	// PROTECTION CHECKS
 	rom[0x2eef6/2]	=	0x4e75;		// 02EEF6: 4E56 FE00    link A6, #-$200  (fills palette with pink otherwise)
 }
-
+#endif
+#if 0
 static DRIVER_INIT( lhba )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2800,7 +2815,8 @@ static DRIVER_INIT( lhba )
 	// PROTECTION CHECKS
 	rom[0x2e988/2]	=	0x4e75;		// 02E988: 4E56 FE00    link A6, #-$200  (fills palette with pink otherwise)
 }
-
+#endif
+#if 0
 static DRIVER_INIT( vbowl )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2821,7 +2837,8 @@ static DRIVER_INIT( vbowl )
 	// PROTECTION CHECKS
 	rom[0x3764/2] = 0x4e75;	// 003764: 4E56 0000 link    A6, #$0
 }
-
+#endif
+#if 0
 static DRIVER_INIT( vbowlj )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2839,9 +2856,8 @@ static DRIVER_INIT( vbowlj )
 	// PROTECTION CHECKS
 	rom[0x37b4/2] = 0x4e75;	// 0037B4: 4E56 0000 link    A6, #$0
 }
-
-
-
+#endif
+#if 0
 static DRIVER_INIT( xymg )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2874,7 +2890,8 @@ static DRIVER_INIT( xymg )
 	rom[0x5f8d8/2]	=	0x6036;		// 05F8D8: 6736         beq 5f910 (fills palette with red otherwise)
 	rom[0x64836/2]	=	0x6036;		// 064836: 6736         beq 6486e (fills palette with red otherwise)
 }
-
+#endif
+#if 0
 static DRIVER_INIT( dbc )
 {
 	UINT16 *rom = (UINT16 *) memory_region(machine, "maincpu");
@@ -2901,7 +2918,7 @@ static DRIVER_INIT( dbc )
 	// Fix for the palette fade on title screen
 //  rom[0x19E90/2]  =   0x00ff;
 }
-
+#endif
 /***************************************************************************
 
     ROMs Loading
@@ -2987,7 +3004,7 @@ Notes:
   PCB serial number is: 0105-5
 
 ***************************************************************************/
-
+#if 0
 ROM_START( drgnwrld )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "chinadr-v0400.u3", 0x00000, 0x80000, CRC(a6daa2b8) SHA1(0cbfd001c1fd82a6385453d1c2a808add67746af) )
@@ -2998,7 +3015,7 @@ ROM_START( drgnwrld )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "igs-s0302.u43", 0x00000, 0x40000, CRC(fde63ce1) SHA1(cc32d2cace319fe4d5d0aa96d7addb2d1def62f2) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Dragon World (World, V0300)
@@ -3012,7 +3029,7 @@ ROMs:
   1x MX27C4096 (main)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( drgnwrldv30 )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "chinadr-v0300.u3", 0x00000, 0x80000, CRC(5ac243e5) SHA1(50cccff0307239187ac2b65331ad2bcc666f8033) )
@@ -3023,7 +3040,8 @@ ROM_START( drgnwrldv30 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "igs-s0302.u43", 0x00000, 0x40000, CRC(fde63ce1) SHA1(cc32d2cace319fe4d5d0aa96d7addb2d1def62f2) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( drgnwrldv21 )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "china-dr-v-0210.u3", 0x00000, 0x80000, CRC(60c2b018) SHA1(58563e3ccb51bd9d8362aa17c23743bb5a593c3b) )
@@ -3034,7 +3052,7 @@ ROM_START( drgnwrldv21 )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "china-dr-sp.u43", 0x00000, 0x40000, CRC(fde63ce1) SHA1(cc32d2cace319fe4d5d0aa96d7addb2d1def62f2) )
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3071,7 +3089,7 @@ The PCB is perfectly working, empty spaces and empty sockets are clearly intende
 25/07/2007 f205v Corrado Tomaselli Gnoppi
 
 ***************************************************************************/
-
+#if 0
 ROM_START( drgnwrldv10c )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "igs-d0303.u3", 0x00000, 0x80000, CRC(3b3c29bb) SHA1(77b7e58104314303985c283cce3aec40bd7b9334) )
@@ -3089,7 +3107,7 @@ ROM_START( drgnwrldv10c )
 	//ROM_LOAD( "ccdu18.u18.bad.dump", 0x000, 0x104, CRC(e9cd78fb) SHA1(557d3e7ef3b25c1338b24722cac91bca788c02b8) )
 	ROM_LOAD( "ccdu45.u45", 0x000, 0x2e5, CRC(a15fce69) SHA1(3e38d75c7263bfb36aebdbbd55ebbdd7ca601633) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Chuugokuryuu (china dragon jpn ver.)
@@ -3110,7 +3128,7 @@ SOUND PRG? : "CHINA DRAGON SP"
 SOUND DATA?: "CHINA DRAGON U44"
 
 ***************************************************************************/
-
+#if 0
 ROM_START( drgnwrldv20j )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "china_jp.v20", 0x00000, 0x80000, CRC(9e018d1a) SHA1(fe14e6344434cabf43685e50fd49c90f05f565be) )
@@ -3123,7 +3141,8 @@ ROM_START( drgnwrldv20j )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "igs-s0302.u43", 0x00000, 0x40000, CRC(fde63ce1) SHA1(cc32d2cace319fe4d5d0aa96d7addb2d1def62f2) ) // original label: "sp"
 ROM_END
-
+#endif
+#if 0
 ROM_START( drgnwrldv21j )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "v-021j", 0x00000, 0x80000, CRC(2f87f6e4) SHA1(d43065b078fdd9605c121988ad3092dce6cf0bf1) )
@@ -3135,13 +3154,13 @@ ROM_START( drgnwrldv21j )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "igs-s0302.u43", 0x00000, 0x40000, CRC(fde63ce1) SHA1(cc32d2cace319fe4d5d0aa96d7addb2d1def62f2) ) // original label: "sp"
 ROM_END
-
+#endif
 /***************************************************************************
 
     Dong Fang Zhi Zhu (Hong Kong version of Zhong Guo Long, V011H)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( drgnwrldv11h )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c_drgn_hk.u3", 0x00000, 0x80000, CRC(182037ce) SHA1(141b698777533e57493e588d2526523d4bd3e17d) )
@@ -3152,8 +3171,7 @@ ROM_START( drgnwrldv11h )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "igs-s0302.u43", 0x00000, 0x40000, CRC(fde63ce1) SHA1(cc32d2cace319fe4d5d0aa96d7addb2d1def62f2) )
 ROM_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -3194,7 +3212,7 @@ ROM_END
     14.488    LHB-U35.jed
 
 ***************************************************************************/
-
+#if 0
 ROM_START( lhb )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	// identical to LHB-4096
@@ -3208,7 +3226,7 @@ ROM_START( lhb )
 	ROM_LOAD( "m0202.snd", 0x00000, 0x80000, CRC(220949aa) SHA1(1e0dba168a0687d32aaaed42714ae24358f4a3e7) ) // 2 banks
 	ROM_CONTINUE(          0x00000, 0x80000 ) // 1ST+2ND IDENTICAL
 ROM_END
-
+#endif
 /***************************************************************************
 
 Long Hu Bang (V033C)
@@ -3257,7 +3275,7 @@ Notes:
             IGS_M0202  - OKI samples (4M maskROM)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( lhba )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "maj_v-033c.u30", 0x00000, 0x80000, CRC(02a0b716) SHA1(cd0ee32ea69f66768196b0e9b4df0fae3af84ed3) )
@@ -3270,7 +3288,7 @@ ROM_START( lhba )
 	ROM_LOAD( "igs_m0202.u39", 0x00000, 0x80000, CRC(106ac5f7) SHA1(5796a880c3424e3d2251b2223a0e594957afecaf) ) // 2 banks
 
 ROM_END
-
+#endif
 /***************************************************************************
 
 Da Ban Cheng
@@ -3319,7 +3337,7 @@ Notes:
             MAJ-H_CG   - Graphics (27c4001 EPROM)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( dbc )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "maj-h_v027h.u30", 0x00000, 0x80000, CRC(5d5ccd5b) SHA1(7a1223923f9a5825fd919ae9a36912284e705382) )
@@ -3331,7 +3349,7 @@ ROM_START( dbc )
 	ROM_REGION( 0x80000, "oki", 0 )
 	ROM_LOAD( "igs_m0202.u39", 0x00000, 0x80000, CRC(106ac5f7) SHA1(5796a880c3424e3d2251b2223a0e594957afecaf) ) // 2 banks
 ROM_END
-
+#endif
 /***************************************************************************
 
 Virtua Bowling by IGS
@@ -3355,7 +3373,7 @@ XTL near 68000  22.0000mhz
 there are 4 banks of 8 dip switches
 
 ***************************************************************************/
-
+#if 0
 ROM_START( vbowl )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "bowlingv101xcm.u45", 0x00000, 0x80000, BAD_DUMP CRC(ab8e3f1f) SHA1(69159e22559d6a26fe2afafd770aa640c192ba4b) )
@@ -3374,7 +3392,8 @@ ROM_START( vbowl )
 	ROM_COPY( "ics", 0, 0x200000,0x100000)
 	ROM_COPY( "ics", 0, 0x300000,0x100000)
 ROM_END
-
+#endif
+#if 0
 ROM_START( vbowlj )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "vrbowlng.u45", 0x00000, 0x80000, CRC(091c19c1) SHA1(5a7bfbee357122e9061b38dfe988c3853b0984b0) ) // second half all 00
@@ -3393,7 +3412,7 @@ ROM_START( vbowlj )
 	ROM_COPY( "ics", 0, 0x200000,0x100000)
 	ROM_COPY( "ics", 0, 0x300000,0x100000)
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3406,7 +3425,7 @@ ROM_END
     14.484 U35-7068.jed
 
 ***************************************************************************/
-
+#if 0
 ROM_START( xymg )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "u30-ebac.rom", 0x00000, 0x80000, CRC(7d272b6f) SHA1(15fd1be23cabdc77b747541f5cd9fed6b08be4ad) )
@@ -3420,7 +3439,7 @@ ROM_START( xymg )
 	ROM_LOAD( "m0202.snd", 0x00000, 0x80000, CRC(220949aa) SHA1(1e0dba168a0687d32aaaed42714ae24358f4a3e7) ) // 2 banks
 	ROM_CONTINUE(          0x00000, 0x80000 ) // 1ST+2ND IDENTICAL
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -3428,19 +3447,19 @@ ROM_END
 
 ***************************************************************************/
 
-GAME( 1995, lhb,      0,        lhb,      lhb,      lhb,      ROT0, "IGS",        "Long Hu Bang (V035C)",                 0 )
-GAME( 1995, lhba,     lhb,      lhb,      lhb,      lhba,     ROT0, "IGS",        "Long Hu Bang (V033C)",                 0 )
-GAME( 1995, dbc,      0,        lhb,      lhb,      dbc,      ROT0, "IGS",        "Da Ban Cheng (V027H)",                 0 )
+//GAME( 1995, lhb,      0,        lhb,      lhb,      lhb,      ROT0, "IGS",        "Long Hu Bang (V035C)",                 0 )
+//GAME( 1995, lhba,     lhb,      lhb,      lhb,      lhba,     ROT0, "IGS",        "Long Hu Bang (V033C)",                 0 )
+//GAME( 1995, dbc,      0,        lhb,      lhb,      dbc,      ROT0, "IGS",        "Da Ban Cheng (V027H)",                 0 )
 GAME( 1996, chmplst2, 0,        chmplst2, chmplst2, chmplst2, ROT0, "IGS",        "Long Hu Bang II (V185H)",              0 )
-GAME( 1996, xymg,     0,        xymg,     xymg,     xymg,     ROT0, "IGS",        "Xing Yun Man Guan (V651C)",            0 )
+//GAME( 1996, xymg,     0,        xymg,     xymg,     xymg,     ROT0, "IGS",        "Xing Yun Man Guan (V651C)",            0 )
 GAME( 1996, grtwall,  xymg,     grtwall,  grtwall,  grtwall,  ROT0, "IGS",        "Wan Li Chang Cheng (V638C)",           0 )
-GAME( 1996, vbowl,    0,        vbowl,    vbowl,    vbowl,    ROT0, "IGS",        "Virtua Bowling (World, V101XCM)",      GAME_IMPERFECT_SOUND )
-GAME( 1996, vbowlj,   vbowl,    vbowl,    vbowlj,   vbowlj,   ROT0, "IGS / Alta", "Virtua Bowling (Japan, V100JCM)",      GAME_IMPERFECT_SOUND )
+//GAME( 1996, vbowl,    0,        vbowl,    vbowl,    vbowl,    ROT0, "IGS",        "Virtua Bowling (World, V101XCM)",      GAME_IMPERFECT_SOUND )
+//GAME( 1996, vbowlj,   vbowl,    vbowl,    vbowlj,   vbowlj,   ROT0, "IGS / Alta", "Virtua Bowling (Japan, V100JCM)",      GAME_IMPERFECT_SOUND )
 
-GAME( 1997, drgnwrld,     0,        drgnwrld, drgnwrld,  drgnwrld,     ROT0, "IGS",        "Dragon World (World, V040O)",          0 )
-GAME( 1995, drgnwrldv30,  drgnwrld, drgnwrld, drgnwrld,  drgnwrldv30,  ROT0, "IGS",        "Dragon World (World, V030O)",          0 )
-GAME( 1995, drgnwrldv21,  drgnwrld, drgnwrld, drgnwrld,  drgnwrldv21,  ROT0, "IGS",        "Dragon World (World, V021O)",          0 )
-GAME( 1995, drgnwrldv21j, drgnwrld, drgnwrld, drgnwrldj, drgnwrldv21j, ROT0, "IGS / Alta", "Zhong Guo Long (Japan, V021J)",        0 )
-GAME( 1995, drgnwrldv20j, drgnwrld, drgnwrld, drgnwrldj, drgnwrldv20j, ROT0, "IGS / Alta", "Zhong Guo Long (Japan, V020J)",        0 )
-GAME( 1995, drgnwrldv10c, drgnwrld, drgnwrld, drgnwrldc, drgnwrldv10c, ROT0, "IGS",        "Zhong Guo Long (China, V010C)",        0 )
-GAME( 1995, drgnwrldv11h, drgnwrld, drgnwrld, drgnwrldc, drgnwrldv11h, ROT0, "IGS",        "Dong Fang Zhi Zhu (Hong Kong, V011H)", 0 )
+//GAME( 1997, drgnwrld,     0,        drgnwrld, drgnwrld,  drgnwrld,     ROT0, "IGS",        "Dragon World (World, V040O)",          0 )
+//GAME( 1995, drgnwrldv30,  drgnwrld, drgnwrld, drgnwrld,  drgnwrldv30,  ROT0, "IGS",        "Dragon World (World, V030O)",          0 )
+//GAME( 1995, drgnwrldv21,  drgnwrld, drgnwrld, drgnwrld,  drgnwrldv21,  ROT0, "IGS",        "Dragon World (World, V021O)",          0 )
+//GAME( 1995, drgnwrldv21j, drgnwrld, drgnwrld, drgnwrldj, drgnwrldv21j, ROT0, "IGS / Alta", "Zhong Guo Long (Japan, V021J)",        0 )
+//GAME( 1995, drgnwrldv20j, drgnwrld, drgnwrld, drgnwrldj, drgnwrldv20j, ROT0, "IGS / Alta", "Zhong Guo Long (Japan, V020J)",        0 )
+//GAME( 1995, drgnwrldv10c, drgnwrld, drgnwrld, drgnwrldc, drgnwrldv10c, ROT0, "IGS",        "Zhong Guo Long (China, V010C)",        0 )
+//GAME( 1995, drgnwrldv11h, drgnwrld, drgnwrld, drgnwrldc, drgnwrldv11h, ROT0, "IGS",        "Dong Fang Zhi Zhu (Hong Kong, V011H)", 0 )

@@ -870,7 +870,7 @@ static INPUT_PORTS_START( missile )
 	PORT_BIT( 0x0f, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(20) PORT_KEYDELTA(10) PORT_REVERSE PORT_COCKTAIL
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( suprmatk )
 	PORT_START("IN0")	/* IN0 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_COCKTAIL
@@ -951,7 +951,7 @@ static INPUT_PORTS_START( suprmatk )
 	PORT_START("TRACK1_Y")	/* FAKE */
 	PORT_BIT( 0x0f, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(20) PORT_KEYDELTA(10) PORT_REVERSE PORT_COCKTAIL
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -1022,7 +1022,7 @@ ROM_START( missile )
 	ROM_LOAD( "035826.01",   0x0000, 0x0020, CRC(86a22140) SHA1(2beebf7855e29849ada1823eae031fc98220bc43) )
 ROM_END
 
-
+#if 0
 ROM_START( missile2 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "35820-01.h1",  0x5000, 0x0800, CRC(41cbb8f2) SHA1(5dcb58276c08d75d36baadb6cefe30d4916de9b0) )
@@ -1035,8 +1035,8 @@ ROM_START( missile2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "035826.01",   0x0000, 0x0020, CRC(86a22140) SHA1(2beebf7855e29849ada1823eae031fc98220bc43) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( suprmatk )
 	ROM_REGION( 0x9000, "maincpu", 0 )
 	ROM_LOAD( "035820.02",    0x5000, 0x0800, CRC(7a62ce6a) SHA1(9a39978138dc28fdefe193bfae1b226391e471db) )
@@ -1051,8 +1051,8 @@ ROM_START( suprmatk )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "035826.01",   0x0000, 0x0020, CRC(86a22140) SHA1(2beebf7855e29849ada1823eae031fc98220bc43) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( suprmatkd )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "035820.sma",   0x5000, 0x0800, CRC(75f01b87) SHA1(32ed71b6a869d7b361f244c384bbe6f407f6c6d7) )
@@ -1065,7 +1065,7 @@ ROM_START( suprmatkd )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "035826.01",   0x0000, 0x0020, CRC(86a22140) SHA1(2beebf7855e29849ada1823eae031fc98220bc43) )
 ROM_END
-
+#endif
 
 /*
 
@@ -1078,7 +1078,7 @@ Missile Combat bootlegs by 'Videotron'
 PCB is marked: "VIDEOTRON BOLOGNA 002"
 
 */
-
+#if 0
 ROM_START( mcombat )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "002-0-0.10a",  0x5000, 0x0800, CRC(589b81de) SHA1(06f18a837cedb0da5464dfaa04f92bd035db3752) )
@@ -1091,8 +1091,8 @@ ROM_START( mcombat )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "mmi6331.6f",   0x0000, 0x0020, CRC(86a22140) SHA1(2beebf7855e29849ada1823eae031fc98220bc43) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( mcombata )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "002-0-0.10a",  0x5000, 0x0800, CRC(589b81de) SHA1(06f18a837cedb0da5464dfaa04f92bd035db3752) )
@@ -1105,13 +1105,13 @@ ROM_START( mcombata )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "mmi6331.6f",   0x0000, 0x0020, CRC(86a22140) SHA1(2beebf7855e29849ada1823eae031fc98220bc43) )
 ROM_END
-
+#endif
 /*************************************
  *
  *  Driver initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( suprmatk )
 {
 	int i;
@@ -1185,7 +1185,7 @@ static DRIVER_INIT( suprmatk )
         rom[0x7FC0+i] = rom[0x8FC0+i];
 	}
 }
-
+#endif
 
 /*************************************
  *
@@ -1194,10 +1194,10 @@ static DRIVER_INIT( suprmatk )
  *************************************/
 
 GAME( 1980, missile,  0,       missile, missile,         0, ROT0, "Atari", "Missile Command (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1980, missile2, missile, missile, missile,         0, ROT0, "Atari", "Missile Command (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1981, suprmatk, missile, missile, suprmatk, suprmatk, ROT0, "Atari + Gencomp", "Super Missile Attack (for set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1981, suprmatkd,missile, missile, suprmatk,        0, ROT0, "Atari + Gencomp", "Super Missile Attack (not encrypted)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, missile2, missile, missile, missile,         0, ROT0, "Atari", "Missile Command (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, suprmatk, missile, missile, suprmatk, suprmatk, ROT0, "Atari + Gencomp", "Super Missile Attack (for set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, suprmatkd,missile, missile, suprmatk,        0, ROT0, "Atari + Gencomp", "Super Missile Attack (not encrypted)", GAME_SUPPORTS_SAVE )
 
 /* the bootlegs are on different hardware and don't work */
-GAME( 198?, mcombat,  missile, missile, missile,         0, ROT0, "[Atari] (Videotron bootleg)", "Missile Combat (Videotron bootleg, set 1)", GAME_NOT_WORKING )
-GAME( 198?, mcombata, missile, missile, missile,         0, ROT0, "[Atari] (Videotron bootleg)", "Missile Combat (Videotron bootleg, set 2)", GAME_NOT_WORKING )
+//GAME( 198?, mcombat,  missile, missile, missile,         0, ROT0, "[Atari] (Videotron bootleg)", "Missile Combat (Videotron bootleg, set 1)", GAME_NOT_WORKING )
+//GAME( 198?, mcombata, missile, missile, missile,         0, ROT0, "[Atari] (Videotron bootleg)", "Missile Combat (Videotron bootleg, set 2)", GAME_NOT_WORKING )

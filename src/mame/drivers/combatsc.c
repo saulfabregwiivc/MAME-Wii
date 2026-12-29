@@ -293,6 +293,7 @@ static ADDRESS_MAP_START( combasc_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM								/* ROM */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( combascb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x04ff) AM_RAM
 	AM_RANGE(0x0500, 0x0500) AM_WRITE(combascb_bankselect_w)
@@ -302,7 +303,7 @@ static ADDRESS_MAP_START( combascb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x7fff) AM_ROMBANK(1)						/* banked ROM/RAM area */
 	AM_RANGE(0x8000, 0xffff) AM_ROM								/* ROM */
 ADDRESS_MAP_END
-
+#endif
 #if 0
 static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM										/* ROM */
@@ -426,6 +427,7 @@ static INPUT_PORTS_START( combasc )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( combasct )
 	PORT_INCLUDE( dips )
 
@@ -445,7 +447,8 @@ static INPUT_PORTS_START( combasct )
 	PORT_START("TRACK1_X")
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_X ) PORT_SENSITIVITY(10) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( combascb )
 	PORT_INCLUDE( dips )
 
@@ -475,8 +478,7 @@ static INPUT_PORTS_START( combascb )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_8WAY PORT_PLAYER(1)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(1)
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout gfxlayout =
 {
@@ -489,6 +491,7 @@ static const gfx_layout gfxlayout =
 	32*8
 };
 
+#if 0
 static const gfx_layout tile_layout =
 {
 	8,8,
@@ -499,7 +502,8 @@ static const gfx_layout tile_layout =
 	{ 0*8,1*8,2*8,3*8,4*8,5*8,6*8,7*8 },
 	8*8
 };
-
+#endif
+#if 0
 static const gfx_layout sprite_layout =
 {
 	16,16,
@@ -516,18 +520,21 @@ static const gfx_layout sprite_layout =
 	},
 	8*8*4
 };
+#endif
 
 static GFXDECODE_START( combasc )
 	GFXDECODE_ENTRY( "gfx1", 0x00000, gfxlayout, 0, 8*16 )
 	GFXDECODE_ENTRY( "gfx2", 0x00000, gfxlayout, 0, 8*16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( combascb )
 	GFXDECODE_ENTRY( "gfx1", 0x00000, tile_layout,   0, 8*16 )
 	GFXDECODE_ENTRY( "gfx1", 0x40000, tile_layout,   0, 8*16 )
 	GFXDECODE_ENTRY( "gfx2", 0x00000, sprite_layout, 0, 8*16 )
 	GFXDECODE_ENTRY( "gfx2", 0x40000, sprite_layout, 0, 8*16 )
 GFXDECODE_END
+#endif
 
 static const ym2203_interface ym2203_config =
 {
@@ -585,6 +592,7 @@ static MACHINE_DRIVER_START( combasc )
 MACHINE_DRIVER_END
 
 /* combat school (bootleg on different hardware) */
+#if 0
 static MACHINE_DRIVER_START( combascb )
 
 	/* basic machine hardware */
@@ -624,8 +632,7 @@ static MACHINE_DRIVER_START( combascb )
 	MDRV_SOUND_ADD("upd", UPD7759, UPD7759_STANDARD_CLOCK)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.70)
 MACHINE_DRIVER_END
-
-
+#endif
 
 ROM_START( combasc )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 6309 code */
@@ -660,6 +667,7 @@ ROM_START( combasc )
 	ROM_LOAD( "pal20l8.8h",   0x0400, 0x0144, NO_DUMP ) /* PAL is read protected */
 ROM_END
 
+#if 0
 ROM_START( combasct )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 6309 code */
 	ROM_LOAD( "g01.rom",     0x30000, 0x08000, CRC(489c132f) SHA1(c717195f89add4be4a21ecc1ddd58361b0ab4a74) )
@@ -687,7 +695,8 @@ ROM_START( combasct )
 	ROM_REGION( 0x20000, "upd", 0 )	/* uPD7759 data */
 	ROM_LOAD( "611g04.rom",  0x00000, 0x20000, CRC(2987e158) SHA1(87c5129161d3be29a339083349807e60b625c3f7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( combascj )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 6309 code */
 	ROM_LOAD( "611p01.a14",  0x30000, 0x08000, CRC(d748268e) SHA1(91588b6a0d3af47065204b980a56544a9f29b6d9) )
@@ -715,7 +724,8 @@ ROM_START( combascj )
 	ROM_REGION( 0x20000, "upd", 0 )	/* uPD7759 data */
 	ROM_LOAD( "611g04.rom",  0x00000, 0x20000, CRC(2987e158) SHA1(87c5129161d3be29a339083349807e60b625c3f7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( bootcamp )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 6309 code */
 	ROM_LOAD( "xxx-v01.12a", 0x30000, 0x08000, CRC(c10dca64) SHA1(f34de26e998b1501e430d46e96cdc58ebc68481e) )
@@ -743,7 +753,8 @@ ROM_START( bootcamp )
     ROM_REGION( 0x20000, "upd", 0 )	/* uPD7759 data */
 	ROM_LOAD( "611g04.rom",  0x00000, 0x20000, CRC(2987e158) SHA1(87c5129161d3be29a339083349807e60b625c3f7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( combascb )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 6809 code */
 	ROM_LOAD( "combat.002",	 0x30000, 0x08000, CRC(0996755d) SHA1(bb6bbbf7ab3b5fab5e1c6cebc7b3f0d720493c3b) )
@@ -783,7 +794,7 @@ ROM_START( combascb )
 	ROM_REGION( 0x20000, "upd", 0 )	/* uPD7759 data */
 	ROM_LOAD( "611g04.rom",  0x00000, 0x20000, CRC(2987e158) SHA1(87c5129161d3be29a339083349807e60b625c3f7) )	/* FAKE - from Konami set! */
 ROM_END
-
+#endif
 
 
 static void combasc_init_common(running_machine *machine)
@@ -792,10 +803,12 @@ static void combasc_init_common(running_machine *machine)
 	combasc_interleave_timer = timer_alloc(machine, NULL, NULL);
 }
 
+#if 0
 static DRIVER_INIT( combasct )
 {
 	combasc_init_common(machine);
 }
+#endif
 
 static DRIVER_INIT( combasc )
 {
@@ -805,15 +818,16 @@ static DRIVER_INIT( combasc )
 	combasc_init_common(machine);
 }
 
+#if 0
 static DRIVER_INIT( combascb )
 {
 	combasc_init_common(machine);
 }
-
+#endif
 
 
 GAME( 1988, combasc,  0,       combasc,  combasc,  combasc,  ROT0, "Konami", "Combat School (joystick)", 0 )
-GAME( 1987, combasct, combasc, combasc,  combasct, combasct, ROT0, "Konami", "Combat School (trackball)", 0 )
-GAME( 1987, combascj, combasc, combasc,  combasct, combasct, ROT0, "Konami", "Combat School (Japan trackball)", 0 )
-GAME( 1987, bootcamp, combasc, combasc,  combasct, combasct, ROT0, "Konami", "Boot Camp", 0 )
-GAME( 1988, combascb, combasc, combascb, combascb, combascb, ROT0, "bootleg", "Combat School (bootleg)", GAME_IMPERFECT_COLORS )
+//GAME( 1987, combasct, combasc, combasc,  combasct, combasct, ROT0, "Konami", "Combat School (trackball)", 0 )
+//GAME( 1987, combascj, combasc, combasc,  combasct, combasct, ROT0, "Konami", "Combat School (Japan trackball)", 0 )
+//GAME( 1987, bootcamp, combasc, combasc,  combasct, combasct, ROT0, "Konami", "Boot Camp", 0 )
+//GAME( 1988, combascb, combasc, combascb, combascb, combascb, ROT0, "bootleg", "Combat School (bootleg)", GAME_IMPERFECT_COLORS )

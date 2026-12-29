@@ -327,7 +327,7 @@ static INPUT_PORTS_START( wardner )
 	PORT_DIPSETTING(	0x04, "50000 & 100000" )
 	PORT_DIPSETTING(	0x08, "50000" )
 	PORT_DIPSETTING(	0x0c, "100000" )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x30, "1" )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x10, "4" )
@@ -340,6 +340,7 @@ static INPUT_PORTS_START( wardner )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( wardnerj )
 	PORT_INCLUDE( wardner )
 
@@ -355,7 +356,8 @@ static INPUT_PORTS_START( wardnerj )
 	PORT_DIPSETTING(	0xc0, DEF_STR( 2C_3C ) )
 	PORT_DIPSETTING(	0x40, DEF_STR( 1C_2C ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pyros )
 	PORT_INCLUDE( wardner )
 
@@ -376,8 +378,7 @@ static INPUT_PORTS_START( pyros )
 	PORT_DIPSETTING(	0x40, DEF_STR( No ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -541,6 +542,7 @@ ROM_START( wardner )
 	ROM_LOAD( "82s123.f1",   0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) )	/* tile to sprite priority ?? */
 ROM_END
 
+#if 0
 ROM_START( pyros )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* Banked Z80 code */
 	ROM_LOAD( "b25-29.rom", 0x00000, 0x08000, CRC(b568294d) SHA1(5d04dd006f5180fa0c9340e2efa6613625d712a8) )	/* Main Z80 code */
@@ -591,7 +593,8 @@ ROM_START( pyros )
 	ROM_LOAD( "82s123.c6",   0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) )	/* sprite attribute (flip/position) ?? */
 	ROM_LOAD( "82s123.f1",   0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) )	/* tile to sprite priority ?? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( wardnerj )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* Banked Z80 code */
 	ROM_LOAD( "b25-17.bin",  0x00000, 0x08000, CRC(4164dca9) SHA1(1f02c0991d7c14230043e34cb4b8e089b467b234) )	/* Main Z80 code */
@@ -642,7 +645,7 @@ ROM_START( wardnerj )
 	ROM_LOAD( "82s123.c6",   0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) )	/* sprite attribute (flip/position) ?? */
 	ROM_LOAD( "82s123.f1",   0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) )	/* tile to sprite priority ?? */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( wardner )
 {
@@ -650,7 +653,6 @@ static DRIVER_INIT( wardner )
 }
 
 
-
 GAME( 1987, wardner,  0,       wardner, wardner,  wardner, ROT0, "[Toaplan] Taito Corporation Japan", "Wardner (World)", GAME_SUPPORTS_SAVE )
-GAME( 1987, pyros,    wardner, wardner, pyros,    wardner, ROT0, "[Toaplan] Taito America Corporation", "Pyros (US)", GAME_SUPPORTS_SAVE )
-GAME( 1987, wardnerj, wardner, wardner, wardnerj, wardner, ROT0, "[Toaplan] Taito Corporation", "Wardner no Mori (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, pyros,    wardner, wardner, pyros,    wardner, ROT0, "[Toaplan] Taito America Corporation", "Pyros (US)", GAME_SUPPORTS_SAVE )
+//GAME( 1987, wardnerj, wardner, wardner, wardnerj, wardner, ROT0, "[Toaplan] Taito Corporation", "Wardner no Mori (Japan)", GAME_SUPPORTS_SAVE )

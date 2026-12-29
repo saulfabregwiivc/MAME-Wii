@@ -205,7 +205,7 @@ static INPUT_PORTS_START( mermaid )
 	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Allow_Continue ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( No ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( Yes ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -237,6 +237,7 @@ static INPUT_PORTS_START( mermaid )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_COIN2 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( yachtmn )
 	PORT_INCLUDE( mermaid )
 
@@ -247,7 +248,7 @@ static INPUT_PORTS_START( yachtmn )
 	PORT_DIPSETTING(    0x08, "30k" )
 	PORT_DIPSETTING(    0x0c, DEF_STR( None ) )
 INPUT_PORTS_END
-
+#endif
 
 /* I know I could have used PORT_INCLUDE macro, but it's easier to understand ports this way - see notes */
 static INPUT_PORTS_START( rougien )
@@ -264,7 +265,7 @@ static INPUT_PORTS_START( rougien )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Difficulty ) )       /* see notes */
 	PORT_DIPSETTING(    0x00, DEF_STR( Easy ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -451,6 +452,7 @@ ROM_START( rougien )
 	ROM_LOAD( "rou-42.bin", 0x2000, 0x1000, CRC(5ce13444) SHA1(e6da83190b26b094159a3a97deffd31d0d20a061) )
 ROM_END
 
+#if 0
 ROM_START( yachtmn )
 	ROM_REGION( 0x10000, "maincpu", 0 )       // 64k for code
 	ROM_LOAD( "mer-1.15",	0x0000, 0x1000, CRC(a102b180) SHA1(f1f029797d09d89c98ffc96b1e57f3ab8e89f35a) )
@@ -480,10 +482,10 @@ ROM_START( yachtmn )
 	ROM_REGION( 0x1000, "user1", 0 )	// unknown
 	ROM_LOAD( "g960_42.39",	0x0000, 0x1000, CRC(287840bb) SHA1(9a1836f39f328b0c9672976d95a9ece45bb9e89f) ) // mervce.39
 ROM_END
-
+#endif
 
 /* Game Drivers */
 
 GAME( 1982, mermaid,  0,        mermaid,  mermaid,  0, ROT0, "[Sanritsu] Rock-Ola", "Mermaid", 0 )
-GAME( 1982, yachtmn,  mermaid,  mermaid,  yachtmn,  0, ROT0, "[Sanritsu] Esco", "Yachtsman", 0 )
+//GAME( 1982, yachtmn,  mermaid,  mermaid,  yachtmn,  0, ROT0, "[Sanritsu] Esco", "Yachtsman", 0 )
 GAME( 1982, rougien,  0,        mermaid,  rougien,  0, ROT0, "Sanritsu", "Rougien", 0 )

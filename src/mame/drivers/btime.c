@@ -300,6 +300,7 @@ static WRITE8_HANDLER( btime_w )
 	btime_decrypt(space);
 }
 
+#if 0
 static WRITE8_HANDLER( tisland_w )
 {
 	if      (offset <= 0x07ff)                     ;
@@ -319,6 +320,7 @@ static WRITE8_HANDLER( tisland_w )
 
 	btime_decrypt(space);
 }
+#endif
 
 static WRITE8_HANDLER( zoar_w )
 {
@@ -370,6 +372,7 @@ static ADDRESS_MAP_START( btime_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( cookrace_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_RAM AM_BASE(&rambase)
 	AM_RANGE(0x0500, 0x3fff) AM_ROM
@@ -389,7 +392,8 @@ static ADDRESS_MAP_START( cookrace_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe004, 0xe004) AM_READ_PORT("SYSTEM")
 	AM_RANGE(0xfff9, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( tisland_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_WRITE(tisland_w)	/* override the following entries to */
 													/* support ROM decryption */
@@ -407,6 +411,7 @@ static ADDRESS_MAP_START( tisland_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4005, 0x4005) AM_WRITE(bnj_scroll2_w)
 	AM_RANGE(0x9000, 0xffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( zoar_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_WRITE(zoar_w)	/* override the following entries to */
@@ -617,10 +622,10 @@ static INPUT_PORTS_START( btime )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK  )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("14D:1")
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("14D:1")
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
-	PORT_DIPNAME( 0x06, 0x02, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("14D:2,3")
+	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("14D:2,3")
 	PORT_DIPSETTING(    0x06, "10000" )
 	PORT_DIPSETTING(    0x04, "15000" )
 	PORT_DIPSETTING(    0x02, "20000"  )
@@ -636,6 +641,7 @@ static INPUT_PORTS_START( btime )
 	PORT_DIPUNKNOWN_DIPLOC( 0x80, 0x80, "14D:8" )	/* it should be OFF according to the manual */
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( cookrace )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_4WAY
@@ -690,7 +696,7 @@ static INPUT_PORTS_START( cookrace )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK  )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )
@@ -713,6 +719,7 @@ static INPUT_PORTS_START( cookrace )
 	PORT_DIPSETTING(    0x40, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( zoar )
 	PORT_START("P1")
@@ -766,7 +773,7 @@ static INPUT_PORTS_START( zoar )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1")
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1")
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:2,3")
@@ -837,7 +844,7 @@ static INPUT_PORTS_START( lnc )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK  )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1")
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1")
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:2,3")
@@ -900,7 +907,7 @@ static INPUT_PORTS_START( wtennis )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK  )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) )
@@ -976,7 +983,7 @@ static INPUT_PORTS_START( mmonkey )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK  )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Bonus_Life ) )
@@ -1054,7 +1061,7 @@ static INPUT_PORTS_START( bnj )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK  )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("7D:1")
+	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("7D:1")
 	PORT_DIPSETTING(    0x01, "3" )
 	PORT_DIPSETTING(    0x00, "5" )
 	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("7D:2,3")
@@ -1118,7 +1125,7 @@ static INPUT_PORTS_START( disco )
 	PORT_DIPSETTING(    0x00, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1")
+	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
 	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Bonus_Life ) ) PORT_DIPLOCATION("SW2:2,3")
@@ -1281,11 +1288,13 @@ static GFXDECODE_START( btime )
 	GFXDECODE_ENTRY( "gfx2", 0, tile16layout,    8, 1 ) /* background tiles */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( cookrace )
 	GFXDECODE_ENTRY( "gfx1", 0, tile8layout,     0, 1 ) /* char set #1 */
 	GFXDECODE_ENTRY( "gfx1", 0, tile16layout,    0, 1 ) /* sprites */
 	GFXDECODE_ENTRY( "gfx2", 0, tile8layout,     8, 1 ) /* background tiles */
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( lnc )
 	GFXDECODE_ENTRY( "gfx1", 0, tile8layout,     0, 1 ) /* char set #1 */
@@ -1456,7 +1465,7 @@ static MACHINE_DRIVER_START( btime )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( cookrace )
 
 	/* basic machine hardware */
@@ -1473,7 +1482,7 @@ static MACHINE_DRIVER_START( cookrace )
 
 	MDRV_VIDEO_UPDATE(cookrace)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( lnc )
 
@@ -1567,7 +1576,7 @@ static MACHINE_DRIVER_START( disco )
 	MDRV_VIDEO_UPDATE(disco)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( tisland )
 
 	/* basic machine hardware */
@@ -1578,7 +1587,7 @@ static MACHINE_DRIVER_START( tisland )
 	/* video hardware */
 	MDRV_GFXDECODE(zoar)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -1613,7 +1622,7 @@ ROM_START( btime )
 	ROM_LOAD( "ab03.6b",      0x0000, 0x0800, CRC(d26bc1f3) SHA1(737af6e264183a1f151f277a07cf250d6abb3fd8) )
 ROM_END
 
-
+#if 0
 ROM_START( btime2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "aa04.9b2",     0xc000, 0x1000, CRC(a041e25b) SHA1(caaab3ae46619d0a87a8985d316411f23be0b696) )
@@ -1640,7 +1649,8 @@ ROM_START( btime2 )
 	ROM_REGION( 0x0800, "bg_map", 0 )	/* background tilemaps */
 	ROM_LOAD( "ab03.6b",      0x0000, 0x0800, CRC(d26bc1f3) SHA1(737af6e264183a1f151f277a07cf250d6abb3fd8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( btimem )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ab05a1.12b",   0xb000, 0x1000, CRC(0a98b230) SHA1(aeee4f6f0aaa27575b80261d03c5453cc6ebd646) )
@@ -1668,7 +1678,8 @@ ROM_START( btimem )
 	ROM_REGION( 0x0800, "bg_map", 0 )	/* background tilemaps */
 	ROM_LOAD( "ab03.6b",      0x0000, 0x0800, CRC(d26bc1f3) SHA1(737af6e264183a1f151f277a07cf250d6abb3fd8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( cookrace )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	/* code is in the range 0500-3fff, encrypted */
@@ -1696,7 +1707,8 @@ ROM_START( cookrace )
 	ROM_LOAD( "f9.clr",       0x0000, 0x0020, CRC(c2348c1d) SHA1(a7cc4b499b6c89c5966711f8bb922026c2978e1a) )	/* palette */
 	ROM_LOAD( "b7",           0x0020, 0x0020, CRC(e4268fa6) SHA1(93f74e633c3a19755e78e0e2883109cd8ccde9a8) )	/* unknown */
 ROM_END
-
+#endif
+#if 0
 ROM_START( tisland )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "t-04.b7",      0xa000, 0x1000, CRC(641af7f9) SHA1(50cd8f2372725356bb5a66024084363f5c5a870d) )
@@ -1732,7 +1744,7 @@ ROM_START( tisland )
 	ROM_REGION( 0x1000, "bg_map", 0 ) /* bg tilemap data */
 	ROM_LOAD( "t-03.b5",      0x0000, 0x1000, CRC(68df6d50) SHA1(461acc39089faac36bf8a8d279fbb6c046ae0264) )
 ROM_END
-
+#endif
 /* There is a flyer with a screen shot for Lock'n'Chase at:
    http://www.gamearchive.com/flyers/video/taito/locknchase_f.jpg  */
 
@@ -1760,6 +1772,7 @@ ROM_START( lnc )
 ROM_END
 
 /*This one doesn't have the (c) deco and the "pro" word at the title screen so I'm assuming it's a bootleg.*/
+#if 0
 ROM_START( protennb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "t6.a1",        0xa000, 0x1000, CRC(e89cc295) SHA1(68f1578c4be816db6028a561d286b19553c87506) )
@@ -1779,6 +1792,7 @@ ROM_START( protennb )
 	ROM_LOAD( "82s123n.a8",    0x0000, 0x0020, CRC(6a0006ac) SHA1(72265bc472fb7610af190130560ef507244ce41c) )	/* palette */
 	ROM_LOAD( "82s123n.j10",   0x0020, 0x0020, CRC(27b004e3) SHA1(4b9960b99130281a3b07f44816001e5eabf7a6fc) )	/* RAS/CAS logic - not used */
 ROM_END
+#endif
 
 ROM_START( wtennis )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1845,6 +1859,7 @@ ROM_START( brubber )
 	ROM_LOAD( "bnj10f.bin",   0x1000, 0x1000, CRC(a9ffacb4) SHA1(49d5f9c0b695f474197fbb761bacc065b6b5808a) )
 ROM_END
 
+#if 0
 ROM_START( bnj )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "bnj12b.bin",   0xa000, 0x2000, CRC(ba3e3801) SHA1(56284076d938c33c1492a07281b936681eb09808) )
@@ -1863,7 +1878,8 @@ ROM_START( bnj )
 	ROM_LOAD( "bnj10e.bin",   0x0000, 0x1000, CRC(f4e9eb49) SHA1(b356512d2ebd4e2005e76496b434e5ecebadb251) )
 	ROM_LOAD( "bnj10f.bin",   0x1000, 0x1000, CRC(a9ffacb4) SHA1(49d5f9c0b695f474197fbb761bacc065b6b5808a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( caractn )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	/* a000-bfff space for the service ROM */
@@ -1890,6 +1906,7 @@ ROM_START( caractn )
 	ROM_LOAD( "pal10l8.10k",   0x0000, 0x002c, CRC(dc72a65f) SHA1(d61c149d4df93a2074debf7c5e46557c6b06d10d) )
 	ROM_LOAD( "pal16r4a.2d",   0x0030, 0x0104, CRC(fd1f3aa2) SHA1(67f1e74fcfc0e2301204ed58b8c6e35d4866a344) )
 ROM_END
+#endif
 
 ROM_START( zoar )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1943,6 +1960,7 @@ ROM_START( disco )
 	ROM_LOAD( "disco.clr",    0x0000, 0x0020, CRC(a393f913) SHA1(42dce159283427064b3f5ce3a6e2189744ecd943) )
 ROM_END
 
+#if 0
 ROM_START( discof )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "w5-f",     0xa000, 0x1000, CRC(9d53c71c) SHA1(53c410cfa4fbbfd08e1c3cf7aeba1c9627171a71) )
@@ -1958,6 +1976,7 @@ ROM_START( discof )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "disco.clr",    0x0000, 0x0020, CRC(a393f913) SHA1(42dce159283427064b3f5ce3a6e2189744ecd943) )
 ROM_END
+#endif
 
 ROM_START( sdtennis )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2042,6 +2061,7 @@ static DRIVER_INIT( zoar )
 	audio_nmi_enable_type = AUDIO_ENABLE_AY8910;
 }
 
+#if 0
 static DRIVER_INIT( tisland )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -2055,6 +2075,7 @@ static DRIVER_INIT( tisland )
 	init_rom1(machine);
 	audio_nmi_enable_type = AUDIO_ENABLE_DIRECT;
 }
+#endif
 
 static DRIVER_INIT( lnc )
 {
@@ -2074,6 +2095,7 @@ static DRIVER_INIT( disco )
 	audio_nmi_enable_type = AUDIO_ENABLE_AY8910;
 }
 
+#if 0
 static DRIVER_INIT( cookrace )
 {
 	decrypt_C10707_cpu(machine, "maincpu");
@@ -2082,12 +2104,14 @@ static DRIVER_INIT( cookrace )
 	memory_set_bankptr(machine, 10, memory_region(machine, "audiocpu") + 0xe200);
 	audio_nmi_enable_type = AUDIO_ENABLE_DIRECT;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( protennb )
 {
 	DRIVER_INIT_CALL(btime);
 	audio_nmi_enable_type = AUDIO_ENABLE_AY8910;
 }
+#endif
 
 static DRIVER_INIT( wtennis )
 {
@@ -2109,18 +2133,18 @@ static DRIVER_INIT( sdtennis )
 
 
 GAME( 1982, btime,    0,       btime,    btime,    btime,    ROT270, "Data East Corporation", "Burger Time (Data East set 1)", 0 )
-GAME( 1982, btime2,   btime,   btime,    btime,    btime,    ROT270, "Data East Corporation", "Burger Time (Data East set 2)", 0 )
-GAME( 1982, btimem,   btime,   btime,    btime,    btime,    ROT270, "Data East (Bally Midway license)", "Burger Time (Midway)", 0 )
-GAME( 1982, cookrace, btime,   cookrace, cookrace, cookrace, ROT270, "bootleg", "Cook Race", 0 )
-GAME( 1981, tisland,  0,       tisland,  btime,    tisland,  ROT270, "Data East Corporation", "Treasure Island", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1982, btime2,   btime,   btime,    btime,    btime,    ROT270, "Data East Corporation", "Burger Time (Data East set 2)", 0 )
+//GAME( 1982, btimem,   btime,   btime,    btime,    btime,    ROT270, "Data East (Bally Midway license)", "Burger Time (Midway)", 0 )
+//GAME( 1982, cookrace, btime,   cookrace, cookrace, cookrace, ROT270, "bootleg", "Cook Race", 0 )
+//GAME( 1981, tisland,  0,       tisland,  btime,    tisland,  ROT270, "Data East Corporation", "Treasure Island", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
 GAME( 1981, lnc,      0,       lnc,      lnc,      lnc,      ROT270, "Data East Corporation", "Lock'n'Chase", 0 )
-GAME( 1982, protennb, 0,       disco,    disco,    protennb, ROT270, "bootleg", "Tennis (bootleg of Pro Tennis)", 0 )
+//GAME( 1982, protennb, 0,       disco,    disco,    protennb, ROT270, "bootleg", "Tennis (bootleg of Pro Tennis)", 0 )
 GAME( 1982, wtennis,  0,       wtennis,  wtennis,  wtennis,  ROT270, "bootleg", "World Tennis", 0 )
 GAME( 1982, mmonkey,  0,       mmonkey,  mmonkey,  lnc,      ROT270, "Technos Japan + Roller Tron", "Minky Monkey", 0 )
 GAME( 1982, brubber,  0,       bnj,      bnj,      bnj,      ROT270, "Data East", "Burnin' Rubber", 0 )
-GAME( 1982, bnj,      brubber, bnj,      bnj,      bnj,      ROT270, "Data East USA (Bally Midway license)", "Bump 'n' Jump", 0 )
-GAME( 1982, caractn,  brubber, bnj,      bnj,      bnj,      ROT270, "bootleg", "Car Action", 0 )
+//GAME( 1982, bnj,      brubber, bnj,      bnj,      bnj,      ROT270, "Data East USA (Bally Midway license)", "Bump 'n' Jump", 0 )
+//GAME( 1982, caractn,  brubber, bnj,      bnj,      bnj,      ROT270, "bootleg", "Car Action", 0 )
 GAME( 1982, zoar,     0,       zoar,     zoar,     zoar,     ROT270, "Data East USA", "Zoar", 0 )
 GAME( 1982, disco,    0,       disco,    disco,    disco,    ROT270, "Data East", "Disco No.1", 0 )
-GAME( 1982, discof,   disco,   disco,    disco,    disco,    ROT270, "Data East", "Disco No.1 (Rev.F)", 0 )
+//GAME( 1982, discof,   disco,   disco,    disco,    disco,    ROT270, "Data East", "Disco No.1 (Rev.F)", 0 )
 GAME( 1983, sdtennis, 0,       bnj,      sdtennis, sdtennis, ROT270, "Data East Corporation", "Super Doubles Tennis", 0 )

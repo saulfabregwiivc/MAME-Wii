@@ -628,9 +628,10 @@ static DEVICE_STOP( discrete )
 	if (DISCRETE_DEBUGLOG)
 	{
 		/* close the debug log */
-	    if (info->disclogfile)
-	    	fclose(info->disclogfile);
-		info->disclogfile = NULL;
+		if (info->disclogfile != NULL) {
+			fclose(info->disclogfile);
+			info->disclogfile = NULL;
+		}
 	}
 }
 

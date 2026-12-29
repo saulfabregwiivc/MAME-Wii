@@ -75,7 +75,8 @@ VIDEO_UPDATE( gijoe )
 {
 	static const int K053251_CI[4] = { K053251_CI1, K053251_CI2, K053251_CI3, K053251_CI4 };
 	int layer[4];
-	int vrc_mode, vrc_new, colorbase_new, primode, dirty, i;
+	int vrc_mode, vrc_new, colorbase_new, dirty, i;
+//	int primode;
 	int mask = 0;
 
 	// update tile offsets
@@ -130,7 +131,7 @@ VIDEO_UPDATE( gijoe )
 	}
 
 	// seems to switch the K053251 between different priority modes, detail unknown
-	primode = K053251_get_priority(K053251_CI1);
+//	primode = K053251_get_priority(K053251_CI1);
 
 	layer[0] = 0;
 	layer_pri[0] = 0; // not sure

@@ -82,6 +82,7 @@ be easily copied. Tested with another HDD.... formatted with DOS, copied
 all files across to new HDD, boots up fine.
 
 ************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -711,6 +712,7 @@ ROM_START( calchase )
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "calchase", 0,SHA1(487e304ffeed23ca618fa936258136605ce9d1a1) )
 ROM_END
+#endif
 
 
-GAME( 1999, calchase,  0,    calchase, calchase,  calchase, ROT0, "The Game Room", "California Chase", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 1999, calchase,  0,    calchase, calchase,  calchase, ROT0, "The Game Room", "California Chase", GAME_NOT_WORKING|GAME_NO_SOUND )

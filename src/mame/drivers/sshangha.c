@@ -103,6 +103,7 @@ static READ16_HANDLER( sshangha_protection16_r )
 	return sshangha_prot_data[offset];
 }
 
+#if 0
 static READ16_HANDLER( sshanghb_protection16_r )
 {
 	switch (offset)
@@ -117,6 +118,7 @@ static READ16_HANDLER( sshanghb_protection16_r )
 
 	return sshangha_prot_data[offset];
 }
+#endif
 
 /* Probably returns 0xffff when sprite DMA is complete, the game waits on it */
 static READ16_HANDLER( deco_71_r )
@@ -166,6 +168,7 @@ static ADDRESS_MAP_START( sshangha_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xff4000, 0xff47ff) AM_READWRITE(sshangha_protection16_r,sshangha_protection16_w) AM_BASE(&sshangha_prot_data)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( sshanghb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x084000, 0x0847ff) AM_READ(sshanghb_protection16_r)
@@ -192,7 +195,7 @@ static ADDRESS_MAP_START( sshanghb_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfec000, 0xff3fff) AM_RAM
 	AM_RANGE(0xff4000, 0xff47ff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 /******************************************************************************/
 
 /* 8 "sound latches" shared between main and sound cpus. */
@@ -397,13 +400,14 @@ static MACHINE_DRIVER_START( sshangha )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.27)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( sshanghb )
 	MDRV_IMPORT_FROM( sshangha )
 
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(sshanghb_map)
 MACHINE_DRIVER_END
-
+#endif
 /******************************************************************************/
 
 ROM_START( sshangha )
@@ -426,6 +430,7 @@ ROM_START( sshangha )
 	ROM_LOAD( "ss005.u86", 0x000000, 0x040000, CRC(c53a82ad) SHA1(756e453c8b5ce8e47f93fbda3a9e48bb73e93e2e) )
 ROM_END
 
+#if 0
 ROM_START( sshanghab )
 	ROM_REGION( 0x40000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "sshanb_2.010", 0x00000, 0x20000, CRC(bc7ed254) SHA1(aeee4b8a8265902bb41575cc143738ecf3aff57d) )
@@ -445,7 +450,7 @@ ROM_START( sshanghab )
 	ROM_REGION( 0x40000, "oki", 0 )	/* ADPCM samples */
 	ROM_LOAD( "ss005.u86", 0x000000, 0x040000, CRC(c53a82ad) SHA1(756e453c8b5ce8e47f93fbda3a9e48bb73e93e2e) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( sshangha )
 {
@@ -465,4 +470,4 @@ static DRIVER_INIT( sshangha )
 
 
 GAME( 1992, sshangha, 0,        sshangha, sshangha, sshangha, ROT0, "Hot-B.",  "Super Shanghai Dragon's Eye (Japan)", GAME_UNEMULATED_PROTECTION | GAME_NOT_WORKING )
-GAME( 1992, sshanghab,sshangha, sshanghb, sshangha, sshangha, ROT0, "bootleg", "Super Shanghai Dragon's Eye (World, bootleg)", 0 )
+//GAME( 1992, sshanghab,sshangha, sshanghb, sshangha, sshangha, ROT0, "bootleg", "Super Shanghai Dragon's Eye (World, bootleg)", 0 )

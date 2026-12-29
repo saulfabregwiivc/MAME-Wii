@@ -16,6 +16,7 @@ Protection TODO:
 
 -- Dip locations verified with Japanese manual
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -574,7 +575,7 @@ static INPUT_PORTS_START( dblewing )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Japan ) )
 	PORT_DIPSETTING(      0x0000, "Korea" )
 	/* 16bit - These values are for Dip Switch #2 */
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
@@ -776,6 +777,7 @@ static DRIVER_INIT( dblewing )
 	deco56_decrypt_gfx(machine, "gfx1");
 	deco102_decrypt_cpu(machine, "maincpu", 0x399d, 0x25, 0x3d);
 }
+#endif
 
 
-GAME( 1993, dblewing, 0,        dblewing, dblewing,  dblewing,  ROT90,"Mitchell", "Double Wings", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_SOUND | GAME_NOT_WORKING )
+//GAME( 1993, dblewing, 0,        dblewing, dblewing,  dblewing,  ROT90,"Mitchell", "Double Wings", GAME_UNEMULATED_PROTECTION | GAME_IMPERFECT_SOUND | GAME_NOT_WORKING )

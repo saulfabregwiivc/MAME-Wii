@@ -99,9 +99,10 @@ static int sslam_snd_bank;
 UINT16 *sslam_bg_tileram, *sslam_tx_tileram, *sslam_md_tileram;
 UINT16 *sslam_spriteram, *sslam_regs;
 
+#if 0
 static UINT8 playmark_oki_control = 0, playmark_oki_command = 0;
 static UINT8 playmark_oki_bank = 0;
-
+#endif
 
 /**************************************************************************
    This table converts commands sent from the main CPU, into sample numbers
@@ -390,14 +391,13 @@ static WRITE16_DEVICE_HANDLER( sslam_snd_w )
 	}
 }
 
-
-
+#if 0
 static WRITE16_HANDLER( powerbls_sound_w )
 {
 	soundlatch_w(space, 0, data & 0xff);
 	cputag_set_input_line(space->machine, "audiocpu", MCS51_INT1_LINE, HOLD_LINE);
 }
-
+#endif
 /* Memory Maps */
 
 /* these will need verifying .. the game writes all over the place ... */
@@ -425,6 +425,7 @@ static ADDRESS_MAP_START( sslam_program_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0xffffff) AM_ROM   /* I don't honestly know where the rom is mirrored .. so all unmapped reads / writes go to rom */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( powerbls_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM_WRITE(powerbls_bg_tileram_w) AM_BASE(&sslam_bg_tileram)
@@ -442,12 +443,13 @@ static ADDRESS_MAP_START( powerbls_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x304000, 0x304001) AM_WRITENOP
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM	  /* Main RAM */
 ADDRESS_MAP_END
-
+#endif
 
 /*
     Sound MCU mapping
 */
 
+#if 0
 static READ8_HANDLER( playmark_snd_command_r )
 {
 	UINT8 data = 0;
@@ -461,12 +463,14 @@ static READ8_HANDLER( playmark_snd_command_r )
 
 	return data;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( playmark_oki_w )
 {
 	playmark_oki_command = data;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( playmark_snd_control_w )
 {
 	playmark_oki_control = data;
@@ -488,12 +492,13 @@ static WRITE8_HANDLER( playmark_snd_control_w )
 //  !(data & 0x80) -> sound enable
 //   (data & 0x40) -> always set
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(MCS51_PORT_P1, MCS51_PORT_P1) AM_WRITE(playmark_snd_control_w)
 	AM_RANGE(MCS51_PORT_P3, MCS51_PORT_P3) AM_READWRITE(playmark_snd_command_r, playmark_oki_w)
 ADDRESS_MAP_END
-
+#endif
 /* Input Ports */
 
 static INPUT_PORTS_START( sslam )
@@ -598,6 +603,7 @@ static INPUT_PORTS_START( sslam )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( powerbls )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -635,12 +641,12 @@ static INPUT_PORTS_START( powerbls )
 	PORT_DIPSETTING(    0x02, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( Easy ) )
-	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:3,4")
+	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW1:3,4")
 	PORT_DIPSETTING(    0x0c, "1" )
 	PORT_DIPSETTING(    0x04, "2" )
 	PORT_DIPSETTING(    0x08, "3" )
 	PORT_DIPSETTING(    0x00, "4" )
-	PORT_DIPNAME( 0x10, 0x10, DEF_STR( Language ) )			PORT_DIPLOCATION("SW1:5")
+	PORT_DIPNAME( 0x10, 0x00, DEF_STR( Language ) )			PORT_DIPLOCATION("SW1:5")
 	PORT_DIPSETTING(    0x10, DEF_STR( English ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Italian ) )
 	PORT_DIPNAME( 0x20, 0x00, "Weapon" )					PORT_DIPLOCATION("SW1:6")
@@ -679,6 +685,7 @@ static INPUT_PORTS_START( powerbls )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 /* GFX Decodes */
 
@@ -713,11 +720,12 @@ static GFXDECODE_START( sslam )
 	GFXDECODE_ENTRY( "gfx1", 0, tiles8x8_layout,   0x200, 16 ) /* tx */
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( powerbls )
 	GFXDECODE_ENTRY( "gfx2", 0, tiles8x8_layout,   0x100, 16 ) /* spr */
 	GFXDECODE_ENTRY( "gfx1", 0, tiles8x8_layout,       0, 16 ) /* bg */
 GFXDECODE_END
-
+#endif
 
 /* Machine Driver */
 
@@ -753,6 +761,7 @@ static MACHINE_DRIVER_START( sslam )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.80)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( powerbls )
 
 	/* basic machine hardware */
@@ -784,7 +793,7 @@ static MACHINE_DRIVER_START( powerbls )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.80)
 MACHINE_DRIVER_END
-
+#endif
 /* maybe one dump is bad .. which? -> 2nd set was verified good from 2 pcbs */
 
 ROM_START( sslam )
@@ -847,6 +856,7 @@ ROM_START( sslam )
 	ROM_COPY( "oki", 0x00000, 0x80000, 0x20000)
 ROM_END
 
+#if 0
 ROM_START( sslama )
 	ROM_REGION( 0x1000000, "maincpu", ROMREGION_ERASE00 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "2.u67", 0x00000, 0x80000, CRC(1ce52917) SHA1(b9b1d14ea44c248ce6e615c5c553c0d485c1302b) )
@@ -906,8 +916,9 @@ ROM_START( sslama )
 	ROM_COPY( "oki", 0x00000, 0x40000, 0x20000)
 	ROM_COPY( "oki", 0x00000, 0x80000, 0x20000)
 ROM_END
-
+#endif
 // it's a conversion for a sslam pcb
+#if 0
 ROM_START( powerbals )
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "21.u67", 0x00000, 0x40000, CRC(4e302381) SHA1(5685d15fd3137866093ff13b95a7df2265a8bc64) )
@@ -937,6 +948,7 @@ ROM_START( powerbals )
 	ROM_COPY( "oki", 0x00000, 0x40000, 0x20000)
 	ROM_COPY( "oki", 0x00000, 0x80000, 0x20000)
 ROM_END
+#endif
 
 static DRIVER_INIT( sslam )
 {
@@ -952,14 +964,16 @@ static DRIVER_INIT( sslam )
 	music_timer = timer_alloc(machine, music_playback, NULL);
 }
 
+#if 0
 static DRIVER_INIT( powerbls )
 {
 	state_save_register_global(machine, playmark_oki_control);
 	state_save_register_global(machine, playmark_oki_command);
 	state_save_register_global(machine, playmark_oki_bank);
 }
+#endif
 
 
 GAME( 1993, sslam,    0,        sslam,    sslam,    sslam,    ROT0, "Playmark", "Super Slam (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1993, sslama,   sslam,    sslam,    sslam,    sslam,    ROT0, "Playmark", "Super Slam (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1994, powerbals,powerbal, powerbls, powerbls, powerbls, ROT0, "Playmark", "Power Balls (Super Slam conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1993, sslama,   sslam,    sslam,    sslam,    sslam,    ROT0, "Playmark", "Super Slam (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1994, powerbals,powerbal, powerbls, powerbls, powerbls, ROT0, "Playmark", "Power Balls (Super Slam conversion)", GAME_SUPPORTS_SAVE )

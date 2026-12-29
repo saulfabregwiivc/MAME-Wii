@@ -32,6 +32,7 @@ Funzionamento: Non Funzionante
 
 Dumped: 06/04/2009 f205v
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -207,5 +208,7 @@ ROM_START(murogmbl)
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "74s288.a8",	0x0000, 0x0020, CRC(fc35201c) SHA1(4549e228c48992e0d10957f029b89a547392e72b) )
 ROM_END
+#endif
 
-GAME( 1982, murogmbl,  murogem,   murogmbl, murogmbl, 0, ROT0, "bootleg?", "Muroge Monaco (bootleg?)", GAME_NO_SOUND )
+
+//GAME( 1982, murogmbl,  murogem,   murogmbl, murogmbl, 0, ROT0, "bootleg?", "Muroge Monaco (bootleg?)", GAME_NO_SOUND )

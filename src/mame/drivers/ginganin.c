@@ -47,6 +47,7 @@ f5d6    print 7 digit BCD number: d0.l to (a1)+ color $3000
 - The sound section will benefit from proper MC6840 and YM8950 emulation
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6809/m6809.h"
@@ -219,7 +220,7 @@ static INPUT_PORTS_START( ginganin )
 	PORT_DIPSETTING(	  0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(	  0x0000, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	  0x0000, "2")
 	PORT_DIPSETTING(	  0x0300, "3")
 	PORT_DIPSETTING(	  0x0100, "4")
@@ -435,8 +436,6 @@ ROM_START( ginganina )
 	ROM_LOAD( "gn_03.bin", 0x10000, 0x10000, CRC(f1ba222c) SHA1(780c0bd0045bac1e1bb3209576383db90504fbf3) )
 ROM_END
 
-
-
 static DRIVER_INIT( ginganin )
 {
 	UINT16 *rom;
@@ -452,7 +451,8 @@ static DRIVER_INIT( ginganin )
 	/* let's clear the RAM: ROM starts at 0x4000 */
 	memset(memory_region(machine, "audiocpu"),0,0x800);
 }
+#endif
 
 
-GAME( 1987, ginganin, 0,        ginganin, ginganin, ginganin, ROT0, "Jaleco", "Ginga NinkyouDen (set 1)", 0 )
-GAME( 1987, ginganina,ginganin, ginganin, ginganin, ginganin, ROT0, "Jaleco", "Ginga NinkyouDen (set 2)", 0 )
+//GAME( 1987, ginganin, 0,        ginganin, ginganin, ginganin, ROT0, "Jaleco", "Ginga NinkyouDen (set 1)", 0 )
+//GAME( 1987, ginganina,ginganin, ginganin, ginganin, ginganin, ROT0, "Jaleco", "Ginga NinkyouDen (set 2)", 0 )

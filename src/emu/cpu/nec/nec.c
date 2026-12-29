@@ -392,7 +392,8 @@ static void external_int(nec_state_t *nec_state)
 /****************************************************************************/
 /*                             OPCODES                                      */
 /****************************************************************************/
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #define OP(num,func_name) static void func_name(nec_state_t *nec_state)
 
 OP( 0x00, i_add_br8  ) { DEF_br8;	ADDB;	PutbackRMByte(ModRM,dst);	CLKM(2,2,2,16,16,7);	 	}
@@ -1052,6 +1053,7 @@ OP( 0xff, i_ffpre ) { UINT32 tmp, tmp1; GetModRM; tmp=GetRMWord(ModRM);
 		default:   logerror("%06x: FF Pre with unimplemented mod\n",PC(nec_state));
 	}
 }
+#pragma GCC diagnostic pop
 
 static void i_invalid(nec_state_t *nec_state)
 {

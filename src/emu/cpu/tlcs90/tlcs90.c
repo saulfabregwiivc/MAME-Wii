@@ -2490,10 +2490,10 @@ static TIMER_CALLBACK( t90_timer4_callback )
 
 	// Overflow
 
-	if ( cpustate->timer_value == 0 )
-	{
+//	if ( cpustate->timer4_value == 0 )
+//	{
 //      logerror("CPU Timer 4 overflow\n");
-	}
+//	}
 }
 
 static WRITE8_HANDLER( t90_internal_registers_w )

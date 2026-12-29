@@ -117,6 +117,7 @@ static ADDRESS_MAP_START( kingobox_sound_io_map, ADDRESS_SPACE_IO, 8 )
 ADDRESS_MAP_END
 
 /* Ring King */
+#if 0
 static ADDRESS_MAP_START( ringking_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xc3ff) AM_RAM /* work ram */
@@ -135,7 +136,8 @@ static ADDRESS_MAP_START( ringking_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe800, 0xe800) AM_WRITEONLY AM_BASE(&kingofb_scroll_y)
 	AM_RANGE(0xf000, 0xf7ff) AM_RAM /* ???? */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ringking_video_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM /* work ram */
@@ -145,7 +147,8 @@ static ADDRESS_MAP_START( ringking_video_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa3ff) AM_RAM_WRITE(kingofb_videoram2_w) AM_BASE(&kingofb_videoram2) /* foreground vram */
 	AM_RANGE(0xa400, 0xa7ff) AM_RAM_WRITE(kingofb_colorram2_w) AM_BASE(&kingofb_colorram2) /* foreground colorram */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ringking_sprite_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM /* work ram */
@@ -153,14 +156,15 @@ static ADDRESS_MAP_START( ringking_sprite_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa3ff) AM_RAM AM_BASE(&spriteram) AM_SIZE(&spriteram_size) /* sprite ram */
 	AM_RANGE(0xa400, 0xa43f) AM_RAM /* something related to scroll? */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ringking_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x00) AM_DEVWRITE("dac", dac_w)
 	AM_RANGE(0x02, 0x02) AM_DEVREAD("ay", ay8910_r)
 	AM_RANGE(0x02, 0x03) AM_DEVWRITE("ay", ay8910_data_address_w)
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( kingofb )
     PORT_START("DSW1")	/* 0xfc01 */
@@ -252,6 +256,7 @@ static INPUT_PORTS_START( kingofb )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( ringking )
     PORT_START("DSW1")	/* 0xe000 */
     PORT_DIPNAME( 0x03, 0x03, "Replay" )
@@ -336,8 +341,7 @@ static INPUT_PORTS_START( ringking )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNUSED )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -386,6 +390,7 @@ static GFXDECODE_START( kingobox )
 GFXDECODE_END
 
 /* Ring King */
+#if 0
 static const gfx_layout rk_charlayout1 =
 {
 	8,8,    /* 8*8 characters */
@@ -396,7 +401,8 @@ static const gfx_layout rk_charlayout1 =
 	{ 7*8, 6*8, 5*8, 4*8, 3*8, 2*8, 1*8, 0*8 },
 	8*8     /* every char takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout rk_charlayout2 =
 {
 	8,8,    /* 8*8 characters */
@@ -407,7 +413,8 @@ static const gfx_layout rk_charlayout2 =
 	{ 7*8, 6*8, 5*8, 4*8, 3*8, 2*8, 1*8, 0*8 },
 	8*8     /* every char takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout rk_spritelayout =
 {
 	16,16,	/* 16*16 chars */
@@ -420,7 +427,8 @@ static const gfx_layout rk_spritelayout =
 			8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8
 };
-
+#endif
+#if 0
 static const gfx_layout rk_tilelayout =
 {
 	16,16,	/* 16*16 chars */
@@ -433,7 +441,8 @@ static const gfx_layout rk_tilelayout =
 			8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8
 };
-
+#endif
+#if 0
 static const gfx_layout rk_bglayout =
 {
 	16,16,	/* 16*16 chars */
@@ -446,8 +455,8 @@ static const gfx_layout rk_bglayout =
 			7*8, 6*8, 5*8, 4*8, 3*8, 2*8, 1*8, 0*8 },
 	32*8
 };
-
-
+#endif
+#if 0
 static GFXDECODE_START( rk )
 	GFXDECODE_ENTRY( "gfx1", 0x00000, rk_charlayout1,  256,  8 )	/* characters */
 	GFXDECODE_ENTRY( "gfx1", 0x00000, rk_charlayout2,  256,  8 )	/* characters */
@@ -455,6 +464,7 @@ static GFXDECODE_START( rk )
 	GFXDECODE_ENTRY( "gfx3", 0x00000, rk_tilelayout,     0, 32 )	/* sprites/bg tiles */
 	GFXDECODE_ENTRY( "gfx4", 0x00000, rk_bglayout,       0, 32 )	/* bg tiles */
 GFXDECODE_END
+#endif
 
 static const ay8910_interface ay8910_config =
 {
@@ -520,6 +530,7 @@ MACHINE_DRIVER_END
 
 
 /* Ring King */
+#if 0
 static MACHINE_DRIVER_START( ringking )
 
 	/* basic machine hardware */
@@ -567,7 +578,7 @@ static MACHINE_DRIVER_START( ringking )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.25)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -621,6 +632,7 @@ ROM_START( kingofb )
 ROM_END
 
 /* Ring King */
+#if 0
 ROM_START( ringking )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "cx13.9f",      0x00000, 0x8000, CRC(93e38c02) SHA1(8f96f16f2904ef83101448fdf201b98b8e75e1d6) )
@@ -657,7 +669,8 @@ ROM_START( ringking )
 	ROM_LOAD( "82s135.2a",    0x0000, 0x0100, CRC(0e723a83) SHA1(51d2274be70506308b3bfa9c2d23606290f8b3b5) )	/* red and green component */
 	ROM_LOAD( "82s129.1a",    0x0100, 0x0100, CRC(d345cbb3) SHA1(6318022ebbbe59d4c0a207801fffed1167b98a66) )	/* blue component */
 ROM_END
-
+#endif
+#if 0
 ROM_START( ringking2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rkngm1.bin",   0x00000, 0x8000, CRC(086921ea) SHA1(c5a594be0738a80c5f912dc819332ff61aa6fc4b) )
@@ -694,7 +707,8 @@ ROM_START( ringking2 )
 	ROM_LOAD( "82s135.2a",    0x0000, 0x0100, CRC(0e723a83) SHA1(51d2274be70506308b3bfa9c2d23606290f8b3b5) )	/* red and green component */
 	ROM_LOAD( "82s129.1a",    0x0100, 0x0100, CRC(d345cbb3) SHA1(6318022ebbbe59d4c0a207801fffed1167b98a66) )	/* blue component */
 ROM_END
-
+#endif
+#if 0
 ROM_START( ringking3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "14.9d",        0x00000, 0x4000, CRC(63627b8b) SHA1(eea736c8eec59fa561b9d1b5aa43df5410d8dde7) )
@@ -736,7 +750,8 @@ ROM_START( ringking3 )
 	ROM_LOAD( "82s135.2a",    0x0100, 0x0100, CRC(0e723a83) SHA1(51d2274be70506308b3bfa9c2d23606290f8b3b5) )	/* red and green component */
 	ROM_LOAD( "82s129.1a",    0x0200, 0x0100, CRC(d345cbb3) SHA1(6318022ebbbe59d4c0a207801fffed1167b98a66) )	/* blue component */
 ROM_END
-
+#endif
+#if 0
 ROM_START( ringkingw )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "15.9d",        0x00000, 0x4000, CRC(8263f517) SHA1(942012bfcc98dd2cd0437e015a164933c99d0f36) )
@@ -780,7 +795,8 @@ ROM_START( ringkingw )
 	ROM_LOAD( "prom3.bin",    0x0400, 0x0400, CRC(54cfe913) SHA1(d93f4bbf232e3893b953470e3e8f66426b4d9a64) ) /* green component */
 	ROM_LOAD( "prom1.bin",    0x0800, 0x0400, CRC(913f5975) SHA1(3d1e40eeb4d5a3a4bd42ec73d05bfca13b2f1805) ) /* blue component */
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( ringkin3 )
 {
 	int i;
@@ -790,7 +806,8 @@ static DRIVER_INIT( ringkin3 )
 	for (i = 0;i < 0x100;i++)
 		RAM[i] = RAM[i + 0x100] >> 4;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( ringkinw )
 {
 	int i,j,k;
@@ -811,11 +828,11 @@ static DRIVER_INIT( ringkinw )
 		}
 	}
 }
-
+#endif
 
 
 GAME( 1985, kingofb,   0,       kingofb,  kingofb,  0,        ROT90, "Woodplace", "King of Boxer (English)", 0 )
-GAME( 1985, ringking,  kingofb, ringking, ringking, 0,        ROT90, "Data East USA", "Ring King (US set 1)", 0 )
-GAME( 1985, ringking2, kingofb, ringking, ringking, 0,        ROT90, "Data East USA", "Ring King (US set 2)", 0 )
-GAME( 1985, ringking3, kingofb, kingofb,  kingofb,  ringkin3, ROT90, "Data East USA", "Ring King (US set 3)", 0 )
-GAME( 1985, ringkingw, kingofb, kingofb,  kingofb,  ringkinw, ROT90, "Woodplace", "Ring King (US, Woodplace license)", 0 )
+//GAME( 1985, ringking,  kingofb, ringking, ringking, 0,        ROT90, "Data East USA", "Ring King (US set 1)", 0 )
+//GAME( 1985, ringking2, kingofb, ringking, ringking, 0,        ROT90, "Data East USA", "Ring King (US set 2)", 0 )
+//GAME( 1985, ringking3, kingofb, kingofb,  kingofb,  ringkin3, ROT90, "Data East USA", "Ring King (US set 3)", 0 )
+//GAME( 1985, ringkingw, kingofb, kingofb,  kingofb,  ringkinw, ROT90, "Woodplace", "Ring King (US, Woodplace license)", 0 )

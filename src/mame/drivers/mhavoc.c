@@ -197,7 +197,7 @@
  *  Alpha One: dual POKEY?
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( dual_pokey_r )
 {
 	int pokey_num = (offset >> 3) & 0x01;
@@ -209,8 +209,8 @@ static READ8_HANDLER( dual_pokey_r )
 	else
 		return pokey_r(devtag_get_device(space->machine, "pokey2"), pokey_reg);
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( dual_pokey_w )
 {
 	int pokey_num = (offset >> 3) & 0x01;
@@ -222,7 +222,7 @@ static WRITE8_HANDLER( dual_pokey_w )
 	else
 		pokey_w(devtag_get_device(space->machine, "pokey2"), pokey_reg, data);
 }
-
+#endif
 
 /*************************************
  *
@@ -283,7 +283,7 @@ ADDRESS_MAP_END
  *  Main CPU memory handlers (Alpha One)
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( alphaone_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x01ff) AM_RAM
 	AM_RANGE(0x0200, 0x07ff) AM_RAMBANK(1) AM_BASE(&mhavoc_zram0)
@@ -307,7 +307,7 @@ static ADDRESS_MAP_START( alphaone_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x5000, 0x7fff) AM_ROM								/* Vector ROM */
 	AM_RANGE(0x8000, 0xffff) AM_ROM								/* Program ROM (32K) */
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -375,7 +375,7 @@ static INPUT_PORTS_START( mhavoc )
 	PORT_DIPSETTING(    0x00, DEF_STR( Medium ))
 	PORT_DIPSETTING(    0x30, DEF_STR( Hard ))
 	PORT_DIPSETTING(    0x20, "Demo")
-	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x00, "3 (2 in Free Play)")
 	PORT_DIPSETTING(    0xc0, "4 (3 in Free Play)")
 	PORT_DIPSETTING(    0x80, "5 (4 in Free Play)")
@@ -413,6 +413,7 @@ static INPUT_PORTS_START( mhavoc )
 	PORT_SERVICE( 0x02, IP_ACTIVE_LOW )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( mhavocrv )
 	PORT_INCLUDE( mhavoc )
 
@@ -420,18 +421,20 @@ static INPUT_PORTS_START( mhavocrv )
 	PORT_BIT( 0x04, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(tms5220_r, NULL)
 	PORT_BIT( 0x0b, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( mhavocp )
 	PORT_INCLUDE( mhavoc )
 
 	PORT_MODIFY("DSW1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:7,8")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW1:7,8")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x03, "4" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( alphaone )
 	PORT_START("IN0")	/* alpha (player_1 = 0) */
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(avgdvg_done_r, NULL)
@@ -449,7 +452,7 @@ static INPUT_PORTS_START( alphaone )
 	PORT_START("DIAL")	/* gamma */
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(100) PORT_KEYDELTA(40) PORT_REVERSE
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -509,15 +512,15 @@ static MACHINE_DRIVER_START( mhavoc )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.25)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( mhavocrv )
 	MDRV_IMPORT_FROM( mhavoc )
 
 	MDRV_SOUND_ADD("tms", TMS5220, MHAVOC_CLOCK/2/9)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( alphaone )
 
 	/* basic machine hardware */
@@ -539,7 +542,7 @@ static MACHINE_DRIVER_START( alphaone )
 	MDRV_DEVICE_REMOVE("pokey3")
 	MDRV_DEVICE_REMOVE("pokey4")
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -586,7 +589,7 @@ ROM_START( mhavoc )
 	ROM_LOAD( "036408-01.b1",	0x0000, 0x0100, BAD_DUMP CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
 
-
+#if 0
 ROM_START( mhavoc2 )
 	/* Alpha Processor ROMs */
 	ROM_REGION( 0x20000, "alpha", 0 )
@@ -616,8 +619,8 @@ ROM_START( mhavoc2 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "036408-01.b1",	0x0000, 0x0100, BAD_DUMP CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( mhavocrv )
 	/* Alpha Processor ROMs */
 	ROM_REGION( 0x20000, "alpha", 0 )	/* 152KB for ROMs */
@@ -645,8 +648,8 @@ ROM_START( mhavocrv )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "036408-01.b1",	0x0000, 0x0100, BAD_DUMP CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( mhavocp )
 	/* Alpha Processor ROMs */
 	ROM_REGION( 0x20000, "alpha", 0 )
@@ -676,8 +679,8 @@ ROM_START( mhavocp )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "036408-01.b1",	0x0000, 0x0100, BAD_DUMP CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( alphaone )
 	ROM_REGION( 0x20000, "alpha", 0 )
 	/* Vector Generator ROM */
@@ -703,8 +706,8 @@ ROM_START( alphaone )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "036408-01.b1",	0x0000, 0x0100, BAD_DUMP CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( alphaonea )
 	ROM_REGION( 0x20000, "alpha", 0 )
 	/* Vector Generator ROM */
@@ -730,7 +733,7 @@ ROM_START( alphaonea )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "136002-125.6c",	 0x0000, 0x0100, BAD_DUMP CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -740,8 +743,8 @@ ROM_END
  *************************************/
 
 GAME( 1983, mhavoc,   0,      mhavoc,   mhavoc,   0,        ROT0, "Atari", "Major Havoc (rev 3)", GAME_SUPPORTS_SAVE )
-GAME( 1983, mhavoc2,  mhavoc, mhavoc,   mhavoc,   0,        ROT0, "Atari", "Major Havoc (rev 2)", GAME_SUPPORTS_SAVE )
-GAME( 1983, mhavocrv, mhavoc, mhavocrv, mhavocrv, mhavocrv, ROT0, "JMA",   "Major Havoc (Return to Vax)", GAME_SUPPORTS_SAVE )
-GAME( 1983, mhavocp,  mhavoc, mhavoc,   mhavocp,  0,        ROT0, "Atari", "Major Havoc (prototype)", GAME_SUPPORTS_SAVE )
-GAME( 1983, alphaone, mhavoc, alphaone, alphaone, 0,        ROT0, "Atari", "Alpha One (prototype, 3 lives)", GAME_SUPPORTS_SAVE )
-GAME( 1983, alphaonea,mhavoc, alphaone, alphaone, 0,        ROT0, "Atari", "Alpha One (prototype, 5 lives)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, mhavoc2,  mhavoc, mhavoc,   mhavoc,   0,        ROT0, "Atari", "Major Havoc (rev 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, mhavocrv, mhavoc, mhavocrv, mhavocrv, mhavocrv, ROT0, "JMA",   "Major Havoc (Return to Vax)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, mhavocp,  mhavoc, mhavoc,   mhavocp,  0,        ROT0, "Atari", "Major Havoc (prototype)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, alphaone, mhavoc, alphaone, alphaone, 0,        ROT0, "Atari", "Alpha One (prototype, 3 lives)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, alphaonea,mhavoc, alphaone, alphaone, 0,        ROT0, "Atari", "Alpha One (prototype, 5 lives)", GAME_SUPPORTS_SAVE )

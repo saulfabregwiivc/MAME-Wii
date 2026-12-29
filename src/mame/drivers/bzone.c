@@ -360,7 +360,7 @@ ADDRESS_MAP_END
 
 #define BZONEDSW0\
 	PORT_START("DSW0")\
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("M10:1,2")\
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) ) PORT_DIPLOCATION("M10:1,2")\
 	PORT_DIPSETTING(	0x00, "2" )\
 	PORT_DIPSETTING(	0x01, "3" )\
 	PORT_DIPSETTING(	0x02, "4" )\
@@ -445,7 +445,7 @@ static INPUT_PORTS_START( redbaron )
 	PORT_DIPSETTING(	0x08, "4k 15k 40k" )
 	PORT_DIPSETTING(	0x04, "6k 20k 50k" )
 	PORT_DIPSETTING(	0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) ) PORT_DIPLOCATION("P10:5,6")
+	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("P10:5,6")
 	PORT_DIPSETTING(	0x30, "2" )
 	PORT_DIPSETTING(	0x20, "3" )
 	PORT_DIPSETTING(	0x10, "4" )
@@ -527,13 +527,13 @@ INPUT_PORTS_END
  *  Sound interfaces
  *
  *************************************/
-
+#if 0
 static const pokey_interface bzone_pokey_interface =
 {
 	{ DEVCB_NULL },
 	DEVCB_INPUT_PORT("IN3")
 };
-
+#endif
 
 static const pokey_interface redbaron_pokey_interface =
 {
@@ -651,7 +651,7 @@ ROM_START( bzone )
 	ROMX_LOAD( "036180-01.f1", 2, 0x100, CRC(276eadd5) SHA1(55718cd8ec4bcf75076d5ef0ee1ed2551e19d9ba), ROM_NIBBLE | ROM_SHIFT_NIBBLE_HI | ROM_SKIP(3))
 ROM_END
 
-
+#if 0
 ROM_START( bzone2 )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "036414-02.e1", 0x5000, 0x0800, CRC(13de36d5) SHA1(40e356ddc5c042bc1ce0b71f51e8b6de72daf1e4) )
@@ -680,8 +680,8 @@ ROM_START( bzone2 )
 	ROMX_LOAD( "036179-01.h1", 2, 0x100, CRC(823b61ae) SHA1(d99a839874b45f64e14dae92a036e47a53705d16), ROM_NIBBLE | ROM_SHIFT_NIBBLE_LO | ROM_SKIP(3))
 	ROMX_LOAD( "036180-01.f1", 2, 0x100, CRC(276eadd5) SHA1(55718cd8ec4bcf75076d5ef0ee1ed2551e19d9ba), ROM_NIBBLE | ROM_SHIFT_NIBBLE_HI | ROM_SKIP(3))
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bzonec ) /* cocktail version */
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "bz1g4800",   0x4800, 0x0800, CRC(e228dd64) SHA1(247c788b4ccadf6c1e9201ad4f31d55c0036ff0f) )
@@ -711,7 +711,7 @@ ROM_START( bzonec ) /* cocktail version */
 	ROMX_LOAD( "036179-01.h1", 2, 0x100, CRC(823b61ae) SHA1(d99a839874b45f64e14dae92a036e47a53705d16), ROM_NIBBLE | ROM_SHIFT_NIBBLE_LO | ROM_SKIP(3))
 	ROMX_LOAD( "036180-01.f1", 2, 0x100, CRC(276eadd5) SHA1(55718cd8ec4bcf75076d5ef0ee1ed2551e19d9ba), ROM_NIBBLE | ROM_SHIFT_NIBBLE_HI | ROM_SKIP(3))
 ROM_END
-
+#endif
 
 ROM_START( bradley )
 	ROM_REGION( 0x8000, "maincpu", 0 )
@@ -818,7 +818,7 @@ static DRIVER_INIT( bradley )
  *************************************/
 
 GAMEL(1980, bzone,    0,     bzone,    bzone,    0,       ROT0, "Atari", "Battle Zone (set 1)", GAME_SUPPORTS_SAVE, layout_bzone )
-GAMEL(1980, bzone2,   bzone, bzone,    bzone,    0,       ROT0, "Atari", "Battle Zone (set 2)", GAME_SUPPORTS_SAVE, layout_bzone )
-GAMEL(1980, bzonec,   bzone, bzone,    bzone,    0,       ROT0, "Atari", "Battle Zone (cocktail)", GAME_SUPPORTS_SAVE|GAME_NO_COCKTAIL, layout_bzone )
+//GAMEL(1980, bzone2,   bzone, bzone,    bzone,    0,       ROT0, "Atari", "Battle Zone (set 2)", GAME_SUPPORTS_SAVE, layout_bzone )
+//GAMEL(1980, bzonec,   bzone, bzone,    bzone,    0,       ROT0, "Atari", "Battle Zone (cocktail)", GAME_SUPPORTS_SAVE|GAME_NO_COCKTAIL, layout_bzone )
 GAME( 1980, bradley,  0,     bzone,    bradley,  bradley, ROT0, "Atari", "Bradley Trainer", GAME_SUPPORTS_SAVE )
 GAMEL(1980, redbaron, 0,     redbaron, redbaron, 0,       ROT0, "Atari", "Red Baron", GAME_SUPPORTS_SAVE, layout_ho88ffff )

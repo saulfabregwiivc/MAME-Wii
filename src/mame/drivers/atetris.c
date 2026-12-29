@@ -220,7 +220,7 @@ static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( atetrsb2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_RAM
 	AM_RANGE(0x1000, 0x1fff) AM_RAM_WRITE(atetris_videoram_w) AM_BASE(&videoram) AM_SIZE(&videoram_size)
@@ -239,7 +239,7 @@ static ADDRESS_MAP_START( atetrsb2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6000, 0x7fff) AM_READ(atetris_slapstic_r)
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -277,6 +277,7 @@ INPUT_PORTS_END
 
 
 // Same as the regular one except they added a Flip Controls switch
+#if 0
 static INPUT_PORTS_START( atetcktl )
 	PORT_INCLUDE( atetris )
 
@@ -285,7 +286,7 @@ static INPUT_PORTS_START( atetcktl )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -374,7 +375,7 @@ static MACHINE_DRIVER_START( atetris )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( atetrsb2 )
 
 	/* basic machine hardware */
@@ -410,7 +411,7 @@ static MACHINE_DRIVER_START( atetrsb2 )
 	MDRV_SOUND_ADD("sn3", SN76496, BOOTLEG_CLOCK/8)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -428,7 +429,7 @@ ROM_START( atetris )
 	ROM_LOAD( "136066-1101.35a", 0x0000, 0x10000, CRC(84a1939f) SHA1(d8577985fc8ed4e74f74c68b7c00c4855b7c3270) )
 ROM_END
 
-
+#if 0
 ROM_START( atetrisa )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "d1",           0x10000, 0x8000, CRC(2bcab107) SHA1(3cfb8df8cd3782f3ff7f6b32ff15c461352061ee) )
@@ -437,8 +438,8 @@ ROM_START( atetrisa )
 	ROM_REGION( 0x10000, "gfx1", 0 )
 	ROM_LOAD( "136066-1101.35a",     0x0000, 0x10000, CRC(84a1939f) SHA1(d8577985fc8ed4e74f74c68b7c00c4855b7c3270) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( atetrisb )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "tetris.01",    0x10000, 0x8000, CRC(944d15f6) SHA1(926fa5cb26b6e6a50bea455eec1f6d3fb92aa95c) )
@@ -452,8 +453,8 @@ ROM_START( atetrisb )
 	ROM_REGION( 0x0800, "user1", 0 )
 	ROM_LOAD( "tetris.03",    0x0000, 0x0800, CRC(26618c0b) SHA1(4d6470bf3a79be3b0766e246abe00582d4c85a97) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( atetrisb2 )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "k1-01",    0x10000, 0x8000, CRC(fa056809) SHA1(e4ccccdf9b04b68127c7b03ae263519cf00f94cb) )
@@ -462,8 +463,8 @@ ROM_START( atetrisb2 )
 	ROM_REGION( 0x10000, "gfx1", 0 )
 	ROM_LOAD( "136066-1101.35a", 0x0000, 0x10000, CRC(84a1939f) SHA1(d8577985fc8ed4e74f74c68b7c00c4855b7c3270) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( atetrisc )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "tetcktl1.rom", 0x10000, 0x8000, CRC(9afd1f4a) SHA1(323d1576d92c905e8e95108b39cabf6fa0c10db6) )
@@ -472,8 +473,8 @@ ROM_START( atetrisc )
 	ROM_REGION( 0x10000, "gfx1", 0 )
 	ROM_LOAD( "136066-1103.35a", 0x0000, 0x10000, CRC(ec2a7f93) SHA1(cb850141ffd1504f940fa156a39e71a4146d7fea) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( atetrisc2 )
 	ROM_REGION( 0x18000, "maincpu", 0 )
 	ROM_LOAD( "136066-1102.45f", 0x10000, 0x8000, CRC(1bd28902) SHA1(ae8c34f082bce1f827bf60830f207c46cb282421) )
@@ -482,7 +483,7 @@ ROM_START( atetrisc2 )
 	ROM_REGION( 0x10000, "gfx1", 0 )
 	ROM_LOAD( "136066-1103.35a", 0x0000, 0x10000, CRC(ec2a7f93) SHA1(cb850141ffd1504f940fa156a39e71a4146d7fea) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -508,8 +509,8 @@ static DRIVER_INIT( atetris )
  *************************************/
 
 GAME( 1988, atetris,  0,       atetris,  atetris,  atetris, ROT0,   "Atari Games", "Tetris (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1988, atetrisa, atetris, atetris,  atetris,  atetris, ROT0,   "Atari Games", "Tetris (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1988, atetrisb, atetris, atetris,  atetris,  atetris, ROT0,   "bootleg",     "Tetris (bootleg set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1988, atetrisb2,atetris, atetrsb2, atetris,  atetris, ROT0,   "bootleg",     "Tetris (bootleg set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1989, atetrisc, atetris, atetris,  atetcktl, atetris, ROT270, "Atari Games", "Tetris (cocktail set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1989, atetrisc2,atetris, atetris,  atetcktl, atetris, ROT270, "Atari Games", "Tetris (cocktail set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, atetrisa, atetris, atetris,  atetris,  atetris, ROT0,   "Atari Games", "Tetris (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, atetrisb, atetris, atetris,  atetris,  atetris, ROT0,   "bootleg",     "Tetris (bootleg set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1988, atetrisb2,atetris, atetrsb2, atetris,  atetris, ROT0,   "bootleg",     "Tetris (bootleg set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, atetrisc, atetris, atetris,  atetcktl, atetris, ROT270, "Atari Games", "Tetris (cocktail set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, atetrisc2,atetris, atetris,  atetcktl, atetris, ROT270, "Atari Games", "Tetris (cocktail set 2)", GAME_SUPPORTS_SAVE )

@@ -277,7 +277,7 @@ ROM_END
 
         J1 connected with a null resistor
 */
-
+#if 0
 ROM_START( sbasketh )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* roms located on the CPU/Video board */
 	ROM_LOAD( "405h05.14j", 0x6000, 0x2000, CRC(263ec36b) SHA1(b445b600726ba4935623311e1a178aeb4a356b0a) )
@@ -305,7 +305,7 @@ ROM_START( sbasketh )
 	ROM_REGION( 0x10000, "vlm", 0 ) /* 64k for speech rom, located on Sound Board */
 	ROM_LOAD( "405e15.11f", 0x0000, 0x2000, CRC(01bb5ce9) SHA1(f48477b4011befba13c8bcd83e0c9f7deb14a1e1) )
 ROM_END
-
+#endif
 
 /*
     Super Basketball (version G, encrypted)
@@ -322,7 +322,7 @@ ROM_END
 
         J1 connected with a null resistor
 */
-
+#if 0
 ROM_START( sbasketg )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* roms located on the CPU/Video board */
 	ROM_LOAD( "405g05.14j", 0x6000, 0x2000, CRC(336dc0ab) SHA1(0fe47fdbf183683c569785fc6b980337a9cfde95) )
@@ -355,12 +355,12 @@ ROM_START( sbasketg )
 	ROM_REGION( 0x10000, "vlm", 0 ) /* 64k for speech rom, located on Sound Board */
 	ROM_LOAD( "405e15.11f", 0x0000, 0x2000, CRC(01bb5ce9) SHA1(f48477b4011befba13c8bcd83e0c9f7deb14a1e1) )
 ROM_END
-
+#endif
 
 /*
     Super Basketball (version E, encrypted)
 */
-
+#if 0
 ROM_START( sbaskete )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* roms located on the CPU/Video board */
 	ROM_LOAD( "405e05.14j", 0x6000, 0x2000, CRC(32ea5b71) SHA1(d917c31d2c9a7229396e4a930e8d27394329533a) )
@@ -393,7 +393,7 @@ ROM_START( sbaskete )
 	ROM_REGION( 0x10000, "vlm", 0 ) /* 64k for speech rom, located on Sound Board */
 	ROM_LOAD( "405e15.11f", 0x0000, 0x2000, CRC(01bb5ce9) SHA1(f48477b4011befba13c8bcd83e0c9f7deb14a1e1) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( sbasketb )
 {
@@ -401,6 +401,6 @@ static DRIVER_INIT( sbasketb )
 }
 
 GAME( 1984, sbasketb, 0,        sbasketb, sbasketb, sbasketb, ROT90, "Konami", "Super Basketball (version I, encrypted)",   GAME_SUPPORTS_SAVE )
-GAME( 1984, sbasketh, sbasketb, sbasketb, sbasketb, 0,        ROT90, "Konami", "Super Basketball (version H, unprotected)", GAME_SUPPORTS_SAVE )
-GAME( 1984, sbasketg, sbasketb, sbasketb, sbasketb, sbasketb, ROT90, "Konami", "Super Basketball (version G, encrypted)",   GAME_SUPPORTS_SAVE )
-GAME( 1984, sbaskete, sbasketb, sbasketb, sbasketb, sbasketb, ROT90, "Konami", "Super Basketball (version E, encrypted)",   GAME_SUPPORTS_SAVE )
+//GAME( 1984, sbasketh, sbasketb, sbasketb, sbasketb, 0,        ROT90, "Konami", "Super Basketball (version H, unprotected)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, sbasketg, sbasketb, sbasketb, sbasketb, sbasketb, ROT90, "Konami", "Super Basketball (version G, encrypted)",   GAME_SUPPORTS_SAVE )
+//GAME( 1984, sbaskete, sbasketb, sbasketb, sbasketb, sbasketb, ROT90, "Konami", "Super Basketball (version E, encrypted)",   GAME_SUPPORTS_SAVE )

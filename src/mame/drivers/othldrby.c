@@ -13,6 +13,7 @@ Notes:
   implementation is correct.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -282,5 +283,7 @@ static DRIVER_INIT( othldrby )
 {
 	toggle = 0xff;
 }
+#endif
 
-GAME( 1995, othldrby, 0, othldrby, othldrby, othldrby, ROT0, "Sunwise", "Othello Derby (Japan)", 0 )
+
+//GAME( 1995, othldrby, 0, othldrby, othldrby, othldrby, ROT0, "Sunwise", "Othello Derby (Japan)", 0 )

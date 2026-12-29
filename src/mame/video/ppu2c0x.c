@@ -283,7 +283,7 @@ void ppu2c0x_init_palette( running_machine *machine, int first_entry )
 
 	/* color tables are modified at run-time, and are initialized on 'ppu2c0x_reset' */
 }
-
+#if 0
 /* the charlayout we use for the chargen */
 static const gfx_layout ppu_charlayout =
 {
@@ -295,7 +295,7 @@ static const gfx_layout ppu_charlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8	/* every char takes 16 consecutive bytes */
 };
-
+#endif
 /*************************************
  *
  *  PPU Initialization and Disposal
@@ -514,7 +514,8 @@ static void draw_sprites( const device_config *device, UINT8 *line_priority )
 	int *ppu_regs = &this_ppu->regs[0];
 
 	int spriteXPos, spriteYPos, spriteIndex;
-	int tile, index1, page;
+	int tile, index1;
+//	int page;
 	int pri;
 
 	int flipx, flipy, color;
@@ -574,11 +575,11 @@ static void draw_sprites( const device_config *device, UINT8 *line_priority )
 				tile |= 0x100;
 			}
 			/* note that the sprite page value has no effect on 8x16 sprites */
-			page = tile >> 6;
+//			page = tile >> 6;
 		}
-		else
-			page = (tile >> 6) | sprite_page;
-
+		else {
+//			page = (tile >> 6) | sprite_page;
+		}
 		if (ppu_latch)
 			(*ppu_latch)(device, (sprite_page << 10) | ((tile & 0xff) << 4));
 

@@ -118,13 +118,15 @@ struct _bitmap_t
 /* ----- bitmap allocation ----- */
 
 /* allocate a new bitmap of the given dimensions and format */
-bitmap_t *bitmap_alloc(int width, int height, bitmap_format format);
+#define bitmap_alloc(a,b,c)				_bitmap_alloc_slop((a), (b), 0, 0, (c), __FILE__, __LINE__)
 
 /* allocate a new bitmap with additional slop on the borders */
-bitmap_t *bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_format format);
+#define bitmap_alloc_slop(a,b,c,d,e)	_bitmap_alloc_slop((a), (b), (c), (d), (e), __FILE__, __LINE__)
+bitmap_t *_bitmap_alloc_slop(int width, int height, int xslop, int yslop, bitmap_format format, const char *file, int line);
 
 /* wrap a bitmap object around an existing array of data */
-bitmap_t *bitmap_wrap(void *base, int width, int height, int rowpixels, bitmap_format format);
+#define bitmap_wrap(a, b, c, d, e)		_bitmap_wrap((a),(b),(c),(d),(e), __FILE__, __LINE__)
+bitmap_t *_bitmap_wrap(void *base, int width, int height, int rowpixels, bitmap_format format, const char *file, int line);
 
 /* associate a palette with a bitmap */
 void bitmap_set_palette(bitmap_t *bitmap, palette_t *palette);

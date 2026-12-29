@@ -197,8 +197,10 @@ static void recompute_speed(running_machine *machine, attotime emutime);
 static void update_refresh_speed(running_machine *machine);
 
 /* screen snapshots */
+#ifndef __WII__
 static void create_snapshot_bitmap(const device_config *screen);
 static file_error mame_fopen_next(running_machine *machine, const char *pathoption, const char *extension, mame_file **file);
+#endif
 
 /* movie recording */
 static void video_mng_record_frame(running_machine *machine);
@@ -412,7 +414,7 @@ static void video_exit(running_machine *machine)
 		render_target_free(global.snap_target);
 	if (global.snap_bitmap != NULL)
 		bitmap_free(global.snap_bitmap);
-
+#ifndef __WII__
 	/* print a final result if we have at least 5 seconds' worth of data */
 	if (global.overall_emutime.seconds >= 5)
 	{
@@ -421,6 +423,7 @@ static void video_exit(running_machine *machine)
 		double final_emu_time = attotime_to_double(global.overall_emutime);
 		mame_printf_info("Average speed: %.2f%% (%d seconds)\n", 100 * final_emu_time / final_real_time, attotime_add_attoseconds(global.overall_emutime, ATTOSECONDS_PER_SECOND / 2).seconds);
 	}
+#endif
 }
 
 
@@ -1905,13 +1908,15 @@ static osd_ticks_t throttle_until_ticks(running_machine *machine, osd_ticks_t ta
 
 	/* we're allowed to sleep via the OSD code only if we're configured to do so
        and we're not frameskipping due to autoframeskip, or if we're paused */
-    if (options_get_bool(mame_options(), OPTION_SLEEP) && (!effective_autoframeskip(machine) || effective_frameskip() == 0))
-    	allowed_to_sleep = TRUE;
-    if (mame_is_paused(machine))
-    	allowed_to_sleep = TRUE;
+	if (options_get_bool(mame_options(), OPTION_SLEEP) && (!effective_autoframeskip(machine) || effective_frameskip() == 0))
+		allowed_to_sleep = TRUE;
+	
+	if (mame_is_paused(machine))
+		allowed_to_sleep = TRUE;
 
 	/* loop until we reach our target */
 	profiler_mark_start(PROFILER_IDLE);
+	
 	while (current_ticks < target_ticks)
 	{
 		osd_ticks_t delta;
@@ -2139,9 +2144,9 @@ static void recompute_speed(running_machine *machine, attotime emutime)
 
 void video_screen_save_snapshot(running_machine *machine, const device_config *screen, mame_file *fp)
 {
+#ifndef __WII__
 	png_info pnginfo = { 0 };
 	const rgb_t *palette;
-	png_error error;
 	char text[256];
 
 	/* validate */
@@ -2159,10 +2164,11 @@ void video_screen_save_snapshot(running_machine *machine, const device_config *s
 
 	/* now do the actual work */
 	palette = (machine->palette != NULL) ? palette_entry_list_adjusted(machine->palette) : NULL;
-	error = png_write_bitmap(mame_core_file(fp), &pnginfo, global.snap_bitmap, machine->config->total_colors, palette);
+	png_write_bitmap(mame_core_file(fp), &pnginfo, global.snap_bitmap, machine->config->total_colors, palette);
 
 	/* free any data allocated */
 	png_free(&pnginfo);
+#endif
 }
 
 
@@ -2173,6 +2179,7 @@ void video_screen_save_snapshot(running_machine *machine, const device_config *s
 
 void video_save_active_screen_snapshots(running_machine *machine)
 {
+#ifndef __WII__
 	mame_file *fp;
 	const device_config *screen;
 
@@ -2206,6 +2213,7 @@ void video_save_active_screen_snapshots(running_machine *machine)
 			mame_fclose(fp);
 		}
 	}
+#endif
 }
 
 
@@ -2214,7 +2222,7 @@ void video_save_active_screen_snapshots(running_machine *machine)
     bitmap containing the screenshot for the
     given screen
 -------------------------------------------------*/
-
+#ifndef __WII__
 static void create_snapshot_bitmap(const device_config *screen)
 {
 	const render_primitive_list *primlist;
@@ -2251,14 +2259,14 @@ static void create_snapshot_bitmap(const device_config *screen)
 	rgb888_draw_primitives(primlist->head, global.snap_bitmap->base, width, height, global.snap_bitmap->rowpixels);
 	osd_lock_release(primlist->lock);
 }
-
+#endif
 
 /*-------------------------------------------------
     mame_fopen_next - open the next non-existing
     file of type filetype according to our
     numbering scheme
 -------------------------------------------------*/
-
+#ifndef __WII__
 static file_error mame_fopen_next(running_machine *machine, const char *pathoption, const char *extension, mame_file **file)
 {
 	const char *snapname = options_get_string(mame_options(), OPTION_SNAPNAME);
@@ -2295,7 +2303,7 @@ static file_error mame_fopen_next(running_machine *machine, const char *pathopti
 		/* try until we succeed */
 		for (seq = 0; ; seq++)
 		{
-			char seqtext[10];
+			char seqtext[12];
 
 			/* make text for the sequence number */
 			sprintf(seqtext, "%04d", seq);
@@ -2318,9 +2326,10 @@ static file_error mame_fopen_next(running_machine *machine, const char *pathopti
     /* free the name and get out */
     astring_free(fname);
     astring_free(snapstr);
+
     return filerr;
 }
-
+#endif
 
 
 /***************************************************************************
@@ -2345,6 +2354,7 @@ int video_mng_is_movie_active(running_machine *machine)
 
 void video_mng_begin_recording(running_machine *machine, const char *name)
 {
+#ifndef __WII__
 	screen_state *state = NULL;
 	file_error filerr;
 	png_error pngerr;
@@ -2367,6 +2377,9 @@ void video_mng_begin_recording(running_machine *machine, const char *name)
 	else
 		filerr = mame_fopen_next(machine, SEARCHPATH_MOVIE, "mng", &global.mngfile);
 
+	if(filerr != FILERR_NONE)
+		return;
+		
 	/* start the capture */
 	rate = (state != NULL) ? ATTOSECONDS_TO_HZ(state->frame_period) : DEFAULT_FRAME_RATE;
 	pngerr = mng_capture_start(mame_core_file(global.mngfile), global.snap_bitmap, rate);
@@ -2380,6 +2393,7 @@ void video_mng_begin_recording(running_machine *machine, const char *name)
 	global.movie_next_frame_time = timer_get_time(machine);
 	global.movie_frame_period = ATTOTIME_IN_HZ(rate);
 	global.movie_frame = 0;
+#endif
 }
 
 
@@ -2390,6 +2404,7 @@ void video_mng_begin_recording(running_machine *machine, const char *name)
 
 void video_mng_end_recording(running_machine *machine)
 {
+#ifndef __WII__
 	/* close the file if it exists */
 	if (global.mngfile != NULL)
 	{
@@ -2398,6 +2413,7 @@ void video_mng_end_recording(running_machine *machine)
 		global.mngfile = NULL;
 		global.movie_frame = 0;
 	}
+#endif
 }
 
 
@@ -2408,6 +2424,7 @@ void video_mng_end_recording(running_machine *machine)
 
 static void video_mng_record_frame(running_machine *machine)
 {
+#ifndef __WII__
 	/* only record if we have a file */
 	if (global.mngfile != NULL)
 	{
@@ -2453,6 +2470,7 @@ static void video_mng_record_frame(running_machine *machine)
 
 		profiler_mark_end();
 	}
+#endif
 }
 
 
@@ -2468,6 +2486,7 @@ static void video_mng_record_frame(running_machine *machine)
 
 void video_avi_begin_recording(running_machine *machine, const char *name)
 {
+#ifndef __WII__
 	screen_state *state = NULL;
 	avi_movie_info info;
 	mame_file *tempfile;
@@ -2523,6 +2542,7 @@ void video_avi_begin_recording(running_machine *machine, const char *name)
 		avierr = avi_create(astring_c(fullname), &info, &global.avifile);
 		astring_free(fullname);
 	}
+#endif
 }
 
 
@@ -2533,6 +2553,7 @@ void video_avi_begin_recording(running_machine *machine, const char *name)
 
 void video_avi_end_recording(running_machine *machine)
 {
+#ifndef __WII__
 	/* close the file if it exists */
 	if (global.avifile != NULL)
 	{
@@ -2540,6 +2561,7 @@ void video_avi_end_recording(running_machine *machine)
 		global.avifile = NULL;
 		global.movie_frame = 0;
 	}
+#endif
 }
 
 
@@ -2550,6 +2572,7 @@ void video_avi_end_recording(running_machine *machine)
 
 static void video_avi_record_frame(running_machine *machine)
 {
+#ifndef __WII__
 	/* only record if we have a file */
 	if (global.avifile != NULL)
 	{
@@ -2579,6 +2602,7 @@ static void video_avi_record_frame(running_machine *machine)
 
 		profiler_mark_end();
 	}
+#endif
 }
 
 
@@ -2589,6 +2613,7 @@ static void video_avi_record_frame(running_machine *machine)
 
 void video_avi_add_sound(running_machine *machine, const INT16 *sound, int numsamples)
 {
+#ifndef __WII__
 	/* only record if we have a file */
 	if (global.avifile != NULL)
 	{
@@ -2605,8 +2630,8 @@ void video_avi_add_sound(running_machine *machine, const INT16 *sound, int numsa
 
 		profiler_mark_end();
 	}
+#endif
 }
-
 
 
 /***************************************************************************
@@ -2746,7 +2771,6 @@ static void video_finalize_burnin(const device_config *screen)
 		if (filerr == FILERR_NONE)
 		{
 			png_info pnginfo = { 0 };
-			png_error pngerr;
 			char text[256];
 
 			/* add two text entries describing the image */
@@ -2756,7 +2780,7 @@ static void video_finalize_burnin(const device_config *screen)
 			png_add_text(&pnginfo, "System", text);
 
 			/* now do the actual work */
-			pngerr = png_write_bitmap(mame_core_file(file), &pnginfo, finalmap, 0, NULL);
+			png_write_bitmap(mame_core_file(file), &pnginfo, finalmap, 0, NULL);
 
 			/* free any data allocated */
 			png_free(&pnginfo);

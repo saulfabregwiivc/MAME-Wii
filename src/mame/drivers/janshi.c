@@ -26,6 +26,7 @@ Dumped by Chackn
 04/May/2007
 
 */
+#if 0
 
 #include "driver.h"
 #include "news.h"
@@ -116,5 +117,6 @@ ROM_START( janshi )
 	ROM_REGION( 0x40000, "oki", 0 )
 	ROM_LOAD( "6.1k", 0x00000, 0x40000, CRC(8197034d) SHA1(b501dc7a27b1faad1361c309afd726da14b8b5f5) )
 ROM_END
+#endif
 
-GAME( 1992, janshi,  0,    janshi, janshi,  0, ROT0, "Eagle", "Janshi", GAME_NOT_WORKING )
+//GAME( 1992, janshi,  0,    janshi, janshi,  0, ROT0, "Eagle", "Janshi", GAME_NOT_WORKING )

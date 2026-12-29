@@ -30,7 +30,7 @@ cha3    $10d8
 
 
 *****************************************************************************************************************************/
-
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -221,5 +221,7 @@ ROM_START( cchance )
 	ROM_LOAD( "prom1", 0x0000, 0x0200, NO_DUMP )
 	ROM_LOAD( "prom2", 0x0200, 0x0200, NO_DUMP )
 ROM_END
+#endif
 
-GAME( 1987?, cchance,  0,    cchance, cchance,  0, ROT0, "<unknown>", "Cherry Chance", GAME_NOT_WORKING | GAME_WRONG_COLORS )
+
+//GAME( 1987?, cchance,  0,    cchance, cchance,  0, ROT0, "<unknown>", "Cherry Chance", GAME_NOT_WORKING | GAME_WRONG_COLORS )

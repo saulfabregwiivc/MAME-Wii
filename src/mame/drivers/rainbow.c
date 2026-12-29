@@ -335,10 +335,10 @@ VIDEO_UPDATE( jumping );
 
 WRITE16_HANDLER( jumping_spritectrl_w );
 WRITE16_HANDLER( rainbow_spritectrl_w );
-
+#if 0
 static UINT8 jumping_latch = 0;
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( jumping_sound_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -347,7 +347,7 @@ static WRITE16_HANDLER( jumping_sound_w )
 		cputag_set_input_line(space->machine, "audiocpu", 0, HOLD_LINE);
 	}
 }
-
+#endif
 
 /***************************************************************************
                             MEMORY STRUCTURES
@@ -374,6 +374,7 @@ static ADDRESS_MAP_START( rainbow_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xd00000, 0xd03fff) AM_READWRITE(PC090OJ_word_0_r,PC090OJ_word_0_w)	/* sprite ram + other stuff */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( jumping_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x09ffff) AM_ROM
 	AM_RANGE(0x10c000, 0x10ffff) AM_RAM				/* main RAM */
@@ -395,7 +396,7 @@ static ADDRESS_MAP_START( jumping_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc40000, 0xc40003) AM_WRITE(PC080SN_xscroll_word_0_w)
 	AM_RANGE(0xd00000, 0xd01fff) AM_RAM				/* original spriteram location, needed for Attract Mode */
 ADDRESS_MAP_END
-
+#endif
 
 /**********************************************************
                          SOUND
@@ -409,11 +410,12 @@ static WRITE8_DEVICE_HANDLER( bankswitch_w )
 	memory_set_bankptr(device->machine, 1, memory_region(device->machine, "audiocpu") + ((data - 1) & 3) * 0x4000 + 0x10000);
 }
 
+#if 0
 static READ8_HANDLER( jumping_latch_r )
 {
 	return jumping_latch;
 }
-
+#endif
 
 static ADDRESS_MAP_START( rainbow_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -425,6 +427,7 @@ static ADDRESS_MAP_START( rainbow_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa001, 0xa001) AM_READWRITE(taitosound_slave_comm_r,taitosound_slave_comm_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( jumping_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x8fff) AM_RAM
@@ -434,7 +437,7 @@ static ADDRESS_MAP_START( jumping_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xbc00, 0xbc00) AM_WRITENOP	/* looks like a bankswitch, but sound works with or without it */
 	AM_RANGE(0xc000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 
 /***********************************************************
              INPUT PORTS, DIPs
@@ -470,7 +473,7 @@ static INPUT_PORTS_START( rainbow_generic )
 	PORT_DIPNAME( 0x08, 0x08, "Complete Bonus" )
 	PORT_DIPSETTING(    0x08, "1 Up" )
 	PORT_DIPSETTING(    0x00, "100k" )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x20, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x10, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -530,6 +533,7 @@ static INPUT_PORTS_START( rainbow )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_COCKTAIL
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( jumping )
 	PORT_INCLUDE(rainbow_generic)
 
@@ -563,7 +567,7 @@ static INPUT_PORTS_START( jumping )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_2WAY
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_2WAY
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************
                          GFX DECODING
@@ -597,7 +601,7 @@ static GFXDECODE_START( rainbow )
 	GFXDECODE_ENTRY( "gfx1", 0x000000, tilelayout,   0, 0x80 )	/* SCR 8x8 */
 GFXDECODE_END
 
-
+#if 0
 static const gfx_layout jumping_tilelayout =
 {
 	8,8,    /* 8*8 tiles */
@@ -608,7 +612,8 @@ static const gfx_layout jumping_tilelayout =
 	{ 0, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8     /* every tile takes 8 consecutive bytes */
 };
-
+#endif
+#if 0
 static const gfx_layout jumping_spritelayout =
 {
 	16,16,  /* 16*16 sprites */
@@ -619,12 +624,13 @@ static const gfx_layout jumping_spritelayout =
 	{ 0, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8, 8*8, 9*8, 10*8, 11*8, 12*8, 13*8, 14*8, 15*8 },
 	32*8    /* every sprite takes 32 consecutive bytes */
 };
-
+#endif
+#if 0
 static GFXDECODE_START( jumping )
 	GFXDECODE_ENTRY( "gfx2", 0, jumping_spritelayout, 0, 0x80 )	/* OBJ 16x16 */
 	GFXDECODE_ENTRY( "gfx1", 0, jumping_tilelayout,   0, 0x80 )	/* SCR 8x8 */
 GFXDECODE_END
-
+#endif
 
 /**************************************************************
                    YM2151 & YM2203 (SOUND)
@@ -685,6 +691,7 @@ MACHINE_DRIVER_END
 
 
 /* Jumping: The PCB has 2 Xtals, 24MHz and 18,432MHz */
+#if 0
 static MACHINE_DRIVER_START( jumping )
 
 	/* basic machine hardware */
@@ -720,7 +727,7 @@ static MACHINE_DRIVER_START( jumping )
 	MDRV_SOUND_ADD("ym2", YM2203, XTAL_18_432MHz/6)	/* not verified */
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.30)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
                                   DRIVERS
@@ -748,6 +755,7 @@ ROM_START( rainbow )
 	ROM_LOAD16_BYTE( "b22-13.6",      0x80001, 0x10000, CRC(2fda099f) SHA1(a1e27a4497f6733608be924d69d965b19f725b99) )
 ROM_END
 
+#if 0
 ROM_START( rainbowo )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "b22-10.19",     0x00000, 0x10000, CRC(3b013495) SHA1(fc89f401a80b9bde174df8a257bb7fad4937c838) )
@@ -769,7 +777,8 @@ ROM_START( rainbowo )
 	ROM_LOAD16_BYTE( "b22-12.7",      0x80000, 0x10000, CRC(67a76dc6) SHA1(626ee684eb3ea859c695ffe03344ccaa442da4af) )
 	ROM_LOAD16_BYTE( "b22-13.6",      0x80001, 0x10000, CRC(2fda099f) SHA1(a1e27a4497f6733608be924d69d965b19f725b99) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rainbowe )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "b39-01.19",     0x00000, 0x10000, CRC(50690880) SHA1(88cd8739eaa6e4e5988be225c31d2a6605173d39) )
@@ -791,7 +800,8 @@ ROM_START( rainbowe )
 	ROM_LOAD16_BYTE( "b22-12.7",      0x80000, 0x10000, CRC(67a76dc6) SHA1(626ee684eb3ea859c695ffe03344ccaa442da4af) )
 	ROM_LOAD16_BYTE( "b22-13.6",      0x80001, 0x10000, CRC(2fda099f) SHA1(a1e27a4497f6733608be924d69d965b19f725b99) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( jumping )
 	ROM_REGION( 0xa0000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "jb1_h4",        0x00000, 0x10000, CRC(3fab6b31) SHA1(57803478949cb62f7eab2ef9be08b13aa2237dbc) )
@@ -831,18 +841,20 @@ ROM_START( jumping )
 	ROM_LOAD( "jb2_i120",             0x88000, 0x10000, CRC(7c4e893b) SHA1(eceecb38554157ee24d228a2c722dad750a6a07d) )
 	ROM_LOAD( "jb2_i119",             0x98000, 0x08000, CRC(7e1d58d8) SHA1(d586a018c3ec3e6e6a39992170d324361e03c68a) )
 ROM_END
-
+#endif
 
 static DRIVER_INIT( rainbow )
 {
 	rainbow_cchip_init(machine, 0);
 }
 
+#if 0
 static DRIVER_INIT( rainbowe )
 {
 	rainbow_cchip_init(machine, 1);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( jumping )
 {
 	int i, len = memory_region_length(machine, "gfx2");
@@ -855,9 +867,10 @@ static DRIVER_INIT( jumping )
 
 	state_save_register_global(machine, jumping_latch);
 }
+#endif
 
 
 GAME( 1987, rainbow,  0,       rainbow, rainbow, rainbow,  ROT0, "Taito Corporation", "Rainbow Islands (new version)", 0 )
-GAME( 1987, rainbowo, rainbow, rainbow, rainbow, rainbow,  ROT0, "Taito Corporation", "Rainbow Islands (old version)", 0 )
-GAME( 1988, rainbowe, rainbow, rainbow, rainbow, rainbowe, ROT0, "Taito Corporation", "Rainbow Islands (Extra)", 0 )
-GAME( 1989, jumping,  rainbow, jumping, jumping, jumping,  ROT0, "bootleg", "Jumping", 0 )
+//GAME( 1987, rainbowo, rainbow, rainbow, rainbow, rainbow,  ROT0, "Taito Corporation", "Rainbow Islands (old version)", 0 )
+//GAME( 1988, rainbowe, rainbow, rainbow, rainbow, rainbowe, ROT0, "Taito Corporation", "Rainbow Islands (Extra)", 0 )
+//GAME( 1989, jumping,  rainbow, jumping, jumping, jumping,  ROT0, "bootleg", "Jumping", 0 )

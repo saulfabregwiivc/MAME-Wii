@@ -56,7 +56,7 @@ WRITE8_HANDLER( cchasm_soundlatch4_w )
 
 WRITE16_HANDLER( cchasm_io_w )
 {
-    static int led;
+//	static int led;
 
 	if (ACCESSING_BITS_8_15)
 	{
@@ -73,7 +73,7 @@ WRITE16_HANDLER( cchasm_io_w )
 			cputag_set_input_line(space->machine, "audiocpu", INPUT_LINE_NMI, PULSE_LINE);
 			break;
 		case 2:
-			led = data;
+		//	led = data;
 			break;
 		}
 	}

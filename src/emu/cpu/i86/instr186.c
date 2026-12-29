@@ -27,9 +27,11 @@ static void PREFIX186(_pusha)(i8086_state *cpustate)    /* Opcode 0x60 */
 	PUSH(cpustate->regs.w[DI]);
 }
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static void PREFIX186(_popa)(i8086_state *cpustate)    /* Opcode 0x61 */
 {
-	 unsigned tmp;
+	unsigned tmp;
 
 	ICOUNT -= timing.popa;
 	POP(cpustate->regs.w[DI]);
@@ -41,6 +43,7 @@ static void PREFIX186(_popa)(i8086_state *cpustate)    /* Opcode 0x61 */
 	POP(cpustate->regs.w[CX]);
 	POP(cpustate->regs.w[AX]);
 }
+#pragma GCC diagnostic pop
 
 static void PREFIX186(_bound)(i8086_state *cpustate)    /* Opcode 0x62 */
 {

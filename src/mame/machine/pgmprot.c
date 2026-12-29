@@ -434,11 +434,12 @@ static UINT16 ASICPARAMS[256];
 static UINT16 ASIC28RCNT=0;
 static const UINT32 B0TABLE[16]={2,0,1,4,3}; //maps char portraits to tables
 
+#if 0
 // photo2yk bonus stage
 static const UINT32 AETABLE[16]={0x00,0x0a,0x14,
 		0x01,0x0b,0x15,
 		0x02,0x0c,0x16};
-
+#endif
 //Not sure if BATABLE is complete
 static const UINT32 BATABLE[0x40]=
 	{0x00,0x29,0x2c,0x35,0x3a,0x41,0x4a,0x4e,  //0x00

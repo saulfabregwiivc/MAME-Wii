@@ -22,7 +22,7 @@
                     +---------------+
 
 **********************************************************************************/
-
+#if 0
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
 #include "includes/amiga.h"
@@ -394,8 +394,7 @@ static DRIVER_INIT( upscope )
 	memory_configure_bank(machine, 1, 0, 1, amiga_chip_ram, 0);
 	memory_configure_bank(machine, 1, 1, 1, memory_region(machine, "user1"), 0);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -403,4 +402,4 @@ static DRIVER_INIT( upscope )
  *
  *************************************/
 
-GAME( 1986, upscope, 0, upscope, upscope, upscope, ORIENTATION_FLIP_X, "Grand Products", "Up Scope", GAME_IMPERFECT_SOUND )
+//GAME( 1986, upscope, 0, upscope, upscope, upscope, ORIENTATION_FLIP_X, "Grand Products", "Up Scope", GAME_IMPERFECT_SOUND )

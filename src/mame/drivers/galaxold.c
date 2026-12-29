@@ -365,7 +365,7 @@ TO DO :
  *
  *************************************/
 
-#define MASTER_CLOCK		(18432000)
+#define MASTER_CLOCK		(XTAL_18_432MHz)
 
 #define PIXEL_CLOCK			(MASTER_CLOCK/3)
 
@@ -379,8 +379,8 @@ TO DO :
 #define VBSTART				(224+16)
 
 
-
 /* Send sound data to the sound cpu and cause an nmi */
+#if 0
 static READ8_HANDLER( drivfrcg_port0_r )
 {
 	switch (cpu_get_pc(space->cpu))
@@ -392,6 +392,7 @@ static READ8_HANDLER( drivfrcg_port0_r )
 
     return 0;
 }
+#endif
 
 static ADDRESS_MAP_START( galaxold_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -478,6 +479,7 @@ static ADDRESS_MAP_START( rockclim_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb800, 0xb800) AM_DEVWRITE(GAL_AUDIO, galaxian_pitch_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( scramblb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x47ff) AM_RAM
@@ -507,13 +509,20 @@ static ADDRESS_MAP_START( scramblb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8102, 0x8102) AM_READ(scramblb_protection_1_r)
 	AM_RANGE(0x8202, 0x8202) AM_READ(scramblb_protection_2_r)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static READ8_HANDLER( scramb2_protection_r ) { return 0x25; }
+#endif
+#if 0
 static READ8_HANDLER( scramb2_port0_r ) { return (input_port_read(space->machine, "IN0") >> offset) & 0x1; }
+#endif
+#if 0
 static READ8_HANDLER( scramb2_port1_r ) { return (input_port_read(space->machine, "IN1") >> offset) & 0x1; }
+#endif
+#if 0
 static READ8_HANDLER( scramb2_port2_r ) { return (input_port_read(space->machine, "IN2") >> offset) & 0x1; }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( scramb2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x4000, 0x47ff) AM_RAM
@@ -537,8 +546,7 @@ static ADDRESS_MAP_START( scramb2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x7800, 0x7807) AM_READ(scramb2_port2_r) // reads from 8 addresses, 1 bit per address
 	AM_RANGE(0x7800, 0x7800) AM_DEVWRITE(GAL_AUDIO, galaxian_pitch_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 static ADDRESS_MAP_START( _4in1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROMBANK(1)	/* banked game code */
@@ -570,6 +578,7 @@ static ADDRESS_MAP_START( _4in1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xdfff) AM_ROM		/* fixed menu code */
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( bagmanmc_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x6000, 0x67ff) AM_RAM
@@ -589,7 +598,8 @@ static ADDRESS_MAP_START( bagmanmc_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb007, 0xb007) AM_WRITE(galaxold_flip_screen_y_w)
 	AM_RANGE(0xb800, 0xb800) AM_READ(watchdog_reset_r) AM_DEVWRITE(GAL_AUDIO, galaxian_pitch_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( dkongjrm_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_RAM
@@ -614,6 +624,7 @@ static ADDRESS_MAP_START( dkongjrm_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb007, 0xb007) AM_WRITE(galaxold_flip_screen_y_w)
 	AM_RANGE(0xb800, 0xb800) AM_READ(watchdog_reset_r) AM_DEVWRITE(GAL_AUDIO, galaxian_pitch_w)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( ozon1_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x2fff) AM_ROM
@@ -638,6 +649,7 @@ static ADDRESS_MAP_START( ozon1_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x01) AM_DEVWRITE("ay", ay8910_data_address_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( drivfrcg, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM
 	AM_RANGE(0x1480, 0x14bf) AM_MIRROR(0x6000) AM_WRITE(galaxold_attributesram_w) AM_BASE(&galaxold_attributesram)
@@ -659,11 +671,13 @@ static ADDRESS_MAP_START( drivfrcg, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x4fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( drivfrcg_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x00) AM_READ(drivfrcg_port0_r)
 	AM_RANGE(S2650_SENSE_PORT, S2650_SENSE_PORT) AM_READ_PORT("SENSE") AM_WRITENOP
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( bongo, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
@@ -690,7 +704,7 @@ static ADDRESS_MAP_START( bongo_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x02, 0x02) AM_DEVREAD("ay", ay8910_r)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( hunchbkg, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM
 	AM_RANGE(0x1480, 0x14bf) AM_MIRROR(0x6000) AM_RAM_WRITE(galaxold_attributesram_w) AM_BASE(&galaxold_attributesram)
@@ -713,13 +727,14 @@ static ADDRESS_MAP_START( hunchbkg, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x4fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_ROM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hunchbkg_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(S2650_DATA_PORT,  S2650_DATA_PORT) AM_READNOP // not used
 	AM_RANGE(S2650_SENSE_PORT, S2650_SENSE_PORT) AM_READ_PORT("SENSE")
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( harem_cpu1, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_ROM
 	AM_RANGE(0x2000, 0x27ff) AM_RAM
@@ -735,13 +750,15 @@ static ADDRESS_MAP_START( harem_cpu1, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0x9fff) AM_ROM
 	AM_RANGE(0xffe6, 0xffff) AM_RAM AM_BASE(&galaxold_spriteram) AM_SIZE(&galaxold_spriteram_size)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( harem_cpu2, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x2fff) AM_ROM
 	AM_RANGE(0x8000, 0x83ff) AM_RAM
 	AM_RANGE(0xa000, 0xa000) AM_WRITENOP
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( harem_cpu2_io, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x04, 0x04) AM_DEVWRITE("ay1", ay8910_address_w)
@@ -752,7 +769,8 @@ static ADDRESS_MAP_START( harem_cpu2_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x80, 0x80) AM_DEVWRITE("ay3", ay8910_data_w)
 	AM_RANGE(0x80, 0x80) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( tazzmang, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x7000, 0x7000) AM_READ_PORT("DSW0") /* mirror */
@@ -776,7 +794,8 @@ static ADDRESS_MAP_START( tazzmang, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb007, 0xb007) AM_WRITE(galaxold_flip_screen_y_w)
 	AM_RANGE(0xb800, 0xb800) AM_READ(watchdog_reset_r) AM_DEVWRITE(GAL_AUDIO, galaxian_pitch_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( racknrol, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_ROM
 	AM_RANGE(0x1400, 0x143f) AM_MIRROR(0x6000) AM_RAM_WRITE(galaxold_attributesram_w) AM_BASE(&galaxold_attributesram)
@@ -797,7 +816,8 @@ static ADDRESS_MAP_START( racknrol, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x4000, 0x4fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( racknrol_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x1d, 0x1d) AM_DEVWRITE("sn1", sn76496_w)
 	AM_RANGE(0x1e, 0x1e) AM_DEVWRITE("sn2", sn76496_w)
@@ -805,6 +825,7 @@ static ADDRESS_MAP_START( racknrol_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x20, 0x3f) AM_WRITE(racknrol_tiles_bank_w) AM_BASE(&racknrol_tiles_bank)
 	AM_RANGE(S2650_SENSE_PORT, S2650_SENSE_PORT) AM_READ_PORT("SENSE")
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( ckongg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
@@ -832,6 +853,7 @@ static ADDRESS_MAP_START( ckongg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xcc00, 0xcc00) AM_READ(watchdog_reset_r) AM_DEVWRITE(GAL_AUDIO, galaxian_pitch_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( kkgalax_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROM
 	AM_RANGE(0x6000, 0x6fff) AM_RAM
@@ -857,7 +879,8 @@ static ADDRESS_MAP_START( kkgalax_map, ADDRESS_SPACE_PROGRAM, 8 )
 //  AM_RANGE(0xc807, 0xc807) AM_WRITE(galaxold_flip_screen_y_w)
 //  AM_RANGE(0xcc00, 0xcc00) AM_READWRITE(watchdog_reset_r, galaxian_pitch_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static READ8_HANDLER( hexpoola_data_port_r )
 {
 	switch (cpu_get_pc(space->cpu))
@@ -871,15 +894,16 @@ static READ8_HANDLER( hexpoola_data_port_r )
 
     return 0;
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( hexpoola_io, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x00) AM_READNOP
 	AM_RANGE(0x20, 0x3f) AM_WRITE(racknrol_tiles_bank_w) AM_BASE(&racknrol_tiles_bank)
 	AM_RANGE(S2650_DATA_PORT, S2650_DATA_PORT) AM_READ(hexpoola_data_port_r) AM_DEVWRITE("sn", sn76496_w)
 	AM_RANGE(S2650_SENSE_PORT, S2650_SENSE_PORT) AM_READ_PORT("SENSE")
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( scramblb )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -909,16 +933,17 @@ static INPUT_PORTS_START( scramblb )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_4C ) )
-	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPSETTING(    0x08, "5" )
 	PORT_DIPSETTING(    0x0c, "255 (Cheat)")
 	PORT_BIT( 0xf0, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 /* the cocktail controls only seem to be used in upright mode, is the flip flag wrong for this bootleg? */
+#if 0
 static INPUT_PORTS_START( scramb2 )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_COCKTAIL
@@ -933,7 +958,7 @@ static INPUT_PORTS_START( scramb2 )
  	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -964,6 +989,7 @@ static INPUT_PORTS_START( scramb2 )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( 4in1 )
 	PORT_START("IN0")
@@ -991,7 +1017,7 @@ static INPUT_PORTS_START( 4in1 )
 	PORT_START("DSW0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(_4in1_fake_port_r, (void *)0x01)	// See fake ports
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(_4in1_fake_port_r, (void *)0x02)	// See fake ports
-	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )			// 2 when continue (Scramble PT2)
 	PORT_DIPSETTING(    0x04, "5" )			// 2 when continue (Scramble PT2)
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(_4in1_fake_port_r, (void *)0x08)	// See fake ports
@@ -1090,6 +1116,7 @@ static INPUT_PORTS_START( 4in1 )
 	PORT_DIPSETTING(    0xc0, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( bagmanmc )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1114,7 +1141,7 @@ static INPUT_PORTS_START( bagmanmc )
 	PORT_DIPSETTING(	0x00, DEF_STR( Cocktail ) )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x03, "2" )
 	PORT_DIPSETTING(	0x02, "3" )
 	PORT_DIPSETTING(	0x01, "4" )
@@ -1137,7 +1164,8 @@ static INPUT_PORTS_START( bagmanmc )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dkongjrm )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1166,7 +1194,7 @@ static INPUT_PORTS_START( dkongjrm )
 	PORT_DIPNAME( 0x01, 0x00, "Coin Multiplier" )
 	PORT_DIPSETTING(    0x00, "*1" )
 	PORT_DIPSETTING(    0x01, "*2" )
-	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x02, "4" )
 	PORT_DIPSETTING(	0x04, "5" )
@@ -1176,6 +1204,7 @@ static INPUT_PORTS_START( dkongjrm )
 	PORT_DIPSETTING(	0x00, DEF_STR( Cocktail ) )
 	PORT_BIT( 0xf0, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( rockclim )
 
@@ -1205,7 +1234,7 @@ static INPUT_PORTS_START( rockclim )
 	PORT_DIPSETTING(    0x80, "1" )
 
 	PORT_START("DSW0")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1266,7 +1295,7 @@ static INPUT_PORTS_START( ozon1 )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN1 )
 
 	PORT_START("IN1")
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -1304,6 +1333,7 @@ static INPUT_PORTS_START( ozon1 )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( ladybugg )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1335,7 +1365,7 @@ static INPUT_PORTS_START( ladybugg )
 	PORT_DIPSETTING(    0x01, DEF_STR( Easy ) )
 	PORT_DIPSETTING(    0x02, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x03, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x04, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x04, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Bonus_Life ) )
@@ -1344,7 +1374,8 @@ static INPUT_PORTS_START( ladybugg )
 	PORT_BIT( 0x10, IP_ACTIVE_HIGH, IPT_BUTTON1 ) /* Yes, the game reads both of these */
 	PORT_BIT( 0x20, IP_ACTIVE_HIGH, IPT_BUTTON1 ) /* Check code at 0x22e1 */
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( vpool )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1400,7 +1431,8 @@ static INPUT_PORTS_START( vpool )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( drivfrcg )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1479,6 +1511,7 @@ static INPUT_PORTS_START( drivfrcg )
 	PORT_START("SENSE")
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( bongo )
 	PORT_START("IN0")
@@ -1531,7 +1564,7 @@ static INPUT_PORTS_START( bongo )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Unknown ) )
 	PORT_DIPSETTING(    0x0, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( On ) )
-	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -1553,6 +1586,7 @@ static INPUT_PORTS_START( bongo )
 	PORT_DIPSETTING(    0x80, DEF_STR( Cocktail ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hunchbkg )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1603,7 +1637,8 @@ static INPUT_PORTS_START( hunchbkg )
 	PORT_START("SENSE")
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( harem )
 	PORT_START("IN0")//Change tag when major usage uncovered.
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Unknown ) )
@@ -1657,7 +1692,8 @@ static INPUT_PORTS_START( harem )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( tazzmang )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1704,7 +1740,8 @@ static INPUT_PORTS_START( tazzmang )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( racknrol )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1767,7 +1804,8 @@ static INPUT_PORTS_START( racknrol )
 	PORT_START("SENSE")
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_VBLANK )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( trvchlng )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1830,14 +1868,16 @@ static INPUT_PORTS_START( trvchlng )
 	PORT_START("SENSE")
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_VBLANK )
 INPUT_PORTS_END
-
+#endif
 
 /* ckongg coinage DIPs are spread accross two input ports */
+#if 0
 static CUSTOM_INPUT( ckongg_coinage_r )
 {
 	int bit_mask = (FPTR)param;
 	return (input_port_read(field->port->machine, "FAKE") & bit_mask) ? 0x01 : 0x00;
 }
+#endif
 
 static INPUT_PORTS_START( ckongg )
 	PORT_START("IN0")
@@ -1864,7 +1904,7 @@ static INPUT_PORTS_START( ckongg )
 	PORT_DIPUNKNOWN( 0x80, 0x80 )
 
 	PORT_START("DSW0")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
@@ -1879,6 +1919,7 @@ static INPUT_PORTS_START( ckongg )
 INPUT_PORTS_END
 
 /* not correct */
+#if 0
 static INPUT_PORTS_START( kkgalax )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_COIN1 )
@@ -1901,7 +1942,7 @@ static INPUT_PORTS_START( kkgalax )
 	PORT_DIPUNKNOWN( 0x80, 0x80 )
 
 	PORT_START("DSW0")
-	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x01, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
@@ -1919,6 +1960,7 @@ static INPUT_PORTS_START( kkgalax )
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_4C ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( porter )
 	PORT_START("IN0")
@@ -2001,6 +2043,7 @@ static const gfx_layout galaxold_spritelayout =
 	32*8
 };
 
+#if 0
 static const gfx_layout pacmanbl_spritelayout =
 {
 	16,16,
@@ -2013,7 +2056,8 @@ static const gfx_layout pacmanbl_spritelayout =
 			16*8, 17*8, 18*8, 19*8, 20*8, 21*8, 22*8, 23*8 },
 	32*8
 };
-
+#endif
+#if 0
 static const gfx_layout bagmanmc_charlayout =
 {
 	8,8,
@@ -2024,6 +2068,7 @@ static const gfx_layout bagmanmc_charlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	8*8
 };
+#endif
 
 static const gfx_layout _4in1_charlayout =
 {
@@ -2079,10 +2124,12 @@ static GFXDECODE_START( gmgalax )
 GFXDECODE_END
 
 /* separate character and sprite ROMs */
+#if 0
 static GFXDECODE_START( bagmanmc )
 	GFXDECODE_ENTRY( "gfx1", 0x0000, bagmanmc_charlayout,    0, 8 )
 	GFXDECODE_ENTRY( "gfx1", 0x2000, pacmanbl_spritelayout, 0, 8 )
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( _4in1 )
 	GFXDECODE_ENTRY( "gfx1", 0x0000, _4in1_charlayout,      0, 8 )
@@ -2134,7 +2181,7 @@ static MACHINE_DRIVER_START( galaxian )
 	MDRV_IMPORT_FROM(galaxian_audio)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( batman2 )
 
 	/* basic machine hardware */
@@ -2143,7 +2190,7 @@ static MACHINE_DRIVER_START( batman2 )
 	/* video hardware */
 	MDRV_VIDEO_START(batman2)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( mooncrst )
 
@@ -2156,7 +2203,7 @@ static MACHINE_DRIVER_START( mooncrst )
 	MDRV_VIDEO_START(mooncrst)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( scramblb )
 
 	/* basic machine hardware */
@@ -2170,7 +2217,8 @@ static MACHINE_DRIVER_START( scramblb )
 	MDRV_PALETTE_INIT(scrambold)
 	MDRV_VIDEO_START(scrambold)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( scramb2 )
 
 	/* basic machine hardware */
@@ -2184,8 +2232,7 @@ static MACHINE_DRIVER_START( scramb2 )
 	MDRV_PALETTE_INIT(scrambold)
 	MDRV_VIDEO_START(scrambold)
 MACHINE_DRIVER_END
-
-
+#endif
 
 static MACHINE_DRIVER_START( 4in1 )
 
@@ -2200,7 +2247,7 @@ static MACHINE_DRIVER_START( 4in1 )
 	MDRV_VIDEO_START(pisces)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( bagmanmc )
 
 	/* basic machine hardware */
@@ -2215,8 +2262,8 @@ static MACHINE_DRIVER_START( bagmanmc )
 
 	MDRV_VIDEO_START(pisces)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dkongjrm )
 
 	/* basic machine hardware */
@@ -2227,6 +2274,7 @@ static MACHINE_DRIVER_START( dkongjrm )
 	/* video hardware */
 	MDRV_VIDEO_START(dkongjrm)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( rockclim )
 	/* basic machine hardware */
@@ -2258,14 +2306,15 @@ static MACHINE_DRIVER_START( ozon1 )
 	MDRV_PALETTE_LENGTH(32)
 
 	MDRV_VIDEO_START(galaxold_plain)
-	MDRV_SOUND_ADD("ay", AY8910, 1789750)
+	MDRV_SOUND_ADD("ay", AY8910, PIXEL_CLOCK/4)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( drivfrcg )
 
 	/* basic machine hardware */
-	MDRV_CPU_ADD("maincpu", S2650, 18432000/6)
+	MDRV_CPU_ADD("maincpu", S2650, MASTER_CLOCK/6)
 	MDRV_CPU_PROGRAM_MAP(drivfrcg)
 	MDRV_CPU_IO_MAP(drivfrcg_io)
 	MDRV_CPU_VBLANK_INT("screen", hunchbks_vh_interrupt)
@@ -2291,6 +2340,7 @@ static MACHINE_DRIVER_START( drivfrcg )
 
 	MDRV_IMPORT_FROM(galaxian_audio)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( bongo )
 	/* basic machine hardware */
@@ -2302,11 +2352,12 @@ static MACHINE_DRIVER_START( bongo )
 	MDRV_VIDEO_START(bongo)
 	MDRV_VIDEO_UPDATE(galaxold)
 
-	MDRV_SOUND_ADD("ay", AY8910, 1789750)
+	MDRV_SOUND_ADD("ay", AY8910, PIXEL_CLOCK/4)
 	MDRV_SOUND_CONFIG(bongo_ay8910_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( hunchbkg )
 
 	/* basic machine hardware */
@@ -2332,7 +2383,8 @@ static MACHINE_DRIVER_START( hunchbkg )
 
 	MDRV_IMPORT_FROM(galaxian_audio)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( harem )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(galaxold_base)
@@ -2340,7 +2392,7 @@ static MACHINE_DRIVER_START( harem )
 	MDRV_CPU_PROGRAM_MAP(harem_cpu1)
 	MDRV_CPU_VBLANK_INT("screen", nmi_line_pulse)
 
-	MDRV_CPU_ADD("audiocpu", Z80, 1620000)
+	MDRV_CPU_ADD("audiocpu", Z80, 1620000) //?
 	MDRV_CPU_PROGRAM_MAP(harem_cpu2)
 	MDRV_CPU_IO_MAP(harem_cpu2_io)
 
@@ -2351,23 +2403,25 @@ static MACHINE_DRIVER_START( harem )
 
 	MDRV_VIDEO_START(galaxold_plain)
 
-	MDRV_SOUND_ADD("ay1", AY8910, 2000000)
+	MDRV_SOUND_ADD("ay1", AY8910, 2000000) //?
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33/3)
 
-	MDRV_SOUND_ADD("ay2", AY8910, 2000000)
+	MDRV_SOUND_ADD("ay2", AY8910, 2000000) //?
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33/3)
 
-	MDRV_SOUND_ADD("ay3", AY8910, 2000000)
+	MDRV_SOUND_ADD("ay3", AY8910, 2000000) //?
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.33/3)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( tazzmang )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(galaxian)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(tazzmang)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( racknrol )
 
 	/* basic machine hardware */
@@ -2398,6 +2452,7 @@ static MACHINE_DRIVER_START( racknrol )
 	MDRV_SOUND_ADD("sn3", SN76496, PIXEL_CLOCK/2)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( ckongg )
 
@@ -2412,6 +2467,7 @@ static MACHINE_DRIVER_START( ckongg )
 
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( kkgalax )
 
 	/* basic machine hardware */
@@ -2424,8 +2480,8 @@ static MACHINE_DRIVER_START( kkgalax )
 	MDRV_VIDEO_START(ckongs)
 
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( hexpoola )
 
 	/* basic machine hardware */
@@ -2450,13 +2506,14 @@ static MACHINE_DRIVER_START( hexpoola )
 	MDRV_SOUND_ADD("sn", SN76496, PIXEL_CLOCK/2)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( scramblb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "scramble.1k",  0x0000, 0x0800, CRC(9e025c4a) SHA1(a8cc9391bdd01a5a2fe7f0c4e889b4e2495df891) )
@@ -2475,8 +2532,8 @@ ROM_START( scramblb )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.6e",    0x0000, 0x0020, CRC(4e3caeab) SHA1(a25083c3e36d28afdefe4af6e6d4f3155e303625) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( scramb2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "r1.7f1",  0x0000, 0x0800, CRC(4a43148c) SHA1(ea27fd3acf661101296a58a7a50fb8e4d5292760) )
@@ -2500,7 +2557,7 @@ ROM_START( scramb2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.6e",    0x0000, 0x0020, CRC(4e3caeab) SHA1(a25083c3e36d28afdefe4af6e6d4f3155e303625) )
 ROM_END
-
+#endif
 
 ROM_START( 4in1 )
 	ROM_REGION( 0x20000, "maincpu", 0 )   /* 64k for code  64k for banked code, encrypted */
@@ -2552,6 +2609,7 @@ ROM_START( 4in1 )
     ROM_LOAD( "6l.bpr",       0x0000, 0x0020, CRC(6a0c7d87) SHA1(140335d85c67c75b65689d4e76d29863c209cf32) )
 ROM_END
 
+#if 0
 ROM_START( bagmanmc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b1.bin",       0x0000, 0x1000, CRC(b74c75ee) SHA1(620083c30136e24a37b79eb4647d99b997107693) )
@@ -2573,7 +2631,8 @@ ROM_START( bagmanmc )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "bagmanmc.clr", 0x0000, 0x0020, NO_DUMP )	// missing
 ROM_END
-
+#endif
+#if 0
 ROM_START( dkongjrm )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a1",           0x0000, 0x1000, CRC(299486e9) SHA1(cc4143ff8cb7a37c151bebab007a932381ae733b) )
@@ -2593,6 +2652,7 @@ ROM_START( dkongjrm )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "hustler.clr",  0x0000, 0x0020, CRC(aa1f7f5e) SHA1(311dd17aa11490a1173c76223e4ccccf8ea29850) )
 ROM_END
+#endif
 
 ROM_START( rockclim )
 
@@ -2633,6 +2693,7 @@ ROM_START( ozon1 )
 	ROM_LOAD( "ozon1.clr", 0x0000, 0x0020, CRC(605ea6e9) SHA1(d3471e6ef756059c2f7feb32fb8e41181cc1718e) )
 ROM_END
 
+#if 0
 ROM_START( ladybugg )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "lbuggx.1",   0x0000, 0x0800, CRC(e67e241d) SHA1(42b8eaca71c6b346ab54bc722850d6e6d169c517) )
@@ -2653,7 +2714,8 @@ ROM_START( ladybugg )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "lbuggx.clr", 0x0000, 0x0020, CRC(4e3caeab) SHA1(a25083c3e36d28afdefe4af6e6d4f3155e303625) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vpool )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "vidpool1.bin", 0x0000, 0x0800, CRC(333f4732) SHA1(b57460c039c69137645bd4280ad877aa789277d6) )
@@ -2672,7 +2734,8 @@ ROM_START( vpool )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "hustler.clr",  0x0000, 0x0020, CRC(aa1f7f5e) SHA1(311dd17aa11490a1173c76223e4ccccf8ea29850) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( drivfrcg )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "dfgp1.bin",    0x2800, 0x0400, CRC(52d5e77d) SHA1(4e68ac1274bbc8cb5b6a7dfb511232bd83482453) )
@@ -2703,7 +2766,8 @@ ROM_START( drivfrcg )
 	ROM_LOAD( "top.clr",      0x0000, 0x0020, CRC(3110ddae) SHA1(53b2e1cc07915592f6c868131ec296c63a407f04) )
 	ROM_LOAD( "bot.clr",      0x0020, 0x0020, CRC(0f0782af) SHA1(32c0dd09ead5c70cee2657e9cb8cb9fcf54c5a6a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( drivfrcb )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "dfp.bin",      0x2800, 0x0400, CRC(b5b2981d) SHA1(c9ff19791895bf05b569457b1e53dfa0aaeb8e95) )
@@ -2734,6 +2798,7 @@ ROM_START( drivfrcb )
 	ROM_LOAD( "top.clr",      0x0000, 0x0020, CRC(3110ddae) SHA1(53b2e1cc07915592f6c868131ec296c63a407f04) )
 	ROM_LOAD( "bot.clr",      0x0020, 0x0020, CRC(0f0782af) SHA1(32c0dd09ead5c70cee2657e9cb8cb9fcf54c5a6a) )
 ROM_END
+#endif
 
 ROM_START( bongo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2752,6 +2817,7 @@ ROM_START( bongo )
 	ROM_LOAD( "b-clr.bin",  0x0000, 0x0020, CRC(c4761ada) SHA1(067d12b2d3635ffa6337ed234ba42717447bea00) )
 ROM_END
 
+#if 0
 ROM_START( hunchbkg )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "gal_hb_1",     0x0000, 0x0800, CRC(46590e9b) SHA1(5d26578c91adec20d8d8a17d5dade9ef2febcbe5) )
@@ -2770,7 +2836,8 @@ ROM_START( hunchbkg )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "gal_hb_cp",    0x0000, 0x0020, CRC(cbff6762) SHA1(4515a6e12a0a5c485a55291feee17a571120a549) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( harem )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "p0_ic85.bin",  0x0000, 0x2000, CRC(4521b753) SHA1(9033f9c3be8fec1e5ff251e9f60faaf3848a1a1e) )
@@ -2790,7 +2857,8 @@ ROM_START( harem )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "harem.clr",    0x0000, 0x0020, CRC(c9a2bf73) SHA1(dad65ebf43a5df147e334afd552e67f5fcd26df7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( tazzmang )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "tazzm1.4k",    0x0000, 0x1000, CRC(a14480a1) SHA1(60dac6b57e8331cc4daedaf87faf3e3acc68f378) )
@@ -2807,7 +2875,8 @@ ROM_START( tazzmang )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "prom.6l",      0x0000, 0x0020, CRC(6a0c7d87) SHA1(140335d85c67c75b65689d4e76d29863c209cf32) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( racknrol )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "horz_p.bin",   0x0000, 0x1000, CRC(32ca5b43) SHA1(f3e7662f947dcdd80f6eae4f002d2fe64a825aff) )
@@ -2825,7 +2894,8 @@ ROM_START( racknrol )
 	ROM_REGION( 0x0200, "user1", 0 ) /* unknown */
 	ROM_LOAD( "82s147.bin",   0x0000, 0x0200, CRC(aace7fa5) SHA1(6761530bb3585d2eaa97b7ae77b52e96782ffe0a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hexpool )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "vert_p.bin",   0x0000, 0x1000, CRC(bdb078fc) SHA1(85a65c3038dc05a98eae71edf9efdd6659a2966a) )
@@ -2843,7 +2913,8 @@ ROM_START( hexpool )
 	ROM_REGION( 0x0200, "user1", 0 ) /* unknown */
 	ROM_LOAD( "82s147.bin",   0x0000, 0x0200, CRC(aace7fa5) SHA1(6761530bb3585d2eaa97b7ae77b52e96782ffe0a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hexpoola )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "rom.4l",       0x0000, 0x1000, CRC(2ca8018d) SHA1(f0784d18bc7e77515bf2140d8993ae8178919853) )
@@ -2864,7 +2935,8 @@ ROM_START( hexpoola )
 	ROM_REGION( 0x00eb, "plds", 0 )
 	ROM_LOAD( "82s153.6pr.bin", 0x0000, 0x00eb, CRC(bc07939a) SHA1(615b085575ad215662eab2777a2d8b9167c4b9c3) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( trvchlng )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "senko11.bin",  0x0000, 0x1000, CRC(3657331d) SHA1(d9a9a4e4e2e696e70dfb888725c959ec8ce24e3d) )
@@ -2882,7 +2954,7 @@ ROM_START( trvchlng )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "senko1.bin",   0x0000, 0x0020, CRC(1434c7ff) SHA1(0ee5f5351dd84fbf8d3d8eaafbdbe86dd29960f8) )
 ROM_END
-
+#endif
 /*
 Crazy Kong
 Bootleg, 1982
@@ -2955,6 +3027,7 @@ ROM_START( ckongg )
 	ROM_LOAD( "ck_cp.bin",     0x0000, 0x0020, CRC(7e0b79cb) SHA1(72ef3eb5f09e10c13dcf6fd568a6d16658055a16) )
 ROM_END
 
+#if 0
 ROM_START( kkgalax )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "kc1.bin",       0x0000, 0x0800, CRC(a87fc828) SHA1(f66b72427d8cdfabdf2274e22bdb10018ac7d2f9) )
@@ -2976,7 +3049,7 @@ ROM_START( kkgalax )
 	ROM_REGION( 0x0020, "proms", 0 ) // not in this set
 	ROM_LOAD( "ck_cp.bin",     0x0000, 0x0020, CRC(7e0b79cb) SHA1(72ef3eb5f09e10c13dcf6fd568a6d16658055a16) )
 ROM_END
-
+#endif
 
 ROM_START( porter )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2999,26 +3072,26 @@ ROM_START( porter )
 	ROM_LOAD( "mmi6331.6l", 0x0000, 0x0020, BAD_DUMP CRC(6a0c7d87) SHA1(140335d85c67c75b65689d4e76d29863c209cf32) ) /* Compatible with 82s123 prom */
 ROM_END
 
-GAME( 1981, scramblb, scramble, scramblb, scramblb, 0,        ROT90,  "bootleg", "Scramble (Galaxian hardware)", GAME_SUPPORTS_SAVE )
-GAME( 1981, scramb2,  scramble, scramb2,  scramb2,  0,        ROT90,  "bootleg", "Scramble (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, scramblb, scramble, scramblb, scramblb, 0,        ROT90,  "bootleg", "Scramble (Galaxian hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, scramb2,  scramble, scramb2,  scramb2,  0,        ROT90,  "bootleg", "Scramble (bootleg)", GAME_SUPPORTS_SAVE )
 
 GAME( 1981, 4in1,     0,        4in1,     4in1,     4in1,     ROT90,  "Armenia / Food and Fun", "4 Fun in 1", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1982, bagmanmc, bagman,   bagmanmc, bagmanmc, 0,        ROT90,  "bootleg", "Bagman (Moon Cresta hardware)", GAME_WRONG_COLORS | GAME_SUPPORTS_SAVE )
-GAME( 1982, dkongjrm, dkongjr,  dkongjrm, dkongjrm, 0,        ROT90,  "bootleg", "Donkey Kong Jr. (Moon Cresta hardware)", GAME_WRONG_COLORS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1982, bagmanmc, bagman,   bagmanmc, bagmanmc, 0,        ROT90,  "bootleg", "Bagman (Moon Cresta hardware)", GAME_WRONG_COLORS | GAME_SUPPORTS_SAVE )
+//GAME( 1982, dkongjrm, dkongjr,  dkongjrm, dkongjrm, 0,        ROT90,  "bootleg", "Donkey Kong Jr. (Moon Cresta hardware)", GAME_WRONG_COLORS | GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1981, rockclim, 0,        rockclim, rockclim, 0,	      ROT180, "Taito", "Rock Climber", GAME_SUPPORTS_SAVE )
 GAME( 1983, ozon1,    0,        ozon1,    ozon1,    0,	      ROT90,  "Proma", "Ozon I", GAME_SUPPORTS_SAVE )
-GAME( 1983, ladybugg, ladybug,  batman2,  ladybugg, ladybugg, ROT270, "bootleg", "Lady Bug (bootleg on Galaxian hardware)", GAME_SUPPORTS_SAVE )
-GAME( 1980, vpool,    hustler,  mooncrst, vpool,    0,        ROT90,  "bootleg", "Video Pool (bootleg on Moon Cresta hardware)", GAME_SUPPORTS_SAVE )
-GAME( 1984, drivfrcg, drivfrcp, drivfrcg, drivfrcg, 0,        ROT90,  "Shinkai Inc. (Magic Eletronics USA licence)", "Driving Force (Galaxian conversion)", GAME_SUPPORTS_SAVE )
-GAME( 1985, drivfrcb, drivfrcp, drivfrcg, drivfrcg, 0,        ROT90,  "bootleg", "Driving Force (Galaxian conversion bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, ladybugg, ladybug,  batman2,  ladybugg, ladybugg, ROT270, "bootleg", "Lady Bug (bootleg on Galaxian hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1980, vpool,    hustler,  mooncrst, vpool,    0,        ROT90,  "bootleg", "Video Pool (bootleg on Moon Cresta hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, drivfrcg, drivfrcp, drivfrcg, drivfrcg, 0,        ROT90,  "Shinkai Inc. (Magic Eletronics USA licence)", "Driving Force (Galaxian conversion)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, drivfrcb, drivfrcp, drivfrcg, drivfrcg, 0,        ROT90,  "bootleg", "Driving Force (Galaxian conversion bootleg)", GAME_SUPPORTS_SAVE )
 GAME( 1983, bongo,    0,        bongo,    bongo,    0,	      ROT90,  "Jetsoft", "Bongo", GAME_SUPPORTS_SAVE )
-GAME( 1983, hunchbkg, hunchbak,	hunchbkg, hunchbkg, 0,        ROT90,  "Century Electronics", "Hunchback (Galaxian hardware)", GAME_SUPPORTS_SAVE )
-GAME( 1983, harem,    0,        harem,    harem,    0,        ROT90,  "I.G.R.", "Harem", GAME_NO_SOUND | GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
-GAME( 1982, tazzmang, tazmania,	tazzmang, tazzmang, 0,        ROT90,  "bootleg", "Tazz-Mania (Galaxian Hardware)", GAME_SUPPORTS_SAVE )
-GAME( 1986, racknrol, 0,        racknrol, racknrol, 0,	      ROT0,   "Status (Shinkai License)", "Rack + Roll", GAME_SUPPORTS_SAVE )
-GAME( 1986, hexpool,  racknrol, racknrol, racknrol, 0,	      ROT90,  "Shinkai", "Hex Pool (Shinkai)", GAME_SUPPORTS_SAVE )
-GAME( 1985, hexpoola, racknrol, hexpoola, racknrol, 0,	      ROT90,  "Senko", "Hex Pool (Senko)", GAME_SUPPORTS_SAVE )
-GAME( 1985, trvchlng, 0,        racknrol, trvchlng, 0,	      ROT90,  "Joyland (Senko License)", "Trivia Challenge", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
+//GAME( 1983, hunchbkg, hunchbak,	hunchbkg, hunchbkg, 0,        ROT90,  "Century Electronics", "Hunchback (Galaxian hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, harem,    0,        harem,    harem,    0,        ROT90,  "I.G.R.", "Harem", GAME_NO_SOUND | GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
+//GAME( 1982, tazzmang, tazmania,	tazzmang, tazzmang, 0,        ROT90,  "bootleg", "Tazz-Mania (Galaxian Hardware)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, racknrol, 0,        racknrol, racknrol, 0,	      ROT0,   "Status (Shinkai License)", "Rack + Roll", GAME_SUPPORTS_SAVE )
+//GAME( 1986, hexpool,  racknrol, racknrol, racknrol, 0,	      ROT90,  "Shinkai", "Hex Pool (Shinkai)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, hexpoola, racknrol, hexpoola, racknrol, 0,	      ROT90,  "Senko", "Hex Pool (Senko)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, trvchlng, 0,        racknrol, trvchlng, 0,	      ROT90,  "Joyland (Senko License)", "Trivia Challenge", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
 GAME( 1981, ckongg,   0,        ckongg,   ckongg,   0,        ROT90,  "bootleg", "Crazy Kong (bootleg on Galaxian hardware, set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1981, kkgalax,  ckongg,   kkgalax,  kkgalax,  0,        ROT90,  "bootleg", "Crazy Kong (bootleg on Galaxian hardware, set 2)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE ) // set was marked as 'King Kong on Galaxian'
+//GAME( 1981, kkgalax,  ckongg,   kkgalax,  kkgalax,  0,        ROT90,  "bootleg", "Crazy Kong (bootleg on Galaxian hardware, set 2)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE ) // set was marked as 'King Kong on Galaxian'
 GAME( 1982, porter,   0,        mooncrst, porter,   0,        ROT90,  "[Nova Games Ltd.] (bootleg)", "Port Man (bootleg on Moon Cresta hardware)", GAME_IMPERFECT_GRAPHICS ) // missing GFX bank switch!

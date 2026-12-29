@@ -97,13 +97,16 @@ extern UINT8 *ddragon_scrolly_lo;
 extern UINT8 *ddragon_bgvideoram,*ddragon_fgvideoram;
 
 /**************** Machine stuff ******************/
-static int sprite_irq, sound_irq, adpcm_sound_irq;
+static int sprite_irq, sound_irq;
+#if 0
+static int adpcm_sound_irq;
 static int saiyugb1_adpcm_addr;
 static int saiyugb1_i8748_P1;
 static int saiyugb1_i8748_P2;
 static int saiyugb1_pcm_shift;
 static int saiyugb1_pcm_nibble;
 static int saiyugb1_mcu_command;
+#endif
 #if 0
 static int saiyugb1_m5205_clk;
 #endif
@@ -220,6 +223,7 @@ static WRITE8_HANDLER( chinagat_sub_bankswitch_w )
 	memory_set_bankptr(space->machine,  4,&RAM[ 0x10000 + (0x4000 * (data & 7)) ] );
 }
 
+#if 0
 static READ8_HANDLER( saiyugb1_mcu_command_r )
 {
 #if 0
@@ -230,7 +234,8 @@ static READ8_HANDLER( saiyugb1_mcu_command_r )
 #endif
 	return saiyugb1_mcu_command;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( saiyugb1_mcu_command_w )
 {
 	saiyugb1_mcu_command = data;
@@ -241,13 +246,15 @@ static WRITE8_HANDLER( saiyugb1_mcu_command_w )
 	}
 #endif
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( saiyugb1_adpcm_rom_addr_w )
 {
 	/* i8748 Port 1 write */
 	saiyugb1_i8748_P1 = data;
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( saiyugb1_adpcm_control_w )
 {
 	/* i8748 Port 2 write */
@@ -294,7 +301,8 @@ static WRITE8_DEVICE_HANDLER( saiyugb1_adpcm_control_w )
 	}
 	saiyugb1_i8748_P2 = data;
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( saiyugb1_m5205_clk_w )
 {
 	/* i8748 T0 output clk mode */
@@ -302,8 +310,7 @@ static WRITE8_DEVICE_HANDLER( saiyugb1_m5205_clk_w )
 	/* to the xtal pins of the MSM5205 */
 
 	/* Actually, T0 output clk mode is not supported by the i8048 core */
-
-#if 0
+#if 0	// real unused code
 	saiyugb1_m5205_clk++;
 	if (saiyugb1_m5205_clk == 8)
 	}
@@ -316,7 +323,9 @@ static WRITE8_DEVICE_HANDLER( saiyugb1_m5205_clk_w )
 	}
 #endif
 }
+#endif
 
+#if 0
 static READ8_HANDLER( saiyugb1_m5205_irq_r )
 {
 	if (adpcm_sound_irq)
@@ -326,10 +335,13 @@ static READ8_HANDLER( saiyugb1_m5205_irq_r )
 	}
 	return 0;
 }
+#endif
+#if 0
 static void saiyugb1_m5205_irq_w(const device_config *device)
 {
 	adpcm_sound_irq = 1;
 }
+#endif
 
 static ADDRESS_MAP_START( main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x1fff) AM_RAM AM_SHARE(1)
@@ -370,6 +382,7 @@ static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xA000, 0xA000) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( ym2203c_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
@@ -387,7 +400,8 @@ static ADDRESS_MAP_START( ym2203c_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 //  AM_RANGE(0x9800, 0x9800) AM_DEVREADWRITE("oki", okim6295_r, okim6295_w)
 	AM_RANGE(0xA000, 0xA000) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( saiyugb1_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
@@ -395,12 +409,14 @@ static ADDRESS_MAP_START( saiyugb1_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x9800, 0x9800) AM_WRITE(saiyugb1_mcu_command_w)
 	AM_RANGE(0xA000, 0xA000) AM_READ(soundlatch_r)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( i8748_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x03ff) AM_ROM
 	AM_RANGE(0x0400, 0x07ff) AM_ROM		/* i8749 version */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( i8748_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(MCS48_PORT_BUS, MCS48_PORT_BUS) AM_READ(saiyugb1_mcu_command_r)
 	AM_RANGE(MCS48_PORT_T0, MCS48_PORT_T0) AM_DEVWRITE("adpcm", saiyugb1_m5205_clk_w) 		/* Drives the clock on the m5205 at 1/8 of this frequency */
@@ -408,8 +424,7 @@ static ADDRESS_MAP_START( i8748_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(MCS48_PORT_P1, MCS48_PORT_P1) AM_WRITE(saiyugb1_adpcm_rom_addr_w)
 	AM_RANGE(MCS48_PORT_P2, MCS48_PORT_P2) AM_DEVWRITE("adpcm", saiyugb1_adpcm_control_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 static INPUT_PORTS_START( chinagat )
 	PORT_START("SYSTEM")
@@ -461,7 +476,7 @@ static INPUT_PORTS_START( chinagat )
 	PORT_DIPSETTING(    0x20, "55" )
 	PORT_DIPSETTING(    0x30, "60" )
 	PORT_DIPSETTING(    0x10, "70" )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7,8")
+	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:7,8")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0xc0, "2" )
 	PORT_DIPSETTING(    0x80, "3" )
@@ -529,13 +544,16 @@ static const ym2151_interface ym2151_config =
 };
 
 /* This on the bootleg board, instead of the m6295 */
+#if 0
 static const msm5205_interface msm5205_config =
 {
 	saiyugb1_m5205_irq_w,	/* Interrupt function */
 	MSM5205_S64_4B			/* vclk input mode (6030Hz, 4-bit) */
 };
+#endif
 
 /* This is only on the second bootleg board */
+#if 0
 static const ym2203_interface ym2203_config =
 {
 	{
@@ -545,6 +563,7 @@ static const ym2203_interface ym2203_config =
 	},
 	chinagat_irq_handler
 };
+#endif
 
 static MACHINE_DRIVER_START( chinagat )
 
@@ -585,6 +604,7 @@ static MACHINE_DRIVER_START( chinagat )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.80)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( saiyugb1 )
 
 	/* basic machine hardware */
@@ -627,7 +647,8 @@ static MACHINE_DRIVER_START( saiyugb1 )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( saiyugb2 )
 
 	/* basic machine hardware */
@@ -670,7 +691,7 @@ static MACHINE_DRIVER_START( saiyugb2 )
 	MDRV_SOUND_ROUTE(2, "mono", 0.50)
 	MDRV_SOUND_ROUTE(3, "mono", 0.80)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -714,7 +735,7 @@ ROM_START( chinagat )
 	ROM_LOAD( "23j5-0.45", 0x200, 0x100, CRC(fdb130a9) SHA1(4c4f214229b9fab2b5d69c745ec5428787b89e1f) )	/* 82S129 on main board */
 ROM_END
 
-
+#if 0
 ROM_START( saiyugou )
 	ROM_REGION( 0x28000, "maincpu", 0 )	/* Main CPU: 128KB for code (bankswitched using $3F01) */
 	ROM_LOAD( "23j3-0.51",  0x10000, 0x18000, CRC(aa8132a2) SHA1(87c3bd447767f263113c4865afc905a0e484a625) )	/* Banks 0x4000 long @ 0x4000 */
@@ -750,7 +771,8 @@ ROM_START( saiyugou )
 	ROM_LOAD( "23jb-0.16", 0x000, 0x200, CRC(46339529) SHA1(64f4c42a826d67b7cbaa8a23a45ebc4eb6248891) )	/* 82S131 on video board */
 	ROM_LOAD( "23j5-0.45", 0x200, 0x100, CRC(fdb130a9) SHA1(4c4f214229b9fab2b5d69c745ec5428787b89e1f) )	/* 82S129 on main board */
 ROM_END
-
+#endif
+#if 0
 ROM_START( saiyugoub1 )
 	ROM_REGION( 0x28000, "maincpu", 0 )	/* Main CPU: 128KB for code (bankswitched using $3F01) */
 	ROM_LOAD( "23j3-0.51",  0x10000, 0x18000, CRC(aa8132a2) SHA1(87c3bd447767f263113c4865afc905a0e484a625) )	/* Banks 0x4000 long @ 0x4000 */
@@ -815,7 +837,8 @@ ROM_START( saiyugoub1 )
 	ROM_LOAD( "23jb-0.16", 0x000, 0x200, CRC(46339529) SHA1(64f4c42a826d67b7cbaa8a23a45ebc4eb6248891) )	/* 82S131 on video board */
 	ROM_LOAD( "23j5-0.45", 0x200, 0x100, CRC(fdb130a9) SHA1(4c4f214229b9fab2b5d69c745ec5428787b89e1f) )	/* 82S129 on main board */
 ROM_END
-
+#endif
+#if 0
 ROM_START( saiyugoub2 )
 	ROM_REGION( 0x28000, "maincpu", 0 )	/* Main CPU: 128KB for code (bankswitched using $3F01) */
 	ROM_LOAD( "23j3-0.51",   0x10000, 0x18000, CRC(aa8132a2) SHA1(87c3bd447767f263113c4865afc905a0e484a625) )	/* Banks 0x4000 long @ 0x4000 */
@@ -880,7 +903,7 @@ ROM_START( saiyugoub2 )
 	ROM_LOAD( "23jb-0.16", 0x000, 0x200, CRC(46339529) SHA1(64f4c42a826d67b7cbaa8a23a45ebc4eb6248891) )	/* 82S131 on video board */
 	ROM_LOAD( "23j5-0.45", 0x200, 0x100, CRC(fdb130a9) SHA1(4c4f214229b9fab2b5d69c745ec5428787b89e1f) )	/* 82S129 on main board */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( chinagat )
 {
@@ -892,6 +915,6 @@ static DRIVER_INIT( chinagat )
 
 /*   ( YEAR  NAME      PARENT    MACHINE   INPUT     INIT    MONITOR COMPANY    FULLNAME     FLAGS ) */
 GAME( 1988, chinagat,   0,        chinagat, chinagat, chinagat, ROT0, "[Technos Japan] (Taito Romstar license)", "China Gate (US)", 0 )
-GAME( 1988, saiyugou,   chinagat, chinagat, chinagat, chinagat, ROT0, "Technos Japan", "Sai Yu Gou Ma Roku (Japan)", 0 )
-GAME( 1988, saiyugoub1, chinagat, saiyugb1, chinagat, chinagat, ROT0, "bootleg", "Sai Yu Gou Ma Roku (Japan bootleg 1)", GAME_IMPERFECT_SOUND )
-GAME( 1988, saiyugoub2, chinagat, saiyugb2, chinagat, chinagat, ROT0, "bootleg", "Sai Yu Gou Ma Roku (Japan bootleg 2)", 0 )
+//GAME( 1988, saiyugou,   chinagat, chinagat, chinagat, chinagat, ROT0, "Technos Japan", "Sai Yu Gou Ma Roku (Japan)", 0 )
+//GAME( 1988, saiyugoub1, chinagat, saiyugb1, chinagat, chinagat, ROT0, "bootleg", "Sai Yu Gou Ma Roku (Japan bootleg 1)", GAME_IMPERFECT_SOUND )
+//GAME( 1988, saiyugoub2, chinagat, saiyugb2, chinagat, chinagat, ROT0, "bootleg", "Sai Yu Gou Ma Roku (Japan bootleg 2)", 0 )

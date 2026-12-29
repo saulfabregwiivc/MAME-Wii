@@ -562,6 +562,7 @@ static INPUT_PORTS_START( welltris )
   	PORT_SERVICE( 0x0080, IP_ACTIVE_LOW )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( quiz18k )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -652,8 +653,7 @@ static INPUT_PORTS_START( quiz18k )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
   	PORT_SERVICE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout welltris_charlayout =
 {
@@ -708,11 +708,12 @@ static DRIVER_INIT( welltris )
 #endif
 }
 
+#if 0
 static DRIVER_INIT( quiz18k )
 {
 	;
 }
-
+#endif
 
 
 static MACHINE_DRIVER_START( welltris )
@@ -750,6 +751,7 @@ static MACHINE_DRIVER_START( welltris )
 	MDRV_SOUND_ROUTE(2, "mono", 0.75)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( quiz18k )
 
 	/* basic machine hardware */
@@ -758,8 +760,7 @@ static MACHINE_DRIVER_START( quiz18k )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(15, 335-1, 0, 224-1)
 MACHINE_DRIVER_END
-
-
+#endif
 
 ROM_START( welltris )
 	ROM_REGION( 0x180000, "maincpu", 0 )	/* 68000 code */
@@ -788,6 +789,7 @@ ROM_START( welltris )
 	ROM_LOAD( "lh534j10.124", 0x80000, 0x80000, CRC(e3682221) SHA1(3e1cda07cf451955dc473eabe007854e5148ae27) )
 ROM_END
 
+#if 0
 ROM_START( welltrisj )
 	ROM_REGION( 0x180000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "j2.8", 0x000000, 0x20000, CRC(68ec5691) SHA1(8615415c5c98aa9caa0878a8251da7985f050f94) )
@@ -814,7 +816,8 @@ ROM_START( welltrisj )
 	ROM_LOAD( "lh534j09.123", 0x00000, 0x80000, CRC(6c2ce9a5) SHA1(a4011ecfb505191c9934ba374933cd11b331d55a) )
 	ROM_LOAD( "lh534j10.124", 0x80000, 0x80000, CRC(e3682221) SHA1(3e1cda07cf451955dc473eabe007854e5148ae27) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( quiz18k )
 	ROM_REGION( 0x180000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "1-ic8.bin", 0x000000, 0x20000, CRC(10a64336) SHA1(d63c0752385e1d66b09a7197e267dcd0e5e93be8) )
@@ -843,9 +846,8 @@ ROM_START( quiz18k )
 	ROM_LOAD( "ic123.bin", 0x00000, 0x80000, CRC(ee4995cf) SHA1(1b47938ddc87709f8d118b86fe62602972c77ced) )
 	ROM_LOAD( "ic124.bin", 0x80000, 0x40000, CRC(076f58c3) SHA1(bd78f39b85b2697e733896705355e21b8d2a141d) )
 ROM_END
-
-
+#endif
 
 GAME( 1991, welltris, 0,        welltris, welltris, welltris, ROT0,   "Video System Co.", "Welltris (World?, 2 players)", GAME_NO_COCKTAIL )
-GAME( 1991, welltrisj,welltris, welltris, welltris, welltris, ROT0,   "Video System Co.", "Welltris (Japan, 2 players)", GAME_NO_COCKTAIL )
-GAME( 1992, quiz18k,  0,        quiz18k,  quiz18k,  quiz18k,  ROT0,   "EIM", "Miyasu Nonki no Quiz 18-Kin", GAME_NO_COCKTAIL )
+//GAME( 1991, welltrisj,welltris, welltris, welltris, welltris, ROT0,   "Video System Co.", "Welltris (Japan, 2 players)", GAME_NO_COCKTAIL )
+//GAME( 1992, quiz18k,  0,        quiz18k,  quiz18k,  quiz18k,  ROT0,   "EIM", "Miyasu Nonki no Quiz 18-Kin", GAME_NO_COCKTAIL )

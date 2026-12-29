@@ -177,7 +177,7 @@ ADDRESS_MAP_END
 /***************************************************************************
                                     Magix
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( magix )
 	PORT_START("SYSTEM")
 	PORT_BIT(  0x01, IP_ACTIVE_LOW, IPT_UNKNOWN  )
@@ -258,7 +258,7 @@ static INPUT_PORTS_START( magix )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                                 Cannon Ball
@@ -344,16 +344,17 @@ static INPUT_PORTS_START( cannball )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( cannbalv )
 	PORT_INCLUDE(cannball)
 	PORT_MODIFY("SYSTEM")
 	PORT_BIT(  0x40, IP_ACTIVE_HIGH, IPT_SPECIAL  ) // always activated, otherwise the game resets. a simple check for horizontal / vertical version of the game?
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                                     Rock Tris
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( rocktris )
 	PORT_START("SYSTEM")
 	PORT_BIT(  0x01, IP_ACTIVE_LOW, IPT_UNKNOWN  )
@@ -434,7 +435,7 @@ static INPUT_PORTS_START( rocktris )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
 
 
@@ -563,7 +564,7 @@ SND : Z80A + YM3812 + Oki M5205
 OSC : 16.000
 
 ***************************************************************************/
-
+#if 0
 ROM_START( magix )
 
 	ROM_REGION( 0x24000, "maincpu", 0 )		/* Main Z80 Code */
@@ -585,7 +586,7 @@ ROM_START( magix )
 	ROM_LOAD( "yunsung8.06", 0x20000, 0x20000, CRC(8b2ab901) SHA1(1a5c05dd0cf830b645357a62d8e6e876b44c6b7f) )	// only first $8000 bytes != 0
 
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -624,7 +625,7 @@ ROM_START( cannball )
 
 ROM_END
 
-
+#if 0
 ROM_START( cannballv )
 
 	ROM_REGION( 0x24000, "maincpu", 0 )		/* Main Z80 Code */
@@ -646,7 +647,7 @@ ROM_START( cannballv )
 	ROM_LOAD( "yunsung2", 0x20000, 0x20000, CRC(76de1045) SHA1(a3845ee1874e6ec0ce26e6e73e4643243779e70d) )
 
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -667,7 +668,7 @@ Pcb has no markings in the sockets and eproms have anonymous stickers
 they jumpered the first position)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( rocktris )
 
 	ROM_REGION( 0x24000, "maincpu", 0 )		/* Main Z80 Code */
@@ -684,15 +685,12 @@ ROM_START( rocktris )
 	ROM_LOAD( "gfx2.bin",     0x100000, 0x80000, CRC(fcc9ec97) SHA1(1f09452988e3fa976b233e3b458c7a60977b76aa) )
 	ROM_LOAD( "gfx1.bin",     0x180000, 0x80000, CRC(4295034d) SHA1(9bdbbcdb46eb659a13b77c5bb26c9d8ad43731a7) )
 
-
 	ROM_REGION( 0x40000, "gfx2", 0 )	/* Text */
 	ROM_LOAD( "gfx5.bin",     0x00000, 0x20000, CRC(058ee379) SHA1(57088bb02c56212979b9119b773eedc31af17e50) )
 	ROM_LOAD( "gfx6.bin",     0x20000, 0x20000, CRC(593cbd39) SHA1(4d60b5811118f3f22f6f3b300a4daec158456b72) )
 
 ROM_END
-
-
-
+#endif
 
 /***************************************************************************
 
@@ -703,6 +701,6 @@ ROM_END
 ***************************************************************************/
 
 GAME( 1995,  cannball, 0,        yunsung8, cannball, 0, ROT0,   "Yun Sung / Soft Vision", "Cannon Ball (Yun Sung) (horizontal)",  GAME_IMPERFECT_SOUND )
-GAME( 1995,  cannballv,cannball, yunsung8, cannbalv, 0, ROT270, "Yun Sung / T&K",         "Cannon Ball (Yun Sung) (vertical)",  GAME_IMPERFECT_SOUND )
-GAME( 1995,  magix,    0,        yunsung8, magix,    0, ROT0,   "Yun Sung",               "Magix / Rock", GAME_IMPERFECT_SOUND ) // Title: DSW
-GAME( 1994?, rocktris, 0,        yunsung8, rocktris, 0, ROT0,   "Yun Sung",               "Rock Tris",    GAME_IMPERFECT_SOUND )
+//GAME( 1995,  cannballv,cannball, yunsung8, cannbalv, 0, ROT270, "Yun Sung / T&K",         "Cannon Ball (Yun Sung) (vertical)",  GAME_IMPERFECT_SOUND )
+//GAME( 1995,  magix,    0,        yunsung8, magix,    0, ROT0,   "Yun Sung",               "Magix / Rock", GAME_IMPERFECT_SOUND ) // Title: DSW
+//GAME( 1994?, rocktris, 0,        yunsung8, rocktris, 0, ROT0,   "Yun Sung",               "Rock Tris",    GAME_IMPERFECT_SOUND )

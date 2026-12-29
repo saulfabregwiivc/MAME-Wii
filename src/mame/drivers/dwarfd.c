@@ -79,6 +79,7 @@ A |||                                                     |______|   |          
   7C = non populated
 
 */
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -786,5 +787,7 @@ static DRIVER_INIT(dwarfd)
 	memset(dwarfd_ram,0,0x1000);
 
 }
+#endif
 
-GAME( 1981, dwarfd, 0, dwarfd, dwarfd, dwarfd, ORIENTATION_FLIP_Y, "Electro-Sport", "Dwarfs Den", GAME_IMPERFECT_GRAPHICS | GAME_WRONG_COLORS )
+
+//GAME( 1981, dwarfd, 0, dwarfd, dwarfd, dwarfd, ORIENTATION_FLIP_Y, "Electro-Sport", "Dwarfs Den", GAME_IMPERFECT_GRAPHICS | GAME_WRONG_COLORS )

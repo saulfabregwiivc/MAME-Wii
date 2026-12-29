@@ -5,6 +5,7 @@ Buster
 Video Fruit Machine
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -117,5 +118,7 @@ static DRIVER_INIT( buster )
 //  vram = auto_alloc_array(machine, UINT8, 0x2000);
 	memcpy(buster_rom, ROM, 0x4000);
 }
+#endif
 
-GAME( 1987, buster,  0,    buster, buster,  buster, ROT0, "Marian Electronics Ltd.", "Buster", GAME_NOT_WORKING|GAME_NO_SOUND )
+
+//GAME( 1987, buster,  0,    buster, buster,  buster, ROT0, "Marian Electronics Ltd.", "Buster", GAME_NOT_WORKING|GAME_NO_SOUND )

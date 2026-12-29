@@ -44,6 +44,7 @@
     size  220(x)mm * 210(y)mm
 
 *************************************************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -578,5 +579,6 @@ static DRIVER_INIT( livequiz )
 	// PROTECTION CHECKS
 	rom[0x13345a/2]	=	0x4e75;
 }
+#endif
 
-GAME( 1999, livequiz, 0, livequiz, livequiz, livequiz,	ROT0, "Andamiro", "Live Quiz Show", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1999, livequiz, 0, livequiz, livequiz, livequiz,	ROT0, "Andamiro", "Live Quiz Show", GAME_IMPERFECT_GRAPHICS )

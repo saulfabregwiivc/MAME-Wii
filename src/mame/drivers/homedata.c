@@ -250,6 +250,7 @@ static INTERRUPT_GEN( upd7807_irq )
 
  ********************************************************************************/
 
+#if 0
 static int keyb;
 
 static READ8_HANDLER( mrokumei_keyboard_r )
@@ -290,9 +291,9 @@ static WRITE8_HANDLER( mrokumei_keyboard_select_w )
 {
 	keyb = data;
 }
+#endif
 
-
-
+#if 0
 static int sndbank;
 
 static READ8_HANDLER( mrokumei_sound_io_r )
@@ -310,7 +311,8 @@ static WRITE8_HANDLER( mrokumei_sound_bank_w )
      */
 	sndbank = data;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( mrokumei_sound_io_w )
 {
 	switch (offset & 0xff)
@@ -323,13 +325,14 @@ static WRITE8_HANDLER( mrokumei_sound_io_w )
 			break;
 	}
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( mrokumei_sound_cmd_w )
 {
 	soundlatch_w(space, offset, data);
 	cputag_set_input_line(space->machine, "audiocpu", 0, HOLD_LINE);
 }
-
+#endif
 
 /********************************************************************************
 
@@ -432,21 +435,24 @@ static WRITE8_HANDLER( reikaids_snd_command_w )
   slave uPD7807, handling SN76489 + DAC and inputs
 
  ********************************************************************************/
-
+#if 0
 static int to_cpu,from_cpu;
-
+#endif
+#if 0
 static WRITE8_HANDLER( pteacher_snd_command_w )
 {
 //logerror("%04x: snd_command_w %02x\n",cpu_get_pc(space->cpu),data);
 	from_cpu = data;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( pteacher_snd_r )
 {
 //logerror("%04x: pteacher_snd_r %02x\n",cpu_get_pc(space->cpu),to_cpu);
 	return to_cpu;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( pteacher_io_r )
 {
 	/* bit 6: !vblank
@@ -462,7 +468,8 @@ static READ8_HANDLER( pteacher_io_r )
 
 	return res;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( pteacher_keyboard_r )
 {
 	static const char *const keynames[] = { "KEY0", "KEY1", "KEY2", "KEY3", "KEY4", "KEY5" };
@@ -485,7 +492,8 @@ static READ8_HANDLER( pteacher_keyboard_r )
 
 	return 0xff;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( pteacher_upd7807_porta_r )
 {
 	if (!BIT(upd7807_portc,6))
@@ -495,18 +503,21 @@ logerror("%04x: read PA with PC *not* clear\n",cpu_get_pc(space->cpu));
 
 	return upd7807_porta;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( pteacher_snd_answer_w )
 {
 	to_cpu = data;
 //logerror("%04x: to_cpu = %02x\n",cpu_get_pc(space->cpu),to_cpu);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( pteacher_upd7807_porta_w )
 {
 	upd7807_porta = data;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( pteacher_upd7807_portc_w )
 {
 	/* port C layout:
@@ -531,14 +542,15 @@ static WRITE8_HANDLER( pteacher_upd7807_portc_w )
 
 	upd7807_portc = data;
 }
-
+#endif
+#if 0
 static MACHINE_RESET( pteacher_upd7807 )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
 	/* on reset, ports are set as input (high impedance), therefore 0xff output */
 	pteacher_upd7807_portc_w(space,0,0xff);
 }
-
+#endif
 
 /********************************************************************************/
 
@@ -562,8 +574,7 @@ static WRITE8_HANDLER( bankswitch_w )
 
 
 /********************************************************************************/
-
-
+#if 0
 static ADDRESS_MAP_START( mrokumei_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_RAM_WRITE(mrokumei_videoram_w) AM_BASE(&videoram)
 	AM_RANGE(0x4000, 0x5fff) AM_RAM
@@ -584,18 +595,19 @@ static ADDRESS_MAP_START( mrokumei_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8007, 0x8007) AM_WRITE(mrokumei_blitter_bank_w)
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mrokumei_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0xfffc, 0xfffd) AM_WRITENOP	/* stack writes happen here, but there's no RAM */
 	AM_RANGE(0x8080, 0x8080) AM_WRITE(mrokumei_sound_bank_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( mrokumei_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0000, 0xffff) AM_READWRITE(mrokumei_sound_io_r, mrokumei_sound_io_w) /* read address is 16-bit, write address is only 8-bit */
 ADDRESS_MAP_END
-
+#endif
 /********************************************************************************/
 
 static ADDRESS_MAP_START( reikaids_map, ADDRESS_SPACE_PROGRAM, 8 )
@@ -630,8 +642,7 @@ static ADDRESS_MAP_START( reikaids_upd7807_io_map, ADDRESS_SPACE_IO, 8 )
 ADDRESS_MAP_END
 
 /**************************************************************************/
-
-
+#if 0
 static ADDRESS_MAP_START( pteacher_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_RAM_WRITE(pteacher_videoram_w) AM_BASE(&videoram)
 	AM_RANGE(0x4000, 0x5eff) AM_RAM
@@ -650,23 +661,24 @@ static ADDRESS_MAP_START( pteacher_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)
 	AM_RANGE(0xc000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( pteacher_upd7807_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0000) AM_WRITE(pteacher_snd_answer_w)
 	AM_RANGE(0x0000, 0xfeff) AM_ROMBANK(2)	/* External ROM (Banked) */
 	AM_RANGE(0xff00, 0xffff) AM_RAM	/* Internal RAM */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( pteacher_upd7807_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(UPD7807_PORTA, UPD7807_PORTA) AM_READWRITE(pteacher_upd7807_porta_r, pteacher_upd7807_porta_w)
 	AM_RANGE(UPD7807_PORTB, UPD7807_PORTB) AM_DEVWRITE("dac", dac_signed_w)
 	AM_RANGE(UPD7807_PORTC, UPD7807_PORTC) AM_READ_PORT("COIN") AM_WRITE(pteacher_upd7807_portc_w)
 	AM_RANGE(UPD7807_PORTT, UPD7807_PORTT) AM_READ(pteacher_keyboard_r)
 ADDRESS_MAP_END
-
+#endif
 /**************************************************************************/
-
-
+#if 0
 static INPUT_PORTS_START( mjhokite )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Demo_Sounds ) )
@@ -771,6 +783,7 @@ static INPUT_PORTS_START( mjhokite )
 	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x20, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( reikaids )
 	PORT_START("IN0")	// IN0  - 0x7801
@@ -812,7 +825,7 @@ static INPUT_PORTS_START( reikaids )
 	PORT_DIPSETTING(    0x04, "30k then every 80k" )
 	PORT_DIPSETTING(    0x02, "20k" )
 	PORT_DIPSETTING(    0x00, "30k" )
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -865,7 +878,7 @@ static INPUT_PORTS_START( battlcry )
 	PORT_DIPSETTING(    0x05, "Up To Stage 4" )
 	PORT_DIPSETTING(    0x03, "Up To Stage 5" )
 	PORT_DIPSETTING(    0x07, "Up To Stage 6" )
-	PORT_DIPNAME( 0x18, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x18, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x18, "1" )
 	PORT_DIPSETTING(    0x10, "2" )
 	PORT_DIPSETTING(    0x08, "3" )
@@ -898,7 +911,7 @@ static INPUT_PORTS_START( battlcry )
 	PORT_DIPSETTING(    0x00, DEF_STR( Free_Play ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( mj_keyboard )
 	PORT_START("KEY0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_MAHJONG_A )
@@ -954,7 +967,8 @@ static INPUT_PORTS_START( mj_keyboard )
 	PORT_BIT( 0x20, IP_ACTIVE_HIGH, IPT_SPECIAL )	/* dip switch (handled separately) */
 	PORT_BIT( 0xc0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( pteacher )
 	PORT_START("DSW")	/* dip switches (handled by pteacher_keyboard_r) */
 	PORT_DIPNAME( 0x0001, 0x0000, DEF_STR( Demo_Sounds ) )
@@ -1000,7 +1014,8 @@ static INPUT_PORTS_START( pteacher )
 
 	PORT_INCLUDE( mj_keyboard )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( jogakuen )
 	PORT_START("DSW")	/* dip switches (handled by pteacher_keyboard_r) */
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Unknown ) )
@@ -1046,7 +1061,8 @@ static INPUT_PORTS_START( jogakuen )
 
 	PORT_INCLUDE( mj_keyboard )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( mjikaga )
 	PORT_START("DSW")	/* dip switches (handled by pteacher_keyboard_r) */
 	PORT_DIPNAME( 0x0001, 0x0001, DEF_STR( Unknown ) )
@@ -1092,11 +1108,10 @@ static INPUT_PORTS_START( mjikaga )
 
 	PORT_INCLUDE( mj_keyboard )
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************************/
-
-
+#if 0
 static const gfx_layout char_layout =
 {
 	8,8,
@@ -1107,11 +1122,13 @@ static const gfx_layout char_layout =
 	{ 0*32, 1*32, 2*32, 3*32, 4*32, 5*32, 6*32, 7*32 },
 	32*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( mrokumei )
 	GFXDECODE_ENTRY( "gfx1", 0, char_layout, 0x6000, 0x100 )
 	GFXDECODE_ENTRY( "gfx2", 0, char_layout, 0x7000, 0x100 )
 GFXDECODE_END
+#endif
 
 static const gfx_layout tile_layout =
 {
@@ -1131,11 +1148,13 @@ static GFXDECODE_START( reikaids )
 	GFXDECODE_ENTRY( "gfx4", 0, tile_layout, 0x0000, 0x20 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( pteacher )
 	GFXDECODE_ENTRY( "gfx1", 0, tile_layout, 0x0000, 0x40 )
 	GFXDECODE_ENTRY( "gfx2", 0, tile_layout, 0x4000, 0x40 )
 GFXDECODE_END
-
+#endif
+#if 0
 static const gfx_layout tile_layout_4bpp_hi =
 {
 	8,8,
@@ -1146,7 +1165,8 @@ static const gfx_layout tile_layout_4bpp_hi =
 	{ 0*64, 1*64, 2*64, 3*64, 4*64, 5*64, 6*64, 7*64 },
 	64*8
 };
-
+#endif
+#if 0
 static const gfx_layout tile_layout_4bpp_lo =
 {
 	8,8,
@@ -1157,16 +1177,16 @@ static const gfx_layout tile_layout_4bpp_lo =
 	{ 0*64, 1*64, 2*64, 3*64, 4*64, 5*64, 6*64, 7*64 },
 	64*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( lemnangl )
 	GFXDECODE_ENTRY( "gfx1", 0, tile_layout_4bpp_hi, 0x0000, 0x200 )
 	GFXDECODE_ENTRY( "gfx1", 0, tile_layout_4bpp_lo, 0x2000, 0x200 )
 	GFXDECODE_ENTRY( "gfx2", 0, tile_layout_4bpp_lo, 0x4000, 0x200 )
 	GFXDECODE_ENTRY( "gfx2", 0, tile_layout_4bpp_hi, 0x6000, 0x200 )
 GFXDECODE_END
-
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mrokumei )
 
 	/* basic machine hardware */
@@ -1204,7 +1224,7 @@ static MACHINE_DRIVER_START( mrokumei )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /**************************************************************************/
 
@@ -1279,7 +1299,7 @@ MACHINE_DRIVER_END
 
 
 /**************************************************************************/
-
+#if 0
 static MACHINE_DRIVER_START( pteacher )
 
 	/* basic machine hardware */
@@ -1323,14 +1343,16 @@ static MACHINE_DRIVER_START( pteacher )
 	MDRV_SOUND_ADD("dac", DAC, 0)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( mjkinjas )
 
 	MDRV_IMPORT_FROM(pteacher)
 
 	MDRV_CPU_REPLACE("audiocpu", UPD7807, 11000000)	/* 11MHz ? */
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( lemnangl )
 
 	MDRV_IMPORT_FROM(pteacher)
@@ -1340,12 +1362,10 @@ static MACHINE_DRIVER_START( lemnangl )
 
 	MDRV_VIDEO_START(lemnangl)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /**************************************************************************/
-
-
+#if 0
 ROM_START( hourouki )
 	ROM_REGION( 0x010000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x77f01.bin", 0x08000, 0x8000, CRC(cd3197b8) SHA1(7dad9ce57a83d675a8a9a4e06df360c22100fe4b) )
@@ -1368,7 +1388,8 @@ ROM_START( hourouki )
 	ROM_REGION( 0x20000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x77a08.bin", 0x0000, 0x20000, CRC(22bde229) SHA1(8b44fa895f77b5c95d798172225a030fa0c04126) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mhgaiden )
 	ROM_REGION( 0x010000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x72e01.bin", 0x08000, 0x8000, CRC(98cfa53e) SHA1(dd08f5f9ff9d4a9e01e531247fcb17a8407ca8b6) )
@@ -1391,7 +1412,8 @@ ROM_START( mhgaiden )
 	ROM_REGION( 0x20000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x72b08.bin", 0x0000, 0x20000, CRC(be312d23) SHA1(f2c18d6372c2f819248976c67abe0ddcd5cc1de1) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mjhokite )
 	ROM_REGION( 0x010000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "a74_g01.6g", 0x08000, 0x8000, CRC(409cc501) SHA1(6e9ab81198a5a54489cca8b6dcafb67995351207) )
@@ -1416,7 +1438,8 @@ ROM_START( mjhokite )
 	ROM_REGION( 0x20000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "a74_a08.13a", 0x0000, 0x20000, CRC(dffdd855) SHA1(91469a997a6a9f74f1b84c127f30f5b0e2f974ac) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mjclinic )
 	ROM_REGION( 0x010000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x80_g01.6g", 0x08000, 0x8000, CRC(787b4fb5) SHA1(d1708979d209113b604f6d0973fe14a0c4348351) )
@@ -1441,7 +1464,8 @@ ROM_START( mjclinic )
 	ROM_REGION( 0x20000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x80_a08.13a", 0x0000, 0x20000, CRC(174e8ec0) SHA1(a5075fe4bba9403ef9e0636d5f3f66aad8b2bc54) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mrokumei )
 	ROM_REGION( 0x010000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "m81d01.bin", 0x08000, 0x8000, CRC(6f81a78a) SHA1(5e16327b04b065ed4e39a147b18711902dba6384) )
@@ -1466,8 +1490,8 @@ ROM_START( mrokumei )
 	ROM_REGION( 0x20000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "m81a08.bin", 0x0000, 0x20000, CRC(dba706b9) SHA1(467c8c3e12cd64002d2516dd117bc87d03448f49) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( reikaids )
 	ROM_REGION( 0x02c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "j82c01.bin", 0x010000, 0x01c000, CRC(50fcc451) SHA1(ad717b8300f0903ef136569cf933b8af0e67eb6b) )
@@ -1502,7 +1526,7 @@ ROM_START( reikaids )
 	ROM_REGION( 0x0100, "user2", 0 )
 	ROM_LOAD( "x82a19.bin", 0x0000, 0x0100, CRC(7ed947b4) SHA1(40c74a17976fab5d7f9da367083764934bb87281) )	// priority (not used)
 ROM_END
-
+#endif
 
 ROM_START( battlcry )
 	ROM_REGION( 0x02c000, "maincpu", 0 ) /* 6809 Code */
@@ -1539,8 +1563,7 @@ ROM_START( battlcry )
 	ROM_LOAD( "s88a19.l5", 0x0000, 0x0100, CRC(c8ead41e) SHA1(d1e733691de9f9b71c9724de73086d36f381fc74) )	// priority (not used)
 ROM_END
 
-
-
+#if 0
 ROM_START( mjkojink )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x83j01.16e", 0x010000, 0xc000, CRC(91f90376) SHA1(d452f538f4a1b774640ced49f0ab2784b112e8ba) )
@@ -1568,7 +1591,8 @@ ROM_START( mjkojink )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x83b03.12e", 0x0000, 0x40000, CRC(4ba8b5ec) SHA1(cee77583f2f7b7fdba7e0f17e4d1244891488d36) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( vitaminc )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x90e01.bin", 0x010000, 0xc000, CRC(bc982525) SHA1(30f5e9ab27f799b895a3d979109e331603d94249) )
@@ -1596,7 +1620,8 @@ ROM_START( vitaminc )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x90a03.bin", 0x0000, 0x40000, CRC(35d5b4e6) SHA1(1ea4d03946aad33d33a817f83d20e7ad8faace6d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mjyougo )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x91c01.bin", 0x010000, 0xc000, CRC(e28e8c21) SHA1(8039d764fb48269f0cab549c5a8861c05ecb1ef1) )
@@ -1624,7 +1649,8 @@ ROM_START( mjyougo )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x91a03.bin", 0x0000, 0x40000, CRC(4863caa2) SHA1(6ef511cb4d184d4705eb0fd3eb3d82daad49564a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mjkinjas )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x07c01.bin", 0x010000, 0xc000, CRC(e6534904) SHA1(59c092f0369fc893763ad4b96551e0b4c2430a6a) )
@@ -1652,7 +1678,8 @@ ROM_START( mjkinjas )
 	ROM_REGION( 0x80000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x07a03.bin", 0x0000, 0x80000, CRC(f5ff3e72) SHA1(e3489a3b8988677866aadd41cb99f146217022ce) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( jogakuen )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "a01.bin",    0x010000, 0xc000, CRC(a189490a) SHA1(0d9f6389d4b16c3b885cdc8be20b19db25812aad) )
@@ -1680,8 +1707,8 @@ ROM_START( jogakuen )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "a03.bin",    0x0000, 0x40000, CRC(bb1507ab) SHA1(465f45c9cae2d4e064b784cc5ba25b60839e4b5f) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( lemnangl )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "x02_d01.16e", 0x010000, 0xc000, CRC(4c2fae05) SHA1(86516399bd1eb1565b446dfa0f9a974bde6f9af2) )
@@ -1709,7 +1736,8 @@ ROM_START( lemnangl )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "x02a03.12e", 0x0000, 0x40000, CRC(02ef0378) SHA1(6223a019fc7794872dd49151952c56892295a779) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mjikaga )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "m15a01.bin", 0x010000, 0xc000, CRC(938cc4fb) SHA1(f979c6eee0b72bf53be8c7ebbc4e1dc05bd447d4) )
@@ -1737,7 +1765,8 @@ ROM_START( mjikaga )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "m15a03.bin", 0x0000, 0x40000, CRC(07e2e8f8) SHA1(61eed47c4136733059c1d96e98cadb8ac9078f95) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mjprivat )
 	ROM_REGION( 0x01c000, "maincpu", 0 ) /* 6809 Code */
 	ROM_LOAD( "311d01.16e", 0x010000, 0xc000, CRC(3b4f4676) SHA1(e308febb9c8d35b495b83b37daff7c56deba78fb) )
@@ -1765,8 +1794,8 @@ ROM_START( mjprivat )
 	ROM_REGION( 0x40000, "user1", 0 ) /* blitter data */
 	ROM_LOAD( "311b03.12e", 0x0000, 0x40000, CRC(5722c341) SHA1(694e63261d91da48c0ed14a44fbc6c9c74b055d9) )
 ROM_END
-
-
+#endif
+#if 0
 static DRIVER_INIT( jogakuen )
 {
 	/* it seems that Mahjong Jogakuen runs on the same board as the others,
@@ -1775,39 +1804,43 @@ static DRIVER_INIT( jogakuen )
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x8007, 0x8007, 0, 0, pteacher_blitter_bank_w);
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x8005, 0x8005, 0, 0, pteacher_gfx_bank_w);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( mjikaga )
 {
 	/* Mahjong Ikagadesuka is different as well. */
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x7802, 0x7802, 0, 0, pteacher_snd_r);
 	memory_install_write8_handler(cputag_get_address_space(machine, "audiocpu", ADDRESS_SPACE_PROGRAM), 0x0123, 0x0123, 0, 0, pteacher_snd_answer_w);
 }
+#endif
 
+#if 0
 static DRIVER_INIT( reikaids )
 {
 	homedata_priority=0;
 }
+#endif
 
 static DRIVER_INIT( battlcry )
 {
 	homedata_priority=1; /* priority and initial value for bank write */
 }
 
-GAME( 1987, hourouki, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Hourouki Part 1 - Seisyun Hen (Japan)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1987, mhgaiden, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Hourouki Gaiden (Japan)", 0 )
-GAME( 1988, mjhokite, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Hourouki Okite (Japan)", 0 )
-GAME( 1988, mjclinic, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Clinic (Japan)", 0 )
-GAME( 1988, mrokumei, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Rokumeikan (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1987, hourouki, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Hourouki Part 1 - Seisyun Hen (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1987, mhgaiden, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Hourouki Gaiden (Japan)", 0 )
+//GAME( 1988, mjhokite, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Hourouki Okite (Japan)", 0 )
+//GAME( 1988, mjclinic, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Clinic (Japan)", 0 )
+//GAME( 1988, mrokumei, 0, mrokumei, mjhokite, 0,          ROT0, "Home Data", "Mahjong Rokumeikan (Japan)", GAME_IMPERFECT_GRAPHICS )
 
-GAME( 1988, reikaids, 0, reikaids, reikaids, reikaids,   ROT0, "Home Data", "Reikai Doushi (Japan)", 0 )
+//GAME( 1988, reikaids, 0, reikaids, reikaids, reikaids,   ROT0, "Home Data", "Reikai Doushi (Japan)", 0 )
 GAME( 1991, battlcry, 0, reikaids, battlcry, battlcry,   ROT0, "Home Data", "Battlecry", GAME_IMPERFECT_GRAPHICS  )
-GAME( 1989, mjkojink, 0, pteacher, pteacher, 0,          ROT0, "Home Data", "Mahjong Kojinkyouju (Private Teacher) (Japan)", 0 )
-GAME( 1989, vitaminc, 0, pteacher, pteacher, 0,          ROT0, "Home Data", "Mahjong Vitamin C (Japan)", 0 )
-GAME( 1989, mjyougo,  0, pteacher, pteacher, 0,          ROT0, "Home Data", "Mahjong-yougo no Kisotairyoku (Japan)", 0 )
-GAME( 1991, mjkinjas, 0, mjkinjas, pteacher, 0,          ROT0, "Home Data", "Mahjong Kinjirareta Asobi (Japan)", 0 )
-GAME( 1992?,jogakuen, 0, pteacher, jogakuen, jogakuen,   ROT0, "Windom",    "Mahjong Jogakuen (Japan)", 0 )
+//GAME( 1989, mjkojink, 0, pteacher, pteacher, 0,          ROT0, "Home Data", "Mahjong Kojinkyouju (Private Teacher) (Japan)", 0 )
+//GAME( 1989, vitaminc, 0, pteacher, pteacher, 0,          ROT0, "Home Data", "Mahjong Vitamin C (Japan)", 0 )
+//GAME( 1989, mjyougo,  0, pteacher, pteacher, 0,          ROT0, "Home Data", "Mahjong-yougo no Kisotairyoku (Japan)", 0 )
+//GAME( 1991, mjkinjas, 0, mjkinjas, pteacher, 0,          ROT0, "Home Data", "Mahjong Kinjirareta Asobi (Japan)", 0 )
+//GAME( 1992?,jogakuen, 0, pteacher, jogakuen, jogakuen,   ROT0, "Windom",    "Mahjong Jogakuen (Japan)", 0 )
 
-GAME( 1990, lemnangl, 0, lemnangl, pteacher, 0,          ROT0, "Home Data", "Mahjong Lemon Angel (Japan)", 0 )
-GAME( 1991, mjprivat, 0, lemnangl, pteacher, 0,          ROT0, "Matoba",    "Mahjong Private (Japan)", 0 )
+//GAME( 1990, lemnangl, 0, lemnangl, pteacher, 0,          ROT0, "Home Data", "Mahjong Lemon Angel (Japan)", 0 )
+//GAME( 1991, mjprivat, 0, lemnangl, pteacher, 0,          ROT0, "Matoba",    "Mahjong Private (Japan)", 0 )
 
-GAME( 1991?,mjikaga,  0, lemnangl, mjikaga,  mjikaga,    ROT0, "Mitchell",  "Mahjong Ikaga Desu ka (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1991?,mjikaga,  0, lemnangl, mjikaga,  mjikaga,    ROT0, "Mitchell",  "Mahjong Ikaga Desu ka (Japan)", GAME_IMPERFECT_SOUND )

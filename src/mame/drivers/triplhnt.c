@@ -9,6 +9,7 @@ To Do:
  to really make the game complete.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6800/m6800.h"
@@ -363,6 +364,7 @@ ROM_START( triplhnt )
 	ROM_LOAD_NIB_HIGH( "8409.l3", 0x0000, 0x200, CRC(ec304172) SHA1(ccbf7e117fef7fa4288e3bf68f1a150b3a492ce6) )
 	ROM_LOAD_NIB_LOW ( "8410.m3", 0x0000, 0x200, CRC(f75a1b08) SHA1(81b4733194462cd4cef7f4221ecb7abd1556b871) )
 ROM_END
+#endif
 
 
-GAME( 1977, triplhnt, 0, triplhnt, triplhnt, triplhnt, 0, "Atari", "Triple Hunt", 0 )
+//GAME( 1977, triplhnt, 0, triplhnt, triplhnt, triplhnt, 0, "Atari", "Triple Hunt", 0 )

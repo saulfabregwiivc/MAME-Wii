@@ -157,7 +157,7 @@ WRITE16_HANDLER( taotaido_tileregs_w )
 				taotaido_video_bank_select[(offset-4)*2] = data >> 8;
 			if(ACCESSING_BITS_0_7)
 				taotaido_video_bank_select[(offset-4)*2+1] = data &0xff;
-				tilemap_mark_all_tiles_dirty(bg_tilemap);
+			tilemap_mark_all_tiles_dirty(bg_tilemap);
 			break;
 	}
 }

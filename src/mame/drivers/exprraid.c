@@ -248,10 +248,12 @@ static WRITE8_HANDLER( sound_cpu_command_w )
     cputag_set_input_line(space->machine, "slave", INPUT_LINE_NMI, PULSE_LINE);
 }
 
+#if 0
 static READ8_HANDLER( vblank_r )
 {
 	return input_port_read(space->machine, "IN0");
 }
+#endif
 
 static ADDRESS_MAP_START( master_map, ADDRESS_SPACE_PROGRAM, 8 )
     AM_RANGE(0x0000, 0x05ff) AM_RAM AM_BASE(&main_ram)
@@ -293,10 +295,12 @@ static INPUT_CHANGED( coin_inserted_deco16 )
 	cputag_set_input_line(field->port->machine, "maincpu", DECO16_IRQ_LINE, newval ? CLEAR_LINE : ASSERT_LINE);
 }
 
+#if 0
 static INPUT_CHANGED( coin_inserted_nmi )
 {
 	cputag_set_input_line(field->port->machine, "maincpu", INPUT_LINE_NMI, newval ? CLEAR_LINE : ASSERT_LINE);
 }
+#endif
 
 static INPUT_PORTS_START( exprraid )
 	PORT_START("IN0")	/* IN 0 - 0x3800 */
@@ -353,7 +357,7 @@ static INPUT_PORTS_START( exprraid )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 ) PORT_IMPULSE(1) PORT_CHANGED(coin_inserted_deco16, 0)
 
 	PORT_START("DSW1")	/* DSW 1 - 0x1803 */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x01, "1" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -375,12 +379,14 @@ static INPUT_PORTS_START( exprraid )
 	PORT_DIPUNUSED_DIPLOC( 0x80, IP_ACTIVE_LOW, "SW1:8" )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( exprboot )
 	PORT_INCLUDE( exprraid )
 	PORT_MODIFY("IN2")	/* IN 2 - 0x1802 */
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN1 ) PORT_CHANGED(coin_inserted_nmi, 0)
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_COIN2 ) PORT_CHANGED(coin_inserted_nmi, 0)
 INPUT_PORTS_END
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -516,6 +522,7 @@ static MACHINE_DRIVER_START( exprraid )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( exprboot )
 	MDRV_IMPORT_FROM(exprraid)
 
@@ -523,7 +530,7 @@ static MACHINE_DRIVER_START( exprboot )
 	MDRV_CPU_PROGRAM_MAP(master_map)
 	MDRV_CPU_IO_MAP(0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -570,6 +577,7 @@ ROM_START( exprraid )
 	ROM_LOAD( "pal16r4a.5e",   0x0200, 0x0104, CRC(9a8766a7) SHA1(5f84ad9e633daeb14531ef527827ef3d9b269437) )
 ROM_END
 
+#if 0
 ROM_START( exprraida )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "cz01-2e.15a", 0x4000, 0x4000, CRC(a0ae6756) SHA1(7f7ec1efddbb62e9d201c6013bca8ab72c3f75f6) )
@@ -608,7 +616,8 @@ ROM_START( exprraida )
 	ROM_LOAD( "pal16r4a.5c",   0x0000, 0x0104, CRC(d66aaa87) SHA1(dc29b473238ed6a9de2076c79644b613a9ba6924) )
 	ROM_LOAD( "pal16r4a.5e",   0x0200, 0x0104, CRC(9a8766a7) SHA1(5f84ad9e633daeb14531ef527827ef3d9b269437) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wexpress )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "2",       0x4000, 0x4000, CRC(ea5e5a8f) SHA1(fa92bcb6b97c2966cd330b309eba73f9c059f14e) )
@@ -647,7 +656,8 @@ ROM_START( wexpress )
 	ROM_LOAD( "pal16r4a.5c",   0x0000, 0x0104, CRC(d66aaa87) SHA1(dc29b473238ed6a9de2076c79644b613a9ba6924) )
 	ROM_LOAD( "pal16r4a.5e",   0x0200, 0x0104, CRC(9a8766a7) SHA1(5f84ad9e633daeb14531ef527827ef3d9b269437) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wexpressb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "wexpress.3", 0x4000, 0x4000, CRC(b4dd0fa4) SHA1(8d17eb28ae92486c67859871ea2bef8f50f39dbd) )
@@ -682,7 +692,8 @@ ROM_START( wexpressb )
 	ROM_LOAD( "cz15.prm", 0x0200, 0x0100, CRC(a6168d7f) SHA1(0c7b31adcd764ce2631c3fb5c1a968b01f65e741) ) /* blue */
 	ROM_LOAD( "cz14.prm", 0x0300, 0x0100, CRC(52aad300) SHA1(ff09772b930afa87e28d0628ef85a589a3d149c9) ) /* ??? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( wexpressb2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "s2",      0x4000, 0x4000, CRC(40d70fcb) SHA1(1327d39f872a39e020972952e5756ca59c55f9d0) )
@@ -717,7 +728,7 @@ ROM_START( wexpressb2 )
 	ROM_LOAD( "cz15.prm", 0x0200, 0x0100, CRC(a6168d7f) SHA1(0c7b31adcd764ce2631c3fb5c1a968b01f65e741) ) /* blue */
 	ROM_LOAD( "cz14.prm", 0x0300, 0x0100, CRC(52aad300) SHA1(ff09772b930afa87e28d0628ef85a589a3d149c9) ) /* ??? */
 ROM_END
-
+#endif
 
 static void exprraid_gfx_expand(running_machine *machine)
 {
@@ -740,6 +751,7 @@ static void exprraid_gfx_expand(running_machine *machine)
 	}
 }
 
+#if 0
 static DRIVER_INIT( wexpress )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -756,27 +768,31 @@ static DRIVER_INIT( wexpress )
 
 	exprraid_gfx_expand(machine);
 }
+#endif
 
 static DRIVER_INIT( exprraid )
 {
 	exprraid_gfx_expand(machine);
 }
 
+#if 0
 static DRIVER_INIT( wexpresb )
 {
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x3800, 0x3800, 0, 0, vblank_r);
 	exprraid_gfx_expand(machine);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( wexpresc )
 {
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xFFC0, 0xFFC0, 0, 0, vblank_r);
 	exprraid_gfx_expand(machine);
 }
+#endif
 
 
 GAME( 1986, exprraid,  0,        exprraid, exprraid, exprraid, ROT0, "Data East USA", "Express Raider (US set 1)", 0 )
-GAME( 1986, exprraida, exprraid, exprraid, exprraid, exprraid, ROT0, "Data East USA", "Express Raider (US set 2)", 0 )
-GAME( 1986, wexpress,  exprraid, exprraid, exprraid, wexpress, ROT0, "Data East Corporation", "Western Express (World?)", 0 )
-GAME( 1986, wexpressb, exprraid, exprboot, exprboot, wexpresb, ROT0, "bootleg", "Western Express (bootleg set 1)", 0 )
-GAME( 1986, wexpressb2,exprraid, exprboot, exprboot, wexpresc, ROT0, "bootleg", "Western Express (bootleg set 2)", 0 )
+//GAME( 1986, exprraida, exprraid, exprraid, exprraid, exprraid, ROT0, "Data East USA", "Express Raider (US set 2)", 0 )
+//GAME( 1986, wexpress,  exprraid, exprraid, exprraid, wexpress, ROT0, "Data East Corporation", "Western Express (World?)", 0 )
+//GAME( 1986, wexpressb, exprraid, exprboot, exprboot, wexpresb, ROT0, "bootleg", "Western Express (bootleg set 1)", 0 )
+//GAME( 1986, wexpressb2,exprraid, exprboot, exprboot, wexpresc, ROT0, "bootleg", "Western Express (bootleg set 2)", 0 )

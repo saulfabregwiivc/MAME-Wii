@@ -949,7 +949,8 @@ DASMOBJS += $(CPUOBJ)/m68000/m68kdasm.o
 M68KMAKE = $(BUILDOUT)/m68kmake$(CCEXE)
 endif
 
-# FIXME: if devkitpro trys to compile m68kops from the $(CPUOBJ) directory, you get hit with an avalanche of errors.
+# FIXME: if devkitpro trys to compile m68kops from the $(CPUOBJ) directory, 
+# you get hit with an avalanche of errors.
 $(CPUOBJ)/m68000/m68kops.o: $(CPUOBJ)/m68000/m68kops.c | $(OSPREBUILD)
 	@echo Compiling $<...
 	@cp $< $(CPUSRC)/m68000
@@ -969,16 +970,17 @@ $(CPUOBJ)/m68000/%.o: $(CPUOBJ)/m68000/%.c | $(OSPREBUILD)
 # rule to generate the C files
 $(CPUOBJ)/m68000/m68kops.c: $(M68KMAKE) $(CPUSRC)/m68000/m68k_in.c
 	@echo Generating M68K source files...
-	@$(M68KMAKE) $(CPUOBJ)/m68000 $(CPUSRC)/m68000/m68k_in.c
+	$(M68KMAKE) $(CPUOBJ)/m68000 $(CPUSRC)/m68000/m68k_in.c
 
 # rule to build the generator
 ifneq ($(CROSS_BUILD),1)
 
-BUILD += $(M68KMAKE)
-
+#BUILD += $(M68KMAKE)
+#
 #$(M68KMAKE): $(CPUOBJ)/m68000/m68kmake.o $(LIBOCORE)
 #	@echo Linking $@...
 #	$(LD) $(LDFLAGS) $(OSDBGLDFLAGS) $^ $(LIBS) -o $@
+
 endif
 
 # rule to ensure we build the header before building the core CPU file
@@ -1463,13 +1465,13 @@ $(CPUOBJ)/tms57002/57002dsm.o:	$(CPUSRC)/tms57002/57002dsm.c \
 # rule to generate the C file
 $(CPUOBJ)/tms57002/tms57002.inc: $(TMSMAKE) $(CPUSRC)/tms57002/tmsinstr.lst
 	@echo Generating TMS57002 source file...
-	@$(TMSMAKE) $(CPUSRC)/tms57002/tmsinstr.lst $@
+	$(TMSMAKE) $(CPUSRC)/tms57002/tmsinstr.lst $@
 
 # rule to build the generator
 ifneq ($(CROSS_BUILD),1)
 
-BUILD += $(TMSMAKE)
-
+#BUILD += $(TMSMAKE)
+#
 #$(TMSMAKE): $(CPUOBJ)/tms57002/tmsmake.o $(LIBOCORE)
 #	@echo Linking $@...
 #	$(LD) $(LDFLAGS) $(OSDBGLDFLAGS) $^ $(LIBS) -o $@

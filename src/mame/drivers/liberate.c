@@ -186,6 +186,7 @@ static WRITE8_HANDLER( prosoccr_io_bank_w )
 
 }
 
+#if 0
 static READ8_HANDLER( prosport_charram_r )
 {
 	UINT8 *FG_GFX = memory_region(space->machine, "progolf_fg_gfx");
@@ -205,7 +206,8 @@ static READ8_HANDLER( prosport_charram_r )
 
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( prosport_charram_w )
 {
 	UINT8 *FG_GFX = memory_region(space->machine, "progolf_fg_gfx");
@@ -232,14 +234,14 @@ static WRITE8_HANDLER( prosport_charram_w )
     gfx_element_mark_dirty(space->machine->gfx[3], (offset+0x800) >> 3);
     gfx_element_mark_dirty(space->machine->gfx[3+4], (offset+0x800) >> 5);
 }
-
+#endif
 
 /*************************************
  *
  *  Memory handlers
  *
  *************************************/
-
+#if 0
 static ADDRESS_MAP_START( prosport_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0200, 0x021f) AM_RAM_WRITE(prosport_paletteram_w) AM_BASE(&paletteram)
 	AM_RANGE(0x0000, 0x03ff) AM_MIRROR(0x2000) AM_RAM
@@ -253,6 +255,7 @@ static ADDRESS_MAP_START( prosport_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0x800f) AM_ROMBANK(1)
 	AM_RANGE(0x4000, 0xffff) AM_ROM
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( liberate_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x0fff) AM_RAM
@@ -290,6 +293,7 @@ static ADDRESS_MAP_START( prosoccr_io_map, ADDRESS_SPACE_IO, 8 )
 	//AM_RANGE(0x01, 0x01) AM_READ_PORT("TILT")
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( liberatb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x00fe, 0x00fe) AM_READ_PORT("IN0")
 	AM_RANGE(0x0000, 0x0fff) AM_RAM
@@ -307,7 +311,7 @@ static ADDRESS_MAP_START( liberatb_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf004, 0xf004) AM_READ_PORT("DSW2")
 	AM_RANGE(0x8000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
 /*************************************
  *
  *  Sound CPU memory handlers
@@ -441,7 +445,7 @@ static INPUT_PORTS_START( boomrang )
 	PORT_INCLUDE( generic_input )
 
 	PORT_MODIFY("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -468,7 +472,7 @@ static INPUT_PORTS_START( kamikcab )
 	PORT_INCLUDE( generic_input )
 
 	PORT_MODIFY("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x02, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -491,6 +495,7 @@ static INPUT_PORTS_START( kamikcab )
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( yellowcb )
 	PORT_INCLUDE( kamikcab )
 
@@ -498,6 +503,7 @@ static INPUT_PORTS_START( yellowcb )
 	PORT_BIT( 0x04, IP_ACTIVE_HIGH, IPT_VBLANK )
 	PORT_BIT( 0xfb, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( liberate )
 	PORT_INCLUDE( generic_input )
@@ -508,7 +514,7 @@ static INPUT_PORTS_START( liberate )
 	PORT_DIPSETTING(    0x80, "Data East Corporation (Liberation)" )
 
 	PORT_MODIFY("DSW2")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -526,6 +532,7 @@ static INPUT_PORTS_START( liberate )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( prosport )
 	PORT_INCLUDE( generic_input )
 
@@ -566,7 +573,8 @@ static INPUT_PORTS_START( prosport )
 	PORT_DIPSETTING(    0x20, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( dualaslt )
 	PORT_INCLUDE( liberate )
 
@@ -575,7 +583,8 @@ static INPUT_PORTS_START( dualaslt )
 	PORT_DIPSETTING(    0x00, "Data East USA (Dual Assault)" )
 	PORT_DIPSETTING(    0x80, "(INVALID) Data East Corporation (Liberation)" )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( liberatb )
 	PORT_INCLUDE( liberate )
 
@@ -592,6 +601,7 @@ static INPUT_PORTS_START( liberatb )
 	PORT_MODIFY("TILT")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( prosoccr )
 	PORT_INCLUDE( generic_input )
@@ -720,6 +730,7 @@ static const gfx_layout prosoccr_bg_gfx =
 	64*8
 };
 
+#if 0
 static const gfx_layout pro_tiles =
 {
 	16,16,
@@ -733,7 +744,7 @@ static const gfx_layout pro_tiles =
 	{ 0*8, 1*8, 2*8, 3*8,4*8,5*8,6*8,7*8,8*8,9*8,10*8,11*8,12*8,13*8,14*8,15*8 },
 	512
 };
-
+#endif
 
 static GFXDECODE_START( liberate )
 	GFXDECODE_ENTRY( "gfx1", 0x00000, charlayout,  0, 4 )
@@ -742,6 +753,7 @@ static GFXDECODE_START( liberate )
 	GFXDECODE_ENTRY( "gfx2", 0x00000, tiles2,      0, 4 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( prosport )
 	GFXDECODE_ENTRY( "prosport_fg_gfx",  0x00000, charlayout,  0, 4 )
 	GFXDECODE_ENTRY( "protenns_fg_gfx",  0x00000, charlayout,  0, 4 )
@@ -753,6 +765,7 @@ static GFXDECODE_START( prosport )
 	GFXDECODE_ENTRY( "progolf_fg_gfx",   0x00000, sprites,  0, 4 )
 	GFXDECODE_ENTRY( "gfx2", 0x00000, pro_tiles,   0, 4 ) //backgrounds
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( prosoccr )
 	GFXDECODE_ENTRY( "fg_gfx", 0x00000, charlayout,        0, 4 )
@@ -835,6 +848,7 @@ static MACHINE_DRIVER_START( liberate )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( liberatb )
 	MDRV_IMPORT_FROM(liberate)
 
@@ -845,6 +859,7 @@ static MACHINE_DRIVER_START( liberatb )
 	MDRV_CPU_IO_MAP(0)
 	MDRV_CPU_VBLANK_INT("screen", deco16_interrupt)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( boomrang )
 	MDRV_IMPORT_FROM(liberate)
@@ -878,6 +893,7 @@ static MACHINE_DRIVER_START( prosoccr )
 	MDRV_VIDEO_UPDATE(prosoccr)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( prosport )
 
 	/* basic machine hardware */
@@ -915,7 +931,7 @@ static MACHINE_DRIVER_START( prosport )
 	MDRV_SOUND_ADD("ay2", AY8910, 1500000)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
-
+#endif
 
 /*************************************
  *
@@ -960,6 +976,7 @@ ROM_START( prosoccr )
 	ROM_LOAD( "e13",  32, 32,  CRC(6909a061) SHA1(b9b2c1a7fec46027bfcc2c744946e27681c82b40) ) /* Timing? */
 ROM_END
 
+#if 0
 ROM_START( prosport )
 	ROM_REGION(0x10000, "maincpu", 0)
 	ROM_LOAD( "ic21ar09.bin", 0x4000, 0x2000,  CRC(4faa8d12) SHA1(326216eb67d54ecd01701e4677f62b5c11b6763e) )
@@ -1021,7 +1038,8 @@ ROM_START( prosport )
 	ROM_REGION(0x02000, "user1", 0 )
 	ROM_COPY( "gfx2", 0x0000, 0x0000, 0x2000 )
 ROM_END
-
+#endif
+#if 0
 ROM_START( prosporta )
 	ROM_REGION(0x10000, "maincpu", 0)
 	ROM_LOAD( "ar09.21", 0x4000, 0x2000,  CRC(c839b404) SHA1(58d9ffd851ea09a2ca43da37c03433d9b327e547) )
@@ -1083,6 +1101,7 @@ ROM_START( prosporta )
 	ROM_REGION(0x02000, "user1", 0 )
 	ROM_COPY( "gfx2", 0x0000, 0x0000, 0x2000 )
 ROM_END
+#endif
 
 ROM_START( boomrang )
 	ROM_REGION(0x10000, "maincpu", 0)
@@ -1109,6 +1128,7 @@ ROM_START( boomrang )
 	ROM_LOAD( "82s123.5l",  0, 32,  CRC(a71e19ff) SHA1(fc7bf69f7971bf763aeeb1d9eb0861470acbf5d8) )
 ROM_END
 
+#if 0
 ROM_START( boomranga )
 	ROM_REGION(0x10000, "maincpu", 0)
 	ROM_LOAD( "bp12-2",  0x8000, 0x2000,  CRC(87fc2f0b) SHA1(a5142cb3ee2c85906df2b5eccf7495486b162ae2) )
@@ -1143,6 +1163,7 @@ ROM_START( boomranga )
 	ROM_REGION( 32, "proms", 0 )
 	ROM_LOAD( "ap-16.5l",  0, 32,  CRC(a71e19ff) SHA1(fc7bf69f7971bf763aeeb1d9eb0861470acbf5d8) )
 ROM_END
+#endif
 
 ROM_START( kamikcab )
 	ROM_REGION(0x10000, "maincpu", 0)
@@ -1168,6 +1189,7 @@ ROM_START( kamikcab )
 	ROM_LOAD( "bp15", 0, 32,  CRC(30d3acce) SHA1(be88d74250edc2920fc0f95cfdd93468ac9c640e) )
 ROM_END
 
+#if 0
 ROM_START( yellowcbj )
 	ROM_REGION(0x10000, "maincpu", 0)
 	ROM_LOAD( "bp11.bin", 0xe000, 0x2000, CRC(63cdee83) SHA1(c4a5c3d7761336f4fc3fe83490b69812d70b2cde) )
@@ -1197,7 +1219,8 @@ ROM_START( yellowcbj )
 	ROM_REGION(32, "proms", 0 )
 	ROM_LOAD( "bp15", 0, 32,  CRC(30d3acce) SHA1(be88d74250edc2920fc0f95cfdd93468ac9c640e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( yellowcbb )
 	ROM_REGION(0x10000, "maincpu", 0)
 	ROM_LOAD( "rom11.rom", 0xc000, 0x2000, CRC(af97d530) SHA1(b8b9bfcb2e9164daa115b91a533418a39c40c31d) )
@@ -1227,6 +1250,7 @@ ROM_START( yellowcbb )
 	ROM_REGION(32, "proms", 0 )
 	ROM_LOAD( "bp15", 0, 32,  CRC(30d3acce) SHA1(be88d74250edc2920fc0f95cfdd93468ac9c640e) )
 ROM_END
+#endif
 
 ROM_START( liberate )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1257,6 +1281,7 @@ ROM_START( liberate )
 	ROM_LOAD( "bt14.bin", 0x0000, 32,  CRC(20281d61) SHA1(905dd2744c148d50332fcad34a57dc573d41bb0a) )
 ROM_END
 
+#if 0
 ROM_START( dualaslt )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "bt12",       0x8000, 0x4000, CRC(1434ee46) SHA1(c431982c25323787b8e2ac1b433fc0e81650fbf9) )
@@ -1286,7 +1311,8 @@ ROM_START( dualaslt )
 	ROM_REGION( 32, "proms", 0 )
 	ROM_LOAD( "bt14.bin", 0x0000, 32,  CRC(20281d61) SHA1(905dd2744c148d50332fcad34a57dc573d41bb0a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( liberateb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "liber6.c17", 0x8000, 0x2000, CRC(c1811fe0) SHA1(1f857042ce00e489c2e73bb459b81a2461ea0b25) )
@@ -1317,7 +1343,7 @@ ROM_START( liberateb )
 	ROM_REGION( 32, "proms", 0 )
 	ROM_LOAD( "bt14.bin", 0x0000, 32,  CRC(20281d61) SHA1(905dd2744c148d50332fcad34a57dc573d41bb0a) )
 ROM_END
-
+#endif
 /*************************************
  *
  *  Game-specific driver inits
@@ -1350,12 +1376,14 @@ static DRIVER_INIT( prosport )
 	sound_cpu_decrypt(machine);
 }
 
+#if 0
 static DRIVER_INIT( yellowcb )
 {
 	DRIVER_INIT_CALL(prosport);
 
 	memory_install_read_port_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa000, 0xa000, 0, 0, "IN0");
 }
+#endif
 
 static DRIVER_INIT( liberate )
 {
@@ -1385,13 +1413,13 @@ static DRIVER_INIT( liberate )
  *************************************/
 
 GAME( 1983, prosoccr,  0,        prosoccr,  prosoccr, prosport, ROT270, "Data East Corporation", "Pro Soccer", 0 )
-GAME( 1983, prosport,  0,        prosport,  prosport, prosport, ROT270, "Data East Corporation", "Pro. Sports", GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
-GAME( 1983, prosporta, prosport, prosport,  prosport, prosport, ROT270, "Data East Corporation", "Pro. Sports (alternate)", GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1983, prosport,  0,        prosport,  prosport, prosport, ROT270, "Data East Corporation", "Pro. Sports", GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
+//GAME( 1983, prosporta, prosport, prosport,  prosport, prosport, ROT270, "Data East Corporation", "Pro. Sports (alternate)", GAME_NO_COCKTAIL | GAME_IMPERFECT_GRAPHICS | GAME_IMPERFECT_SOUND )
 GAME( 1983, boomrang,  0,        boomrang,  boomrang, prosport, ROT270, "Data East Corporation", "Boomer Rang'r / Genesis (set 1)", 0 )
-GAME( 1983, boomranga, boomrang, boomrang,  boomrang, prosport, ROT270, "Data East Corporation", "Boomer Rang'r / Genesis (set 2)", 0 )
+//GAME( 1983, boomranga, boomrang, boomrang,  boomrang, prosport, ROT270, "Data East Corporation", "Boomer Rang'r / Genesis (set 2)", 0 )
 GAME( 1984, kamikcab,  0,        boomrang,  kamikcab, prosport, ROT270, "Data East Corporation", "Kamikaze Cabbie", 0 )
-GAME( 1984, yellowcbj, kamikcab, boomrang,  yellowcb, yellowcb, ROT270, "Data East Corporation", "Yellow Cab (Japan)", 0 )
-GAME( 1984, yellowcbb, kamikcab, boomrang,  yellowcb, yellowcb, ROT270, "bootleg",               "Yellow Cab (bootleg)", 0 )
+//GAME( 1984, yellowcbj, kamikcab, boomrang,  yellowcb, yellowcb, ROT270, "Data East Corporation", "Yellow Cab (Japan)", 0 )
+//GAME( 1984, yellowcbb, kamikcab, boomrang,  yellowcb, yellowcb, ROT270, "bootleg",               "Yellow Cab (bootleg)", 0 )
 GAME( 1984, liberate,  0,        liberate,  liberate, liberate, ROT270, "Data East Corporation", "Liberation", 0 )
-GAME( 1984, dualaslt,  liberate, liberate,  dualaslt, liberate, ROT270, "Data East USA",         "Dual Assault", 0 )
-GAME( 1984, liberateb, liberate, liberatb,  liberatb, prosport, ROT270, "bootleg",               "Liberation (bootleg)", 0 )
+//GAME( 1984, dualaslt,  liberate, liberate,  dualaslt, liberate, ROT270, "Data East USA",         "Dual Assault", 0 )
+//GAME( 1984, liberateb, liberate, liberatb,  liberatb, prosport, ROT270, "bootleg",               "Liberation (bootleg)", 0 )

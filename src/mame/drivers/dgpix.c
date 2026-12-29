@@ -387,7 +387,7 @@ T2316162         : Main program RAM (SOJ44)
 SEC KM6161002    : Graphics RAM (SOJ44)
 
 */
-
+#if 0
 ROM_START( xfiles )
 	ROM_REGION32_BE( 0x2000000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code & Data */
 	/* 0 - 0x17fffff empty space */
@@ -400,7 +400,7 @@ ROM_START( xfiles )
 	ROM_REGION( 0x1000, "cpu2", 0 ) /* PIC */
 	ROM_LOAD( "xfiles_pic",  0x0000, 0x1000, NO_DUMP ) // protected
 ROM_END
-
+#endif
 /*
 King of Dynast Gear
 EZ Graphics, 1999
@@ -540,7 +540,7 @@ Notes:
       CONN3        - Connectors for joining small sub-board to main board
       U100         - Empty 18 pin socket
 */
-
+#if 0
 ROM_START( fmaniac3 )
 	ROM_REGION32_BE( 0x2000000, "user1", ROMREGION_ERASE00 ) /* Hyperstone CPU Code & Data */
 	/* 0 - 0x17fffff empty space */
@@ -553,7 +553,8 @@ ROM_START( fmaniac3 )
 	ROM_REGION( 0x1000, "cpu2", ROMREGION_ERASEFF ) /* PIC */
 	// not present
 ROM_END
-
+#endif
+#if 0
 static DRIVER_INIT( xfiles )
 {
 	UINT8 *rom = (UINT8 *)memory_region(machine, "user1") + 0x1c00000;
@@ -570,6 +571,7 @@ static DRIVER_INIT( xfiles )
 
 	flash_roms = 2;
 }
+#endif
 
 static DRIVER_INIT( kdynastg )
 {
@@ -591,11 +593,13 @@ static DRIVER_INIT( kdynastg )
 	flash_roms = 4;
 }
 
+#if 0
 static DRIVER_INIT( fmaniac3 )
 {
 	flash_roms = 2;
 }
+#endif
 
-GAME( 1999, xfiles,   0, dgpix, dgpix, xfiles,   ROT0, "dgPIX Entertainment Inc.", "X-Files",                           GAME_NO_SOUND )
+//GAME( 1999, xfiles,   0, dgpix, dgpix, xfiles,   ROT0, "dgPIX Entertainment Inc.", "X-Files",                           GAME_NO_SOUND )
 GAME( 1999, kdynastg, 0, dgpix, dgpix, kdynastg, ROT0, "EZ Graphics",              "King of Dynast Gear (version 1.8)", GAME_NO_SOUND )
-GAME( 2002, fmaniac3, 0, dgpix, dgpix, fmaniac3, ROT0, "Saero Entertainment",      "Fishing Maniac 3",                  GAME_NO_SOUND )
+//GAME( 2002, fmaniac3, 0, dgpix, dgpix, fmaniac3, ROT0, "Saero Entertainment",      "Fishing Maniac 3",                  GAME_NO_SOUND )

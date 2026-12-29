@@ -32,22 +32,25 @@ TODO:
 #include "cpu/z80/z80.h"
 #include "sound/ay8910.h"
 #include "sound/msm5205.h"
-
+#if 0
 static int gfxbank;
 static tilemap *bg_tilemap;
-
+#endif
+#if 0
 static WRITE8_HANDLER( rmhaihai_videoram_w )
 {
 	videoram[offset] = data;
 	tilemap_mark_tile_dirty(bg_tilemap, offset);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( rmhaihai_colorram_w )
 {
 	colorram[offset] = data;
 	tilemap_mark_tile_dirty(bg_tilemap, offset);
 }
-
+#endif
+#if 0
 static TILE_GET_INFO( get_bg_tile_info )
 {
 	int attr = colorram[tile_index];
@@ -56,23 +59,25 @@ static TILE_GET_INFO( get_bg_tile_info )
 
 	SET_TILE_INFO(0, code, color, 0);
 }
-
+#endif
+#if 0
 static VIDEO_START( rmhaihai )
 {
 	bg_tilemap = tilemap_create(machine, get_bg_tile_info, tilemap_scan_rows,
 		8, 8, 64, 32);
 }
-
+#endif
+#if 0
 static VIDEO_UPDATE( rmhaihai )
 {
 	tilemap_draw(bitmap, cliprect, bg_tilemap, 0, 0);
 	return 0;
 }
-
-
-
+#endif
+#if 0
 static int keyboard_cmd;
-
+#endif
+#if 0
 static READ8_HANDLER( keyboard_r )
 {
 	static const char *const keynames[] = { "KEY0", "KEY1" };
@@ -122,25 +127,29 @@ static READ8_HANDLER( keyboard_r )
 	/* there are many more reads whose function is unknown, returning 0 seems fine */
 	return 0;
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( keyboard_w )
 {
 logerror("%04x: keyboard_w %02x\n",cpu_get_pc(space->cpu),data);
 	keyboard_cmd = data;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( samples_r )
 {
 	return memory_region(space->machine, "adpcm")[offset];
 }
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( adpcm_w )
 {
 	msm5205_data_w(device,data);         /* bit0..3  */
 	msm5205_reset_w(device,(data>>5)&1); /* bit 5    */
 	msm5205_vclk_w (device,(data>>4)&1); /* bit4     */
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( ctrl_w )
 {
 	flip_screen_set(space->machine, data & 0x01);
@@ -154,7 +163,8 @@ static WRITE8_HANDLER( ctrl_w )
 
 	gfxbank = (data & 0x40) >> 6;	/* rmhaisei only */
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( themj_rombank_w )
 {
 	UINT8 *rom = memory_region(space->machine, "maincpu") + 0x10000;
@@ -163,14 +173,14 @@ logerror("banksw %d\n",bank);
 	memory_set_bankptr(space->machine, 1, rom + bank*0x4000);
 	memory_set_bankptr(space->machine, 2, rom + bank*0x4000 + 0x2000);
 }
-
+#endif
+#if 0
 static MACHINE_RESET( themj )
 {
 	themj_rombank_w(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0, 0);
 }
-
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( rmhaihai_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x9fff) AM_ROM
 	AM_RANGE(0xa000, 0xa7ff) AM_RAM
@@ -181,7 +191,8 @@ static ADDRESS_MAP_START( rmhaihai_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xdfff) AM_ROM
 	AM_RANGE(0xe000, 0xffff) AM_ROM			/* rmhaisei only */
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( rmhaihai_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_READ(samples_r)
 	AM_RANGE(0x8000, 0x8000) AM_READWRITE(keyboard_r, SMH_NOP)	// ??
@@ -194,7 +205,8 @@ static ADDRESS_MAP_START( rmhaihai_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0xbc04, 0xbc04) AM_WRITENOP	// ??
 	AM_RANGE(0xbc0c, 0xbc0c) AM_WRITENOP	// ??
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( themj_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x9fff) AM_ROMBANK(1)
@@ -204,7 +216,8 @@ static ADDRESS_MAP_START( themj_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc000, 0xdfff) AM_ROMBANK(2)
 	AM_RANGE(0xe000, 0xffff) AM_ROM
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( themj_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_READ(samples_r)
 	AM_RANGE(0x8000, 0x8000) AM_READWRITE(keyboard_r, SMH_NOP)	// ??
@@ -218,8 +231,8 @@ static ADDRESS_MAP_START( themj_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0xbc04, 0xbc04) AM_WRITENOP	// ??
 	AM_RANGE(0xbc0c, 0xbc0c) AM_WRITENOP	// ??
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( mjctrl )
 	PORT_START("KEY0")		// fake, handled by keyboard_r()
 	PORT_BIT( 0x0001, IP_ACTIVE_HIGH, IPT_MAHJONG_SMALL )
@@ -294,7 +307,8 @@ static INPUT_PORTS_START( mjctrl )
 	PORT_BIT( 0x4000, IP_ACTIVE_HIGH, IPT_UNUSED )
 	PORT_BIT( 0x8000, IP_ACTIVE_HIGH, IPT_COIN2 ) PORT_IMPULSE(1)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( rmhaihai )
 	PORT_START("DSW2")  /* dsw2 */
 	PORT_DIPNAME( 0x01, 0x01, "Unknown 2-1" )
@@ -335,7 +349,8 @@ static INPUT_PORTS_START( rmhaihai )
 
 	PORT_INCLUDE( mjctrl )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( rmhaihib )
 	PORT_START("DSW2")  /* dsw2 */
 	PORT_DIPNAME( 0x01, 0x01, "Unknown 2-1" )
@@ -395,9 +410,8 @@ static INPUT_PORTS_START( rmhaihib )
 //  PORT_BIT(     0x08, IP_ACTIVE_LOW, IPT_SERVICE2 ) /* Analyzer */
 //  PORT_BIT(     0xF0, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
-
+#endif
+#if 0
 static const gfx_layout charlayout =
 {
 	8,8,
@@ -408,17 +422,18 @@ static const gfx_layout charlayout =
 	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
 	16*8
 };
-
+#endif
+#if 0
 static GFXDECODE_START( rmhaihai )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout, 0, 32 )
 GFXDECODE_END
-
+#endif
+#if 0
 static GFXDECODE_START( themj )
 	GFXDECODE_ENTRY( "gfx1", 0, charlayout, 0, 64 )
 GFXDECODE_END
-
-
-
+#endif
+#if 0
 static const ay8910_interface ay8910_config =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -426,15 +441,15 @@ static const ay8910_interface ay8910_config =
 	DEVCB_INPUT_PORT("DSW2"),
 	DEVCB_INPUT_PORT("DSW1")
 };
-
+#endif
+#if 0
 static const msm5205_interface msm5205_config =
 {
 	0,				/* interrupt function */
 	MSM5205_SEX_4B	/* vclk input mode    */
 };
-
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( rmhaihai )
 
 	/* basic machine hardware */
@@ -469,7 +484,8 @@ static MACHINE_DRIVER_START( rmhaihai )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( rmhaisei )
 
 	/* basic machine hardware */
@@ -479,7 +495,8 @@ static MACHINE_DRIVER_START( rmhaisei )
 	MDRV_GFXDECODE(themj)
 	MDRV_PALETTE_LENGTH(0x200)
 MACHINE_DRIVER_END
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( themj )
 
 	/* basic machine hardware */
@@ -495,15 +512,14 @@ static MACHINE_DRIVER_START( themj )
 	MDRV_GFXDECODE(themj)
 	MDRV_PALETTE_LENGTH(0x200)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( rmhaihai )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "s3-6.11g",     0x00000, 0x2000, CRC(e7af7ba2) SHA1(1b0f87a16006a96e5b59e055966addac3e2ca926) )
@@ -530,7 +546,8 @@ ROM_START( rmhaihai )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples, read directly by the main CPU */
 	ROM_LOAD( "s0-1.5g",      0x00000, 0x8000, CRC(65e55b7e) SHA1(3852fb3b37eccdcddff05d8ef4a742fcb8b63473) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rmhaihib )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "s-30-6.11g",   0x00000,  0x2000, CRC(f3e13cc8) SHA1(7eb9b17ea9efb5b2891ec40a9ff9744e84c0511c) )
@@ -557,7 +574,8 @@ ROM_START( rmhaihib )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples, read directly by the main CPU */
 	ROM_LOAD( "s0-1.5g",      0x00000, 0x8000, CRC(65e55b7e) SHA1(3852fb3b37eccdcddff05d8ef4a742fcb8b63473) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rmhaijin )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "s-4-6.11g",    0x00000, 0x2000, CRC(474c9ace) SHA1(9161a5c64054f079d57676f3d7f61ca149018f61) )
@@ -584,7 +602,8 @@ ROM_START( rmhaijin )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples, read directly by the main CPU */
 	ROM_LOAD( "s-0-1.5g",     0x00000, 0x8000, CRC(65e55b7e) SHA1(3852fb3b37eccdcddff05d8ef4a742fcb8b63473) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rmhaisei )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "sei-11.h11",   0x00000, 0x2000, CRC(7c35692b) SHA1(8890ca90ae84c63bfd2b4857bbdd02bd9a2f29a9) )
@@ -612,7 +631,8 @@ ROM_START( rmhaisei )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples, read directly by the main CPU */
 	ROM_LOAD( "sei-7.h5",     0x00000, 0x8000, CRC(3e412c1a) SHA1(bc5e324ea26b8dd1e37c4e8b0d7ba712c1222bc7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( themj )
 	ROM_REGION( 0x20000, "maincpu", 0 ) /* CPU */
 	ROM_LOAD( "t7.bin",       0x00000,  0x02000, CRC(a58563c3) SHA1(53faeb66606214eb97ef8ff9affe68705e18a0b3) )
@@ -639,8 +659,8 @@ ROM_START( themj )
 	ROM_REGION( 0x8000, "adpcm", 0 )	/* ADPCM samples, read directly by the main CPU */
 	ROM_LOAD( "t0.bin",       0x00000,  0x8000, CRC(3e412c1a) SHA1(bc5e324ea26b8dd1e37c4e8b0d7ba712c1222bc7) )
 ROM_END
-
-
+#endif
+#if 0
 static DRIVER_INIT( rmhaihai )
 {
 	UINT8 *rom = memory_region(machine, "gfx1");
@@ -661,10 +681,10 @@ static DRIVER_INIT( rmhaihai )
 		}
 	}
 }
+#endif
 
-
-GAME( 1985, rmhaihai, 0,        rmhaihai, rmhaihai, rmhaihai, ROT0, "Alba",  "Real Mahjong Haihai (Japan)", 0 )
-GAME( 1985, rmhaihib, rmhaihai, rmhaihai, rmhaihib, rmhaihai, ROT0, "Alba",  "Real Mahjong Haihai [BET] (Japan)", 0 )
-GAME( 1986, rmhaijin, 0,        rmhaihai, rmhaihai, rmhaihai, ROT0, "Alba",  "Real Mahjong Haihai Jinji Idou Hen (Japan)", 0 )
-GAME( 1986, rmhaisei, 0,        rmhaisei, rmhaihai, rmhaihai, ROT0, "Visco", "Real Mahjong Haihai Seichouhen (Japan)", 0 )
-GAME( 1987, themj,    0,        themj,    rmhaihai, rmhaihai, ROT0, "Visco", "The Mah-jong (Japan)", 0 )
+//GAME( 1985, rmhaihai, 0,        rmhaihai, rmhaihai, rmhaihai, ROT0, "Alba",  "Real Mahjong Haihai (Japan)", 0 )
+//GAME( 1985, rmhaihib, rmhaihai, rmhaihai, rmhaihib, rmhaihai, ROT0, "Alba",  "Real Mahjong Haihai [BET] (Japan)", 0 )
+//GAME( 1986, rmhaijin, 0,        rmhaihai, rmhaihai, rmhaihai, ROT0, "Alba",  "Real Mahjong Haihai Jinji Idou Hen (Japan)", 0 )
+//GAME( 1986, rmhaisei, 0,        rmhaisei, rmhaihai, rmhaihai, ROT0, "Visco", "Real Mahjong Haihai Seichouhen (Japan)", 0 )
+//GAME( 1987, themj,    0,        themj,    rmhaihai, rmhaihai, ROT0, "Visco", "The Mah-jong (Japan)", 0 )

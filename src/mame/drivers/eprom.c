@@ -284,7 +284,7 @@ static INPUT_PORTS_START( eprom )
 	PORT_INCLUDE( atarijsa_i )		/* audio port */
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( klaxp )
 	PORT_START("260000")
 	PORT_BIT( 0x00ff, IP_ACTIVE_LOW, IPT_UNUSED )
@@ -315,7 +315,7 @@ static INPUT_PORTS_START( klaxp )
 
 	PORT_INCLUDE( atarijsa_ii )		/* audio board port */
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( guts )
 	PORT_START("260000")		/* 260000 */
@@ -443,7 +443,7 @@ static MACHINE_DRIVER_START( eprom )
 	MDRV_IMPORT_FROM(jsa_i_mono_speech)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( klaxp )
 
 	/* basic machine hardware */
@@ -473,7 +473,7 @@ static MACHINE_DRIVER_START( klaxp )
 	/* sound hardware */
 	MDRV_IMPORT_FROM(jsa_ii_mono)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( guts )
 	/* basic machine hardware */
@@ -562,7 +562,7 @@ ROM_START( eprom )
 	ROM_LOAD( "gal16v8-136069.70j",   0x0a00, 0x0117, CRC(3b4ebe41) SHA1(5d8e550500bddc8cc06e0240bcc81737a75bf5af) )
 ROM_END
 
-
+#if 0
 ROM_START( eprom2 )
 	ROM_REGION( 0xa0000, "maincpu", 0 )	/* 10*64k for 68000 code */
 	ROM_LOAD16_BYTE( "136069-1025.50a",   0x00000, 0x10000, CRC(b0c9a476) SHA1(6d0edeeb9458e92191f6623307eddc9b2f830d4d) )
@@ -614,8 +614,8 @@ ROM_START( eprom2 )
 	ROM_LOAD( "gal16v8-136069.55p",   0x0800, 0x0117, CRC(48abc939) SHA1(54612ffe6fc27d0e1cb401931e6b9636cef1130e) )
 	ROM_LOAD( "gal16v8-136069.70j",   0x0a00, 0x0117, CRC(3b4ebe41) SHA1(5d8e550500bddc8cc06e0240bcc81737a75bf5af) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( klaxp1 )
 	ROM_REGION( 0xa0000, "maincpu", 0 )	/* 10*64k for 68000 code */
 	ROM_LOAD16_BYTE( "klax_ft1.50a",   0x00000, 0x10000, CRC(87ee72d1) SHA1(39ae6f8406f0768480bcc80d395a14d9c2c65dca) )
@@ -638,8 +638,8 @@ ROM_START( klaxp1 )
 	ROM_LOAD( "klaxadp0.1f", 0x00000, 0x10000, CRC(ba1e864f) SHA1(7c45e9040701b54c8be398c6e5cdf9201dc37c17) )
 	ROM_LOAD( "klaxadp1.1e", 0x10000, 0x10000, CRC(dec9a5ac) SHA1(8039d946ac3613fa6193b557cc8775c81871831d) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( klaxp2 )
 	ROM_REGION( 0xa0000, "maincpu", 0 )	/* 10*64k for 68000 code */
 	ROM_LOAD16_BYTE( "klax_ft2.50a",   0x00000, 0x10000, CRC(7d401937) SHA1(8db0560528a86b9cb01c4598a49694bd44b00dba) )
@@ -662,7 +662,7 @@ ROM_START( klaxp2 )
 	ROM_LOAD( "klaxadp0.1f", 0x00000, 0x10000, CRC(ba1e864f) SHA1(7c45e9040701b54c8be398c6e5cdf9201dc37c17) )
 	ROM_LOAD( "klaxadp1.1e", 0x10000, 0x10000, CRC(dec9a5ac) SHA1(8039d946ac3613fa6193b557cc8775c81871831d) )
 ROM_END
-
+#endif
 
 ROM_START( guts )
 	ROM_REGION( 0xa0000, "maincpu", 0 )	/* 10*64k for 68000 code */
@@ -733,13 +733,13 @@ static DRIVER_INIT( eprom )
 	sync_data = memory_install_readwrite16_handler(cputag_get_address_space(machine, "extra", ADDRESS_SPACE_PROGRAM), 0x16cc00, 0x16cc01, 0, 0, sync_r, sync_w);
 }
 
-
+#if 0
 static DRIVER_INIT( klaxp )
 {
 	atarigen_eeprom_default = NULL;
 	atarijsa_init(machine, "260010", 0x0002);
 }
-
+#endif
 
 static DRIVER_INIT( guts )
 {
@@ -756,7 +756,7 @@ static DRIVER_INIT( guts )
  *************************************/
 
 GAME( 1989, eprom,  0,     eprom, eprom, eprom, ROT0, "Atari Games", "Escape from the Planet of the Robot Monsters (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1989, eprom2, eprom, eprom, eprom, eprom, ROT0, "Atari Games", "Escape from the Planet of the Robot Monsters (set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1989, klaxp1, klax,  klaxp, klaxp, klaxp, ROT0, "Atari Games", "Klax (prototype set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1989, klaxp2, klax,  klaxp, klaxp, klaxp, ROT0, "Atari Games", "Klax (prototype set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, eprom2, eprom, eprom, eprom, eprom, ROT0, "Atari Games", "Escape from the Planet of the Robot Monsters (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, klaxp1, klax,  klaxp, klaxp, klaxp, ROT0, "Atari Games", "Klax (prototype set 1)", GAME_SUPPORTS_SAVE )
+//GAME( 1989, klaxp2, klax,  klaxp, klaxp, klaxp, ROT0, "Atari Games", "Klax (prototype set 2)", GAME_SUPPORTS_SAVE )
 GAME( 1989, guts,   0,     guts,  guts,  guts,  ROT0, "Atari Games", "Guts n' Glory (prototype)", 0 )

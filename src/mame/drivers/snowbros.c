@@ -99,10 +99,12 @@ static VIDEO_EOF( snowbros )
 	pandora_eof(machine);
 }
 
-
 static UINT16 *hyperpac_ram;
+
+#if 0
 static int sb3_music_is_playing;
 static int sb3_music;
+#endif
 
 static WRITE16_HANDLER( snowbros_irq4_ack_w )
 {
@@ -124,6 +126,7 @@ static INTERRUPT_GEN( snowbros_interrupt )
 	cpu_set_input_line(device, cpu_getiloops(device) + 2, ASSERT_LINE);	/* IRQs 4, 3, and 2 */
 }
 
+#if 0
 static INTERRUPT_GEN( snowbro3_interrupt )
 {
 	const device_config *adpcm = devtag_get_device(device->machine, "oki");
@@ -149,7 +152,7 @@ static INTERRUPT_GEN( snowbro3_interrupt )
 	}
 
 }
-
+#endif
 
 /* Sound Routines */
 
@@ -257,7 +260,7 @@ static ADDRESS_MAP_START( protection_iomap, ADDRESS_SPACE_IO, 8 )
 ADDRESS_MAP_END
 
 /* Winter Bobble - bootleg GFX chip */
-
+#if 0
 static ADDRESS_MAP_START( wintbob_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM
@@ -273,9 +276,9 @@ static ADDRESS_MAP_START( wintbob_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x900000, 0x900001) AM_WRITE(snowbros_irq3_ack_w)	/* IRQ 3 acknowledge */
 	AM_RANGE(0xa00000, 0xa00001) AM_WRITE(snowbros_irq2_ack_w)	/* IRQ 2 acknowledge */
 ADDRESS_MAP_END
-
+#endif
 /* Honey Dolls */
-
+#if 0
 static ADDRESS_MAP_START( honeydol_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM AM_BASE(&hyperpac_ram)
@@ -291,19 +294,21 @@ static ADDRESS_MAP_START( honeydol_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xa00000, 0xa007ff) AM_RAM_WRITE(paletteram16_xBBBBBGGGGGRRRRR_word_w) AM_BASE(&paletteram16)
 	AM_RANGE(0xb00000, 0xb01fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( honeydol_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
 	AM_RANGE(0xe010, 0xe010) AM_DEVREADWRITE("oki", okim6295_r,okim6295_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( honeydol_sound_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x02, 0x03) AM_DEVREADWRITE("ym", ym3812_r, ym3812_w)								// not connected?
 	AM_RANGE(0x04, 0x04) AM_READWRITE(soundlatch_r, soundlatch_w)	/* goes back to the main CPU, checked during boot */
 ADDRESS_MAP_END
-
+#endif
 /* Twin Adventure */
 
 static WRITE16_HANDLER( twinadv_68000_sound_w )
@@ -382,11 +387,13 @@ ADDRESS_MAP_END
 
 /* Same volume used for all samples at the Moment, could be right, we have no
    way of knowing .. */
+#if 0
 static READ16_HANDLER( sb3_sound_r )
 {
 	return 0x0003;
 }
-
+#endif
+#if 0
 static void sb3_play_music(running_machine *machine, int data)
 {
 	UINT8 *snd;
@@ -427,7 +434,8 @@ static void sb3_play_music(running_machine *machine, int data)
 		break;
 	}
 }
-
+#endif
+#if 0
 static void sb3_play_sound (const device_config *device, int data)
 {
 	int status = okim6295_r(device,0);
@@ -450,7 +458,8 @@ static void sb3_play_sound (const device_config *device, int data)
 
 
 }
-
+#endif
+#if 0
 static WRITE16_DEVICE_HANDLER( sb3_sound_w )
 {
 	if (data == 0x00fe)
@@ -484,9 +493,8 @@ static WRITE16_DEVICE_HANDLER( sb3_sound_w )
 
 	}
 }
-
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( snowbros3_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE( 0x000000, 0x03ffff) AM_ROM
 	AM_RANGE( 0x100000, 0x103fff) AM_RAM
@@ -503,7 +511,7 @@ static ADDRESS_MAP_START( snowbros3_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x900000, 0x900001) AM_WRITE(snowbros_irq3_ack_w)	/* IRQ 3 acknowledge */
 	AM_RANGE(0xa00000, 0xa00001) AM_WRITE(snowbros_irq2_ack_w)	/* IRQ 2 acknowledge */
 ADDRESS_MAP_END
-
+#endif
 /* Final Tetris */
 
 static ADDRESS_MAP_START( finalttr_map, ADDRESS_SPACE_PROGRAM, 16 )
@@ -568,12 +576,12 @@ static INPUT_PORTS_START( snowbros )
 	PORT_DIPSETTING(    0x03, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x04, "100k and every 200k" )
 	PORT_DIPSETTING(    0x0c, "100k Only" )
 	PORT_DIPSETTING(    0x08, "200k Only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -604,6 +612,7 @@ static INPUT_PORTS_START( snowbros )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( snowbroj )
 	PORT_START("DSW1")	/* 500001 */
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Unknown ) )
@@ -642,12 +651,12 @@ static INPUT_PORTS_START( snowbroj )
 	PORT_DIPSETTING(    0x03, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Bonus_Life ) )
+	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Bonus_Life ) )
 	PORT_DIPSETTING(    0x04, "100k and every 200k" )
 	PORT_DIPSETTING(    0x0c, "100k Only" )
 	PORT_DIPSETTING(    0x08, "200k Only" )
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )
-	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x20, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x30, "3" )
@@ -677,7 +686,8 @@ static INPUT_PORTS_START( snowbroj )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_COIN3 )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( honeydol )
 	PORT_START("DSW1")
 	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Coinage ) )
@@ -723,7 +733,7 @@ static INPUT_PORTS_START( honeydol )
 	PORT_DIPSETTING(      0x0008, "Fast" )            /* About 35 Seconds */
 	PORT_DIPSETTING(      0x0004, "Faster" )          /* About 30 Seconds */
 	PORT_DIPSETTING(      0x0000, "Fastest" )         /* About 20 Seconds */
-	PORT_DIPNAME( 0x0030, 0x0020, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0010, "2" )
 	PORT_DIPSETTING(      0x0020, "3" )
@@ -753,6 +763,7 @@ static INPUT_PORTS_START( honeydol )
 	PORT_BIT( 0x4000, IP_ACTIVE_LOW, IPT_COIN3 )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( twinadv )
 	PORT_START("DSW1")
@@ -794,7 +805,7 @@ static INPUT_PORTS_START( twinadv )
 	PORT_DIPSETTING(      0x0002, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Harder ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0004, 0x0004, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0004, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0004, "3" )
 	PORT_DIPSETTING(      0x0000, "5" )
 	PORT_DIPNAME( 0x0008, 0x0008, "Ticket Mode #1" ) /* Shows on title screen "EVERY 4 GAMES = 1 TICKET" same as 0x0040 below? */
@@ -873,7 +884,7 @@ static INPUT_PORTS_START( 4in1boot )
 													/* probably VBlank */
 
 	PORT_START("DSW2")	/* 500003 */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x02, "1" )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
@@ -919,7 +930,7 @@ static INPUT_PORTS_START( hyperpac )
 	PORT_DIPNAME( 0x0001, 0x0000, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0002, 0x0002, DEF_STR( Lives ) )	// "Language" in the "test mode"
+	PORT_DIPNAME( 0x0002, 0x0000, DEF_STR( Lives ) )	// "Language" in the "test mode"
 	PORT_DIPSETTING(      0x0002, "3" )					// "Korean"
 	PORT_DIPSETTING(      0x0000, "5" )					// "English"
 	PORT_DIPNAME( 0x001c, 0x001c, DEF_STR( Coinage ) )
@@ -1257,7 +1268,7 @@ static INPUT_PORTS_START( toppyrap )
 	PORT_BIT( 0x8000, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 
 	PORT_START("DSW2")	/* 500002.w */
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
@@ -1397,7 +1408,7 @@ static GFXDECODE_START( snowbros )
 GFXDECODE_END
 
 /* Honey Doll */
-
+#if 0
 static const gfx_layout honeydol_tilelayout8bpp =
 {
 	16,16,
@@ -1408,19 +1419,20 @@ static const gfx_layout honeydol_tilelayout8bpp =
 	{ STEP8(0,32), STEP8(16*32,32) },
 	32*32
 };
-
+#endif
+#if 0
 static GFXDECODE_START( honeydol )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout,  0, 64 ) // how does it use 0-15
 	GFXDECODE_ENTRY( "gfx2", 0, honeydol_tilelayout8bpp,  0, 4 )
-
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( twinadv )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout,  0, 64 )
 GFXDECODE_END
 
 /* Winter Bobble */
-
+#if 0
 static const gfx_layout tilelayout_wb =
 {
 	16,16,
@@ -1431,11 +1443,12 @@ static const gfx_layout tilelayout_wb =
 	{ STEP16(0,64) },
 	16*64
 };
-
+#endif
+#if 0
 static GFXDECODE_START( wb )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout_wb,  0, 16 )
 GFXDECODE_END
-
+#endif
 /* SemiCom */
 
 static const gfx_layout hyperpac_tilelayout =
@@ -1451,7 +1464,7 @@ static const gfx_layout hyperpac_tilelayout =
 	32*32
 };
 
-
+#if 0
 static const gfx_layout sb3_tilebglayout =
 {
  	16,16,
@@ -1464,12 +1477,13 @@ static const gfx_layout sb3_tilebglayout =
  	1024+0*16,1024+1*64,1024+2*64,1024+3*64,1024+4*64,1024+5*64,1024+6*64,1024+7*64},
  	32*64
 };
-
-
+#endif
+#if 0
 static GFXDECODE_START( sb3 )
 	GFXDECODE_ENTRY( "gfx1", 0, tilelayout,  0, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, sb3_tilebglayout,  0, 2 )
 GFXDECODE_END
+#endif
 
 static GFXDECODE_START( hyperpac )
 	GFXDECODE_ENTRY( "gfx1", 0, hyperpac_tilelayout,  0, 16 )
@@ -1548,7 +1562,7 @@ static MACHINE_DRIVER_START( snowbros )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( wintbob )
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(snowbros)
@@ -1560,7 +1574,7 @@ static MACHINE_DRIVER_START( wintbob )
 	MDRV_VIDEO_UPDATE(wintbob)
 	MDRV_VIDEO_EOF(0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( semicom )
 
@@ -1622,7 +1636,7 @@ CPU : 1 X MC68000P12
 
 See included pics
 */
-
+#if 0
 static MACHINE_DRIVER_START( honeydol )
 
 	/* basic machine hardware */
@@ -1661,6 +1675,7 @@ static MACHINE_DRIVER_START( honeydol )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( twinadv )
 
@@ -1742,6 +1757,7 @@ static MACHINE_DRIVER_START( _4in1 )
 	MDRV_GFXDECODE(snowbros)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( snowbro3 )
 
 	/* basic machine hardware */
@@ -1769,7 +1785,7 @@ static MACHINE_DRIVER_START( snowbro3 )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // clock frequency & pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************
 
   Game driver(s)
@@ -1793,6 +1809,7 @@ ROM_START( snowbros )
 //  ROM_LOAD( "ch3",          0x60000, 0x20000, CRC(34024aef) SHA1(003a9b9ee3aaab3d787894d3d4126d372b19d2a8) )
 ROM_END
 
+#if 0
 ROM_START( snowbrosa )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "sbros-3a.5",  0x00000, 0x20000, CRC(10cb37e1) SHA1(786be4640f8df2c81a32decc189ea7657ace00c6) )
@@ -1804,7 +1821,8 @@ ROM_START( snowbrosa )
 	ROM_REGION( 0x80000, "gfx1", 0 )
 	ROM_LOAD( "sbros-1.41",   0x00000, 0x80000, CRC(16f06b3a) SHA1(c64d3b2d32f0f0fcf1d8c5f02f8589d59ddfd428) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( snowbrosb )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "sbros3-a",     0x00000, 0x20000, CRC(301627d6) SHA1(0d1dc70091c87e9c27916d4232ff31b7381a64e1) )
@@ -1816,7 +1834,8 @@ ROM_START( snowbrosb )
 	ROM_REGION( 0x80000, "gfx1", 0 )
 	ROM_LOAD( "sbros-1.41",   0x00000, 0x80000, CRC(16f06b3a) SHA1(c64d3b2d32f0f0fcf1d8c5f02f8589d59ddfd428) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( snowbrosc )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "3-a.ic5",  0x00000, 0x20000, CRC(e1bc346b) SHA1(a20c343d9ed2ad4f785d21076499008edad251f9) )
@@ -1828,7 +1847,8 @@ ROM_START( snowbrosc )
 	ROM_REGION( 0x80000, "gfx1", 0 )
 	ROM_LOAD( "sbros-1.41",   0x00000, 0x80000, CRC(16f06b3a) SHA1(c64d3b2d32f0f0fcf1d8c5f02f8589d59ddfd428) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( snowbrosd ) /* Korean release, but no specific "For use in Korea only..." notice screen */
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "sbk_3-a.bin",   0x00000, 0x20000, CRC(97174d40) SHA1(481e8c680af8b03d4bcf97b87ca0ba5a3ffca0d7) )
@@ -1840,7 +1860,8 @@ ROM_START( snowbrosd ) /* Korean release, but no specific "For use in Korea only
 	ROM_REGION( 0x80000, "gfx1", 0 )
 	ROM_LOAD( "sbros-1.41",   0x00000, 0x80000, CRC(16f06b3a) SHA1(c64d3b2d32f0f0fcf1d8c5f02f8589d59ddfd428) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( snowbrosj )/* "For use in Japan only..." notice screen */
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "snowbros.3",   0x00000, 0x20000, CRC(3f504f9e) SHA1(700758b114c3fde6ea8f84222af0850dba13cd3b) )
@@ -1853,7 +1874,8 @@ ROM_START( snowbrosj )/* "For use in Japan only..." notice screen */
 	/* The gfx ROM (snowbros.1) was bad, I'm using the ones from the other sets. */
 	ROM_LOAD( "sbros-1.41",   0x00000, 0x80000, CRC(16f06b3a) SHA1(c64d3b2d32f0f0fcf1d8c5f02f8589d59ddfd428) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( wintbob )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "wb3", 0x00000, 0x10000, CRC(b9719767) SHA1(431c97d409f2a5ff7f46116a4d8907e446434431) )
@@ -1885,9 +1907,9 @@ ROM_START( wintbob )
 	ROM_LOAD16_BYTE( "wb10.bin",     0x60000, 0x10000, CRC(5fa22b1e) SHA1(1164003d873e9738a3ca133cce689c7120061e3c) )
 	ROM_LOAD16_BYTE( "wb09.bin",     0x60001, 0x10000, CRC(9be718ca) SHA1(5c195e4f13efbdb229201d2408d018861bf389cc) )
 ROM_END
-
+#endif
 /* Barko */
-
+#if 0
 ROM_START( honeydol )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "d-16.uh12",  0x00001, 0x20000, CRC(cee1a2e3) SHA1(6d1ff5358ec704616b724eea2ab9b60b84709eb1) )
@@ -1908,7 +1930,7 @@ ROM_START( honeydol )
 	ROM_REGION( 0x040000, "oki", 0 ) /* Samples */
 	ROM_LOAD( "d-11.u14", 0x00000, 0x40000, CRC(f3ee4861) SHA1(f24f1f855ae6c96a6d84a4b5e5c196df8f922d0a) )
 ROM_END
-
+#endif
 /*
 
 +--------------------------------+
@@ -1969,6 +1991,7 @@ ROM_START( twinadv )
 	ROM_LOAD( "srb.bin", 0x40000, 0x40000, CRC(109e51e6) SHA1(3344c68d63bbad4a02b47143b2d2f72ce9bcb4bb) ) // bank 2
 ROM_END
 
+#if 0
 ROM_START( twinadvk )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "uh12",  0x00001, 0x20000, CRC(e0bcc738) SHA1(7fc6a793fcdd80122c0ac6409ae4cac5597b7b5a) )
@@ -1987,7 +2010,7 @@ ROM_START( twinadvk )
 	ROM_LOAD( "sra.bin", 0x00000, 0x40000, CRC(82f452c4) SHA1(95ad6ede87ceafb045ed7df40496baf96190b97f) ) // bank 1
 	ROM_LOAD( "srb.bin", 0x40000, 0x40000, CRC(109e51e6) SHA1(3344c68d63bbad4a02b47143b2d2f72ce9bcb4bb) ) // bank 2
 ROM_END
-
+#endif
 
 /* SemiCom Games */
 
@@ -2011,6 +2034,7 @@ ROM_START( hyperpac )
 	ROM_LOAD( "hyperpac.a6", 0x080000, 0x40000, CRC(61d86e63) SHA1(974c634607993924fa098eff106b1b288bec1e26) )
 ROM_END
 
+#if 0
 ROM_START( hyperpacb )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "hpacuh12.bin", 0x00001, 0x20000, CRC(633ab2c6) SHA1(534435fa602adebf651e1d42f7c96b01eb6634ef) )
@@ -2027,6 +2051,7 @@ ROM_START( hyperpacb )
 	ROM_LOAD( "hyperpac.a5", 0x040000, 0x40000, CRC(5d90cd82) SHA1(56be68478a81bb4e1011990da83334929a0ac886) )
 	ROM_LOAD( "hyperpac.a6", 0x080000, 0x40000, CRC(61d86e63) SHA1(974c634607993924fa098eff106b1b288bec1e26) )
 ROM_END
+#endif
 
 ROM_START( twinkle )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
@@ -2105,6 +2130,7 @@ ROM_START( moremore )
 	ROM_LOAD( "u78.bin", 0x180000, 0x80000, CRC(e2723b4e) SHA1(6b4ba1e2e937b3231d76526af3f5a4a67144e4d5) )
 ROM_END
 
+#if 0
 ROM_START( moremorp )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
 	ROM_LOAD16_BYTE( "mmp_u52.bin",  0x00001, 0x40000, CRC(66baf9b2) SHA1(f1d383a94ef4313cb02c59ace17b9562eddcfb3c) )
@@ -2130,6 +2156,7 @@ ROM_START( moremorp )
 	ROM_LOAD( "mmp_u77.bin", 0x100000, 0x80000, CRC(1d7396e1) SHA1(bde7e925051408dd2371b5da8235a6a4cae8cf6a) )
 	ROM_LOAD( "mmp_u78.bin", 0x180000, 0x80000, CRC(5508d80b) SHA1(1b9a70a502b237fa11d1d55dce761e2def18873a) )
 ROM_END
+#endif
 
 ROM_START( 3in1semi )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 Code */
@@ -2226,6 +2253,7 @@ ROM_START( 4in1boot ) /* snow bros, tetris, hyperman 1, pacman 2 */
 	ROM_LOAD( "u78", 0x000000, 0x200000, CRC(6c1fbc9c) SHA1(067f32cae89fd4d57b90be659d2d648e557c11df) )
 ROM_END
 
+#if 0
 ROM_START( snowbros3 )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* 68000 code */
 	ROM_LOAD16_BYTE( "ur4",  0x00000, 0x20000, CRC(19c13ffd) SHA1(4f9db70354bd410b7bcafa96be4591de8dc33d90) )
@@ -2244,7 +2272,7 @@ ROM_START( snowbros3 )
 	ROM_LOAD( "us5",     0x00000, 0x20000, CRC(7c6368ef) SHA1(53393c570c605f7582b61c630980041e2ed32e2d) )
 	ROM_CONTINUE(0x80000,0x60000)
 ROM_END
-
+#endif
 /*
 
 Information from Korean arcade gaming magazine
@@ -2699,6 +2727,7 @@ static DRIVER_INIT(4in1boot)
 	memory_install_read16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x200000, 0x200001, 0, 0, _4in1_02_read );
 }
 
+#if 0
 static DRIVER_INIT(snowbro3)
 {
 	UINT8 *buffer;
@@ -2715,6 +2744,7 @@ static DRIVER_INIT(snowbro3)
 		free(buffer);
 	}
 }
+#endif
 
 static READ16_HANDLER( _3in1_read )
 {
@@ -2738,25 +2768,25 @@ static DRIVER_INIT( cookbib3 )
 
 
 GAME( 1990, snowbros,  0,        snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 1)", 0 )
-GAME( 1990, snowbrosa, snowbros, snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 2)", 0 )
-GAME( 1990, snowbrosb, snowbros, snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 3)", 0 )
-GAME( 1990, snowbrosc, snowbros, snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 4)", 0 )
-GAME( 1990, snowbrosj, snowbros, snowbros, snowbroj, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (Japan)", 0 )
-GAME( 1990, snowbrosd, snowbros, snowbros, snowbroj, 0, ROT0, "Toaplan (Dooyong license)", "Snow Bros. - Nick & Tom (Dooyong license)", 0 )
-GAME( 1990, wintbob,   snowbros, wintbob,  snowbros, 0, ROT0, "[Toaplan] (Sakowa Project Korea bootleg)", "The Winter Bobble (bootleg of Snow Bros.)", 0 )
+//GAME( 1990, snowbrosa, snowbros, snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 2)", 0 )
+//GAME( 1990, snowbrosb, snowbros, snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 3)", 0 )
+//GAME( 1990, snowbrosc, snowbros, snowbros, snowbros, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (set 4)", 0 )
+//GAME( 1990, snowbrosj, snowbros, snowbros, snowbroj, 0, ROT0, "Toaplan", "Snow Bros. - Nick & Tom (Japan)", 0 )
+//GAME( 1990, snowbrosd, snowbros, snowbros, snowbroj, 0, ROT0, "Toaplan (Dooyong license)", "Snow Bros. - Nick & Tom (Dooyong license)", 0 )
+//GAME( 1990, wintbob,   snowbros, wintbob,  snowbros, 0, ROT0, "[Toaplan] (Sakowa Project Korea bootleg)", "The Winter Bobble (bootleg of Snow Bros.)", 0 )
 
-GAME( 1995, honeydol, 0,        honeydol, honeydol, 0, ROT0, "Barko Corp.", "Honey Dolls", 0 ) // based on snowbros code..
+//GAME( 1995, honeydol, 0,        honeydol, honeydol, 0, ROT0, "Barko Corp.", "Honey Dolls", 0 ) // based on snowbros code..
 GAME( 1995, twinadv,  0,        twinadv,  twinadv,  0, ROT0, "Barko Corp.", "Twin Adventure (World)", 0 )
-GAME( 1995, twinadvk, twinadv,  twinadv,  twinadv,  0, ROT0, "Barko Corp.", "Twin Adventure (Korea)", 0 )
+//GAME( 1995, twinadvk, twinadv,  twinadv,  twinadv,  0, ROT0, "Barko Corp.", "Twin Adventure (Korea)", 0 )
 GAME( 1995, hyperpac, 0,        semicom_mcu,  hyperpac, 0, ROT0, "SemiCom", "Hyper Pacman", 0 )
-GAME( 1995, hyperpacb,hyperpac, semicom,  hyperpac, 0,        ROT0, "bootleg", "Hyper Pacman (bootleg)", 0 )
+//GAME( 1995, hyperpacb,hyperpac, semicom,  hyperpac, 0,        ROT0, "bootleg", "Hyper Pacman (bootleg)", 0 )
 GAME( 1996, cookbib2, 0,        semiprot, cookbib2, cookbib2, ROT0, "SemiCom", "Cookie & Bibi 2", 0 )
 GAME( 1996, toppyrap, 0,        semiprot, toppyrap, 0,        ROT0, "SemiCom", "Toppy & Rappy", 0 )
 GAME( 1997, cookbib3, 0,        semiprot, cookbib3, cookbib3, ROT0, "SemiCom", "Cookie & Bibi 3", 0 )
 GAME( 1997, 3in1semi, 0,        semiprot, moremore, 3in1semi, ROT0, "SemiCom", "XESS - The New Revolution (SemiCom 3-in-1)", 0 )
 GAME( 1997, twinkle,  0,        semiprot, moremore, 0,        ROT0, "SemiCom", "Twinkle", 0 )
 GAME( 1999, moremore, 0,        semiprot, moremore, moremorp, ROT0, "SemiCom / Exit", "More More", 0 )
-GAME( 1999, moremorp, 0,        semiprot, moremore, moremorp, ROT0, "SemiCom / Exit", "More More Plus", 0 )
+//GAME( 1999, moremorp, 0,        semiprot, moremore, moremorp, ROT0, "SemiCom / Exit", "More More Plus", 0 )
 GAME( 2002, 4in1boot, 0,        _4in1,    4in1boot, 4in1boot, ROT0, "K1 Soft", "Puzzle King (includes bootleg of Snow Bros.)" , 0)
-GAME( 2002, snowbros3,snowbros, snowbro3, snowbroj, snowbro3, ROT0, "Syrmex (bootleg/hack)", "Snow Brothers 3 - Magical Adventure", GAME_IMPERFECT_SOUND ) // its basically snowbros code?...
+//GAME( 2002, snowbros3,snowbros, snowbro3, snowbroj, snowbro3, ROT0, "Syrmex (bootleg/hack)", "Snow Brothers 3 - Magical Adventure", GAME_IMPERFECT_SOUND ) // its basically snowbros code?...
 GAME( 1993, finalttr, 0,        finalttr, finalttr, 0,        ROT0, "Jeil Computer System", "Final Tetris", 0 )

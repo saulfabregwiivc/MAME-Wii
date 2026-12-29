@@ -26,6 +26,8 @@
     of 1982 (c) IGT, but the game rom labels and backglass are dated 1983.
 
 ***********************************************************************************/
+#if 0
+
 #include "driver.h"
 #include "sound/ay8910.h"
 #include "cpu/mcs48/mcs48.h"
@@ -352,11 +354,11 @@ ROM_START( drw80pkr )
 	ROM_REGION( 0x100, "proms", 0 ) // WRONG CAP
 	ROM_LOAD( "cap13.u92", 0x0000, 0x0100, CRC(42d6e973) SHA1(5c2983d5c80333ca45033070a2296fe58c339ee1) )
 ROM_END
-
+#endif
 
 /*************************
 *      Game Drivers      *
 *************************/
 
 /*    YEAR  NAME      PARENT  MACHINE   INPUT     INIT      ROT    COMPANY                                  FULLNAME              FLAGS   */
-GAME( 1983, drw80pkr, 0,      drw80pkr, drw80pkr, drw80pkr, ROT0,  "IGT - International Gaming Technology", "Draw 80 Poker",      GAME_NOT_WORKING )
+//GAME( 1983, drw80pkr, 0,      drw80pkr, drw80pkr, drw80pkr, ROT0,  "IGT - International Gaming Technology", "Draw 80 Poker",      GAME_NOT_WORKING )

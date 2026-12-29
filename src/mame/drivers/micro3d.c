@@ -19,6 +19,7 @@
         * NVRAM
 
 ****************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -964,7 +965,7 @@ ROM_START( stankatk )
 	ROM_REGION( 0x40000, "upd7759", 0 )
 	ROM_LOAD( "sound.u17", 0x000000, 0x40000, CRC(d033ef6c) SHA1(0404473c87b5b52e39ab3824b159a2d98159bbea) )
 ROM_END
-
+#endif
 
 /*************************************
  *
@@ -972,7 +973,7 @@ ROM_END
  *
  *************************************/
 
-GAME( 1991, f15se,    0,     micro3d, f15se,    f15se,    ROT0, "Microprose Games Inc.", "F-15 Strike Eagle (rev. 2.2 02/25/91)",       GAME_NOT_WORKING )
-GAME( 1991, f15se21 , f15se, micro3d, f15se,    f15se21,  ROT0, "Microprose Games Inc.", "F-15 Strike Eagle (rev. 2.1 02/04/91)",       GAME_NOT_WORKING )
-GAME( 1992, botss,    0,     micro3d, botss,    botss,    ROT0, "Microprose Games Inc.", "Battle of the Solar System (rev. 1.1)",       GAME_NOT_WORKING )
-GAME( 1992, stankatk, 0,     micro3d, stankatk, stankatk, ROT0, "Microprose Games Inc.", "Super Tank Attack (prototype rev. 4/21/92 )", GAME_NOT_WORKING )
+//GAME( 1991, f15se,    0,     micro3d, f15se,    f15se,    ROT0, "Microprose Games Inc.", "F-15 Strike Eagle (rev. 2.2 02/25/91)",       GAME_NOT_WORKING )
+//GAME( 1991, f15se21,  f15se, micro3d, f15se,    f15se21,  ROT0, "Microprose Games Inc.", "F-15 Strike Eagle (rev. 2.1 02/04/91)",       GAME_NOT_WORKING )
+//GAME( 1992, botss,    0,     micro3d, botss,    botss,    ROT0, "Microprose Games Inc.", "Battle of the Solar System (rev. 1.1)",       GAME_NOT_WORKING )
+//GAME( 1992, stankatk, 0,     micro3d, stankatk, stankatk, ROT0, "Microprose Games Inc.", "Super Tank Attack (prototype rev. 4/21/92 )", GAME_NOT_WORKING )

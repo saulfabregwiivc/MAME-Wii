@@ -2186,7 +2186,7 @@ static size_t dsp56k_dasm_movec_3(const UINT16 op, const UINT16 op2, char* opcod
 {
 	char ea[32];
 	char SD[32];
-	char args[32];
+	char args[66];
 	decode_DDDDD_table(BITS(op,0x03e0), SD);
 	assemble_ea_from_t_table(BITS(op,0x0008), op2, ea);
 	if (BITS(op,0x0400))									/* order fixed - 02/03/05 */
@@ -2254,7 +2254,7 @@ static size_t dsp56k_dasm_movem(const UINT16 op, char* opcode_str, char* arg_str
 static size_t dsp56k_dasm_movem_1(const UINT16 op, char* opcode_str, char* arg_str)
 {
 	char ea[32];
-	char SD[32];
+	char SD[36];
 	char ea2[32];
 	char args[32];
 	assemble_eas_from_m_table(BITS(op,0x000c), BITS(op,0x00c0), BITS(op,0x0003), ea, ea2);
@@ -2282,7 +2282,7 @@ static size_t dsp56k_dasm_movem_2(const UINT16 op, const UINT16 op2, char* opcod
 /* MOVE(P) : 0001 100W HH1p pppp : A-156 */
 static size_t dsp56k_dasm_movep(const UINT16 op, char* opcode_str, char* arg_str)
 {
-	char A[32];
+	char A[130];
 	char SD[32];
 	char args[32];
 	char fullAddy[128];		/* Convert Short Absolute Address to full 16-bit */
@@ -2300,7 +2300,7 @@ static size_t dsp56k_dasm_movep_1(const UINT16 op, char* opcode_str, char* arg_s
 {
 	int Rnum;
 	char ea[32];
-	char SD[32];
+	char SD[132];
 	char args[32];
 	char fullAddy[128];		/* Convert Short Absolute Address to full 16-bit */
 	Rnum = decode_RR_table(BITS(op,0x00c0));

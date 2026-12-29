@@ -61,7 +61,7 @@ Dumping Notes:
     Chip    Label
     2764    A02_29, A02_30
 */
-
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -460,6 +460,8 @@ ROM_END
 static DRIVER_INIT( lgp )
 {
 }
+#endif
+
 
 /*    YEAR  NAME PARENT   MACHINE INPUT INIT MONITOR  COMPANY   FULLNAME             FLAGS) */
-GAME( 1983, lgp, 0,       lgp,    lgp,  lgp, ROT0,    "Taito",  "Laser Grand Prix",  GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, lgp, 0,       lgp,    lgp,  lgp, ROT0,    "Taito",  "Laser Grand Prix",  GAME_NOT_WORKING|GAME_NO_SOUND)

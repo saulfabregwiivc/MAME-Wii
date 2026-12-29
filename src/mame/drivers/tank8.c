@@ -358,7 +358,7 @@ static MACHINE_DRIVER_START( tank8 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.80)
 MACHINE_DRIVER_END
 
-
+#if 0
 ROM_START( tank8a )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "5071.c1",     0x10400, 0x0800, CRC(8e756e9e) BAD_DUMP SHA1(02ba64cae708967c39070b7e96085f41ed381fd4) )
@@ -380,8 +380,8 @@ ROM_START( tank8a )
 	ROM_LOAD_NIB_LOW ( "5077.k1", 0x0000, 0x0100, CRC(343fc116) SHA1(ac9e95fc2a5dc115e8158d69482882072bea972b) )
 	ROM_LOAD_NIB_HIGH( "5076.l1", 0x0000, 0x0100, CRC(4e1d9dad) SHA1(dc467914cbc8fd1add2d5e3b988e9596037b3a1e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( tank8b )
 	ROM_REGION( 0x20000, "maincpu", 0 )
 	ROM_LOAD( "5071.c1",     0x10400, 0x0800, CRC(8e756e9e) BAD_DUMP SHA1(02ba64cae708967c39070b7e96085f41ed381fd4) )
@@ -403,8 +403,8 @@ ROM_START( tank8b )
 	ROM_LOAD_NIB_LOW ( "5077.k1", 0x0000, 0x0100, CRC(343fc116) SHA1(ac9e95fc2a5dc115e8158d69482882072bea972b) )
 	ROM_LOAD_NIB_HIGH( "5076.l1", 0x0000, 0x0100, CRC(4e1d9dad) SHA1(dc467914cbc8fd1add2d5e3b988e9596037b3a1e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( tank8c )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a05071.c1",   0x0400, 0x0800, /* wrong revision */ CRC(2211fb2c) SHA1(6d44d1e9c94a7cb364c8809445c015a6510b8c5f) )
@@ -422,8 +422,8 @@ ROM_START( tank8c )
 	ROM_REGION( 0x0100, "gfx3", 0 ) /* tanks #2 */
 	ROM_LOAD( "5078.j5",     0x0000, 0x0100, CRC(ab083245) SHA1(e084627a4a17dd274d31638c938a04aa5049359b) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( tank8d )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "a05071.c1",   0x0400, 0x0800, /* wrong revision */ CRC(2211fb2c) SHA1(6d44d1e9c94a7cb364c8809445c015a6510b8c5f) )
@@ -441,7 +441,7 @@ ROM_START( tank8d )
 	ROM_REGION( 0x0100, "gfx3", 0 ) /* tanks #2 */
 	ROM_LOAD( "5078.j5",     0x0000, 0x0100, CRC(ab083245) SHA1(e084627a4a17dd274d31638c938a04aa5049359b) )
 ROM_END
-
+#endif
 
 ROM_START( tank8 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -461,7 +461,7 @@ ROM_START( tank8 )
 	ROM_LOAD( "5078.j5",     0x0000, 0x0100, CRC(ab083245) SHA1(e084627a4a17dd274d31638c938a04aa5049359b) )
 ROM_END
 
-
+#if 0
 static DRIVER_INIT( decode )
 {
 	const UINT8* DECODE = memory_region(machine, "user1");
@@ -480,10 +480,10 @@ static DRIVER_INIT( decode )
 		p1[i] = DECODE[p2[i]];
 	}
 }
-
+#endif
 
 GAME( 1976, tank8,    0,        tank8,    tank8,    0,	      ROT0, "Atari", "Tank 8 (set 1)", 0)
-GAME( 1976, tank8a,   tank8,    tank8,    tank8,    decode,   ROT0, "Atari", "Tank 8 (set 2)",  GAME_NOT_WORKING )
-GAME( 1976, tank8b,   tank8,    tank8,    tank8,    decode,   ROT0, "Atari", "Tank 8 (set 3)",  GAME_NOT_WORKING )
-GAME( 1976, tank8c,   tank8,    tank8,    tank8,    0,        ROT0, "Atari", "Tank 8 (set 4)",  GAME_NOT_WORKING )
-GAME( 1976, tank8d,   tank8,    tank8,    tank8,    0,        ROT0, "Atari", "Tank 8 (set 5)",  GAME_NOT_WORKING )
+//GAME( 1976, tank8a,   tank8,    tank8,    tank8,    decode,   ROT0, "Atari", "Tank 8 (set 2)",  GAME_NOT_WORKING )
+//GAME( 1976, tank8b,   tank8,    tank8,    tank8,    decode,   ROT0, "Atari", "Tank 8 (set 3)",  GAME_NOT_WORKING )
+//GAME( 1976, tank8c,   tank8,    tank8,    tank8,    0,        ROT0, "Atari", "Tank 8 (set 4)",  GAME_NOT_WORKING )
+//GAME( 1976, tank8d,   tank8,    tank8,    tank8,    0,        ROT0, "Atari", "Tank 8 (set 5)",  GAME_NOT_WORKING )

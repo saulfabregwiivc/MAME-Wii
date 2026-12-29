@@ -446,7 +446,7 @@ static INPUT_PORTS_START( karnov )
 	PORT_DIPUNKNOWN_DIPLOC( 0x0080, 0x0080, "SW1:8" )
 	/* 0x0080 called No Die Mode according to the manual, but it doesn't seem to have any effect */
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "5" )
@@ -499,7 +499,7 @@ static INPUT_PORTS_START( wndrplnt )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Upright ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Cocktail ) )
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "5" )
@@ -552,7 +552,7 @@ static INPUT_PORTS_START( chelnov )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Upright ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Cocktail ) )
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "5" )
@@ -572,6 +572,7 @@ static INPUT_PORTS_START( chelnov )
 	PORT_DIPUNUSED( 0x8000, 0x8000 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( chelnovu )
 	PORT_INCLUDE( common )
 
@@ -607,7 +608,7 @@ static INPUT_PORTS_START( chelnovu )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Upright ) )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Cocktail ) )
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0300, "3" )
 	PORT_DIPSETTING(      0x0200, "5" )
@@ -626,7 +627,7 @@ static INPUT_PORTS_START( chelnovu )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 	PORT_DIPUNUSED( 0x8000, 0x8000 )
 INPUT_PORTS_END
-
+#endif
 /******************************************************************************/
 
 static const gfx_layout chars =
@@ -835,6 +836,7 @@ ROM_START( karnov )
 	ROM_LOAD( "karnprom.20",  0x0400, 0x0400, CRC(02f78ffb) SHA1(cb4dd8b0ce3c404195321b17e10f51352f506958) )
 ROM_END
 
+#if 0
 ROM_START( karnovj )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "kar8",         0x00000, 0x10000, CRC(3e17e268) SHA1(3a63928bb0148175519540f9d891b03590094dfb) )
@@ -870,6 +872,7 @@ ROM_START( karnovj )
 	ROM_LOAD( "karnprom.21",  0x0000, 0x0400, CRC(aab0bb93) SHA1(545707fbb1007fca1fe297c5fce61e485e7084fc) )
 	ROM_LOAD( "karnprom.20",  0x0400, 0x0400, CRC(02f78ffb) SHA1(cb4dd8b0ce3c404195321b17e10f51352f506958) )
 ROM_END
+#endif
 
 ROM_START( wndrplnt )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
@@ -907,6 +910,7 @@ ROM_START( wndrplnt )
 	ROM_LOAD( "ea20.prm",      0x0400, 0x0400, CRC(619f9d1e) SHA1(17fe49b6c9ce17be4a03e3400229e3ef4998a46f) )
 ROM_END
 
+#if 0
 ROM_START( chelnovu )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "ee08-a.j15",   0x00000, 0x10000, CRC(2f2fb37b) SHA1(f89b424099097a95cf184d20a15b876c5b639552) )
@@ -939,6 +943,7 @@ ROM_START( chelnovu )
 															/* might be bad */
 	ROM_LOAD( "ee20.l6",      0x0400, 0x0400, CRC(41816132) SHA1(89a1194bd8bf39f13419df685e489440bdb05676) )
 ROM_END
+#endif
 
 ROM_START( chelnov )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
@@ -973,6 +978,7 @@ ROM_START( chelnov )
 	ROM_LOAD( "ee20.l6",      0x0400, 0x0400, CRC(41816132) SHA1(89a1194bd8bf39f13419df685e489440bdb05676) )
 ROM_END
 
+#if 0
 ROM_START( chelnovj )
 	ROM_REGION( 0x60000, "maincpu", 0 )	/* 6*64k for 68000 code */
 	ROM_LOAD16_BYTE( "a-j15.bin",    0x00000, 0x10000, CRC(1978cb52) SHA1(833b8e80445ec2384e0479afb7430b32d6a14441) )
@@ -1005,6 +1011,7 @@ ROM_START( chelnovj )
 															/* might be bad */
 	ROM_LOAD( "ee20.l6",      0x0400, 0x0400, CRC(41816132) SHA1(89a1194bd8bf39f13419df685e489440bdb05676) )
 ROM_END
+#endif
 
 /******************************************************************************/
 
@@ -1014,11 +1021,13 @@ static DRIVER_INIT( karnov )
 	coin_mask=0;
 }
 
+#if 0
 static DRIVER_INIT( karnovj )
 {
 	microcontroller_id=KARNOVJ;
 	coin_mask=0;
 }
+#endif
 
 static DRIVER_INIT( wndrplnt )
 {
@@ -1026,6 +1035,7 @@ static DRIVER_INIT( wndrplnt )
 	coin_mask=0;
 }
 
+#if 0
 static DRIVER_INIT( chelnov )
 {
 	UINT16 *RAM = (UINT16 *)memory_region(machine, "maincpu");
@@ -1035,6 +1045,7 @@ static DRIVER_INIT( chelnov )
 	RAM[0x0A26/2]=0x4E71;  /* removes a protection lookup table */
 	RAM[0x062a/2]=0x4E71;  /* hangs waiting on i8751 int */
 }
+#endif
 
 static DRIVER_INIT( chelnovw )
 {
@@ -1046,6 +1057,7 @@ static DRIVER_INIT( chelnovw )
 	RAM[0x062a/2]=0x4E71;  /* hangs waiting on i8751 int */
 }
 
+#if 0
 static DRIVER_INIT( chelnovj )
 {
 	UINT16 *RAM = (UINT16 *)memory_region(machine, "maincpu");
@@ -1055,12 +1067,12 @@ static DRIVER_INIT( chelnovj )
 	RAM[0x0a2e/2]=0x4E71;  /* removes a protection lookup table */
 	RAM[0x062a/2]=0x4E71;  /* hangs waiting on i8751 int */
 }
-
+#endif
 /******************************************************************************/
 
 GAME( 1987, karnov,   0,       karnov,   karnov,  karnov,   ROT0,   "Data East USA",         "Karnov (US)", 0 )
-GAME( 1987, karnovj,  karnov,  karnov,   karnov,  karnovj,  ROT0,   "Data East Corporation", "Karnov (Japan)", 0 )
+//GAME( 1987, karnovj,  karnov,  karnov,   karnov,  karnovj,  ROT0,   "Data East Corporation", "Karnov (Japan)", 0 )
 GAME( 1987, wndrplnt, 0,       wndrplnt, wndrplnt,wndrplnt, ROT270, "Data East Corporation", "Wonder Planet (Japan)", 0 )
 GAME( 1988, chelnov,  0,       karnov,   chelnov, chelnovw, ROT0,   "Data East Corporation", "Chelnov - Atomic Runner (World)", 0 )
-GAME( 1988, chelnovu, chelnov, karnov,   chelnovu, chelnov,  ROT0,   "Data East USA",         "Chelnov - Atomic Runner (US)", 0 )
-GAME( 1988, chelnovj, chelnov, karnov,   chelnovu, chelnovj, ROT0,   "Data East Corporation", "Chelnov - Atomic Runner (Japan)", 0 )
+//GAME( 1988, chelnovu, chelnov, karnov,   chelnovu, chelnov,  ROT0,   "Data East USA",         "Chelnov - Atomic Runner (US)", 0 )
+//GAME( 1988, chelnovj, chelnov, karnov,   chelnovu, chelnovj, ROT0,   "Data East Corporation", "Chelnov - Atomic Runner (Japan)", 0 )

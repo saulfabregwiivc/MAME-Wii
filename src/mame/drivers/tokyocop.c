@@ -15,6 +15,7 @@ Pentium 4 (??? XXXXMhz)
 I/O Board with Altera Flex EPF15K50EQC240-3
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -63,6 +64,7 @@ ROM_START(tokyocop)
 	DISK_REGION( "disks" )
 	DISK_IMAGE( "tokyocop", 0, SHA1(a3cf011c8ef8ec80724c28e1534191b40ae8515d) )
 ROM_END
+#endif
 
 
-GAME( 2003, tokyocop,  0,   tokyocop, tokyocop, 0, ROT0, "Gaelco", "Tokyo Cop (Italy)", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 2003, tokyocop,  0,   tokyocop, tokyocop, 0, ROT0, "Gaelco", "Tokyo Cop (Italy)", GAME_NOT_WORKING|GAME_NO_SOUND )

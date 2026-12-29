@@ -1279,11 +1279,11 @@ ADDRESS_MAP_END
 static ADDRESS_MAP_START( data_128b, ADDRESS_SPACE_DATA, 8 )
 	AM_RANGE(0x00, 0x7f) AM_RAM
 ADDRESS_MAP_END
-
+#if 0
 static ADDRESS_MAP_START( data_160b, ADDRESS_SPACE_DATA, 8 )
 	AM_RANGE(0x00, 0x9f) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 /***************************************************************************
     VALIDITY CHECKS
 ***************************************************************************/

@@ -388,10 +388,11 @@ static UINT16 sound_bank;
 static UINT8 misc_io_data[2][0x10];
 static read16_space_func custom_io_r[2];
 static write16_space_func custom_io_w[2];
-static UINT8 analog_bank;
 static UINT8 analog_value[4];
+#if 0
+static UINT8 analog_bank;
 static UINT8 sonic_last[6];
-
+#endif
 static void (*system32_prot_vblank)(const device_config *device);
 
 
@@ -560,7 +561,7 @@ static WRITE16_HANDLER( interrupt_control_16_w )
 		int_control_w(space, offset*2+1, data >> 8);
 }
 
-
+#if 0
 static READ32_HANDLER( interrupt_control_32_r )
 {
 	switch (offset)
@@ -573,8 +574,8 @@ static READ32_HANDLER( interrupt_control_32_r )
 	/* return all F's for everything except timer values */
 	return 0xffffffff;
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( interrupt_control_32_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -586,7 +587,7 @@ static WRITE32_HANDLER( interrupt_control_32_w )
 	if (ACCESSING_BITS_24_31)
 		int_control_w(space, offset*4+3, data >> 24);
 }
-
+#endif
 
 static TIMER_CALLBACK( end_of_vblank_int )
 {
@@ -665,7 +666,7 @@ static UINT16 common_io_chip_r(const address_space *space, int which, offs_t off
 
 static void common_io_chip_w(const address_space *space, int which, offs_t offset, UINT16 data, UINT16 mem_mask)
 {
-	UINT8 old;
+//	UINT8 old;
 
 	/* only LSB matters */
 	if (!ACCESSING_BITS_0_7)
@@ -673,7 +674,7 @@ static void common_io_chip_w(const address_space *space, int which, offs_t offse
 
 	/* generic implementation */
 	offset &= 0x1f/2;
-	old = misc_io_data[which][offset];
+//	old = misc_io_data[which][offset];
 	misc_io_data[which][offset] = data;
 
 	switch (offset)
@@ -735,14 +736,14 @@ static WRITE16_HANDLER( io_chip_w )
 	common_io_chip_w(space, 0, offset, data, mem_mask);
 }
 
-
+#if 0
 static READ32_HANDLER( io_chip_0_r )
 {
 	return common_io_chip_r(space, 0, offset*2+0, mem_mask) |
 	      (common_io_chip_r(space, 0, offset*2+1, mem_mask >> 16) << 16);
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( io_chip_0_w )
 {
 	if (ACCESSING_BITS_0_15)
@@ -750,15 +751,15 @@ static WRITE32_HANDLER( io_chip_0_w )
 	if (ACCESSING_BITS_16_31)
 		common_io_chip_w(space, 0, offset*2+1, data >> 16, mem_mask >> 16);
 }
-
-
+#endif
+#if 0
 static READ32_HANDLER( io_chip_1_r )
 {
 	return common_io_chip_r(space, 1, offset*2+0, mem_mask) |
 	      (common_io_chip_r(space, 1, offset*2+1, mem_mask >> 16) << 16);
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( io_chip_1_w )
 {
 	if (ACCESSING_BITS_0_15)
@@ -766,8 +767,7 @@ static WRITE32_HANDLER( io_chip_1_w )
 	if (ACCESSING_BITS_16_31)
 		common_io_chip_w(space, 1, offset*2+1, data >> 16, mem_mask >> 16);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -797,7 +797,7 @@ static WRITE16_HANDLER( io_expansion_w )
 		logerror("%06X:io_expansion_w(%X) = %02X\n", cpu_get_pc(space->cpu), offset, data & 0xff);
 }
 
-
+#if 0
 static READ32_HANDLER( io_expansion_0_r )
 {
 	if (custom_io_r[0])
@@ -807,8 +807,8 @@ static READ32_HANDLER( io_expansion_0_r )
 		logerror("%06X:io_expansion_r(%X)\n", cpu_get_pc(space->cpu), offset);
 	return 0xffffffff;
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( io_expansion_0_w )
 {
 	/* only LSB matters */
@@ -827,8 +827,8 @@ static WRITE32_HANDLER( io_expansion_0_w )
 			logerror("%06X:io_expansion_w(%X) = %02X\n", cpu_get_pc(space->cpu), offset, data & 0xff);
 	}
 }
-
-
+#endif
+#if 0
 static READ32_HANDLER( io_expansion_1_r )
 {
 	if (custom_io_r[1])
@@ -838,8 +838,8 @@ static READ32_HANDLER( io_expansion_1_r )
 		logerror("%06X:io_expansion_r(%X)\n", cpu_get_pc(space->cpu), offset);
 	return 0xffffffff;
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( io_expansion_1_w )
 {
 	/* only LSB matters */
@@ -858,8 +858,7 @@ static WRITE32_HANDLER( io_expansion_1_w )
 			logerror("%06X:io_expansion_w(%X) = %02X\n", cpu_get_pc(space->cpu), offset, data & 0xff);
 	}
 }
-
-
+#endif
 
 /*************************************
  *
@@ -917,7 +916,7 @@ static READ16_HANDLER( extra_custom_io_r )
 	return 0xffff;
 }
 
-
+#if 0
 static WRITE16_HANDLER( orunners_custom_io_w )
 {
 	static const char *const names[] = { "ANALOG1", "ANALOG2", "ANALOG3", "ANALOG4", "ANALOG5", "ANALOG6", "ANALOG7", "ANALOG8" };
@@ -936,8 +935,8 @@ static WRITE16_HANDLER( orunners_custom_io_w )
 	}
 	logerror("%06X:unknown orunners_custom_io_w(%X) = %04X & %04X\n", cpu_get_pc(space->cpu), offset*2, data, mem_mask);
 }
-
-
+#endif
+#if 0
 static READ16_HANDLER( sonic_custom_io_r )
 {
 	static const char *const names[] = { "TRACKX1", "TRACKY1", "TRACKX2", "TRACKY2", "TRACKX3", "TRACKY3" };
@@ -956,8 +955,8 @@ static READ16_HANDLER( sonic_custom_io_r )
 	logerror("%06X:unknown sonic_custom_io_r(%X) & %04X\n", cpu_get_pc(space->cpu), offset*2, mem_mask);
 	return 0xffff;
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( sonic_custom_io_w )
 {
 	static const char *const names[] = { "TRACKX1", "TRACKY1", "TRACKX2", "TRACKY2", "TRACKX3", "TRACKY3" };
@@ -974,8 +973,7 @@ static WRITE16_HANDLER( sonic_custom_io_w )
 
 	logerror("%06X:unknown sonic_custom_io_w(%X) = %04X & %04X\n", cpu_get_pc(space->cpu), offset*2, data, mem_mask);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -993,17 +991,18 @@ static READ16_HANDLER( random_number_16_r )
 	return mame_rand(space->machine);
 }
 
+#if 0
 static WRITE32_HANDLER( random_number_32_w )
 {
 //  mame_printf_debug("%06X:random_seed_w(%04X) = %04X & %04X\n", cpu_get_pc(space->cpu), offset*2, data, mem_mask);
 }
-
+#endif
+#if 0
 static READ32_HANDLER( random_number_32_r )
 {
 	return mame_rand(space->machine) ^ (mame_rand(space->machine) << 16);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -1025,14 +1024,14 @@ static WRITE16_HANDLER( shared_ram_16_w )
 		z80_shared_ram[offset*2+1] = data >> 8;
 }
 
-
+#if 0
 static READ32_HANDLER( shared_ram_32_r )
 {
 	return z80_shared_ram[offset*4+0] | (z80_shared_ram[offset*4+1] << 8) |
 	      (z80_shared_ram[offset*4+2] << 16) | (z80_shared_ram[offset*4+3] << 24);
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( shared_ram_32_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -1044,8 +1043,7 @@ static WRITE32_HANDLER( shared_ram_32_w )
 	if (ACCESSING_BITS_24_31)
 		z80_shared_ram[offset*4+3] = data >> 24;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -1146,19 +1144,18 @@ static WRITE8_HANDLER( sound_bank_hi_w )
 	memory_set_bankptr(space->machine, 1, memory_region(space->machine, "soundcpu") + 0x100000 + 0x2000 * sound_bank);
 }
 
-
+#if 0
 static WRITE8_DEVICE_HANDLER( multipcm_bank_w )
 {
 	multipcm_set_bank(device, 0x80000 * ((data >> 3) & 7), 0x80000 * (data & 7));
 }
-
-
+#endif
+#if 0
 static WRITE8_DEVICE_HANDLER( scross_bank_w )
 {
 	multipcm_set_bank(device, 0x80000 * (data & 7), 0x80000 * (data & 7));
 }
-
-
+#endif
 
 /*************************************
  *
@@ -1225,7 +1222,7 @@ static ADDRESS_MAP_START( system32_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xf00000, 0xffffff) AM_ROM AM_REGION("maincpu", 0)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( multi32_map, ADDRESS_SPACE_PROGRAM, 32 )
 	ADDRESS_MAP_UNMAP_HIGH
 	ADDRESS_MAP_GLOBAL_MASK(0xffffff)
@@ -1247,8 +1244,7 @@ static ADDRESS_MAP_START( multi32_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xd80000, 0xdfffff) AM_READWRITE(random_number_32_r, random_number_32_w)
 	AM_RANGE(0xf00000, 0xffffff) AM_ROM AM_REGION("maincpu", 0)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
@@ -1276,14 +1272,15 @@ static ADDRESS_MAP_START( system32_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0xf1, 0xf1) AM_READWRITE(sound_dummy_r, sound_dummy_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( multi32_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x9fff) AM_ROM AM_REGION("soundcpu", 0x100000)
 	AM_RANGE(0xa000, 0xbfff) AM_ROMBANK(1)
 	AM_RANGE(0xc000, 0xdfff) AM_DEVREADWRITE("sega", multipcm_r, multipcm_w)
 	AM_RANGE(0xe000, 0xffff) AM_RAM AM_BASE(&z80_shared_ram)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( multi32_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_UNMAP_HIGH
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -1294,8 +1291,7 @@ static ADDRESS_MAP_START( multi32_sound_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0xd0, 0xd3) AM_MIRROR(0x04) AM_WRITE(sound_int_control_hi_w)
 	AM_RANGE(0xf1, 0xf1) AM_READWRITE(sound_dummy_r, sound_dummy_w)
 ADDRESS_MAP_END
-
-
+#endif
 
 /*************************************
  *
@@ -1367,7 +1363,7 @@ static INPUT_PORTS_START( system32_generic )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( multi32_generic )
 	PORT_INCLUDE( system32_generic )
 
@@ -1401,8 +1397,7 @@ static INPUT_PORTS_START( multi32_generic )
 	PORT_START("PORTH_B")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
@@ -1498,6 +1493,7 @@ static INPUT_PORTS_START( arabfgt )
 	PORT_BIT( 0xfc, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( arabfgtu )
 	PORT_INCLUDE( arabfgt )
 
@@ -1509,7 +1505,7 @@ static INPUT_PORTS_START( arabfgtu )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_COIN2 )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_COIN1 )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( brival )
 	PORT_INCLUDE( system32_generic )
@@ -1556,11 +1552,11 @@ static INPUT_PORTS_START( darkedge )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_BUTTON5 ) PORT_PLAYER(1)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( dbzvrvs )
 	PORT_INCLUDE( system32_generic )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( f1en )
 	PORT_INCLUDE( system32_generic )
@@ -1602,7 +1598,7 @@ static INPUT_PORTS_START( f1en )
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(30) PORT_KEYDELTA(10)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( f1lap )
 	PORT_INCLUDE( f1en )
 
@@ -1611,7 +1607,7 @@ static INPUT_PORTS_START( f1lap )
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_CODE(KEYCODE_LSHIFT) PORT_NAME("Gear Down")
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_CODE(KEYCODE_Z)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( ga2 )
 	PORT_INCLUDE( system32_generic )
@@ -1642,6 +1638,7 @@ static INPUT_PORTS_START( ga2 )
 	PORT_BIT( 0xfc, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( ga2u )
 	PORT_INCLUDE( ga2 )
 
@@ -1653,8 +1650,8 @@ static INPUT_PORTS_START( ga2u )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_COIN2 )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_COIN1 )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( harddunk )
 	PORT_INCLUDE( multi32_generic )
 
@@ -1733,7 +1730,7 @@ static INPUT_PORTS_START( harddunk )
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_START6 )
 	PORT_BIT( 0xfc, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( holo )
 	PORT_INCLUDE( system32_generic )
@@ -1768,7 +1765,7 @@ static INPUT_PORTS_START( jpark )
 	PORT_BIT( 0xff, 0x80, IPT_AD_STICK_Y ) PORT_SENSITIVITY(50) PORT_KEYDELTA(5) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( orunners )
 	PORT_INCLUDE( multi32_generic )
 
@@ -1812,7 +1809,7 @@ static INPUT_PORTS_START( orunners )
 	PORT_START("ANALOG8")
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(30) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( radm )
 	PORT_INCLUDE( system32_generic )
@@ -1895,7 +1892,7 @@ static INPUT_PORTS_START( radr )
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(30) PORT_KEYDELTA(10)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( scross )
 	PORT_INCLUDE( multi32_generic )
 
@@ -1928,8 +1925,8 @@ static INPUT_PORTS_START( scross )
 	PORT_START("ANALOG4")
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL ) PORT_SENSITIVITY(30) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( slipstrm )
 	PORT_INCLUDE( system32_generic )
 
@@ -1968,8 +1965,8 @@ static INPUT_PORTS_START( slipstrm )
 	PORT_START("ANALOG3")
 	PORT_BIT( 0xff, 0x00, IPT_PEDAL2 ) PORT_SENSITIVITY(30) PORT_KEYDELTA(10)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( sonic )
 	PORT_INCLUDE( system32_generic )
 
@@ -2003,7 +2000,7 @@ static INPUT_PORTS_START( sonic )
 	PORT_START("TRACKY3")
 	PORT_BIT( 0xff, 0, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(30) PORT_PLAYER(3)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spidman )
 	PORT_INCLUDE( system32_generic )
@@ -2038,7 +2035,7 @@ static INPUT_PORTS_START( spidman )
 	PORT_BIT( 0xfc, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( spidmanu )
 	PORT_INCLUDE( spidman )
 
@@ -2050,13 +2047,13 @@ static INPUT_PORTS_START( spidmanu )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_COIN2 )
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_COIN1 )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( svf )
 	PORT_INCLUDE( system32_generic )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( titlef )
 	PORT_INCLUDE( multi32_generic )
 
@@ -2097,8 +2094,7 @@ static INPUT_PORTS_START( titlef )
 	PORT_BIT( 0x20, IP_ACTIVE_LOW, IPT_START4 )
 	PORT_BIT( 0xc0, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
@@ -2229,7 +2225,7 @@ static MACHINE_DRIVER_START( system32_v25 )
 	MDRV_CPU_PROGRAM_MAP(ga2_v25_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( multi32 )
 
 	/* basic machine hardware */
@@ -2276,8 +2272,7 @@ static MACHINE_DRIVER_START( multi32 )
 	MDRV_SOUND_ROUTE(1, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(0, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /*************************************
  *
@@ -2422,6 +2417,7 @@ ROM_START( alien3 )
 	ROMX_LOAD( "15871.bin", 0x800006, 0x200000, CRC(58eb10ae) SHA1(23f2a72dc7b2d7b5c8a979952f81608296805745) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
 
+#if 0
 ROM_START( alien3u )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x2( "epr-15941.bin",  0x000000, 0x040000, CRC(bf8c257f) SHA1(d08b77d2e3f5af0da7e7d8727fbe7fc0eb1153ff) )
@@ -2449,7 +2445,7 @@ ROM_START( alien3u )
 	ROMX_LOAD( "15869.bin", 0x800004, 0x200000, CRC(dd4b137f) SHA1(7316dce32d35bf468defae5e6ed86910a37a2457) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "15871.bin", 0x800006, 0x200000, CRC(58eb10ae) SHA1(23f2a72dc7b2d7b5c8a979952f81608296805745) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2489,6 +2485,7 @@ ROM_START( arabfgt )
 	ROMX_LOAD( "mpr14607.25",  0x800006, 0x200000, CRC(b70b0735) SHA1(9ef2da6f710bc5c2c7ee30dc144409a61dbe6646) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
 
+#if 0
 ROM_START( arabfgtu )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x8( "mpr14608.8",         0x000000, 0x020000, CRC(cd5efba9) SHA1(a7daf8e95d31359753c984c447e93d40f43a179d) )
@@ -2519,11 +2516,12 @@ ROM_START( arabfgtu )
 	ROMX_LOAD( "mpr14605.27",  0x800004, 0x200000, CRC(aaf52697) SHA1(b502a37ae68fc08b60cdf0e2b744898b3474d3b9) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr14607.25",  0x800006, 0x200000, CRC(b70b0735) SHA1(9ef2da6f710bc5c2c7ee30dc144409a61dbe6646) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Arabian Fight (Japan)
     protected via a custom V20 with encrypted code
 */
+#if 0
 ROM_START( arabfgtj )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x8( "epr14597.8",         0x000000, 0x020000, CRC(7a6fe222) SHA1(f730e9d44ad20dbaa59f6311a077c889e0aec8e4) )
@@ -2554,7 +2552,7 @@ ROM_START( arabfgtj )
 	ROMX_LOAD( "mpr14605.27",  0x800004, 0x200000, CRC(aaf52697) SHA1(b502a37ae68fc08b60cdf0e2b744898b3474d3b9) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr14607.25",  0x800006, 0x200000, CRC(b70b0735) SHA1(9ef2da6f710bc5c2c7ee30dc144409a61dbe6646) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2593,6 +2591,7 @@ ROM_END
     Burning Rival (Japan)
     protected via FD1149 317-0212
 */
+#if 0
 ROM_START( brivalj )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x8( "epr15720.8",      0x000000, 0x020000, CRC(0d182d78) SHA1(53e9e5898869ea4a354dc3e9a78d8b8e9a7274c9) )
@@ -2623,7 +2622,7 @@ ROM_START( brivalj )
 	ROMX_LOAD( "brivalj_mp15632.27", 0x800004, 0x200000, CRC(796215f2) SHA1(d7b393781dbba59c9b1cd600d27e6d91e36ea771) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "brivalj_mp15630.25", 0x800006, 0x200000, CRC(8dabb501) SHA1(c5af2187d00e0b9732a82441f9758b303fecbb2c) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2660,6 +2659,7 @@ ROM_END
     Dark Edge (Japan)
     protected via FD1149 317-0204
 */
+#if 0
 ROM_START( darkedgej )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x2( "epr15244.8", 0x000000, 0x080000, CRC(0db138cb) SHA1(79ccb754e0d816b395b536a6d9c5a6e93168a913) )
@@ -2684,7 +2684,7 @@ ROM_START( darkedgej )
 	ROMX_LOAD( "mpr15254.27", 0x800004, 0x200000, CRC(7765424b) SHA1(7cd4c275f6333beeea62dd65a769e11650c68923) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr15256.25", 0x800006, 0x200000, CRC(44c36b62) SHA1(4c7f2cc4347ef2126dcbf43e8dce8500e52b5f8e) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2692,6 +2692,7 @@ ROM_END
     Dragon Ball Z, VRVS
     protected via FD1149 317-0215/0217
 */
+#if 0
 ROM_START( dbzvrvs )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD( "16543",   0x000000, 0x080000, CRC(7b9bc6f5) SHA1(556fd8471bf471e41fc6a50471c2be1bd6b98697) )
@@ -2717,7 +2718,7 @@ ROM_START( dbzvrvs )
 	ROMX_LOAD( "16551", 0x800004, 0x200000, CRC(dede05fc) SHA1(51e092579e2b81fb68a9cc54165f80026fe71796) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "16553", 0x800006, 0x200000, CRC(c0a43009) SHA1(e4f73768de512046b3e25c4238da811dcc2dde0b) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2762,6 +2763,7 @@ ROM_END
     Requires 2 linked system 32 boards to function
     protected via FD1149 317-0210
 */
+#if 0
 ROM_START( f1lap )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "15598",        0x000000, 0x020000, CRC(9feab7cd) SHA1(2a14c0df39e7bdae12a34679fabc6abb7618e27d) )
@@ -2792,7 +2794,7 @@ ROM_START( f1lap )
 	ROM_REGION( 0x20000, "user2", 0 ) /*  comms board  */
 	ROM_LOAD( "15612", 0x00000, 0x20000, CRC(9d204617) SHA1(8db57121065f5d1ac52fcfb88459bdbdc30e645b) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2835,6 +2837,7 @@ ROM_END
     Golden Axe: The Return of Death Adder (U.S.)
     protected via a custom V20 with encrypted code
 */
+#if 0
 ROM_START( ga2u )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "epr14960.b",        0x000000, 0x020000, CRC(87182fea) SHA1(bb669ea7091f1ea34589a565490effa934ca44a3) )
@@ -2865,11 +2868,12 @@ ROM_START( ga2u )
 	ROMX_LOAD( "mpr14954", 0x800004, 0x200000, CRC(39b2ac9e) SHA1(74f4c81d85ab9b4c5e8ae4b4d2c6dff766c482ca) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr14956", 0x800006, 0x200000, CRC(298fca50) SHA1(16e09b19cc7be3dfc8e82b45348e6d1cf2ed5621) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Golden Axe: The Return of Death Adder (Japan)
     protected via a custom V20 with encrypted code
 */
+#if 0
 ROM_START( ga2j )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "epr14956.17",        0x000000, 0x020000, CRC(f1929177) SHA1(7dc39c40eff9fb46c2e51d1e83478cd6970e3951) )
@@ -2900,7 +2904,7 @@ ROM_START( ga2j )
 	ROMX_LOAD( "mpr14954", 0x800004, 0x200000, CRC(39b2ac9e) SHA1(74f4c81d85ab9b4c5e8ae4b4d2c6dff766c482ca) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr14956", 0x800006, 0x200000, CRC(298fca50) SHA1(16e09b19cc7be3dfc8e82b45348e6d1cf2ed5621) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2908,6 +2912,7 @@ ROM_END
     Hard Dunk (Multi-32)
     not protected
 */
+#if 0
 ROM_START( harddunk )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x2( "ep16512.37", 0x000000, 0x40000, CRC(1a7de085) SHA1(2e0dac1f7715089b7f6b1035c859ffe2d674932f) )
@@ -2935,11 +2940,12 @@ ROM_START( harddunk )
 	ROM_LOAD( "mp16506.1", 0x000000, 0x200000, CRC(e779f5ed) SHA1(462d1bbe8bb12a0c5a6d6c613c720b26ec21cb25) )
 	ROM_LOAD( "mp16507.2", 0x200000, 0x200000, CRC(31e068d3) SHA1(9ac88b15af441fb3b31ce759c565b60a09039571) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Hard Dunk (Japan) (Multi-32)
     not protected
 */
+#if 0
 ROM_START( harddunkj )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x2( "16508.37", 0x000000, 0x40000, CRC(b3713be5) SHA1(8123638a838e41fcc0d32e14382421b521eff94f) )
@@ -2966,7 +2972,7 @@ ROM_START( harddunkj )
 	ROM_LOAD( "mp16506.1", 0x000000, 0x200000, CRC(e779f5ed) SHA1(462d1bbe8bb12a0c5a6d6c613c720b26ec21cb25) )
 	ROM_LOAD( "mp16507.2", 0x200000, 0x200000, CRC(31e068d3) SHA1(9ac88b15af441fb3b31ce759c565b60a09039571) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3049,6 +3055,7 @@ ROM_END
 
     SCSI CD board is 839-0572-01. It use a Fujitsu MB89352AP for SCSI + a Sony CXD1095Q for I/O + 8Mhz quartz
 */
+#if 0
 ROM_START( kokoroj2 )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x8( "epr16186.8",     0x000000,  0x20000, CRC(8c3afb6e) SHA1(68c3c066a943b1ea8e3bee06c7c8279b5a12e7f7) )
@@ -3079,13 +3086,14 @@ ROM_START( kokoroj2 )
 //  ROM_REGION( 0x179ce890, "user2", 0 )
 //  ROM_LOAD( "segaa.bin",     0x0,  0x179ce890, CRC(4d6937a4) SHA1(637be0a388e9bde8b12cdf6a0bfb7a0528e763b3) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
  **************************************************************************************************************************
  **************************************************************************************************************************
     Outrunners (Multi-32)
     not protected
 */
+#if 0
 ROM_START( orunners )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x4( "epr15620.37", 0x000000, 0x020000, CRC(84f5ad92) SHA1(1f9cb04b42b2d450be93400d9979a7910eaf05d1) )
@@ -3114,7 +3122,8 @@ ROM_START( orunners )
 	ROM_LOAD( "mpr15551.bin", 0x000000, 0x200000, CRC(4894bc73) SHA1(351f5c03fb430fd87df915dfe3a377b5ada622c4) )
 	ROM_LOAD( "mpr15552.bin", 0x200000, 0x200000, CRC(1c4b5e73) SHA1(50a8e9a200575a3522a51bf094aa0e87b90bb0a3) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( orunnersu )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x4( "epr15618.37", 0x000000, 0x020000, CRC(25647f76) SHA1(9f882921ebb2f078350295c322b263f75812c053) )
@@ -3143,7 +3152,7 @@ ROM_START( orunnersu )
 	ROM_LOAD( "mpr15551.bin", 0x000000, 0x200000, CRC(4894bc73) SHA1(351f5c03fb430fd87df915dfe3a377b5ada622c4) )
 	ROM_LOAD( "mpr15552.bin", 0x200000, 0x200000, CRC(1c4b5e73) SHA1(50a8e9a200575a3522a51bf094aa0e87b90bb0a3) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3197,6 +3206,7 @@ ROM_END
      2. MAIN BD. 837-7428
     A/D BD NO. 837-7536
 */
+#if 0
 ROM_START( radmu )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x8( "epr-13690.ic21",     0x000000, 0x020000, CRC(21637dec) SHA1(b9921effb10a72f3bdca4d540149c7f46662b716) )
@@ -3228,7 +3238,7 @@ ROM_START( radmu )
 	ROM_REGION( 0x8000, "user2", 0 ) /* unused (cabinet motor?) */
 	ROM_LOAD( "epr-13686.bin", 0x00000, 0x8000, CRC(317a2857) SHA1(e0788dc7a7d214d9c4d26b24e44c1a0dc9ae477c) ) /* cabinet movement */
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3272,6 +3282,7 @@ ROM_END
     Rad Rally (U.S.)
     not protected
 */
+#if 0
 ROM_START( radru )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x8( "epr14240.bin",    0x000000, 0x020000, CRC(8473e7ab) SHA1(fbd883dc804d7de6ce239b68c6e6ae3a54e9e03c) )
@@ -3303,7 +3314,7 @@ ROM_START( radru )
 	ROM_REGION( 0x8000, "user2", 0 ) /* unused */
 	ROM_LOAD( "epr14084.17", 0x00000, 0x8000, CRC(f14ed074) SHA1(e1bb23eac85e3236046527c5c7688f6f23d43aef) ) /* cabinet link */
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3315,6 +3326,7 @@ ROM_END
      2. MAIN BD. 837-7428
     A/D BD NO. 837-7536
 */
+#if 0
 ROM_START( slipstrm )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x2( "s32b_prg01.ic6",    0x000000, 0x080000, CRC(7d066307) SHA1(d87e04167263b435b77830db02ed58651ccc020c) )
@@ -3341,7 +3353,8 @@ ROM_START( slipstrm )
 	ROMX_LOAD( "s32_obj06.ic28", 0x000006, 0x80000, CRC(53234bf4) SHA1(1eca538dcb86e44c31310ab1ab42a2b66b69c8fe) , ROM_SKIP(7) )
 	ROMX_LOAD( "s32_obj07.ic24", 0x000007, 0x80000, CRC(22c129cf) SHA1(0f64680511a357038f6a556253c13fbb5417dd1a) , ROM_SKIP(7) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( slipstrmh )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x2( "s32h_prg01.ic6",    0x000000, 0x080000, CRC(ab778297) SHA1(e440d44b20f2f7478ef7d86af90af5eb7b9a545a) )
@@ -3368,7 +3381,7 @@ ROM_START( slipstrmh )
 	ROMX_LOAD( "s32_obj06.ic28", 0x000006, 0x80000, CRC(53234bf4) SHA1(1eca538dcb86e44c31310ab1ab42a2b66b69c8fe) , ROM_SKIP(7) )
 	ROMX_LOAD( "s32_obj07.ic24", 0x000007, 0x80000, CRC(22c129cf) SHA1(0f64680511a357038f6a556253c13fbb5417dd1a) , ROM_SKIP(7) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3376,6 +3389,7 @@ ROM_END
     Sonic the Hedgehog
     protected
 */
+#if 0
 ROM_START( sonic )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "epr-c-87.17",        0x000000, 0x020000, CRC(25e3c27e) SHA1(8f173cd5c7c817dcccdcad9be5781cfaa081d73e) )
@@ -3407,11 +3421,12 @@ ROM_START( sonic )
 	ROMX_LOAD( "mpr15795.27", 0x800004, 0x100000, CRC(7f3dad30) SHA1(84be1c31df35e1c7fef77e83d6d135378789a1ef) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr15797.25", 0x800006, 0x100000, CRC(013c6cab) SHA1(eb9b77d28815d2e225b0882706084a52b11c48ea) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Sonic the Hedgehog (prototype)
     not protected
 */
+#if 0
 ROM_START( sonicp )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "sonpg0.bin",        0x000000, 0x20000, CRC(da05dcbb) SHA1(c2ced1f3aee92b0e531d5cd7611d4811f2ae95e7) )
@@ -3441,7 +3456,7 @@ ROM_START( sonicp )
 	ROMX_LOAD( "sonobj6.bin", 0x000006, 0x100000, CRC(313c92d1) SHA1(a5134750667502811fd755cc0974a744cdb785e1) , ROM_SKIP(7) )
 	ROMX_LOAD( "sonobj7.bin", 0x000007, 0x100000, CRC(3784c507) SHA1(8ea58c52b09b84643218e26f1ec1fa0ea864346e) , ROM_SKIP(7) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3483,6 +3498,7 @@ ROM_END
     Spiderman (U.S.)
     not protected
 */
+#if 0
 ROM_START( spidmanu )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "14303",        0x000000, 0x020000, CRC(7f1bd28f) SHA1(cff57e66d09682baf44aace99d698ad305f6a3d5) )
@@ -3512,7 +3528,7 @@ ROM_START( spidmanu )
 	ROMX_LOAD( "14293", 0x000006, 0x100000, CRC(52899269) SHA1(ff809ff88701109e0ca79e785a61402d97335cec) , ROM_SKIP(7) )
 	ROMX_LOAD( "14292", 0x000007, 0x100000, CRC(41f71443) SHA1(351d40d6159cb5b792519bce5d16490965800cfb) , ROM_SKIP(7) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3520,6 +3536,7 @@ ROM_END
     Stadium Cross (Multi-32)
     not protected
 */
+#if 0
 ROM_START( scross )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x2( "epr-15093.bin", 0x000000, 0x040000, CRC(2adc7a4b) SHA1(dca71f00d94898c0758394704d819e13482bf120) )
@@ -3551,7 +3568,8 @@ ROM_START( scross )
 	ROM_LOAD("epr-15031.bin", 0x000000, 0x200000, CRC(663a7fd2) SHA1(b4393a687225b075db21960d19a6ddd7a9d7d086) )
 	ROM_LOAD("epr-15032.bin", 0x200000, 0x200000, CRC(cb709f3d) SHA1(3962c8b5907d1f8f611f58ddac693cc47364a79c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( scrossu )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x2( "epr-15091.bin", 0x000000, 0x040000, CRC(2c572293) SHA1(6377a6eb6084f7332ce6eeaaf0c37200da792d0c) )
@@ -3583,7 +3601,7 @@ ROM_START( scrossu )
 	ROM_LOAD("epr-15031.bin", 0x000000, 0x200000, CRC(663a7fd2) SHA1(b4393a687225b075db21960d19a6ddd7a9d7d086) )
 	ROM_LOAD("epr-15032.bin", 0x200000, 0x200000, CRC(cb709f3d) SHA1(3962c8b5907d1f8f611f58ddac693cc47364a79c) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3623,6 +3641,7 @@ ROM_END
     Super Visual Soccer
     protected via FD1149 317-0222
 */
+#if 0
 ROM_START( svs )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "epr16883a.17",    0x000000, 0x020000, CRC(e1c0c3ce) SHA1(12dd8d9d1a2c2c7bf1ab652a6a6f947384d79577) )
@@ -3650,11 +3669,12 @@ ROM_START( svs )
 	ROMX_LOAD( "mpr16862.27", 0x800004, 0x200000, CRC(00793354) SHA1(3b37a89c5100d5f92a3567fc8d2003bc9d6fe0cd) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr16863.25", 0x800006, 0x200000, CRC(42338226) SHA1(106636408d5648fb95fbaee06074c57f6a535a82) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     The JLeague '94
     protected via FD1149 317-0222
 */
+#if 0
 ROM_START( jleague )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code + data */
 	ROM_LOAD_x4( "epr16782.17",     0x000000, 0x020000, CRC(f0278944) SHA1(49e3842231ee5abdd6205b598309153d6b4ddc02) )
@@ -3682,7 +3702,7 @@ ROM_START( jleague )
 	ROMX_LOAD( "mpr16790.27", 0x800004, 0x200000, CRC(2ea75746) SHA1(c91e5d678917886cc23fbef7a577c5a70665c7b2) , ROM_SKIP(6)|ROM_GROUPWORD )
 	ROMX_LOAD( "mpr16792.25", 0x800006, 0x200000, CRC(9f416072) SHA1(18107cf64f918888aa5a54432f8e9137910101b8) , ROM_SKIP(6)|ROM_GROUPWORD )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -3694,6 +3714,7 @@ ROM_END
      1. ROM BD NO. 834-9413-02
      2. MAIN BD NO. 837-8676 (SYSTEM MULTI 32)
 */
+#if 0
 ROM_START( titlef )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x2( "epr-15388.ic37", 0x000000, 0x40000, CRC(db1eefbd) SHA1(7059a1d5c9364d836c1d922071a108cbde661e0a) )
@@ -3719,7 +3740,7 @@ ROM_START( titlef )
 	ROM_REGION( 0x400000, "sega", 0 ) /* Sega PCM sound data */
 	ROM_LOAD( "mpr-15385.ic1", 0x000000, 0x200000, CRC(5a9b0aa0) SHA1(d208aa165f9eea05e3b8c3f406ff44374e4f6887) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Title Fight (US)
     not protected
@@ -3728,6 +3749,7 @@ ROM_END
      1. ROM BD NO. 834-9413-01
      2. MAIN BD NO. 837-8676 (SYSTEM MULTI 32)
 */
+#if 0
 ROM_START( titlefu )
 	ROM_REGION( 0x200000, "maincpu", 0 ) /* v60 code */
 	ROM_LOAD32_WORD_x4( "epr-15386.ic37", 0x000000, 0x40000, CRC(e36e2516) SHA1(b6a73d6136ff8a13831b6db0fbc8a585f2acf254) )
@@ -3753,8 +3775,7 @@ ROM_START( titlefu )
 	ROM_REGION( 0x400000, "sega", 0 ) /* Sega PCM sound data */
 	ROM_LOAD( "mpr-15385.ic1", 0x000000, 0x200000, CRC(5a9b0aa0) SHA1(d208aa165f9eea05e3b8c3f406ff44374e4f6887) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -3851,6 +3872,7 @@ static DRIVER_INIT( darkedge )
 	system32_prot_vblank = darkedge_fd1149_vblank;
 }
 
+#if 0
 static DRIVER_INIT( dbzvrvs )
 {
 	segas32_common_init(NULL, NULL, NULL);
@@ -3858,6 +3880,7 @@ static DRIVER_INIT( dbzvrvs )
 	/* install protection handlers */
 	memory_install_readwrite16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa00000, 0xa7ffff, 0, 0, dbzvrvs_protection_r, dbzvrvs_protection_w);
 }
+#endif
 
 static WRITE16_HANDLER( f1en_comms_echo_w )
 {
@@ -3877,12 +3900,12 @@ static DRIVER_INIT( f1en )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x810048, 0x810049, 0, 0, f1en_comms_echo_w);
 }
 
-
+#if 0
 static DRIVER_INIT( f1lap )
 {
 	segas32_common_init(analog_custom_io_r, analog_custom_io_w, NULL);
 }
-
+#endif
 
 static DRIVER_INIT( ga2 )
 {
@@ -3892,12 +3915,12 @@ static DRIVER_INIT( ga2 )
 	memory_install_readwrite16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa00000, 0xa00fff, 0, 0, ga2_dpram_r, ga2_dpram_w);
 }
 
-
+#if 0
 static DRIVER_INIT( harddunk )
 {
 	segas32_common_init(extra_custom_io_r, NULL, NULL);
 }
-
+#endif
 
 static DRIVER_INIT( holo )
 {
@@ -3916,12 +3939,12 @@ static DRIVER_INIT( jpark )
 	pROM[0xC15AA/2] = 0xD8CD;
 }
 
-
+#if 0
 static DRIVER_INIT( orunners )
 {
 	segas32_common_init(analog_custom_io_r, orunners_custom_io_w, NULL);
 }
-
+#endif
 
 static DRIVER_INIT( radm )
 {
@@ -3960,21 +3983,21 @@ static DRIVER_INIT( radr )
 	segas32_common_init(analog_custom_io_r, analog_custom_io_w, radr_default_eeprom);
 }
 
-
+#if 0
 static DRIVER_INIT( scross )
 {
 	const device_config *multipcm = devtag_get_device(machine, "sega");
 	segas32_common_init(analog_custom_io_r, analog_custom_io_w, NULL);
 	memory_install_write8_device_handler(cputag_get_address_space(machine, "soundcpu", ADDRESS_SPACE_PROGRAM), multipcm, 0xb0, 0xbf, 0, 0, scross_bank_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( slipstrm )
 {
 	segas32_common_init(analog_custom_io_r, analog_custom_io_w, NULL);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( sonic )
 {
 	segas32_common_init(sonic_custom_io_r, sonic_custom_io_w, NULL);
@@ -3982,13 +4005,13 @@ static DRIVER_INIT( sonic )
 	/* install protection handlers */
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x20E5C4, 0x20E5C5, 0, 0, sonic_level_load_protection);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( sonicp )
 {
 	segas32_common_init(sonic_custom_io_r, sonic_custom_io_w, NULL);
 }
-
+#endif
 
 static DRIVER_INIT( spidman )
 {
@@ -4001,20 +4024,19 @@ static DRIVER_INIT( svf )
 	segas32_common_init(NULL, NULL, NULL);
 }
 
-
+#if 0
 static DRIVER_INIT( jleague )
 {
 	segas32_common_init(NULL, NULL, NULL);
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x20F700, 0x20F705, 0, 0, jleague_protection_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( titlef )
 {
 	segas32_common_init(NULL, NULL, NULL);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -4024,42 +4046,42 @@ static DRIVER_INIT( titlef )
 
 GAME( 1992, arescue,  0,        system32,     arescue,  arescue,  ROT0, "Sega",   "Air Rescue", GAME_IMPERFECT_GRAPHICS )
 GAME( 1993, alien3,   0,        system32,     alien3,   alien3,   ROT0, "Sega",   "Alien3: The Gun (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, alien3u,  alien3,   system32,     alien3,   alien3,   ROT0, "Sega",   "Alien3: The Gun (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, alien3u,  alien3,   system32,     alien3,   alien3,   ROT0, "Sega",   "Alien3: The Gun (US)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1991, arabfgt,  0,        system32,     arabfgt,  arabfgt,  ROT0, "Sega",   "Arabian Fight (World)", GAME_IMPERFECT_GRAPHICS )		/* Released in 03.1992 */
-GAME( 1991, arabfgtu, arabfgt,  system32,     arabfgtu, arabfgt,  ROT0, "Sega",   "Arabian Fight (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, arabfgtj, arabfgt,  system32,     arabfgt,  arabfgt,  ROT0, "Sega",   "Arabian Fight (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, arabfgtu, arabfgt,  system32,     arabfgtu, arabfgt,  ROT0, "Sega",   "Arabian Fight (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, arabfgtj, arabfgt,  system32,     arabfgt,  arabfgt,  ROT0, "Sega",   "Arabian Fight (Japan)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1992, brival,   0,        system32,     brival,   brival,   ROT0, "Sega",   "Burning Rival (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, brivalj,  brival,   system32,     brival,   brival,   ROT0, "Sega",   "Burning Rival (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, brivalj,  brival,   system32,     brival,   brival,   ROT0, "Sega",   "Burning Rival (Japan)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1992, darkedge, 0,        system32,     darkedge, darkedge, ROT0, "Sega",   "Dark Edge (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, darkedgej,darkedge, system32,     darkedge, darkedge, ROT0, "Sega",   "Dark Edge (Japan)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, dbzvrvs,  0,        system32,     dbzvrvs,  dbzvrvs,  ROT0, "Sega / Banpresto", "Dragon Ball Z V.R.V.S.", GAME_IMPERFECT_GRAPHICS)
+//GAME( 1992, darkedgej,darkedge, system32,     darkedge, darkedge, ROT0, "Sega",   "Dark Edge (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, dbzvrvs,  0,        system32,     dbzvrvs,  dbzvrvs,  ROT0, "Sega / Banpresto", "Dragon Ball Z V.R.V.S.", GAME_IMPERFECT_GRAPHICS)
 GAME( 1991, f1en,     0,        system32,     f1en,     f1en,     ROT0, "Sega",   "F1 Exhaust Note", GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, f1lap,    0,        system32,     f1lap,    f1lap,    ROT0, "Sega",   "F1 Super Lap", GAME_NOT_WORKING )
+//GAME( 1993, f1lap,    0,        system32,     f1lap,    f1lap,    ROT0, "Sega",   "F1 Super Lap", GAME_NOT_WORKING )
 GAME( 1992, ga2,      0,        system32_v25, ga2,      ga2,      ROT0, "Sega",   "Golden Axe: The Revenge of Death Adder (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, ga2u,     ga2,      system32_v25, ga2u,     ga2,      ROT0, "Sega",   "Golden Axe: The Revenge of Death Adder (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, ga2j,     ga2,      system32_v25, ga2,      ga2,      ROT0, "Sega",   "Golden Axe: The Revenge of Death Adder (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, ga2u,     ga2,      system32_v25, ga2u,     ga2,      ROT0, "Sega",   "Golden Axe: The Revenge of Death Adder (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, ga2j,     ga2,      system32_v25, ga2,      ga2,      ROT0, "Sega",   "Golden Axe: The Revenge of Death Adder (Japan)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1992, holo,     0,        system32,     holo,     holo,     ORIENTATION_FLIP_Y, "Sega",   "Holosseum (US)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1993, jpark,    0,        system32,     jpark,    jpark,    ROT0, "Sega",   "Jurassic Park", GAME_IMPERFECT_GRAPHICS )				/* Released in 02.1994 */
-GAME( 1994, kokoroj2, 0,        system32,     radr,     radr,     ROT0, "Sega",   "Kokoroji 2", GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING) /* uses an Audio CD */
+//GAME( 1994, kokoroj2, 0,        system32,     radr,     radr,     ROT0, "Sega",   "Kokoroji 2", GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING) /* uses an Audio CD */
 GAME( 1990, radm,     0,        system32,     radm,     radm,     ROT0, "Sega",   "Rad Mobile (World)", GAME_IMPERFECT_GRAPHICS )			/* Released in 02.1991 */
-GAME( 1990, radmu,    radm,     system32,     radm,     radm,     ROT0, "Sega",   "Rad Mobile (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1990, radmu,    radm,     system32,     radm,     radm,     ROT0, "Sega",   "Rad Mobile (US)", GAME_IMPERFECT_GRAPHICS )
 GAMEL(1991, radr,     0,        system32,     radr,     radr,     ROT0, "Sega",   "Rad Rally (World)", GAME_IMPERFECT_GRAPHICS, layout_radr )
-GAMEL(1991, radru,    radr,     system32,     radr,     radr,     ROT0, "Sega",   "Rad Rally (US)", GAME_IMPERFECT_GRAPHICS, layout_radr )
-GAMEL(1995, slipstrm, 0,        system32,     slipstrm, slipstrm, ROT0, "Capcom", "Slipstream (950515 BRAZIL)", GAME_IMPERFECT_GRAPHICS, layout_radr )
-GAMEL(1995, slipstrmh,slipstrm, system32,     slipstrm, slipstrm, ROT0, "Capcom", "Slipstream (950515 HISPANIC)", GAME_IMPERFECT_GRAPHICS, layout_radr )
-GAME( 1992, sonic,    0,        system32,     sonic,    sonic,    ROT0, "Sega",   "SegaSonic The Hedgehog (Japan, rev. C)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, sonicp,   sonic,    system32,     sonic,    sonicp,   ROT0, "Sega",   "SegaSonic The Hedgehog (Japan, prototype)", GAME_IMPERFECT_GRAPHICS )
+//GAMEL(1991, radru,    radr,     system32,     radr,     radr,     ROT0, "Sega",   "Rad Rally (US)", GAME_IMPERFECT_GRAPHICS, layout_radr )
+//GAMEL(1995, slipstrm, 0,        system32,     slipstrm, slipstrm, ROT0, "Capcom", "Slipstream (950515 BRAZIL)", GAME_IMPERFECT_GRAPHICS, layout_radr )
+//GAMEL(1995, slipstrmh,slipstrm, system32,     slipstrm, slipstrm, ROT0, "Capcom", "Slipstream (950515 HISPANIC)", GAME_IMPERFECT_GRAPHICS, layout_radr )
+//GAME( 1992, sonic,    0,        system32,     sonic,    sonic,    ROT0, "Sega",   "SegaSonic The Hedgehog (Japan, rev. C)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, sonicp,   sonic,    system32,     sonic,    sonicp,   ROT0, "Sega",   "SegaSonic The Hedgehog (Japan, prototype)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1991, spidman,  0,        system32,     spidman,  spidman,  ROT0, "Sega",   "Spider-Man: The Videogame (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1991, spidmanu, spidman,  system32,     spidmanu, spidman,  ROT0, "Sega",   "Spider-Man: The Videogame (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1991, spidmanu, spidman,  system32,     spidmanu, spidman,  ROT0, "Sega",   "Spider-Man: The Videogame (US)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1994, svf,      0,        system32,     svf,      svf,      ROT0, "Sega",   "Super Visual Football: European Sega Cup", GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, svs,      svf,      system32,     svf,      svf,      ROT0, "Sega",   "Super Visual Soccer: Sega Cup (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, jleague,  svf,      system32,     svf,      jleague,  ROT0, "Sega",   "The J.League 1994 (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, svs,      svf,      system32,     svf,      svf,      ROT0, "Sega",   "Super Visual Soccer: Sega Cup (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, jleague,  svf,      system32,     svf,      jleague,  ROT0, "Sega",   "The J.League 1994 (Japan)", GAME_IMPERFECT_GRAPHICS )
 
-GAME( 1994, harddunk, 0,        multi32,      harddunk, harddunk, ROT0, "Sega",   "Hard Dunk (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, harddunkj,harddunk, multi32,      harddunk, harddunk, ROT0, "Sega",   "Hard Dunk (Japan)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, orunners, 0,        multi32,      orunners, orunners, ROT0, "Sega",   "OutRunners (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, orunnersu,orunners, multi32,      orunners, orunners, ROT0, "Sega",   "OutRunners (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, scross,   0,        multi32,      scross,   scross,   ROT0, "Sega",   "Stadium Cross (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, scrossu,  scross,   multi32,      scross,   scross,   ROT0, "Sega",   "Stadium Cross (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, titlef,   0,        multi32,      titlef,   titlef,   ROT0, "Sega",   "Title Fight (World)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1992, titlefu,  titlef,   multi32,      titlef,   titlef,   ROT0, "Sega",   "Title Fight (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, harddunk, 0,        multi32,      harddunk, harddunk, ROT0, "Sega",   "Hard Dunk (World)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, harddunkj,harddunk, multi32,      harddunk, harddunk, ROT0, "Sega",   "Hard Dunk (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, orunners, 0,        multi32,      orunners, orunners, ROT0, "Sega",   "OutRunners (World)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, orunnersu,orunners, multi32,      orunners, orunners, ROT0, "Sega",   "OutRunners (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, scross,   0,        multi32,      scross,   scross,   ROT0, "Sega",   "Stadium Cross (World)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, scrossu,  scross,   multi32,      scross,   scross,   ROT0, "Sega",   "Stadium Cross (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, titlef,   0,        multi32,      titlef,   titlef,   ROT0, "Sega",   "Title Fight (World)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1992, titlefu,  titlef,   multi32,      titlef,   titlef,   ROT0, "Sega",   "Title Fight (US)", GAME_IMPERFECT_GRAPHICS )

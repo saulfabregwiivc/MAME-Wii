@@ -452,6 +452,7 @@ ROM_START( blmbycar )
 	ROM_COPY( "oki", 0x040000, 0x000000,   0x040000 )
 ROM_END
 
+#if 0
 ROM_START( blmbycaru )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "bc_rom4", 0x000000, 0x080000, CRC(76f054a2) SHA1(198efd152b13033e5249119ca48b9e0f6351b0b9) )
@@ -468,7 +469,7 @@ ROM_START( blmbycaru )
 	ROM_LOAD( "bc_rom2",     0x0c0000, 0x080000, CRC(a4bc31bf) SHA1(f3d60141a91449a73f6cec9f4bc5d95ca7911e19) )
 	ROM_COPY( "oki", 0x040000, 0x000000,   0x040000 )
 ROM_END
-
+#endif
 /*
 
 Waterball by ABM (sticker on the pcb 12-3-96)
@@ -526,5 +527,5 @@ static DRIVER_INIT( blmbycar )
 ***************************************************************************/
 
 GAME( 1994, blmbycar, 0,        blmbycar, blmbycar, blmbycar, ROT0, "ABM & Gecas", "Blomby Car", 0 )
-GAME( 1994, blmbycaru,blmbycar, blmbycar, blmbycar, 0,        ROT0, "ABM & Gecas", "Blomby Car (not encrypted)", 0 )
+//GAME( 1994, blmbycaru,blmbycar, blmbycar, blmbycar, 0,        ROT0, "ABM & Gecas", "Blomby Car (not encrypted)", 0 )
 GAME( 1996, watrball, 0,        watrball, watrball, 0,        ROT0, "ABM", "Water Balls", 0 )

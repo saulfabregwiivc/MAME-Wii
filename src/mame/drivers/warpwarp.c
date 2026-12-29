@@ -331,6 +331,7 @@ static ADDRESS_MAP_START( bombbee_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x6030, 0x603f) AM_WRITE(warpwarp_out3_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( warpwarp_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0x8000, 0x83ff) AM_RAM
@@ -341,7 +342,7 @@ static ADDRESS_MAP_START( warpwarp_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xc020, 0xc02f) AM_READWRITE(warpwarp_dsw1_r, warpwarp_music2_w)
 	AM_RANGE(0xc030, 0xc03f) AM_WRITE(warpwarp_out3_w)
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( geebee )
 	PORT_START("SW0")
@@ -360,7 +361,7 @@ static INPUT_PORTS_START( geebee )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Cabinet ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Cocktail) )
-	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x02, "5" )
 	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Coinage ) )
@@ -386,6 +387,7 @@ static INPUT_PORTS_START( geebee )
 	PORT_BIT( 0xff, 0x58, IPT_PADDLE ) PORT_MINMAX(0x10,0xa0) PORT_SENSITIVITY(30) PORT_KEYDELTA(15) PORT_CENTERDELTA(0) PORT_REVERSE PORT_COCKTAIL
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( geebeeb )
 	PORT_INCLUDE( geebee )
 
@@ -400,6 +402,7 @@ static INPUT_PORTS_START( geebeeb )
 	PORT_DIPSETTING(    0x30, "150k" )			PORT_CONDITION("DSW2", 0x02, PORTCOND_EQUALS, 0x02)
 	PORT_DIPSETTING(    0x00, DEF_STR( None ) )	PORT_CONDITION("DSW2", 0x02, PORTCOND_EQUALS, 0x02)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( navarone )
 	PORT_START("SW0")
@@ -446,6 +449,7 @@ static INPUT_PORTS_START( navarone )
 	PORT_BIT( 0x02, 0x00, IPT_JOYSTICK_LEFT ) PORT_COCKTAIL
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( kaitei )
 	PORT_START("SW0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW,	IPT_COIN1 )
@@ -460,7 +464,7 @@ static INPUT_PORTS_START( kaitei )
 	PORT_BIT( 0xff, IP_ACTIVE_LOW,	IPT_UNUSED )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "2" )
 	PORT_DIPSETTING(	0x01, "3" )
 	PORT_DIPSETTING(	0x02, "4" )
@@ -485,7 +489,8 @@ static INPUT_PORTS_START( kaitei )
 	PORT_BIT( 0x01, 0x00, IPT_JOYSTICK_RIGHT ) PORT_COCKTAIL
 	PORT_BIT( 0x02, 0x00, IPT_JOYSTICK_LEFT ) PORT_COCKTAIL
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( kaiteik )
 	PORT_START("SW0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW,	IPT_COIN1 )
@@ -506,7 +511,7 @@ static INPUT_PORTS_START( kaiteik )
 	PORT_DIPNAME( 0x01, 0x01, DEF_STR( Cabinet ) )
 	PORT_DIPSETTING(	0x01, DEF_STR( Upright ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( Cocktail ) )
-	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x06, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x06, "4" )
 	PORT_DIPSETTING(    0x04, "5" )
 	PORT_DIPSETTING(	0x02, "6" )
@@ -529,6 +534,7 @@ static INPUT_PORTS_START( kaiteik )
 	PORT_BIT( 0x3f, 0x00, IPT_UNKNOWN )
 	PORT_BIT( 0xc0, 0x80, IPT_UNKNOWN )	// game verifies these two bits and freezes if they don't match
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( sos )
 	PORT_START("SW0")
@@ -547,7 +553,7 @@ static INPUT_PORTS_START( sos )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Cabinet ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Upright ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Cocktail) )
-	PORT_DIPNAME( 0x06, 0x02, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x06, 0x06, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x02, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
@@ -590,7 +596,7 @@ static INPUT_PORTS_START( bombbee )
 	PORT_DIPSETTING(	0x03, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(	0x01, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x04, "4" )
 //  PORT_DIPSETTING(    0x08, "4" )             // duplicated setting
@@ -630,6 +636,7 @@ static INPUT_PORTS_START( cutieq )
 	PORT_DIPSETTING(	0xe0, DEF_STR( None ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( warpwarp )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -649,7 +656,7 @@ static INPUT_PORTS_START( warpwarp )
 	PORT_DIPSETTING(	0x01, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(	0x02, DEF_STR( 1C_2C ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( Free_Play ) )
-	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "2" )
 	PORT_DIPSETTING(	0x04, "3" )
 	PORT_DIPSETTING(	0x08, "4" )
@@ -683,8 +690,10 @@ static INPUT_PORTS_START( warpwarp )
 	PORT_BIT( 0x04, IP_ACTIVE_HIGH, IPT_JOYSTICK_LEFT ) PORT_4WAY PORT_COCKTAIL
 	PORT_BIT( 0x08, IP_ACTIVE_HIGH, IPT_JOYSTICK_RIGHT ) PORT_4WAY PORT_COCKTAIL
 INPUT_PORTS_END
+#endif
 
 /* has High Score Initials dip switch instead of rack test */
+#if 0
 static INPUT_PORTS_START( warpwarr )
 	PORT_INCLUDE( warpwarp )
 
@@ -693,8 +702,7 @@ static INPUT_PORTS_START( warpwarr )
 	PORT_DIPSETTING(	0x80, DEF_STR( No ) )
 	PORT_DIPSETTING(	0x00, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -787,6 +795,7 @@ static MACHINE_DRIVER_START( bombbee )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( warpwarp )
 
 	/* basic machine hardware */
@@ -794,7 +803,7 @@ static MACHINE_DRIVER_START( warpwarp )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(warpwarp_map)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -811,6 +820,7 @@ ROM_START( geebee )
 	ROM_RELOAD(               0x0400, 0x0400 )
 ROM_END
 
+#if 0
 ROM_START( geebeeb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1.1m",    0x0000, 0x0400, CRC(23252fc7) SHA1(433f0f435ff741a789942194356aaec53192608a) )
@@ -822,7 +832,8 @@ ROM_START( geebeeb )
 	ROM_LOAD( "geebee.3a",    0x0000, 0x0400, CRC(f257b21b) SHA1(c788fd923438f1bffbff9ff3cd4c5c8b547c0c14) )
 	ROM_RELOAD(               0x0400, 0x0400 )
 ROM_END
-
+#endif
+#if 0
 ROM_START( geebeeg )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "geebee.1k",    0x0000, 0x1000, CRC(8a5577e0) SHA1(356d33e19c6b4f519816ee4b65ff9b59d6c1b565) )
@@ -831,6 +842,7 @@ ROM_START( geebeeg )
 	ROM_LOAD( "geebeeg.3a",   0x0000, 0x0400, CRC(a45932ba) SHA1(48f70742c42a9377f31fac3a1e43123751e57656) )
 	ROM_RELOAD(               0x0400, 0x0400 )
 ROM_END
+#endif
 
 ROM_START( navarone )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -841,6 +853,7 @@ ROM_START( navarone )
 	ROM_LOAD( "navalone.chr", 0x0000, 0x0800, CRC(b26c6170) SHA1(ae0aec2b60e1fd3b212e311afb1c588b2b286433) )
 ROM_END
 
+#if 0
 ROM_START( kaitei )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "kaitein.p1",   0x0000, 0x0800, CRC(d88e10ae) SHA1(76d6cd46b6e59e528e7a8fff9965375a1446a91d) )
@@ -849,7 +862,8 @@ ROM_START( kaitei )
 	ROM_REGION( 0x800, "gfx1", 0 )
 	ROM_LOAD( "kaitein.chr",  0x0000, 0x0800, CRC(3125af4d) SHA1(9e6b161636665ee48d6bde2d5fc412fde382c687) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kaiteik )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "kaitei_7.1k",  0x0000, 0x0800, CRC(32f70d48) SHA1(c5ae606df1d0e513daea909f5474309a176096c1) )
@@ -863,6 +877,7 @@ ROM_START( kaiteik )
 	ROM_LOAD( "kaitei_5.bin", 0x0000, 0x0400, CRC(60fdb795) SHA1(723e635eed9937a28bee0b7978413984651ee87f) )
 	ROM_LOAD( "kaitei_6.bin", 0x0400, 0x0400, CRC(21399ace) SHA1(0ad49be2c9bdab2f9dc41c7348d1d4b4b769e3c4) )
 ROM_END
+#endif
 
 ROM_START( sos )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -889,6 +904,7 @@ ROM_START( cutieq )
 	ROM_LOAD( "cutieq.4c",    0x0000, 0x0800, CRC(0e1618c9) SHA1(456e9b3d6bae8b4af7778a38e4f40bb6736b0690) )
 ROM_END
 
+#if 0
 ROM_START( warpwarp )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ww1_prg1.s10", 0x0000, 0x1000, CRC(f5262f38) SHA1(1c64d0282b0a209390a548ceeaaf8b7b55e50896) )
@@ -898,7 +914,8 @@ ROM_START( warpwarp )
 	ROM_REGION( 0x800, "gfx1", 0 )
 	ROM_LOAD( "ww1_chg1.s12", 0x0000, 0x0800, CRC(380994c8) SHA1(0cdf6a05db52c423365bff9c9df6d93ac885794e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( warpwarpr )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "g-09601.2r",   0x0000, 0x1000, CRC(916ffa35) SHA1(bca2087f8b78a128cdffc55db9814854b72daab5) )
@@ -909,7 +926,8 @@ ROM_START( warpwarpr )
 	ROM_REGION( 0x800, "gfx1", 0 )
 	ROM_LOAD( "g-9611.4c",    0x0000, 0x0800, CRC(00e6a326) SHA1(67b7ab5b7b2c9a97d4d690d88561da48b86bc66e) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( warpwarpr2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "g-09601.2r",   0x0000, 0x1000, CRC(916ffa35) SHA1(bca2087f8b78a128cdffc55db9814854b72daab5) )
@@ -920,8 +938,7 @@ ROM_START( warpwarpr2 )
 	ROM_REGION( 0x800, "gfx1", 0 )
 	ROM_LOAD( "g-9611.4c",    0x0000, 0x0800, CRC(00e6a326) SHA1(67b7ab5b7b2c9a97d4d690d88561da48b86bc66e) )
 ROM_END
-
-
+#endif
 
 static DRIVER_INIT( geebee )
 {
@@ -944,6 +961,7 @@ static DRIVER_INIT( navarone )
 	warpwarp_ball_sizey = 4;
 }
 
+#if 0
 static DRIVER_INIT( kaitei )
 {
 	handle_joystick = 1;
@@ -952,7 +970,8 @@ static DRIVER_INIT( kaitei )
 	warpwarp_ball_sizex = 1;
 	warpwarp_ball_sizey = 16;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( kaiteik )
 {
 	handle_joystick = 0;
@@ -961,6 +980,7 @@ static DRIVER_INIT( kaiteik )
 	warpwarp_ball_sizex = 1;
 	warpwarp_ball_sizey = 16;
 }
+#endif
 
 static DRIVER_INIT( sos )
 {
@@ -981,6 +1001,7 @@ static DRIVER_INIT( bombbee )
 	warpwarp_ball_sizey = 4;
 }
 
+#if 0
 static DRIVER_INIT( warpwarp )
 {
 	handle_joystick = 1;
@@ -989,20 +1010,20 @@ static DRIVER_INIT( warpwarp )
 	warpwarp_ball_sizex = 4;
 	warpwarp_ball_sizey = 4;
 }
-
+#endif
 
 /* B & W games */
 GAMEL(1978, geebee,   0,        geebee,   geebee,   geebee,   ROT90, "Namco", "Gee Bee", 0, layout_geebee )
-GAMEL(1978, geebeeb,  geebee,   geebee,   geebeeb,  geebee,   ROT90, "[Namco] (F.lli Bertolino license)", "Gee Bee (F.lli Bertolino license)", 0, layout_geebee )
-GAMEL(1978, geebeeg,  geebee,   geebee,   geebee,   geebee,   ROT90, "[Namco] (Gremlin license)", "Gee Bee (Gremlin)", 0, layout_geebee )
+//GAMEL(1978, geebeeb,  geebee,   geebee,   geebeeb,  geebee,   ROT90, "[Namco] (F.lli Bertolino license)", "Gee Bee (F.lli Bertolino license)", 0, layout_geebee )
+//GAMEL(1978, geebeeg,  geebee,   geebee,   geebee,   geebee,   ROT90, "[Namco] (Gremlin license)", "Gee Bee (Gremlin)", 0, layout_geebee )
 GAME( 1980, navarone, 0,        navarone, navarone, navarone, ROT90, "Namco", "Navarone", GAME_IMPERFECT_SOUND )
-GAME( 1980, kaitei,   0,        navarone, kaitei,   kaitei,   ROT90, "[K.K. Tokki] (Namco license)", "Kaitei Takara Sagashi (Namco license)", 0 )
-GAME( 1980, kaiteik,  kaitei,   navarone, kaiteik,  kaiteik,  ROT90, "K.K. Tokki", "Kaitei Takara Sagashi (K'K-Tokki)", 0 )
+//GAME( 1980, kaitei,   0,        navarone, kaitei,   kaitei,   ROT90, "[K.K. Tokki] (Namco license)", "Kaitei Takara Sagashi (Namco license)", 0 )
+//GAME( 1980, kaiteik,  kaitei,   navarone, kaiteik,  kaiteik,  ROT90, "K.K. Tokki", "Kaitei Takara Sagashi (K'K-Tokki)", 0 )
 GAMEL(1980, sos,      0,        navarone, sos,      sos,      ROT90, "Namco", "SOS", GAME_IMPERFECT_SOUND, layout_sos )
 
 /* Color games */
 GAME( 1979, bombbee,    0,        bombbee,  bombbee,  bombbee,  ROT90, "Namco", "Bomb Bee", 0 )
 GAME( 1979, cutieq,     0,        bombbee,  cutieq,   bombbee,  ROT90, "Namco", "Cutie Q", 0 )
-GAME( 1981, warpwarp,   0,        warpwarp, warpwarp, warpwarp, ROT90, "Namco", "Warp & Warp", 0 )
-GAME( 1981, warpwarpr,  warpwarp, warpwarp, warpwarr, warpwarp, ROT90, "[Namco] (Rock-ola license)", "Warp Warp (Rock-ola set 1)", 0 )
-GAME( 1981, warpwarpr2, warpwarp, warpwarp, warpwarr, warpwarp, ROT90, "[Namco] (Rock-ola license)", "Warp Warp (Rock-ola set 2)", 0 )
+//GAME( 1981, warpwarp,   0,        warpwarp, warpwarp, warpwarp, ROT90, "Namco", "Warp & Warp", 0 )
+//GAME( 1981, warpwarpr,  warpwarp, warpwarp, warpwarr, warpwarp, ROT90, "[Namco] (Rock-ola license)", "Warp Warp (Rock-ola set 1)", 0 )
+//GAME( 1981, warpwarpr2, warpwarp, warpwarp, warpwarr, warpwarp, ROT90, "[Namco] (Rock-ola license)", "Warp Warp (Rock-ola set 2)", 0 )

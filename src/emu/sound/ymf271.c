@@ -33,7 +33,10 @@
 #define ALFO_MAX		(+65536)
 #define ALFO_MIN		(0)
 
-//#define log2(n) (log((float) n)/log((float) 2))
+#ifdef log2
+#undef log2
+#endif
+#define log2(n) (log((float) n)/log((float) 2))
 
 typedef struct
 {
@@ -524,7 +527,7 @@ static void update_pcm(YMF271Chip *chip, int slotnum, INT32 *mixp, int length)
 	int i;
 	int final_volume;
 	INT16 sample;
-	INT64 ch0_vol, ch1_vol, ch2_vol, ch3_vol;
+	INT64 ch0_vol, ch1_vol;	// ch2_vol, ch3_vol;
 	const UINT8 *rombase;
 
 	YMF271Slot *slot = &chip->slots[slotnum];
@@ -561,8 +564,8 @@ static void update_pcm(YMF271Chip *chip, int slotnum, INT32 *mixp, int length)
 
 		ch0_vol = ((UINT64)final_volume * (UINT64)channel_attenuation[slot->ch0_level]) >> 16;
 		ch1_vol = ((UINT64)final_volume * (UINT64)channel_attenuation[slot->ch1_level]) >> 16;
-		ch2_vol = ((UINT64)final_volume * (UINT64)channel_attenuation[slot->ch2_level]) >> 16;
-		ch3_vol = ((UINT64)final_volume * (UINT64)channel_attenuation[slot->ch3_level]) >> 16;
+//		ch2_vol = ((UINT64)final_volume * (UINT64)channel_attenuation[slot->ch2_level]) >> 16;
+//		ch3_vol = ((UINT64)final_volume * (UINT64)channel_attenuation[slot->ch3_level]) >> 16;
 
 		if (ch0_vol > 65536) ch0_vol = 65536;
 		if (ch1_vol > 65536) ch1_vol = 65536;
@@ -1221,11 +1224,11 @@ static void ymf271_write_fm(YMF271Chip *chip, int grp, int adr, int data)
 	int slotnum;
 	int slot_group;
 	int sync_mode, sync_reg;
-	YMF271Slot *slot;
+//	YMF271Slot *slot;
 
 	slotnum = 12*grp;
 	slotnum += fm_tab[adr & 0xf];
-	slot = &chip->slots[slotnum];
+//	slot = &chip->slots[slotnum];
 	slot_group = fm_tab[adr & 0xf];
 
 	reg = (adr >> 4) & 0xf;
@@ -1644,7 +1647,7 @@ static void init_tables(running_machine *machine)
 			case 1: plfo[3] = PLFO_MAX - ftri_wave; break;
 			case 2: plfo[3] = 0 - ftri_wave; break;
 			case 3: plfo[3] = 0 - (PLFO_MAX - ftri_wave); break;
-			default: plfo[3] = 0; break;
+			default: plfo[3]=0; assert(0); break;
 		}
 
 		for (j=0; j < 4; j++)

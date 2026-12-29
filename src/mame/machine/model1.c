@@ -1020,7 +1020,8 @@ static TGP_FUNCTION( track_lookup )
 	int offi, offd, len;
 	float dist;
 	int i;
-	UINT32 behaviour, entry;
+//	UINT32 behaviour;
+	UINT32 entry;
 	float height;
 
 	logerror("TGP track_lookup %f, 0x%x, %f, %f (%x)\n", a, b, c, d, pushpc);
@@ -1032,7 +1033,7 @@ static TGP_FUNCTION( track_lookup )
 
 	dist = -1;
 
-	behaviour = 0;
+//	behaviour = 0;
 	height = 0.0;
 	entry = 0;
 
@@ -1053,7 +1054,7 @@ static TGP_FUNCTION( track_lookup )
 				float d = (a-z)*(a-z);
 				if(dist == -1 || d<dist) {
 					dist = d;
-					behaviour = tgp_data[posd+15];
+//					behaviour = tgp_data[posd+15];
 					height = z;
 					entry = bpos+i;
 				}
@@ -1390,14 +1391,15 @@ static TGP_FUNCTION( ram_setadr )
 static TGP_FUNCTION( groundbox_test )
 {
 	int out_x, out_y, out_z;
-	float x, y, z;
+	float x, z;
+//	float y;
 	float a = fifoin_pop_f();
 	float b = fifoin_pop_f();
 	float c = fifoin_pop_f();
 
 	logerror("TGP groundbox_test %f, %f, %f (%x)\n", a, b, c, pushpc);
 	x = cmat[0]*a+cmat[3]*b+cmat[6]*c+cmat[9];
-	y = cmat[1]*a+cmat[4]*b+cmat[7]*c+cmat[10];
+//	y = cmat[1]*a+cmat[4]*b+cmat[7]*c+cmat[10];
 	z = cmat[2]*a+cmat[5]*b+cmat[8]*c+cmat[11];
 
 	out_x = x < tgp_vf_xmin || x > tgp_vf_xmax;

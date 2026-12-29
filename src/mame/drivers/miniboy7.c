@@ -119,7 +119,7 @@
 
 
 *******************************************************************************/
-
+#if 0
 
 #define MASTER_CLOCK	10000000	/* 10MHz */
 
@@ -321,12 +321,12 @@ ROM_START( miniboy7 )
 	ROM_REGION( 0x0100, "proms", 0 )
 	ROM_LOAD( "mb7_24s10n.bin",	0x0000, 0x0100, NO_DUMP) /* PROM dump needed */
 ROM_END
-
+#endif
 
 /*************************
 *      Game Drivers      *
 *************************/
 
 /*    YEAR  NAME      PARENT  MACHINE   INPUT     INIT   ROT    COMPANY                     FULLNAME     FLAGS  */
-GAME( 1983, miniboy7, 0,      miniboy7, miniboy7, 0,     ROT0, "Bonanza Enterprises, Ltd", "Mini Boy 7", GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_NOT_WORKING )
+//GAME( 1983, miniboy7, 0,      miniboy7, miniboy7, 0,     ROT0, "Bonanza Enterprises, Ltd", "Mini Boy 7", GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_NOT_WORKING )
 

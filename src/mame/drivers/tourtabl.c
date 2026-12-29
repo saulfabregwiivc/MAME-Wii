@@ -204,7 +204,7 @@ ROM_START( tourtabl )
 	ROM_RELOAD(             0xF800, 0x0800 )
 ROM_END
 
-
+#if 0
 ROM_START( tourtab2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "030929.ab2", 0x0800, 0x0800, CRC(fcdfafa2) SHA1(f35ab83366a334a110fbba0cef09f4db950dbb68) )
@@ -214,7 +214,8 @@ ROM_START( tourtab2 )
 	ROM_LOAD( "030753.ab4", 0x1800, 0x0800, CRC(3978b269) SHA1(4fa05c655bb74711eb99428f36df838ec70da699) )
 	ROM_RELOAD(             0xF800, 0x0800 )
 ROM_END
+#endif
 
 
 GAME( 1978, tourtabl, 0,        tourtabl, tourtabl, 0, ROT0, "Atari", "Tournament Table (set 1)", 0 )
-GAME( 1978, tourtab2, tourtabl, tourtabl, tourtabl, 0, ROT0, "Atari", "Tournament Table (set 2)", 0 )
+//GAME( 1978, tourtab2, tourtabl, tourtabl, tourtabl, 0, ROT0, "Atari", "Tournament Table (set 2)", 0 )

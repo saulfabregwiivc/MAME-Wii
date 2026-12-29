@@ -102,7 +102,7 @@ ADDRESS_MAP_END
 #define IPT_SLAVEHALT 	IPT_SPECIAL
 #define IPT_eeprom_DATA	IPT_SPECIAL
 
-
+#if 0
 static INPUT_PORTS_START( ataxx )
 	PORT_START("IN0")		/* 0xF6 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -132,7 +132,7 @@ static INPUT_PORTS_START( ataxx )
 	PORT_START("AN3")		/* 0x03 - analog Y */
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( wsf )
 	PORT_START("IN0")		/* 0xF6 */
@@ -339,7 +339,7 @@ MACHINE_DRIVER_END
  *  ROM definitions
  *
  *************************************/
-
+#if 0
 ROM_START( ataxx )
 	ROM_REGION( 0x30000, "master", 0 )
 	ROM_LOAD( "e-302-31005-04.u38",   0x00000, 0x20000, CRC(e1cf6236) SHA1(fabf423a006b1db22273c6fffa03edc148d7d957) )
@@ -369,8 +369,8 @@ ROM_START( ataxx )
 	ROM_REGION( 0x00001, "user1", ROMREGION_ERASEFF ) /* X-ROM (data used by main processor) */
     /* Empty / not used */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( ataxxa )
 	ROM_REGION( 0x30000, "master", 0 )
 	ROM_LOAD( "u38.u38",   0x00000, 0x20000, CRC(3378937d) SHA1(3c62da7e11b2860c7fe3a35c077cadcf4d0272ca) )
@@ -400,8 +400,8 @@ ROM_START( ataxxa )
 	ROM_REGION( 0x00001, "user1", ROMREGION_ERASEFF ) /* X-ROM (data used by main processor) */
     /* Empty / not used */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( ataxxj )
 	ROM_REGION( 0x30000, "master", 0 )
 	ROM_LOAD( "ataxxj.u38", 0x00000, 0x20000, CRC(513fa7d4) SHA1(1aada72214c0165d76667935855bf996a5b3d55b) )
@@ -431,7 +431,7 @@ ROM_START( ataxxj )
 	ROM_REGION( 0x00001, "user1", ROMREGION_ERASEFF ) /* X-ROM (data used by main processor) */
     /* Empty / not used */
 ROM_END
-
+#endif
 
 ROM_START( wsf )
 	ROM_REGION( 0x50000, "master", 0 )
@@ -630,7 +630,7 @@ ROM_END
  *  Driver initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( ataxx )
 {
 	/* initialize the default EEPROM state */
@@ -653,8 +653,8 @@ static DRIVER_INIT( ataxx )
 	/* set up additional input ports */
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x00, 0x03, 0, 0, ataxx_trackball_r);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( ataxxj )
 {
 	/* initialize the default EEPROM state */
@@ -676,7 +676,7 @@ static DRIVER_INIT( ataxxj )
 	/* set up additional input ports */
 	memory_install_read8_handler(cputag_get_address_space(machine, "master", ADDRESS_SPACE_IO), 0x00, 0x03, 0, 0, ataxx_trackball_r);
 }
-
+#endif
 
 static DRIVER_INIT( wsf )
 {
@@ -794,9 +794,9 @@ static DRIVER_INIT( asylum )
  *
  *************************************/
 
-GAME( 1990, ataxx,    0,      ataxx,   ataxx,    ataxx,    ROT0,   "Leland Corp.", "Ataxx (set 1)", 0 )
-GAME( 1990, ataxxa,   ataxx,  ataxx,   ataxx,    ataxx,    ROT0,   "Leland Corp.", "Ataxx (set 2)", 0 )
-GAME( 1990, ataxxj,   ataxx,  ataxx,   ataxx,    ataxxj,   ROT0,   "Leland Corp.", "Ataxx (Japan)", 0 )
+//GAME( 1990, ataxx,    0,      ataxx,   ataxx,    ataxx,    ROT0,   "Leland Corp.", "Ataxx (set 1)", 0 )
+//GAME( 1990, ataxxa,   ataxx,  ataxx,   ataxx,    ataxx,    ROT0,   "Leland Corp.", "Ataxx (set 2)", 0 )
+//GAME( 1990, ataxxj,   ataxx,  ataxx,   ataxx,    ataxxj,   ROT0,   "Leland Corp.", "Ataxx (Japan)", 0 )
 GAME( 1990, wsf,      0,      wsf,     wsf,      wsf,      ROT0,   "Leland Corp.", "World Soccer Finals", 0 )
 GAME( 1991, indyheat, 0,      wsf,     indyheat, indyheat, ROT0,   "Leland Corp.", "Danny Sullivan's Indy Heat", 0 )
 GAME( 1991, brutforc, 0,      wsf,     brutforc, brutforc, ROT0,   "Leland Corp.", "Brute Force", 0 )

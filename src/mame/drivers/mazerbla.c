@@ -34,6 +34,7 @@ TO DO:
 
 
 ****************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -263,9 +264,9 @@ static VIDEO_UPDATE( mazerbla )
 //  bitmap_fill(bitmap,NULL,0);
 
 	copybitmap      (bitmap,tmpbitmaps[3],0,0,0,0,cliprect); //text
-	copybitmap_trans(bitmap,tmpbitmaps[2],0,0,0,0,cliprect,0);
-	copybitmap_trans(bitmap,tmpbitmaps[1],0,0,0,0,cliprect,0); //haircross
-	copybitmap_trans(bitmap,tmpbitmaps[0],0,0,0,0,cliprect,0); //sprites
+	copybitmap_trans(bitmap,tmpbitmaps[2],0,0,0,0,cliprect,color_base);
+	copybitmap_trans(bitmap,tmpbitmaps[1],0,0,0,0,cliprect,color_base); //haircross
+	copybitmap_trans(bitmap,tmpbitmaps[0],0,0,0,0,cliprect,color_base); //sprites
 	return 0;
 }
 
@@ -606,7 +607,7 @@ static READ8_HANDLER( VCU_set_clr_addr_r )
 					if ( ((xpos+x)<256) && ((ypos+y)<256) )
 						*BITMAP_ADDR16(tmpbitmaps[plane], ypos+y, xpos+x) = col;
 
-						bits+=2;
+					bits+=2;
 				}
 			}
 		}
@@ -1041,7 +1042,7 @@ static INPUT_PORTS_START( mazerbla )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 	PORT_START("DSW0")	/* Strobe 1: Dip Switches 28-35*/
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x03, "6" )
 	PORT_DIPSETTING(	0x02, "5" )
 	PORT_DIPSETTING(	0x01, "4" )
@@ -1051,12 +1052,12 @@ static INPUT_PORTS_START( mazerbla )
 	PORT_DIPSETTING(	0x08, "2.0 seconds" )
 	PORT_DIPSETTING(	0x04, "2.5 seconds" )
 	PORT_DIPSETTING(	0x00, "3.0 seconds" )
-	PORT_DIPNAME( 0x30, 0x00, "Number of points for extra frezze & first life" )
+	PORT_DIPNAME( 0x30, 0x30, "Number of points for extra frezze & first life" )
 	PORT_DIPSETTING(	0x30, "20000" )
 	PORT_DIPSETTING(	0x20, "25000" )
 	PORT_DIPSETTING(	0x10, "30000" )
 	PORT_DIPSETTING(	0x00, "35000" )
-	PORT_DIPNAME( 0xc0, 0x00, "Number of points for extra life other than first" )
+	PORT_DIPNAME( 0xc0, 0xc0, "Number of points for extra life other than first" )
 	PORT_DIPSETTING(	0xc0, "40000" )
 	PORT_DIPSETTING(	0x80, "50000" )
 	PORT_DIPSETTING(	0x40, "60000" )
@@ -1613,7 +1614,9 @@ static DRIVER_INIT( mazerbla )
 	bknd_col = 0xaa;
 	gfx_rom_bank = 0xff;
 }
+#endif
 
-GAME( 1983, mazerbla, 0,        mazerbla,  mazerbla, mazerbla, ROT0, "Stern", "Mazer Blazer (set 1)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND | GAME_NOT_WORKING )
-GAME( 1983, mazerblaa,mazerbla, mazerbla,  mazerbla, mazerbla, ROT0, "Stern", "Mazer Blazer (set 2)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND | GAME_NOT_WORKING )
-GAME( 1983, greatgun, 0,        greatgun,  greatgun, mazerbla, ROT0, "Stern", "Great Guns", GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )
+
+//GAME( 1983, mazerbla, 0,        mazerbla,  mazerbla, mazerbla, ROT0, "Stern", "Mazer Blazer (set 1)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND | GAME_NOT_WORKING )
+//GAME( 1983, mazerblaa,mazerbla, mazerbla,  mazerbla, mazerbla, ROT0, "Stern", "Mazer Blazer (set 2)", GAME_IMPERFECT_GRAPHICS | GAME_NO_SOUND | GAME_NOT_WORKING )
+//GAME( 1983, greatgun, 0,        greatgun,  greatgun, mazerbla, ROT0, "Stern", "Great Guns", GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING )

@@ -557,12 +557,12 @@ WRITE64_HANDLER( naomi_maple_w )
 	UINT32 old,dat;
 	struct sh4_ddt_dma ddtdata;
 	UINT32 buff[512];
-	UINT32 endflag,port,pattern,length,command,dap,sap,destination;
+	UINT32 endflag,port,pattern,length,command,destination; // sap, dap;
 	UINT32 subcommand;
 	static int jvs_command = 0,jvs_address = 0;
 	int chk;
 	int a;
-	int off,len,func;
+	int off,len; // func;
 
 	reg = decode_reg32_64(space->machine, offset, mem_mask, &shift);
 	dat = (UINT32)(data >> shift);
@@ -605,9 +605,9 @@ WRITE64_HANDLER( naomi_maple_w )
 					//  length = 0x100;
 					destination=buff[1];
 					command=buff[2] & 255;
-					dap=(buff[2] >> 8) & 255;
-					sap=(buff[2] >> 16) & 255;
-					func = buff[3];
+//					dap=(buff[2] >> 8) & 255;
+//					sap=(buff[2] >> 16) & 255;
+//					func = buff[3];
 					//buff[0]=0;
 					//if(buff[1] == 0x700)
 					//  printf("%08x %08x",buff[0],buff[2]);
@@ -910,7 +910,7 @@ WRITE64_HANDLER( dc_maple_w )
 	UINT32 old,dat;
 	struct sh4_ddt_dma ddtdata;
 	UINT32 buff[512];
-	UINT32 endflag,port,pattern,length,command,dap,sap,destination;
+	UINT32 endflag,port,pattern,length,command,destination;	// dap,sap;
 
 	reg = decode_reg32_64(space->machine, offset, mem_mask, &shift);
 	dat = (UINT32)(data >> shift);
@@ -953,8 +953,8 @@ WRITE64_HANDLER( dc_maple_w )
 					//  length = 0x100;
 					destination=buff[1];
 					command=buff[2] & 255;
-					dap=(buff[2] >> 8) & 255;
-					sap=(buff[2] >> 16) & 255;
+//					dap=(buff[2] >> 8) & 255;
+//					sap=(buff[2] >> 16) & 255;
 					func = buff[3];
 					//buff[0]=0;
 					//if(buff[1] == 0x700)
@@ -1105,14 +1105,14 @@ WRITE64_HANDLER( dc_g1_ctrl_w )
 {
 	int reg;
 	UINT64 shift;
-	UINT32 old,dat;
+	UINT32 dat;	// old;
 	struct sh4_ddt_dma ddtdata;
  	UINT8 *ROM;
  	UINT32 dmaoffset;
 
 	reg = decode_reg32_64(space->machine, offset, mem_mask, &shift);
 	dat = (UINT32)(data >> shift);
-	old = g1bus_regs[reg];
+//	old = g1bus_regs[reg];
 
 	g1bus_regs[reg] = dat; // 5f7400+reg*4=dat
 	mame_printf_verbose("G1CTRL: [%08x=%x] write %" I64FMT "x to %x, mask %" I64FMT "x\n", 0x5f7400+reg*4, dat, data, offset, mem_mask);

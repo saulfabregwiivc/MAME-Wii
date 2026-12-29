@@ -136,7 +136,7 @@ static INPUT_PORTS_START( rollrace )
 	PORT_DIPSETTING( 	0x80, DEF_STR( On ) )	/* to 'static' objects */
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING( 	0x00, "2" )
 	PORT_DIPSETTING( 	0x01, "3" )
 	PORT_DIPSETTING( 	0x02, "5" )
@@ -245,6 +245,7 @@ static MACHINE_DRIVER_START( rollrace )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.10)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( rollace2 )
 
 	/* basic machine hardware */
@@ -253,14 +254,14 @@ static MACHINE_DRIVER_START( rollace2 )
 	MDRV_SCREEN_MODIFY("screen")
 	MDRV_SCREEN_VISIBLE_AREA(0,255-24,16, 255-16)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( fightrol )
 	ROM_REGION( 0x10000, "maincpu",0 )
 	ROM_LOAD( "4.8k", 0x0000, 0x2000, CRC(efa2f430) SHA1(6aeb2a41e4fba97a0ac1b24fe5437e25b6c6b6c5) )
@@ -307,6 +308,7 @@ ROM_START( fightrol )
 	ROM_REGION( 0x10000,"audiocpu",0 )
 	ROM_LOAD( "8.6f", 0x0000, 0x1000, CRC(6ec3c545) SHA1(1a2477b9e1563734195b0743f5dbbb005e06022e) )
 ROM_END
+#endif
 
 ROM_START( rollace )
 	ROM_REGION( 0x10000, "maincpu",0 )
@@ -355,6 +357,7 @@ ROM_START( rollace )
 	ROM_LOAD( "8.6f", 0x0000, 0x1000, CRC(6ec3c545) SHA1(1a2477b9e1563734195b0743f5dbbb005e06022e) )
 ROM_END
 
+#if 0
 ROM_START( rollace2 )
 	ROM_REGION( 0x10000, "maincpu",0 )
 	ROM_LOAD( "8k.764", 0x0000, 0x2000, CRC(a7abff82) SHA1(d49635f98b28b2b5e2833d25b0961addac2c3e6f) )
@@ -402,8 +405,9 @@ ROM_START( rollace2 )
 	ROM_REGION( 0x10000,"audiocpu",0 )
 	ROM_LOAD( "8.6f", 0x0000, 0x1000, CRC(6ec3c545) SHA1(1a2477b9e1563734195b0743f5dbbb005e06022e) )
 ROM_END
+#endif
 
 
-GAME( 1983, fightrol, 0,        rollrace, rollrace, 0, ROT270, "[Kaneko] (Taito license)", "Fighting Roller", GAME_IMPERFECT_SOUND )
+//GAME( 1983, fightrol, 0,        rollrace, rollrace, 0, ROT270, "[Kaneko] (Taito license)", "Fighting Roller", GAME_IMPERFECT_SOUND )
 GAME( 1983, rollace,  fightrol, rollrace, rollrace, 0, ROT270, "[Kaneko] (Williams license)", "Roller Aces (set 1)", GAME_IMPERFECT_SOUND )
-GAME( 1983, rollace2, fightrol, rollace2, rollrace, 0, ROT90,  "[Kaneko] (Williams license)", "Roller Aces (set 2)", GAME_IMPERFECT_SOUND )
+//GAME( 1983, rollace2, fightrol, rollace2, rollrace, 0, ROT90,  "[Kaneko] (Williams license)", "Roller Aces (set 2)", GAME_IMPERFECT_SOUND )

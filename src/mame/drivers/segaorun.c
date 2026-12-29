@@ -668,7 +668,7 @@ static INPUT_PORTS_START( outrun )
 //  PORT_DIPSETTING(    0x00, DEF_STR( Unused ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( outrundx )
 	PORT_INCLUDE( outrun_generic )
 
@@ -681,7 +681,7 @@ static INPUT_PORTS_START( outrundx )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 	PORT_DIPUNUSED_DIPLOC( 0x04, IP_ACTIVE_LOW, "SWB:3" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( toutrun ) /* This is used by the Outrun to Turbo Outrun conversion kit */
 	PORT_INCLUDE( outrun_generic )
@@ -948,6 +948,7 @@ ROM_END
      CPU BD   837-6063-02
      VIDEO BD 837-6064-02
 */
+#if 0
 ROM_START( outrunra )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10380a.133", 0x000000, 0x10000, CRC(434fadbc) SHA1(83c861d331e69ef4f2452c313ae4b5ea9d8b7948) )
@@ -1001,7 +1002,7 @@ ROM_START( outrunra )
 	ROM_LOAD( "opr-10188.71", 0x50000, 0x08000, CRC(bad30ad9) SHA1(f70dd3a6362c314adef313b064102f7a250401c8) )
 	ROM_RELOAD(               0x58000, 0x08000 )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Outrun
     CPU: 68000
@@ -1009,7 +1010,7 @@ ROM_END
      CPU BD   837-6063-??
      VIDEO BD 837-6064-01
 */
-
+#if 0
 ROM_START( outruno )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-10380.133", 0x000000, 0x10000, CRC(e339e87a) SHA1(ac319cdafb156adcf6be29ae1b82d46d3048022e) )
@@ -1087,7 +1088,7 @@ ROM_START( outruno )
 	ROM_LOAD( "opr-10188.71", 0x50000, 0x08000, CRC(bad30ad9) SHA1(f70dd3a6362c314adef313b064102f7a250401c8) )
 	ROM_RELOAD(               0x58000, 0x08000 )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Outrun Deluxe
     CPU: 68000
@@ -1095,7 +1096,7 @@ ROM_END
      CPU BD   837-6063
      VIDEO BD 837-6064-01
 */
-
+#if 0
 ROM_START( outrundx )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
         /* Earlier version of CPU BD?? uses half size eproms compared to the above sets */
@@ -1182,7 +1183,7 @@ ROM_START( outrundx )
 	ROM_LOAD( "opr-10188.71", 0x50000, 0x08000, CRC(bad30ad9) SHA1(f70dd3a6362c314adef313b064102f7a250401c8) )
 	ROM_RELOAD(               0x58000, 0x08000 )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Outrun (bootleg)
 
@@ -1215,6 +1216,7 @@ ROM_END
 
     Dumped by Corrado Tomaselli
 */
+#if 0
 ROM_START( outrunb )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "a-10.bin", 0x000000, 0x10000, CRC(cddceea2) SHA1(34cb4ca61c941e96e585f3cd2aed79bdde67f8eb) )
@@ -1266,7 +1268,7 @@ ROM_START( outrunb )
 	ROM_LOAD( "a-4.bin", 0x40000, 0x08000, CRC(2a27d0b0) SHA1(018db0e80af37c22c4eb57747093ac3b9faf8931) )
 	ROM_CONTINUE(        0x50000, 0x08000 )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1338,6 +1340,7 @@ ROM_END
      CPU BD   837-6905
      VIDEO BD 837-6906
 */
+#if 0
 ROM_START( toutrun2 )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12410.133", 0x000000, 0x10000, CRC(aa74f3e9) SHA1(2daf6b17317542063c0a40beea5b45c797192591) )
@@ -1394,7 +1397,7 @@ ROM_START( toutrun2 )
 	ROM_LOAD( "opr-12305.70", 0x40000, 0x10000, CRC(ba9ce677) SHA1(056781f92450c902e1d279a02bda28337815cba9) )
 	ROM_LOAD( "opr-12306.71", 0x50000, 0x10000, CRC(e49249fd) SHA1(ff36e4dba4e9d3d354e3dd528edeb50ad9c18ee4) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Turbo Outrun (Cockpit version)
     CPU: FD1094 (317-????) - Manual doesn't state the FD1094 317 number??
@@ -1405,6 +1408,7 @@ ROM_END
     Must set Cabinet Type dipswitch (DSW-B 1&2 to both ON) to Cockpit
     Must set Turbo Switch dipswitch (DSW-B 4 to OFF) to Use Turbo Shifter
 */
+#if 0
 ROM_START( toutrun1 )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12397.133", 0x000000, 0x10000, CRC(e4b57d7d) SHA1(62be55356c82b38ebebcc87a5458e23300019339) )
@@ -1461,7 +1465,7 @@ ROM_START( toutrun1 )
 	ROM_LOAD( "opr-12305.70", 0x40000, 0x10000, CRC(ba9ce677) SHA1(056781f92450c902e1d279a02bda28337815cba9) )
 	ROM_LOAD( "opr-12306.71", 0x50000, 0x10000, CRC(e49249fd) SHA1(ff36e4dba4e9d3d354e3dd528edeb50ad9c18ee4) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Turbo Outrun (Out Run upgrade set)
     CPU: FD1094 (317-0118)
@@ -1469,6 +1473,7 @@ ROM_END
      CPU BD   837-6905-12
      VIDEO BD 837-6906-02
 */
+#if 0
 ROM_START( toutrunu )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-12513.133", 0x000000, 0x10000, CRC(ae8835a5) SHA1(09573964d4f42ac0f08be3682b73e3420df27c6d) )
@@ -1518,7 +1523,7 @@ ROM_START( toutrunu )
 	ROM_LOAD( "opr-12305.70", 0x40000, 0x10000, CRC(ba9ce677) SHA1(056781f92450c902e1d279a02bda28337815cba9) )
 	ROM_LOAD( "opr-12306.71", 0x50000, 0x10000, CRC(e49249fd) SHA1(ff36e4dba4e9d3d354e3dd528edeb50ad9c18ee4) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1581,6 +1586,7 @@ ROM_END
      CPU BD SUPER HANG-ON   837-6278-01 (or 837-6278-03)
      VIDEO BD SUPER HANG-ON 837-6279 (or 837-6279-02, roms would be "OPR")
 */
+#if 0
 ROM_START( shangon3 )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code - protected */
 	ROM_LOAD16_BYTE( "epr-10789.133",  0x000000, 0x10000, CRC(6092c5ce) SHA1(dc010ab6d4dbbcb2f38de9f4f80674e9e1502dea) )
@@ -1635,13 +1641,14 @@ ROM_START( shangon3 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0034.key", 0x0000, 0x2000, CRC(263ca773) SHA1(8e80d69d61cf54fd02b0ca59dd397fa60c713f3d) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Hangon
     CPU: FD1089B (317-0034)
      CPU BD SUPER HANG-ON   837-6278-01 (or 837-6278-03)
      VIDEO BD SUPER HANG-ON 837-6279 (or 837-6279-02, roms would be "OPR")
 */
+#if 0
 ROM_START( shangon2 )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code - protected */
 	ROM_LOAD16_BYTE( "epr-10636a.133", 0x000000, 0x10000, CRC(74a64f4f) SHA1(3266a9a3c68e147bc8626de7ec45b59fd28f9d1d) )
@@ -1696,13 +1703,14 @@ ROM_START( shangon2 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0034.key", 0x0000, 0x2000, CRC(263ca773) SHA1(8e80d69d61cf54fd02b0ca59dd397fa60c713f3d) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Super Hangon
     CPU: FD1089B (317-0034)
      CPU BD SUPER HANG-ON   837-6278-01 (or 837-6278-03)
      VIDEO BD SUPER HANG-ON 837-6279 (or 837-6279-02, roms would be "OPR")
 */
+#if 0
 ROM_START( shangon1 )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code - protected */
 	ROM_LOAD16_BYTE( "ic133", 0x000000, 0x10000, CRC(e52721fe) SHA1(21f0aa14d0cbda3d762bca86efe089646031aef5) ) /* All EPR numbers for this main CPU version are unknown */
@@ -1757,13 +1765,14 @@ ROM_START( shangon1 )
 	ROM_REGION( 0x2000, "fd1089b", 0 ) /* decryption key */
 	ROM_LOAD( "317-0034.key", 0x0000, 0x2000, CRC(263ca773) SHA1(8e80d69d61cf54fd02b0ca59dd397fa60c713f3d) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Limited Edition Hangon
     CPU: 68000 (317-????)
      CPU BD SUPER HANG-ON   837-6278-01 (or 837-6278-03)
      VIDEO BD SUPER HANG-ON 837-6279 (or 837-6279-02, rom would be "OPR")
 */
+#if 0
 ROM_START( shangonle )
 	ROM_REGION( 0x60000, "maincpu", 0 ) /* 68000 code  */
 	ROM_LOAD16_BYTE( "epr-13944.133", 0x000000, 0x10000, CRC(989a80db) SHA1(5026e5cf52d4fd85a0bab6c4ea7a34cf266b2a3b) )
@@ -1815,8 +1824,7 @@ ROM_START( shangonle )
 	ROM_LOAD( "epr-10646.69", 0x30000, 0x08000, CRC(473cc411) SHA1(04ca2d047eb59581cd5d76e0ac6eca8b19eef497) )
 	ROM_RELOAD(               0x38000, 0x08000 )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -1831,7 +1839,7 @@ static DRIVER_INIT( outrun )
 	custom_io_w = outrun_custom_io_w;
 }
 
-
+#if 0
 static DRIVER_INIT( outrunb )
 {
 	static const UINT8 memory_map[] = { 0x02,0x00,0x0d,0x10,0x00,0x12,0x0c,0x13,0x08,0x14,0x0f,0x20,0x00,0x00,0x00,0x00 };
@@ -1873,7 +1881,7 @@ static DRIVER_INIT( outrunb )
 	for (i = 0; i < length; i++)
 		byte[i] = BITSWAP8(byte[i], 7,5,6,4,3,2,1,0);
 }
-
+#endif
 
 static DRIVER_INIT( shangon )
 {
@@ -1882,7 +1890,7 @@ static DRIVER_INIT( shangon )
 	custom_io_w = shangon_custom_io_w;
 }
 
-
+#if 0
 static DRIVER_INIT( shangon3 )
 {
 	outrun_generic_init(machine);
@@ -1890,8 +1898,7 @@ static DRIVER_INIT( shangon3 )
 	custom_io_r = shangon_custom_io_r;
 	custom_io_w = shangon_custom_io_w;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -1900,16 +1907,16 @@ static DRIVER_INIT( shangon3 )
  *************************************/
 
 GAMEL(1986, outrun,   0,        outrun,   outrun,   outrun,   ROT0, "Sega",    "Out Run (sitdown/upright, Rev B)", 0, layout_outrun ) /* Upright/Sitdown determined by dipswitch settings */
-GAMEL(1986, outrunra, outrun,   outrun,   outrun,   outrun,   ROT0, "Sega",    "Out Run (sitdown/upright, Rev A)", 0, layout_outrun ) /* Upright/Sitdown determined by dipswitch settings */
-GAMEL(1986, outruno,  outrun,   outrun,   outrun,   outrun,   ROT0, "Sega",    "Out Run (sitdown/upright)", 0, layout_outrun ) /* Upright/Sitdown determined by dipswitch settings */
-GAMEL(1986, outrundx, outrun,   outrundx, outrundx, outrun,   ROT0, "Sega",    "Out Run (deluxe sitdown)", 0, layout_outrun )
-GAMEL(1986, outrunb,  outrun,   outrun,   outrun,   outrunb,  ROT0, "bootleg", "Out Run (bootleg)", 0, layout_outrun )
+//GAMEL(1986, outrunra, outrun,   outrun,   outrun,   outrun,   ROT0, "Sega",    "Out Run (sitdown/upright, Rev A)", 0, layout_outrun ) /* Upright/Sitdown determined by dipswitch settings */
+//GAMEL(1986, outruno,  outrun,   outrun,   outrun,   outrun,   ROT0, "Sega",    "Out Run (sitdown/upright)", 0, layout_outrun ) /* Upright/Sitdown determined by dipswitch settings */
+//GAMEL(1986, outrundx, outrun,   outrundx, outrundx, outrun,   ROT0, "Sega",    "Out Run (deluxe sitdown)", 0, layout_outrun )
+//GAMEL(1986, outrunb,  outrun,   outrun,   outrun,   outrunb,  ROT0, "bootleg", "Out Run (bootleg)", 0, layout_outrun )
 GAME( 1987, shangon,  0,        shangon,  shangon,  shangon,  ROT0, "Sega",    "Super Hang-On (sitdown/upright, unprotected)", 0 )
-GAME( 1987, shangon3, shangon,  shangon,  shangon,  shangon3, ROT0, "Sega",    "Super Hang-On (sitdown/upright, FD1089B 317-0034)", 0 )
-GAME( 1987, shangon2, shangon,  shangon,  shangon,  shangon3, ROT0, "Sega",    "Super Hang-On (mini ride-on, Rev A, FD1089B 317-0034)", 0 )
-GAME( 1987, shangon1, shangon,  shangon,  shangon,  shangon3, ROT0, "Sega",    "Super Hang-On (mini ride-on?, FD1089B 317-0034)", GAME_NOT_WORKING ) /* bad program rom */
-GAME( 1991, shangonle,shangon,  shangon,  shangon,  shangon,  ROT0, "Sega",    "Limited Edition Hang-On", 0 )
+//GAME( 1987, shangon3, shangon,  shangon,  shangon,  shangon3, ROT0, "Sega",    "Super Hang-On (sitdown/upright, FD1089B 317-0034)", 0 )
+//GAME( 1987, shangon2, shangon,  shangon,  shangon,  shangon3, ROT0, "Sega",    "Super Hang-On (mini ride-on, Rev A, FD1089B 317-0034)", 0 )
+//GAME( 1987, shangon1, shangon,  shangon,  shangon,  shangon3, ROT0, "Sega",    "Super Hang-On (mini ride-on?, FD1089B 317-0034)", GAME_NOT_WORKING ) /* bad program rom */
+//GAME( 1991, shangonle,shangon,  shangon,  shangon,  shangon,  ROT0, "Sega",    "Limited Edition Hang-On", 0 )
 GAMEL(1989, toutrun,  0,        outrun,   toutrun1, outrun,   ROT0, "Sega",    "Turbo Out Run (cockpit, FD1094 317-0109)", 0, layout_outrun )
-GAMEL(1989, toutrun2, toutrun,  outrun,   toutrun1, outrun,   ROT0, "Sega",    "Turbo Out Run (upright, FD1094 317-unknown)", 0, layout_outrun )
-GAMEL(1989, toutrun1, toutrun,  outrun,   toutrun1, outrun,   ROT0, "Sega",    "Turbo Out Run (cockpit, FD1094 317-unknown)", GAME_NOT_WORKING, layout_outrun ) /* FD1094 CPU not decrypted */
-GAMEL(1989, toutrunu, toutrun,  outrun,   toutrun,  outrun,   ROT0, "Sega",    "Turbo Out Run (Out Run upgrade, FD1094 317-0118)" , 0, layout_outrun )
+//GAMEL(1989, toutrun2, toutrun,  outrun,   toutrun1, outrun,   ROT0, "Sega",    "Turbo Out Run (upright, FD1094 317-unknown)", 0, layout_outrun )
+//GAMEL(1989, toutrun1, toutrun,  outrun,   toutrun1, outrun,   ROT0, "Sega",    "Turbo Out Run (cockpit, FD1094 317-unknown)", GAME_NOT_WORKING, layout_outrun ) /* FD1094 CPU not decrypted */
+//GAMEL(1989, toutrunu, toutrun,  outrun,   toutrun,  outrun,   ROT0, "Sega",    "Turbo Out Run (Out Run upgrade, FD1094 317-0118)" , 0, layout_outrun )

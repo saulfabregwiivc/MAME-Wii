@@ -329,7 +329,7 @@ ADDRESS_MAP_END
 	PORT_DIPSETTING(	0x04, "70K, then every 200K" )	\
 	PORT_DIPSETTING(	0x08, "50000" )					\
 	PORT_DIPSETTING(	0x0c, "100000" )				\
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		\
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )		\
 	PORT_DIPSETTING(	0x30, "2" )						\
 	PORT_DIPSETTING(	0x00, "3" )						\
 	PORT_DIPSETTING(	0x20, "4" )						\
@@ -362,7 +362,7 @@ ADDRESS_MAP_END
 	PORT_DIPSETTING(	0x04, "70K, then every 200K" )	\
 	PORT_DIPSETTING(	0x08, "50000" )					\
 	PORT_DIPSETTING(	0x0c, "100000" )				\
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )		\
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )		\
 	PORT_DIPSETTING(	0x20, "1" )						\
 	PORT_DIPSETTING(	0x30, "2" )						\
 	PORT_DIPSETTING(	0x00, "3" )						\
@@ -418,6 +418,7 @@ static INPUT_PORTS_START( twincobr )
 	TWINCOBR_SYSTEM_INPUTS
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( twincobu )
 	PORT_START("VBLANK")
 	TWINCOBR_VBLANK_INPUT( IP_ACTIVE_HIGH )
@@ -458,7 +459,8 @@ static INPUT_PORTS_START( twincobu )
 	PORT_START("SYSTEM")
 	TWINCOBR_SYSTEM_INPUTS
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( ktiger )
 	PORT_START("VBLANK")
 	TWINCOBR_VBLANK_INPUT( IP_ACTIVE_HIGH )
@@ -483,7 +485,7 @@ static INPUT_PORTS_START( ktiger )
 	PORT_DIPSETTING(	0x04, "50K, then every 150K" )
 	PORT_DIPSETTING(	0x08, "100000" )
 	PORT_DIPSETTING(	0x0c, "No Extend" )
-	PORT_DIPNAME( 0x30, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x30, "2" )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x20, "4" )
@@ -498,6 +500,7 @@ static INPUT_PORTS_START( ktiger )
 	PORT_START("SYSTEM")
 	TWINCOBR_SYSTEM_INPUTS
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( fshark )
 	PORT_START("VBLANK")
@@ -540,6 +543,7 @@ static INPUT_PORTS_START( fshark )
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( skyshark )
 	PORT_START("VBLANK")
 	FSHARK_SYSTEM_INPUTS
@@ -580,7 +584,8 @@ static INPUT_PORTS_START( skyshark )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( hishouza )
 	PORT_START("VBLANK")
 	FSHARK_SYSTEM_INPUTS
@@ -600,6 +605,7 @@ static INPUT_PORTS_START( hishouza )
 	PORT_START("SYSTEM")
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( gulfwar2 )
 	PORT_START("VBLANK")
@@ -803,6 +809,7 @@ ROM_START( twincobr )
 	ROM_LOAD( "82s123.b24",	0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) )	/* tile to sprite priority ?? */
 ROM_END
 
+#if 0
 ROM_START( twincobru )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* Main 68K code */
 	ROM_LOAD16_BYTE( "b30-01", 0x00000, 0x10000, CRC(07f64d13) SHA1(864ce0f9369c40c3ae792fc4ab2444a168214749) )
@@ -847,7 +854,8 @@ ROM_START( twincobru )
 	ROM_LOAD( "82s123.e18",	0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) )	/* sprite attribute (flip/position) ?? */
 	ROM_LOAD( "82s123.b24",	0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) )	/* tile to sprite priority ?? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( ktiger )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* Main 68K code */
 	ROM_LOAD16_BYTE( "b30-01", 0x00000, 0x10000, CRC(07f64d13) SHA1(864ce0f9369c40c3ae792fc4ab2444a168214749) )
@@ -892,6 +900,7 @@ ROM_START( ktiger )
 	ROM_LOAD( "82s123.e18",	0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) )	/* sprite attribute (flip/position) ?? */
 	ROM_LOAD( "82s123.b24",	0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) )	/* tile to sprite priority ?? */
 ROM_END
+#endif
 
 ROM_START( fshark )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* Main 68K code */
@@ -942,6 +951,7 @@ ROM_START( fshark )
 	ROM_LOAD( "b02-23.f28", 0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) ) /* bprom type: 82s123AN - tile to sprite priority ?? */
 ROM_END
 
+#if 0
 ROM_START( skyshark )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* Main 68K code */
 	ROM_LOAD16_BYTE( "b02_18-2.m8", 0x00000, 0x10000, CRC(888e90f3) SHA1(3a40d7e7653cc929af8186e48f272989fb332e14) )
@@ -990,7 +1000,8 @@ ROM_START( skyshark )
 	ROM_LOAD( "b02-22.c21", 0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) ) /* bprom type: 82s123AN - sprite attribute (flip/position) ?? */
 	ROM_LOAD( "b02-23.f28", 0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) ) /* bprom type: 82s123AN - tile to sprite priority ?? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( hishouza )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* Main 68K code */
 	ROM_LOAD16_BYTE( "b02_18.m8", 0x00000, 0x10000, CRC(4444bb94) SHA1(5ff955a5190d1b356187de105cfb8ea181fc1282) )
@@ -1039,7 +1050,8 @@ ROM_START( hishouza )
 	ROM_LOAD( "b02-22.c21", 0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) ) /* bprom type: 82s123AN - sprite attribute (flip/position) ?? */
 	ROM_LOAD( "b02-23.f28", 0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) ) /* bprom type: 82s123AN - tile to sprite priority ?? */
 ROM_END
-
+#endif
+#if 0
 ROM_START( fsharkbt )
 	ROM_REGION( 0x30000, "maincpu", 0 )	/* Main 68K code */
 	ROM_LOAD16_BYTE( "r18",		0x00000, 0x10000, CRC(ef30f563) SHA1(755d6ce4c1e631d7c11d3fab99dae300b6a3452e) )
@@ -1088,6 +1100,7 @@ ROM_START( fsharkbt )
 	ROM_LOAD( "b02-22.c21", 0x220, 0x020, CRC(bc88cced) SHA1(5055362710c0f58823c05fb4c0e0eec638b91e3d) ) /* bprom type: 82s123AN - sprite attribute (flip/position) ?? */
 	ROM_LOAD( "b02-23.f28", 0x240, 0x020, CRC(4fb5df2a) SHA1(506ef2c8e4cf45c256d6831a0a5760732f2de422) ) /* bprom type: 82s123AN - tile to sprite priority ?? */
 ROM_END
+#endif
 
 ROM_START( gulfwar2 )
 	ROM_REGION( 0x40000, "maincpu", 0 )	/* Main 68K code */
@@ -1147,10 +1160,10 @@ static DRIVER_INIT( twincobr )
 
 
 GAME( 1987, twincobr, 0,        twincobr, twincobr, twincobr, ROT270, "[Toaplan] Taito Corporation", "Twin Cobra (World)", 0 )
-GAME( 1987, twincobru,twincobr, twincobr, twincobu, twincobr, ROT270, "[Toaplan] Taito America Corporation (Romstar license)", "Twin Cobra (US)", 0 )
-GAME( 1987, ktiger,   twincobr, twincobr, ktiger,   twincobr, ROT270, "[Toaplan] Taito Corporation", "Kyukyoku Tiger (Japan)", 0 )
+//GAME( 1987, twincobru,twincobr, twincobr, twincobu, twincobr, ROT270, "[Toaplan] Taito America Corporation (Romstar license)", "Twin Cobra (US)", 0 )
+//GAME( 1987, ktiger,   twincobr, twincobr, ktiger,   twincobr, ROT270, "[Toaplan] Taito Corporation", "Kyukyoku Tiger (Japan)", 0 )
 GAME( 1987, fshark,   0,        twincobr, fshark,   twincobr, ROT270, "[Toaplan] Taito Corporation", "Flying Shark (World)", 0 )
-GAME( 1987, skyshark, fshark,   twincobr, skyshark, twincobr, ROT270, "[Toaplan] Taito America Corporation (Romstar license)", "Sky Shark (US)", 0 )
-GAME( 1987, hishouza, fshark,   twincobr, hishouza, twincobr, ROT270, "[Toaplan] Taito Corporation", "Hishou Zame (Japan)", 0 )
-GAME( 1987, fsharkbt, fshark,   twincobr, skyshark, twincobr, ROT270, "bootleg", "Flying Shark (bootleg)", 0 )
+//GAME( 1987, skyshark, fshark,   twincobr, skyshark, twincobr, ROT270, "[Toaplan] Taito America Corporation (Romstar license)", "Sky Shark (US)", 0 )
+//GAME( 1987, hishouza, fshark,   twincobr, hishouza, twincobr, ROT270, "[Toaplan] Taito Corporation", "Hishou Zame (Japan)", 0 )
+//GAME( 1987, fsharkbt, fshark,   twincobr, skyshark, twincobr, ROT270, "bootleg", "Flying Shark (bootleg)", 0 )
 GAME( 1991, gulfwar2, 0,        twincobr, gulfwar2, twincobr, ROT270, "Comad", "Gulf War II", 0 )

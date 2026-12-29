@@ -27,6 +27,7 @@ TODO:
 - interrupts (sources) - valid levels 4,5,6(hop empty?)
 
 *****************************************************************/
+#if 0
 
 #include "driver.h"
 #include "deprecat.h"
@@ -280,5 +281,7 @@ ROM_START( parentj )
 	ROM_REGION( 0x2dd, "misc", 0 )
 	ROM_LOAD( "ampal22v10a-0233.c42", 0x000, 0x2dd, CRC(0c030a81) SHA1(0f8198df2cb046683d2db9ac8e609cdff53083ed) )
 ROM_END
+#endif
 
-GAME( 1989, parentj,  0,        parentj,  parentj,  0, 		 ROT0,    "Taito", "Parent Jack", GAME_NOT_WORKING)
+
+//GAME( 1989, parentj,  0,        parentj,  parentj,  0, 		 ROT0,    "Taito", "Parent Jack", GAME_NOT_WORKING)

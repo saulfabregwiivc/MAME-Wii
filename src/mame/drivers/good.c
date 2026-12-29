@@ -29,6 +29,7 @@ Silk screened under the roms:
    grp-04 - GRP-04
 voice.rom - VOICE ROM
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -298,5 +299,7 @@ ROM_START( good )
 	ROM_LOAD16_BYTE( "grp-03", 0x40000, 0x20000, CRC(41da3bf4) SHA1(e7d1973951d4470fd2e0fa3c4690633219b71c06) )
 	ROM_LOAD16_BYTE( "grp-04", 0x40001, 0x20000, CRC(83dbbb52) SHA1(e597f3cbb54b5cdf2230ea6318f970319061e31b) )
 ROM_END
+#endif
 
-GAME( 1998, good,0,good,good,0, ROT0,  "<unknown>", "Good (Korea)", 0 )
+
+//GAME( 1998, good,0,good,good,0, ROT0,  "<unknown>", "Good (Korea)", 0 )

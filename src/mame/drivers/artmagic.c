@@ -531,12 +531,12 @@ static INPUT_PORTS_START( cheesech )
 
 	PORT_START("300004")
 	PORT_DIPUNUSED_DIPLOC( 0x0001, 0x0001, "SWB:8" )		/* Listed as "Unused" */
-	PORT_DIPNAME( 0x0006, 0x0004, DEF_STR( Language ) )		PORT_DIPLOCATION("SWB:6,7")
+	PORT_DIPNAME( 0x0006, 0x0002, DEF_STR( Language ) )		PORT_DIPLOCATION("SWB:6,7")
 	PORT_DIPSETTING(      0x0000, DEF_STR( French ) )
 	PORT_DIPSETTING(      0x0002, DEF_STR( Italian ) )
 	PORT_DIPSETTING(      0x0004, DEF_STR( English ) )
 	PORT_DIPSETTING(      0x0006, DEF_STR( German ) )
-	PORT_DIPNAME( 0x0018, 0x0018, DEF_STR( Lives ))			PORT_DIPLOCATION("SWB:4,5")
+	PORT_DIPNAME( 0x0018, 0x0010, DEF_STR( Lives ))			PORT_DIPLOCATION("SWB:4,5")
 	PORT_DIPSETTING(      0x0008, "3" )
 	PORT_DIPSETTING(      0x0018, "4" )
 	PORT_DIPSETTING(      0x0000, "5" )
@@ -688,14 +688,14 @@ static INPUT_PORTS_START( stonebal )
 	PORT_BIT( 0xff00, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( stoneba2 )
 	PORT_INCLUDE(stonebal)
 
 	PORT_MODIFY("300006")
 	PORT_DIPUNUSED_DIPLOC( 0x0080, 0x0080, "SWB:8" )		/* Listed as "Unused" */
 INPUT_PORTS_END
-
+#endif
 
 /*************************************
  *
@@ -844,7 +844,7 @@ ROM_START( stonebal )
 	ROM_LOAD( "u1801.bin", 0x00000, 0x80000, CRC(d98f7378) SHA1(700df7f29c039b96791c2704a67f01a722dc96dc) )
 ROM_END
 
-
+#if 0
 ROM_START( stonebal2 )
 	ROM_REGION( 0x80000, "maincpu", 0 )	/* 64k for 68000 code */
 	ROM_LOAD16_BYTE( "u102.bin", 0x00000, 0x40000, CRC(b3c4f64f) SHA1(6327e9f3cd9deb871a6910cf1f006c8ee143e859) )
@@ -857,7 +857,7 @@ ROM_START( stonebal2 )
 	ROM_REGION( 0x80000, "oki", 0 )
 	ROM_LOAD( "u1801.bin", 0x00000, 0x80000, CRC(d98f7378) SHA1(700df7f29c039b96791c2704a67f01a722dc96dc) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -935,4 +935,4 @@ static DRIVER_INIT( stonebal )
 GAME( 1993, ultennis, 0,        artmagic, ultennis, ultennis, ROT0, "Art & Magic", "Ultimate Tennis",		 GAME_SUPPORTS_SAVE )
 GAME( 1994, cheesech, 0,        cheesech, cheesech, cheesech, ROT0, "Art & Magic", "Cheese Chase",			 GAME_SUPPORTS_SAVE )
 GAME( 1994, stonebal, 0,        stonebal, stonebal, stonebal, ROT0, "Art & Magic", "Stone Ball (4 Players)", GAME_SUPPORTS_SAVE )
-GAME( 1994, stonebal2,stonebal, stonebal, stoneba2, stonebal, ROT0, "Art & Magic", "Stone Ball (2 Players)", GAME_SUPPORTS_SAVE )
+//GAME( 1994, stonebal2,stonebal, stonebal, stoneba2, stonebal, ROT0, "Art & Magic", "Stone Ball (2 Players)", GAME_SUPPORTS_SAVE )

@@ -52,14 +52,13 @@ static UINT8			keypad_select;
 static UINT8			bitlatch[10];
 
 static UINT32 *ram_base;
+#if 0
 static UINT32 *zpram;
 static size_t zpram_size;
-static UINT8 cmos_protected;
-
 static UINT32 *linkram;
-
+#endif
+static UINT8 cmos_protected;
 static emu_timer *timer[2];
-
 static UINT32 *tms32031_control;
 
 
@@ -155,13 +154,13 @@ static WRITE32_HANDLER( cmos_protect_w )
  *  (Zeus 2 only)
  *
  *************************************/
-
+#if 0
 static READ32_DEVICE_HANDLER( zeus2_timekeeper_r )
 {
 	return timekeeper_r(device, offset) | 0xffffff00;
 }
-
-
+#endif
+#if 0
 static WRITE32_DEVICE_HANDLER( zeus2_timekeeper_w )
 {
 	if (bitlatch[2] && !cmos_protected)
@@ -170,14 +169,14 @@ static WRITE32_DEVICE_HANDLER( zeus2_timekeeper_w )
 		logerror("%s:zeus2_timekeeper_w with bitlatch[2] = %d, cmos_protected = %d\n", cpuexec_describe_context(device->machine), bitlatch[2], cmos_protected);
 	cmos_protected = TRUE;
 }
-
-
+#endif
+#if 0
 static READ32_HANDLER( zpram_r )
 {
 	return zpram[offset] | 0xffffff00;
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( zpram_w )
 {
 	if (bitlatch[2])
@@ -185,7 +184,7 @@ static WRITE32_HANDLER( zpram_w )
 	else
 		logerror("%06X:zpram_w with bitlatch[2] = %d\n", cpu_get_pc(space->cpu), bitlatch[2]);
 }
-
+#endif
 
 
 /*************************************
@@ -193,7 +192,7 @@ static WRITE32_HANDLER( zpram_w )
  *  NVRAM handler (Zeus 2 only)
  *
  *************************************/
-
+#if 0
 static NVRAM_HANDLER( midzeus2 )
 {
 	if (read_or_write)
@@ -203,8 +202,7 @@ static NVRAM_HANDLER( midzeus2 )
 	else
 		memset(zpram, 0xff, zpram_size);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -316,14 +314,14 @@ static WRITE32_HANDLER( bitlatches_w )
  *  7-segment LED controls
  *
  *************************************/
-
+#if 0
 static READ32_HANDLER( crusnexo_leds_r )
 {
 	/* reads appear to just be for synchronization */
 	return ~0;
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( crusnexo_leds_w )
 {
 	int bit, led;
@@ -357,7 +355,7 @@ static WRITE32_HANDLER( crusnexo_leds_w )
 			break;
 	}
 }
-
+#endif
 
 /*************************************
  *
@@ -367,7 +365,7 @@ static WRITE32_HANDLER( crusnexo_leds_w )
 
 // read 8d0003, check bit 1, skip some stuff if 0
 // write junk to 9e0000
-
+#if 0
 static READ32_HANDLER( linkram_r )
 {
 	logerror("%06X:unknown_8a000_r(%02X)\n", cpu_get_pc(space->cpu), offset);
@@ -377,13 +375,14 @@ static READ32_HANDLER( linkram_r )
 		return 0xffffffff;
 	return linkram[offset];
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( linkram_w )
 {
 	logerror("%06X:unknown_8a000_w(%02X) = %08X\n", cpu_get_pc(space->cpu),  offset, data);
 	COMBINE_DATA(&linkram[offset]);
 }
-
+#endif
 
 
 /*************************************
@@ -431,13 +430,12 @@ static WRITE32_HANDLER( tms32031_control_w )
 }
 
 
-
 /*************************************
  *
  *  49-way joystick handling
  *
  *************************************/
-
+#if 0
 static CUSTOM_INPUT( custom_49way_r )
 {
 	static const UINT8 translate49[7] = { 0x8, 0xc, 0xe, 0xf, 0x3, 0x1, 0x0 };
@@ -445,15 +443,15 @@ static CUSTOM_INPUT( custom_49way_r )
 	const char *namey = namex + strlen(namex) + 1;
 	return (translate49[input_port_read(field->port->machine, namey) >> 4] << 4) | translate49[input_port_read(field->port->machine, namex) >> 4];
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( keypad_select_w )
 {
 	if (offset == 1)
 		keypad_select = data;
 }
-
-
+#endif
+#if 0
 static CUSTOM_INPUT( keypad_r )
 {
 	UINT32 bits = input_port_read(field->port->machine, (const char *)param);
@@ -465,7 +463,7 @@ static CUSTOM_INPUT( keypad_r )
 	}
 	return bits;
 }
-
+#endif
 
 
 /*************************************
@@ -473,7 +471,7 @@ static CUSTOM_INPUT( keypad_r )
  *  Analog input handling
  *
  *************************************/
-
+#if 0
 static READ32_HANDLER( analog_r )
 {
 	static const char * const tags[] = { "ANALOG0", "ANALOG1", "ANALOG2", "ANALOG3" };
@@ -481,13 +479,13 @@ static READ32_HANDLER( analog_r )
 		logerror("%06X:analog_r(%X)\n", cpu_get_pc(space->cpu), offset);
 	return input_port_read(space->machine, tags[offset & 3]);
 }
-
-
+#endif
+#if 0
 static WRITE32_HANDLER( analog_w )
 {
 	/* 16 writes to the location before a read */
 }
-
+#endif
 
 
 /*************************************
@@ -592,7 +590,7 @@ static ADDRESS_MAP_START( zeus_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xa00000, 0xffffff) AM_ROM AM_REGION("user1", 0)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( zeus2_map, ADDRESS_SPACE_PROGRAM, 32 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x000000, 0x03ffff) AM_RAM AM_BASE(&ram_base)
@@ -610,7 +608,7 @@ static ADDRESS_MAP_START( zeus2_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0xa00000, 0xbfffff) AM_ROM AM_REGION("user1", 0)
 	AM_RANGE(0xc00000, 0xffffff) AM_ROMBANK(1) AM_REGION("user2", 0)
 ADDRESS_MAP_END
-
+#endif
 /*
 
     mk4:
@@ -857,7 +855,7 @@ static INPUT_PORTS_START( invasn )
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, 1.0, 0.0, 0) PORT_SENSITIVITY(70) PORT_KEYDELTA(10) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( crusnexo )
 	PORT_START("DIPS")		/* DS1 */
  	PORT_DIPNAME( 0x001f, 0x001f, "Country Code" )
@@ -978,8 +976,8 @@ static INPUT_PORTS_START( crusnexo )
 	PORT_START("ANALOG0")
 	PORT_BIT( 0xff, 0x00, IPT_UNUSED )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( thegrid )
 	PORT_START("DIPS")		/* DS1 */
  	PORT_DIPNAME( 0x0001, 0x0001, "Show Blood" )
@@ -1094,7 +1092,7 @@ static INPUT_PORTS_START( thegrid )
 	PORT_START("49WAYY")
 	PORT_BIT( 0xff, 0x38, IPT_AD_STICK_Y ) PORT_MINMAX(0x00,0x6f) PORT_SENSITIVITY(100) PORT_KEYDELTA(10)
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -1128,7 +1126,7 @@ static MACHINE_DRIVER_START( midzeus )
 	MDRV_IMPORT_FROM(dcs2_audio_2104)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( midzeus2 )
 
 	/* basic machine hardware */
@@ -1153,7 +1151,7 @@ static MACHINE_DRIVER_START( midzeus2 )
 
 	MDRV_M48T35_ADD( "m48t35" )
 MACHINE_DRIVER_END
-
+#endif
 
 
 /*************************************
@@ -1180,6 +1178,7 @@ ROM_START( mk4 )
 	ROM_LOAD32_WORD( "mk4_l2.u17", 0x0c00002, 0x200000, CRC(3a1a082c) SHA1(5f8e8ce760d8ebadd1240ef08f1382a37cf11d0b) ) /* Some PCBs may have all MASK ROMs instead.      */
 ROM_END
 
+#if 0
 ROM_START( mk4a )
 	ROM_REGION16_LE( 0x1000000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD16_BYTE( "mk4_l2.u2", 0x000000, 0x100000, CRC(f9d410b4) SHA1(49bcacf83430ed26c08789b2f3ed9f946c3a0e5e) ) /* Labeled as v2.0, rom type M27C800 */
@@ -1197,6 +1196,7 @@ ROM_START( mk4a )
 	ROM_LOAD32_WORD( "mk4_l2.u16", 0x0c00000, 0x200000, CRC(24371d57) SHA1(c90134b17c23a182d391d1679bf457d251e641f7) )
 	ROM_LOAD32_WORD( "mk4_l2.u17", 0x0c00002, 0x200000, CRC(3a1a082c) SHA1(5f8e8ce760d8ebadd1240ef08f1382a37cf11d0b) )
 ROM_END
+#endif
 
 ROM_START( invasnab ) /* Version 5.0 Program roms, v4.0 Graphics roms, v2.0 Sound roms */
 	ROM_REGION16_LE( 0x1000000, "dcs", ROMREGION_ERASEFF )	/* sound data */
@@ -1218,6 +1218,7 @@ ROM_START( invasnab ) /* Version 5.0 Program roms, v4.0 Graphics roms, v2.0 Soun
 	ROM_LOAD32_WORD( "invasion4.u19", 0x1000002, 0x200000, CRC(89fa6ee5) SHA1(572565e1308142b0b062aa72315c68e928f2419c) )
 ROM_END
 
+#if 0
 ROM_START( invasnv4 ) /* Version 4.0 Program roms & Graphics roms, v2.0 Sound roms */
 	ROM_REGION16_LE( 0x1000000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD16_BYTE( "invasion2.u2", 0x000000, 0x200000, CRC(59d2e1d6) SHA1(994a4311ac4841d4341449c0c7480952b6f3855d) ) /* These four sound roms were labeled as v2.0 */
@@ -1237,7 +1238,8 @@ ROM_START( invasnv4 ) /* Version 4.0 Program roms & Graphics roms, v2.0 Sound ro
 	ROM_LOAD32_WORD( "invasion4.u18", 0x1000000, 0x200000, CRC(6930c656) SHA1(28054ff9a6c6f5764a371f8defe4c1f5730618f3) )
 	ROM_LOAD32_WORD( "invasion4.u19", 0x1000002, 0x200000, CRC(89fa6ee5) SHA1(572565e1308142b0b062aa72315c68e928f2419c) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( crusnexo )
 	ROM_REGION16_LE( 0xc00000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD( "exotica.u2", 0x000000, 0x200000, CRC(d2d54acf) SHA1(2b4d6fda30af807228bb281335939dfb6df9b530) )
@@ -1265,7 +1267,8 @@ ROM_START( crusnexo )
 	ROM_LOAD32_WORD( "exotica.u20", 0x2400000, 0x200000, CRC(4855b68b) SHA1(1f6e557590b2621d0d5c782b95577f1be5cbc51d) )
 	ROM_LOAD32_WORD( "exotica.u21", 0x2400002, 0x200000, CRC(0011b9d6) SHA1(231d768c964a16b905857b0814d758fe93c2eefb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( crusnexoa )
 	ROM_REGION16_LE( 0xc00000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD( "exotica.u2", 0x000000, 0x200000, CRC(d2d54acf) SHA1(2b4d6fda30af807228bb281335939dfb6df9b530) )
@@ -1293,7 +1296,8 @@ ROM_START( crusnexoa )
 	ROM_LOAD32_WORD( "exotica.u20", 0x2400000, 0x200000, CRC(4855b68b) SHA1(1f6e557590b2621d0d5c782b95577f1be5cbc51d) )
 	ROM_LOAD32_WORD( "exotica.u21", 0x2400002, 0x200000, CRC(0011b9d6) SHA1(231d768c964a16b905857b0814d758fe93c2eefb) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( crusnexob )
 	ROM_REGION16_LE( 0xc00000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD( "exotica.u2", 0x000000, 0x200000, CRC(d2d54acf) SHA1(2b4d6fda30af807228bb281335939dfb6df9b530) )
@@ -1321,8 +1325,8 @@ ROM_START( crusnexob )
 	ROM_LOAD32_WORD( "exotica.u20", 0x2400000, 0x200000, CRC(4855b68b) SHA1(1f6e557590b2621d0d5c782b95577f1be5cbc51d) )
 	ROM_LOAD32_WORD( "exotica.u21", 0x2400002, 0x200000, CRC(0011b9d6) SHA1(231d768c964a16b905857b0814d758fe93c2eefb) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( thegrid ) /* Version 1.2 Program roms */
 	ROM_REGION16_LE( 0xc00000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD( "the_grid.u2", 0x000000, 0x400000, CRC(e6a39ee9) SHA1(4ddc62f5d278ea9791205098fa5f018ab1e698b4) )
@@ -1343,8 +1347,8 @@ ROM_START( thegrid ) /* Version 1.2 Program roms */
 	ROM_LOAD32_WORD( "the_grid.u22",   0x1000000, 0x400000, CRC(84c3a8b6) SHA1(de0dcf9daf7ada7a6952b9e29a29571b2aa9d0b2) )
 	ROM_LOAD32_WORD( "the_grid.u23",   0x1000002, 0x400000, CRC(f48ef409) SHA1(79d74b4fe38b06a02ae0351d13d7f0a7ed0f0c87) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( thegrida ) /* Version 1.1 Program roms */
 	ROM_REGION16_LE( 0xc00000, "dcs", ROMREGION_ERASEFF )	/* sound data */
 	ROM_LOAD( "the_grid.u2", 0x000000, 0x400000, CRC(e6a39ee9) SHA1(4ddc62f5d278ea9791205098fa5f018ab1e698b4) )
@@ -1365,7 +1369,7 @@ ROM_START( thegrida ) /* Version 1.1 Program roms */
 	ROM_LOAD32_WORD( "the_grid.u22",   0x1000000, 0x400000, CRC(84c3a8b6) SHA1(de0dcf9daf7ada7a6952b9e29a29571b2aa9d0b2) )
 	ROM_LOAD32_WORD( "the_grid.u23",   0x1000002, 0x400000, CRC(f48ef409) SHA1(79d74b4fe38b06a02ae0351d13d7f0a7ed0f0c87) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -1389,7 +1393,7 @@ static DRIVER_INIT( invasn )
 	memory_install_readwrite32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x9c0000, 0x9c0000, 0, 0, invasn_gun_r, invasn_gun_w);
 }
 
-
+#if 0
 static DRIVER_INIT( crusnexo )
 {
 	dcs2_init(machine, 0, 0);
@@ -1399,15 +1403,15 @@ static DRIVER_INIT( crusnexo )
 	memory_install_readwrite32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x9b0004, 0x9b0007, 0, 0, crusnexo_leds_r, crusnexo_leds_w);
 	memory_install_write32_handler    (cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x8d0009, 0x8d000a, 0, 0, keypad_select_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( thegrid )
 {
 	dcs2_init(machine, 0, 0);
 	midway_ioasic_init(machine, MIDWAY_IOASIC_STANDARD, 474/* or 491 */, 99, NULL);
 	memory_configure_bank(machine, 1, 0, 3, memory_region(machine, "user2"), 0x400000*4);
 }
-
+#endif
 
 
 /*************************************
@@ -1417,11 +1421,11 @@ static DRIVER_INIT( thegrid )
  *************************************/
 
 GAME(  1997, mk4,      0,        midzeus,  mk4,      mk4,      ROT0, "Midway", "Mortal Kombat 4 (version 3.0)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME(  1997, mk4a,     mk4,      midzeus,  mk4,      mk4,      ROT0, "Midway", "Mortal Kombat 4 (version 2.1)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME(  1997, mk4a,     mk4,      midzeus,  mk4,      mk4,      ROT0, "Midway", "Mortal Kombat 4 (version 2.1)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
 GAME(  1999, invasnab, 0,        midzeus,  invasn,   invasn,   ROT0, "Midway", "Invasion - The Abductors (version 5.0)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME(  1999, invasnv4, invasnab, midzeus,  invasn,   invasn,   ROT0, "Midway", "Invasion - The Abductors (version 4.0)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAMEL( 1999, crusnexo, 0,        midzeus2, crusnexo, crusnexo, ROT0, "Midway", "Cruis'n Exotica (version 2.4)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE, layout_crusnexo )
-GAMEL( 1999, crusnexoa,crusnexo, midzeus2, crusnexo, crusnexo, ROT0, "Midway", "Cruis'n Exotica (version 2.0)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE, layout_crusnexo )
-GAMEL( 1999, crusnexob,crusnexo, midzeus2, crusnexo, crusnexo, ROT0, "Midway", "Cruis'n Exotica (version 1.6)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE, layout_crusnexo )
-GAME(  2001, thegrid,  0,        midzeus2, thegrid,  thegrid,  ROT0, "Midway", "The Grid (version 1.2)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME(  2001, thegrida, thegrid,  midzeus2, thegrid,  thegrid,  ROT0, "Midway", "The Grid (version 1.1)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME(  1999, invasnv4, invasnab, midzeus,  invasn,   invasn,   ROT0, "Midway", "Invasion - The Abductors (version 4.0)", GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAMEL( 1999, crusnexo, 0,        midzeus2, crusnexo, crusnexo, ROT0, "Midway", "Cruis'n Exotica (version 2.4)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE, layout_crusnexo )
+//GAMEL( 1999, crusnexoa,crusnexo, midzeus2, crusnexo, crusnexo, ROT0, "Midway", "Cruis'n Exotica (version 2.0)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE, layout_crusnexo )
+//GAMEL( 1999, crusnexob,crusnexo, midzeus2, crusnexo, crusnexo, ROT0, "Midway", "Cruis'n Exotica (version 1.6)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE, layout_crusnexo )
+//GAME(  2001, thegrid,  0,        midzeus2, thegrid,  thegrid,  ROT0, "Midway", "The Grid (version 1.2)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME(  2001, thegrida, thegrid,  midzeus2, thegrid,  thegrid,  ROT0, "Midway", "The Grid (version 1.1)", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )

@@ -296,10 +296,11 @@
 static UINT8 input_mux;
 static UINT8 last_op4;
 
+#if 0
 static UINT8 nflfoot_serial_out_active;
 static UINT8 nflfoot_serial_out_bits;
 static UINT8 nflfoot_serial_out_numbits;
-
+#endif
 static UINT8 nflfoot_serial_in_active;
 static UINT16 nflfoot_serial_in_bits;
 static UINT8 nflfoot_serial_in_numbits;
@@ -430,7 +431,7 @@ static WRITE8_HANDLER( journey_op4_w )
  *  Discs of Tron I/O ports
  *
  *************************************/
-
+#if 0
 static WRITE8_HANDLER( dotron_op4_w )
 {
 	/*
@@ -492,8 +493,7 @@ static WRITE8_HANDLER( dotron_op4_w )
 	/* bits 3-0 = MD3-0 connected to squawk n talk (J1-4,3,2,1) */
 	squawkntalk_data_w(space, offset, data);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -511,7 +511,7 @@ WRITE8_DEVICE_HANDLER( mcr_ipu_sio_transmit )
 	nflfoot_serial_in_numbits = 10;
 }
 
-
+#if 0
 static READ8_HANDLER( nflfoot_ip2_r )
 {
 	/* bit 7 = J3-2 on IPU board = TXDA on SIO */
@@ -530,8 +530,8 @@ static READ8_HANDLER( nflfoot_ip2_r )
 		logerror("%04X:ip2_r = %02X\n", cpu_get_pc(space->cpu), val);
 	return val;
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( nflfoot_op4_w )
 {
 	const device_config *sio = devtag_get_device(space->machine, "ipu_sio");
@@ -575,8 +575,7 @@ static WRITE8_HANDLER( nflfoot_op4_w )
 	/* bits 3-0 = MD3-0 connected to squawk n talk (J1-4,3,2,1) */
 	squawkntalk_data_w(space, offset, data);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -698,13 +697,15 @@ ADDRESS_MAP_END
  *************************************/
 
 /* address map verified from schematics */
+#if 0
 static ADDRESS_MAP_START( ipu_91695_map, ADDRESS_SPACE_PROGRAM, 8 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
 	AM_RANGE(0xe000, 0xffff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 /* I/O verified from schematics */
+#if 0
 static ADDRESS_MAP_START( ipu_91695_portmap, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_UNMAP_HIGH
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -715,7 +716,7 @@ static ADDRESS_MAP_START( ipu_91695_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x10, 0x13) AM_MIRROR(0xe0) AM_WRITE(mcr_ipu_laserdisk_w)
 	AM_RANGE(0x1c, 0x1f) AM_MIRROR(0xe0) AM_READWRITE(mcr_ipu_watchdog_r, mcr_ipu_watchdog_w)
 ADDRESS_MAP_END
-
+#endif
 
 
 /*************************************
@@ -811,6 +812,7 @@ INPUT_PORTS_END
 
 
 /* verified from wiring diagram, plus DIP switches from manual */
+#if 0
 static INPUT_PORTS_START( kickc )
 	PORT_START("SSIO.IP0")	/* J4 1-8 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -848,7 +850,7 @@ static INPUT_PORTS_START( kickc )
 	PORT_START("DIAL2")
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(3) PORT_KEYDELTA(50) PORT_REVERSE PORT_COCKTAIL
 INPUT_PORTS_END
-
+#endif
 
 /* verified from wiring diagram, plus DIP switches from manual */
 static INPUT_PORTS_START( shollow )
@@ -1346,6 +1348,7 @@ static INPUT_PORTS_START( dotron )
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(100) PORT_KEYDELTA(10)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( dotrone )
 	PORT_INCLUDE(dotron)
 
@@ -1354,9 +1357,10 @@ static INPUT_PORTS_START( dotrone )
 	PORT_DIPSETTING(    0x00, "Environmental" )
 	PORT_DIPSETTING(    0x80, DEF_STR( Upright ) )
 INPUT_PORTS_END
-
+#endif
 
 /* verified from wiring diagram, plus DIP switches from manual */
+#if 0
 static INPUT_PORTS_START( nflfoot )
 	PORT_START("SSIO.IP0")	/* J4 1-8 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
@@ -1400,7 +1404,7 @@ static INPUT_PORTS_START( nflfoot )
 	PORT_START("SSIO.DIP")
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 /* "wiring diagram was not available at time of publication" according to the manual */
 /* DIPs verified from the manual */
@@ -1595,15 +1599,17 @@ MACHINE_DRIVER_END
 
 
 /* 91490 CPU board plus 90908/90913/91483 sound board plus Squawk n' Talk sound board */
+#if 0
 static MACHINE_DRIVER_START( mcr_91490_snt )
 
 	/* basic machine hardware */
 	MDRV_IMPORT_FROM(mcr_91490)
 	MDRV_IMPORT_FROM(squawk_n_talk)
 MACHINE_DRIVER_END
-
+#endif
 
 /* 91490 CPU board plus 90908/90913/91483 sound board plus Squawk n' Talk sound board plus IPU */
+#if 0
 static MACHINE_DRIVER_START( mcr_91490_ipu )
 
 	/* basic machine hardware */
@@ -1621,7 +1627,7 @@ static MACHINE_DRIVER_START( mcr_91490_ipu )
 	MDRV_Z80PIO_ADD("ipu_pio1", nflfoot_pio_intf)
 	MDRV_Z80SIO_ADD("ipu_sio", 7372800/2 /* same as "ipu" */, nflfoot_sio_intf)
 MACHINE_DRIVER_END
-
+#endif
 
 /* 91490 CPU board plus 90908/90913/91483 sound board plus Turbo Chip Squeak sound board */
 static MACHINE_DRIVER_START( mcr_91490_tcs )
@@ -1698,6 +1704,7 @@ ROM_START( kick )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
 
+#if 0
 ROM_START( kickman )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1200-a-ur.b3",  0x0000, 0x1000, CRC(d8cd9f0f) SHA1(a55f4423d57510256fb9b20b1bded06636c7bd05) )
@@ -1726,7 +1733,8 @@ ROM_START( kickman )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
-
+#endif
+#if 0
 ROM_START( kickc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "1200-a.b3",    0x0000, 0x1000, CRC(22fa42ed) SHA1(3922ce1f13e21cae9ee8d1af58f2bbe83d5eb979) )
@@ -1755,7 +1763,7 @@ ROM_START( kickc )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
-
+#endif
 
 ROM_START( shollow )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1785,6 +1793,7 @@ ROM_START( shollow )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
 
+#if 0
 ROM_START( shollow2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "sh-pro.00",    0x0000, 0x2000, CRC(95e2b800) SHA1(8781295e21e5202288293fb9eb558cb1835b11ea) )
@@ -1812,7 +1821,7 @@ ROM_START( shollow2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
-
+#endif
 /*
   TRON (Set 1 - 8/9)
 */
@@ -1855,7 +1864,7 @@ ROM_END
 /*
   TRON (Set 2 - 6/25)
 */
-
+#if 0
 ROM_START( tron2 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* ROM's located on the Super CPU Board (90010) */
 	ROM_LOAD( "scpu_pga.d2", 0x0000, 0x2000, CRC(5151770b) SHA1(26f4d830de7be228528e462dd628f439629a2641) )
@@ -1890,11 +1899,11 @@ ROM_START( tron2 )
 	ROM_LOAD( "0066-316bx-xxqx.g11.bin", 0x0000, 0x0001, NO_DUMP)
 	ROM_LOAD( "0066-314bx-xxqx.g12.bin", 0x0000, 0x0001, NO_DUMP)
 ROM_END
-
+#endif
 /*
   TRON (Set 3 - 6/17)
 */
-
+#if 0
 ROM_START( tron3 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* ROM's located on the Super CPU Board (90010) */
 	ROM_LOAD( "scpu_pga.d2", 0x0000, 0x2000, CRC(fc33afd7) SHA1(99a2ed972c3db477f35a7162079563367864f207) )
@@ -1929,11 +1938,11 @@ ROM_START( tron3 )
 	ROM_LOAD( "0066-316bx-xxqx.g11.bin", 0x0000, 0x0001, NO_DUMP)
 	ROM_LOAD( "0066-314bx-xxqx.g12.bin", 0x0000, 0x0001, NO_DUMP)
 ROM_END
-
+#endif
 /*
   TRON (Set 4 - 6/16)
 */
-
+#if 0
 ROM_START( tron4 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* ROM's located on the Super CPU Board (90010) */
 	ROM_LOAD( "pga-615.d2",   0x0000, 0x2000, CRC(09d7a95a) SHA1(630f4c43204df0510926c5fc07e0c1b3783cf5e4) )
@@ -1968,7 +1977,7 @@ ROM_START( tron4 )
 	ROM_LOAD( "0066-316bx-xxqx.g11.bin", 0x0000, 0x0001, NO_DUMP)
 	ROM_LOAD( "0066-314bx-xxqx.g12.bin", 0x0000, 0x0001, NO_DUMP)
 ROM_END
-
+#endif
 
 ROM_START( kroozr )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2170,6 +2179,7 @@ ROM_START( tapper )
 	ROM_LOAD( "5784",         0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
 
+#if 0
 ROM_START( tappera )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "pr00_1c.128",   0x00000, 0x4000, CRC(bb060bb0) SHA1(ff5a729e36faea3758c8c7b345a42dd8bb465f44) )
@@ -2200,7 +2210,8 @@ ROM_START( tappera )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "5784",         0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( sutapper )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "5791",         0x0000, 0x4000, CRC(87119cc4) SHA1(155dc1df977a474f3f1bd238d851c2ff8fe1faba) )
@@ -2231,7 +2242,8 @@ ROM_START( sutapper )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "5784",         0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( rbtapper )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rbtpg0.bin",   0x00000, 0x4000, CRC(20b9adf4) SHA1(31b583c98e7c2cecab42223df8b5400004c9f3d3) )
@@ -2262,7 +2274,7 @@ ROM_START( rbtapper )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "5784",         0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
-
+#endif
 
 ROM_START( timber )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2326,6 +2338,7 @@ ROM_START( dotron )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
 
+#if 0
 ROM_START( dotrona )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "aloc-pg0.1c",  0x00000, 0x4000, CRC(40d00195) SHA1(e06a8097f02b9f445df0dd5c0ec13f9a0a1dcd8a) )
@@ -2356,7 +2369,8 @@ ROM_START( dotrona )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dotrone )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "loc-cpu1",     0x00000, 0x4000, CRC(eee31b8c) SHA1(c05ad1d10588a6c1050c608f1a473685ebe4daad) )
@@ -2393,8 +2407,8 @@ ROM_START( dotrone )
 	ROM_LOAD( "82s123.12d",   0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )	/* from shollow, assuming it's the same */
 	ROM_LOAD( "edotlamp.u2",  0x0020, 0x0020, CRC(fb58b867) SHA1(45beb55f2c2e9197f091fc06e9a2f595e57e5c93) )	/* lamp sequencer PROM */
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( nflfoot )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "nflcpupg.1c",  0x00000, 0x4000, CRC(d76a7a41) SHA1(591c1f530469ac2131f2c0fb4c3350546f44c358) )
@@ -2433,7 +2447,7 @@ ROM_START( nflfoot )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "5784",         0x0000, 0x0020, CRC(e1281ee9) SHA1(9ac9b01d24affc0ee9227a4364c4fd8f8290343a) )
 ROM_END
-
+#endif
 
 ROM_START( demoderb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -2561,7 +2575,7 @@ static DRIVER_INIT( mcr_91490 )
 	mcr_sound_init(machine, MCR_SSIO);
 }
 
-
+#if 0
 static DRIVER_INIT( dotrone )
 {
 	mcr_init(machine, 91490, 91464, 91657);
@@ -2569,8 +2583,8 @@ static DRIVER_INIT( dotrone )
 
 	ssio_set_custom_output(4, 0xff, dotron_op4_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( nflfoot )
 {
 	mcr_init(machine, 91490, 91464, 91657);
@@ -2589,7 +2603,7 @@ static DRIVER_INIT( nflfoot )
 	state_save_register_global(machine, nflfoot_serial_in_bits);
 	state_save_register_global(machine, nflfoot_serial_in_numbits);
 }
-
+#endif
 
 static DRIVER_INIT( demoderb )
 {
@@ -2615,16 +2629,16 @@ static DRIVER_INIT( demoderb )
 /* 90009 CPU board + 91399 video gen + 90908 sound I/O */
 GAME( 1981, solarfox, 0,        mcr_90009,     solarfox, solarfox,  ROT90 ^ ORIENTATION_FLIP_Y, "Bally Midway", "Solar Fox (upright)", GAME_SUPPORTS_SAVE )
 GAME( 1981, kick,     0,        mcr_90009,     kick,     kick,      ORIENTATION_SWAP_XY,        "Midway", "Kick (upright)", GAME_SUPPORTS_SAVE )
-GAME( 1981, kickman,  kick,     mcr_90009,     kick,     kick,      ORIENTATION_SWAP_XY,        "Midway", "Kickman (upright)", GAME_SUPPORTS_SAVE )
-GAME( 1981, kickc,    kick,     mcr_90009,     kickc,    kick,      ROT90,                      "Midway", "Kick (cocktail)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, kickman,  kick,     mcr_90009,     kick,     kick,      ORIENTATION_SWAP_XY,        "Midway", "Kickman (upright)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, kickc,    kick,     mcr_90009,     kickc,    kick,      ROT90,                      "Midway", "Kick (cocktail)", GAME_SUPPORTS_SAVE )
 
 /* 90010 CPU board + 91399 video gen + 90913 sound I/O */
 GAME( 1981, shollow,  0,        mcr_90010,     shollow,  mcr_90010, ROT90, "Bally Midway", "Satan's Hollow (set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1981, shollow2, shollow,  mcr_90010,     shollow,  mcr_90010, ROT90, "Bally Midway", "Satan's Hollow (set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1981, shollow2, shollow,  mcr_90010,     shollow,  mcr_90010, ROT90, "Bally Midway", "Satan's Hollow (set 2)", GAME_SUPPORTS_SAVE )
 GAME( 1982, tron,     0,        mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (8/9)", GAME_SUPPORTS_SAVE )
-GAME( 1982, tron2,    tron,     mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (6/25)", GAME_SUPPORTS_SAVE )
-GAME( 1982, tron3,    tron,     mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (6/17)", GAME_SUPPORTS_SAVE )
-GAME( 1982, tron4,    tron,     mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (6/15)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, tron2,    tron,     mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (6/25)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, tron3,    tron,     mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (6/17)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, tron4,    tron,     mcr_90010,     tron,     mcr_90010, ROT90, "Bally Midway", "Tron (6/15)", GAME_SUPPORTS_SAVE )
 GAME( 1982, domino,   0,        mcr_90010,     domino,   mcr_90010, ROT0,  "Bally Midway", "Domino Man", GAME_SUPPORTS_SAVE )
 GAME( 1982, wacko,    0,        mcr_90010,     wacko,    wacko,     ROT0,  "Bally Midway", "Wacko", GAME_SUPPORTS_SAVE )
 GAME( 1984, twotigerc,twotiger, mcr_90010,     twotigrc, mcr_90010, ROT0,  "Bally Midway", "Two Tigers (Tron conversion)", GAME_SUPPORTS_SAVE )
@@ -2640,18 +2654,18 @@ GAME( 1983, journey,  0,        mcr_91475,     journey,  journey,   ROT90, "Ball
 
 /* 91490 CPU board + 91464 video gen + 90913 sound I/O */
 GAME( 1983, tapper,   0,        mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (Budweiser)", GAME_SUPPORTS_SAVE )
-GAME( 1983, tappera,  tapper,   mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (alternate)", GAME_SUPPORTS_SAVE )
-GAME( 1983, sutapper, tapper,   mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (Suntory)", GAME_SUPPORTS_SAVE )
-GAME( 1984, rbtapper, tapper,   mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (Root Beer)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, tappera,  tapper,   mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (alternate)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, sutapper, tapper,   mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (Suntory)", GAME_SUPPORTS_SAVE )
+//GAME( 1984, rbtapper, tapper,   mcr_91490,     tapper,   mcr_91490, ROT0,  "Bally Midway", "Tapper (Root Beer)", GAME_SUPPORTS_SAVE )
 GAME( 1984, timber,   0,        mcr_91490,     timber,   mcr_91490, ROT0,  "Bally Midway", "Timber", GAME_SUPPORTS_SAVE )
 GAME( 1983, dotron,   0,        mcr_91490,     dotron,   mcr_91490, ORIENTATION_FLIP_X, "Bally Midway", "Discs of Tron (Upright)", GAME_SUPPORTS_SAVE )
-GAME( 1983, dotrona,  dotron,   mcr_91490,     dotron,   mcr_91490, ORIENTATION_FLIP_X, "Bally Midway", "Discs of Tron (Upright alternate)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, dotrona,  dotron,   mcr_91490,     dotron,   mcr_91490, ORIENTATION_FLIP_X, "Bally Midway", "Discs of Tron (Upright alternate)", GAME_SUPPORTS_SAVE )
 
 /* 91490 CPU board + 91464 video gen + 91657 sound I/O + Squawk n' Talk */
-GAME( 1983, dotrone,  dotron,   mcr_91490_snt, dotrone,  dotrone,   ORIENTATION_FLIP_X, "Bally Midway", "Discs of Tron (Environmental)", GAME_SUPPORTS_SAVE )
+//GAME( 1983, dotrone,  dotron,   mcr_91490_snt, dotrone,  dotrone,   ORIENTATION_FLIP_X, "Bally Midway", "Discs of Tron (Environmental)", GAME_SUPPORTS_SAVE )
 
 /* 91490 CPU board + 91464 video gen + 91657 sound I/O + Squawk n' Talk + IPU laserdisk interface */
-GAME( 1983, nflfoot,  0,        mcr_91490_ipu, nflfoot,  nflfoot,   ROT0,  "Bally Midway", "NFL Football", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
+//GAME( 1983, nflfoot,  0,        mcr_91490_ipu, nflfoot,  nflfoot,   ROT0,  "Bally Midway", "NFL Football", GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
 
 /* 91490 CPU board + 91464 video gen + 90913 sound I/O + Turbo Chip Squeak */
 GAME( 1984, demoderb, 0,        mcr_91490_tcs, demoderb, demoderb,  ROT0,  "Bally Midway", "Demolition Derby", GAME_SUPPORTS_SAVE )

@@ -323,18 +323,21 @@ static MACHINE_RESET( toaplan2 )
 	m68k_set_reset_callback(cputag_get_cpu(machine, "maincpu"), toaplan2_reset);
 }
 
+#if 0
 static MACHINE_RESET( ghox )
 {
 	MACHINE_RESET_CALL(toaplan2);
 	old_p1_paddle_h = 0;
 	old_p2_paddle_h = 0;
 }
-
+#endif
+#if 0
 static MACHINE_RESET( dogyuun )
 {
 	MACHINE_RESET_CALL(batsugun);
 	mcu_data = 0xffaa;
 }
+#endif
 
 static MACHINE_RESET( vfive )
 {
@@ -375,12 +378,14 @@ static DRIVER_INIT( T2_Z80 )		/* init_t2_Z80(); */
 	register_state_save(machine);
 }
 
+#if 0
 static DRIVER_INIT( T2_Z180 )
 {
 	toaplan2_sub_cpu = CPU_2_HD647180;
 	sub_cpu = cputag_get_cpu(machine, "mcu");
 	register_state_save(machine);
 }
+#endif
 
 static DRIVER_INIT( T2_V25 )
 {
@@ -420,6 +425,7 @@ static DRIVER_INIT( fixeighb )
 	register_state_save(machine);
 }
 
+#if 0
 static DRIVER_INIT( pipibibi )
 {
 	int A;
@@ -502,6 +508,7 @@ static DRIVER_INIT( pipibibi )
 	sub_cpu = cputag_get_cpu(machine, "audiocpu");
 	register_state_save(machine);
 }
+#endif
 
 static DRIVER_INIT( batrider )
 {
@@ -511,6 +518,7 @@ static DRIVER_INIT( batrider )
 	register_state_save(machine);
 }
 
+#if 0
 static DRIVER_INIT( bbakraid )
 {
 	bbakraid_unlimited_ver = 0;
@@ -519,6 +527,7 @@ static DRIVER_INIT( bbakraid )
 	sub_cpu = cputag_get_cpu(machine, "audiocpu");
 	register_state_save(machine);
 }
+#endif
 
 static DRIVER_INIT( bbakradu )
 {
@@ -641,7 +650,7 @@ static WRITE16_HANDLER( toaplan2_v25_coin_word_w )
 	}
 }
 
-
+#if 0
 static WRITE16_HANDLER( shippumd_coin_word_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -654,6 +663,7 @@ static WRITE16_HANDLER( shippumd_coin_word_w )
 		logerror("Writing unknown upper MSB command (%04x) to coin control\n",data & 0xff00);
 	}
 }
+#endif
 
 static READ16_HANDLER( toaplan2_shared_r )
 {
@@ -668,6 +678,7 @@ static WRITE16_HANDLER( toaplan2_shared_w )
 	}
 }
 
+#if 0
 static WRITE16_HANDLER( toaplan2_hd647180_cpu_w )
 {
 	/* Command sent to secondary CPU. Support for HD647180 will be
@@ -686,7 +697,8 @@ static WRITE16_HANDLER( toaplan2_hd647180_cpu_w )
 		}
 	}
 }
-
+#endif
+#if 0
 static CUSTOM_INPUT( c2map_r )
 {
 	/* For Teki Paki hardware */
@@ -701,12 +713,14 @@ static CUSTOM_INPUT( c2map_r )
 
 	return (mcu_data == 0xff) ? 0x01 : 0x00;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( pipibibi_z80_status_r )
 {
 	return toaplan2_shared_ram[0] & 0xff;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( pipibibi_z80_task_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -714,7 +728,8 @@ static WRITE16_HANDLER( pipibibi_z80_task_w )
 		toaplan2_shared_ram[0] = data & 0xff;
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( ghox_p1_h_analog_r )
 {
 	INT8 value, new_value;
@@ -725,7 +740,8 @@ static READ16_HANDLER( ghox_p1_h_analog_r )
 	old_p1_paddle_h = new_value;
 	return value;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( ghox_p2_h_analog_r )
 {
 	INT8 value, new_value;
@@ -736,12 +752,14 @@ static READ16_HANDLER( ghox_p2_h_analog_r )
 	old_p2_paddle_h = new_value;
 	return value;
 }
-
+#endif
+#if 0
 static READ16_HANDLER( ghox_mcu_r )
 {
 	return 0xff;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( ghox_mcu_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -781,7 +799,8 @@ static WRITE16_HANDLER( ghox_mcu_w )
 		}
 	}
 }
-
+#endif
+#if 0
 static READ16_HANDLER( ghox_shared_ram_r )
 {
 	/* Ghox 68K reads data from MCU shared RAM and writes it to main RAM.
@@ -800,7 +819,8 @@ static READ16_HANDLER( ghox_shared_ram_r )
 
 	return toaplan2_shared_ram16[offset] & 0xff;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( ghox_shared_ram_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -808,6 +828,7 @@ static WRITE16_HANDLER( ghox_shared_ram_w )
 		toaplan2_shared_ram16[offset] = data & 0xff;
 	}
 }
+#endif
 
 static READ16_HANDLER( shared_ram_r )
 {
@@ -859,6 +880,7 @@ static READ16_HANDLER( toaplan2_snd_cpu_r )
 	return response;
 }
 
+#if 0
 static WRITE16_HANDLER( dogyuun_snd_cpu_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -868,6 +890,7 @@ static WRITE16_HANDLER( dogyuun_snd_cpu_w )
 	}
 	logerror("PC:%06x Writing command (%04x) to the NEC V25+ secondary CPU port\n",cpu_get_previouspc(space->cpu),mcu_data);
 }
+#endif
 
 static READ16_HANDLER( kbash_snd_cpu_r )
 {
@@ -1312,8 +1335,7 @@ static INTERRUPT_GEN( bbakraid_snd_interrupt )
 	cpu_set_input_line(device, 0, HOLD_LINE);
 }
 
-
-
+#if 0
 static ADDRESS_MAP_START( tekipaki_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x01ffff) AM_ROM
 	AM_RANGE(0x020000, 0x03ffff) AM_ROM							/* extra for Whoopee */
@@ -1332,8 +1354,8 @@ static ADDRESS_MAP_START( tekipaki_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x180060, 0x180061) AM_READ_PORT("IN2")
 	AM_RANGE(0x180070, 0x180071) AM_WRITE(toaplan2_hd647180_cpu_w)
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( ghox_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x040000, 0x040001) AM_READ(ghox_p2_h_analog_r)	/* Paddle 2 */
@@ -1354,8 +1376,8 @@ static ADDRESS_MAP_START( ghox_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x181000, 0x181001) AM_WRITE(toaplan2_coin_word_w)
 	AM_RANGE(0x18100c, 0x18100d) AM_READ_PORT("JMPR")
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( dogyuun_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM
@@ -1389,7 +1411,7 @@ static ADDRESS_MAP_START( dogyuun_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x50000c, 0x50000d) AM_WRITE(toaplan2_1_scroll_reg_data_w)
 	AM_RANGE(0x700000, 0x700001) AM_READ(video_count_r)			/* test bit 8 */
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( kbash_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
@@ -1481,7 +1503,7 @@ static ADDRESS_MAP_START( pipibibs_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x19c034, 0x19c035) AM_READ_PORT("IN2")
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( pipibibi_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x03ffff) AM_ROM
 	AM_RANGE(0x080000, 0x082fff) AM_RAM
@@ -1502,6 +1524,7 @@ static ADDRESS_MAP_START( pipibibi_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x19c030, 0x19c031) AM_READ_PORT("IN1")
 	AM_RANGE(0x19c034, 0x19c035) AM_READ_PORT("IN2")
 ADDRESS_MAP_END
+#endif
 
 #if USE_V25
 // guess, could be wrong
@@ -1709,7 +1732,7 @@ static ADDRESS_MAP_START( snowbro2_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x700034, 0x700035) AM_WRITE(toaplan2_coin_word_w)	/* Coin count/lock */
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( mahoudai_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM
@@ -1734,8 +1757,8 @@ static ADDRESS_MAP_START( mahoudai_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x503000, 0x5031ff) AM_READWRITE(toaplan2_txscrollram16_r, toaplan2_txscrollram16_w) AM_BASE(&toaplan2_txscrollram16) AM_SIZE(&toaplan2_tx_scroll_vram_size)
 	AM_RANGE(0x503200, 0x503fff) AM_RAM
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( shippumd_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 	AM_RANGE(0x100000, 0x10ffff) AM_RAM
@@ -1761,7 +1784,7 @@ static ADDRESS_MAP_START( shippumd_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x503000, 0x5031ff) AM_READWRITE(toaplan2_txscrollram16_r, toaplan2_txscrollram16_w) AM_BASE(&toaplan2_txscrollram16) AM_SIZE(&toaplan2_tx_scroll_vram_size)
 	AM_RANGE(0x503200, 0x503fff) AM_RAM
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( bgaregga_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
@@ -1850,15 +1873,13 @@ static ADDRESS_MAP_START( bbakraid_68k_mem, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x5000c0, 0x5000cf) AM_WRITE(batrider_objectbank_w)
 ADDRESS_MAP_END
 
-
-
 static ADDRESS_MAP_START( sound_z80_mem, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM AM_BASE(&toaplan2_shared_ram)
 	AM_RANGE(0xe000, 0xe001) AM_DEVREADWRITE("ym", ym3812_r, ym3812_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( raizing_sound_z80_mem, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xdfff) AM_RAM AM_BASE(&raizing_shared_ram)
@@ -1866,7 +1887,7 @@ static ADDRESS_MAP_START( raizing_sound_z80_mem, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xe004, 0xe004) AM_DEVREADWRITE("oki", okim6295_r, okim6295_w)
 	AM_RANGE(0xe00e, 0xe00e) AM_WRITE(toaplan2_coin_w)
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( bgaregga_sound_z80_mem, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
@@ -2098,8 +2119,7 @@ static INPUT_PORTS_START( toaplan2 )
 	PORT_BIT( 0xfff0, IP_ACTIVE_HIGH, IPT_UNKNOWN )	/* Unknown/Unused */
 INPUT_PORTS_END
 
-
-
+#if 0
 static INPUT_PORTS_START( tekipaki )
 	PORT_INCLUDE( toaplan2 )
 
@@ -2143,8 +2163,8 @@ static INPUT_PORTS_START( tekipaki )
 	PORT_DIPSETTING(		0x0006, "Taiwan (Spacy Co. Ltd)" )
 	PORT_BIT( 0x0010, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(c2map_r, NULL)
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( ghox )
 	PORT_INCLUDE( toaplan2 )
 
@@ -2160,7 +2180,7 @@ static INPUT_PORTS_START( ghox )
 	PORT_DIPSETTING(		0x0008, "100k only" )
 	PORT_DIPSETTING(		0x0004, "100k and 300k" )
 	PORT_DIPSETTING(		0x0000, "100k and every 200k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2199,8 +2219,8 @@ static INPUT_PORTS_START( ghox )
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(25) PORT_KEYDELTA(15) PORT_PLAYER(2)
 	PORT_BIT( 0xff00, IP_ACTIVE_HIGH, IPT_UNKNOWN )	/* Unknown/Unused */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( dogyuun )
 	PORT_INCLUDE( toaplan2 )
 
@@ -2220,12 +2240,12 @@ static INPUT_PORTS_START( dogyuun )
 
 	PORT_MODIFY("DSWB")
 	/* Difficulty on bit mask 0x0003 - see above */
-	PORT_DIPNAME( 0x000c,	0x0000, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c,	0x0004, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(		0x000c, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x0008, "400k only" )
 	PORT_DIPSETTING(		0x0000, "200k only" )
 	PORT_DIPSETTING(		0x0004, "200k, 400k and 600k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2256,8 +2276,8 @@ static INPUT_PORTS_START( dogyuun )
 //  PORT_DIPSETTING(        0x000b, "Taiwan" )
 	PORT_BIT( 0x0010, IP_ACTIVE_HIGH, IPT_UNKNOWN )	/* Sound ready */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( dogyuunk )
 	PORT_INCLUDE( dogyuun )
 
@@ -2280,7 +2300,7 @@ static INPUT_PORTS_START( dogyuunk )
 //  PORT_DIPSETTING(        0x000b, "Taiwan" )
 	PORT_BIT( 0x0010, IP_ACTIVE_HIGH, IPT_UNKNOWN )	/* Sound ready */
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( kbash )
 	PORT_INCLUDE( toaplan2 )
@@ -2306,7 +2326,7 @@ static INPUT_PORTS_START( kbash )
 	PORT_DIPSETTING(		0x0008, "200k only" )
 	PORT_DIPSETTING(		0x0004, "100k only" )
 	PORT_DIPSETTING(		0x0000, "100k and 400k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0000, "2" )
 	PORT_DIPSETTING(		0x0020, "3" )
@@ -2370,7 +2390,7 @@ static INPUT_PORTS_START( truxton2 )
 	PORT_DIPSETTING(		0x0008, "100k only" )
 	PORT_DIPSETTING(		0x0004, "100k and 250k" )
 	PORT_DIPSETTING(		0x0000, "70k and 200k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
 	PORT_DIPSETTING(		0x0020, "4" )
@@ -2404,12 +2424,12 @@ static INPUT_PORTS_START( pipibibs )
 
 	PORT_MODIFY("DSWB")
 	/* Difficulty on bit mask 0x0003 - see above */
-	PORT_DIPNAME( 0x000c,	0x0000, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c,	0x0004, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(		0x000c, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x0008, "200k only" )
 	PORT_DIPSETTING(		0x0000, "200k and every 300k" )
 	PORT_DIPSETTING(		0x0004, "150k and every 200k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2436,15 +2456,15 @@ static INPUT_PORTS_START( pipibibs )
 	PORT_DIPSETTING(		0x0003, "Taiwan" )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( whoopee )
 	PORT_INCLUDE(pipibibs)
 
 	PORT_MODIFY("JMPR")
 	PORT_BIT( 0x0010, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(c2map_r, NULL)	/* bit 0x10 sound ready */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( pipibibi )
 	PORT_INCLUDE(pipibibs)
 
@@ -2469,7 +2489,7 @@ static INPUT_PORTS_START( pipibibi )
 	PORT_DIPSETTING(		0x00001, "Hong Kong (Honest Trading Co.)" )
 	PORT_DIPSETTING(		0x80006, "Spain & Portugal (APM Electronics SA)" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( fixeight )
 	PORT_INCLUDE( toaplan2 )
@@ -2512,12 +2532,12 @@ static INPUT_PORTS_START( fixeight )
 
 	PORT_MODIFY("DSWB")
 	/* Difficulty on bit mask 0x0003 - see above */
-	PORT_DIPNAME( 0x000c,	0x0000, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c,	0x0004, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(		0x000c, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x0000, "500k and every 500k" )
 	PORT_DIPSETTING(		0x0008, "300k only" )
 	PORT_DIPSETTING(		0x0004, "300k and every 300k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2572,12 +2592,12 @@ static INPUT_PORTS_START( grindstm )
 
 	PORT_MODIFY("DSWB")
 	/* Difficulty on bit mask 0x0003 - see above */
-	PORT_DIPNAME( 0x000c,	0x0000, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c,	0x0004, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(		0x000c, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x0008, "200k only" )
 	PORT_DIPSETTING(		0x0000, "300k and 800k" )
 	PORT_DIPSETTING(		0x0004, "300k and every 800k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2634,12 +2654,12 @@ static INPUT_PORTS_START( batsugun )
 
 	PORT_MODIFY("DSWB")
 	/* Difficulty on bit mask 0x0003 - see above */
-	PORT_DIPNAME( 0x000c,	0x0000, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c,	0x0004, DEF_STR( Bonus_Life ) )		PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(		0x000c, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x0008, "1500k only" )
 	PORT_DIPSETTING(		0x0000, "1000k only" )
 	PORT_DIPSETTING(		0x0004, "500k and every 600k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2708,12 +2728,12 @@ static INPUT_PORTS_START( snowbro2 )
 
 	PORT_MODIFY("DSWB")
 	/* Difficulty on bit mask 0x0003 - see above */
-	PORT_DIPNAME( 0x000c,	0x0000, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:3,4")
+	PORT_DIPNAME( 0x000c,	0x0004, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:3,4")
 	PORT_DIPSETTING(		0x000c, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x0008, "200k only" )
 	PORT_DIPSETTING(		0x0000, "100k only" )
 	PORT_DIPSETTING(		0x0004, "100k and every 500k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2740,7 +2760,7 @@ static INPUT_PORTS_START( snowbro2 )
 	PORT_BIT( 0xc3ff, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( sstriker )
 	PORT_INCLUDE( toaplan2 )
 
@@ -2759,7 +2779,7 @@ static INPUT_PORTS_START( sstriker )
 	PORT_DIPSETTING(		0x0008, "200k only" )
 	PORT_DIPSETTING(		0x0000, "Every 300k" )
 	PORT_DIPSETTING(		0x0004, "200k and 500k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2783,8 +2803,8 @@ static INPUT_PORTS_START( sstriker )
 	PORT_DIPSETTING(		0x000e, "Taiwan" )
 	PORT_BIT( 0x0001, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( mahoudai )
 	PORT_INCLUDE(sstriker)
 
@@ -2792,8 +2812,8 @@ static INPUT_PORTS_START( mahoudai )
 	/* Not used, it seems. This setting forces Japan for Territory */
 	PORT_BIT( 0xffff, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( kingdmgp )
 	PORT_INCLUDE( toaplan2 )
 
@@ -2812,7 +2832,7 @@ static INPUT_PORTS_START( kingdmgp )
 	PORT_DIPSETTING(		0x0008, "200k only" )
 	PORT_DIPSETTING(		0x0000, "Every 300k" )
 	PORT_DIPSETTING(		0x0004, "200k and 500k" )
-	PORT_DIPNAME( 0x0030,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x0030,	0x0010, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2836,8 +2856,8 @@ static INPUT_PORTS_START( kingdmgp )
 	PORT_DIPSETTING(		0x000e, "Taiwan" )
 	PORT_BIT( 0x0001, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( shippumd )
 	PORT_INCLUDE(kingdmgp)
 
@@ -2845,7 +2865,7 @@ static INPUT_PORTS_START( shippumd )
 	 /* Title screen is corrupt for anything but Japan setting so this forces it to Japan */
 	PORT_BIT( 0xffff, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( bgaregga )
 	PORT_START("VBL")
@@ -2931,7 +2951,7 @@ static INPUT_PORTS_START( bgaregga )
 	PORT_DIPNAME( 0x0008,	0x0000, DEF_STR( Demo_Sounds ) )	PORT_DIPLOCATION("SW2:4")
 	PORT_DIPSETTING(		0x0008, DEF_STR( Off ) )
 	PORT_DIPSETTING(		0x0000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0070,	0x0000, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6,7")
+	PORT_DIPNAME( 0x0070,	0x0050, DEF_STR( Lives ) )			PORT_DIPLOCATION("SW2:5,6,7")
 	PORT_DIPSETTING(		0x0030, "1" )
 	PORT_DIPSETTING(		0x0020, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
@@ -2960,7 +2980,7 @@ static INPUT_PORTS_START( bgaregga )
 	PORT_DIPSETTING(		0x0003, DEF_STR( Asia ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( bgareghk )
 	PORT_INCLUDE(bgaregga)
 
@@ -2972,8 +2992,8 @@ static INPUT_PORTS_START( bgareghk )
 //  PORT_DIPSETTING(        0x0000, DEF_STR( Japan ) )
 	PORT_DIPSETTING(		0x0003, "Hong Kong (Metrotainment license)" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( bgaregtw )
 	PORT_INCLUDE(bgaregga)
 
@@ -2985,8 +3005,8 @@ static INPUT_PORTS_START( bgaregtw )
 //  PORT_DIPSETTING(        0x0000, DEF_STR( Japan ) )
 	PORT_DIPSETTING(		0x0003, "Taiwan (Liang Hwa license)" )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( bgaregcn )
 	PORT_INCLUDE(bgaregga)
 
@@ -2998,7 +3018,7 @@ static INPUT_PORTS_START( bgaregcn )
 //  PORT_DIPSETTING(        0x0000, DEF_STR( Japan ) )
 	PORT_DIPSETTING(		0x0003, "China" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( batrider )
 	PORT_START("VBL")		/* VBlank */
@@ -3068,12 +3088,12 @@ static INPUT_PORTS_START( batrider )
 	PORT_DIPSETTING(		0x0800, DEF_STR( High ) )
 	PORT_DIPSETTING(		0x0000, DEF_STR( Medium ) )
 	PORT_DIPSETTING(		0x0400, DEF_STR( Low ) )
-	PORT_DIPNAME( 0x3000,	0x0000, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:5,6")
+	PORT_DIPNAME( 0x3000,	0x1000, DEF_STR( Lives ) )		PORT_DIPLOCATION("SW2:5,6")
 	PORT_DIPSETTING(		0x3000, "1" )
 	PORT_DIPSETTING(		0x2000, "2" )
 	PORT_DIPSETTING(		0x0000, "3" )
 	PORT_DIPSETTING(		0x1000, "4" )
-	PORT_DIPNAME( 0xc000,	0x0000, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:7,8")
+	PORT_DIPNAME( 0xc000,	0x4000, DEF_STR( Bonus_Life ) )	PORT_DIPLOCATION("SW2:7,8")
 	PORT_DIPSETTING(		0xc000, DEF_STR( None ) )
 	PORT_DIPSETTING(		0x8000, "Every 2000k" )
 	PORT_DIPSETTING(		0x0000, "Every 1500k" )
@@ -3358,9 +3378,7 @@ static const ymz280b_interface ymz280b_config =
 	bbakraid_irqhandler
 };
 
-
-
-
+#if 0
 static MACHINE_DRIVER_START( tekipaki )
 
 	/* basic machine hardware */
@@ -3398,8 +3416,8 @@ static MACHINE_DRIVER_START( tekipaki )
 	MDRV_SOUND_CONFIG(ym3812_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( ghox )
 
 	/* basic machine hardware */
@@ -3436,8 +3454,8 @@ static MACHINE_DRIVER_START( ghox )
 	MDRV_SOUND_ADD("ym", YM2151, XTAL_27MHz/8) /* verified on pcb */
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( dogyuun )
 
 	/* basic machine hardware */
@@ -3479,7 +3497,7 @@ static MACHINE_DRIVER_START( dogyuun )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) /* verified on pcb */
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( kbash )
 
@@ -3637,7 +3655,7 @@ static MACHINE_DRIVER_START( pipibibs )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( whoopee )
 
 	/* basic machine hardware */
@@ -3676,8 +3694,8 @@ static MACHINE_DRIVER_START( whoopee )
 	MDRV_SOUND_CONFIG(ym3812_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( pipibibi )
 
 	/* basic machine hardware */
@@ -3715,7 +3733,7 @@ static MACHINE_DRIVER_START( pipibibi )
 	MDRV_SOUND_CONFIG(ym3812_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( fixeight )
 
@@ -3930,7 +3948,7 @@ static MACHINE_DRIVER_START( snowbro2 )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( mahoudai )
 
 	/* basic machine hardware */
@@ -3971,8 +3989,8 @@ static MACHINE_DRIVER_START( mahoudai )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( shippumd )
 
 	/* basic machine hardware */
@@ -4013,7 +4031,7 @@ static MACHINE_DRIVER_START( shippumd )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( bgaregga )
 
@@ -4152,6 +4170,7 @@ MACHINE_DRIVER_END
 ***************************************************************************/
 
 /* -------------------------- Toaplan games ------------------------- */
+#if 0
 ROM_START( tekipaki )
 	ROM_REGION( 0x040000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "tp020-1.bin", 0x000000, 0x010000, CRC(d8420bd5) SHA1(30c1ad9e053cd7e79adb42aa428ebee28e144755) )
@@ -4167,8 +4186,8 @@ ROM_START( tekipaki )
 	ROM_LOAD( "tp020-4.bin", 0x000000, 0x080000, CRC(3ebbe41e) SHA1(cea196c5f83e1a23d5b538a0db9bbbffa7af5118) )
 	ROM_LOAD( "tp020-3.bin", 0x080000, 0x080000, CRC(2d5e2201) SHA1(5846c844eedd48305c1c67dc645b6e070b3f5b98) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( ghox ) /* Spinner with single axis (up/down) controls */
 	ROM_REGION( 0x040000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "tp021-01.u10", 0x000000, 0x020000, CRC(9e56ac67) SHA1(daf241d9e55a6e60fc004ed61f787641595b1e62) )
@@ -4184,8 +4203,8 @@ ROM_START( ghox ) /* Spinner with single axis (up/down) controls */
 	ROM_LOAD( "tp021-03.u36", 0x000000, 0x080000, CRC(a15d8e9d) SHA1(640a33997bdce8e84bea6a944139716379839037) )
 	ROM_LOAD( "tp021-04.u37", 0x080000, 0x080000, CRC(26ed1c9a) SHA1(37da8af86ea24327444c2d4ad3dfbd936208d43d) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( ghoxj ) /* 8-way joystick for controls */
 	ROM_REGION( 0x040000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "tp021-01a.u10", 0x000000, 0x020000, CRC(c11b13c8) SHA1(da7defc1d3b6ddded910ba56c31fbbdb5ed57b09) )
@@ -4201,8 +4220,8 @@ ROM_START( ghoxj ) /* 8-way joystick for controls */
 	ROM_LOAD( "tp021-03.u36", 0x000000, 0x080000, CRC(a15d8e9d) SHA1(640a33997bdce8e84bea6a944139716379839037) )
 	ROM_LOAD( "tp021-04.u37", 0x080000, 0x080000, CRC(26ed1c9a) SHA1(37da8af86ea24327444c2d4ad3dfbd936208d43d) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( dogyuun )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "tp022_01.r16", 0x000000, 0x080000, CRC(79eb2429) SHA1(088c5ed0ed77557ab71f52cafe35028e3648ae1e) )
@@ -4225,8 +4244,8 @@ ROM_START( dogyuun )
 	ROM_REGION( 0x40000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "tp022_2.w30", 0x00000, 0x40000, CRC(043271b3) SHA1(c7eaa929e55dd956579b824ea9d20a1d0129a925) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( dogyuunk )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "01.u64", 0x000000, 0x080000, CRC(fe5bd7f4) SHA1(9c725466112a514c9ed0fb074422d291c175c3f4) )
@@ -4249,7 +4268,7 @@ ROM_START( dogyuunk )
 	ROM_REGION( 0x40000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "tp022_2.w30", 0x00000, 0x40000, CRC(043271b3) SHA1(c7eaa929e55dd956579b824ea9d20a1d0129a925) )
 ROM_END
-
+#endif
 
 ROM_START( kbash )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
@@ -4361,7 +4380,7 @@ ROM_START( pipibibs )
 	ROM_LOAD( "tp025-3.bin", 0x100000, 0x100000, CRC(7b16101e) SHA1(ae0119bbfa0937d18c4fbb0a3ef7cdc3b9fa6b56) )
 ROM_END
 
-
+#if 0
 ROM_START( whoopee )
 	ROM_REGION( 0x040000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "whoopee.1", 0x000000, 0x020000, CRC(28882e7e) SHA1(8fcd278a7d005eb81cd9e461139c0c0f756a4fa4) )
@@ -4376,8 +4395,8 @@ ROM_START( whoopee )
 	ROM_LOAD( "tp025-4.bin", 0x000000, 0x100000, CRC(ab97f744) SHA1(c1620e614345dbd5c6567e4cb6f55c61b900d0ee) )
 	ROM_LOAD( "tp025-3.bin", 0x100000, 0x100000, CRC(7b16101e) SHA1(ae0119bbfa0937d18c4fbb0a3ef7cdc3b9fa6b56) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( pipibibi )
 	ROM_REGION( 0x040000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "ppbb06.bin", 0x000000, 0x020000, CRC(14c92515) SHA1(2d7f7c89272bb2a8115f163ad651bef3bca5107e) )
@@ -4396,7 +4415,7 @@ ROM_START( pipibibi )
 	ROM_REGION( 0x8000, "user1", 0 )			/* ??? Some sort of table */
 	ROM_LOAD( "ppbb07.bin", 0x0000, 0x8000, CRC(456dd16e) SHA1(84779ee64d3ea33ba1ba4dee39b504a81c6811a1) )
 ROM_END
-
+#endif
 
 ROM_START( fixeight )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
@@ -4478,7 +4497,7 @@ ROM_START( fixeightb )
 	ROM_LOAD( "5.bin", 0x0000, 0x8000, CRC(456dd16e) SHA1(84779ee64d3ea33ba1ba4dee39b504a81c6811a1) )
 ROM_END
 
-
+#if 0
 ROM_START( grindstm )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "01.bin", 0x000000, 0x080000, CRC(4923f790) SHA1(1c2d66b432d190d0fb6ac7ca0ec0687aea3ccbf4) )
@@ -4494,8 +4513,8 @@ ROM_START( grindstm )
 	ROM_LOAD( "tp027_02.bin", 0x000000, 0x100000, CRC(877b45e8) SHA1(b3ed8d8dbbe51a1919afc55d619d2b6771971493) )
 	ROM_LOAD( "tp027_03.bin", 0x100000, 0x100000, CRC(b1fc6362) SHA1(5e97e3cce31be57689d394a50178cda4d80cce5f) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( grindstma )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "tp027-01.rom", 0x000000, 0x080000, CRC(8d8c0392) SHA1(824dde274c8bef8a87c54d8ccdda7f0feb8d11e1) )
@@ -4511,7 +4530,7 @@ ROM_START( grindstma )
 	ROM_LOAD( "tp027_02.bin", 0x000000, 0x100000, CRC(877b45e8) SHA1(b3ed8d8dbbe51a1919afc55d619d2b6771971493) )
 	ROM_LOAD( "tp027_03.bin", 0x100000, 0x100000, CRC(b1fc6362) SHA1(5e97e3cce31be57689d394a50178cda4d80cce5f) )
 ROM_END
-
+#endif
 
 ROM_START( vfive )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
@@ -4555,7 +4574,7 @@ ROM_START( batsugun )
 	ROM_LOAD( "tp030_2.bin", 0x00000, 0x40000, CRC(276146f5) SHA1(bf11d1f6782cefcad77d52af4f7e6054a8f93440) )
 ROM_END
 
-
+#if 0
 ROM_START( batsuguna )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "tp030_1a.bin", 0x000000, 0x080000,  CRC(cb1d4554) SHA1(ef31f24d77e1c13bdf5558a04a6253e2e3e6a790) )
@@ -4580,8 +4599,8 @@ ROM_START( batsuguna )
 	ROM_REGION( 0x40000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "tp030_2.bin", 0x00000, 0x40000, CRC(276146f5) SHA1(bf11d1f6782cefcad77d52af4f7e6054a8f93440) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( batsugunsp )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "tp030-sp.u69", 0x000000, 0x080000, CRC(8072a0cd) SHA1(3a0a9cdf894926a16800c4882a2b00383d981367) )
@@ -4606,7 +4625,7 @@ ROM_START( batsugunsp )
 	ROM_REGION( 0x40000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "tp030_2.bin", 0x00000, 0x40000, CRC(276146f5) SHA1(bf11d1f6782cefcad77d52af4f7e6054a8f93440) )
 ROM_END
-
+#endif
 
 ROM_START( snowbro2 )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
@@ -4650,7 +4669,7 @@ Both English and Japanese sets use the same labels and numbers for the roms
 even if the roms contain different code / data
 
 */
-
+#if 0
 ROM_START( sstriker )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "ra-ma-01_01.u65", 0x000000, 0x080000, CRC(92259f84) SHA1(127e62e407d95efd360bfe2cac9577f326abf6ef) )
@@ -4668,8 +4687,8 @@ ROM_START( sstriker )
 	ROM_REGION( 0x40000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "ra-ma01-rom1.u57", 0x00000, 0x40000, CRC(6edb2ab8) SHA1(e3032e8eda2686f30df4b7a088c5a4d4d45782ed) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( sstrikera )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "ra-ma_01_01.u65", 0x000000, 0x080000, CRC(708fd51d) SHA1(167186d4cf13af37ec0fa6a59c738c54dbbf3c7c) )
@@ -4687,8 +4706,8 @@ ROM_START( sstrikera )
 	ROM_REGION( 0x40000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "ra-ma01-rom1.u57", 0x00000, 0x40000, CRC(6edb2ab8) SHA1(e3032e8eda2686f30df4b7a088c5a4d4d45782ed) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( mahoudai )
 	ROM_REGION( 0x080000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_WORD_SWAP( "ra_ma_01_01.u65", 0x000000, 0x080000, CRC(970ccc5c) SHA1(c87cab83bde0284e631f02e50068407fee81d941) )
@@ -4706,8 +4725,8 @@ ROM_START( mahoudai )
 	ROM_REGION( 0x40000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "ra-ma01-rom1.u57", 0x00000, 0x40000, CRC(6edb2ab8) SHA1(e3032e8eda2686f30df4b7a088c5a4d4d45782ed) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( kingdmgp )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "ma02rom1.bin", 0x000000, 0x080000, CRC(a678b149) SHA1(8c1a631e023dbba0a3fa6cd1b7d10dec1663213a) )
@@ -4726,8 +4745,8 @@ ROM_START( kingdmgp )
 	ROM_REGION( 0x80000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "ma02rom6.bin", 0x00000, 0x80000, CRC(199e7cae) SHA1(0f5e13cc8ec42c80bb4bbff90aba29cdb15213d4) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( shippumd )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "ma02rom1.bin", 0x000000, 0x080000, CRC(a678b149) SHA1(8c1a631e023dbba0a3fa6cd1b7d10dec1663213a) )
@@ -4746,7 +4765,7 @@ ROM_START( shippumd )
 	ROM_REGION( 0x80000, "oki", 0 )			/* ADPCM Samples */
 	ROM_LOAD( "ma02rom6.bin", 0x00000, 0x80000, CRC(199e7cae) SHA1(0f5e13cc8ec42c80bb4bbff90aba29cdb15213d4) )
 ROM_END
-
+#endif
 
 ROM_START( bgaregga )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
@@ -4770,7 +4789,7 @@ ROM_START( bgaregga )
 	ROM_LOAD( "rom5.bin", 0x040000, 0x100000, CRC(f6d49863) SHA1(3a3c354852adad06e8a051511abfab7606bce382) )
 ROM_END
 
-
+#if 0
 ROM_START( bgareggahk )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "prg_0.rom", 0x000000, 0x080000, CRC(26e0019e) SHA1(5197001f5d59246b137e19ed1952a8207b25d4c0) )
@@ -4792,8 +4811,8 @@ ROM_START( bgareggahk )
 	ROM_REGION( 0x140000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "rom5.bin", 0x040000, 0x100000, CRC(f6d49863) SHA1(3a3c354852adad06e8a051511abfab7606bce382) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bgareggatw )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "garegga_prg0.u123", 0x000000, 0x080000, CRC(235b7405) SHA1(a2434801df4231a6b48f6c63f47c202d25a89e79) )
@@ -4815,8 +4834,8 @@ ROM_START( bgareggatw )
 	ROM_REGION( 0x140000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "rom5.bin", 0x040000, 0x100000, CRC(f6d49863) SHA1(3a3c354852adad06e8a051511abfab7606bce382) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bgaregganv )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "prg_0.bin", 0x000000, 0x080000, CRC(951ecc07) SHA1(a82e4b59e4a974566e59f3ab2fbae1aec7d88a2b) )
@@ -4838,8 +4857,8 @@ ROM_START( bgaregganv )
 	ROM_REGION( 0x140000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "rom5.bin", 0x040000, 0x100000, CRC(f6d49863) SHA1(3a3c354852adad06e8a051511abfab7606bce382) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bgareggat2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "prg0", 0x000000, 0x080000, CRC(84094099) SHA1(49fc68a8bcdae4477e20eade9dd569de88b0b798) )
@@ -4861,8 +4880,8 @@ ROM_START( bgareggat2 )
 	ROM_REGION( 0x140000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "rom5.bin", 0x040000, 0x100000, CRC(f6d49863) SHA1(3a3c354852adad06e8a051511abfab7606bce382) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bgareggacn )
 	ROM_REGION( 0x100000, "maincpu", 0 )			/* Main 68K code */
 	ROM_LOAD16_BYTE( "u123", 0x000000, 0x080000, CRC(88a4e66a) SHA1(ca97e564eed0c5e028b937312e55da56400d5c8c) )
@@ -4884,7 +4903,7 @@ ROM_START( bgareggacn )
 	ROM_REGION( 0x140000, "oki", 0 )		/* ADPCM Samples */
 	ROM_LOAD( "rom5.bin", 0x040000, 0x100000, CRC(f6d49863) SHA1(3a3c354852adad06e8a051511abfab7606bce382) )
 ROM_END
-
+#endif
 /*
    The region of Batrider is controlled by the first byte of rom prg0.u22
    only sets which have been dumped from original PCBs are supported
@@ -4978,6 +4997,7 @@ ROM_START( batrid )
 	ROM_LOAD( "rom-6.bin", 0x040000, 0x100000, CRC(2a1c2426) SHA1(8abc3688ffc5ebb94b8d5118d4fa0908f07fe791) )
 ROM_END
 
+#if 0
 ROM_START( batridu )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0_usa.u22", 0x000000, 0x080000, CRC(2049d007) SHA1(f2a43547a6fc5083b03c1d59a85abbf6e1ce4cd9) )
@@ -5001,7 +5021,8 @@ ROM_START( batridu )
 	ROM_REGION( 0x140000, "oki2", 0 )		/* ADPCM Samples 2 */
 	ROM_LOAD( "rom-6.bin", 0x040000, 0x100000, CRC(2a1c2426) SHA1(8abc3688ffc5ebb94b8d5118d4fa0908f07fe791) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( batridc )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0_china.u22", 0x000000, 0x080000, CRC(c3b91f7e) SHA1(6b2376c37808dccda296d90ccd7f577ccff4e4dc) )
@@ -5025,7 +5046,8 @@ ROM_START( batridc )
 	ROM_REGION( 0x140000, "oki2", 0 )		/* ADPCM Samples 2 */
 	ROM_LOAD( "rom-6.bin", 0x040000, 0x100000, CRC(2a1c2426) SHA1(8abc3688ffc5ebb94b8d5118d4fa0908f07fe791) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( batridj )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0b.u22", 0x000000, 0x080000, CRC(4f3fc729) SHA1(b32d51c254741b82171a86c271679522a7aefd34) )
@@ -5049,7 +5071,8 @@ ROM_START( batridj )
 	ROM_REGION( 0x140000, "oki2", 0 )		/* ADPCM Samples 2 */
 	ROM_LOAD( "rom-6.bin", 0x040000, 0x100000, CRC(2a1c2426) SHA1(8abc3688ffc5ebb94b8d5118d4fa0908f07fe791) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( batridk )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0_korea.u22", 0x000000, 0x080000, CRC(d9d8c907) SHA1(69c197f2a41f288913f042de9eb8274c0df3ac27) )
@@ -5073,8 +5096,9 @@ ROM_START( batridk )
 	ROM_REGION( 0x140000, "oki2", 0 )		/* ADPCM Samples 2 */
 	ROM_LOAD( "rom-6.bin", 0x040000, 0x100000, CRC(2a1c2426) SHA1(8abc3688ffc5ebb94b8d5118d4fa0908f07fe791) )
 ROM_END
-
+#endif
 /* Version A is older, might have been only released in Japan? */
+#if 0
 ROM_START( batridja )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0.bin", 0x000000, 0x080000, CRC(f93ea27c) SHA1(41023c2ee1efd70b5aa9c70e1ddd9e5c3d51d68a) )
@@ -5098,9 +5122,7 @@ ROM_START( batridja )
 	ROM_REGION( 0x140000, "oki2", 0 )		/* ADPCM Samples 2 */
 	ROM_LOAD( "rom-6.bin", 0x040000, 0x100000, CRC(2a1c2426) SHA1(8abc3688ffc5ebb94b8d5118d4fa0908f07fe791) )
 ROM_END
-
-
-
+#endif
 
 /*
 Battle Bakraid
@@ -5175,7 +5197,7 @@ ROM_START( bkraidu )
 	ROM_LOAD( "rom8.831", 0x800000, 0x400000, CRC(a101dfb0) SHA1(4b729b0d562e09df35438e9e6b457b8de2690a6e) )
 ROM_END
 
-
+#if 0
 ROM_START( bkraiduj )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0u022.new", 0x000000, 0x080000, CRC(fa8d38d3) SHA1(aba91d87a8a62d3fe1139b4437b16e2f844264ad) )
@@ -5198,8 +5220,8 @@ ROM_START( bkraiduj )
 	ROM_LOAD( "rom7.830", 0x400000, 0x400000, CRC(d6224267) SHA1(5c9b7b13effbef9f707811f84bfe50ca85e605e3) )
 	ROM_LOAD( "rom8.831", 0x800000, 0x400000, CRC(a101dfb0) SHA1(4b729b0d562e09df35438e9e6b457b8de2690a6e) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( bkraidj )
 	ROM_REGION( 0x200000, "maincpu", 0 )			/* Main 68k code */
 	ROM_LOAD16_BYTE( "prg0u022.bin", 0x000000, 0x080000, CRC(0dd59512) SHA1(c6a4e6aa49c6ac3b04ae62a0a4cc8084ae048381) )
@@ -5222,6 +5244,7 @@ ROM_START( bkraidj )
 	ROM_LOAD( "rom7.830", 0x400000, 0x400000, CRC(d6224267) SHA1(5c9b7b13effbef9f707811f84bfe50ca85e605e3) )
 	ROM_LOAD( "rom8.831", 0x800000, 0x400000, CRC(a101dfb0) SHA1(4b729b0d562e09df35438e9e6b457b8de2690a6e) )
 ROM_END
+#endif
 
 
 /* The following is in order of Toaplan Board/game numbers */
@@ -5230,13 +5253,13 @@ ROM_END
 /* Whoopee  init   to be changed to T2_Z180   when (if) HD647180 is dumped */
 
 /*  ( YEAR  NAME      PARENT    MACHINE   INPUT     INIT      MONITOR COMPANY    FULLNAME     FLAGS ) */
-GAME( 1991, tekipaki, 0,        tekipaki, tekipaki, T2_Z180,  ROT0,   "Toaplan", "Teki Paki", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1991, tekipaki, 0,        tekipaki, tekipaki, T2_Z180,  ROT0,   "Toaplan", "Teki Paki", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 
-GAME( 1991, ghox,     0,        ghox,     ghox,     T2_Z180,  ROT270, "Toaplan", "Ghox (Spinner with Up/Down Axis)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1991, ghoxj,    ghox,     ghox,     ghox,     T2_Z180,  ROT270, "Toaplan", "Ghox (8-Way Joystick)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1991, ghox,     0,        ghox,     ghox,     T2_Z180,  ROT270, "Toaplan", "Ghox (Spinner with Up/Down Axis)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1991, ghoxj,    ghox,     ghox,     ghox,     T2_Z180,  ROT270, "Toaplan", "Ghox (8-Way Joystick)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 
-GAME( 1992, dogyuun,  0,        dogyuun,  dogyuun,  T2_V25,   ROT270, "Toaplan", "Dogyuun", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1992, dogyuunk, dogyuun,  dogyuun,  dogyuunk, T2_V25,   ROT270, "Toaplan", "Dogyuun (Licensed to Unite Trading For Korea)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1992, dogyuun,  0,        dogyuun,  dogyuun,  T2_V25,   ROT270, "Toaplan", "Dogyuun", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1992, dogyuunk, dogyuun,  dogyuun,  dogyuunk, T2_V25,   ROT270, "Toaplan", "Dogyuun (Licensed to Unite Trading For Korea)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 
 GAME( 1993, kbash,    0,        kbash,    kbash,    T2_V25,   ROT0,   "Toaplan", "Knuckle Bash", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 
@@ -5245,48 +5268,48 @@ GAME( 1999, kbash2,   0,        kbash2,   kbash2,   T2_noZ80, ROT0,   "bootleg",
 GAME( 1992, truxton2, 0,        truxton2, truxton2, T2_noZ80, ROT270, "Toaplan", "Truxton II / Tatsujin Oh", GAME_SUPPORTS_SAVE )
 
 GAME( 1991, pipibibs, 0,        pipibibs, pipibibs, T2_Z80,   ROT0,   "Toaplan", "Pipi & Bibis / Whoopee!! (Z80 sound cpu)", GAME_SUPPORTS_SAVE )
-GAME( 1991, whoopee,  pipibibs, whoopee,  whoopee,  T2_Z80,   ROT0,   "Toaplan", "Whoopee!! / Pipi & Bibis", GAME_SUPPORTS_SAVE )
-GAME( 1991, pipibibi, pipibibs, pipibibi, pipibibi, pipibibi, ROT0,   "[Toaplan] Ryouta Kikaku", "Pipi & Bibis / Whoopee!! (bootleg?)", GAME_SUPPORTS_SAVE )
+//GAME( 1991, whoopee,  pipibibs, whoopee,  whoopee,  T2_Z80,   ROT0,   "Toaplan", "Whoopee!! / Pipi & Bibis", GAME_SUPPORTS_SAVE )
+//GAME( 1991, pipibibi, pipibibs, pipibibi, pipibibi, pipibibi, ROT0,   "[Toaplan] Ryouta Kikaku", "Pipi & Bibis / Whoopee!! (bootleg?)", GAME_SUPPORTS_SAVE )
 
 GAME( 1992, fixeight, 0,        fixeight, fixeight, fixeight, ROT270, "Toaplan", "FixEight", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_NOT_WORKING | GAME_SUPPORTS_SAVE )
 GAME( 1992, fixeightb,fixeight, fixeighb, fixeighb, fixeighb, ROT270, "bootleg", "FixEight (bootleg)", GAME_SUPPORTS_SAVE )
 
-GAME( 1992, grindstm, vfive,    vfive,    grindstm, T2_V25,   ROT270, "Toaplan", "Grind Stormer", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1992, grindstma,vfive,    vfive,    grindstm, T2_V25,   ROT270, "Toaplan", "Grind Stormer (older set)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1992, grindstm, vfive,    vfive,    grindstm, T2_V25,   ROT270, "Toaplan", "Grind Stormer", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1992, grindstma,vfive,    vfive,    grindstm, T2_V25,   ROT270, "Toaplan", "Grind Stormer (older set)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1993, vfive,    0,        vfive,    vfive,    T2_V25,   ROT270, "Toaplan", "V-Five (Japan)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 
 GAME( 1993, batsugun,  0,        batsugun, batsugun, T2_V25,   ROT270, "Toaplan", "Batsugun (set 1)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME( 1993, batsuguna, batsugun, batsugun, batsugun, T2_V25,   ROT270, "Toaplan", "Batsugun (set 2)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
-GAME( 1993, batsugunsp,batsugun, batsugun, batsugun, T2_V25,   ROT270, "Toaplan", "Batsugun (Special Ver.)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME( 1993, batsuguna, batsugun, batsugun, batsugun, T2_V25,   ROT270, "Toaplan", "Batsugun (set 2)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
+//GAME( 1993, batsugunsp,batsugun, batsugun, batsugun, T2_V25,   ROT270, "Toaplan", "Batsugun (Special Ver.)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS | GAME_SUPPORTS_SAVE )
 
 GAME( 1994, snowbro2, 0,        snowbro2, snowbro2, T2_noZ80, ROT0,   "[Toaplan] Hanafram", "Snow Bros. 2 - With New Elves / Otenki Paradise", GAME_SUPPORTS_SAVE )
 
-GAME( 1993, mahoudai, 0,        mahoudai, mahoudai, T2_Z80,   ROT270, "Raizing (Able license)", "Mahou Daisakusen (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1993, sstriker, mahoudai, mahoudai, sstriker, T2_Z80,   ROT270, "Raizing", "Sorcer Striker (World)" , GAME_SUPPORTS_SAVE ) // from korean board
-GAME( 1993, sstrikera,mahoudai, mahoudai, sstriker, T2_Z80,   ROT270, "Raizing", "Sorcer Striker (World, alt)" , GAME_SUPPORTS_SAVE ) // verified on two different PCBs
+//GAME( 1993, mahoudai, 0,        mahoudai, mahoudai, T2_Z80,   ROT270, "Raizing (Able license)", "Mahou Daisakusen (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1993, sstriker, mahoudai, mahoudai, sstriker, T2_Z80,   ROT270, "Raizing", "Sorcer Striker (World)" , GAME_SUPPORTS_SAVE ) // from korean board
+//GAME( 1993, sstrikera,mahoudai, mahoudai, sstriker, T2_Z80,   ROT270, "Raizing", "Sorcer Striker (World, alt)" , GAME_SUPPORTS_SAVE ) // verified on two different PCBs
 
-GAME( 1994, shippumd, 0,        shippumd, shippumd, T2_Z80,   ROT270, "Raizing / Eighting", "Shippu Mahou Daisakusen (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1994, kingdmgp, shippumd, shippumd, kingdmgp, T2_Z80,   ROT270, "Raizing / Eighting", "Kingdom Grandprix (World)" , GAME_SUPPORTS_SAVE ) // from korean board, missing letters on credits screen but this is correct
+//GAME( 1994, shippumd, 0,        shippumd, shippumd, T2_Z80,   ROT270, "Raizing / Eighting", "Shippu Mahou Daisakusen (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1994, kingdmgp, shippumd, shippumd, kingdmgp, T2_Z80,   ROT270, "Raizing / Eighting", "Kingdom Grandprix (World)" , GAME_SUPPORTS_SAVE ) // from korean board, missing letters on credits screen but this is correct
 
 GAME( 1996, bgaregga,   0,        bgaregga, bgaregga, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga (Europe / USA / Japan / Asia) (Sat Feb 3 1996)", GAME_SUPPORTS_SAVE )
-GAME( 1996, bgareggahk, bgaregga, bgaregga, bgareghk, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga (Austria / Hong Kong) (Sat Feb 3 1996)", GAME_SUPPORTS_SAVE )
-GAME( 1996, bgareggatw, bgaregga, bgaregga, bgaregtw, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga (Taiwan / Germany) (Thu Feb 1 1996)", GAME_SUPPORTS_SAVE )
-GAME( 1996, bgaregganv, bgaregga, bgaregga, bgareghk, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga - New Version (Austria / Hong Kong) (Sat Mar 2 1996)" , GAME_SUPPORTS_SAVE ) // displays New Version only when set to HK
-GAME( 1996, bgareggat2, bgaregga, bgaregga, bgaregga, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga - Type 2 (Europe / USA / Japan / Asia) (Sat Mar 2 1996)" , GAME_SUPPORTS_SAVE ) // displays Type 2 only when set to Europe
-GAME( 1996, bgareggacn, bgaregga, bgaregga, bgaregcn, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga - Type 2 (Denmark / China) (Tue Apr 2 1996)", GAME_SUPPORTS_SAVE ) // displays Type 2 only when set to Denmark
+//GAME( 1996, bgareggahk, bgaregga, bgaregga, bgareghk, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga (Austria / Hong Kong) (Sat Feb 3 1996)", GAME_SUPPORTS_SAVE )
+//GAME( 1996, bgareggatw, bgaregga, bgaregga, bgaregtw, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga (Taiwan / Germany) (Thu Feb 1 1996)", GAME_SUPPORTS_SAVE )
+//GAME( 1996, bgaregganv, bgaregga, bgaregga, bgareghk, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga - New Version (Austria / Hong Kong) (Sat Mar 2 1996)" , GAME_SUPPORTS_SAVE ) // displays New Version only when set to HK
+//GAME( 1996, bgareggat2, bgaregga, bgaregga, bgaregga, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga - Type 2 (Europe / USA / Japan / Asia) (Sat Mar 2 1996)" , GAME_SUPPORTS_SAVE ) // displays Type 2 only when set to Europe
+//GAME( 1996, bgareggacn, bgaregga, bgaregga, bgaregcn, T2_Z80,   ROT270, "Raizing / Eighting", "Battle Garegga - Type 2 (Denmark / China) (Tue Apr 2 1996)", GAME_SUPPORTS_SAVE ) // displays Type 2 only when set to Denmark
 
 // these are all based on Version B, even if only the Japan version states 'version B'
 GAME( 1998, batrid,   0,        batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (Europe) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
-GAME( 1998, batridu,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (U.S.A.) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
-GAME( 1998, batridc,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (China) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
-GAME( 1998, batridj,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider - B Version (Japan) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
-GAME( 1998, batridk,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (Korea) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
+//GAME( 1998, batridu,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (U.S.A.) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
+//GAME( 1998, batridc,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (China) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
+//GAME( 1998, batridj,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider - B Version (Japan) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
+//GAME( 1998, batridk,  batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (Korea) (Fri Feb 13 1998)", GAME_SUPPORTS_SAVE )
 // version A is older code
-GAME( 1998, batridja, batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (Japan) (Mon Dec 22 1997)", GAME_SUPPORTS_SAVE )
+//GAME( 1998, batridja, batrid,   batrider, batrider, batrider, ROT270, "Raizing / Eighting", "Armed Police Batrider (Japan) (Mon Dec 22 1997)", GAME_SUPPORTS_SAVE )
 
 // Battle Bakraid
 // the 'unlimited' version is a newer revision of the code.
 GAME( 1999, bkraidu,  0,       bbakraid, bbakraid, bbakradu, ROT270, "Eighting", "Battle Bakraid - Unlimited Version (U.S.A.) (Tue Jun 8 1999)", GAME_SUPPORTS_SAVE )
-GAME( 1999, bkraiduj, bkraidu, bbakraid, bbakraid, bbakradu, ROT270, "Eighting", "Battle Bakraid - Unlimited Version (Japan) (Tue Jun 8 1999)", GAME_SUPPORTS_SAVE )
+//GAME( 1999, bkraiduj, bkraidu, bbakraid, bbakraid, bbakradu, ROT270, "Eighting", "Battle Bakraid - Unlimited Version (Japan) (Tue Jun 8 1999)", GAME_SUPPORTS_SAVE )
 // older revision of the code
-GAME( 1999, bkraidj,  bkraidu, bbakraid, bbakraid, bbakraid, ROT270, "Eighting", "Battle Bakraid (Japan) (Wed Apr 7 1999)", GAME_SUPPORTS_SAVE )
+//GAME( 1999, bkraidj,  bkraidu, bbakraid, bbakraid, bbakraid, ROT270, "Eighting", "Battle Bakraid (Japan) (Wed Apr 7 1999)", GAME_SUPPORTS_SAVE )

@@ -67,9 +67,10 @@ static UINT8 mcu_data;
 static read16_space_func custom_io_r;
 static write16_space_func custom_io_w;
 
+#if 0
 static UINT8 wwally_last_x[3], wwally_last_y[3];
 static UINT8 lghost_value, lghost_select;
-
+#endif
 
 
 /*************************************
@@ -442,7 +443,7 @@ static READ16_HANDLER( ddcrew_custom_io_r )
  *  Laser Ghost Custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( lghost_custom_io_r )
 {
 	UINT16 result;
@@ -458,8 +459,8 @@ static READ16_HANDLER( lghost_custom_io_r )
 	}
 	return segaic16_open_bus_r(space,0,mem_mask);
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( lghost_custom_io_w )
 {
 	switch (offset)
@@ -485,15 +486,14 @@ static WRITE16_HANDLER( lghost_custom_io_w )
 			break;
 	}
 }
-
-
+#endif
 
 /*************************************
  *
  *  Where's Wally Custom I/O
  *
  *************************************/
-
+#if 0
 static READ16_HANDLER( wwally_custom_io_r )
 {
 	switch (offset)
@@ -518,8 +518,8 @@ static READ16_HANDLER( wwally_custom_io_r )
 	}
 	return segaic16_open_bus_r(space,0,mem_mask);
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( wwally_custom_io_w )
 {
 	switch (offset)
@@ -543,8 +543,7 @@ static WRITE16_HANDLER( wwally_custom_io_w )
 			break;
 	}
 }
-
-
+#endif
 
 /*************************************
  *
@@ -751,7 +750,7 @@ INPUT_PORTS_END
  *  Game-specific port definitions
  *
  *************************************/
-
+#if 0
 static INPUT_PORTS_START( astorm )
 	PORT_INCLUDE( system18_generic )
 
@@ -797,7 +796,7 @@ static INPUT_PORTS_START( astorm )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( astorm2p )
 	PORT_INCLUDE( system18_generic )
@@ -830,7 +829,7 @@ static INPUT_PORTS_START( astorm2p )
 
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( bloxeed )
 	PORT_INCLUDE( system18_generic )
 
@@ -856,8 +855,8 @@ static INPUT_PORTS_START( bloxeed )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 	/* Switches 3 & 7 are listed as "NOT USED" */
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( cltchitr )
 	PORT_INCLUDE( system18_generic )
 
@@ -884,7 +883,7 @@ static INPUT_PORTS_START( cltchitr )
 	PORT_DIPSETTING(    0xc0, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hard ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( ddcrew )
 	PORT_INCLUDE( system18_generic )
@@ -941,7 +940,7 @@ static INPUT_PORTS_START( ddcrew )
 	PORT_BIT( 0xf0, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( ddcrew2p )
 	PORT_INCLUDE( system18_generic )
 
@@ -970,7 +969,7 @@ static INPUT_PORTS_START( ddcrew2p )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( desertbr )
 	PORT_INCLUDE( system18_generic )
@@ -1021,7 +1020,7 @@ static INPUT_PORTS_START( desertbr )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( lghost )
 	PORT_INCLUDE( system18_generic )
 
@@ -1095,7 +1094,7 @@ static INPUT_PORTS_START( lghost )
 	PORT_START("GUNY3")
 	PORT_BIT( 0xff, 0x80, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, 1.0, 0.0, 0) PORT_SENSITIVITY(50) PORT_KEYDELTA(5) PORT_PLAYER(3)
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( mwalk )
 	PORT_INCLUDE( system18_generic )
@@ -1146,6 +1145,7 @@ static INPUT_PORTS_START( mwalk )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( mwalka )
 	PORT_INCLUDE( mwalk )
 
@@ -1157,7 +1157,7 @@ static INPUT_PORTS_START( mwalka )
 	PORT_DIPSETTING(    0x00, "Common" )
 	PORT_DIPSETTING(    0x20, "Individual" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( shdancer )
 	PORT_INCLUDE( system18_generic )
@@ -1169,7 +1169,7 @@ static INPUT_PORTS_START( shdancer )
 	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SWB:2")
 	PORT_DIPSETTING(    0x02, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:3,4")
+	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) ) PORT_DIPLOCATION("SWB:3,4")
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -1186,7 +1186,7 @@ static INPUT_PORTS_START( shdancer )
 	PORT_DIPSETTING(    0x80, "3.30" )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( wwally )
 	PORT_INCLUDE( system18_generic )
 
@@ -1224,8 +1224,7 @@ static INPUT_PORTS_START( wwally )
 	PORT_START("TRACKY3")
 	PORT_BIT( 0xff, 0x00, IPT_TRACKBALL_Y ) PORT_SENSITIVITY(75) PORT_KEYDELTA(5) PORT_PLAYER(3)
 INPUT_PORTS_END
-
-
+#endif
 
 /*************************************
  *
@@ -1359,6 +1358,7 @@ ROM_END
     ROM Board: 171-5873B
     Game numbers: 833-7379-02 (main pcb: 834-7381-02, rom pcb: 834-7380-02)
 */
+#if 0
 ROM_START( astorm3 )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13165.a6", 0x000000, 0x40000, CRC(6efcd381) SHA1(547c6703a34c3b9b887f5a63ec59a7055067bf3b) )
@@ -1388,11 +1388,12 @@ ROM_START( astorm3 )
 	ROM_LOAD( "epr13077.bin", 0x110000, 0x40000, CRC(e2ec0d8d) SHA1(225b0d223b7282cba7710300a877fb4a2c6dbabb) )
 	ROM_LOAD( "epr13078.bin", 0x190000, 0x40000, CRC(15684dc5) SHA1(595051006de24f791dae937584e502ff2fa31d9c) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Alien Storm (3 players US version), Sega System 18
     CPU: FD1094 (317-0147)
 */
+#if 0
 ROM_START( astormu )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13095.a6", 0x000000, 0x40000, CRC(55d40742) SHA1(c30fcd7da1fe062b1f00275dc8ac79c3c619b719) )
@@ -1422,12 +1423,13 @@ ROM_START( astormu )
 	ROM_LOAD( "epr13077.bin", 0x110000, 0x40000, CRC(e2ec0d8d) SHA1(225b0d223b7282cba7710300a877fb4a2c6dbabb) )
 	ROM_LOAD( "epr13078.bin", 0x190000, 0x40000, CRC(15684dc5) SHA1(595051006de24f791dae937584e502ff2fa31d9c) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Alien Storm, Sega System 18
     CPU: FD1094 (317-0146)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( astormj )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13085.a6", 0x000000, 0x40000, CRC(15f74e2d) SHA1(30d9d099ec18907edd3d20df312565c3bd5a80de) )
@@ -1457,7 +1459,7 @@ ROM_START( astormj )
 	ROM_LOAD( "epr13077.bin", 0x110000, 0x40000, CRC(e2ec0d8d) SHA1(225b0d223b7282cba7710300a877fb4a2c6dbabb) )
 	ROM_LOAD( "epr13078.bin", 0x190000, 0x40000, CRC(15684dc5) SHA1(595051006de24f791dae937584e502ff2fa31d9c) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1466,6 +1468,7 @@ ROM_END
     CPU: FD1094 (317-0139)
     ROM Board: 171-5874B
 */
+#if 0
 ROM_START( bloxeed )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12911.a6", 0x000000, 0x20000, CRC(a481581a)SHA1(5ce5a0a082622919d2fe0e7d52ec807b2e2c25a2) )
@@ -1486,7 +1489,7 @@ ROM_START( bloxeed )
 	ROM_REGION( 0x210000, "soundcpu", ROMREGION_ERASEFF ) /* sound CPU */
 	ROM_LOAD( "epr12888.a4", 0x010000, 0x20000, CRC(6f2fc63c)SHA1(3cce22c8f80013f05b5a2d36c42a61a81e4d6cbd) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1495,6 +1498,7 @@ ROM_END
     CPU: FD1094 (317-0176)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( cltchitr )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13794.4a", 0x000000, 0x40000, CRC(c8d80233) SHA1(69cdbb989f580abbb006820347becf8d233fa773) )
@@ -1523,12 +1527,13 @@ ROM_START( cltchitr )
 	ROM_LOAD( "epr13792.6c", 0x090000, 0x80000, CRC(808f9695) SHA1(d50677d20083ad56dbf0864db05f76f93a4e9eba) )
 	ROM_LOAD( "epr13791.5c", 0x110000, 0x80000, CRC(35c16d80) SHA1(7ed04600748c5efb63e25f066daa163e9c0d8038) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Clutch Hitter, Sega System 18
     CPU: FD1094 (317-0175)
     ROM Board: 171-????
 */
+#if 0
 ROM_START( cltchitrj )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13783.a4", 0x000000, 0x40000, CRC(e2a1d5af) SHA1(cb6710fe2093889d5d159eaf55a3bd95c6f2ef87) )
@@ -1561,7 +1566,7 @@ ROM_START( cltchitrj )
 	ROM_LOAD( "epr13777.c6", 0x090000, 0x80000, CRC(d1524782) SHA1(121c5804927ed686ea50d5d81d0226e041f50f6f) )
 	ROM_LOAD( "epr13776.c5", 0x110000, 0x80000, CRC(282ac9fe) SHA1(4f54d93779c35c036d7c85fce6736df80f3bbe33) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1607,6 +1612,7 @@ ROM_END
     CPU: FD1094 (317-0186)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( ddcrewu )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-14152.4a", 0x000000, 0x40000, CRC(69c7b571) SHA1(9fe4815a1cff0a46a754a6bdee12abaf7beb6501) )
@@ -1638,12 +1644,13 @@ ROM_START( ddcrewu )
 	ROM_LOAD( "mpr-14131.5c", 0x110000, 0x80000, CRC(be5a7d0b) SHA1(c2c598b0cf711273fdd568f3401375e9772c1d61) )
 	ROM_LOAD( "epr-14130.4c", 0x190000, 0x80000, CRC(948f34a1) SHA1(d4c6728d5eea06cee6ac15a34ec8cccb4cc4b982) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     D.D. Crew, Sega System 18
     CPU: FD1094 (317-0184)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( ddcrew2 )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-14148.a4", 0x000000, 0x40000, CRC(df4cb0cf) SHA1(153993997e9ceb06a9d4c73794ea66d0c585a291) )
@@ -1675,13 +1682,14 @@ ROM_START( ddcrew2 )
 	ROM_LOAD( "mpr-14131.5c", 0x110000, 0x80000, CRC(be5a7d0b) SHA1(c2c598b0cf711273fdd568f3401375e9772c1d61) )
 	ROM_LOAD( "epr-14130.4c", 0x190000, 0x80000, CRC(948f34a1) SHA1(d4c6728d5eea06cee6ac15a34ec8cccb4cc4b982) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     D.D. Crew, Sega System 18
     CPU: FD1094 (317-0187)
     PCB Board: 171-5873-02B (833-8165-05)
     Rom Board : 171-5987A (834-8166-05)
 */
+#if 0
 ROM_START( ddcrew1 )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-14154.a4", 0x000000, 0x40000, CRC(9a0dadf0) SHA1(b55c8cdd3158607ec8203bfebc9e7aba24d6d565) )
@@ -1713,12 +1721,13 @@ ROM_START( ddcrew1 )
 	ROM_LOAD( "mpr-14131.5c", 0x110000, 0x80000, CRC(be5a7d0b) SHA1(c2c598b0cf711273fdd568f3401375e9772c1d61) )
 	ROM_LOAD( "epr-14130.4c", 0x190000, 0x80000, CRC(948f34a1) SHA1(d4c6728d5eea06cee6ac15a34ec8cccb4cc4b982) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     D.D. Crew, Sega System 18
     CPU: FD1094 (317-0182 for 2P version, 317-0185 for 4P version, 317-0188 for 3P version)
     ROM Board: 171-5987A
 */
+#if 0
 ROM_START( ddcrewj )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr-14138.a4", 0x000000, 0x40000, CRC(df280b1b) SHA1(581e8b6cbf3231d772de6b0e26b94541931215fd) )
@@ -1750,7 +1759,7 @@ ROM_START( ddcrewj )
 	ROM_LOAD( "mpr-14131.5c", 0x110000, 0x80000, CRC(be5a7d0b) SHA1(c2c598b0cf711273fdd568f3401375e9772c1d61) )
 	ROM_LOAD( "epr-14130.4c", 0x190000, 0x80000, CRC(948f34a1) SHA1(d4c6728d5eea06cee6ac15a34ec8cccb4cc4b982) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1802,6 +1811,7 @@ ROM_END
     CPU: FD1094 (317-0166)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( lghost )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13429.4a", 0x000000, 0x40000, CRC(09bd65c0) SHA1(f2b332a86d52af3c5270f668bdd43a0d44eca346) )
@@ -1834,12 +1844,13 @@ ROM_START( lghost )
 	ROM_LOAD( "mpr13419.5c",   0x110000, 0x40000, CRC(e7021b0a) SHA1(82e390fac63965d4f80ae01758c19ae951c39475) )
 	ROM_LOAD( "mpr13418.4c",   0x190000, 0x40000, CRC(0732594d) SHA1(9fbeae29f1a31d136ddc9a49c786b2a08a523e0d) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Laser Ghost, Sega System 18
     CPU: FD1094 (317-0165)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( lghostu )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13427.4a",  0x000000, 0x40000, CRC(5bf8fb6b) SHA1(587bbf45b5e470da7d9166b2cbf4ac58a1f2a825) )
@@ -1872,7 +1883,7 @@ ROM_START( lghostu )
 	ROM_LOAD( "mpr13419.5c",   0x110000, 0x40000, CRC(e7021b0a) SHA1(82e390fac63965d4f80ae01758c19ae951c39475) )
 	ROM_LOAD( "mpr13418.4c",   0x190000, 0x40000, CRC(0732594d) SHA1(9fbeae29f1a31d136ddc9a49c786b2a08a523e0d) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1919,6 +1930,7 @@ ROM_END
     CPU: FD1094 (317-0158)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( mwalku )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code - custom cpu 317-0158 */
 	ROM_LOAD16_BYTE( "epr13233.a6", 0x000000, 0x40000, CRC(f3dac671) SHA1(cd9d372c7e272d2371bc1f9fb0167831c804423f) )
@@ -1951,12 +1963,13 @@ ROM_START( mwalku )
 	ROM_REGION( 0x10000, "mcu", 0 )	/* protection MCU */
 	ROM_LOAD( "315-5437.ic4", 0x00000, 0x1000,  CRC(4bf63bc1) SHA1(2766ab30b466b079febb30c488adad9ea56813f7) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Moonwalker, Sega System 18
     CPU: FD1094 (317-0157, version uses i8751(315-5437) known to be exist)
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( mwalkj )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code - custom cpu 317-0157 */
 	ROM_LOAD16_BYTE( "epr13227.a6", 0x000000, 0x40000, CRC(6c0534b3) SHA1(23f35d1a15275cbc4b6d2f81f5634abac3832282) )
@@ -1990,7 +2003,7 @@ ROM_START( mwalkj )
 	/* not verified if mcu is the same as the other sets.. */
 	ROM_LOAD( "315-5437.ic4", 0x00000, 0x1000, BAD_DUMP CRC(4bf63bc1) SHA1(2766ab30b466b079febb30c488adad9ea56813f7) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -1999,6 +2012,7 @@ ROM_END
     CPU: FD1094 317-0153
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( pontoon )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr13175.a6", 0x000000, 0x40000, CRC(a2a5d0f5) SHA1(e22b13f152e0edadeb0f84b4a93ad366201cbae9) )
@@ -2019,7 +2033,7 @@ ROM_START( pontoon )
 	ROM_REGION( 0x210000, "soundcpu", ROMREGION_ERASEFF ) /* sound CPU */
 	ROM_LOAD( "epr12826a.a4", 0x10000, 0x20000, CRC(d41e2a3f) SHA1(087a6515ebefc3252a1feab5bf7b8a22bff9e379) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2058,6 +2072,7 @@ ROM_END
     CPU: 68000
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( shdancerj )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12722b.a6",  0x000000, 0x40000, CRC(c00552a2) SHA1(74fddfe596bc00bc11c4a06e2103417e8fd334f6) )
@@ -2082,12 +2097,13 @@ ROM_START( shdancerj )
 	ROM_LOAD( "epr12720.a4",  0x10000, 0x20000, CRC(7a0d8de1) SHA1(eca5e2104e5b3e772d083a718171234f06ea8a55) )
 	ROM_LOAD( "mpr12715.b4",  0x90000, 0x40000, CRC(07051a52) SHA1(d48658497f4a34665d3e051f893ff057c38925ae) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Shadow Dancer, Sega System 18
     CPU: 68000
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( shdancer1 )
 	ROM_REGION( 0x080000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "epr12772b.a6",  0x000000, 0x40000, CRC(6868a4d4) SHA1(f0d142c81fe1eba4f5c59a0163e25c80ccfe85d7) )
@@ -2112,7 +2128,7 @@ ROM_START( shdancer1 )
 	ROM_LOAD( "epr12720.a4",  0x10000, 0x20000, CRC(7a0d8de1) SHA1(eca5e2104e5b3e772d083a718171234f06ea8a55) )
 	ROM_LOAD( "mpr12715.b4",  0x90000, 0x40000, CRC(07051a52) SHA1(d48658497f4a34665d3e051f893ff057c38925ae) )
 ROM_END
-
+#endif
 
 /**************************************************************************************************************************
  **************************************************************************************************************************
@@ -2121,6 +2137,7 @@ ROM_END
     CPU: FD1094 317-0197B
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( wwallyj )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code - custom CPU 317-0197 (?) */
 	ROM_LOAD16_BYTE( "epr14730b.a4", 0x000000, 0x40000, CRC(e72bc17a) SHA1(ac3b7d86571a6f510c202735134c1bc4809aa26e) )
@@ -2148,12 +2165,13 @@ ROM_START( wwallyj )
 	ROM_LOAD( "mpr14723.c5",   0x110000, 0x80000, CRC(bc5adc27) SHA1(09405002b940a3d3eb0f1258f37af51e0b7581b9) )
 	ROM_LOAD( "mpr14722.c4",   0x190000, 0x80000, CRC(1bd081f8) SHA1(e5b0b5d8334486f813d7c430bb7fce3f69605a21) )
 ROM_END
-
+#endif
 /**************************************************************************************************************************
     Wally wo Sagase! (Where's Wally?), Sega System 18
     CPU: FD1094 317-0197A
     ROM Board: 171-5873B
 */
+#if 0
 ROM_START( wwallyja )
 	ROM_REGION( 0x300000, "maincpu", 0 ) /* 68000 code - custom CPU 317-0197a */
 	ROM_LOAD16_BYTE( "epr14730a.a4", 0x000000, 0x40000, CRC(daa7880e) SHA1(9ea83e04c3e07d84afa67097c28b3951c9db8d00) )
@@ -2181,8 +2199,7 @@ ROM_START( wwallyja )
 	ROM_LOAD( "mpr14723.c5",   0x110000, 0x80000, CRC(bc5adc27) SHA1(09405002b940a3d3eb0f1258f37af51e0b7581b9) )
 	ROM_LOAD( "mpr14722.c4",   0x190000, 0x80000, CRC(1bd081f8) SHA1(e5b0b5d8334486f813d7c430bb7fce3f69605a21) )
 ROM_END
-
-
+#endif
 
 /*************************************
  *
@@ -2219,21 +2236,22 @@ static DRIVER_INIT( ddcrew )
 	custom_io_r = ddcrew_custom_io_r;
 }
 
+#if 0
 static DRIVER_INIT( lghost )
 {
 	DRIVER_INIT_CALL(generic_5987);
 	custom_io_r = lghost_custom_io_r;
 	custom_io_w = lghost_custom_io_w;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( wwally )
 {
 	DRIVER_INIT_CALL(generic_5987);
 	custom_io_r = wwally_custom_io_r;
 	custom_io_w = wwally_custom_io_w;
 }
-
-
+#endif
 
 /*************************************
  *
@@ -2242,26 +2260,26 @@ static DRIVER_INIT( wwally )
  *************************************/
 
 GAME( 1990, astorm,   0,        system18,      astorm2p, generic_5874, ROT0,   "Sega",    "Alien Storm (set 4, World, 2 Players, FD1094 317-0154)", 0 )
-GAME( 1990, astorm3,  astorm,   system18,      astorm,   generic_5874, ROT0,   "Sega",    "Alien Storm (set 3, World, 3 Players, FD1094 317-0148)", 0 )
-GAME( 1990, astormu,  astorm,   system18,      astorm,   generic_5874, ROT0,   "Sega",    "Alien Storm (set 2, US, 3 Players, FD1094 317-0147)", 0 )
-GAME( 1990, astormj,  astorm,   system18,      astorm2p, generic_5874, ROT0,   "Sega",    "Alien Storm (set 1, Japan, 2 Players, FD1094 317-0146)", 0 )
-GAME( 1989, bloxeed,  0,        system18,      bloxeed,  generic_5874, ROT0,   "Sega",    "Bloxeed (Japan, FD1094 317-0139)", 0 )	/* released in 01.1990 */
-GAME( 1991, cltchitr, 0,        system18,      cltchitr, generic_5987, ROT0,   "Sega",    "Clutch Hitter (set 2, US, FD1094 317-0176)", 0 )
-GAME( 1991, cltchitrj,cltchitr, system18,      cltchitr, generic_5987, ROT0,   "Sega",    "Clutch Hitter (set 1, Japan, FD1094 317-0175)", 0 )
+//GAME( 1990, astorm3,  astorm,   system18,      astorm,   generic_5874, ROT0,   "Sega",    "Alien Storm (set 3, World, 3 Players, FD1094 317-0148)", 0 )
+//GAME( 1990, astormu,  astorm,   system18,      astorm,   generic_5874, ROT0,   "Sega",    "Alien Storm (set 2, US, 3 Players, FD1094 317-0147)", 0 )
+//GAME( 1990, astormj,  astorm,   system18,      astorm2p, generic_5874, ROT0,   "Sega",    "Alien Storm (set 1, Japan, 2 Players, FD1094 317-0146)", 0 )
+//GAME( 1989, bloxeed,  0,        system18,      bloxeed,  generic_5874, ROT0,   "Sega",    "Bloxeed (Japan, FD1094 317-0139)", 0 )	/* released in 01.1990 */
+//GAME( 1991, cltchitr, 0,        system18,      cltchitr, generic_5987, ROT0,   "Sega",    "Clutch Hitter (set 2, US, FD1094 317-0176)", 0 )
+//GAME( 1991, cltchitrj,cltchitr, system18,      cltchitr, generic_5987, ROT0,   "Sega",    "Clutch Hitter (set 1, Japan, FD1094 317-0175)", 0 )
 GAME( 1992, desertbr, 0,        system18,      desertbr, generic_5987, ROT270, "Sega",    "Desert Breaker (FD1094 317-0196)", 0 )
 GAME( 1991, ddcrew,   0,        system18,      ddcrew,   ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 4, World, 3 Player, FD1094 317-0190)", 0 )
-GAME( 1991, ddcrewu,  ddcrew,   system18,      ddcrew,   ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 3, US, 4 Player, FD1094 317-0186)", 0 )
-GAME( 1991, ddcrew2,  ddcrew,   system18,      ddcrew2p, ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 2, World, 2 Player, FD1094 317-0184)", 0 )
-GAME( 1991, ddcrew1,  ddcrew,   system18,      ddcrew,   ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 1, World, 4 Player, FD1094 317-0187)", 0 )
-GAME( 1991, ddcrewj,  ddcrew,   system18,      ddcrew2p, ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 5, Japan, 2 Player, FD1094 317-0182)", 0 )
-GAME( 1990, lghost,   0,        system18,      lghost,   lghost,       ROT0,   "Sega",    "Laser Ghost (set 2, World, 317-0166)", 0 )
-GAME( 1990, lghostu,  lghost,   system18,      lghost,   lghost,       ROT0,   "Sega",    "Laser Ghost (set 1, US, 317-0165)", 0 )
+//GAME( 1991, ddcrewu,  ddcrew,   system18,      ddcrew,   ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 3, US, 4 Player, FD1094 317-0186)", 0 )
+//GAME( 1991, ddcrew2,  ddcrew,   system18,      ddcrew2p, ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 2, World, 2 Player, FD1094 317-0184)", 0 )
+//GAME( 1991, ddcrew1,  ddcrew,   system18,      ddcrew,   ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 1, World, 4 Player, FD1094 317-0187)", 0 )
+//GAME( 1991, ddcrewj,  ddcrew,   system18,      ddcrew2p, ddcrew,       ROT0,   "Sega",    "D. D. Crew (set 5, Japan, 2 Player, FD1094 317-0182)", 0 )
+//GAME( 1990, lghost,   0,        system18,      lghost,   lghost,       ROT0,   "Sega",    "Laser Ghost (set 2, World, 317-0166)", 0 )
+//GAME( 1990, lghostu,  lghost,   system18,      lghost,   lghost,       ROT0,   "Sega",    "Laser Ghost (set 1, US, 317-0165)", 0 )
 GAME( 1990, mwalk,    0,        system18_8751, mwalk,    generic_5874, ROT0,   "Sega",    "Michael Jackson's Moonwalker (set 3, World, FD1094/8751 317-0159)", 0 )
-GAME( 1990, mwalku,   mwalk,    system18_8751, mwalka,   generic_5874, ROT0,   "Sega",    "Michael Jackson's Moonwalker (set 2, US, FD1094/8751 317-0158)", 0 )
-GAME( 1990, mwalkj,   mwalk,    system18_8751, mwalk,    generic_5874, ROT0,   "Sega",    "Michael Jackson's Moonwalker (set 1, Japan, FD1094/8751 317-0157)", 0 )
-GAME( 1989, pontoon,  0,        system18,      shdancer, generic_5874, ROT0,   "Sega",    "Pontoon", GAME_NOT_WORKING )
+//GAME( 1990, mwalku,   mwalk,    system18_8751, mwalka,   generic_5874, ROT0,   "Sega",    "Michael Jackson's Moonwalker (set 2, US, FD1094/8751 317-0158)", 0 )
+//GAME( 1990, mwalkj,   mwalk,    system18_8751, mwalk,    generic_5874, ROT0,   "Sega",    "Michael Jackson's Moonwalker (set 1, Japan, FD1094/8751 317-0157)", 0 )
+//GAME( 1989, pontoon,  0,        system18,      shdancer, generic_5874, ROT0,   "Sega",    "Pontoon", GAME_NOT_WORKING )
 GAME( 1989, shdancer, 0,        system18,      shdancer, generic_shad, ROT0,   "Sega",    "Shadow Dancer (set 3, US)" , 0 )
-GAME( 1989, shdancerj,shdancer, system18,      shdancer, generic_shad, ROT0,   "Sega",    "Shadow Dancer (set 2, Japan)", 0 )
-GAME( 1989, shdancer1,shdancer, system18,      shdancer, generic_shad, ROT0,   "Sega",    "Shadow Dancer (set 1)", 0 )
-GAME( 1992, wwallyj,  0,        system18,      wwally,   wwally,       ROT0,   "Sega",    "Wally wo Sagase! (rev B, Japan, FD1094 317-0197B)" , 0) /* the roms do contain an english logo so maybe there is a world / us set too */
-GAME( 1992, wwallyja, wwallyj,  system18,      wwally,   wwally,       ROT0,   "Sega",    "Wally wo Sagase! (rev A, Japan, FD1094 317-0197A)", 0 )
+//GAME( 1989, shdancerj,shdancer, system18,      shdancer, generic_shad, ROT0,   "Sega",    "Shadow Dancer (set 2, Japan)", 0 )
+//GAME( 1989, shdancer1,shdancer, system18,      shdancer, generic_shad, ROT0,   "Sega",    "Shadow Dancer (set 1)", 0 )
+//GAME( 1992, wwallyj,  0,        system18,      wwally,   wwally,       ROT0,   "Sega",    "Wally wo Sagase! (rev B, Japan, FD1094 317-0197B)" , 0) /* the roms do contain an english logo so maybe there is a world / us set too */
+//GAME( 1992, wwallyja, wwallyj,  system18,      wwally,   wwally,       ROT0,   "Sega",    "Wally wo Sagase! (rev A, Japan, FD1094 317-0197A)", 0 )

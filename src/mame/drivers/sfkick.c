@@ -380,7 +380,7 @@ static INPUT_PORTS_START( sfkick )
     PORT_DIPNAME( 0x20, 0x20, DEF_STR( Demo_Sounds ) )
     PORT_DIPSETTING(      0x00, DEF_STR( Off ) )
     PORT_DIPSETTING(      0x20, DEF_STR( On ) )
-    PORT_DIPNAME( 0x41, 0x01, DEF_STR( Lives ) )
+    PORT_DIPNAME( 0x41, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x00, "5" )
 	PORT_DIPSETTING(      0x01, "3" )
 	PORT_DIPSETTING(      0x40, "2" )
@@ -528,7 +528,7 @@ ROM_START( sfkick )
 	ROM_LOAD( "sfkick1.c5", 0x00000, 0x8000, CRC(2f5e3b7a) SHA1(d2ff566b415ab10c0681fa1eb221a56e3c137ecf) )
 ROM_END
 
-
+#if 0
 ROM_START( sfkicka )
 	ROM_REGION( 0x10000, "maincpu", ROMREGION_ERASEFF )
 
@@ -550,8 +550,8 @@ ROM_START( sfkicka )
 	ROM_REGION(0x10000,  "soundcpu", 0)
 	ROM_LOAD( "c130.bin", 0x00000, 0x8000, CRC(2f5e3b7a) SHA1(d2ff566b415ab10c0681fa1eb221a56e3c137ecf) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( spinkick )
 	ROM_REGION( 0x10000, "maincpu", ROMREGION_ERASEFF )
 
@@ -573,9 +573,10 @@ ROM_START( spinkick )
 	ROM_REGION(0x10000,  "soundcpu", 0)
 	ROM_LOAD( "spinkick.r1", 0x00000, 0x8000, CRC(2f5e3b7a) SHA1(d2ff566b415ab10c0681fa1eb221a56e3c137ecf) )
 ROM_END
+#endif
 
 
 GAME( 1988, sfkick,   0,      sfkick, sfkick, sfkick, ROT90, "Haesung/HJ Corp", "Super Free Kick (set 1)", 0 )
-GAME( 198?, sfkicka,  sfkick, sfkick, sfkick, sfkick, ROT90, "Haesung", "Super Free Kick (set 2)", 0 )
-GAME( 1988, spinkick, sfkick, sfkick, sfkick, sfkick, ROT90, "Haesung/Seojin", "Hec's Spinkick", 0 )
+//GAME( 198?, sfkicka,  sfkick, sfkick, sfkick, sfkick, ROT90, "Haesung", "Super Free Kick (set 2)", 0 )
+//GAME( 1988, spinkick, sfkick, sfkick, sfkick, sfkick, ROT90, "Haesung/Seojin", "Hec's Spinkick", 0 )
 

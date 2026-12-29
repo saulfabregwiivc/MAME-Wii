@@ -53,6 +53,7 @@
    25.0000MHz osc
    1.84320MHz osc
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/powerpc/ppc.h"
@@ -148,5 +149,7 @@ ROM_START( optiger )
 	ROM_REGION( 0x500, "plds", ROMREGION_ERASEFF )
 	// TODO: There are 6 PALs in total on the main PCB.
 ROM_END
+#endif
 
-GAME( 1998, optiger, 0, taitopjc, taitopjc, 0, ROT0, "Taito", "Operation Tiger", GAME_NOT_WORKING | GAME_NO_SOUND )
+
+//GAME( 1998, optiger, 0, taitopjc, taitopjc, 0, ROT0, "Taito", "Operation Tiger", GAME_NOT_WORKING | GAME_NO_SOUND )

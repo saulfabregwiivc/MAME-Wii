@@ -38,6 +38,8 @@
  *
  *****************************************************************************
  * op    temp     cycles             rdmem   opc  wrmem   ********************/
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 OP(00) { BRK_C02;                                   } /* 7 BRK */
 OP(20) { JSR;                                       } /* 6 JSR */
 OP(40) { RTI;                                       } /* 6 RTI */
@@ -325,6 +327,7 @@ OP(9f) { int tmp; RD_ZPG; BBS(1);                   } /* 5-7 BBS1 ZPG */
 OP(bf) { int tmp; RD_ZPG; BBS(3);                   } /* 5-7 BBS3 ZPG */
 OP(df) { int tmp; RD_ZPG; BBS(5);                   } /* 5-7 BBS5 ZPG */
 OP(ff) { int tmp; RD_ZPG; BBS(7);                   } /* 5-7 BBS7 ZPG */
+#pragma GCC diagnostic pop
 
 static void (*const insn65c02[0x100])(m6502_Regs *cpustate) = {
 	m65c02_00,m65c02_01,m65c02_02,m65c02_03,m65c02_04,m65c02_05,m65c02_06,m65c02_07,

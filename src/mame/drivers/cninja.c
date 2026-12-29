@@ -64,11 +64,13 @@ static WRITE16_HANDLER( cninja_sound_w )
 	cputag_set_input_line(space->machine, "audiocpu", 0, HOLD_LINE);
 }
 
+#if 0
 static WRITE16_HANDLER( stoneage_sound_w )
 {
 	soundlatch_w(space,0,data&0xff);
 	cputag_set_input_line(space->machine, "audiocpu", INPUT_LINE_NMI, PULSE_LINE);
 }
+#endif
 
 static TIMER_CALLBACK( interrupt_gen )
 {
@@ -287,6 +289,7 @@ static ADDRESS_MAP_START( sound_map_mutantf, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1ff400, 0x1ff403) AM_WRITE(h6280_irq_status_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( stoneage_s_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0x87ff) AM_RAM
@@ -294,7 +297,7 @@ static ADDRESS_MAP_START( stoneage_s_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa000) AM_READ(soundlatch_r)
 	AM_RANGE(0x9800, 0x9800) AM_DEVREADWRITE("oki1", okim6295_r, okim6295_w)
 ADDRESS_MAP_END
-
+#endif
 /***********************************************************
               Basic INPUT PORTS, DIPs
 ***********************************************************/
@@ -384,6 +387,7 @@ static INPUT_PORTS_START( edrandy )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( edrandc )
 	PORT_INCLUDE(edrandy)
 
@@ -392,6 +396,7 @@ static INPUT_PORTS_START( edrandc )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( cninja )
 
@@ -415,7 +420,7 @@ static INPUT_PORTS_START( cninja )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )		/*  Standard Coin Credit */
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )		/*  2 Coins to Start / 1 Coin to Continue */
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2") /* Dip switch bank 2 */
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2") /* Dip switch bank 2 */
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
@@ -439,6 +444,7 @@ static INPUT_PORTS_START( cninja )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( cninjau )
 	PORT_INCLUDE(cninja)
 
@@ -447,6 +453,7 @@ static INPUT_PORTS_START( cninjau )
 	PORT_DIPSETTING(      0x0080, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( robocop2 )
 	PORT_START("IN0")
@@ -484,7 +491,7 @@ static INPUT_PORTS_START( robocop2 )
 	PORT_DIPSETTING(      0x0080, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 
-	PORT_DIPNAME( 0x0300, 0x0300, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2") /* Dip switch bank 2 */
+	PORT_DIPNAME( 0x0300, 0x0200, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2") /* Dip switch bank 2 */
 	PORT_DIPSETTING(      0x0100, "1" )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0300, "3" )
@@ -664,10 +671,12 @@ static void sound_irq(const device_config *device, int state)
 	cputag_set_input_line(device->machine, "audiocpu", 1, state); /* IRQ 2 */
 }
 
+#if 0
 static void sound_irq2(const device_config *device, int state)
 {
 	cputag_set_input_line(device->machine, "audiocpu", 0, state);
 }
+#endif
 
 static WRITE8_DEVICE_HANDLER( sound_bankswitch_w )
 {
@@ -681,11 +690,12 @@ static const ym2151_interface ym2151_config =
 	sound_bankswitch_w
 };
 
+#if 0
 static const ym2151_interface ym2151_interface2 =
 {
 	sound_irq2
 };
-
+#endif
 /**********************************************************************************/
 
 static MACHINE_DRIVER_START( cninja )
@@ -736,6 +746,7 @@ static MACHINE_DRIVER_START( cninja )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( stoneage )
 
 	/* basic machine hardware */
@@ -780,6 +791,7 @@ static MACHINE_DRIVER_START( stoneage )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.60)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( edrandy )
 
@@ -967,6 +979,7 @@ ROM_START( cninja ) /* World ver 4 */
 	ROM_LOAD( "mb7122h.7v", 0x00000,  0x400,  CRC(a1267336) SHA1(d11ea9d78526ac3c0dc6e57a2da5914273ad1e3f) )	/* Priority  Unused */
 ROM_END
 
+#if 0
 ROM_START( cninja1 ) /* World ver 1 */
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "gn-02.1k",  0x00000, 0x20000, CRC(ccc59524) SHA1(430ae28ca38ec6a97b00cc3dee02d57e073819d4) )
@@ -1007,7 +1020,8 @@ ROM_START( cninja1 ) /* World ver 1 */
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "mb7122h.7v", 0x00000,  0x400,  CRC(a1267336) SHA1(d11ea9d78526ac3c0dc6e57a2da5914273ad1e3f) )	/* Priority  Unused */
 ROM_END
-
+#endif
+#if 0
 ROM_START( cninjau ) /* US ver 4 */
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "gm-02-3.1k", 0x00000, 0x20000, CRC(d931c3b1) SHA1(336390072a3a085fc534d9e2443c76104093b24f) )
@@ -1048,7 +1062,8 @@ ROM_START( cninjau ) /* US ver 4 */
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "mb7122h.7v", 0x00000,  0x400,  CRC(a1267336) SHA1(d11ea9d78526ac3c0dc6e57a2da5914273ad1e3f) )	/* Priority  Unused */
 ROM_END
-
+#endif
+#if 0
 ROM_START( joemac ) /* Japan ver 1 */
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "gl-02-2.1k", 0x00000, 0x20000,  CRC(80da12e2) SHA1(1037ed56c15dbe1eb8bb8b70f0bc3affc1119782) )
@@ -1089,7 +1104,8 @@ ROM_START( joemac ) /* Japan ver 1 */
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "mb7122h.7v", 0x00000,  0x400,  CRC(a1267336) SHA1(d11ea9d78526ac3c0dc6e57a2da5914273ad1e3f) )	/* Priority  Unused */
 ROM_END
-
+#endif
+#if 0
 ROM_START( stoneage )
 	ROM_REGION( 0xc0000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "sa_1_019.bin", 0x00000, 0x20000,  CRC(7fb8c44f) SHA1(0167805793a4288f545c0a8ea66bd1ad82bac437) )
@@ -1130,6 +1146,7 @@ ROM_START( stoneage )
 	/* No extra Oki samples in the bootleg */
 	ROM_REGION( 0x80000, "oki2", ROMREGION_ERASEFF )
 ROM_END
+#endif
 
 ROM_START( edrandy ) /* World ver 3 */
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
@@ -1180,6 +1197,7 @@ ROM_START( edrandy ) /* World ver 3 */
 	ROM_LOAD( "ge-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority Unused, same as Robocop 2 */
 ROM_END
 
+#if 0
 ROM_START( edrandy2 ) /* World ver 2 */
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
   	ROM_LOAD16_BYTE( "gg00-1.k1", 0x00000, 0x20000, CRC(a029cc4a) SHA1(3801fd6df6d1299972eeadbdbba1b0b7acf89139) )
@@ -1228,7 +1246,8 @@ ROM_START( edrandy2 ) /* World ver 2 */
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "ge-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority Unused, same as Robocop 2 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( edrandy1 ) /* World ver 1 */
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
   	ROM_LOAD16_BYTE( "1.k1",     0x00000, 0x20000, CRC(f184cdaa) SHA1(7d4a1e8acf6737a9d74d78eb414f32885ffa9846) ) /* roms were simply labeled 1 through 12 */
@@ -1277,7 +1296,8 @@ ROM_START( edrandy1 ) /* World ver 1 */
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "ge-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority Unused, same as Robocop 2 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( edrandyj ) /* Japan ver 3 */
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
   	ROM_LOAD16_BYTE( "ge-00-2.k1",   0x00000, 0x20000, CRC(b3d2403c) SHA1(9747dbe7905e1453e3e7764c874c523c54970e2e) )
@@ -1326,6 +1346,7 @@ ROM_START( edrandyj ) /* Japan ver 3 */
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "ge-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority Unused, same as Robocop 2 */
 ROM_END
+#endif
 
 ROM_START( robocop2 )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
@@ -1377,6 +1398,7 @@ ROM_START( robocop2 )
 	ROM_LOAD( "go-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority  Unused */
 ROM_END
 
+#if 0
 ROM_START( robocop2u )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "robo03.k1",  0x00000, 0x20000, CRC(f4c96cc9) SHA1(2eb58aca1134c33f2084267e65a565f9adc6ba49) )
@@ -1426,7 +1448,8 @@ ROM_START( robocop2u )
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "go-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority  Unused */
 ROM_END
-
+#endif
+#if 0
 ROM_START( robocop2j )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE( "go-03-1.k1", 0x00000, 0x20000, CRC(52506608) SHA1(a0e738fe1083a17cb40f28ad95b695b6caebf3b1) )
@@ -1476,6 +1499,7 @@ ROM_START( robocop2j )
 	ROM_REGION( 1024, "proms", 0 )
 	ROM_LOAD( "go-12.v7", 0x00000,  0x400,  CRC(278f674f) SHA1(d4f5b9770d6d2ddebf1b999e291c80a3e274d492) )	/* Priority  Unused */
 ROM_END
+#endif
 
 ROM_START( mutantf ) /* World ver 5 */
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
@@ -1521,6 +1545,7 @@ ROM_START( mutantf ) /* World ver 5 */
 	ROM_LOAD( "maf-09.18l",    0x00000, 0x80000, CRC(28e7ed81) SHA1(e168a2748b75c647f6f9c0d7d25d4f046aa98094) )
 ROM_END
 
+#if 0
 ROM_START( mutantf4 ) /* World ver 4 */
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE("hd-03-3.2c", 0x00000, 0x20000, CRC(e6f53574) SHA1(98d5a76bda52346e4bee5b1b0755e3fee4ad8283) )
@@ -1564,7 +1589,8 @@ ROM_START( mutantf4 ) /* World ver 4 */
 	ROM_REGION( 0x80000, "oki2", 0 )	/* ADPCM samples */
 	ROM_LOAD( "maf-09.18l",    0x00000, 0x80000, CRC(28e7ed81) SHA1(e168a2748b75c647f6f9c0d7d25d4f046aa98094) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( mutantf3 ) /* World ver 3 */
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE("hd-03-2.2c", 0x00000, 0x20000, CRC(0586c4fa) SHA1(bba9f7e57be0e70185b8103af26443ce832e7413) )
@@ -1608,7 +1634,8 @@ ROM_START( mutantf3 ) /* World ver 3 */
 	ROM_REGION( 0x80000, "oki2", 0 )	/* ADPCM samples */
 	ROM_LOAD( "maf-09.18l",    0x00000, 0x80000, CRC(28e7ed81) SHA1(e168a2748b75c647f6f9c0d7d25d4f046aa98094) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( deathbrd ) /* Japan ver 3 */
 	ROM_REGION( 0x80000, "maincpu", 0 ) /* 68000 code */
 	ROM_LOAD16_BYTE("hf-03-2.2c", 0x00000, 0x20000, CRC(fb86fff3) SHA1(af4cfc19ec85e0aa49b5e46d95bdd94a20922cce) )
@@ -1652,6 +1679,7 @@ ROM_START( deathbrd ) /* Japan ver 3 */
 	ROM_REGION( 0x80000, "oki2", 0 )	/* ADPCM samples */
 	ROM_LOAD( "maf-09.18l",    0x00000, 0x80000, CRC(28e7ed81) SHA1(e168a2748b75c647f6f9c0d7d25d4f046aa98094) )
 ROM_END
+#endif
 
 /**********************************************************************************/
 
@@ -1686,10 +1714,12 @@ static DRIVER_INIT( cninja )
 	cninja_patch(machine);
 }
 
+#if 0
 static DRIVER_INIT( stoneage )
 {
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x1bc0a8, 0x1bc0a9, 0, 0, stoneage_sound_w);
 }
+#endif
 
 static DRIVER_INIT( mutantf )
 {
@@ -1708,18 +1738,18 @@ static DRIVER_INIT( mutantf )
 /**********************************************************************************/
 
 GAME( 1990, edrandy,  0,       edrandy,  edrandy, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (World ver 3)", 0 )
-GAME( 1990, edrandy2, edrandy, edrandy,  edrandc, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (World ver 2)", 0 )
-GAME( 1990, edrandy1, edrandy, edrandy,  edrandc, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (World ver 1)", 0 )
-GAME( 1990, edrandyj, edrandy, edrandy,  edrandc, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (Japan ver 3)", 0 )
+//GAME( 1990, edrandy2, edrandy, edrandy,  edrandc, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (World ver 2)", 0 )
+//GAME( 1990, edrandy1, edrandy, edrandy,  edrandc, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (World ver 1)", 0 )
+//GAME( 1990, edrandyj, edrandy, edrandy,  edrandc, 0,        ROT0, "Data East Corporation", "The Cliffhanger - Edward Randy (Japan ver 3)", 0 )
 GAME( 1991, cninja,   0,       cninja,   cninja,  cninja,   ROT0, "Data East Corporation", "Caveman Ninja (World ver 4)", 0 )
-GAME( 1991, cninja1,  cninja,  cninja,   cninja,  cninja,   ROT0, "Data East Corporation", "Caveman Ninja (World ver 1)", 0 )
-GAME( 1991, cninjau,  cninja,  cninja,   cninjau, cninja,   ROT0, "Data East Corporation", "Caveman Ninja (US ver 4)", 0 )
-GAME( 1991, joemac,   cninja,  cninja,   cninja,  cninja,   ROT0, "Data East Corporation", "Tatakae Genshizin Joe & Mac (Japan ver 1)", 0 )
-GAME( 1991, stoneage, cninja,  stoneage, cninja,  stoneage, ROT0, "bootleg", "Stoneage", 0 )
+//GAME( 1991, cninja1,  cninja,  cninja,   cninja,  cninja,   ROT0, "Data East Corporation", "Caveman Ninja (World ver 1)", 0 )
+//GAME( 1991, cninjau,  cninja,  cninja,   cninjau, cninja,   ROT0, "Data East Corporation", "Caveman Ninja (US ver 4)", 0 )
+//GAME( 1991, joemac,   cninja,  cninja,   cninja,  cninja,   ROT0, "Data East Corporation", "Tatakae Genshizin Joe & Mac (Japan ver 1)", 0 )
+//GAME( 1991, stoneage, cninja,  stoneage, cninja,  stoneage, ROT0, "bootleg", "Stoneage", 0 )
 GAME( 1991, robocop2, 0,       robocop2, robocop2,0,        ROT0, "Data East Corporation", "Robocop 2 (Euro/Asia v0.10)", 0 )
-GAME( 1991, robocop2u,robocop2,robocop2, robocop2,0,        ROT0, "Data East Corporation", "Robocop 2 (US v0.05)", 0 )
-GAME( 1991, robocop2j,robocop2,robocop2, robocop2,0,        ROT0, "Data East Corporation", "Robocop 2 (Japan v0.11)", 0 )
+//GAME( 1991, robocop2u,robocop2,robocop2, robocop2,0,        ROT0, "Data East Corporation", "Robocop 2 (US v0.05)", 0 )
+//GAME( 1991, robocop2j,robocop2,robocop2, robocop2,0,        ROT0, "Data East Corporation", "Robocop 2 (Japan v0.11)", 0 )
 GAME( 1992, mutantf,  0,       mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Mutant Fighter (World ver EM-5)", 0 )
-GAME( 1992, mutantf4, mutantf, mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Mutant Fighter (World ver EM-4)", 0 )
-GAME( 1992, mutantf3, mutantf, mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Mutant Fighter (World ver EM-3)", 0 )
-GAME( 1992, deathbrd, mutantf, mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Death Brade (Japan ver JM-3)", 0 )
+//GAME( 1992, mutantf4, mutantf, mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Mutant Fighter (World ver EM-4)", 0 )
+//GAME( 1992, mutantf3, mutantf, mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Mutant Fighter (World ver EM-3)", 0 )
+//GAME( 1992, deathbrd, mutantf, mutantf,  mutantf, mutantf,  ROT0, "Data East Corporation", "Death Brade (Japan ver JM-3)", 0 )

@@ -41,6 +41,7 @@
 */
 
 /* clocks are 16mhz and 9mhz */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -173,6 +174,7 @@ static DRIVER_INIT( mirderby )
 {
 
 }
+#endif
 
-GAME( 1988, mirderby, 0, mirderby, mirderby, mirderby,   ROT0, "Home Data?", "Miracle Derby - Ascot", GAME_NO_SOUND|GAME_NOT_WORKING )
 
+//GAME( 1988, mirderby, 0, mirderby, mirderby, mirderby,   ROT0, "Home Data?", "Miracle Derby - Ascot", GAME_NO_SOUND|GAME_NOT_WORKING )

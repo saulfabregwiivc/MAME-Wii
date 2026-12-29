@@ -86,7 +86,9 @@ static slider_state *slider_current;
 static void ui_exit(running_machine *machine);
 
 /* text generators */
+#ifndef __WII__
 static astring *disclaimer_string(running_machine *machine, astring *buffer);
+#endif
 static astring *warnings_string(running_machine *machine, astring *buffer);
 
 /* UI handlers */
@@ -94,7 +96,9 @@ static UINT32 handler_messagebox(running_machine *machine, UINT32 state);
 static UINT32 handler_messagebox_ok(running_machine *machine, UINT32 state);
 static UINT32 handler_messagebox_anykey(running_machine *machine, UINT32 state);
 static UINT32 handler_ingame(running_machine *machine, UINT32 state);
+#ifndef __WII__
 static UINT32 handler_load_save(running_machine *machine, UINT32 state);
+#endif
 
 /* slider controls */
 static slider_state *slider_alloc(running_machine *machine, const char *title, INT32 minval, INT32 defval, INT32 maxval, INT32 incval, slider_update update, void *arg);
@@ -241,16 +245,21 @@ int ui_display_startup_screens(running_machine *machine, int first_time, int sho
 #else
 	const int maxstate = 3;
 #endif
+#ifndef __WII__	
 	int str = options_get_int(mame_options(), OPTION_SECONDS_TO_RUN);
+#endif
 	int show_gameinfo = !options_get_bool(mame_options(), OPTION_SKIP_GAMEINFO);
 	int show_warnings = TRUE;
 	int state;
 
+#ifndef __WII__	
 	/* disable everything if we are using -str for 300 or fewer seconds, or if we're the empty driver,
        or if we are debugging */
 	if (!first_time || (str > 0 && str < 60*5) || machine->gamedrv == &GAME_NAME(empty) || (machine->debug_flags & DEBUG_FLAG_ENABLED) != 0)
 		show_gameinfo = show_warnings = show_disclaimer = FALSE;
-
+#else
+	show_gameinfo = show_disclaimer = FALSE;
+#endif
 	/* initialize the on-screen display system */
 	slider_list = slider_current = slider_init(machine);
 
@@ -265,8 +274,10 @@ int ui_display_startup_screens(running_machine *machine, int first_time, int sho
 		switch (state)
 		{
 			case 0:
+#ifndef __WII__
 				if (show_disclaimer && astring_len(disclaimer_string(machine, messagebox_text)) > 0)
 					ui_set_handler(handler_messagebox_ok, 0);
+#endif
 				break;
 
 			case 1:
@@ -844,7 +855,7 @@ int ui_is_menu_active(void)
     disclaimer_string - print the disclaimer
     text to the given buffer
 -------------------------------------------------*/
-
+#ifndef __WII__
 static astring *disclaimer_string(running_machine *machine, astring *string)
 {
 	astring_cpyc(string, "Usage of emulators in conjunction with ROMs you don't own is forbidden by copyright law.\n\n");
@@ -852,7 +863,7 @@ static astring *disclaimer_string(running_machine *machine, astring *string)
 	astring_catc(string, "Otherwise, type OK or move the joystick left then right to continue");
 	return string;
 }
-
+#endif
 
 /*-------------------------------------------------
     warnings_string - print the warning flags
@@ -930,7 +941,7 @@ static astring *warnings_string(running_machine *machine, astring *string)
 			/* find the parent of this driver */
 			clone_of = driver_get_clone(machine->gamedrv);
 			if (clone_of != NULL && !(clone_of->flags & GAME_IS_BIOS_ROOT))
- 				maindrv = clone_of;
+				maindrv = clone_of;
 			else
 				maindrv = machine->gamedrv;
 
@@ -955,7 +966,11 @@ static astring *warnings_string(running_machine *machine, astring *string)
 	}
 
 	/* add the 'press OK' string */
+#ifdef __WII__
+	astring_catc(string, "\n\nMove the joystick left then right to continue");
+#else
 	astring_catc(string, "\n\nType OK or move the joystick left then right to continue");
+#endif
 	return string;
 }
 
@@ -1150,7 +1165,11 @@ static UINT32 handler_messagebox_anykey(running_machine *machine, UINT32 state)
 
 static UINT32 handler_ingame(running_machine *machine, UINT32 state)
 {
-	int is_paused = mame_is_paused(machine);
+#ifndef __WII__
+	int is_paused;
+	
+	is_paused = mame_is_paused(machine);
+#endif
 
 	/* first draw the FPS counter */
 	if (showfps || osd_ticks() < showfps_end)
@@ -1186,9 +1205,10 @@ static UINT32 handler_ingame(running_machine *machine, UINT32 state)
 		mame_schedule_exit(machine);
 
 	/* turn on menus if requested */
-	if (ui_input_pressed(machine, IPT_UI_CONFIGURE))
+	if (ui_input_pressed(machine, IPT_UI_CONFIGURE)) {
 		return ui_set_handler(ui_menu_ui_handler, 0);
-
+	}
+#ifndef __WII__
 	/* if the on-screen display isn't up and the user has toggled it, turn it on */
 	if ((machine->debug_flags & DEBUG_FLAG_ENABLED) == 0 && ui_input_pressed(machine, IPT_UI_ON_SCREEN_DISPLAY))
 		return ui_set_handler(ui_slider_ui_handler, 1);
@@ -1303,6 +1323,7 @@ static UINT32 handler_ingame(running_machine *machine, UINT32 state)
 	}
 	else
 		video_set_fastforward(FALSE);
+#endif
 
 	return 0;
 }
@@ -1312,7 +1333,7 @@ static UINT32 handler_ingame(running_machine *machine, UINT32 state)
     handler_load_save - leads the user through
     specifying a game to save or load
 -------------------------------------------------*/
-
+#ifndef __WII__
 static UINT32 handler_load_save(running_machine *machine, UINT32 state)
 {
 	char filename[20];
@@ -1375,7 +1396,7 @@ static UINT32 handler_load_save(running_machine *machine, UINT32 state)
 	mame_pause(machine, FALSE);
 	return UI_HANDLER_CANCEL;
 }
-
+#endif
 
 
 /***************************************************************************

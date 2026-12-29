@@ -697,10 +697,10 @@ static UINT32 thumb_disasm( char *pBuf, UINT32 pc, UINT16 opcode )
 	const char *pBuf0;
 	UINT32 dasmflags = 0;
 
-//      UINT32 readword;
-		UINT32 addr;
-		UINT32 rm, rn, rs, rd, op2, imm;//, rrs;
-		INT32 offs;
+//	UINT32 readword;
+	UINT32 addr;
+	UINT32 rm, rn, rs, rd, op2, imm;//, rrs;
+	INT32 offs;
 
 	pBuf0 = pBuf;
 	pBuf = WritePadding( pBuf, pBuf0 );

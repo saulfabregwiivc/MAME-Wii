@@ -58,6 +58,7 @@ static READ8_HANDLER( protection_r )
 	return res;
 }
 
+#if 0
 static WRITE8_HANDLER( gfire2_protection_w )
 {
 	logerror("%06x: protection_w %02x\n",cpu_get_pc(space->cpu),data);
@@ -84,7 +85,8 @@ static WRITE8_HANDLER( gfire2_protection_w )
 			break;
 	}
 }
-
+#endif
+#if 0
 static READ8_HANDLER( gfire2_protection_r )
 {
 	int res = prot_val & 0xff;
@@ -93,8 +95,7 @@ static READ8_HANDLER( gfire2_protection_r )
 
 	return res;
 }
-
-
+#endif
 
 static ADDRESS_MAP_START( mosaic_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x00000, 0x0ffff) AM_ROM
@@ -104,6 +105,7 @@ static ADDRESS_MAP_START( mosaic_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x24000, 0x241ff) AM_RAM_WRITE(paletteram_xRRRRRGGGGGBBBBB_le_w) AM_BASE(&paletteram)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( gfire2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x00000, 0x0ffff) AM_ROM
 	AM_RANGE(0x10000, 0x17fff) AM_RAM
@@ -111,6 +113,7 @@ static ADDRESS_MAP_START( gfire2_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x23000, 0x23fff) AM_RAM_WRITE(mosaic_fgvideoram_w) AM_BASE(&mosaic_fgvideoram)
 	AM_RANGE(0x24000, 0x241ff) AM_RAM_WRITE(paletteram_xRRRRRGGGGGBBBBB_le_w) AM_BASE(&paletteram)
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( mosaic_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
@@ -122,6 +125,7 @@ static ADDRESS_MAP_START( mosaic_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x76, 0x76) AM_READ_PORT("P2")
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( gfire2_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x3f) AM_WRITENOP	/* Z180 internal registers */
@@ -131,7 +135,7 @@ static ADDRESS_MAP_START( gfire2_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x74, 0x74) AM_READ_PORT("P1")
 	AM_RANGE(0x76, 0x76) AM_READ_PORT("P2")
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( mosaic )
 	PORT_START("P1")
@@ -178,6 +182,7 @@ static INPUT_PORTS_START( mosaic )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( gfire2 )
 	PORT_START("P1")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY
@@ -221,8 +226,7 @@ static INPUT_PORTS_START( gfire2 )
 	PORT_DIPSETTING(    0x02, "*2 +50" )
 	PORT_SERVICE( 0x01, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -286,13 +290,14 @@ static MACHINE_DRIVER_START( mosaic )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( gfire2 )
 	MDRV_IMPORT_FROM(mosaic)
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(gfire2_map)
 	MDRV_CPU_IO_MAP(gfire2_io_map)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /***************************************************************************
@@ -318,6 +323,7 @@ ROM_START( mosaic )
 	ROM_LOAD( "mosaic.8", 0x30000, 0x10000, CRC(6299c376) SHA1(eb64b20268c06c97c4201c8004a759b6de42fab6) )
 ROM_END
 
+#if 0
 ROM_START( mosaica )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 1024k for Z180 address space */
 	ROM_LOAD( "mosaic_9.a02", 0x00000, 0x10000, CRC(ecb4f8aa) SHA1(e45c074bac92d1d079cf1bcc0a6a081beb3dbb8e) )
@@ -334,7 +340,8 @@ ROM_START( mosaica )
 	ROM_LOAD( "mosaic.7", 0x20000, 0x10000, CRC(35674ac2) SHA1(6422a81034b6d34aefc8ca5d2926d3d3c3d7ff77) )
 	ROM_LOAD( "mosaic.8", 0x30000, 0x10000, CRC(6299c376) SHA1(eb64b20268c06c97c4201c8004a759b6de42fab6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gfire2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )	/* 1024k for Z180 address space */
 	ROM_LOAD( "goldf2_i.7e",         0x00000, 0x10000, CRC(a102f7d0) SHA1(cfde51d0e9e69e9653fdfd70d4e4f4649b662005) )
@@ -351,10 +358,10 @@ ROM_START( gfire2 )
 	ROM_LOAD( "goldf2_g.1b",         0x40000, 0x20000, CRC(aa79f3bf) SHA1(c0b62f5de7e36ce1ef1de92ee6f63d8286815566) )
 	ROM_LOAD( "goldf2_h.1a",         0x60000, 0x20000, CRC(a3519259) SHA1(9e1edb50ade4a4ddcd628a897f6fa712075a888b) )
 ROM_END
-
+#endif
 
 
 GAME( 1990, mosaic,  0,      mosaic, mosaic, 0, ROT0, "Space", "Mosaic", 0 )
-GAME( 1990, mosaica, mosaic, mosaic, mosaic, 0, ROT0, "Space (Fuuki license)", "Mosaic (Fuuki)", 0 )
-GAME( 1992, gfire2,  0,      gfire2, gfire2, 0, ROT0, "Topis Corp", "Golden Fire II", 0 )
+//GAME( 1990, mosaica, mosaic, mosaic, mosaic, 0, ROT0, "Space (Fuuki license)", "Mosaic (Fuuki)", 0 )
+//GAME( 1992, gfire2,  0,      gfire2, gfire2, 0, ROT0, "Topis Corp", "Golden Fire II", 0 )
 

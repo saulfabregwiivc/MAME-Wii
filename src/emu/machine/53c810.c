@@ -68,6 +68,8 @@ static UINT32 sign_extend24(UINT32 val)
 }
 #endif
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static OPCODE_HANDLER( dmaop_invalid )
 {
 	fatalerror("LSI53C810: Invalid SCRIPTS DMA opcode %08X at %08X", lsi810.dcmd, lsi810.dsp);
@@ -916,4 +918,4 @@ unsigned lsi53c810_dasm(running_machine *machine, char *buf, UINT32 pc)
 	}
 	return result;
 }
-
+#pragma GCC diagnostic pop

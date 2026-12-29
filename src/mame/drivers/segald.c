@@ -16,6 +16,7 @@ Todo:
     -Confirm banking works.
     -Character decoding may combine the lower 0x0800 with the upper 0x0800.
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -570,12 +571,13 @@ static DRIVER_INIT( astron )
 	UINT8 *ROM = memory_region(machine, "maincpu");
 	memory_configure_bank(machine, 1, 0, 2, &ROM[0x8000], 0x4000);
 }
+#endif
 
 
 /*    YEAR  NAME      PARENT   MACHINE  INPUT   INIT    MONITOR COMPANY FULLNAME                                   FLAGS) */
-GAME( 1983, astron,   0,       astron,  astron, astron, ROT0,   "SEGA", "Astron Belt",							   GAME_NOT_WORKING|GAME_NO_SOUND)
-GAME( 1983, astronp,  astron,  astron,  astron, astron, ROT0,   "SEGA", "Astron Belt (Pioneer LDV1000)",		   GAME_NOT_WORKING|GAME_NO_SOUND)
-GAME( 1983, cobraseg, astron,  astron,  astron, astron, ROT0,   "SEGA", "Cobra Command (Sega LaserDisc Hardware)", GAME_NOT_WORKING|GAME_NO_SOUND)
-GAME( 1983, galaxyr,  0,       astron,  astron, astron, ROT0,   "SEGA", "Galaxy Ranger",						   GAME_NOT_WORKING|GAME_NO_SOUND)
-GAME( 1983, galaxyrp, galaxyr, astron,  astron, astron, ROT0,   "SEGA", "Galaxy Ranger (Pioneer LDV1000)",		   GAME_NOT_WORKING|GAME_NO_SOUND)
-GAME( 1983, sblazerp, galaxyr, astron,  astron, astron, ROT0,   "SEGA", "Star Blazer (Pioneer LDV1000)",		   GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, astron,   0,       astron,  astron, astron, ROT0,   "SEGA", "Astron Belt",							   GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, astronp,  astron,  astron,  astron, astron, ROT0,   "SEGA", "Astron Belt (Pioneer LDV1000)",		   GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, cobraseg, astron,  astron,  astron, astron, ROT0,   "SEGA", "Cobra Command (Sega LaserDisc Hardware)", GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, galaxyr,  0,       astron,  astron, astron, ROT0,   "SEGA", "Galaxy Ranger",						   GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, galaxyrp, galaxyr, astron,  astron, astron, ROT0,   "SEGA", "Galaxy Ranger (Pioneer LDV1000)",		   GAME_NOT_WORKING|GAME_NO_SOUND)
+//GAME( 1983, sblazerp, galaxyr, astron,  astron, astron, ROT0,   "SEGA", "Star Blazer (Pioneer LDV1000)",		   GAME_NOT_WORKING|GAME_NO_SOUND)

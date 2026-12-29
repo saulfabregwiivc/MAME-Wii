@@ -188,13 +188,12 @@ static WRITE16_HANDLER( hyprduel_cpusync_trigger2_w )
 	}
 }
 
-
-static emu_timer *magerror_irq_timer;
-
+#if 0
 static TIMER_CALLBACK( magerror_irq_callback )
 {
 	cputag_set_input_line(machine, "sub", 1, HOLD_LINE);
 }
+#endif
 
 /***************************************************************************
                                 Banked ROM access
@@ -471,7 +470,7 @@ ADDRESS_MAP_END
 
 
 /* Magical Error - video is at 8x now */
-
+#if 0
 static ADDRESS_MAP_START( magerror_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x400000, 0x400001) AM_WRITE(hyprduel_subcpu_control_w)
@@ -503,7 +502,8 @@ static ADDRESS_MAP_START( magerror_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfe0000, 0xfe3fff) AM_RAM AM_SHARE(2)
 	AM_RANGE(0xfe4000, 0xffffff) AM_RAM AM_SHARE(3) AM_BASE(&sharedram3)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( magerror_map2, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x003fff) AM_RAM AM_SHARE(1)						/* shadow ($c00000 - $c03fff : vector) */
 	AM_RANGE(0x004000, 0x007fff) AM_RAM AM_WRITENOP AM_SHARE(3)			/* shadow ($fe4000 - $fe7fff : read only) */
@@ -514,7 +514,7 @@ static ADDRESS_MAP_START( magerror_map2, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xfe0000, 0xfe3fff) AM_RAM AM_SHARE(2)
 	AM_RANGE(0xfe4000, 0xffffff) AM_RAM AM_SHARE(3)
 ADDRESS_MAP_END
-
+#endif
 /***************************************************************************
                                 Input Ports
 ***************************************************************************/
@@ -582,7 +582,7 @@ static INPUT_PORTS_START( hyprduel )
 	PORT_DIPSETTING(      0x0c00, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0400, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Very_Hard ) )
-	PORT_DIPNAME( 0x3000, 0x3000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x3000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x2000, "2" )
 	PORT_DIPSETTING(      0x3000, "3" )
 	PORT_DIPSETTING(      0x1000, "4" )
@@ -603,6 +603,7 @@ static INPUT_PORTS_START( hyprduel )
 	PORT_BIT(  0xffc0, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( magerror )
 	PORT_INCLUDE( hyprduel )
 
@@ -640,14 +641,14 @@ static INPUT_PORTS_START( magerror )
 	PORT_DIPSETTING(      0x0c00, DEF_STR( Normal ) )
 	PORT_DIPSETTING(      0x0400, DEF_STR( Hard ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Very_Hard ) )
-	PORT_DIPNAME( 0x3000, 0x3000, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x3000, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x2000, "2" )
 	PORT_DIPSETTING(      0x3000, "3" )
 	PORT_DIPSETTING(      0x1000, "4" )
 	PORT_DIPSETTING(      0x0000, "5" )
 	PORT_BIT(     0xc000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                             Graphics Layouts
 ***************************************************************************/
@@ -693,10 +694,14 @@ static MACHINE_RESET( hyprduel )
 	*hyprduel_irq_enable = 0xff;
 }
 
+#if 0
+static emu_timer *magerror_irq_timer;
+
 static MACHINE_START( magerror )
 {
 	timer_adjust_periodic(magerror_irq_timer, attotime_zero, 0, ATTOTIME_IN_HZ(968));		/* tempo? */
 }
+#endif
 
 static MACHINE_DRIVER_START( hyprduel )
 
@@ -740,7 +745,7 @@ static MACHINE_DRIVER_START( hyprduel )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.57)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( magerror )
 
 	/* basic machine hardware */
@@ -782,7 +787,7 @@ static MACHINE_DRIVER_START( magerror )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "lspeaker", 0.57)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "rspeaker", 0.57)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************
                                 ROMs Loading
 ***************************************************************************/
@@ -802,6 +807,7 @@ ROM_START( hyprduel )
 	ROM_LOAD( "97.u97", 0x00000, 0x40000, CRC(bf3f8574) SHA1(9e743f05e53256c886d43e1f0c43d7417134b9b3) ) /* Also silk screened as position 11 */
 ROM_END
 
+#if 0
 ROM_START( hyprdelj )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "24a.u24", 0x000000, 0x40000, CRC(2458f91d) SHA1(c75c7bccc84738e29b35667793491a1213aea1da) ) /* Also silk screened as position 10 */
@@ -816,7 +822,8 @@ ROM_START( hyprdelj )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "97.u97", 0x00000, 0x40000, CRC(bf3f8574) SHA1(9e743f05e53256c886d43e1f0c43d7417134b9b3) ) /* Also silk screened as position 11 */
 ROM_END
-
+#endif
+#if 0
 ROM_START( magerror )
 	ROM_REGION( 0x80000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "24.u24", 0x000000, 0x40000, CRC(5e78027f) SHA1(053374942bc545a92cc6f6ab6784c4626e4ec9e1) ) /* Also silk screened as position 10 */
@@ -831,7 +838,7 @@ ROM_START( magerror )
 	ROM_REGION( 0x40000, "oki", 0 )	/* Samples */
 	ROM_LOAD( "97.u97", 0x00000, 0x40000, CRC(2e62bca8) SHA1(191fff11186dbbc1d9d9f3ba1b6e17c38a7d2d1d) ) /* Also silk screened as position 11 */
 ROM_END
-
+#endif
 
 static void savestate(running_machine *machine)
 {
@@ -855,6 +862,7 @@ static DRIVER_INIT( hyprduel )
 	memory_install_read16_handler(cputag_get_address_space(machine, "sub", ADDRESS_SPACE_PROGRAM), 0xfff34c, 0xfff34d, 0, 0, hyprduel_cpusync_trigger2_r);
 }
 
+#if 0
 static DRIVER_INIT( magerror )
 {
 	int_num = 0x01;
@@ -862,8 +870,8 @@ static DRIVER_INIT( magerror )
 
 	magerror_irq_timer = timer_alloc(machine, magerror_irq_callback, NULL);
 }
-
+#endif
 
 GAME( 1993, hyprduel, 0,        hyprduel, hyprduel, hyprduel, ROT0, "Technosoft", "Hyper Duel (Japan set 1)", GAME_SUPPORTS_SAVE )
-GAME( 1993, hyprdelj, hyprduel, hyprduel, hyprduel, hyprduel, ROT0, "Technosoft", "Hyper Duel (Japan set 2)", GAME_SUPPORTS_SAVE )
-GAME( 1994, magerror, 0,        magerror, magerror, magerror, ROT0, "Technosoft / Jaleco", "Magical Error wo Sagase", GAME_SUPPORTS_SAVE )
+//GAME( 1993, hyprdelj, hyprduel, hyprduel, hyprduel, hyprduel, ROT0, "Technosoft", "Hyper Duel (Japan set 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1994, magerror, 0,        magerror, magerror, magerror, ROT0, "Technosoft / Jaleco", "Magical Error wo Sagase", GAME_SUPPORTS_SAVE )

@@ -254,8 +254,9 @@ static UINT8 zigzag_ay8910_latch;
 static UINT8 kingball_speech_dip;
 static UINT8 kingball_sound;
 static UINT8 mshuttle_ay8910_cs;
+#if 0
 static UINT8 *frogg_ram;
-
+#endif
 static UINT16 protection_state;
 static UINT8 protection_result;
 
@@ -266,8 +267,9 @@ static UINT8 moonwar_port_select;
 
 static UINT8 irq_enabled;
 static int irq_line;
-
+#if 0
 static int tenspot_current_game;
+#endif
 
 /*************************************
  *
@@ -283,6 +285,7 @@ static INTERRUPT_GEN( interrupt_gen )
 		cpu_set_input_line(device, irq_line, ASSERT_LINE);
 }
 
+#if 0
 static INTERRUPT_GEN( fakechange_interrupt_gen )
 {
 	interrupt_gen(device);
@@ -295,6 +298,7 @@ static INTERRUPT_GEN( fakechange_interrupt_gen )
 		cputag_set_input_line(device->machine, "maincpu", INPUT_LINE_RESET, PULSE_LINE);
 	}
 }
+#endif
 
 static WRITE8_HANDLER( irq_enable_w )
 {
@@ -585,19 +589,19 @@ static const ppi8255_interface scramble_ppi8255_1_intf =
  *  Explorer I/O
  *
  *************************************/
-
+#if 0
 static WRITE8_HANDLER( explorer_sound_control_w )
 {
 	cputag_set_input_line(space->machine, "audiocpu", 0, ASSERT_LINE);
 }
-
-
+#endif
+#if 0
 static READ8_DEVICE_HANDLER( explorer_sound_latch_r )
 {
 	cputag_set_input_line(device->machine, "audiocpu", 0, CLEAR_LINE);
 	return soundlatch_r(cputag_get_address_space(device->machine, "audiocpu", ADDRESS_SPACE_PROGRAM), 0);
 }
-
+#endif
 
 
 /*************************************
@@ -698,12 +702,12 @@ static READ8_DEVICE_HANDLER( frogger_sound_timer_r )
 	return BITSWAP8(konami_value, 7,6,3,4,5,2,1,0);
 }
 
-
+#if 0
 static WRITE8_HANDLER( froggrmc_sound_control_w )
 {
 	cputag_set_input_line(space->machine, "audiocpu", 0, (data & 1) ? CLEAR_LINE : ASSERT_LINE);
 }
-
+#endif
 
 
 /*************************************
@@ -711,7 +715,7 @@ static WRITE8_HANDLER( froggrmc_sound_control_w )
  *  Frog (Falcon) I/O
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( frogf_ppi8255_r )
 {
 	/* the decoding here is very simplistic, and you can address both simultaneously */
@@ -720,15 +724,15 @@ static READ8_HANDLER( frogf_ppi8255_r )
 	if (offset & 0x2000) result &= ppi8255_r(devtag_get_device(space->machine, "ppi8255_1"), (offset >> 3) & 3);
 	return result;
 }
-
-
+#endif
+#if 0
 static WRITE8_HANDLER( frogf_ppi8255_w )
 {
 	/* the decoding here is very simplistic, and you can address both simultaneously */
 	if (offset & 0x1000) ppi8255_w(devtag_get_device(space->machine, "ppi8255_0"), (offset >> 3) & 3, data);
 	if (offset & 0x2000) ppi8255_w(devtag_get_device(space->machine, "ppi8255_1"), (offset >> 3) & 3, data);
 }
-
+#endif
 
 
 /*************************************
@@ -1036,7 +1040,7 @@ static TIMER_DEVICE_CALLBACK( checkmaj_irq0_gen )
 	cputag_set_input_line(timer->machine, "audiocpu", 0, HOLD_LINE);
 }
 
-
+#if 0
 static READ8_HANDLER( checkmaj_protection_r )
 {
 	switch (cpu_get_pc(space->cpu))
@@ -1053,7 +1057,7 @@ static READ8_HANDLER( checkmaj_protection_r )
 
 	return 0;
 }
-
+#endif
 
 
 /*************************************
@@ -1073,12 +1077,12 @@ static READ8_HANDLER( dingo_3035_r )
 	return 0x8c;
 }
 
-
+#if 0
 static READ8_HANDLER( dingoe_3001_r )
 {
 	return 0xaa;
 }
-
+#endif
 
 /*************************************
  *
@@ -1402,7 +1406,7 @@ static ADDRESS_MAP_START( jumpbug_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb000, 0xbfff) AM_READ(jumpbug_protection_r)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( frogf_map, ADDRESS_SPACE_PROGRAM, 8 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x0000, 0x3fff) AM_ROM
@@ -1417,7 +1421,7 @@ static ADDRESS_MAP_START( frogf_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xb800, 0xb800) AM_MIRROR(0x07ff) AM_READ(watchdog_reset_r)
 	AM_RANGE(0xc000, 0xffff) AM_READWRITE(frogf_ppi8255_r, frogf_ppi8255_w)
 ADDRESS_MAP_END
-
+#endif
 
 /* mooncrst */
 static ADDRESS_MAP_START( mshuttle_map, ADDRESS_SPACE_PROGRAM, 8 )
@@ -1447,22 +1451,25 @@ static ADDRESS_MAP_START( mshuttle_portmap, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x0c, 0x0c) AM_READ(mshuttle_ay8910_data_r)
 ADDRESS_MAP_END
 
-
+#if 0
 static WRITE8_HANDLER( tenspot_unk_6000_w )
 {
 	logerror("tenspot_unk_6000_w %02x\n",data);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( tenspot_unk_8000_w )
 {
 	logerror("tenspot_unk_8000_w %02x\n",data);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( tenspot_unk_e000_w )
 {
 	logerror("tenspot_unk_e000_w %02x\n",data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( tenspot_select_map, ADDRESS_SPACE_PROGRAM, 8 )
 	ADDRESS_MAP_UNMAP_HIGH
 	AM_RANGE(0x0000, 0x07ff) AM_ROM
@@ -1474,6 +1481,7 @@ static ADDRESS_MAP_START( tenspot_select_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xa000, 0xa03f) AM_RAM
 	AM_RANGE(0xe000, 0xe000) AM_WRITE(tenspot_unk_e000_w)
 ADDRESS_MAP_END
+#endif
 
 /*************************************
  *
@@ -1590,6 +1598,7 @@ static const gfx_layout galaxian_spritelayout =
 	16*16
 };
 
+#if 0
 static const gfx_layout galaxian_charlayout_0x200 =
 {
 	8,8,
@@ -1600,7 +1609,8 @@ static const gfx_layout galaxian_charlayout_0x200 =
 	{ STEP8(0,8) },
 	8*8
 };
-
+#endif
+#if 0
 static const gfx_layout galaxian_spritelayout_0x80 =
 {
 	16,16,
@@ -1611,6 +1621,7 @@ static const gfx_layout galaxian_spritelayout_0x80 =
 	{ STEP8(0,8), STEP8(16*8,8) },
 	16*16
 };
+#endif
 
 /*************************************
  *
@@ -1634,11 +1645,12 @@ static GFXDECODE_START(pacmanbl)
 	GFXDECODE_SCALE("gfx2", 0x0000, galaxian_spritelayout, 0, 8, GALAXIAN_XSCALE,1)
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START(tenspot)
 	GFXDECODE_SCALE("gfx1", 0x0000, galaxian_charlayout_0x200,   0, 8, GALAXIAN_XSCALE,1)
 	GFXDECODE_SCALE("gfx2", 0x0000, galaxian_spritelayout_0x80, 0, 8, GALAXIAN_XSCALE,1)
 GFXDECODE_END
-
+#endif
 
 /*************************************
  *
@@ -1676,6 +1688,7 @@ static const ay8910_interface konami_ay8910_interface_2 =
 	DEVCB_NULL
 };
 
+#if 0
 static const ay8910_interface explorer_ay8910_interface_1 =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -1685,7 +1698,8 @@ static const ay8910_interface explorer_ay8910_interface_1 =
 	DEVCB_NULL,
 	DEVCB_NULL
 };
-
+#endif
+#if 0
 static const ay8910_interface explorer_ay8910_interface_2 =
 {
 	AY8910_LEGACY_OUTPUT,
@@ -1695,6 +1709,7 @@ static const ay8910_interface explorer_ay8910_interface_2 =
 	DEVCB_NULL,
 	DEVCB_NULL
 };
+#endif
 
 static const ay8910_interface sfx_ay8910_interface =
 {
@@ -1887,6 +1902,7 @@ static MACHINE_DRIVER_START( pacmanbl )
 	MDRV_GFXDECODE(pacmanbl)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( tenspot )
 	MDRV_IMPORT_FROM(galaxian)
 
@@ -1901,6 +1917,7 @@ static MACHINE_DRIVER_START( tenspot )
 	/* separate tile/sprite ROMs */
 	MDRV_GFXDECODE(tenspot)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( zigzag )
 	MDRV_IMPORT_FROM(galaxian_base)
@@ -2032,7 +2049,7 @@ static MACHINE_DRIVER_START( frogger )
 	MDRV_CPU_PROGRAM_MAP(frogger_map)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( froggrmc )
 	MDRV_IMPORT_FROM(galaxian_base)
 	MDRV_IMPORT_FROM(konami_sound_1x_ay8910)
@@ -2041,8 +2058,8 @@ static MACHINE_DRIVER_START( froggrmc )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(mooncrst_map_base)		/* no discrete sound ! */
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( froggers )
 	MDRV_IMPORT_FROM(konami_base)
 	MDRV_IMPORT_FROM(konami_sound_1x_ay8910)
@@ -2051,8 +2068,8 @@ static MACHINE_DRIVER_START( froggers )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(theend_map)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( frogf )
 	MDRV_IMPORT_FROM(konami_base)
 	MDRV_IMPORT_FROM(konami_sound_1x_ay8910)
@@ -2061,7 +2078,7 @@ static MACHINE_DRIVER_START( frogf )
 	MDRV_CPU_MODIFY("maincpu")
 	MDRV_CPU_PROGRAM_MAP(frogf_map)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( turtles )
 	MDRV_IMPORT_FROM(konami_base)
@@ -2098,7 +2115,7 @@ static MACHINE_DRIVER_START( scramble )
 	MDRV_PPI8255_ADD( "ppi8255_1", scramble_ppi8255_1_intf )
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( explorer )
 	MDRV_IMPORT_FROM(konami_base)
 
@@ -2120,7 +2137,7 @@ static MACHINE_DRIVER_START( explorer )
 	MDRV_SOUND_CONFIG(explorer_ay8910_interface_2)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.25)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( scorpion )
 	MDRV_IMPORT_FROM(theend)
@@ -2283,7 +2300,7 @@ static void decode_checkman(running_machine *machine)
 	}
 }
 
-
+#if 0
 static void decode_dingoe(running_machine *machine)
 {
 	UINT8 *rombase = memory_region(machine, "maincpu");
@@ -2305,7 +2322,7 @@ static void decode_dingoe(running_machine *machine)
 		rombase[offs] = data;
 	}
 }
-
+#endif
 
 static void decode_frogger_sound(running_machine *machine)
 {
@@ -2501,7 +2518,7 @@ static DRIVER_INIT( pisces )
 	memory_install_write8_handler(space, 0x6002, 0x6002, 0, 0x7f8, galaxian_gfxbank_w);
 }
 
-
+#if 0
 static DRIVER_INIT( batman2 )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2512,8 +2529,8 @@ static DRIVER_INIT( batman2 )
 	/* coin lockout replaced by graphics bank */
 	memory_install_write8_handler(space, 0x6002, 0x6002, 0, 0x7f8, galaxian_gfxbank_w);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( frogg )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2528,8 +2545,7 @@ static DRIVER_INIT( frogg )
 
 	state_save_register_global_pointer(machine, frogg_ram, 0x800);
 }
-
-
+#endif
 
 /*************************************
  *
@@ -2546,14 +2562,14 @@ static DRIVER_INIT( mooncrst )
 	decode_mooncrst(machine, 0x8000, memory_region(machine, "maincpu"));
 }
 
-
+#if 0
 static DRIVER_INIT( mooncrsu )
 {
 	/* video extensions */
 	common_init(machine, galaxian_draw_bullet, galaxian_draw_background, mooncrst_extend_tile_info, mooncrst_extend_sprite_info);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( mooncrgx )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2564,7 +2580,7 @@ static DRIVER_INIT( mooncrgx )
 	/* LEDs and coin lockout replaced by graphics banking */
 	memory_install_write8_handler(space, 0x6000, 0x6002, 0, 0x7f8, galaxian_gfxbank_w);
 }
-
+#endif
 
 static DRIVER_INIT( moonqsr )
 {
@@ -2579,11 +2595,13 @@ static DRIVER_INIT( moonqsr )
 	memory_set_decrypted_region(space, 0x0000, 0x7fff, decrypt);
 }
 
+#if 0
 static WRITE8_HANDLER( artic_gfxbank_w )
 {
 //  printf("artic_gfxbank_w %02x\n",data);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( pacmanbl )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2598,14 +2616,15 @@ static DRIVER_INIT( pacmanbl )
 	galaxian_sprite_clip_start = 7;
 	galaxian_sprite_clip_end = 246;
 }
-
+#endif
+#if 0
 static READ8_HANDLER( tenspot_dsw_read )
 {
 	char tmp[64];
 	sprintf(tmp,"IN2_GAME%d", tenspot_current_game);
 	return input_port_read_safe(space->machine, tmp, 0x00);
 }
-
+#endif
 
 void tenspot_set_game_bank(running_machine* machine, int bank, int from_game)
 {
@@ -2650,6 +2669,7 @@ void tenspot_set_game_bank(running_machine* machine, int bank, int from_game)
 	PALETTE_INIT_CALL(galaxian);
 }
 
+#if 0
 static DRIVER_INIT( tenspot )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2674,9 +2694,8 @@ static DRIVER_INIT( tenspot )
 
 	memory_install_read8_handler(space, 0x7000, 0x7000, 0, 0, tenspot_dsw_read);
 }
-
-
-
+#endif
+#if 0
 static DRIVER_INIT( devilfsg )
 {
 	/* video extensions */
@@ -2685,7 +2704,7 @@ static DRIVER_INIT( devilfsg )
 	/* IRQ line is INT, not NMI */
 	irq_line = 0;
 }
-
+#endif
 
 static DRIVER_INIT( zigzag )
 {
@@ -2746,7 +2765,7 @@ static DRIVER_INIT( checkman )
 	decode_checkman(machine);
 }
 
-
+#if 0
 static DRIVER_INIT( checkmaj )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2760,7 +2779,7 @@ static DRIVER_INIT( checkmaj )
 	/* for the title screen */
 	memory_install_read8_handler(space, 0x3800, 0x3800, 0, 0, checkmaj_protection_r);
 }
-
+#endif
 
 static DRIVER_INIT( dingo )
 {
@@ -2776,7 +2795,7 @@ static DRIVER_INIT( dingo )
 	memory_install_read8_handler(space, 0x3035, 0x3035, 0, 0, dingo_3035_r);
 }
 
-
+#if 0
 static DRIVER_INIT( dingoe )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2797,7 +2816,7 @@ static DRIVER_INIT( dingoe )
 	/* decrypt program code */
 	decode_dingoe(machine);
 }
-
+#endif
 
 static DRIVER_INIT( skybase )
 {
@@ -2831,7 +2850,7 @@ static DRIVER_INIT( mshuttle )
 	mshuttle_decode(machine);
 }
 
-
+#if 0
 static DRIVER_INIT( mshuttlj )
 {
 	/* video extensions */
@@ -2843,7 +2862,7 @@ static DRIVER_INIT( mshuttlj )
 	/* decrypt the code */
 	cclimbrj_decode(machine);
 }
-
+#endif
 
 static DRIVER_INIT( kingball )
 {
@@ -2861,7 +2880,7 @@ static DRIVER_INIT( kingball )
 	state_save_register_global(machine, kingball_sound);
 }
 
-
+#if 0
 static DRIVER_INIT( scorpnmc )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2884,7 +2903,7 @@ static DRIVER_INIT( scorpnmc )
 	/* doesn't appear to use original RAM */
 	memory_install_readwrite8_handler(space, 0x8000, 0x87ff, 0, 0, (read8_space_func)SMH_UNMAP, (write8_space_func)SMH_UNMAP);
 }
-
+#endif
 
 
 /*************************************
@@ -2911,7 +2930,7 @@ static DRIVER_INIT( scramble )
 	common_init(machine, scramble_draw_bullet, scramble_draw_background, NULL, NULL);
 }
 
-
+#if 0
 static DRIVER_INIT( explorer )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -2931,7 +2950,7 @@ static DRIVER_INIT( explorer )
 	memory_install_write8_handler(space, 0x8000, 0x8000, 0, 0xfff, soundlatch_w);
 	memory_install_write8_handler(space, 0x9000, 0x9000, 0, 0xfff, explorer_sound_control_w);
 }
-
+#endif
 
 static DRIVER_INIT( sfx )
 {
@@ -2986,7 +3005,7 @@ static DRIVER_INIT( frogger )
 	decode_frogger_gfx(machine);
 }
 
-
+#if 0
 static DRIVER_INIT( froggrmc )
 {
 	const address_space *space = cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM);
@@ -3007,8 +3026,8 @@ static DRIVER_INIT( froggrmc )
 	/* decrypt */
 	decode_frogger_sound(machine);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( froggers )
 {
 	/* video extensions */
@@ -3017,7 +3036,7 @@ static DRIVER_INIT( froggers )
 	/* decrypt */
 	decode_frogger_sound(machine);
 }
-
+#endif
 
 static DRIVER_INIT( turtles )
 {

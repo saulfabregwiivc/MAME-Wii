@@ -238,8 +238,9 @@ const drcbe_interface drcbe_x86_be_interface =
 static opcode_generate_func opcode_table[DRCUML_OP_MAX];
 
 /* size-to-mask table */
+#if 0
 static const UINT64 size_to_mask[] = { 0, 0xff, 0xffff, 0, 0xffffffff, 0, 0, 0, U64(0xffffffffffffffff) };
-
+#endif
 /* register mapping tables */
 static const UINT8 int_register_map[DRCUML_REG_I_END - DRCUML_REG_I0] =
 {

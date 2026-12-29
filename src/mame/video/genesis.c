@@ -163,8 +163,9 @@ static void start_genesis_vdp(const device_config *screen)
 	genesis_bg_pal_lookup[3] = genesis_sp_pal_lookup[3] = 0x30;
 
 	/* reset VDP */
-    for (i = 0; i < 24; i++)
-        vdp_register_w(screen->machine, 0x8000 | (i << 8) | vdp_init[i], 1);
+    for (i = 0; i < 24; i++) {
+		vdp_register_w(screen->machine, 0x8000 | (i << 8) | vdp_init[i], 1);
+	}
 	vdp_cmdpart = 0;
 	vdp_code    = 0;
 	vdp_address = 0;

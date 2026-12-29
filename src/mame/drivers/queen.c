@@ -18,6 +18,7 @@ processor speed is 533MHz <- likely to be a Celeron or a Pentium III class CPU -
   almost certainly newer than the standard 'PENTIUM' CPU
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/i386/i386.h"
@@ -90,8 +91,6 @@ static MACHINE_DRIVER_START( queen )
 MACHINE_DRIVER_END
 
 
-
-
 ROM_START( queen )
 	ROM_REGION( 0x40000, "bios", 0 )
 	ROM_LOAD( "bios-original.bin", 0x00000, 0x40000, CRC(feb542d4) SHA1(3cc5d8aeb0e3b7d9ed33248a4f3dc507d29debd9) )
@@ -99,6 +98,7 @@ ROM_START( queen )
 	DISK_REGION( "ide" )
 	DISK_IMAGE( "pqiidediskonmodule", 0,SHA1(a56efcc711b1c5a2e63160b3088001a8c4fb56c2) )
 ROM_END
+#endif
 
 
-GAME( 2002?, queen,  0,    queen, queen,  0, ROT0, "STG", "Queen?", GAME_NOT_WORKING|GAME_NO_SOUND )
+//GAME( 2002?, queen,  0,    queen, queen,  0, ROT0, "STG", "Queen?", GAME_NOT_WORKING|GAME_NO_SOUND )

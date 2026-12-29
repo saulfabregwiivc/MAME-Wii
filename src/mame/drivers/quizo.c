@@ -22,6 +22,7 @@ Xtals 8MHz, 21.47727MHz
 1x 82S123 PROM
 
 **********************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -246,6 +247,8 @@ static DRIVER_INIT(quizo)
 {
 	videoram=auto_alloc_array(machine, UINT8, 0x4000*2);
 }
+#endif
 
-GAME( 1985, quizo,  0,       quizo,  quizo,  quizo, ROT0, "Seoul Coin Corp.", "Quiz Olympic (set 1)", 0 )
-GAME( 1985, quizoa, quizo,   quizo,  quizo,  quizo, ROT0, "Seoul Coin Corp.", "Quiz Olympic (set 2)", 0 )
+
+//GAME( 1985, quizo,  0,       quizo,  quizo,  quizo, ROT0, "Seoul Coin Corp.", "Quiz Olympic (set 1)", 0 )
+//GAME( 1985, quizoa, quizo,   quizo,  quizo,  quizo, ROT0, "Seoul Coin Corp.", "Quiz Olympic (set 2)", 0 )

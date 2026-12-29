@@ -31,6 +31,7 @@ MR_00-.2A    [3a53f33d]
 MR_01-.3A    [a0b758aa]
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -380,5 +381,6 @@ static DRIVER_INIT( mirage )
 {
 	deco56_decrypt_gfx(machine, "gfx1");
 }
+#endif
 
-GAME( 1994, mirage, 0,        mirage, mirage, mirage, ROT0, "Mitchell", "Mirage Youjuu Mahjongden (Japan)", 0 )
+//GAME( 1994, mirage, 0,        mirage, mirage, mirage, ROT0, "Mitchell", "Mirage Youjuu Mahjongden (Japan)", 0 )

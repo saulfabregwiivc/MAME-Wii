@@ -70,6 +70,7 @@ GUN_xP are 6 pin gun connectors (pins 1-4 match the UNICO sytle guns):
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/se3208/se3208.h"
@@ -202,12 +203,11 @@ ROM_START( psattack )
 	DISK_IMAGE_READONLY( "psattack", 0, SHA1(e99cd0dafc33ec13bf56061f81dc7c0a181594ee) )
 ROM_END
 
-
-
 static DRIVER_INIT(psattack)
 {
 
 }
+#endif
 
-GAME( 2004, psattack, 0, psattack, psattack, psattack, ROT0, "Uniana", "P's Attack", GAME_NOT_WORKING )
+//GAME( 2004, psattack, 0, psattack, psattack, psattack, ROT0, "Uniana", "P's Attack", GAME_NOT_WORKING )
 

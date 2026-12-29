@@ -195,8 +195,9 @@ static TIMER_CALLBACK( scanline_callback )
 {
 	if (param == interrupt_scanline)
 	{
-    	if (out & 0x2000)
-    		cputag_set_input_line(machine, "maincpu", 1, ASSERT_LINE);
+		if (out & 0x2000)
+			cputag_set_input_line(machine, "maincpu", 1, ASSERT_LINE);
+		
 		timer_adjust_oneshot(scanline_timer, video_screen_get_time_until_pos(machine->primary_screen, param + 1, 0), param+1);
 		interrupt_line_active = 1;
 	}

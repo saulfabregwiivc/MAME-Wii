@@ -670,16 +670,14 @@ static void prescan_rle(const atarirle_data *mo, int which)
 		while (entry_count-- && base < end)
 		{
 			int word = *base++;
-			int count, value;
+			int count;
 
 			/* decode the low byte first */
 			count = table[word & 0xff];
-			value = count & 0xff;
 			tempwidth += count >> 8;
 
 			/* decode the upper byte second */
 			count = table[word >> 8];
-			value = count & 0xff;
 			tempwidth += count >> 8;
 		}
 
@@ -739,8 +737,8 @@ static void sort_and_render(running_machine *machine, atarirle_data *mo)
 	mo_sort_entry *current;
 	int i;
 
-atarirle_entry *hilite = NULL;
-int count = 0;
+	atarirle_entry *hilite = NULL;
+	int count = 0;
 
 	/* sort the motion objects into their proper priorities */
 	memset(list_head, 0, sizeof(list_head));
@@ -754,7 +752,7 @@ int count = 0;
 
 	/* now loop back and process */
 	count = 0;
-	for (i = 1; i < 256; i++)
+	for (i = 1; i < 256; i++) {
 		for (current = list_head[i]; current; current = current->next)
 		{
 			int scale, code;
@@ -774,8 +772,8 @@ int count = 0;
 				int y = EXTRACT_DATA(obj, mo->yposmask);
 				int which = EXTRACT_DATA(obj, mo->vrammask);
 
-if (count++ == atarirle_hilite_index)
-	hilite = obj;
+				if (count++ == atarirle_hilite_index)
+					hilite = obj;
 
 				if (x & ((mo->xposmask.mask + 1) >> 1))
 					x = (INT16)(x | ~mo->xposmask.mask);
@@ -793,108 +791,106 @@ if (count++ == atarirle_hilite_index)
 					draw_rle(mo, bitmap2, code, color, hflip, 0, x, y, scale, scale, &mo->cliprect);
 			}
 		}
-
-if (hilite)
-{
-	int scale, code, which;
-
-	/* extract scale and code */
-	obj = hilite;
-	scale = EXTRACT_DATA(obj, mo->scalemask);
-	code = EXTRACT_DATA(obj, mo->codemask);
-	which = EXTRACT_DATA(obj, mo->vrammask);
-
-	/* make sure they are in range */
-	if (scale > 0 && code < mo->objectcount)
-	{
-		int hflip = EXTRACT_DATA(obj, mo->hflipmask);
-		int color = EXTRACT_DATA(obj, mo->colormask);
-		int priority = EXTRACT_DATA(obj, mo->prioritymask);
-		int x = EXTRACT_DATA(obj, mo->xposmask);
-		int y = EXTRACT_DATA(obj, mo->yposmask);
-		int scaled_xoffs, scaled_yoffs;
-		const atarirle_info *info;
-
-		if (x & ((mo->xposmask.mask + 1) >> 1))
-			x = (INT16)(x | ~mo->xposmask.mask);
-		if (y & ((mo->yposmask.mask + 1) >> 1))
-			y = (INT16)(y | ~mo->yposmask.mask);
-		x += mo->cliprect.min_x;
-
-		/* merge priority and color */
-		color = (color << 4) | (priority << ATARIRLE_PRIORITY_SHIFT);
-
-		info = &mo->info[code];
-		scaled_xoffs = (scale * info->xoffs) >> 12;
-		scaled_yoffs = (scale * info->yoffs) >> 12;
-
-		/* we're hflipped, account for it */
-		if (hflip)
-			scaled_xoffs = ((scale * info->width) >> 12) - scaled_xoffs;
-
-		/* adjust for the x and y offsets */
-		x -= scaled_xoffs;
-		y -= scaled_yoffs;
-
-		do
-		{
-			const rectangle *visarea = video_screen_get_visible_area(machine->primary_screen);
-			int scaled_width = (scale * info->width + 0x7fff) >> 12;
-			int scaled_height = (scale * info->height + 0x7fff) >> 12;
-			int dx, dy, ex, ey, sx = x, sy = y, tx, ty;
-
-			/* make sure we didn't end up with 0 */
-			if (scaled_width == 0) scaled_width = 1;
-			if (scaled_height == 0) scaled_height = 1;
-
-			/* compute the remaining parameters */
-			dx = (info->width << 12) / scaled_width;
-			dy = (info->height << 12) / scaled_height;
-			ex = sx + scaled_width - 1;
-			ey = sy + scaled_height - 1;
-
-			/* left edge clip */
-			if (sx < visarea->min_x)
-				sx = visarea->min_x;
-			if (sx > visarea->max_x)
-				break;
-
-			/* right edge clip */
-			if (ex > visarea->max_x)
-				ex = visarea->max_x;
-			else if (ex < visarea->min_x)
-				break;
-
-			/* top edge clip */
-			if (sy < visarea->min_y)
-				sy = visarea->min_y;
-			else if (sy > visarea->max_y)
-				break;
-
-			/* bottom edge clip */
-			if (ey > visarea->max_y)
-				ey = visarea->max_y;
-			else if (ey < visarea->min_y)
-				break;
-
-			for (ty = sy; ty <= ey; ty++)
-			{
-				*BITMAP_ADDR16(bitmap1, ty, sx) = mame_rand(machine) & 0xff;
-				*BITMAP_ADDR16(bitmap1, ty, ex) = mame_rand(machine) & 0xff;
-			}
-			for (tx = sx; tx <= ex; tx++)
-			{
-				*BITMAP_ADDR16(bitmap1, sy, tx) = mame_rand(machine) & 0xff;
-				*BITMAP_ADDR16(bitmap1, ey, tx) = mame_rand(machine) & 0xff;
-			}
-		} while (0);
-fprintf(stderr, "   Sprite: c=%04X l=%04X h=%d X=%4d (o=%4d w=%3d) Y=%4d (o=%4d h=%d) s=%04X\n",
-	code, color, hflip,
-	x, -scaled_xoffs, (scale * info->width) >> 12,
-	y, -scaled_yoffs, (scale * info->height) >> 12, scale);
 	}
+	
+	if (hilite)
+	{
+		int scale, code;
 
-}
+		/* extract scale and code */
+		obj = hilite;
+		scale = EXTRACT_DATA(obj, mo->scalemask);
+		code = EXTRACT_DATA(obj, mo->codemask);
+
+		/* make sure they are in range */
+		if (scale > 0 && code < mo->objectcount)
+		{
+			int hflip = EXTRACT_DATA(obj, mo->hflipmask);
+			int color = EXTRACT_DATA(obj, mo->colormask);
+			int priority = EXTRACT_DATA(obj, mo->prioritymask);
+			int x = EXTRACT_DATA(obj, mo->xposmask);
+			int y = EXTRACT_DATA(obj, mo->yposmask);
+			int scaled_xoffs, scaled_yoffs;
+			const atarirle_info *info;
+
+			if (x & ((mo->xposmask.mask + 1) >> 1))
+				x = (INT16)(x | ~mo->xposmask.mask);
+			if (y & ((mo->yposmask.mask + 1) >> 1))
+				y = (INT16)(y | ~mo->yposmask.mask);
+			x += mo->cliprect.min_x;
+
+			/* merge priority and color */
+			color = (color << 4) | (priority << ATARIRLE_PRIORITY_SHIFT);
+
+			info = &mo->info[code];
+			scaled_xoffs = (scale * info->xoffs) >> 12;
+			scaled_yoffs = (scale * info->yoffs) >> 12;
+
+			/* we're hflipped, account for it */
+			if (hflip)
+				scaled_xoffs = ((scale * info->width) >> 12) - scaled_xoffs;
+
+			/* adjust for the x and y offsets */
+			x -= scaled_xoffs;
+			y -= scaled_yoffs;
+
+			do
+			{
+				const rectangle *visarea = video_screen_get_visible_area(machine->primary_screen);
+				int scaled_width = (scale * info->width + 0x7fff) >> 12;
+				int scaled_height = (scale * info->height + 0x7fff) >> 12;
+				int ex, ey, sx = x, sy = y, tx, ty;
+
+				/* make sure we didn't end up with 0 */
+				if (scaled_width == 0) scaled_width = 1;
+				if (scaled_height == 0) scaled_height = 1;
+
+				/* compute the remaining parameters */
+				ex = sx + scaled_width - 1;
+				ey = sy + scaled_height - 1;
+
+				/* left edge clip */
+				if (sx < visarea->min_x)
+					sx = visarea->min_x;
+				if (sx > visarea->max_x)
+					break;
+
+				/* right edge clip */
+				if (ex > visarea->max_x)
+					ex = visarea->max_x;
+				else if (ex < visarea->min_x)
+					break;
+
+				/* top edge clip */
+				if (sy < visarea->min_y)
+					sy = visarea->min_y;
+				else if (sy > visarea->max_y)
+					break;
+
+				/* bottom edge clip */
+				if (ey > visarea->max_y)
+					ey = visarea->max_y;
+				else if (ey < visarea->min_y)
+					break;
+
+				for (ty = sy; ty <= ey; ty++)
+				{
+					*BITMAP_ADDR16(bitmap1, ty, sx) = mame_rand(machine) & 0xff;
+					*BITMAP_ADDR16(bitmap1, ty, ex) = mame_rand(machine) & 0xff;
+				}
+				for (tx = sx; tx <= ex; tx++)
+				{
+					*BITMAP_ADDR16(bitmap1, sy, tx) = mame_rand(machine) & 0xff;
+					*BITMAP_ADDR16(bitmap1, ey, tx) = mame_rand(machine) & 0xff;
+				}
+			} while (0);
+			
+			fprintf(stderr, "   Sprite: c=%04X l=%04X h=%d X=%4d (o=%4d w=%3d) Y=%4d (o=%4d h=%d) s=%04X\n", 
+				code, color, hflip, 
+				x, -scaled_xoffs, (scale * info->width) >> 12,
+				y, -scaled_yoffs, (scale * info->height) >> 12, scale);
+		}
+	}
 }
 
 

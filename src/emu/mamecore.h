@@ -167,13 +167,29 @@ enum
 
 
 /* giant global string buffer */
+#ifndef __WII__
 #define GIANT_STRING_BUFFER_SIZE		65536
-
-
+#else
+#define GIANT_STRING_BUFFER_SIZE		8192
+#endif
 
 /***************************************************************************
     COMMON MACROS
 ***************************************************************************/
+/* return values from run_game */
+enum
+{
+	MAMERR_NONE				= 0,	/* no error */
+	MAMERR_FAILED_VALIDITY	= 1,	/* failed validity checks */
+	MAMERR_MISSING_FILES	= 2,	/* missing files */
+	MAMERR_FATALERROR		= 3,	/* some other fatal error */
+	MAMERR_DEVICE			= 4,	/* device initialization error (MESS-specific) */
+	MAMERR_NO_SUCH_GAME		= 5,	/* game was specified but doesn't exist */
+	MAMERR_INVALID_CONFIG	= 6,	/* some sort of error in configuration */
+	MAMERR_IDENT_NONROMS	= 7,	/* identified all non-ROM files */
+	MAMERR_IDENT_PARTIAL	= 8,	/* identified some files but not all */
+	MAMERR_IDENT_NONE		= 9		/* identified no files */
+};
 
 /* Macro for declaring enumerator operators for easier porting */
 #ifdef __cplusplus
@@ -190,6 +206,9 @@ inline void operator--(type &value, int) { value = (type)((int)value - 1); }
 /* Standard MAME assertion macros */
 #undef assert
 #undef assert_always
+
+#define fatalerror(...)					real_fatalerror(__FILE__,__LINE__, NULL, MAMERR_FATALERROR, __VA_ARGS__)
+#define fatalerror_exitcode(m,e,...)	real_fatalerror(__FILE__,__LINE__, m, e, __VA_ARGS__)
 
 #ifdef MAME_DEBUG
 #define assert(x)	do { if (!(x)) fatalerror("assert: %s:%d: %s", __FILE__, __LINE__, #x); } while (0)
@@ -322,12 +341,8 @@ inline void operator--(type &value, int) { value = (type)((int)value - 1); }
 /***************************************************************************
     FUNCTION PROTOTYPES
 ***************************************************************************/
-
 /* Used by assert(), so definition here instead of mame.h */
-DECL_NORETURN void CLIB_DECL fatalerror(const char *text, ...) ATTR_PRINTF(1,2) ATTR_NORETURN;
-DECL_NORETURN void CLIB_DECL fatalerror_exitcode(running_machine *machine, int exitcode, const char *text, ...) ATTR_PRINTF(3,4) ATTR_NORETURN;
-
-
+DECL_NORETURN void CLIB_DECL real_fatalerror(const char *src, int line, running_machine *machine, int exitcode, const char *text, ...) ATTR_PRINTF(5,6) ATTR_NORETURN;
 
 /***************************************************************************
     INLINE FUNCTIONS

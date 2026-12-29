@@ -180,7 +180,7 @@ static INPUT_PORTS_START( comotion )
 	PORT_DIPNAME( 0x04, 0x04, "Boom Switch" )
 	PORT_DIPSETTING(	0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(	0x04, DEF_STR( On ) )
-	PORT_DIPNAME( 0x08, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x08, 0x08, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x00, "3" )
 	PORT_DIPSETTING(	0x08, "4" )
 	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_START1 )
@@ -346,6 +346,7 @@ static INPUT_PORTS_START( mineswpr )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_VBLANK )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( minesw4p )
 	PORT_START("IN0")		/* IN0 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -387,7 +388,7 @@ static INPUT_PORTS_START( minesw4p )
 	PORT_BIT( 0x7f, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_VBLANK )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout blockade_layout =
 {
@@ -552,6 +553,7 @@ ROM_START( mineswpr )
     ROM_LOAD_NIB_LOW(  "mineswee.uls", 0x0000, 0x0200, CRC(3a4f66e1) SHA1(bd7f6c51d568a79fb06414b2a6ef245d0d983c3e) )
 ROM_END
 
+#if 0
 ROM_START( mineswpr4 )
     ROM_REGION( 0x10000, "maincpu", 0 )
     ROM_LOAD_NIB_HIGH( "mineswee.h0p", 0x0000, 0x0400, CRC(5850a4ba) SHA1(9f097d31428f4494573187049c53fbed2075ff32) )
@@ -561,10 +563,12 @@ ROM_START( mineswpr4 )
     ROM_LOAD_NIB_HIGH( "mineswee.cms", 0x0000, 0x0200, CRC(aad3ce0c) SHA1(92257706ae0c9c1a258eed3311116063e647e1ae) )
     ROM_LOAD_NIB_LOW(  "mineswee.cls", 0x0000, 0x0200, CRC(70959755) SHA1(f62d448742da3fae8bbd96eb3a2714db500cecce) )
 ROM_END
+#endif
+
 
 GAME( 1976, blockade,  0,        blockade, blockade, blockade, ROT0, "Gremlin", "Blockade", GAME_IMPERFECT_SOUND )
 GAME( 1976, comotion,  0,        comotion, comotion, blockade, ROT0, "Gremlin", "Comotion", GAME_IMPERFECT_SOUND )
 GAME( 1978, blasto,    0,        blasto,   blasto,   blockade, ROT0, "Gremlin", "Blasto", GAME_IMPERFECT_SOUND )
 GAME( 1977, hustle,    0,        hustle,   hustle,   blockade, ROT0, "Gremlin", "Hustle", GAME_IMPERFECT_SOUND )
 GAME( 1977, mineswpr,  0,        blasto,   mineswpr, blockade, ROT0, "Amutech", "Minesweeper", GAME_IMPERFECT_SOUND )
-GAME( 1977, mineswpr4, mineswpr, blasto,   minesw4p, blockade, ROT0, "Amutech", "Minesweeper (4-Player)", GAME_IMPERFECT_SOUND )
+//GAME( 1977, mineswpr4, mineswpr, blasto,   minesw4p, blockade, ROT0, "Amutech", "Minesweeper (4-Player)", GAME_IMPERFECT_SOUND )

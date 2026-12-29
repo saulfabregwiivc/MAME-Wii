@@ -59,7 +59,7 @@ static rgb_t *colormap;
  *
  *************************************/
 
-static const rectangle overlay_clip = { 0, 320-1, 0, 256-8 };
+//static const rectangle overlay_clip = { 0, 320-1, 0, 256-8 };
 
 static VIDEO_START( cubeqst )
 {

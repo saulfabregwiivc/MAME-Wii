@@ -376,7 +376,7 @@ void drcmap_block_end(drcmap_state *drcmap, drcuml_block *block)
 				if (changed[varnum])
 				{
 					changed[varnum] = FALSE;
-					varmask |= 1 << varnum;
+					varmask |= 1U << varnum;
 					numchanged++;
 				}
 
@@ -385,10 +385,10 @@ void drcmap_block_end(drcmap_state *drcmap, drcuml_block *block)
 				continue;
 
 			/* first word is a code delta plus mask of changed variables */
-			while (codedelta > 0xffff)
+			while (codedelta > 0xffffU)
 			{
-				*dest++ = 0xffff << 16;
-				codedelta -= 0xffff;
+				*dest++ = 0xffffU << 16;
+				codedelta -= 0xffffU;
 			}
 			*dest++ = (codedelta << 16) | (varmask << 4) | numchanged;
 

@@ -228,11 +228,13 @@ static INTERRUPT_GEN(psikyosh_interrupt)
 	cpu_set_input_line(device, 4, HOLD_LINE);
 }
 
+#if 0
 static CUSTOM_INPUT( system_port_r )
 {
 	return input_port_read(field->port->machine, "SYSTEM");
 }
-
+#endif
+#if 0
 static CUSTOM_INPUT( mahjong_ctrl_r ) /* used by hotgmck/hgkairak */
 {
 	int player = (FPTR)param;
@@ -246,6 +248,7 @@ static CUSTOM_INPUT( mahjong_ctrl_r ) /* used by hotgmck/hgkairak */
 
 	return ret;
 }
+#endif
 
 static WRITE32_HANDLER( ps4_paletteram32_RRRRRRRRGGGGGGGGBBBBBBBBxxxxxxxx_dword_w )
 {
@@ -365,6 +368,7 @@ static READ32_HANDLER( ps4_sample_r ) /* Send sample data for test */
 
 #define PCM_BANK_NO(n)	((ps4_io_select[0] >> (n * 4 + 24)) & 0x07)
 
+#if 0
 static void set_hotgmck_pcm_bank(running_machine *machine, int n)
 {
 	UINT8 *ymf_pcmbank = memory_region(machine, "ymf") + 0x200000;
@@ -372,7 +376,8 @@ static void set_hotgmck_pcm_bank(running_machine *machine, int n)
 
 	memcpy(ymf_pcmbank + n * 0x100000, pcm_rom + PCM_BANK_NO(n) * 0x100000, 0x100000);
 }
-
+#endif
+#if 0
 static WRITE32_HANDLER( hotgmck_pcm_bank_w )
 {
 	int old_bank0 = PCM_BANK_NO(0);
@@ -390,6 +395,7 @@ static WRITE32_HANDLER( hotgmck_pcm_bank_w )
 	if (old_bank1 != new_bank1)
 		set_hotgmck_pcm_bank(space->machine, 1);
 }
+#endif
 
 static ADDRESS_MAP_START( ps4_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x00000000, 0x000fffff) AM_ROM		// program ROM (1 meg)
@@ -481,7 +487,7 @@ static MACHINE_DRIVER_START( ps4small )
 	MDRV_SCREEN_VISIBLE_AREA(0*8, 40*8-1, 0*8, 30*8-1)
 MACHINE_DRIVER_END
 
-
+#if 0
 static INPUT_PORTS_START( hotgmck )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x000000ff, IP_ACTIVE_HIGH, IPT_UNKNOWN ) PORT_CUSTOM(system_port_r, NULL)
@@ -593,6 +599,7 @@ static INPUT_PORTS_START( hotgmck )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_UNKNOWN )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( loderndf )
 	PORT_START("P1_P2")
@@ -682,6 +689,7 @@ static INPUT_PORTS_START( loderndf )
 INPUT_PORTS_END
 
 /* unused inputs also act as duplicate buttons */
+#if 0
 static INPUT_PORTS_START( hotdebut )
 	PORT_START("P1_P2")
 	PORT_BIT( 0x00000001, IP_ACTIVE_LOW, IPT_COIN1 )	// Screen 1
@@ -763,7 +771,8 @@ static INPUT_PORTS_START( hotdebut )
 	/* EEPROM is read here */
 	PORT_BIT( 0x00100000, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(eeprom_bit_r, NULL)
 INPUT_PORTS_END
-
+#endif
+#if 0
 ROM_START( hotgmck )
 	/* main program */
 	ROM_REGION( 0x300000, "maincpu", 0)
@@ -787,7 +796,8 @@ ROM_START( hotgmck )
 	ROM_LOAD( "snd0.bin", 0x000000, 0x400000, CRC(c090d51a) SHA1(d229753b536209fe0da1985ca694fd1a73bc0f39) )
 	ROM_LOAD( "snd1.bin", 0x400000, 0x400000, CRC(c24243b5) SHA1(2100d5d7d2e4b9ed90bde38cb61a5da09f00ce21) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hgkairak )
 	ROM_REGION( 0x300000, "maincpu", 0)
 	ROM_LOAD32_WORD_SWAP( "2.u23",   0x000002, 0x080000, CRC(1c1a034d) SHA1(1be7793b1f9a0a738519b4b4f663b247011870db) )
@@ -814,7 +824,8 @@ ROM_START( hgkairak )
 	ROM_LOAD( "snd0.u10", 0x000000, 0x400000, CRC(0e8e5fdf) SHA1(041e3118f7a838dcc9fb99a1028fb48a452ba1d9) )
 	ROM_LOAD( "snd1.u19", 0x400000, 0x400000, CRC(d8057d2f) SHA1(51d96cc4e9da81cbd1e815c652707407e6c7c3ae) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hotgmck3 )
 	/* main program */
 	ROM_REGION( 0x300000, "maincpu", 0)
@@ -846,7 +857,8 @@ ROM_START( hotgmck3 )
 	ROM_LOAD( "snd0.u10", 0x000000, 0x400000, CRC(d62a0dba) SHA1(d81e2e1251b62eca8cd4d8eec2515b2cf7d7ff0a) )
 	ROM_LOAD( "snd1.u19", 0x400000, 0x400000, CRC(1df91fb4) SHA1(f0f2d2d717fbd16a67da9f0e21f288ceedef839f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hotgm4ev )
 	/* main program */
 	ROM_REGION( 0x500000, "maincpu", 0)
@@ -878,7 +890,8 @@ ROM_START( hotgm4ev )
     ROM_LOAD( "snd0.u10", 0x000000, 0x400000, CRC(051e2fed) SHA1(ee8073332801982549b3c142fba114e27733a756) ) // ok
     ROM_LOAD( "snd1.u19", 0x400000, 0x400000, CRC(0de0232d) SHA1(c600fe1d3c6c05e451ae7ef249bb92e8fc9cec3a) ) // ok (but fails rom test due to banking error in emulation)
 ROM_END
-
+#endif
+#if 0
 ROM_START( hotgmcki )
 	ROM_REGION( 0x500000, "maincpu", 0)
 	ROM_LOAD32_WORD_SWAP( "2.u22",   0x000000, 0x080000, CRC(abc192dd) SHA1(674c2b8814319605c1b6221bbe18588a98dda093) )
@@ -927,7 +940,7 @@ ROM_START( hotgmcki )
 	ROM_LOAD( "snd0.u10", 0x000000, 0x400000, CRC(5f275f35) SHA1(c5952a16e9f0cee6fc990c234ccaa7ca577741bd) ) // ok
 	ROM_LOAD( "snd1.u19", 0x400000, 0x400000, CRC(98608779) SHA1(a73c21f0f66c2af903e44a0a6a9f821b00615e7b) ) // ok (but fails rom test due to bad banking in service mode)
 ROM_END
-
+#endif
 
 ROM_START( loderndf )
 	ROM_REGION( 0x100000, "maincpu", 0)
@@ -944,6 +957,7 @@ ROM_START( loderndf )
 	ROM_LOAD( "snd0.u10", 0x000000, 0x800000, CRC(2da3788f) SHA1(199d4d750a107cbdf8c16cd5b097171743769d9c) ) // Fails hidden rom test (banking problem?)
 ROM_END
 
+#if 0
 ROM_START( loderndfa )
 	ROM_REGION( 0x100000, "maincpu", 0)
 	ROM_LOAD32_WORD_SWAP( "12.u23", 0x000002, 0x080000, CRC(661d372e) SHA1(c509c3ad9ca01e0f58bfc319b2738ecc36865ffd) )
@@ -958,7 +972,8 @@ ROM_START( loderndfa )
 	ROM_REGION( 0x800000, "ymf", ROMREGION_ERASE00 )
 	ROM_LOAD( "snd0.u10", 0x000000, 0x800000, CRC(2da3788f) SHA1(199d4d750a107cbdf8c16cd5b097171743769d9c) ) // Fails hidden rom test (banking problem?)
 ROM_END
-
+#endif
+#if 0
 ROM_START( hotdebut )
 	ROM_REGION( 0x100000, "maincpu", 0)
 	ROM_LOAD32_WORD_SWAP( "1.u23",   0x000002, 0x080000, CRC(0b0d0027) SHA1(f62c487a725439af035d2904d453d3c2f7a5649b) )
@@ -975,6 +990,7 @@ ROM_START( hotdebut )
 	ROM_REGION( 0x400000, "ymf", ROMREGION_ERASE00 )
 	ROM_LOAD( "snd0.u10", 0x000000, 0x400000, CRC(eef28aa7) SHA1(d10d3f62a2e4c2a8e5fccece9c272f8ead50e5ed) )
 ROM_END
+#endif
 
 /* are these right? should i fake the counter return?
    'speedups / idle skipping isn't needed for 'hotgmck, hgkairak'
@@ -997,6 +1013,7 @@ PC  :00001B48: BT      $00001B3C
 	return ps4_ram[0x000020/4];
 }
 
+#if 0
 static READ32_HANDLER( loderdfa_speedup_r )
 {
 /*
@@ -1012,7 +1029,8 @@ PC  :00001B54: BT      $00001B48
 	if (cpu_get_pc(space->cpu)==0x00001B4A) cpu_spinuntil_int(space->cpu);
 	return ps4_ram[0x000020/4];
 }
-
+#endif
+#if 0
 static READ32_HANDLER( hotdebut_speedup_r )
 {
 /*
@@ -1028,12 +1046,14 @@ PC  :000029F8: BT      $000029EC
 	if (cpu_get_pc(space->cpu)==0x000029EE) cpu_spinuntil_int(space->cpu);
 	return ps4_ram[0x00001c/4];
 }
-
+#endif
+#if 0
 static STATE_POSTLOAD( hotgmck_pcm_bank_postload )
 {
 	set_hotgmck_pcm_bank(machine, (FPTR)param);
 }
-
+#endif
+#if 0
 static void install_hotgmck_pcm_bank(running_machine *machine)
 {
 	UINT8 *ymf_pcm = memory_region(machine, "ymf");
@@ -1049,37 +1069,41 @@ static void install_hotgmck_pcm_bank(running_machine *machine)
 	state_save_register_postload(machine, hotgmck_pcm_bank_postload, (void *)0);
 	state_save_register_postload(machine, hotgmck_pcm_bank_postload, (void *)1);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( hotgmck )
 {
 	UINT8 *RAM = memory_region(machine, "maincpu");
 	memory_set_bankptr(machine, 1, &RAM[0x100000]);
 	install_hotgmck_pcm_bank(machine);	// Banked PCM ROM
 }
+#endif
 
 static DRIVER_INIT( loderndf )
 {
 	memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x6000020, 0x6000023, 0, 0, loderndf_speedup_r );
 }
 
+#if 0
 static DRIVER_INIT( loderdfa )
 {
 	memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x6000020, 0x6000023, 0, 0, loderdfa_speedup_r );
 }
-
+#endif
+#if 0
 static DRIVER_INIT( hotdebut )
 {
 	memory_install_read32_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0x600001c, 0x600001f, 0, 0, hotdebut_speedup_r );
 }
-
+#endif
 
 /*     YEAR  NAME      PARENT    MACHINE    INPUT     INIT      MONITOR COMPANY   FULLNAME FLAGS */
 
-GAME( 1997, hotgmck,  0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick (Japan)", 0 )
-GAME( 1998, hgkairak, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick Kairakuten (Japan)", 0 )
-GAME( 1999, hotgmck3, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick 3 Digital Surfing (Japan)", 0 )
-GAME( 2000, hotgm4ev, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick 4 Ever (Japan)", 0 )
-GAME( 2001, hotgmcki, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Mahjong Hot Gimmick Integral (Japan)", 0 )
+//GAME( 1997, hotgmck,  0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick (Japan)", 0 )
+//GAME( 1998, hgkairak, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick Kairakuten (Japan)", 0 )
+//GAME( 1999, hotgmck3, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick 3 Digital Surfing (Japan)", 0 )
+//GAME( 2000, hotgm4ev, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Taisen Hot Gimmick 4 Ever (Japan)", 0 )
+//GAME( 2001, hotgmcki, 0,        ps4big,    hotgmck,  hotgmck,  ROT0,   "Psikyo", "Mahjong Hot Gimmick Integral (Japan)", 0 )
 GAME( 2000, loderndf, 0,        ps4small,  loderndf, loderndf, ROT0,   "Psikyo", "Lode Runner - The Dig Fight (ver. B)", 0 )
-GAME( 2000, loderndfa,loderndf, ps4small,  loderndf, loderdfa, ROT0,   "Psikyo", "Lode Runner - The Dig Fight (ver. A)", 0 )
-GAME( 2000, hotdebut, 0,        ps4small,  hotdebut, hotdebut, ROT0,   "Psikyo / Moss", "Quiz de Idol! Hot Debut (Japan)", 0 )
+//GAME( 2000, loderndfa,loderndf, ps4small,  loderndf, loderdfa, ROT0,   "Psikyo", "Lode Runner - The Dig Fight (ver. A)", 0 )
+//GAME( 2000, hotdebut, 0,        ps4small,  hotdebut, hotdebut, ROT0,   "Psikyo / Moss", "Quiz de Idol! Hot Debut (Japan)", 0 )

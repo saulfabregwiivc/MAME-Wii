@@ -34,9 +34,13 @@
 #include "sound/ay8910.h"
 #include "epos.h"
 
+#if 0
 static int counter;
+#endif
+#if 0
 static MACHINE_RESET( dealer );
-
+#endif
+#if 0
 static WRITE8_HANDLER( dealer_decrypt_rom )
 {
 	UINT8 *rom = memory_region(space->machine, "maincpu");
@@ -52,7 +56,7 @@ static WRITE8_HANDLER( dealer_decrypt_rom )
 
 	// is the 2nd bank changed by the counter or it always uses the 1st key?
 }
-
+#endif
 
 /*************************************
  *
@@ -66,14 +70,14 @@ static ADDRESS_MAP_START( epos_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x8000, 0xffff) AM_RAM AM_BASE(&videoram) AM_SIZE(&videoram_size)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( dealer_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x5fff) AM_ROMBANK(1)
 	AM_RANGE(0x6000, 0x6fff) AM_ROMBANK(2)
 	AM_RANGE(0x7000, 0x7fff) AM_RAM
 	AM_RANGE(0x8000, 0xffff) AM_RAM AM_BASE(&videoram) AM_SIZE(&videoram_size)
 ADDRESS_MAP_END
-
+#endif
 /*************************************
  *
  *  Main CPU port handlers
@@ -89,6 +93,7 @@ static ADDRESS_MAP_START( io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x06, 0x06) AM_DEVWRITE("ay", ay8910_address_w)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( dealer_io_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x10, 0x13) AM_DEVREADWRITE("ppi8255", ppi8255_r, ppi8255_w)
@@ -96,19 +101,21 @@ static ADDRESS_MAP_START( dealer_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x38, 0x38) AM_READ_PORT("DSW")
 //  AM_RANGE(0x40, 0x40) AM_WRITE(watchdog_reset_w)
 ADDRESS_MAP_END
-
+#endif
 
 /*
    ROMs U01-U03 are checked with the same code in a loop.
    There's a separate ROM check for banked U04 at 30F3.
    It looks like dealer/revenger uses ppi8255 to control bankswitching.
 */
+#if 0
 static WRITE8_DEVICE_HANDLER( write_prtc )
 {
 	UINT8 *rom = memory_region(device->machine, "maincpu");
 	memory_set_bankptr(device->machine, 2, rom + 0x6000 + (0x1000 * (data & 1)));
 }
-
+#endif
+#if 0
 static const ppi8255_interface ppi8255_intf =
 {
 	DEVCB_INPUT_PORT("INPUTS"),		/* Port A read */
@@ -118,6 +125,7 @@ static const ppi8255_interface ppi8255_intf =
 	DEVCB_NULL,						/* Port B write */
 	DEVCB_HANDLER(write_prtc),		/* Port C write */
 };
+#endif
 
 /*************************************
  *
@@ -138,7 +146,7 @@ static INPUT_PORTS_START( megadon )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW1:1")
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x50, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
+	PORT_DIPNAME( 0x50, 0x50, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x40, "5" )
@@ -190,7 +198,7 @@ static INPUT_PORTS_START( suprglob )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW1:1")
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x50, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
+	PORT_DIPNAME( 0x50, 0x50, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x40, "5" )
@@ -245,7 +253,7 @@ static INPUT_PORTS_START( igmo )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW1:1")
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x50, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
+	PORT_DIPNAME( 0x50, 0x50, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x40, "5" )
@@ -288,7 +296,7 @@ static INPUT_PORTS_START( igmo )
 	PORT_BIT( 0xff, IP_ACTIVE_HIGH, IPT_UNKNOWN )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( catapult )
 	PORT_INCLUDE(igmo)
         PORT_MODIFY("DSW")
@@ -299,7 +307,7 @@ static INPUT_PORTS_START( catapult )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Coinage ) ) PORT_DIPLOCATION("SW1:1")
 	PORT_DIPSETTING(    0x00, DEF_STR( 1C_1C ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( 1C_2C ) )
-	PORT_DIPNAME( 0x50, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
+	PORT_DIPNAME( 0x50, 0x50, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:2,3")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x10, "4" )
 	PORT_DIPSETTING(    0x40, "5" )
@@ -318,8 +326,8 @@ static INPUT_PORTS_START( catapult )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( dealer )
 	PORT_START("DSW")
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Demo_Sounds ) ) PORT_DIPLOCATION("SW1:1")
@@ -359,7 +367,7 @@ static INPUT_PORTS_START( dealer )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN1 ) //coin in
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_SERVICE )
 INPUT_PORTS_END
-
+#endif
 
 /*************************************
  *
@@ -391,7 +399,7 @@ static MACHINE_DRIVER_START( epos )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( dealer )
 	/* basic machine hardware */
 	MDRV_CPU_ADD("maincpu", Z80, 11000000/4)	/* 2.75 MHz (see notes) */
@@ -418,7 +426,7 @@ static MACHINE_DRIVER_START( dealer )
 	MDRV_SOUND_ADD("ay", AY8910, 11000000/4)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /*************************************
  *
@@ -441,7 +449,7 @@ ROM_START( megadon )
 	ROM_LOAD( "74s288.bin",     0x0000, 0x0020, CRC(c779ea99) SHA1(7702ae3684579950b36274ea91d4267c96faeeb8) )
 ROM_END
 
-
+#if 0
 ROM_START( catapult )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "co3223.u10",     0x0000, 0x1000, CRC(50abcfd2) SHA1(13ce04addc7bcaa1ec6659da26b1c13ed9dc28f9) )
@@ -456,7 +464,7 @@ ROM_START( catapult )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "co3223.u66",     0x0000, 0x0020, CRC(e7de76a7) SHA1(101ce85459a59c0d01ce3ea96480f1f8413a788e) )
 ROM_END
-
+#endif
 
 ROM_START( suprglob )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -473,7 +481,7 @@ ROM_START( suprglob )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, CRC(f4f6ddc5) SHA1(cab915acbefb5f451f538dd538bf9b3dd14bb1f5) )
 ROM_END
 
-
+#if 0
 ROM_START( theglob )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "globu10.bin",	0x0000, 0x1000, CRC(08fdb495) SHA1(739efa676b5a3df36a6061382aeb8c2d495ba23f) )
@@ -488,8 +496,8 @@ ROM_START( theglob )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, CRC(f4f6ddc5) SHA1(cab915acbefb5f451f538dd538bf9b3dd14bb1f5) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( theglob2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "611293.u10",		0x0000, 0x1000, CRC(870af7ce) SHA1(f901619663313a72997f30ccecdeac8294fe200e) )
@@ -504,8 +512,8 @@ ROM_START( theglob2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, CRC(f4f6ddc5) SHA1(cab915acbefb5f451f538dd538bf9b3dd14bb1f5) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( theglob3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "theglob3.u10",	0x0000, 0x1000, CRC(969cfaf6) SHA1(b63226b8694640d6452bca12755780d1b52d1d3c) )
@@ -520,7 +528,7 @@ ROM_START( theglob3 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, CRC(f4f6ddc5) SHA1(cab915acbefb5f451f538dd538bf9b3dd14bb1f5) )
 ROM_END
-
+#endif
 
 ROM_START( igmo )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -537,7 +545,7 @@ ROM_START( igmo )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, NO_DUMP )	/* missing */
 ROM_END
 
-
+#if 0
 ROM_START( dealer )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "u1.bin",			0x0000, 0x2000, CRC(e06f3563) SHA1(0d58cd1f2e1ca89adb9c64d7dd520bb1f2d50f1a) )
@@ -548,7 +556,7 @@ ROM_START( dealer )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, NO_DUMP )	/* missing */
 ROM_END
-
+#endif
 /*
 
 Revenger EPOS 1984
@@ -568,7 +576,7 @@ EPOS TRISTAR 9000
     U1        8255
                              22.1184MHz
 */
-
+#if 0
 ROM_START( revenger )
 	ROM_REGION( 0x40000, "maincpu", 0 )
 	ROM_LOAD( "r06124.u1",    0x0000, 0x2000, CRC(fad1a2a5) BAD_DUMP SHA1(a31052c91fe67e2e90441abc40b6483f921ecfe3) )
@@ -579,7 +587,8 @@ ROM_START( revenger )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "82s123.u66",		0x0000, 0x0020, NO_DUMP )	/* missing */
 ROM_END
-
+#endif
+#if 0
 static MACHINE_RESET( dealer )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -587,7 +596,8 @@ static MACHINE_RESET( dealer )
 	memory_set_bankptr(machine, 1, rom);
 	memory_set_bankptr(machine, 2, rom + 0x6000);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( dealer )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -627,7 +637,7 @@ static DRIVER_INIT( dealer )
         the obvious solution is a combination of key 1 and key 2.
     */
 }
-
+#endif
 
 /*************************************
  *
@@ -636,12 +646,11 @@ static DRIVER_INIT( dealer )
  *************************************/
 
 GAME( 1982, megadon,  0,        epos,   megadon,  0,	     ROT270, "Epos Corporation (Photar Industries license)", "Megadon", 0 )
-GAME( 1982, catapult, 0,        epos,   catapult, 0,	     ROT270, "Epos Corporation", "Catapult", GAME_NOT_WORKING) /* bad rom, hold f2 for test mode */
+//GAME( 1982, catapult, 0,        epos,   catapult, 0,	     ROT270, "Epos Corporation", "Catapult", GAME_NOT_WORKING) /* bad rom, hold f2 for test mode */
 GAME( 1983, suprglob, 0,        epos,   suprglob, 0,	     ROT270, "Epos Corporation", "Super Glob", 0 )
-GAME( 1983, theglob,  suprglob, epos,   suprglob, 0,	     ROT270, "Epos Corporation", "The Glob", 0 )
-GAME( 1983, theglob2, suprglob, epos,   suprglob, 0,	     ROT270, "Epos Corporation", "The Glob (earlier)", 0 )
-GAME( 1983, theglob3, suprglob, epos,   suprglob, 0,	     ROT270, "Epos Corporation", "The Glob (set 3)", 0 )
+//GAME( 1983, theglob,  suprglob, epos,   suprglob, 0,	     ROT270, "Epos Corporation", "The Glob", 0 )
+//GAME( 1983, theglob2, suprglob, epos,   suprglob, 0,	     ROT270, "Epos Corporation", "The Glob (earlier)", 0 )
+//GAME( 1983, theglob3, suprglob, epos,   suprglob, 0,	     ROT270, "Epos Corporation", "The Glob (set 3)", 0 )
 GAME( 1984, igmo,     0,        epos,   igmo,     0,	     ROT270, "Epos Corporation", "IGMO", GAME_WRONG_COLORS )
-GAME( 1984, dealer,   0,        dealer, dealer,   dealer,   ROT270, "Epos Corporation", "The Dealer", GAME_WRONG_COLORS )
-GAME( 1984, revenger, 0,        dealer, dealer,   dealer,   ROT270, "Epos Corporation", "Revenger", GAME_NOT_WORKING )
-
+//GAME( 1984, dealer,   0,        dealer, dealer,   dealer,   ROT270, "Epos Corporation", "The Dealer", GAME_WRONG_COLORS )
+//GAME( 1984, revenger, 0,        dealer, dealer,   dealer,   ROT270, "Epos Corporation", "Revenger", GAME_NOT_WORKING )

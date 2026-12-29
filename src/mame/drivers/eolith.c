@@ -121,6 +121,7 @@ static WRITE32_HANDLER( systemcontrol_w )
 	// bit 0x100 and 0x040 ?
 }
 
+#if 0
 static READ32_HANDLER( hidctch3_pen1_r )
 {
 	//320 x 240
@@ -129,7 +130,8 @@ static READ32_HANDLER( hidctch3_pen1_r )
 
 	return xpos + (ypos*168*2);
 }
-
+#endif
+#if 0
 static READ32_HANDLER( hidctch3_pen2_r )
 {
 	//320 x 240
@@ -138,6 +140,7 @@ static READ32_HANDLER( hidctch3_pen2_r )
 
 	return xpos + (ypos*168*2);
 }
+#endif
 
 static ADDRESS_MAP_START( eolith_map, ADDRESS_SPACE_PROGRAM, 32 )
 	AM_RANGE(0x00000000, 0x001fffff) AM_RAM // fort2b wants ram here
@@ -223,7 +226,7 @@ static INPUT_PORTS_START( ironfort )
 	PORT_DIPNAME( 0x00000002, 0x00000000, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(          0x00000002, DEF_STR( Off ) )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( On ) )
-	PORT_DIPNAME( 0x0000000c, 0x0000000c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0000000c, 0x00000000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(          0x00000008, "1" )
 	PORT_DIPSETTING(          0x00000004, "2" )
 	PORT_DIPSETTING(          0x0000000c, "3" )
@@ -241,6 +244,7 @@ static INPUT_PORTS_START( ironfort )
 	PORT_BIT( 0xffffff00, IP_ACTIVE_LOW, IPT_UNUSED	)
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( hidnctch )
 	PORT_INCLUDE(common)
 	PORT_MODIFY("IN0")
@@ -255,7 +259,8 @@ static INPUT_PORTS_START( hidnctch )
 	PORT_DIPSETTING(          0x00000000, DEF_STR( On ) )
 	PORT_BIT( 0xfffffffc, IP_ACTIVE_LOW, IPT_UNUSED	)
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( hidctch3 )
 	PORT_INCLUDE(common)
 	PORT_MODIFY("IN0")
@@ -280,6 +285,7 @@ static INPUT_PORTS_START( hidctch3 )
 	PORT_START("PEN_Y_P2")
 	PORT_BIT( 0xffff, 0, IPT_LIGHTGUN_Y ) PORT_CROSSHAIR(Y, 1.0, 0.0, 0) PORT_MINMAX(0,119) PORT_SENSITIVITY(25) PORT_KEYDELTA(1) PORT_PLAYER(2)
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( raccoon )
 	PORT_INCLUDE(common)
@@ -353,10 +359,12 @@ static MACHINE_DRIVER_START( eolith45 )
 	/* sound hardware */
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( eolith50 )
 	MDRV_IMPORT_FROM(eolith45)
 	MDRV_CPU_REPLACE("cpu", E132N, 50000000)		 /* 50 MHz */
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( ironfort )
 	MDRV_IMPORT_FROM(eolith45)
@@ -448,7 +456,7 @@ ROM_START( ironfort )
 ROM_END
 
 /* Hidden Catch */
-
+#if 0
 ROM_START( hidnctch )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "hc_u43.bin", 0x00000, 0x80000, CRC(635b4478) SHA1(31ea4a9725e0c329447c7d221c22494c905f6940) )
@@ -477,7 +485,7 @@ ROM_START( hidnctch )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
-
+#endif
 /*
 
 New Hidden Catch
@@ -521,7 +529,7 @@ Notes:
       VSync        - 60Hz
       HSync        - 15.64kHz
 */
-
+#if 0
 ROM_START( nhidctch )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "u43",        0x00000, 0x80000, CRC(44296fdb) SHA1(1faf7061342d4c86f6ca416d922cb98ffb72f250) )
@@ -551,7 +559,7 @@ ROM_START( nhidctch )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
-
+#endif
 /*
 Hidden Catch 2
 Eolith, 1999
@@ -597,7 +605,7 @@ Notes:
       Main board has ROMs populated at U108, U43, U107 & U97 ONLY
       Sub Board contains 16x MX29F1610 16M FlashROMs. The filename is the location stamped on the PCB (SOP44)
 */
-
+#if 0
 ROM_START( hidctch2 )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "u43",        0x00000, 0x80000, CRC(326d1dbc) SHA1(b33434cd263dc40ee2b6562f72a87a0439a9833e) )
@@ -635,7 +643,7 @@ ROM_START( hidctch2 )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
-
+#endif
 
 /*
 
@@ -770,6 +778,7 @@ ROM_START( landbrk )
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
 
+#if 0
 ROM_START( landbrka )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "lb_1.u43", 0x00000, 0x80000, CRC(f8bbcf44) SHA1(ad85a890ae2f921cd08c1897b4d9a230ccf9e072) )
@@ -799,10 +808,10 @@ ROM_START( landbrka )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
-
+#endif
 
 /* Fortress 2 Blue */
-
+#if 0
 ROM_START( fort2b )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "1.u43",        0x00000, 0x80000, CRC(b2279485) SHA1(022591b260be28820f04a1c1fdd61cb9b68d6703) )
@@ -840,7 +849,8 @@ ROM_START( fort2b )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( fort2ba )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "ftii012.u43", 0x00000, 0x80000, CRC(6424e05f) SHA1(2f02f103de180561e372ce897f8410a11c4cb58d) )
@@ -870,7 +880,7 @@ ROM_START( fort2ba )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
-
+#endif
 /* Puzzle King */
 
 ROM_START( puzzlekg )
@@ -961,7 +971,7 @@ Notes:
       Sub Board contains 16x MX29F1610 16M FlashROMs. The filename is the location stamped on the PCB (SOP44)
 
 */
-
+#if 0
 ROM_START( hidctch3 )
 	ROM_REGION( 0x80000, "cpu", 0 ) /* Hyperstone CPU Code */
 	ROM_LOAD( "u43",        0x00000, 0x80000, CRC(7b861339) SHA1(fca7d47d7d538774ec6462deebc0a367ac073b67) )
@@ -999,6 +1009,7 @@ ROM_START( hidctch3 )
 	ROM_REGION( 0x080000, "wavetable", 0 ) /* QDSP wavetable rom */
 	ROM_LOAD( "qs1001a.u96",  0x000000, 0x80000, CRC(d13c6407) SHA1(57b14f97c7d4f9b5d9745d3571a0b7115fbe3176) )
 ROM_END
+#endif
 
 static DRIVER_INIT( eolith )
 {
@@ -1011,6 +1022,7 @@ static DRIVER_INIT( landbrk )
 	init_eolith_speedup(machine);
 }
 
+#if 0
 static DRIVER_INIT( landbrka )
 {
 	//it fails compares with memories:
@@ -1022,7 +1034,8 @@ static DRIVER_INIT( landbrka )
 	coin_counter_bit = 0x2000;
 	init_eolith_speedup(machine);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( hidctch2 )
 {
 	//it fails compares in memory like in landbrka
@@ -1030,7 +1043,8 @@ static DRIVER_INIT( hidctch2 )
 	rombase[0xbcc8/4] = (rombase[0xbcc8/4] & 0xffff) | 0x03000000; /* Change BR to NOP */
 	init_eolith_speedup(machine);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( hidctch3 )
 {
 	memory_install_write32_handler(cputag_get_address_space(machine, "cpu", ADDRESS_SPACE_PROGRAM), 0xfc200000, 0xfc200003, 0, 0, (write32_space_func)SMH_NOP); // this generates pens vibration
@@ -1045,15 +1059,17 @@ static DRIVER_INIT( hidctch3 )
 
 	init_eolith_speedup(machine);
 }
+#endif
+
 
 GAME( 1998, ironfort, 0,       ironfort, ironfort, eolith,   ROT0, "Eolith", "Iron Fortress", GAME_NO_SOUND )
-GAME( 1998, hidnctch, 0,       eolith45, hidnctch, eolith,   ROT0, "Eolith", "Hidden Catch (World) / Tul Lin Gu Lim Chat Ki '98 (Korea) (pcb ver 3.03)",  GAME_NO_SOUND ) // or Teurrin Geurim Chajgi '98
+//GAME( 1998, hidnctch, 0,       eolith45, hidnctch, eolith,   ROT0, "Eolith", "Hidden Catch (World) / Tul Lin Gu Lim Chat Ki '98 (Korea) (pcb ver 3.03)",  GAME_NO_SOUND ) // or Teurrin Geurim Chajgi '98
 GAME( 1998, raccoon,  0,       eolith45, raccoon,  eolith,   ROT0, "Eolith", "Raccoon World", GAME_NO_SOUND )
 GAME( 1998, puzzlekg, 0,       eolith45, puzzlekg, eolith,   ROT0, "Eolith", "Puzzle King (Dance & Puzzle)",  GAME_NO_SOUND )
-GAME( 1999, hidctch2, 0,       eolith50, hidnctch, hidctch2, ROT0, "Eolith", "Hidden Catch 2 (pcb ver 3.03)", GAME_NO_SOUND )
+//GAME( 1999, hidctch2, 0,       eolith50, hidnctch, hidctch2, ROT0, "Eolith", "Hidden Catch 2 (pcb ver 3.03)", GAME_NO_SOUND )
 GAME( 1999, landbrk,  0,       eolith45, landbrk,  landbrk,  ROT0, "Eolith", "Land Breaker (World) / Miss Tang Ja Ru Gi (Korea) (pcb ver 3.02)",  GAME_NO_SOUND ) // or Miss Ttang Jjareugi
-GAME( 1999, landbrka, landbrk, eolith45, landbrk,  landbrka, ROT0, "Eolith", "Land Breaker (World) / Miss Tang Ja Ru Gi (Korea) (pcb ver 3.03)",  GAME_NO_SOUND ) // or Miss Ttang Jjareugi
-GAME( 1999, nhidctch, 0,       eolith45, hidnctch, eolith,   ROT0, "Eolith", "New Hidden Catch (World) / New Tul Lin Gu Lim Chat Ki '98 (Korea) (pcb ver 3.02)", GAME_NO_SOUND ) // or New Teurrin Geurim Chajgi '98
-GAME( 2000, hidctch3, 0,       eolith50, hidctch3, hidctch3, ROT0, "Eolith", "Hidden Catch 3 (ver 1.00 / pcb ver 3.05)", GAME_NO_SOUND )
-GAME( 2001, fort2b,   0,       eolith50, common,   eolith,   ROT0, "Eolith", "Fortress 2 Blue Arcade (ver 1.01 / pcb ver 3.05)",  GAME_NO_SOUND )
-GAME( 2001, fort2ba,  fort2b,  eolith50, common,   eolith,   ROT0, "Eolith", "Fortress 2 Blue Arcade (ver 1.00 / pcb ver 3.05)",  GAME_NO_SOUND )
+//GAME( 1999, landbrka, landbrk, eolith45, landbrk,  landbrka, ROT0, "Eolith", "Land Breaker (World) / Miss Tang Ja Ru Gi (Korea) (pcb ver 3.03)",  GAME_NO_SOUND ) // or Miss Ttang Jjareugi
+//GAME( 1999, nhidctch, 0,       eolith45, hidnctch, eolith,   ROT0, "Eolith", "New Hidden Catch (World) / New Tul Lin Gu Lim Chat Ki '98 (Korea) (pcb ver 3.02)", GAME_NO_SOUND ) // or New Teurrin Geurim Chajgi '98
+//GAME( 2000, hidctch3, 0,       eolith50, hidctch3, hidctch3, ROT0, "Eolith", "Hidden Catch 3 (ver 1.00 / pcb ver 3.05)", GAME_NO_SOUND )
+//GAME( 2001, fort2b,   0,       eolith50, common,   eolith,   ROT0, "Eolith", "Fortress 2 Blue Arcade (ver 1.01 / pcb ver 3.05)",  GAME_NO_SOUND )
+//GAME( 2001, fort2ba,  fort2b,  eolith50, common,   eolith,   ROT0, "Eolith", "Fortress 2 Blue Arcade (ver 1.00 / pcb ver 3.05)",  GAME_NO_SOUND )

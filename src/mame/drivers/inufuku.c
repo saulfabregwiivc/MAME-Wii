@@ -66,7 +66,7 @@ TODO:
 - Priority of tests and sprites seems to be correct, but I may have mistaken.
 
 ******************************************************************************/
-
+#if 0
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
 #include "cpu/z80/z80.h"
@@ -418,7 +418,7 @@ ROM_START( inufuku )
 	ROM_REGION( 0x0400000, "ym", 0 )	// adpcm data
 	ROM_LOAD( "lhmn5ku6.u53", 0x0000000, 0x400000, CRC(b320c5c9) SHA1(7c99da2d85597a3c008ed61a3aa5f47ad36186ec) )
 ROM_END
-
+#endif
 
 /******************************************************************************
 
@@ -426,5 +426,5 @@ ROM_END
 
 ******************************************************************************/
 
-GAME( 1998, inufuku, 0, inufuku, inufuku, inufuku, ROT0, "Video System Co.", "Quiz & Variety Sukusuku Inufuku (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1998, inufuku, 0, inufuku, inufuku, inufuku, ROT0, "Video System Co.", "Quiz & Variety Sukusuku Inufuku (Japan)", GAME_NO_COCKTAIL )
 

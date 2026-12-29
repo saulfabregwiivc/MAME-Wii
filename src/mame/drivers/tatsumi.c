@@ -400,7 +400,7 @@ static INPUT_PORTS_START( apache3 )
 	PORT_ADJUSTER(100, "VR1")
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(    0x0000, "3" )
 	PORT_DIPSETTING(    0x0001, "4" )
 	PORT_DIPSETTING(    0x0002, "5" )
@@ -605,7 +605,7 @@ static INPUT_PORTS_START( cyclwarr )
 	PORT_DIPSETTING(      0x0090, DEF_STR( 1C_7C ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0000, "5" )
 	PORT_DIPSETTING(      0x0001, "3" )
 	PORT_DIPSETTING(      0x0002, "2" )
@@ -730,7 +730,7 @@ static INPUT_PORTS_START( bigfight )
 	PORT_DIPSETTING(      0x0090, DEF_STR( 1C_7C ) )
 
 	PORT_START("DSW2")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW2:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0002, "3" )
@@ -1087,6 +1087,7 @@ ROM_START( apache3 )
 	ROM_LOAD( "am27s29.ic41",   0x000, 0x200, CRC(c981f1e0) SHA1(7d8492d9f4033ab3734c09ee23016a0b210648b5) )
 ROM_END
 
+#if 0
 ROM_START( apache3a )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* v30 main cpu */
 	ROM_LOAD16_BYTE( "ap-25c.125",   0x0a0001, 0x10000, CRC(7bc496a6) SHA1(5491d06181d729407e975b85a8715fdc3b489c67) )
@@ -1138,6 +1139,7 @@ ROM_START( apache3a )
 	ROM_REGION( 0x200, "proms", 0 ) /* Road stripe PROM */
 	ROM_LOAD( "am27s29.ic41",   0x000, 0x200, CRC(c981f1e0) SHA1(7d8492d9f4033ab3734c09ee23016a0b210648b5) )
 ROM_END
+#endif
 
 ROM_START( roundup5 )
 	ROM_REGION( 0x100000, "maincpu", 0 ) /* v30 main cpu */
@@ -1368,7 +1370,7 @@ static DRIVER_INIT( cyclwarr )
 
 /* 1987 Gray Out */
 GAME( 1988, apache3,  0,       apache3,   apache3,  apache3,  ROT0, "Tatsumi", "Apache 3", GAME_IMPERFECT_GRAPHICS )
-GAME( 1988, apache3a, apache3, apache3,   apache3,  apache3,  ROT0, "Tatsumi", "Apache 3 (Kana Corporation license)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1988, apache3a, apache3, apache3,   apache3,  apache3,  ROT0, "Tatsumi", "Apache 3 (Kana Corporation license)", GAME_IMPERFECT_GRAPHICS )
 GAMEL(1989, roundup5, 0,       roundup5,  roundup5, roundup5, ROT0, "Tatsumi", "Round Up 5 - Super Delta Force", GAME_IMPERFECT_GRAPHICS, layout_roundup5 )
 GAME( 1991, cyclwarr, 0,       cyclwarr,  cyclwarr, cyclwarr, ROT0, "Tatsumi", "Cycle Warriors", GAME_IMPERFECT_GRAPHICS)
 GAME( 1992, bigfight, 0,       bigfight,  bigfight, cyclwarr, ROT0, "Tatsumi", "Big Fight - Big Trouble In The Atlantic Ocean", GAME_IMPERFECT_GRAPHICS)

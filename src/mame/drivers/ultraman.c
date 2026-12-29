@@ -8,6 +8,7 @@ Driver by Manuel Abadia <manu@teleline.es>
 Added dsw locations and verified factory setting based on Guru's notes
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -321,12 +322,10 @@ ROM_START( ultraman )
 	ROM_LOAD( "910-a06.c06",	0x000000, 0x040000, CRC(28fa99c9) SHA1(54663d79ee105ac18d6ba01333a52e3732f2e5fe) )
 ROM_END
 
-
-
 static DRIVER_INIT( ultraman )
 {
 	konami_rom_deinterleave_2(machine, "gfx1");
 }
+#endif
 
-
-GAME( 1991, ultraman, 0, ultraman, ultraman, ultraman, ROT0, "Banpresto/Bandai", "Ultraman (Japan)", 0 )
+//GAME( 1991, ultraman, 0, ultraman, ultraman, ultraman, ROT0, "Banpresto/Bandai", "Ultraman (Japan)", 0 )

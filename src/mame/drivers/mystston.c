@@ -145,7 +145,7 @@ static INPUT_PORTS_START( mystston )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START2 )
 
 	PORT_START("DSW0")
-	PORT_DIPNAME(0x01, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME(0x01, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(   0x01, "3" )
 	PORT_DIPSETTING(   0x00, "5" )
 	PORT_DIPNAME(0x02, 0x02, DEF_STR( Difficulty ) )
@@ -259,7 +259,7 @@ ROM_START( mystston )
 	ROM_LOAD( "ic61",         0x0000, 0x0020, CRC(e802d6cf) SHA1(233ceb9e3a91939e1925766a696bc65ab0dffa50) )
 ROM_END
 
-
+#if 0
 ROM_START( myststono )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "ms0",          0x4000, 0x2000, CRC(6dacc05f) SHA1(43054199901639516205c7ea145462d0abea8fb1) )
@@ -288,7 +288,7 @@ ROM_START( myststono )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "ic61",         0x0000, 0x0020, CRC(e802d6cf) SHA1(233ceb9e3a91939e1925766a696bc65ab0dffa50) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -298,4 +298,4 @@ ROM_END
  *************************************/
 
 GAME( 1984, mystston, 0,        mystston, mystston, 0, ROT270, "Technos Japan", "Mysterious Stones - Dr. John's Adventure", GAME_SUPPORTS_SAVE )
-GAME( 1984, myststono,mystston, mystston, mystston, 0, ROT270, "Technos Japan", "Mysterious Stones - Dr. Kick in Adventure", GAME_SUPPORTS_SAVE )
+//GAME( 1984, myststono,mystston, mystston, mystston, 0, ROT270, "Technos Japan", "Mysterious Stones - Dr. Kick in Adventure", GAME_SUPPORTS_SAVE )

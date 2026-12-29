@@ -1798,7 +1798,7 @@ RegisterNormals( INT32 addr, float m[4][4] )
 static void
 BlitQuads( running_machine *machine, bitmap_t *bitmap, INT32 addr, float m[4][4], INT32 base )
 {
-	int numAdditionalNormals = 0;
+//	int numAdditionalNormals = 0;
 	int chunkLength = GetPolyData(addr++);
 	int finish = addr + chunkLength;
 
@@ -1875,7 +1875,7 @@ BlitQuads( running_machine *machine, bitmap_t *bitmap, INT32 addr, float m[4][4]
                 000000  000000  007fff // normal vector
                 000000  000000  007fff // normal vector
                 */
-				numAdditionalNormals = GetPolyData(addr+2);
+//				numAdditionalNormals = GetPolyData(addr+2);
 				mSurfaceNormalFormat = GetPolyData(addr+3);
 				mLitSurfaceCount = 0;
 				mLitSurfaceIndex = 0;
@@ -2103,7 +2103,7 @@ SimulateSlaveDSP( running_machine *machine, bitmap_t *bitmap )
 
 	for(;;)
 	{
-		INT16 marker, next;
+		INT16 next;
 		mPrimitiveID = *pSource++;
 		len  = (INT16)*pSource++;
 
@@ -2140,7 +2140,7 @@ SimulateSlaveDSP( running_machine *machine, bitmap_t *bitmap )
 
 		/* hackery! commands should be streamed, not parsed here */
 		pSource += len;
-		marker = (INT16)*pSource++; /* always 0xffff */
+		pSource++; 					/* always 0xffff */
 		next   = (INT16)*pSource++; /* link to next command */
 		if( (next&0x7fff) != (pSource - (INT32 *)namcos22_polygonram) )
 		{ /* end of list */

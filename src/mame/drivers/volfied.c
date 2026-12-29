@@ -118,7 +118,7 @@ static INPUT_PORTS_START( volfied )
 	PORT_DIPSETTING(    0x0c, DEF_STR( Medium ) )
 	PORT_DIPSETTING(    0x04, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x70, 0x70, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x70, 0x40, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x70, "3" )
 	PORT_DIPSETTING(    0x60, "4" )
 	PORT_DIPSETTING(    0x50, "5" )
@@ -172,6 +172,7 @@ static INPUT_PORTS_START( volfied )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( volfiedu )
 	PORT_INCLUDE(volfied)
 
@@ -180,14 +181,15 @@ static INPUT_PORTS_START( volfiedu )
 	PORT_DIPUNUSED( 0x40, IP_ACTIVE_LOW )                        /* see notes */
 	PORT_DIPUNUSED( 0x80, IP_ACTIVE_LOW )                        /* see notes */
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( volfiedj )
 	PORT_INCLUDE(volfied)
 
 	PORT_MODIFY("DSWA")
 	TAITO_COINAGE_JAPAN_OLD
 INPUT_PORTS_END
-
+#endif
 
 /**************************************************************
                 GFX DECODING
@@ -314,6 +316,7 @@ ROM_START( volfied )
 	ROM_LOAD( "c04-5.75",  0x00200, 0x00200, CRC(2763ec89) SHA1(1e8339e21ee35b526d8604a21cfed9a1ac6455e8) ) /* PROM type is a MB7124E or compatible */
 ROM_END
 
+#if 0
 ROM_START( volfiedu )
 	ROM_REGION( 0x100000, "maincpu", 0 )     /* 68000 code and tile data */
 	ROM_LOAD16_BYTE( "c04-12-1.30", 0x00000, 0x10000, CRC(afb6a058) SHA1(fca488e86725a0a673332afeb0002f0e77ef2dbf) )
@@ -342,7 +345,8 @@ ROM_START( volfiedu )
 	ROM_LOAD( "c04-4-1.3", 0x00000, 0x00200, CRC(ab9fae65) SHA1(e2b29606aa63e42e041d3c47216551f62846bd99) ) /* PROM type is a MB7116H or compatible */
 	ROM_LOAD( "c04-5.75",  0x00200, 0x00200, CRC(2763ec89) SHA1(1e8339e21ee35b526d8604a21cfed9a1ac6455e8) ) /* PROM type is a MB7124E or compatible */
 ROM_END
-
+#endif
+#if 0
 ROM_START( volfiedj )
 	ROM_REGION( 0x100000, "maincpu", 0 )     /* 68000 code and tile data */
 	ROM_LOAD16_BYTE( "c04-12-1.30", 0x00000, 0x10000, CRC(afb6a058) SHA1(fca488e86725a0a673332afeb0002f0e77ef2dbf) )
@@ -371,7 +375,8 @@ ROM_START( volfiedj )
 	ROM_LOAD( "c04-4-1.3", 0x00000, 0x00200, CRC(ab9fae65) SHA1(e2b29606aa63e42e041d3c47216551f62846bd99) ) /* PROM type is a MB7116H or compatible */
 	ROM_LOAD( "c04-5.75",  0x00200, 0x00200, CRC(2763ec89) SHA1(1e8339e21ee35b526d8604a21cfed9a1ac6455e8) ) /* PROM type is a MB7124E or compatible */
 ROM_END
-
+#endif
+#if 0
 ROM_START( volfiedjo )
 	ROM_REGION( 0x100000, "maincpu", 0 )     /* 68000 code and tile data */
 	ROM_LOAD16_BYTE( "c04-12.30", 0x00000, 0x10000, CRC(e319c7ec) SHA1(e76fb872191fce0186ed0ac5066385a9913fdc4c) )
@@ -400,9 +405,10 @@ ROM_START( volfiedjo )
 	ROM_LOAD( "c04-4-1.3", 0x00000, 0x00200, CRC(ab9fae65) SHA1(e2b29606aa63e42e041d3c47216551f62846bd99) ) /* PROM type is a MB7116H or compatible */
 	ROM_LOAD( "c04-5.75",  0x00200, 0x00200, CRC(2763ec89) SHA1(1e8339e21ee35b526d8604a21cfed9a1ac6455e8) ) /* PROM type is a MB7124E or compatible */
 ROM_END
+#endif
 
 
 GAME( 1989, volfied,  0,       volfied, volfied,  volfied, ROT270, "Taito Corporation Japan",   "Volfied (World, revision 1)", 0 )
-GAME( 1989, volfiedu, volfied, volfied, volfiedu, volfied, ROT270, "Taito America Corporation", "Volfied (US, revision 1)", 0 )
-GAME( 1989, volfiedj, volfied, volfied, volfiedj, volfied, ROT270, "Taito Corporation",         "Volfied (Japan, revision 1)", 0 )
-GAME( 1989, volfiedjo,volfied, volfied, volfiedj, volfied, ROT270, "Taito Corporation",         "Volfied (Japan)", 0 )
+//GAME( 1989, volfiedu, volfied, volfied, volfiedu, volfied, ROT270, "Taito America Corporation", "Volfied (US, revision 1)", 0 )
+//GAME( 1989, volfiedj, volfied, volfied, volfiedj, volfied, ROT270, "Taito Corporation",         "Volfied (Japan, revision 1)", 0 )
+//GAME( 1989, volfiedjo,volfied, volfied, volfiedj, volfied, ROT270, "Taito Corporation",         "Volfied (Japan)", 0 )

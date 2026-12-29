@@ -20,6 +20,7 @@ Interesting thing: this game is copyright AMT 1992, but protection checks
 are the same of IGS.  AMT may be previous IGS name.
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z180/z180.h"
@@ -373,5 +374,7 @@ ROM_START( cabaret )
 	ROM_REGION( 0x8000, "gfx3", 0 )
 	ROM_LOAD( "cg-7.u98",  0x0000, 0x8000, CRC(b93ae6f8) SHA1(accb87045c278d5d79fff65bb763aa6e8025a945) )	/* background maps, read by the CPU */
 ROM_END
+#endif
 
-GAME( 1992, cabaret,  0, cabaret,  cabaret, cabaret,  ROT0, "AMT Co. Ltd.", "Cabaret", GAME_NOT_WORKING )
+
+//GAME( 1992, cabaret,  0, cabaret,  cabaret, cabaret,  ROT0, "AMT Co. Ltd.", "Cabaret", GAME_NOT_WORKING )

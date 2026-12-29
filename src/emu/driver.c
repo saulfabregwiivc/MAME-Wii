@@ -106,7 +106,6 @@ void driver_list_get_approx_matches(const game_driver * const driverlist[], cons
 	int matchnum, drvnum;
 	int *penalty;
 
-#if 0
 	/* if no name, pick random entries */
 	if (name == NULL || name[0] == 0)
 	{
@@ -144,7 +143,6 @@ void driver_list_get_approx_matches(const game_driver * const driverlist[], cons
 		free((void *)templist);
 		return;
 	}
-#endif
 
 	/* allocate some temp memory */
 	penalty = alloc_array_or_die(int, matches);

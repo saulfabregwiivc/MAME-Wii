@@ -97,6 +97,7 @@ static WRITE8_HANDLER( firetrap_bankselect_w )
 	memory_set_bankptr(space->machine, 1,&RAM[bankaddress]);
 }
 
+#if 0
 static READ8_HANDLER( firetrap_8751_bootleg_r )
 {
 	/* Check for coin insertion */
@@ -105,6 +106,7 @@ static READ8_HANDLER( firetrap_8751_bootleg_r )
 	if ((input_port_read(space->machine, "IN2") & 0x70) != 0x70) return 0xff;
 	return 0;
 }
+#endif
 
 static int i8751_return,i8751_current_command;
 
@@ -270,6 +272,7 @@ static ADDRESS_MAP_START( firetrap_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf016, 0xf016) AM_READ(firetrap_8751_r)
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( firetrap_bootleg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_ROMBANK(1)
@@ -296,6 +299,7 @@ static ADDRESS_MAP_START( firetrap_bootleg_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf016, 0xf016) AM_READ(firetrap_8751_bootleg_r)
 	AM_RANGE(0xf800, 0xf8ff) AM_ROM /* extra ROM in the bootleg with unprotection code */
 ADDRESS_MAP_END
+#endif
 
 static ADDRESS_MAP_START( sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x07ff) AM_RAM
@@ -372,7 +376,7 @@ static INPUT_PORTS_START( firetrap )
 	PORT_DIPSETTING(    0x03, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -393,6 +397,7 @@ static INPUT_PORTS_START( firetrap )
 	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_SERVICE1 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( firetpbl )
 	PORT_START("IN0")	/* IN0 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICKLEFT_UP ) PORT_4WAY
@@ -455,7 +460,7 @@ static INPUT_PORTS_START( firetpbl )
 	PORT_DIPSETTING(    0x03, DEF_STR( Normal ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Hard ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Hardest ) )
-	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x0c, "3" )
 	PORT_DIPSETTING(    0x08, "4" )
@@ -470,7 +475,7 @@ static INPUT_PORTS_START( firetpbl )
 	PORT_DIPSETTING(    0x40, DEF_STR( Yes ) )
 	PORT_SERVICE( 0x80, IP_ACTIVE_LOW )
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -551,11 +556,13 @@ static INTERRUPT_GEN( firetrap )
 		cpu_set_input_line (device, INPUT_LINE_NMI, PULSE_LINE);
 }
 
+#if 0
 static INTERRUPT_GEN( bootleg )
 {
 	if (firetrap_nmi_enable)
 		cpu_set_input_line (device, INPUT_LINE_NMI, PULSE_LINE);
 }
+#endif
 
 static MACHINE_DRIVER_START( firetrap )
 
@@ -596,6 +603,7 @@ static MACHINE_DRIVER_START( firetrap )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.30)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( firetpbl )
 
 	/* basic machine hardware */
@@ -633,7 +641,7 @@ static MACHINE_DRIVER_START( firetpbl )
 	MDRV_SOUND_CONFIG(msm5205_config)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.30)
 MACHINE_DRIVER_END
-
+#endif
 
 
 /***************************************************************************
@@ -704,6 +712,7 @@ ROM_START( firetrap )
 	ROM_LOAD( "firetrap.4b",  0x0100,  0x0100, CRC(d5abfc64) SHA1(6c808c1d6087804214dc29d35280f42382c40b18) ) /* palette blue component */
 ROM_END
 
+#if 0
 ROM_START( firetpbl )
 	ROM_REGION( 0x28000, "maincpu", 0 )	/* 64k for code + 96k for banked ROMs */
 	ROM_LOAD( "ft0d.bin",     0x00000, 0x8000, CRC(793ef849) SHA1(5a2c587370733d43484ba0a38a357260cdde8357) )
@@ -764,8 +773,8 @@ ROM_START( firetpbl )
 	ROM_LOAD( "firetrap.3b",  0x0000,  0x0100, CRC(8bb45337) SHA1(deaf6ea53eb3955230db1fdcb870079758a0c996) ) /* palette red and green component */
 	ROM_LOAD( "firetrap.4b",  0x0100,  0x0100, CRC(d5abfc64) SHA1(6c808c1d6087804214dc29d35280f42382c40b18) ) /* palette blue component */
 ROM_END
-
+#endif
 
 
 GAME( 1986, firetrap, 0,        firetrap, firetrap, 0, ROT90, "Data East USA", "Fire Trap (US)", 0 )
-GAME( 1986, firetpbl, firetrap, firetpbl, firetpbl, 0, ROT90, "bootleg", "Fire Trap (Japan bootleg)", 0 )
+//GAME( 1986, firetpbl, firetrap, firetpbl, firetpbl, 0, ROT90, "bootleg", "Fire Trap (Japan bootleg)", 0 )

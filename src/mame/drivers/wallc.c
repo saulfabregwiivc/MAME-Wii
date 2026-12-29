@@ -175,12 +175,12 @@ static INPUT_PORTS_START( wallc )
 	PORT_BIT( 0xff, 0x00, IPT_DIAL ) PORT_SENSITIVITY(50) PORT_KEYDELTA(3) PORT_REVERSE PORT_PLAYER(1)
 
 	PORT_START("DSW1")		/* b000 */
-	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
 	PORT_DIPSETTING(	0x03, "5" )
 	PORT_DIPSETTING(	0x02, "4" )
 	PORT_DIPSETTING(	0x01, "3" )
 	PORT_DIPSETTING(	0x00, "2" )
-	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Bonus_Life) )
+	PORT_DIPNAME( 0x0c, 0x04, DEF_STR( Bonus_Life) )
 	PORT_DIPSETTING(	0x0c, "100K/200K/400K/800K" )
 	PORT_DIPSETTING(	0x08, "80K/160K/320K/640K" )
 	PORT_DIPSETTING(	0x04, "60K/120K/240K/480K" )
@@ -249,6 +249,7 @@ static DRIVER_INIT( wallc )
 	}
 }
 
+#if 0
 static DRIVER_INIT( wallca )
 {
 	UINT8 c;
@@ -272,8 +273,7 @@ static DRIVER_INIT( wallca )
 		ROM[ i ] = c;
 	}
 }
-
-
+#endif
 
 static MACHINE_DRIVER_START( wallc )
 	/* basic machine hardware */
@@ -323,6 +323,7 @@ ROM_START( wallc )
 ROM_END
 
 /* this set uses a different encryption, but the decrypted code is the same */
+#if 0
 ROM_START( wallca )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "rom4.rom",     0x0000, 0x2000, CRC(ce43af1b) SHA1(c05419cb4aa57c6187b469573a3787d9123c4a05) )
@@ -336,6 +337,8 @@ ROM_START( wallca )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "74s288.c2",  0x0000, 0x0020, CRC(83e3e293) SHA1(a98c5e63b688de8d175adb6539e0cdc668f313fd) )
 ROM_END
+#endif
+
 
 GAME( 1984, wallc,  0,      wallc,  wallc, wallc,  ROT0, "Midcoin", "Wall Crash (set 1)", 0 )
-GAME( 1984, wallca, wallc,  wallc,  wallc, wallca, ROT0, "Midcoin", "Wall Crash (set 2)", 0 )
+//GAME( 1984, wallca, wallc,  wallc,  wallc, wallca, ROT0, "Midcoin", "Wall Crash (set 2)", 0 )

@@ -41,6 +41,8 @@ Notes:
 #include "includes/tetrisp2.h"
 
 UINT16 tetrisp2_systemregs[0x10];
+
+#if 0
 static UINT16 rocknms_sub_systemregs[0x10];
 
 static UINT16 rockn_protectdata;
@@ -49,7 +51,7 @@ static UINT16 rockn_soundvolume;
 
 static emu_timer *rockn_timer_l4;
 static emu_timer *rockn_timer_sub_l4;
-
+#endif
 /***************************************************************************
 
 
@@ -67,7 +69,7 @@ static WRITE16_HANDLER( tetrisp2_systemregs_w )
 }
 
 #define ROCKN_TIMER_BASE ATTOTIME_IN_NSEC(500000)
-
+#if 0
 static WRITE16_HANDLER( rockn_systemregs_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -80,8 +82,8 @@ static WRITE16_HANDLER( rockn_systemregs_w )
 		}
 	}
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( rocknms_sub_systemregs_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -94,7 +96,7 @@ static WRITE16_HANDLER( rocknms_sub_systemregs_w )
 		}
 	}
 }
-
+#endif
 
 /***************************************************************************
 
@@ -103,12 +105,13 @@ static WRITE16_HANDLER( rocknms_sub_systemregs_w )
 
 
 ***************************************************************************/
-
+#if 0
 static READ16_HANDLER( rockn_adpcmbank_r )
 {
 	return ((rockn_adpcmbank & 0xf0ff) | (rockn_protectdata << 8));
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( rockn_adpcmbank_w )
 {
 	UINT8 *SNDROM = memory_region(space->machine, "ymz");
@@ -125,7 +128,8 @@ static WRITE16_HANDLER( rockn_adpcmbank_w )
 
 	memcpy(&SNDROM[0x0400000], &SNDROM[0x1000000 + (0x0c00000 * bank)], 0x0c00000);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( rockn2_adpcmbank_w )
 {
 	UINT8 *SNDROM = memory_region(space->machine, "ymz");
@@ -157,19 +161,20 @@ static WRITE16_HANDLER( rockn2_adpcmbank_w )
 	memcpy(&SNDROM[0x0800000], &SNDROM[0x1000000 + (0x0400000 * banktable[bank][1] )], 0x0400000);
 	memcpy(&SNDROM[0x0c00000], &SNDROM[0x1000000 + (0x0400000 * banktable[bank][2] )], 0x0400000);
 }
-
-
+#endif
+#if 0
 static READ16_HANDLER( rockn_soundvolume_r )
 {
 	return 0xffff;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( rockn_soundvolume_w )
 {
 	rockn_soundvolume = data;
 }
-
-
+#endif
+#if 0
 static WRITE16_HANDLER( nndmseal_sound_bank_w )
 {
 	static int bank_lo, bank_hi;
@@ -196,7 +201,7 @@ static WRITE16_HANDLER( nndmseal_sound_bank_w )
 		}
 	}
 }
-
+#endif
 /***************************************************************************
 
 
@@ -253,11 +258,12 @@ static WRITE16_HANDLER( tetrisp2_nvram_w )
 	COMBINE_DATA(&tetrisp2_nvram[offset]);
 }
 
+#if 0
 static READ16_HANDLER( rockn_nvram_r )
 {
 	return	tetrisp2_nvram[offset];
 }
-
+#endif
 
 /***************************************************************************
 
@@ -267,31 +273,36 @@ static READ16_HANDLER( rockn_nvram_r )
 
 ***************************************************************************/
 
+#if 0
 static UINT16 rocknms_main2sub;
 static UINT16 rocknms_sub2main;
-
+#endif
+#if 0
 static READ16_HANDLER( rocknms_main2sub_r )
 {
 	return rocknms_main2sub;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( rocknms_main2sub_w )
 {
 	if (ACCESSING_BITS_0_7)
 		rocknms_main2sub = (data ^ 0xffff);
 }
-
+#endif
+#if 0
 static CUSTOM_INPUT( rocknms_main2sub_status_r )
 {
 	return  rocknms_sub2main & 0x0003;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( rocknms_sub2main_w )
 {
 	if (ACCESSING_BITS_0_7)
 		rocknms_sub2main = (data ^ 0xffff);
 }
-
+#endif
 
 static WRITE16_HANDLER( tetrisp2_coincounter_w )
 {
@@ -339,7 +350,7 @@ static ADDRESS_MAP_START( tetrisp2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xbe000a, 0xbe000b) AM_READ(watchdog_reset16_r)									// Watchdog
 ADDRESS_MAP_END
 
-
+#if 0
 static WRITE16_HANDLER( nndmseal_coincounter_w )
 {
 	if (ACCESSING_BITS_0_7)
@@ -357,13 +368,15 @@ static WRITE16_HANDLER( nndmseal_coincounter_w )
 	}
 //  popmessage("%04x",data);
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( nndmseal_b20000_w )
 {
 	// leds?
 //  popmessage("%04x",data);
 }
-
+#endif
+#if 0
 static ADDRESS_MAP_START( nndmseal_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x07ffff) AM_ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size	)	// Object RAM
@@ -407,8 +420,8 @@ static ADDRESS_MAP_START( nndmseal_map, ADDRESS_SPACE_PROGRAM, 16 )
 
 	AM_RANGE(0xbe000a, 0xbe000b) AM_READ(watchdog_reset16_r		)	// Watchdog
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( rockn1_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)			// Object RAM
@@ -441,8 +454,8 @@ static ADDRESS_MAP_START( rockn1_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xbe0008, 0xbe0009) AM_READ_PORT("DSW")											// Inputs
 	AM_RANGE(0xbe000a, 0xbe000b) AM_READ(watchdog_reset16_r)									// Watchdog
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( rockn2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)			// Object RAM
@@ -475,8 +488,8 @@ static ADDRESS_MAP_START( rockn2_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xbe0008, 0xbe0009) AM_READ_PORT("DSW")											// Inputs
 	AM_RANGE(0xbe000a, 0xbe000b) AM_READ(watchdog_reset16_r)									// Watchdog
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( rocknms_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM AM_BASE(&spriteram16) AM_SIZE(&spriteram_size)			// Object RAM
@@ -510,8 +523,8 @@ static ADDRESS_MAP_START( rocknms_main_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xbe0008, 0xbe0009) AM_READ_PORT("DSW")											// Inputs
 	AM_RANGE(0xbe000a, 0xbe000b) AM_READ(watchdog_reset16_r)									// Watchdog
 ADDRESS_MAP_END
-
-
+#endif
+#if 0
 static ADDRESS_MAP_START( rocknms_sub_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM															// ROM
 	AM_RANGE(0x100000, 0x103fff) AM_RAM AM_BASE(&spriteram16_2) AM_SIZE(&spriteram_2_size)		// Object RAM
@@ -542,7 +555,7 @@ static ADDRESS_MAP_START( rocknms_sub_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xbe0002, 0xbe0003) AM_READWRITE(rocknms_main2sub_r, rocknms_sub2main_w)			// MAIN <-> SUB Communication
 	AM_RANGE(0xbe000a, 0xbe000b) AM_READ(watchdog_reset16_r	)									// Watchdog
 ADDRESS_MAP_END
-
+#endif
 
 /***************************************************************************
 
@@ -651,7 +664,7 @@ INPUT_PORTS_END
     DSWs is (deliberately?) bugged in this set
 
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( tetrisp2j )
 	PORT_INCLUDE(tetrisp2)
 
@@ -667,12 +680,12 @@ static INPUT_PORTS_START( tetrisp2j )
 	PORT_DIPSETTING(      0x1000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Nandemo Seal Iinkai
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( nndmseal )
 
 	PORT_START("BUTTONS") // be0002.w
@@ -783,13 +796,12 @@ static INPUT_PORTS_START( nndmseal )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 INPUT_PORTS_END
-
+#endif
 
 /***************************************************************************
                             Rock'n Tread (Japan)
 ***************************************************************************/
-
-
+#if 0
 static INPUT_PORTS_START( rockn )
 	PORT_START("PLAYERS")	//$be0002.w
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_UNKNOWN )
@@ -878,8 +890,8 @@ static INPUT_PORTS_START( rockn )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
+#if 0
 static INPUT_PORTS_START( rocknms )
 	PORT_START("PLAYERS")	// IN0 - $be0002.w
 	PORT_BIT( 0x0003, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(rocknms_main2sub_status_r, NULL)	// MAIN -> SUB Communication
@@ -967,8 +979,7 @@ static INPUT_PORTS_START( rocknms )
 	PORT_DIPSETTING(      0x8000, DEF_STR( Off ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
 
 /***************************************************************************
 
@@ -1010,6 +1021,7 @@ static GFXDECODE_START( tetrisp2 )
 	GFXDECODE_ENTRY( "gfx4", 0, layout_8x8x8,   0x6000, 0x10 ) // [3] Foreground
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( rocknms )
 	GFXDECODE_ENTRY( "gfx1", 0, layout_8x8x8,   0x0000, 0x10 ) // [0] Sprites
 	GFXDECODE_ENTRY( "gfx2", 0, layout_16x16x8, 0x1000, 0x10 ) // [1] Background
@@ -1020,7 +1032,7 @@ static GFXDECODE_START( rocknms )
 	GFXDECODE_ENTRY( "gfx7", 0, layout_16x16x8, 0xa000, 0x10 ) // [2] Rotation
 	GFXDECODE_ENTRY( "gfx8", 0, layout_8x8x8,   0xe000, 0x10 ) // [3] Foreground
 GFXDECODE_END
-
+#endif
 
 /***************************************************************************
 
@@ -1029,28 +1041,31 @@ GFXDECODE_END
 
 
 ***************************************************************************/
-
+#if 0
 static TIMER_CALLBACK( rockn_timer_level4_callback )
 {
 	cputag_set_input_line(machine, "maincpu", 4, HOLD_LINE);
 }
-
+#endif
+#if 0
 static TIMER_CALLBACK( rockn_timer_sub_level4_callback )
 {
 	cputag_set_input_line(machine, "sub", 4, HOLD_LINE);
 }
-
-
+#endif
+#if 0
 static TIMER_CALLBACK( rockn_timer_level1_callback )
 {
 	cputag_set_input_line(machine, "maincpu", 1, HOLD_LINE);
 }
-
+#endif
+#if 0
 static TIMER_CALLBACK( rockn_timer_sub_level1_callback )
 {
 	cputag_set_input_line(machine, "sub", 1, HOLD_LINE);
 }
-
+#endif
+#if 0
 static void init_rockn_timer(running_machine *machine)
 {
 	timer_pulse(machine, ATTOTIME_IN_MSEC(32), NULL, 0, rockn_timer_level1_callback);
@@ -1062,25 +1077,29 @@ static void init_rockn_timer(running_machine *machine)
 	state_save_register_global(machine, rockn_adpcmbank);
 	state_save_register_global(machine, rockn_soundvolume);
 }
-
+#endif
+#if 0
 static DRIVER_INIT( rockn )
 {
 	init_rockn_timer(machine);
 	rockn_protectdata = 1;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( rockn1 )
 {
 	init_rockn_timer(machine);
 	rockn_protectdata = 1;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( rockn2 )
 {
 	init_rockn_timer(machine);
 	rockn_protectdata = 2;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( rocknms )
 {
 	init_rockn_timer(machine);
@@ -1091,13 +1110,14 @@ static DRIVER_INIT( rocknms )
 	rockn_protectdata = 3;
 
 }
-
+#endif
+#if 0
 static DRIVER_INIT( rockn3 )
 {
 	init_rockn_timer(machine);
 	rockn_protectdata = 4;
 }
-
+#endif
 
 static MACHINE_DRIVER_START( tetrisp2 )
 
@@ -1131,7 +1151,7 @@ static MACHINE_DRIVER_START( tetrisp2 )
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( nndmseal )
 
 	/* basic machine hardware */
@@ -1162,8 +1182,8 @@ static MACHINE_DRIVER_START( nndmseal )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( rockn )
 
 	/* basic machine hardware */
@@ -1194,8 +1214,8 @@ static MACHINE_DRIVER_START( rockn )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( rockn2 )
 
 	/* basic machine hardware */
@@ -1226,8 +1246,8 @@ static MACHINE_DRIVER_START( rockn2 )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
+#if 0
 static MACHINE_DRIVER_START( rocknms )
 
 	/* basic machine hardware */
@@ -1272,7 +1292,7 @@ static MACHINE_DRIVER_START( rocknms )
 	MDRV_SOUND_ROUTE(0, "lspeaker", 1.0)
 	MDRV_SOUND_ROUTE(1, "rspeaker", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -1351,6 +1371,7 @@ ROM_START( tetrisp2 ) /* Version 2.8 */
 	ROM_LOAD( "96019-07.7", 0x000000, 0x400000, CRC(a8a61954) SHA1(86c3db10b348ba1f44ff696877b8b20845fa53de) )
 ROM_END
 
+#if 0
 ROM_START( tetrisp2j ) /* Version 2.2 */
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "tet2_4_ver2.2.ic65", 0x000000, 0x080000, CRC(5bfa32c8) SHA1(55fb2872695fcfbad13f5c0723302e72da69e44a) )
@@ -1372,7 +1393,7 @@ ROM_START( tetrisp2j ) /* Version 2.2 */
 	ROM_REGION( 0x400000, "ymz", 0 )	/* Samples */
 	ROM_LOAD( "96019-07.7", 0x000000, 0x400000, CRC(a8a61954) SHA1(86c3db10b348ba1f44ff696877b8b20845fa53de) )
 ROM_END
-
+#endif
 /***************************************************************************
 
 Nandemo Seal Iinkai
@@ -1429,7 +1450,7 @@ dumped by sayu
 --- Team Japump!!! ---
 
 ***************************************************************************/
-
+#if 0
 ROM_START( nndmseal )
 	ROM_REGION( 0x80000, "maincpu", 0 )		// 68000 Code
 	ROM_LOAD16_BYTE( "1.1", 0x00000, 0x40000, CRC(45acea25) SHA1(f2f2e78be261c3d8c0145a639bc3771f0588401d) )	// 1xxxxxxxxxxxxxxxxx = 0xFF
@@ -1454,7 +1475,7 @@ ROM_START( nndmseal )
 	ROM_REGION( 0x200000, "okisource", 0 )	// Samples
 	ROM_LOAD( "mr96017-04.9", 0x000000, 0x200000, CRC(c2e7b444) SHA1(e2b9d3d94720d01beff1108ef3dfbff805ddd1fd) )
 ROM_END
-
+#endif
 /***************************************************************************
 
                             Rock'n Tread 1 (Japan)
@@ -1522,7 +1543,7 @@ Sound chips: Yamaha YMZ280B-F & Yamaha YAC516-M
 ***************************************************************************/
 
 /***  Rock 'n' Tread  ***/
-
+#if 0
 ROM_START( rockn )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rock_n_1_vj-98344_1.bin", 0x000001, 0x80000, CRC(4cf79e58) SHA1(f50e596d43c9ab2072ae0476169eee2a8512fd8d) )
@@ -1560,7 +1581,8 @@ ROM_START( rockn )
 	ROM_LOAD( "sound13", 0x4000000, 0x0400000, CRC(9ec1459b) SHA1(10e08a47636dec431cdb8e105cf61287fe9c6637)  ) // bank 4
 	ROM_LOAD( "sound14", 0x4400000, 0x0400000, CRC(b26f9a81) SHA1(0d1c8e382eb5877f9a748ff289be97cbdb73b0cc)  ) // bank 4
 ROM_END
-
+#endif
+#if 0
 ROM_START( rockna )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rock_n_1_vj-98344_1", 0x000001, 0x80000, CRC(6078fa48) SHA1(e98c1a1abf026f2d5b5035ccbc9d412a08ca1f02) )
@@ -1597,7 +1619,8 @@ ROM_START( rockna )
 	ROM_LOAD( "sound13", 0x4000000, 0x0400000, CRC(9ec1459b) SHA1(10e08a47636dec431cdb8e105cf61287fe9c6637)  ) // bank 4
 	ROM_LOAD( "sound14", 0x4400000, 0x0400000, CRC(b26f9a81) SHA1(0d1c8e382eb5877f9a748ff289be97cbdb73b0cc)  ) // bank 4
 ROM_END
-
+#endif
+#if 0
 ROM_START( rockn2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rock_n_2_vj-98344_1_v1.0", 0x000001, 0x80000, CRC(854b5a45) SHA1(91496bc511fef1d552d2bd00b82d2470eae94528) )
@@ -1644,7 +1667,7 @@ ROM_START( rockn2 )
 //  ROM_LOAD( "sound23", 0x6800000, 0x0400000 ) // bank 7 ( ** unpopulated **  -  IC25)
 //  ROM_LOAD( "sound24", 0x6c00000, 0x0400000 ) // bank 7 ( ** unpopulated **  -  IC26)
 ROM_END
-
+#endif
 /***************************************************************************
 
 Jaleco Rock'n 3
@@ -1675,7 +1698,7 @@ IC58    PS96019-04              ICT 18CV8P PAL
 IC43   (no label) XILINX 17S30PC  Serial Config rom
 
 ***************************************************************************/
-
+#if 0
 ROM_START( rockn3 )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rock_n_3_vj-98344_1_v1.0", 0x000001, 0x80000, CRC(abc6ab4a) SHA1(2f1983b95cd9e42d709edac5613b1f0b450df4ba) ) /* IC65 (alt PCB number 1) */
@@ -1722,7 +1745,8 @@ ROM_START( rockn3 )
 //  ROM_LOAD( "ic25",            0x6800000, 0x0400000 ) // bank 7 ( ** unpopulated **  -  alt PCB number 23)
 //  ROM_LOAD( "ic26",            0x6c00000, 0x0400000 ) // bank 7 ( ** unpopulated **  -  alt PCB number 24)
 ROM_END
-
+#endif
+#if 0
 ROM_START( rockn4 ) /* Prototype */
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "rock_n_4_vj-98344_1.bin", 0x000001, 0x80000, CRC(c666caea) SHA1(57018de40d71fe214a6b5cc33c8ad5e88622d010) )
@@ -1754,7 +1778,8 @@ ROM_START( rockn4 ) /* Prototype */
 	ROM_LOAD( "sound08", 0x2c00000, 0x0400000, CRC(6e7e3f23) SHA1(4b9b959f79254d0633f1c4324b7ee6a17e222308)  ) // bank 2
 	ROM_LOAD( "sound09", 0x3000000, 0x0400000, CRC(39fa512f) SHA1(d07426bc74492496756b67b8ded1b507726720c7)  ) // bank 2
 ROM_END
-
+#endif
+#if 0
 ROM_START( rocknms )
 	ROM_REGION( 0x100000, "maincpu", 0 )		/* 68000 Code */
 	ROM_LOAD16_BYTE( "mast_prg1", 0x000001, 0x80000, CRC(c36674f8) SHA1(8aeb19fcd6f786c9d76a72abee4b607d29fb7d56) )
@@ -1814,7 +1839,7 @@ ROM_START( rocknms )
 	ROM_LOAD( "sound19", 0x5800000, 0x0400000, CRC(82b085a3) SHA1(5a5f2ed90d659bbad710c23b9df2a7dbb3c9acfe)  ) // bank 6
 	ROM_LOAD( "sound20", 0x5c00000, 0x0400000, CRC(dd5e9680) SHA1(5a2826641ad75757ce4a583e0ea901d54d20ffca)  ) // bank 6
 ROM_END
-
+#endif
 /***************************************************************************
 
 
@@ -1824,13 +1849,13 @@ ROM_END
 ***************************************************************************/
 
 GAME( 1997, tetrisp2,  0,        tetrisp2, tetrisp2,  0,       ROT0,   "Jaleco / The Tetris Company", "Tetris Plus 2 (World)",           GAME_SUPPORTS_SAVE )
-GAME( 1997, tetrisp2j, tetrisp2, tetrisp2, tetrisp2j, 0,       ROT0,   "Jaleco / The Tetris Company", "Tetris Plus 2 (Japan)",           GAME_SUPPORTS_SAVE )
+//GAME( 1997, tetrisp2j, tetrisp2, tetrisp2, tetrisp2j, 0,       ROT0,   "Jaleco / The Tetris Company", "Tetris Plus 2 (Japan)",           GAME_SUPPORTS_SAVE )
 
-GAME( 1997, nndmseal, 0,        nndmseal, nndmseal, rockn,   ROT0 | ORIENTATION_FLIP_X, "I'Max/Jaleco", "Nandemo Seal Iinkai",         GAME_SUPPORTS_SAVE | GAME_NOT_WORKING )
+//GAME( 1997, nndmseal, 0,        nndmseal, nndmseal, rockn,   ROT0 | ORIENTATION_FLIP_X, "I'Max/Jaleco", "Nandemo Seal Iinkai",         GAME_SUPPORTS_SAVE | GAME_NOT_WORKING )
 
-GAME( 1999, rockn,    0,        rockn,    rockn,   rockn,    ROT270, "Jaleco",                      "Rock'n Tread (Japan)",            GAME_SUPPORTS_SAVE )
-GAME( 1999, rockna,   rockn,    rockn,    rockn,   rockn1,   ROT270, "Jaleco",                      "Rock'n Tread (Japan, alternate)", GAME_SUPPORTS_SAVE )
-GAME( 1999, rockn2,   0,        rockn2,   rockn,   rockn2,   ROT270, "Jaleco",                      "Rock'n Tread 2 (Japan)",          GAME_SUPPORTS_SAVE )
-GAME( 1999, rocknms,  0,        rocknms,  rocknms, rocknms,  ROT0,   "Jaleco",                      "Rock'n MegaSession (Japan)",      GAME_SUPPORTS_SAVE | GAME_IMPERFECT_GRAPHICS )
-GAME( 1999, rockn3,   0,        rockn2,   rockn,   rockn3,   ROT270, "Jaleco",                      "Rock'n 3 (Japan)",                GAME_SUPPORTS_SAVE )
-GAME( 2000, rockn4,   0,        rockn2,   rockn,   rockn3,   ROT270, "Jaleco (PCCWJ)",              "Rock'n 4 (Japan, prototype)",     GAME_SUPPORTS_SAVE )
+//GAME( 1999, rockn,    0,        rockn,    rockn,   rockn,    ROT270, "Jaleco",                      "Rock'n Tread (Japan)",            GAME_SUPPORTS_SAVE )
+//GAME( 1999, rockna,   rockn,    rockn,    rockn,   rockn1,   ROT270, "Jaleco",                      "Rock'n Tread (Japan, alternate)", GAME_SUPPORTS_SAVE )
+//GAME( 1999, rockn2,   0,        rockn2,   rockn,   rockn2,   ROT270, "Jaleco",                      "Rock'n Tread 2 (Japan)",          GAME_SUPPORTS_SAVE )
+//GAME( 1999, rocknms,  0,        rocknms,  rocknms, rocknms,  ROT0,   "Jaleco",                      "Rock'n MegaSession (Japan)",      GAME_SUPPORTS_SAVE | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1999, rockn3,   0,        rockn2,   rockn,   rockn3,   ROT270, "Jaleco",                      "Rock'n 3 (Japan)",                GAME_SUPPORTS_SAVE )
+//GAME( 2000, rockn4,   0,        rockn2,   rockn,   rockn3,   ROT270, "Jaleco (PCCWJ)",              "Rock'n 4 (Japan, prototype)",     GAME_SUPPORTS_SAVE )

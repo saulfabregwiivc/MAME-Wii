@@ -28,6 +28,7 @@ HW info :
  Cheat :  $e210 - timer
 
 ************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -201,5 +202,7 @@ ROM_START( ssrj )
 	ROM_LOAD( "proms",  0x0000, 0x0100, NO_DUMP )
 
 ROM_END
+#endif
 
-GAME( 1985, ssrj,  0,       ssrj,  ssrj,  0, ORIENTATION_FLIP_X, "Taito Corporation", "Super Speed Race Junior (Japan)",GAME_WRONG_COLORS|GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1985, ssrj,  0,       ssrj,  ssrj,  0, ORIENTATION_FLIP_X, "Taito Corporation", "Super Speed Race Junior (Japan)",GAME_WRONG_COLORS|GAME_IMPERFECT_GRAPHICS )

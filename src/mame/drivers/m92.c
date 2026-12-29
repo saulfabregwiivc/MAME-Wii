@@ -272,14 +272,15 @@ static TIMER_CALLBACK( m92_scanline_interrupt )
 }
 
 /*****************************************************************************/
-
+#if 0
 static READ16_HANDLER( m92_eeprom_r )
 {
 	UINT8 *RAM = memory_region(space->machine, "user1");
 //  logerror("%05x: EEPROM RE %04x\n",cpu_get_pc(space->cpu),offset);
 	return RAM[offset] | 0xff00;
 }
-
+#endif
+#if 0
 static WRITE16_HANDLER( m92_eeprom_w )
 {
 	UINT8 *RAM = memory_region(space->machine, "user1");
@@ -287,6 +288,7 @@ static WRITE16_HANDLER( m92_eeprom_w )
 	if (ACCESSING_BITS_0_7)
 		RAM[offset] = data;
 }
+#endif
 
 static WRITE16_HANDLER( m92_coincounter_w )
 {
@@ -524,7 +526,7 @@ static INPUT_PORTS_START( bmaster )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0002, "3" )
@@ -545,7 +547,7 @@ static INPUT_PORTS_START( gunforce )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -574,7 +576,7 @@ static INPUT_PORTS_START( lethalth )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -595,7 +597,7 @@ static INPUT_PORTS_START( hook )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0002, "3" )
@@ -611,7 +613,7 @@ static INPUT_PORTS_START( hook )
 	PORT_DIPSETTING(      0x0020, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( majtitl2 )
 	PORT_INCLUDE(m92_4player)
 
@@ -659,14 +661,14 @@ static INPUT_PORTS_START( majtitl2 )
 	PORT_DIPSETTING(      0x0020, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( mysticri )
 	PORT_INCLUDE(m92_2player)
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -687,7 +689,7 @@ static INPUT_PORTS_START( uccops )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0002, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0002, "3" )
@@ -710,7 +712,7 @@ static INPUT_PORTS_START( rtypeleo )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -728,7 +730,7 @@ static INPUT_PORTS_START( inthunt )
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0000, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -743,13 +745,13 @@ static INPUT_PORTS_START( inthunt )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Yes ) )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( nbbatman )
 	PORT_INCLUDE(m92_4player)
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "1" )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0002, "3" )
@@ -763,7 +765,7 @@ static INPUT_PORTS_START( nbbatman )
 	PORT_DIPSETTING(      0x0020, DEF_STR( No ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Yes ) )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( psoldier )
 	PORT_INCLUDE(m92_2player)
@@ -788,7 +790,7 @@ static INPUT_PORTS_START( psoldier )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_BUTTON6 ) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( dsccr94j )
 	PORT_INCLUDE(m92_4player)
 	/* Dip Switch 2, dip 2 is listed as "Don't Change" and is "OFF" */
@@ -827,14 +829,14 @@ static INPUT_PORTS_START( dsccr94j )
 	PORT_DIPSETTING(      0x0000, "Button 1" )
 	PORT_DIPSETTING(      0x0020, "Start Button" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( gunforc2 )
 	PORT_INCLUDE(m92_2player)
 
 	PORT_MODIFY("DSW")
 	/* Dip switch bank 1 */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0002, "3" )
 	PORT_DIPSETTING(      0x0003, "2" )
 	PORT_DIPSETTING(      0x0001, "4" )
@@ -996,12 +998,14 @@ static MACHINE_DRIVER_START( mysticri )
 	MDRV_CPU_CONFIG(mysticri_config)
 MACHINE_DRIVER_END
 
+#if 0
 static const nec_config majtitl2_config ={ majtitl2_decryption_table, };
 static MACHINE_DRIVER_START( majtitl2 )
 	MDRV_IMPORT_FROM(m92)
 	MDRV_CPU_MODIFY("soundcpu")
 	MDRV_CPU_CONFIG(majtitl2_config)
 MACHINE_DRIVER_END
+#endif
 
 static const nec_config hook_config ={ hook_decryption_table, };
 static MACHINE_DRIVER_START( hook )
@@ -1010,6 +1014,7 @@ static MACHINE_DRIVER_START( hook )
 	MDRV_CPU_CONFIG(hook_config)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( ppan )
 
 	/* basic machine hardware */
@@ -1045,6 +1050,7 @@ static MACHINE_DRIVER_START( ppan )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // clock frequency & pin 7 not verified
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static const nec_config rtypeleo_config ={ rtypeleo_decryption_table, };
 static MACHINE_DRIVER_START( rtypeleo )
@@ -1061,14 +1067,14 @@ static MACHINE_DRIVER_START( inthunt )
 	MDRV_CPU_CONFIG(inthunt_config)
 MACHINE_DRIVER_END
 
-
+#if 0
 static const nec_config nbbatman_config ={ leagueman_decryption_table, };
 static MACHINE_DRIVER_START( nbbatman )
 	MDRV_IMPORT_FROM(m92)
 	MDRV_CPU_MODIFY("soundcpu")
 	MDRV_CPU_CONFIG(nbbatman_config)
 MACHINE_DRIVER_END
-
+#endif
 
 static const nec_config psoldier_config ={ psoldier_decryption_table, };
 static MACHINE_DRIVER_START( psoldier )
@@ -1079,6 +1085,7 @@ static MACHINE_DRIVER_START( psoldier )
 	MDRV_GFXDECODE(2)
 MACHINE_DRIVER_END
 
+#if 0
 static const nec_config dsoccr94_config ={ dsoccr94_decryption_table, };
 static MACHINE_DRIVER_START( dsccr94j )
 	MDRV_IMPORT_FROM(m92)
@@ -1087,6 +1094,7 @@ static MACHINE_DRIVER_START( dsccr94j )
 	/* video hardware */
 	MDRV_GFXDECODE(2)
 MACHINE_DRIVER_END
+#endif
 
 static const nec_config gunforc2_config ={ lethalth_decryption_table, };
 static MACHINE_DRIVER_START( gunforc2 )
@@ -1125,6 +1133,7 @@ ROM_START( bmaster ) /* M92-B-B PCB used for program rom locations */
 	ROM_LOAD( "bm_da.rom", 0x000000, 0x80000, CRC(62ce5798) SHA1(f7bf7706f71ce36d85c99e531d4789c4d7a095a0) )
 ROM_END
 
+#if 0
 ROM_START( crossbld ) /* M92-D-A PCB used for program rom locations */
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "bm_d-h0.3h", 0x000001, 0x40000, CRC(a28a5821) SHA1(2e79ec82dd79697f4a6b4082d49400d39cc3bad9) )
@@ -1151,7 +1160,8 @@ ROM_START( crossbld ) /* M92-D-A PCB used for program rom locations */
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "bm_da.rom", 0x000000, 0x80000, CRC(62ce5798) SHA1(f7bf7706f71ce36d85c99e531d4789c4d7a095a0) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( skingame )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "is-h0-d.5m", 0x000001, 0x40000, CRC(80940abb) SHA1(7af5b667383f40987cc8190d81937410ea2c0301) )
@@ -1188,7 +1198,8 @@ ROM_START( skingame )
 	ROM_LOAD( "pal16l8-m92-b-2l.ic7",  0x0600, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8-m92-b-7h.ic47", 0x0800, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
+#if 0
 ROM_START( majtitl2 )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mt2-h0-b.5m", 0x000001, 0x40000, CRC(b163b12e) SHA1(cdb01a5266bd11f4cff1cb5c05cf24de13a527b2) )
@@ -1225,7 +1236,8 @@ ROM_START( majtitl2 )
 	ROM_LOAD( "pal16l8-m92-b-2l.ic7",  0x0600, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8-m92-b-7h.ic47", 0x0800, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
+#if 0
 ROM_START( majtitl2j )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mt2-h0",      0x000001, 0x40000, CRC(8a8d71ad) SHA1(8c45d947d15eb3a2c2584c9e1cd0e42988955905) )
@@ -1262,7 +1274,8 @@ ROM_START( majtitl2j )
 	ROM_LOAD( "pal16l8-m92-b-2l.ic7",  0x0600, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8-m92-b-7h.ic47", 0x0800, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
-
+#endif
+#if 0
 ROM_START( skingame2 )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mt2-h0-a.5m", 0x000001, 0x40000, CRC(7c6dbbc7) SHA1(6ac2df542cbcac782d733aaa0f2e4ded702ec24f) )
@@ -1299,6 +1312,7 @@ ROM_START( skingame2 )
 	ROM_LOAD( "pal16l8-m92-b-2l.ic7",  0x0600, 0x0104, NO_DUMP ) /* PAL is read protected */
 	ROM_LOAD( "pal16l8-m92-b-7h.ic47", 0x0800, 0x0104, NO_DUMP ) /* PAL is read protected */
 ROM_END
+#endif
 
 ROM_START( gunforce )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1327,6 +1341,7 @@ ROM_START( gunforce )
 	ROM_LOAD( "gf-da.rom", 0x000000, 0x020000, CRC(933ba935) SHA1(482811e01239feecf10e232566a7809d0d4f11b8) )
 ROM_END
 
+#if 0
 ROM_START( gunforcej )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "gfb_h0-e.5m", 0x000001, 0x20000, CRC(43c36e0f) SHA1(08c278861568f0a2fb2699b89a4170f6843bbcb7) )
@@ -1353,7 +1368,8 @@ ROM_START( gunforcej )
 	ROM_REGION( 0x20000, "irem", 0 )
 	ROM_LOAD( "gf-da.rom", 0x000000, 0x020000, CRC(933ba935) SHA1(482811e01239feecf10e232566a7809d0d4f11b8) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gunforceu )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "gf_h0-d.5m", 0x000001, 0x20000, CRC(a6db7b5c) SHA1(5656473599e924ab799ea3c6f39d8ce34b08cb29) )
@@ -1380,6 +1396,7 @@ ROM_START( gunforceu )
 	ROM_REGION( 0x20000, "irem", 0 )
 	ROM_LOAD( "gf-da.rom", 0x000000, 0x020000, CRC(933ba935) SHA1(482811e01239feecf10e232566a7809d0d4f11b8) )
 ROM_END
+#endif
 
 ROM_START( inthunt )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1408,6 +1425,7 @@ ROM_START( inthunt )
 	ROM_LOAD( "ith_ic9.rom", 0x000000, 0x080000, CRC(318ee71a) SHA1(e6f49a7adf7155ba40c4f33a8fdc9553c00f5e3d) )
 ROM_END
 
+#if 0
 ROM_START( inthuntu )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ith-h0-c.bin", 0x000001, 0x040000, CRC(563dcec0) SHA1(0c7588ba603926fb0b490f2ba324ff73362a54d5) )
@@ -1434,7 +1452,8 @@ ROM_START( inthuntu )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "ith_ic9.rom", 0x000000, 0x080000, CRC(318ee71a) SHA1(e6f49a7adf7155ba40c4f33a8fdc9553c00f5e3d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kaiteids )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "ith-h0j.bin", 0x000001, 0x040000, CRC(dc1dec36) SHA1(f0a6e3be19752bffd9fd5f435405c8f591eab258) )
@@ -1461,6 +1480,7 @@ ROM_START( kaiteids )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "ith_ic9.rom", 0x000000, 0x080000, CRC(318ee71a) SHA1(e6f49a7adf7155ba40c4f33a8fdc9553c00f5e3d) )
 ROM_END
+#endif
 
 ROM_START( hook )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1489,6 +1509,7 @@ ROM_START( hook )
 	ROM_LOAD( "hook-da.rom", 0x000000, 0x080000, CRC(88cd0212) SHA1(789532f5544b5d024d8af60eb8a5c133ae0d19d4) )
 ROM_END
 
+#if 0
 ROM_START( hooku )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "h-h0-c.3h", 0x000001, 0x040000, CRC(84cc239e) SHA1(0a3011cd64cd27336b967b1b2446c8916b8be8e7) )
@@ -1515,7 +1536,8 @@ ROM_START( hooku )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "hook-da.rom", 0x000000, 0x080000, CRC(88cd0212) SHA1(789532f5544b5d024d8af60eb8a5c133ae0d19d4) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( hookj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "h-h0-g.3h", 0x000001, 0x040000, CRC(5964c886) SHA1(fe15f328d0e62b6be09c8ae9892f5b669585fcdb) )
@@ -1542,7 +1564,8 @@ ROM_START( hookj )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "hook-da.rom", 0x000000, 0x080000, CRC(88cd0212) SHA1(789532f5544b5d024d8af60eb8a5c133ae0d19d4) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( ppan )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "1.u6", 0x000001, 0x080000, CRC(b135dd6e) SHA1(3e7ac75db53804c605fb628546f5a506ba7f7a5f) )
@@ -1567,6 +1590,7 @@ ROM_START( ppan )
 	ROM_REGION( 0x80000, "oki", 0 ) /* OKI M6295 samples */
 	ROM_LOAD( "3.u122", 0x000000, 0x080000, CRC(d0d37028) SHA1(0f58d220a1972bafa1299a19e704b7735886c8b6) )
 ROM_END
+#endif
 
 ROM_START( rtypeleo )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1595,6 +1619,7 @@ ROM_START( rtypeleo )
 	ROM_LOAD( "rtl-da.bin", 0x000000, 0x080000, CRC(dbebd1ff) SHA1(b369d6e944331e6773608ff24f04b8f16267b8da) )
 ROM_END
 
+#if 0
 ROM_START( rtypeleoj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "rtl-h0-d.bin", 0x000001, 0x040000, CRC(3dbac89f) SHA1(bfb4d1ab480b7828f6b7374df6d30d766f327b95) )
@@ -1621,6 +1646,7 @@ ROM_START( rtypeleoj )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "rtl-da.bin", 0x000000, 0x080000, CRC(dbebd1ff) SHA1(b369d6e944331e6773608ff24f04b8f16267b8da) )
 ROM_END
+#endif
 
 ROM_START( mysticri )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1649,6 +1675,7 @@ ROM_START( mysticri )
 	ROM_LOAD( "mr-da.bin", 0x000000, 0x040000, CRC(1a11fc59) SHA1(6d1f4ca688bf015ecbbe369fbc0eb5e2bcaefcfc) )
 ROM_END
 
+#if 0
 ROM_START( gunhohki )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "mr-h0.bin", 0x000001, 0x040000, CRC(83352270) SHA1(25393ac0ec0f91c2890bbfc8c1b12e0f6bccb2ab) )
@@ -1675,6 +1702,7 @@ ROM_START( gunhohki )
 	ROM_REGION( 0x40000, "irem", 0 )
 	ROM_LOAD( "mr-da.bin", 0x000000, 0x040000, CRC(1a11fc59) SHA1(6d1f4ca688bf015ecbbe369fbc0eb5e2bcaefcfc) )
 ROM_END
+#endif
 
 ROM_START( uccops )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1703,6 +1731,7 @@ ROM_START( uccops )
 	ROM_LOAD( "uc_w42.rom", 0x000000, 0x080000, CRC(d17d3fd6) SHA1(b02da0d01c41c7bf50cd35d6c75bacc3e3e0b85a) )
 ROM_END
 
+#if 0
 ROM_START( uccopsu )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "uc_h0.rom",   0x000001, 0x040000, CRC(240aa5f7) SHA1(8d864bb1377e9f6d266631ed365c5809b9da33f8) )
@@ -1729,7 +1758,7 @@ ROM_START( uccopsu )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "uc_w42.rom", 0x000000, 0x080000, CRC(d17d3fd6) SHA1(b02da0d01c41c7bf50cd35d6c75bacc3e3e0b85a) )
 ROM_END
-
+#endif
 
 /*
 Undercover Cops Alpha Renewal Version
@@ -1771,6 +1800,7 @@ ROM_START( uccopsar ) /* Alpha Renewal Version */
 	ROM_LOAD( "uc_da.bin", 0x000000, 0x080000, CRC(0b2855e9) SHA1(70f9decd78eab679a2ccad69e01cb303b61e0d38) )
 ROM_END
 
+#if 0
 ROM_START( uccopsj )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "uc_h0_a.ic28", 0x000001, 0x040000, CRC(9e17cada) SHA1(086bb9c1ab851cab3734c2f9188d8ff3c5f98913) )
@@ -1797,6 +1827,7 @@ ROM_START( uccopsj )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "uc_da.bin", 0x000000, 0x080000, CRC(0b2855e9) SHA1(70f9decd78eab679a2ccad69e01cb303b61e0d38) )
 ROM_END
+#endif
 
 ROM_START( lethalth )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1825,6 +1856,7 @@ ROM_START( lethalth )
 	ROM_LOAD( "lt_8a.rom", 0x000000, 0x040000, CRC(357762a2) SHA1(d13b2a0f5d48c0171bcef708589cad194a7ea1ed) )
 ROM_END
 
+#if 0
 ROM_START( thndblst )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "lt_d-h0j.rom", 0x000001, 0x020000, CRC(dc218a18) SHA1(f092245fd56ca75096c77ce6abf848454b905cfc) )
@@ -1851,7 +1883,8 @@ ROM_START( thndblst )
 	ROM_REGION( 0x40000, "irem", 0 )
 	ROM_LOAD( "lt_8a.rom", 0x000000, 0x040000, CRC(357762a2) SHA1(d13b2a0f5d48c0171bcef708589cad194a7ea1ed) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( nbbatman )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "a1-h0-a.34", 0x000001, 0x040000, CRC(24a9b794) SHA1(a4867a89ea2749d60e6d1225bd84a488403b8cf3) )
@@ -1878,7 +1911,8 @@ ROM_START( nbbatman )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "lh534k0k.8", 0x000000, 0x080000, CRC(735e6380) SHA1(bf019815e579ef2393c00869f101a01f746e04d6) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( leaguemn )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "lma1-h0.34", 0x000001, 0x040000, CRC(47c54204) SHA1(59de4e9a75c88dba71aa1949e7ac2c4b9e98f413) )
@@ -1905,6 +1939,7 @@ ROM_START( leaguemn )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "lh534k0k.8", 0x000000, 0x080000, CRC(735e6380) SHA1(bf019815e579ef2393c00869f101a01f746e04d6) )
 ROM_END
+#endif
 
 ROM_START( ssoldier )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -1937,6 +1972,7 @@ ROM_START( ssoldier )
 	ROM_LOAD( "f3_w95.da", 0x000000, 0x080000, CRC(f7ca432b) SHA1(274458b68f906e6043bc36110a4903280647ac2d) )
 ROM_END
 
+#if 0
 ROM_START( psoldier )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "f3_h0-d.bin", 0x000001, 0x040000, CRC(38f131fd) SHA1(0e513a5edfd8ab14440c360000a40b9d750cb54a) )
@@ -1967,7 +2003,8 @@ ROM_START( psoldier )
 	ROM_REGION( 0x80000, "irem", 0 )
 	ROM_LOAD( "f3_w95.da", 0x000000, 0x080000, CRC(f7ca432b) SHA1(274458b68f906e6043bc36110a4903280647ac2d) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( dsccr94j )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE("a3_-h0-e.bin", 0x000001, 0x040000, CRC(8de1dbcd) SHA1(3726c7f8bc1e61a488ab7ef0b79a7a45054235c2) )
@@ -1998,6 +2035,7 @@ ROM_START( dsccr94j )
 	ROM_REGION( 0x100000, "irem", 0 )
 	ROM_LOAD("ds_da0.rom",  0x000000, 0x100000, CRC(67fc52fd) SHA1(5771e948115af8fe4a6d3f448c03a2a9b42b6f20) )
 ROM_END
+#endif
 
 ROM_START( gunforc2 )
 	ROM_REGION( 0x180000, "maincpu", 0 )
@@ -2026,6 +2064,7 @@ ROM_START( gunforc2 )
 	ROM_LOAD("a2_da.1l",  0x000000, 0x100000, CRC(3c8cdb6a) SHA1(d1f4186e8ddf99698443f8ee1c60a6e6bc367b09) )
 ROM_END
 
+#if 0
 ROM_START( geostorm )
 	ROM_REGION( 0x180000, "maincpu", 0 )
 	ROM_LOAD16_BYTE("geo-h0.bin", 0x000001, 0x040000, CRC(9be58d09) SHA1(ab98b91abc8129c342c59674eab9683cccc6ca35) )
@@ -2052,7 +2091,7 @@ ROM_START( geostorm )
 	ROM_REGION( 0x100000, "irem", 0 )
 	ROM_LOAD("a2_da.1l",  0x000000, 0x100000, CRC(3c8cdb6a) SHA1(d1f4186e8ddf99698443f8ee1c60a6e6bc367b09) )
 ROM_END
-
+#endif
 
 static void init_m92(running_machine *machine, int hasbanks)
 {
@@ -2112,12 +2151,14 @@ static DRIVER_INIT( rtypeleo )
 	m92_irq_vectorbase = 0x20;
 }
 
+#if 0
 static DRIVER_INIT( rtypelej )
 {
 	init_m92(machine, 1);
 	m92_irq_vectorbase = 0x20;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( majtitl2 )
 {
 	init_m92(machine, 1);
@@ -2127,11 +2168,13 @@ static DRIVER_INIT( majtitl2 )
 
 	m92_game_kludge = 2;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( kaiteids )
 {
 	init_m92(machine, 1);
 }
+#endif
 
 static DRIVER_INIT( inthunt )
 {
@@ -2148,6 +2191,7 @@ static DRIVER_INIT( lethalth )
 	memory_install_write16_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x20, 0x21, 0, 0, (write16_space_func)SMH_NOP);
 }
 
+#if 0
 static DRIVER_INIT( nbbatman )
 {
 	UINT8 *RAM = memory_region(machine, "maincpu");
@@ -2156,6 +2200,7 @@ static DRIVER_INIT( nbbatman )
 
 	memcpy(RAM + 0x80000, RAM + 0x100000, 0x20000);
 }
+#endif
 
 static DRIVER_INIT( ssoldier )
 {
@@ -2165,6 +2210,7 @@ static DRIVER_INIT( ssoldier )
 	sound_status = 0x80;
 }
 
+#if 0
 static DRIVER_INIT( psoldier )
 {
 	init_m92(machine, 1);
@@ -2172,11 +2218,13 @@ static DRIVER_INIT( psoldier )
 	/* main CPU expects an answer even before writing the first command */
 	sound_status = 0x80;
 }
-
+#endif
+#if 0
 static DRIVER_INIT( dsccr94j )
 {
 	init_m92(machine, 1);
 }
+#endif
 
 static DRIVER_INIT( gunforc2 )
 {
@@ -2188,35 +2236,35 @@ static DRIVER_INIT( gunforc2 )
 /***************************************************************************/
 
 GAME( 1991, gunforce, 0,        gunforce,      gunforce, gunforce, ROT0,   "Irem",         "Gunforce - Battle Fire Engulfed Terror Island (World)", 0 )
-GAME( 1991, gunforcej,gunforce, gunforce,      gunforce, gunforce, ROT0,   "Irem",         "Gunforce - Battle Fire Engulfed Terror Island (Japan)", 0 )
-GAME( 1991, gunforceu,gunforce, gunforce,      gunforce, gunforce, ROT0,   "Irem America", "Gunforce - Battle Fire Engulfed Terror Island (US)", 0 )
+//GAME( 1991, gunforcej,gunforce, gunforce,      gunforce, gunforce, ROT0,   "Irem",         "Gunforce - Battle Fire Engulfed Terror Island (Japan)", 0 )
+//GAME( 1991, gunforceu,gunforce, gunforce,      gunforce, gunforce, ROT0,   "Irem America", "Gunforce - Battle Fire Engulfed Terror Island (US)", 0 )
 GAME( 1991, bmaster,  0,        bmaster,       bmaster,  bmaster,  ROT0,   "Irem",         "Blade Master (World)", 0 )
-GAME( 1991, crossbld, bmaster,  bmaster,       bmaster,  bmaster,  ROT0,   "Irem",         "Cross Blades! (Japan)", 0 )
+//GAME( 1991, crossbld, bmaster,  bmaster,       bmaster,  bmaster,  ROT0,   "Irem",         "Cross Blades! (Japan)", 0 )
 GAME( 1991, lethalth, 0,        lethalth,      lethalth, lethalth, ROT270, "Irem",         "Lethal Thunder (World)", 0 )
-GAME( 1991, thndblst, lethalth, lethalth,      lethalth, lethalth, ROT270, "Irem",         "Thunder Blaster (Japan)", 0 )
+//GAME( 1991, thndblst, lethalth, lethalth,      lethalth, lethalth, ROT270, "Irem",         "Thunder Blaster (Japan)", 0 )
 GAME( 1992, uccops,   0,        uccops,        uccops,   uccops,   ROT0,   "Irem",         "Undercover Cops (World)", 0 )
-GAME( 1992, uccopsu,  uccops,   uccops,        uccops,   uccops,   ROT0,   "Irem",         "Undercover Cops (US)", 0 )
+//GAME( 1992, uccopsu,  uccops,   uccops,        uccops,   uccops,   ROT0,   "Irem",         "Undercover Cops (US)", 0 )
 GAME( 1992, uccopsar, uccops,   uccops,        uccops,   uccops,   ROT0,   "Irem",         "Undercover Cops (Alpha Renewal Version)", 0 )
-GAME( 1992, uccopsj,  uccops,   uccops,        uccops,   uccops,   ROT0,   "Irem",         "Undercover Cops (Japan)", 0 )
+//GAME( 1992, uccopsj,  uccops,   uccops,        uccops,   uccops,   ROT0,   "Irem",         "Undercover Cops (Japan)", 0 )
 GAME( 1992, mysticri, 0,        mysticri,      mysticri, mysticri, ROT0,   "Irem",         "Mystic Riders (World)", 0 )
-GAME( 1992, gunhohki, mysticri, mysticri,      mysticri, mysticri, ROT0,   "Irem",         "Gun Hohki (Japan)", 0 )
-GAME( 1992, majtitl2, 0,        majtitl2,      majtitl2, majtitl2, ROT0,   "Irem",         "Major Title 2 (World)", 0 )
-GAME( 1992, majtitl2j,majtitl2, majtitl2,      majtitl2, majtitl2, ROT0,   "Irem",         "Major Title 2 (Japan)", 0 )
-GAME( 1992, skingame, majtitl2, majtitl2,      majtitl2, majtitl2, ROT0,   "Irem America", "The Irem Skins Game (US set 1)", 0 )
-GAME( 1992, skingame2,majtitl2, majtitl2,      majtitl2, majtitl2, ROT0,   "Irem America", "The Irem Skins Game (US set 2)", 0 )
+//GAME( 1992, gunhohki, mysticri, mysticri,      mysticri, mysticri, ROT0,   "Irem",         "Gun Hohki (Japan)", 0 )
+//GAME( 1992, majtitl2, 0,        majtitl2,      majtitl2, majtitl2, ROT0,   "Irem",         "Major Title 2 (World)", 0 )
+//GAME( 1992, majtitl2j,majtitl2, majtitl2,      majtitl2, majtitl2, ROT0,   "Irem",         "Major Title 2 (Japan)", 0 )
+//GAME( 1992, skingame, majtitl2, majtitl2,      majtitl2, majtitl2, ROT0,   "Irem America", "The Irem Skins Game (US set 1)", 0 )
+//GAME( 1992, skingame2,majtitl2, majtitl2,      majtitl2, majtitl2, ROT0,   "Irem America", "The Irem Skins Game (US set 2)", 0 )
 GAME( 1992, hook,     0,        hook,          hook,     hook,     ROT0,   "Irem",         "Hook (World)", 0 )
-GAME( 1992, hooku,    hook,     hook,          hook,     hook,     ROT0,   "Irem America", "Hook (US)", 0 )
-GAME( 1992, hookj,    hook,     hook,          hook,     hook,     ROT0,   "Irem",         "Hook (Japan)", 0 )
-GAME( 1992, ppan,     hook,     ppan,          hook,     hook,     ROT0,   "bootleg",      "Peter Pan (bootleg of Hook)", GAME_NOT_WORKING ) // PCB marked 'Peter Pan', no title screen, made in Italy?
+//GAME( 1992, hooku,    hook,     hook,          hook,     hook,     ROT0,   "Irem America", "Hook (US)", 0 )
+//GAME( 1992, hookj,    hook,     hook,          hook,     hook,     ROT0,   "Irem",         "Hook (Japan)", 0 )
+//GAME( 1992, ppan,     hook,     ppan,          hook,     hook,     ROT0,   "bootleg",      "Peter Pan (bootleg of Hook)", GAME_NOT_WORKING ) // PCB marked 'Peter Pan', no title screen, made in Italy?
 GAME( 1992, rtypeleo, 0,        rtypeleo,      rtypeleo, rtypeleo, ROT0,   "Irem",         "R-Type Leo (World)", 0 )
-GAME( 1992, rtypeleoj,rtypeleo, rtypeleo,      rtypeleo, rtypelej, ROT0,   "Irem",         "R-Type Leo (Japan)", 0 )
+//GAME( 1992, rtypeleoj,rtypeleo, rtypeleo,      rtypeleo, rtypelej, ROT0,   "Irem",         "R-Type Leo (Japan)", 0 )
 GAME( 1993, inthunt,  0,        inthunt,       inthunt,  inthunt,  ROT0,   "Irem",         "In The Hunt (World)", 0 )
-GAME( 1993, inthuntu, inthunt,  inthunt,       inthunt,  inthunt,  ROT0,   "Irem America", "In The Hunt (US)", 0 )
-GAME( 1993, kaiteids, inthunt,  inthunt,       inthunt,  kaiteids, ROT0,   "Irem",         "Kaitei Daisensou (Japan)", 0 )
-GAME( 1993, nbbatman, 0,        nbbatman,      nbbatman, nbbatman, ROT0,   "Irem America", "Ninja Baseball Batman (US)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1993, leaguemn, nbbatman, nbbatman,      nbbatman, nbbatman, ROT0,   "Irem",         "Yakyuu Kakutou League-Man (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, inthuntu, inthunt,  inthunt,       inthunt,  inthunt,  ROT0,   "Irem America", "In The Hunt (US)", 0 )
+//GAME( 1993, kaiteids, inthunt,  inthunt,       inthunt,  kaiteids, ROT0,   "Irem",         "Kaitei Daisensou (Japan)", 0 )
+//GAME( 1993, nbbatman, 0,        nbbatman,      nbbatman, nbbatman, ROT0,   "Irem America", "Ninja Baseball Batman (US)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1993, leaguemn, nbbatman, nbbatman,      nbbatman, nbbatman, ROT0,   "Irem",         "Yakyuu Kakutou League-Man (Japan)", GAME_IMPERFECT_GRAPHICS )
 GAME( 1993, ssoldier, 0,        psoldier,      psoldier, ssoldier, ROT0,   "Irem America", "Superior Soldiers (US)", GAME_IMPERFECT_SOUND )
-GAME( 1993, psoldier, ssoldier, psoldier,      psoldier, psoldier, ROT0,   "Irem",         "Perfect Soldiers (Japan)", GAME_IMPERFECT_SOUND )
-GAME( 1994, dsccr94j, dsoccr94, dsccr94j,      dsccr94j, dsccr94j, ROT0,   "Irem",         "Dream Soccer '94 (Japan)", 0 )
+//GAME( 1993, psoldier, ssoldier, psoldier,      psoldier, psoldier, ROT0,   "Irem",         "Perfect Soldiers (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1994, dsccr94j, dsoccr94, dsccr94j,      dsccr94j, dsccr94j, ROT0,   "Irem",         "Dream Soccer '94 (Japan)", 0 )
 GAME( 1994, gunforc2, 0,        gunforc2,      gunforc2, gunforc2, ROT0,   "Irem",         "Gunforce 2 (US)", 0 )
-GAME( 1994, geostorm, gunforc2, gunforc2,      gunforc2, gunforc2, ROT0,   "Irem",         "Geostorm (Japan)", 0 )
+//GAME( 1994, geostorm, gunforc2, gunforc2,      gunforc2, gunforc2, ROT0,   "Irem",         "Geostorm (Japan)", 0 )

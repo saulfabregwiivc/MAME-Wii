@@ -77,11 +77,13 @@ static WRITE8_DEVICE_HANDLER( deniam16b_oki_rom_bank_w )
 	okim6295_set_bank_base(device,(data & 0x40) ? 0x40000 : 0x00000);
 }
 
+#if 0
 static WRITE16_DEVICE_HANDLER( deniam16c_oki_rom_bank_w )
 {
 	if (ACCESSING_BITS_0_7)
 		okim6295_set_bank_base(device,(data & 0x01) ? 0x40000 : 0x00000);
 }
+#endif
 
 static MACHINE_RESET( deniam )
 {
@@ -120,6 +122,7 @@ static ADDRESS_MAP_START( sound_io_map, ADDRESS_SPACE_IO, 8 )
 ADDRESS_MAP_END
 
 /* identical to 16b, but handles sound directly */
+#if 0
 static ADDRESS_MAP_START( deniam16c_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0x000000, 0x0fffff) AM_ROM
 	AM_RANGE(0x400000, 0x40ffff) AM_RAM_WRITE(deniam_videoram_w) AM_BASE(&deniam_videoram)
@@ -136,8 +139,7 @@ static ADDRESS_MAP_START( deniam16c_map, ADDRESS_SPACE_PROGRAM, 16 )
 	AM_RANGE(0xc4400a, 0xc4400b) AM_READ_PORT("DSW") /* probably YM3812 input port */
 	AM_RANGE(0xff0000, 0xffffff) AM_RAM
 ADDRESS_MAP_END
-
-
+#endif
 
 static INPUT_PORTS_START( karianx )
 	PORT_START("SYSTEM")
@@ -192,6 +194,7 @@ static INPUT_PORTS_START( karianx )
 	PORT_SERVICE( 0x80, 0x80 )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( logicpr2 )
 	PORT_INCLUDE( karianx )
 
@@ -210,8 +213,7 @@ static INPUT_PORTS_START( logicpr2 )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x80, DEF_STR( On ) )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -285,6 +287,7 @@ static MACHINE_DRIVER_START( deniam16b )
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( deniam16c )
 
 	/* basic machine hardware */
@@ -320,15 +323,14 @@ static MACHINE_DRIVER_START( deniam16c )
 	MDRV_SOUND_CONFIG(okim6295_interface_pin7high) // pin 7 verified high
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 1.0)
 MACHINE_DRIVER_END
-
-
+#endif
 
 /***************************************************************************
 
   Game driver(s)
 
 ***************************************************************************/
-
+#if 0
 ROM_START( logicpro )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "logicpro.r4", 0x00000, 0x40000, CRC(c506d484) SHA1(5d662b109e1d2e09556bc4ecbc11bbf5ccb639d3) )
@@ -349,7 +351,8 @@ ROM_START( logicpro )
 	ROM_REGION( 0x100000, "oki", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "logicpro.r1", 0x0000, 0x080000, CRC(a1fec4d4) SHA1(4390cd18b4a7de2d8cb68270180ea3de42fd2282) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( croquis )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "r4.bin", 0x00000, 0x40000, CRC(03c9055e) SHA1(b1fa8e7a272887decca30eefe73ac782f296f0dd) )
@@ -370,6 +373,7 @@ ROM_START( croquis )
 	ROM_REGION( 0x100000, "oki", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "logicpro.r1", 0x0000, 0x080000, CRC(a1fec4d4) SHA1(4390cd18b4a7de2d8cb68270180ea3de42fd2282) )
 ROM_END
+#endif
 
 ROM_START( karianx )
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -396,6 +400,7 @@ ROM_START( karianx )
 	ROM_LOAD( "voi",         0x0000, 0x080000, CRC(c6506a80) SHA1(121229c501bd5678e55c7342619743c773a01a7e) )
 ROM_END
 
+#if 0
 ROM_START( logicpr2 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "lp2-2",       0x00000, 0x80000, CRC(cc1880bf) SHA1(5ea542b63947a570aaf924f7ab739e060e359af8) )
@@ -412,10 +417,10 @@ ROM_START( logicpr2 )
 	ROM_REGION( 0x100000, "oki", 0 )	/* OKIM6295 samples */
 	ROM_LOAD( "log2-s01",    0x0000, 0x100000, CRC(2875c435) SHA1(633538d9ac53228ea344605482ac387852c29193) )
 ROM_END
+#endif
 
 
-
-GAME( 1996, logicpro, 0,        deniam16b, logicpr2, logicpro, ROT0, "Deniam", "Logic Pro (Japan)", GAME_IMPERFECT_GRAPHICS )
-GAME( 1996, croquis,  logicpro, deniam16b, logicpr2, logicpro, ROT0, "Deniam", "Croquis (Germany)", 0 )
+//GAME( 1996, logicpro, 0,        deniam16b, logicpr2, logicpro, ROT0, "Deniam", "Logic Pro (Japan)", GAME_IMPERFECT_GRAPHICS )
+//GAME( 1996, croquis,  logicpro, deniam16b, logicpr2, logicpro, ROT0, "Deniam", "Croquis (Germany)", 0 )
 GAME( 1996, karianx,  0,        deniam16b, karianx,  karianx,  ROT0, "Deniam", "Karian Cross (Rev. 1.0)", 0 )
-GAME( 1997, logicpr2, 0,        deniam16c, logicpr2, logicpro, ROT0, "Deniam", "Logic Pro 2 (Japan)", GAME_IMPERFECT_SOUND )
+//GAME( 1997, logicpr2, 0,        deniam16c, logicpr2, logicpro, ROT0, "Deniam", "Logic Pro 2 (Japan)", GAME_IMPERFECT_SOUND )

@@ -184,11 +184,14 @@ static WRITE8_HANDLER( out_lamps1 )
 }
 
 /* chip #0: player inputs, buttons, coins */
+#if 0
 static const struct namcoio_interface intf0 =
 {
 	{ in1_h, in0_l, in0_h, in1_l },	/* port read handlers */
 	{ NULL, NULL }		/* port write handlers */
 };
+#endif
+
 static const struct namcoio_interface intf0_lamps =
 {
 	{ in1_h, in0_l, in0_h, in1_l },	/* port read handlers */
@@ -204,12 +207,14 @@ static const struct namcoio_interface intf1 =
 
 static void unpack_gfx(running_machine *machine);
 
+#if 0
 static DRIVER_INIT( 56_58 )
 {
 	unpack_gfx(machine);
 	namcoio_init(machine, 0, NAMCOIO_56XX, &intf0, NULL);
 	namcoio_init(machine, 1, NAMCOIO_58XX, &intf1, NULL);
 }
+#endif
 
 static DRIVER_INIT( 56_58l )
 {
@@ -218,13 +223,14 @@ static DRIVER_INIT( 56_58l )
 	namcoio_init(machine, 1, NAMCOIO_58XX, &intf1, NULL);
 }
 
+#if 0
 static DRIVER_INIT( 58_56 )
 {
 	unpack_gfx(machine);
 	namcoio_init(machine, 0, NAMCOIO_58XX, &intf0, NULL);
 	namcoio_init(machine, 1, NAMCOIO_56XX, &intf1, NULL);
 }
-
+#endif
 
 /***************************************************************************/
 
@@ -366,7 +372,7 @@ static INPUT_PORTS_START( gaplus )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_SERVICE1 )
 
 	PORT_START("DSW0")	/* 58XX #1 pins 30-33 and 38-41 */
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -422,6 +428,7 @@ static INPUT_PORTS_START( gaplus )
 INPUT_PORTS_END
 
 /* identical to gaplus, but service mode is a dip switch instead of coming from edge connector */
+#if 0
 static INPUT_PORTS_START( gapluso )
 	PORT_INCLUDE( gaplus )
 
@@ -431,8 +438,10 @@ static INPUT_PORTS_START( gapluso )
 	PORT_MODIFY("IN2")
 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_UNKNOWN )	// doesn't seem to be used
 INPUT_PORTS_END
+#endif
 
 /* identical to gaplus, but different bonus life settings */
+#if 0
 static INPUT_PORTS_START( galaga3a )
 	PORT_INCLUDE( gaplus )
 
@@ -447,8 +456,9 @@ static INPUT_PORTS_START( galaga3a )
 	PORT_DIPSETTING(    0x00, "50k 150k and every 150k" )
 	PORT_DIPSETTING(    0x01, "50k 150k and every 200k" )
 INPUT_PORTS_END
-
+#endif
 /* identical to gaplus, but different bonus life settings */
+#if 0
 static INPUT_PORTS_START( galaga3m )
 	PORT_INCLUDE( gaplus )
 
@@ -463,8 +473,7 @@ static INPUT_PORTS_START( galaga3m )
 	PORT_DIPSETTING(    0x05, "150k 400k and every 900k" )
 	PORT_DIPSETTING(    0x06, "150k 400k" )
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -605,6 +614,7 @@ ROM_START( gaplus )
 	ROM_LOAD( "pal10l8.8n",   0x0000, 0x002c, CRC(08e5b2fe) SHA1(1aa7fa1a61795703af84ae427d0d8588ef8c4c3f) )
 ROM_END
 
+#if 0
 ROM_START( gapluso )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 64k for the MAIN CPU */
 	ROM_LOAD( "gp2-4.8d",     0xa000, 0x2000, CRC(e525d75d) SHA1(93fcd8b940491abf6344181811d0b35765d7e45c) )
@@ -645,7 +655,8 @@ ROM_START( gapluso )
 	ROM_REGION( 0x0100, "plds", 0 )
 	ROM_LOAD( "pal10l8.8n",   0x0000, 0x002c, CRC(08e5b2fe) SHA1(1aa7fa1a61795703af84ae427d0d8588ef8c4c3f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gaplusa )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 64k for the MAIN CPU */
 	ROM_LOAD( "gp2-4b.8d",    0xa000, 0x2000, CRC(484f11e0) SHA1(659756ae183dac3817440c8975f203c7dbe08c6b) )
@@ -686,7 +697,8 @@ ROM_START( gaplusa )
 	ROM_REGION( 0x0100, "plds", 0 )
 	ROM_LOAD( "pal10l8.8n",   0x0000, 0x002c, CRC(08e5b2fe) SHA1(1aa7fa1a61795703af84ae427d0d8588ef8c4c3f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( galaga3 )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 64k for the MAIN CPU */
 	ROM_LOAD( "gp3-4c.8d",    0xa000, 0x2000, CRC(10d7f64c) SHA1(e39f77af16016d28170e4ac1c2a784b0a7ec5454) )
@@ -724,7 +736,8 @@ ROM_START( galaga3 )
 	ROM_REGION( 0x0100, "namco", 0 ) /* sound prom */
 	ROM_LOAD( "gp2-4.3f",     0x0000, 0x0100, CRC(2d9fbdd8) SHA1(e6a23cd5ce3d3e76de3b70c8ab5a3c45b1147af4) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( galaga3a )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 64k for the MAIN CPU */
 	ROM_LOAD( "gal3_9e.bin",  0xa000, 0x2000, CRC(f4845e7f) SHA1(7b1377254f594bea4a8ffc7e388d9106e0266b55) )
@@ -762,7 +775,8 @@ ROM_START( galaga3a )
 	ROM_REGION( 0x0100, "namco", 0 ) /* sound prom */
 	ROM_LOAD( "gp2-4.3f",     0x0000, 0x0100, CRC(2d9fbdd8) SHA1(e6a23cd5ce3d3e76de3b70c8ab5a3c45b1147af4) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( galaga3m )
 	ROM_REGION( 0x10000, "maincpu", 0 ) /* 64k for the MAIN CPU */
 	ROM_LOAD( "m1.9e",        0xa000, 0x2000, CRC(e392704e) SHA1(8eebd48dfe8491f491e844d4ad0964e25efb013b) )
@@ -800,7 +814,7 @@ ROM_START( galaga3m )
 	ROM_REGION( 0x0100, "namco", 0 ) /* sound prom */
 	ROM_LOAD( "gp2-4.3f",     0x0000, 0x0100, CRC(2d9fbdd8) SHA1(e6a23cd5ce3d3e76de3b70c8ab5a3c45b1147af4) )
 ROM_END
-
+#endif
 
 static void unpack_gfx(running_machine *machine)
 {
@@ -818,8 +832,8 @@ static void unpack_gfx(running_machine *machine)
 
 
 GAME( 1984, gaplus,   0,        gaplus,   gaplus,   56_58l, ROT90, "Namco", "Gaplus (rev. D)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1984, galaga3,  gaplus,   gaplus,   gaplus,   56_58l, ROT90, "Namco", "Galaga 3 (rev. C)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1984, gapluso,  gaplus,   gaplus,   gapluso,  56_58,  ROT90, "Namco", "Gaplus (rev. B)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1984, gaplusa,  gaplus,   gaplus,   gapluso,  58_56,  ROT90, "Namco", "Gaplus (alternate hardware)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1984, galaga3a, gaplus,   gaplus,   galaga3a, 56_58l, ROT90, "Namco", "Galaga 3 (set 2)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
-GAME( 1984, galaga3m, gaplus,   gaplus,   galaga3m, 56_58l, ROT90, "Namco", "Galaga 3 (set 3)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, galaga3,  gaplus,   gaplus,   gaplus,   56_58l, ROT90, "Namco", "Galaga 3 (rev. C)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, gapluso,  gaplus,   gaplus,   gapluso,  56_58,  ROT90, "Namco", "Gaplus (rev. B)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, gaplusa,  gaplus,   gaplus,   gapluso,  58_56,  ROT90, "Namco", "Gaplus (alternate hardware)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, galaga3a, gaplus,   gaplus,   galaga3a, 56_58l, ROT90, "Namco", "Galaga 3 (set 2)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1984, galaga3m, gaplus,   gaplus,   galaga3m, 56_58l, ROT90, "Namco", "Galaga 3 (set 3)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )

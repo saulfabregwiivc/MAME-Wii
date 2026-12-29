@@ -2484,6 +2484,8 @@ static UINT32 * geo_end( UINT32 opcode, UINT32 *input )
 }
 
 /* Command 10: Dummy */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static UINT32 * geo_dummy( UINT32 opcode, UINT32 *input )
 {
 	UINT32	data;
@@ -2494,6 +2496,7 @@ static UINT32 * geo_dummy( UINT32 opcode, UINT32 *input )
 
 	return input;
 }
+#pragma GCC diagnostic pop
 
 /* Command 14: Log Data Write */
 static UINT32 * geo_log_data( UINT32 opcode, UINT32 *input )
@@ -2538,6 +2541,8 @@ static UINT32 * geo_lod( UINT32 opcode, UINT32 *input )
 }
 
 /* Command 1D: Code Upload  (undocumented, unsupported) */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static UINT32 * geo_code_upload( UINT32 opcode, UINT32 *input )
 {
 	UINT32	flags, count, i;
@@ -2584,8 +2589,11 @@ static UINT32 * geo_code_upload( UINT32 opcode, UINT32 *input )
 
 	return input;
 }
+#pragma GCC diagnostic pop
 
 /* Command 1E: Code Jump (undocumented, unsupported) */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static UINT32 * geo_code_jump( UINT32 opcode, UINT32 *input )
 {
 	UINT32	address;
@@ -2609,6 +2617,7 @@ static UINT32 * geo_code_jump( UINT32 opcode, UINT32 *input )
 */
 	return input;
 }
+#pragma GCC diagnostic pop
 
 static UINT32 * geo_process_command( UINT32 opcode, UINT32 *input )
 {

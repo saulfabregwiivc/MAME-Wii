@@ -59,7 +59,7 @@ TODO:
 -Many unknown memory maps;
 
 *******************************************************************************/
-
+#if 0
 
 #define CLOCK_A	XTAL_30MHz
 #define CLOCK_B	XTAL_19_6608MHz
@@ -497,10 +497,10 @@ ADDRESS_MAP_END
 /*************************
 *      Input ports       *
 *************************/
-
+#if 0
 static INPUT_PORTS_START( magicard )
 INPUT_PORTS_END
-
+#endif
 
 static MACHINE_RESET( magicard )
 {
@@ -587,14 +587,16 @@ static DRIVER_INIT( magicard )
 {
 	//...
 }
+#endif
 
 /*    YEAR  NAME      PARENT     MACHINE  INPUT  INIT   ROT    COMPANY   FULLNAME             FLAGS... */
 
-GAME( 199?, magicard,  0,        magicard, 0, magicard, ROT0, "Impera", "Magic Card (set 1)", GAME_NO_SOUND | GAME_NOT_WORKING )
-GAME( 199?, magicarda, magicard, magicard, 0, magicard, ROT0, "Impera", "Magic Card (set 2)", GAME_NO_SOUND | GAME_NOT_WORKING )
-GAME( 199?, magicardb, magicard, magicard, 0, magicard, ROT0, "Impera", "Magic Card (set 3)", GAME_NO_SOUND | GAME_NOT_WORKING )
+//GAME( 199?, magicard,  0,        magicard, 0, magicard, ROT0, "Impera", "Magic Card (set 1)", GAME_NO_SOUND | GAME_NOT_WORKING )
+//GAME( 199?, magicarda, magicard, magicard, 0, magicard, ROT0, "Impera", "Magic Card (set 2)", GAME_NO_SOUND | GAME_NOT_WORKING )
+//GAME( 199?, magicardb, magicard, magicard, 0, magicard, ROT0, "Impera", "Magic Card (set 3)", GAME_NO_SOUND | GAME_NOT_WORKING )
 
 /*Below here there are CD-I bios defines,to be removed in the end*/
+#if 0
 ROM_START( mcdi200 )
     ROM_REGION( 0x80000, "maincpu", 0 )
     ROM_LOAD16_WORD( "mgvx200.rom", 0x000000, 0x80000, CRC(40c4e6b9) SHA1(d961de803c89b3d1902d656ceb9ce7c02dccb40a) )
@@ -609,6 +611,7 @@ ROM_START( pcdi910m )
     ROM_REGION( 0x80000, "maincpu", 0 )
     ROM_LOAD16_WORD( "cdi910.rom", 0x000000, 0x80000,  CRC(8ee44ed6) SHA1(3fcdfa96f862b0cb7603fb6c2af84cac59527b05) )
 ROM_END
+#endif
 
 #ifdef ENABLE_CDI_BIOS
 GAME( 199?, mcdi200, 0,     magicard, 0,     magicard,    ROT0, "Philips", "Magnavox CD-I 200 BIOS", GAME_NO_SOUND | GAME_NOT_WORKING )

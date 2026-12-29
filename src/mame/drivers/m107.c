@@ -288,7 +288,7 @@ static INPUT_PORTS_START( m107_4player )
 INPUT_PORTS_END
 
 /******************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( firebarr )
 	PORT_INCLUDE(m107_2player)
 
@@ -298,13 +298,13 @@ static INPUT_PORTS_START( firebarr )
 	PORT_DIPSETTING(      0x0000, DEF_STR( On ) )
 
 	PORT_MODIFY("DSW")
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW1:1,2")
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
 	PORT_DIPSETTING(      0x0001, "5" )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( dsoccr94 )
 	PORT_INCLUDE(m107_4player)
@@ -364,10 +364,11 @@ static INPUT_PORTS_START( dsoccr94 )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( wpksoc )
 	PORT_INCLUDE(m107_2player)
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************/
 
 static const gfx_layout charlayout =
@@ -490,16 +491,16 @@ static MACHINE_DRIVER_START( dsoccr94 )
 	MDRV_GFXDECODE(m107)
 MACHINE_DRIVER_END
 
-
+#if 0
 static const nec_config wpksoc_config ={ leagueman_decryption_table, };
 static MACHINE_DRIVER_START( wpksoc )
 	MDRV_IMPORT_FROM(firebarr)
 	MDRV_CPU_MODIFY("soundcpu")
 	MDRV_CPU_CONFIG(wpksoc_config)
 MACHINE_DRIVER_END
-
+#endif
 /***************************************************************************/
-
+#if 0
 ROM_START( firebarr )
 	ROM_REGION( 0x100000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "f4-a-h0-c.9d", 0x000001, 0x40000, CRC(2aa5676e) SHA1(7f51c462c58b63fa4f34ec9dd2ee69c932ebf718) )
@@ -534,6 +535,7 @@ ROM_START( firebarr )
 	ROM_REGION( 0x80000, "irem", 0 )	/* ADPCM samples */
 	ROM_LOAD( "f4-b-da0", 0x000000, 0x80000, CRC(7a493e2e) SHA1(f6a8bacbe25760c86bdd8e8bb6d052ff15718eef) )
 ROM_END
+#endif
 
 ROM_START( dsoccr94 )
 	ROM_REGION( 0x180000, "maincpu", 0 ) /* v30 main cpu */
@@ -562,6 +564,7 @@ ROM_START( dsoccr94 )
 	ROM_LOAD( "ds_da0.rom", 0x000000, 0x100000, CRC(67fc52fd) SHA1(5771e948115af8fe4a6d3f448c03a2a9b42b6f20) )
 ROM_END
 
+#if 0
 ROM_START( wpksoc )
 	ROM_REGION( 0x180000, "maincpu", 0 ) /* v30 main cpu */
 	ROM_LOAD16_BYTE( "pk-h0-eur-d.h0", 0x000001, 0x040000, CRC(b4917788) SHA1(673294c518eaf28354fa6a3058f9325c6d9ddde6) )
@@ -590,7 +593,8 @@ ROM_START( wpksoc )
 	ROM_REGION( 0x100000, "irem", 0 )	 /* ADPCM samples */
 	ROM_LOAD( "pk-da0.da0", 0x000000, 0x80000, CRC(26a34cf4) SHA1(a8a7cd91cdc6d644ee02ca16e7fdc8debf8f3a5f) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( kftgoal )
 	ROM_REGION( 0x180000, "maincpu", 0 ) /* v30 main cpu */
 	ROM_LOAD16_BYTE( "pk-h0-usa-d.h0", 0x000001, 0x040000, CRC(aed4cde0) SHA1(2fe04bf93c353108b82a0b6017229e9b0f451b06) )
@@ -622,9 +626,9 @@ ROM_START( kftgoal )
 	ROM_REGION( 0x2000, "user1", 0 ) /* ST M28C64C-20PI Eeprom */
 	ROM_LOAD( "st-m28c64c.eeprom", 0x000, 0x2000, CRC(8e0c8b7c) SHA1(0b57290d709e6d54ce1bb3a5c01b80590203c1dd) )
 ROM_END
-
+#endif
 /***************************************************************************/
-
+#if 0
 static DRIVER_INIT( firebarr )
 {
 	UINT8 *RAM = memory_region(machine, "maincpu");
@@ -638,6 +642,7 @@ static DRIVER_INIT( firebarr )
 	m107_irq_vectorbase = 0x20;
 	m107_spritesystem = 1;
 }
+#endif
 
 static DRIVER_INIT( dsoccr94 )
 {
@@ -653,6 +658,7 @@ static DRIVER_INIT( dsoccr94 )
 	m107_spritesystem = 0;
 }
 
+#if 0
 static DRIVER_INIT( wpksoc )
 {
 	UINT8 *RAM = memory_region(machine, "maincpu");
@@ -667,10 +673,11 @@ static DRIVER_INIT( wpksoc )
 	m107_irq_vectorbase = 0x80;
 	m107_spritesystem = 0;
 }
-
+#endif
 /***************************************************************************/
 
-GAME( 1993, firebarr,      0, firebarr, firebarr, firebarr, ROT270, "Irem", "Fire Barrel (Japan)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
+
+//GAME( 1993, firebarr,      0, firebarr, firebarr, firebarr, ROT270, "Irem", "Fire Barrel (Japan)", GAME_IMPERFECT_SOUND | GAME_IMPERFECT_GRAPHICS )
 GAME( 1994, dsoccr94,      0, dsoccr94, dsoccr94, dsoccr94, ROT0,   "Irem (Data East Corporation license)", "Dream Soccer '94", 0 )
-GAME( 1995, wpksoc,        0, wpksoc,   wpksoc,   wpksoc,   ROT0,   "Jaleco", "World PK Soccer", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
-GAME( 1994, kftgoal,  wpksoc, wpksoc,   wpksoc,   wpksoc,   ROT0,   "Jaleco", "Kick for the Goal", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1995, wpksoc,        0, wpksoc,   wpksoc,   wpksoc,   ROT0,   "Jaleco", "World PK Soccer", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )
+//GAME( 1994, kftgoal,  wpksoc, wpksoc,   wpksoc,   wpksoc,   ROT0,   "Jaleco", "Kick for the Goal", GAME_NOT_WORKING | GAME_IMPERFECT_GRAPHICS )

@@ -27,6 +27,7 @@ http://www.hoizinger.com/ed/EM.HTML
 ----------------------------------------------------------------
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m6809/m6809.h"
@@ -384,5 +385,7 @@ ROM_START( kungfur )
 	ROM_REGION( 0x10000, "adpcm2", 0 )
 	ROM_LOAD( "kr6.bin",   0x00000, 0x10000, CRC(9ea75d4a) SHA1(57445ccb961acb11a25cdac81f2e543d92bcb7f9) )
 ROM_END
+#endif
 
-GAME( 1987, kungfur,  0,       kungfur,  kungfur,  0, ROT0, "Namco", "Kung Fu Roushi", GAME_NOT_WORKING )
+
+//GAME( 1987, kungfur,  0,       kungfur,  kungfur,  0, ROT0, "Namco", "Kung Fu Roushi", GAME_NOT_WORKING )

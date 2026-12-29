@@ -1891,8 +1891,8 @@ static UINT16 tape_crc16_byte(UINT16 crc, UINT8 data)
 
 static const char *tape_describe_state(tape_state *tape)
 {
-	static char buffer[40];
-	char temprname[40];
+	static char buffer[80];
+	char temprname[64];
 	const char *rname = temprname;
 
 	if (tape->region == REGION_LEADER)

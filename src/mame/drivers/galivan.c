@@ -203,7 +203,7 @@ static INPUT_PORTS_START( galivan )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
 	PORT_DIPSETTING(    0x01, "5" )
@@ -280,11 +280,12 @@ static INPUT_PORTS_START( dangar )
 INPUT_PORTS_END
 
 /* different Lives values and last different the last two dips */
+#if 0
 static INPUT_PORTS_START( dangar2 )
 	PORT_INCLUDE( dangar )
 
 	PORT_MODIFY("DSW1")
-	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x03, 0x01, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x03, "3" )
 	PORT_DIPSETTING(    0x02, "4" )
@@ -298,8 +299,9 @@ static INPUT_PORTS_START( dangar2 )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
-
+#endif
 /* the last two dip switches are different */
+#if 0
 static INPUT_PORTS_START( dangarb )
 	PORT_INCLUDE( dangar )
 
@@ -311,6 +313,7 @@ static INPUT_PORTS_START( dangarb )
 	PORT_DIPSETTING(    0x80, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( ninjemak )
 	PORT_INCLUDE( galivan )
@@ -564,6 +567,7 @@ ROM_START( galivan )
 	ROM_LOAD( "mb7114e.7f",   0x0000, 0x0100, CRC(06538736) SHA1(a2fb2ecb768686839f3087e691102e2dc2eb65b5) )	/* sprite palette bank */
 ROM_END
 
+#if 0
 ROM_START( galivan2 )
 	ROM_REGION( 0x14000, "maincpu", 0 )		/* main cpu code */
 	ROM_LOAD( "e-1",          0x00000, 0x8000, CRC(d8cc72b8) SHA1(73a46cd7dda3a912b14075b9b4ebc81a175a1461) )
@@ -600,6 +604,7 @@ ROM_START( galivan2 )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "mb7114e.7f",   0x0000, 0x0100, CRC(06538736) SHA1(a2fb2ecb768686839f3087e691102e2dc2eb65b5) )	/* sprite palette bank */
 ROM_END
+#endif
 
 ROM_START( dangar )
 	ROM_REGION( 0x14000, "maincpu", 0 )		/* main cpu code */
@@ -638,6 +643,7 @@ ROM_START( dangar )
 	ROM_LOAD( "82s129.7f",    0x0000, 0x0100, CRC(29bc6216) SHA1(1d7864ad06ad0cd5e3d1905fc6066bee1cd90995) )	/* sprite palette bank */
 ROM_END
 
+#if 0
 ROM_START( dangar2 )
 	ROM_REGION( 0x14000, "maincpu", 0 )		/* main cpu code */
 	ROM_LOAD( "dangar2.016",  0x00000, 0x8000, CRC(743fa2d4) SHA1(55539796967532b57279801374b2f0cf82cfe1ae) )
@@ -674,7 +680,8 @@ ROM_START( dangar2 )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "82s129.7f",    0x0000, 0x0100, CRC(29bc6216) SHA1(1d7864ad06ad0cd5e3d1905fc6066bee1cd90995) )	/* sprite palette bank */
 ROM_END
-
+#endif
+#if 0
 ROM_START( dangarb )
 	ROM_REGION( 0x14000, "maincpu", 0 )		/* main cpu code */
 	ROM_LOAD( "8",            0x00000, 0x8000, CRC(8136fd10) SHA1(5f2ca08fab0d9431af38ef66922fdb6bd9a132e2) )
@@ -711,6 +718,7 @@ ROM_START( dangarb )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "82s129.7f",    0x0000, 0x0100, CRC(29bc6216) SHA1(1d7864ad06ad0cd5e3d1905fc6066bee1cd90995) )	/* sprite palette bank */
 ROM_END
+#endif
 
 ROM_START( ninjemak )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main cpu code */
@@ -754,6 +762,7 @@ ROM_START( ninjemak )
 	ROM_LOAD( "yncp-7f.bin",  0x0000, 0x0100, BAD_DUMP CRC(262d0809) SHA1(a67281af02cef082023c0d7d57e3824aeef67450)  )	/* sprite palette bank */
 ROM_END
 
+#if 0
 ROM_START( youma )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main cpu code */
 	ROM_LOAD( "ync-1.bin",    0x00000, 0x8000, CRC(0552adab) SHA1(183cf88d288875fbb2b60e2712e5a1671511351d) )
@@ -795,7 +804,8 @@ ROM_START( youma )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "yncp-7f.bin",  0x0000, 0x0100, CRC(262d0809) SHA1(a67281af02cef082023c0d7d57e3824aeef67450) )	/* sprite palette bank */
 ROM_END
-
+#endif
+#if 0
 ROM_START( youmab )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main cpu code */
 	ROM_LOAD( "electric1.3u", 0x00000, 0x8000, CRC(cc4fdb92) SHA1(9ce963db23f91f91e775a0b9a819f00db869120f) )
@@ -838,7 +848,7 @@ ROM_START( youmab )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "prom82s129.1l",  0x0000, 0x0100, CRC(262d0809) SHA1(a67281af02cef082023c0d7d57e3824aeef67450) )	/* sprite palette bank */
 ROM_END
-
+#endif
 
 /*
 Youma Ninpou Chou (bootleg hardware)
@@ -907,7 +917,7 @@ PR.7E        [6d66da81] NOT FOUND!
 PR.7H        [262d0809] = YNCP-7F.BIN  from Youma Ninpou Chou (Nichibutsu, Ninja Emaki jpn)
 PR.8E        [ffb4b287] = YNCP-8E.BIN  from Youma Ninpou Chou (Nichibutsu, Ninja Emaki jpn)
 */
-
+#if 0
 ROM_START( youmab2 )
 	ROM_REGION( 0x18000, "maincpu", 0 )	/* main cpu code */
 	ROM_LOAD( "1.1d",	  0x00000, 0x8000, CRC(692ae497) SHA1(572e5a1eae9b0bb48f65dce5de2df5c5ae95a3bd) )
@@ -949,8 +959,9 @@ ROM_START( youmab2 )
 	ROM_REGION( 0x0100, "user1", 0 )
 	ROM_LOAD( "pr.7h",  0x0000, 0x0100, CRC(262d0809) SHA1(a67281af02cef082023c0d7d57e3824aeef67450) )	/* sprite palette bank */
 ROM_END
+#endif
 
-
+#if 0
 static WRITE8_HANDLER( youmab_extra_bank_w )
 {
 	if (data==0xff)
@@ -966,22 +977,26 @@ static WRITE8_HANDLER( youmab_extra_bank_w )
 		printf("data %03x\n",data);
 	}
 }
-
+#endif
+#if 0
 static READ8_HANDLER( youmab_8a_r )
 {
 	return mame_rand(space->machine);
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( youmab_81_w )
 {
 	// ??
 }
-
+#endif
+#if 0
 static WRITE8_HANDLER( youmab_84_w )
 {
 	// ??
 }
-
+#endif
+#if 0
 static DRIVER_INIT( youmab )
 {
 	memory_install_write8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x82, 0x82, 0, 0, youmab_extra_bank_w); // banks rom at 0x8000? writes 0xff and 0x00 before executing code there
@@ -998,15 +1013,17 @@ static DRIVER_INIT( youmab )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_IO), 0x8a, 0x8a, 0, 0, youmab_8a_r); // ???
 
 }
+#endif
+
 
 GAME( 1985, galivan,  0,        galivan,  galivan,  0, ROT270, "Nichibutsu", "Galivan - Cosmo Police (12/16/1985)", GAME_SUPPORTS_SAVE )
-GAME( 1985, galivan2, galivan,  galivan,  galivan,  0, ROT270, "Nichibutsu", "Galivan - Cosmo Police (12/11/1985)", GAME_SUPPORTS_SAVE )
+//GAME( 1985, galivan2, galivan,  galivan,  galivan,  0, ROT270, "Nichibutsu", "Galivan - Cosmo Police (12/11/1985)", GAME_SUPPORTS_SAVE )
 GAME( 1986, dangar,   0,        galivan,  dangar,   0, ROT270, "Nichibutsu", "Dangar - Ufo Robo (12/1/1986)", GAME_SUPPORTS_SAVE )
-GAME( 1986, dangar2,  dangar,   galivan,  dangar2,  0, ROT270, "Nichibutsu", "Dangar - Ufo Robo (9/26/1986)", GAME_SUPPORTS_SAVE )
-GAME( 1986, dangarb,  dangar,   galivan,  dangarb,  0, ROT270, "bootleg", "Dangar - Ufo Robo (bootleg)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, dangar2,  dangar,   galivan,  dangar2,  0, ROT270, "Nichibutsu", "Dangar - Ufo Robo (9/26/1986)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, dangarb,  dangar,   galivan,  dangarb,  0, ROT270, "bootleg", "Dangar - Ufo Robo (bootleg)", GAME_SUPPORTS_SAVE )
 GAME( 1986, ninjemak, 0,        ninjemak, ninjemak, 0, ROT270, "Nichibutsu", "Ninja Emaki (US)", GAME_SUPPORTS_SAVE )
-GAME( 1986, youma,    ninjemak, ninjemak, ninjemak, 0, ROT270, "Nichibutsu", "Youma Ninpou Chou (Japan)", GAME_SUPPORTS_SAVE )
-GAME( 1986, youmab,   ninjemak, ninjemak, ninjemak, youmab, ROT270, "bootleg", "Youma Ninpou Chou (Game Electronics bootleg, set 1)", GAME_NOT_WORKING|GAME_SUPPORTS_SAVE ) // scrolling doesn't work
-GAME( 1986, youmab2,  ninjemak, ninjemak, ninjemak, youmab, ROT270, "bootleg", "Youma Ninpou Chou (Game Electronics bootleg, set 2)", GAME_NOT_WORKING|GAME_SUPPORTS_SAVE ) // scrolling doesn't work
+//GAME( 1986, youma,    ninjemak, ninjemak, ninjemak, 0, ROT270, "Nichibutsu", "Youma Ninpou Chou (Japan)", GAME_SUPPORTS_SAVE )
+//GAME( 1986, youmab,   ninjemak, ninjemak, ninjemak, youmab, ROT270, "bootleg", "Youma Ninpou Chou (Game Electronics bootleg, set 1)", GAME_NOT_WORKING|GAME_SUPPORTS_SAVE ) // scrolling doesn't work
+//GAME( 1986, youmab2,  ninjemak, ninjemak, ninjemak, youmab, ROT270, "bootleg", "Youma Ninpou Chou (Game Electronics bootleg, set 2)", GAME_NOT_WORKING|GAME_SUPPORTS_SAVE ) // scrolling doesn't work
 
 

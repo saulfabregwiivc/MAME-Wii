@@ -95,6 +95,7 @@ static READ8_HANDLER( laserbat_input_r )
 	return input_port_read(space->machine, portnames[laserbat_input_mux]);
 }
 
+#if 0
 static WRITE8_HANDLER( laserbat_cnteff_w )
 {
 	// 0x01 = _ABEFF1
@@ -106,6 +107,7 @@ static WRITE8_HANDLER( laserbat_cnteff_w )
 	// 0x40 = _NEG 2
 	// 0x80 = MPX P 1/2
 }
+#endif
 
 #ifdef UNUSED_FUNCTION
 static WRITE8_HANDLER( laserbat_cntmov_w )
@@ -192,6 +194,7 @@ static ADDRESS_MAP_START( laserbat_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x1c00, 0x1fff) AM_MIRROR(0x6000) AM_RAM
 ADDRESS_MAP_END
 
+#if 0
 static ADDRESS_MAP_START( laserbat_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x00) AM_WRITE(laserbat_cnteff_w)
 	AM_RANGE(0x01, 0x01) AM_WRITE(video_extra_w)
@@ -201,7 +204,7 @@ static ADDRESS_MAP_START( laserbat_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x07, 0x07) AM_WRITE(laserbat_csound2_w)
 	AM_RANGE(S2650_SENSE_PORT, S2650_SENSE_PORT) AM_READ_PORT("SENSE")
 ADDRESS_MAP_END
-
+#endif
 
 static ADDRESS_MAP_START( catnmous_io_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x00, 0x00) AM_WRITE(soundlatch_w) // soundlatch ?
@@ -221,7 +224,7 @@ static ADDRESS_MAP_START( catnmous_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0xf000, 0xffff) AM_ROM
 ADDRESS_MAP_END
 
-
+#if 0
 static INPUT_PORTS_START( laserbat )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )
@@ -266,7 +269,7 @@ static INPUT_PORTS_START( laserbat )
 	PORT_DIPSETTING(    0x04, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_5C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_7C ) )
-	PORT_DIPNAME( 0x70, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x70, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPSETTING(    0x20, "5" )
@@ -300,7 +303,8 @@ static INPUT_PORTS_START( laserbat )
 	PORT_START("SENSE")
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK )
 INPUT_PORTS_END
-
+#endif
+#if 0
 static INPUT_PORTS_START( lazarian )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )
@@ -345,7 +349,7 @@ static INPUT_PORTS_START( lazarian )
 	PORT_DIPSETTING(    0x04, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_5C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_7C ) )
-	PORT_DIPNAME( 0x30, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x30, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
@@ -378,6 +382,7 @@ static INPUT_PORTS_START( lazarian )
 	PORT_START("SENSE")
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_VBLANK )
 INPUT_PORTS_END
+#endif
 
 static INPUT_PORTS_START( catnmous )
 	PORT_START("IN0")
@@ -419,7 +424,7 @@ static INPUT_PORTS_START( catnmous )
 	PORT_DIPSETTING(    0x04, DEF_STR( 1C_3C ) )
 	PORT_DIPSETTING(    0x08, DEF_STR( 1C_5C ) )
 	PORT_DIPSETTING(    0x0c, DEF_STR( 1C_7C ) )
-	PORT_DIPNAME( 0x70, 0x10, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x70, 0x30, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "2" )
 	PORT_DIPSETTING(    0x10, "3" )
 	PORT_DIPSETTING(    0x20, "4" )
@@ -564,7 +569,7 @@ static VIDEO_UPDATE( laserbat )
 }
 
 /* Laser Battle sound **********************************/
-
+#if 0
 static const sn76477_interface laserbat_sn76477_interface =
 {
 	RES_K(47), 		/*  4 noise_res         R21    47K */
@@ -591,7 +596,7 @@ static const sn76477_interface laserbat_sn76477_interface =
 	1,			    /* 28 envelope 2        */
 	1			    /* 9  enable (variable) */
 };
-
+#endif
 /* Cat'N Mouse sound ***********************************/
 
 static WRITE_LINE_DEVICE_HANDLER( zaccaria_irq0a ) { cputag_set_input_line(device->machine, "audiocpu", INPUT_LINE_NMI, state ? ASSERT_LINE : CLEAR_LINE); }
@@ -683,7 +688,7 @@ static INTERRUPT_GEN( zaccaria_cb1_toggle )
 	toggle ^= 1;
 }
 
-
+#if 0
 static MACHINE_DRIVER_START( laserbat )
 
 	MDRV_CPU_ADD("maincpu", S2650, 14318180/4) // ???
@@ -717,6 +722,7 @@ static MACHINE_DRIVER_START( laserbat )
 	MDRV_SOUND_ADD("tms2", TMS3615, 4000000/8) // 500 kHz
 	MDRV_SOUND_ROUTE(TMS3615_FOOTAGE_8, "mono", 1.0)
 MACHINE_DRIVER_END
+#endif
 
 static MACHINE_DRIVER_START( catnmous )
 
@@ -775,7 +781,7 @@ Xtal : 4.000 Mhz
 + a few usual 74 chips
 
 */
-
+#if 0
 ROM_START( laserbat )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "lb02.7c",      0x0000, 0x0400, CRC(23a257cd) SHA1(08d9e1ff1a5cd8a5e5af6a12ba6104d3b2ccfddf) )
@@ -810,7 +816,8 @@ ROM_START( laserbat )
 	ROM_REGION( 0x0100, "plds", 0 )
 	ROM_LOAD( "82s100_prom",  0x0000, 0x00f5, NO_DUMP )
 ROM_END
-
+#endif
+#if 0
 ROM_START( lazarian )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "laz.7c",      0x0000, 0x0400, CRC(a2454cf2) SHA1(163b9323e77ee0107e13860b3468e002c335df9e) )
@@ -847,6 +854,7 @@ ROM_START( lazarian )
 	ROM_REGION( 0x0100, "plds", 0 )
 	ROM_LOAD( "lz82s100.10m", 0x0000, 0x00f5, CRC(c3eb562a) SHA1(65dff81b2e5321d530e5171dab9aa3809ab38b4d) )
 ROM_END
+#endif
 
 ROM_START( catnmous )
 	ROM_REGION( 0x8000, "maincpu", 0 )
@@ -890,6 +898,7 @@ ROM_START( catnmous )
 	ROM_LOAD( "82s100.13m",   0x0000, 0x00f5, CRC(6b724cdb) SHA1(8a0ca3b171b103661a3b2fffbca3d7162089e243) )
 ROM_END
 
+#if 0
 ROM_START( catnmousa )
 	ROM_REGION( 0x8000, "maincpu", 0 )
 	ROM_LOAD( "catnmous.7c",  0x0000, 0x0400, CRC(0bf9fc06) SHA1(7d5857121fe51f43e4ae7db34df720198994afdd) )
@@ -930,9 +939,10 @@ ROM_START( catnmousa )
 	ROM_REGION( 0x0100, "plds", 0 )
 	ROM_LOAD( "82s100.13m", 0x0000, 0x00f5, NO_DUMP )
 ROM_END
+#endif
 
 
-GAME( 1981, laserbat, 0,        laserbat, laserbat, 0, ROT0,  "Zaccaria", "Laser Battle",                    GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL )
-GAME( 1981, lazarian, laserbat, laserbat, lazarian, 0, ROT0,  "Bally Midway (Zaccaria License)", "Lazarian", GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL )
+//GAME( 1981, laserbat, 0,        laserbat, laserbat, 0, ROT0,  "Zaccaria", "Laser Battle",                    GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL )
+//GAME( 1981, lazarian, laserbat, laserbat, lazarian, 0, ROT0,  "Bally Midway (Zaccaria License)", "Lazarian", GAME_IMPERFECT_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL )
 GAME( 1982, catnmous, 0,        catnmous, catnmous, 0, ROT90, "Zaccaria", "Cat and Mouse (set 1)",           GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL )
-GAME( 1982, catnmousa,catnmous, catnmous, catnmous, 0, ROT90, "Zaccaria", "Cat and Mouse (set 2)",           GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL | GAME_NOT_WORKING )
+//GAME( 1982, catnmousa,catnmous, catnmous, catnmous, 0, ROT90, "Zaccaria", "Cat and Mouse (set 2)",           GAME_NO_SOUND | GAME_WRONG_COLORS | GAME_NO_COCKTAIL | GAME_NOT_WORKING )

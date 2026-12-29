@@ -73,9 +73,9 @@ static UINT8 astrof_palette_bank;
 static UINT8 red_on;
 static UINT8 flipscreen;
 static UINT8 screen_off;
-
+#if 0
 static UINT16 abattle_count;
-
+#endif
 
 
 /*************************************
@@ -383,29 +383,29 @@ static VIDEO_UPDATE( tomahawk )
  *  Protection
  *
  *************************************/
-
+#if 0
 static READ8_HANDLER( shoot_r )
 {
 	/* not really sure about this */
 	return mame_rand(space->machine) & 8;
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( abattle_coin_prot_r )
 {
 	abattle_count = (abattle_count + 1) % 0x0101;
 
 	return abattle_count ? 0x07 : 0x00;
 }
-
-
+#endif
+#if 0
 static READ8_HANDLER( afire_coin_prot_r )
 {
 	abattle_count = abattle_count ^ 0x01;
 
 	return abattle_count ? 0x07 : 0x00;
 }
-
+#endif
 
 static READ8_HANDLER( tomahawk_protection_r )
 {
@@ -435,7 +435,7 @@ static MACHINE_START( astrof )
 	MACHINE_START_CALL(astrof_audio);
 }
 
-
+#if 0
 static MACHINE_START( abattle )
 {
 	/* register for state saving */
@@ -443,7 +443,7 @@ static MACHINE_START( abattle )
 
 	MACHINE_START_CALL(astrof);
 }
-
+#endif
 
 static MACHINE_START( spfghmk2 )
 {
@@ -478,12 +478,12 @@ static MACHINE_START( tomahawk )
  *  Machine reset
  *
  *************************************/
-
+#if 0
 static MACHINE_RESET( abattle )
 {
 	abattle_count = 0;
 }
-
+#endif
 
 
 /*************************************
@@ -577,7 +577,7 @@ static INPUT_PORTS_START( astrof )
 	PORT_BIT( 0xf8, IP_ACTIVE_HIGH, IPT_UNUSED )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:1,2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -610,6 +610,7 @@ static INPUT_PORTS_START( astrof )
 INPUT_PORTS_END
 
 /* same as 'astrof', but inputs are ACTIVE_HIGH instead of ACTIVE_LOW */
+#if 0
 static INPUT_PORTS_START( abattle )
 	PORT_START("IN")
 	PORT_BIT( 0x01, IP_ACTIVE_HIGH, IPT_START1 )
@@ -630,7 +631,7 @@ static INPUT_PORTS_START( abattle )
 	PORT_BIT( 0xf8, IP_ACTIVE_HIGH, IPT_UNUSED )
 
 	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:1,2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -661,7 +662,7 @@ static INPUT_PORTS_START( abattle )
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_SERVICE1 ) PORT_CHANGED(service_coin_inserted, 0)
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spfghmk2 )
 	PORT_START("IN")
@@ -684,7 +685,7 @@ static INPUT_PORTS_START( spfghmk2 )
 
 	PORT_START("DSW")
 	PORT_DIPUNUSED_DIPLOC( 0x01, 0x00, "SW:1" )
-	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:2")
+	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
 	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Coinage ) )          PORT_DIPLOCATION("SW:3,4")
@@ -712,6 +713,7 @@ static INPUT_PORTS_START( spfghmk2 )
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( spfgmk22 )
 	PORT_START("IN")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )
@@ -735,7 +737,7 @@ static INPUT_PORTS_START( spfgmk22 )
 	PORT_DIPNAME( 0x01, 0x00, DEF_STR( Difficulty ) )       PORT_DIPLOCATION("SW:1")
 	PORT_DIPSETTING(    0x00, DEF_STR( Easy ) )
 	PORT_DIPSETTING(    0x01, DEF_STR( Hard ) )
-	PORT_DIPNAME( 0x02, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:2")
+	PORT_DIPNAME( 0x02, 0x02, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x02, "5" )
 	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Coinage ) )          PORT_DIPLOCATION("SW:3,4")
@@ -764,7 +766,7 @@ static INPUT_PORTS_START( spfgmk22 )
 	PORT_BIT( 0x02, IP_ACTIVE_HIGH, IPT_SERVICE1 ) PORT_CHANGED(service_coin_inserted, 0)
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( tomahawk )
 	PORT_START("IN")
@@ -790,7 +792,7 @@ static INPUT_PORTS_START( tomahawk )
 	PORT_BIT( 0xe0, IP_ACTIVE_HIGH, IPT_UNUSED )
 
   	PORT_START("DSW")
-	PORT_DIPNAME( 0x03, 0x00, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:1,2")
+	PORT_DIPNAME( 0x03, 0x03, DEF_STR( Lives ) )            PORT_DIPLOCATION("SW:1,2")
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x01, "4" )
 	PORT_DIPSETTING(    0x02, "5" )
@@ -822,6 +824,7 @@ static INPUT_PORTS_START( tomahawk )
 	PORT_BIT( 0xfc, IP_ACTIVE_HIGH, IPT_UNUSED )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( tomahaw1 )
 	PORT_INCLUDE( tomahawk )
 
@@ -833,7 +836,7 @@ static INPUT_PORTS_START( tomahaw1 )
 	PORT_DIPSETTING(    0x30, DEF_STR( None ) )
 	PORT_DIPUNUSED_DIPLOC( 0x40, 0x00, "SW:7" )
 INPUT_PORTS_END
-
+#endif
 
 
 /*************************************
@@ -873,7 +876,7 @@ static MACHINE_DRIVER_START( astrof )
 	MDRV_IMPORT_FROM(astrof_audio)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( abattle )
 
 	/* basic machine hardware */
@@ -882,7 +885,7 @@ static MACHINE_DRIVER_START( abattle )
 	MDRV_MACHINE_START(abattle)
 	MDRV_MACHINE_RESET(abattle)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( spfghmk2 )
 
@@ -938,7 +941,7 @@ ROM_START( astrof )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
 
-
+#if 0
 ROM_START( astrof2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "kei2",         0xd000, 0x0400, CRC(9f0bd355) SHA1(45db9229dcd8bbd366ff13c683625c3d1c175598) )
@@ -957,8 +960,8 @@ ROM_START( astrof2 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( astrof3 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "kei2",         0xd000, 0x0400, CRC(9f0bd355) SHA1(45db9229dcd8bbd366ff13c683625c3d1c175598) )
@@ -977,8 +980,8 @@ ROM_START( astrof3 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( abattle )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "10405-b.bin",  0xd000, 0x0400, CRC(9ba57987) SHA1(becf89b7d474f86839f13f9be5502c91491e8584) )
@@ -1000,8 +1003,8 @@ ROM_START( abattle )
 	ROM_REGION( 0x0100, "user1", 0 )	/* decryption table */
 	ROM_LOAD( "2h-prot.bin",  0x0000, 0x0100, CRC(a6bdd18c) SHA1(438bfc543730afdb531204585f17a68ddc03ded0) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( abattle2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "10405-b.bin",  0xd000, 0x0400, CRC(9ba57987) SHA1(becf89b7d474f86839f13f9be5502c91491e8584) )
@@ -1023,8 +1026,8 @@ ROM_START( abattle2 )
 	ROM_REGION( 0x0100, "user1", 0 )	/* decryption table */
 	ROM_LOAD( "2h-prot.bin",  0x0000, 0x0100, CRC(a6bdd18c) SHA1(438bfc543730afdb531204585f17a68ddc03ded0) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( afire )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b.bin",        0xd000, 0x0400, CRC(16ad2bcc) SHA1(e7f55d17ee18afbb045cd0fd8d3ffc0c8300130a) )
@@ -1043,10 +1046,11 @@ ROM_START( afire )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
+#endif
 
 /* This is a newer revision of "Astro Combat" (most probably manufactured by Sidam),
    with correct spelling for FUEL and the main boss sporting "CB". */
+#if 0
 ROM_START( acombat )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b.bin",        0xd000, 0x0400, CRC(16ad2bcc) SHA1(e7f55d17ee18afbb045cd0fd8d3ffc0c8300130a) )
@@ -1065,10 +1069,11 @@ ROM_START( acombat )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
+#endif
 
 /* It is on older revision of "Astro Combat" (most probably manufactured by Sidam),
    with incorrect spelling for fuel as FLUEL and the main boss sporting "PZ" */
+#if 0
 ROM_START( acombato )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b.bin",        0xd000, 0x0400, CRC(16ad2bcc) SHA1(e7f55d17ee18afbb045cd0fd8d3ffc0c8300130a) )
@@ -1087,8 +1092,8 @@ ROM_START( acombato )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
-
+#endif
+#if 0
 ROM_START( sstarbtl )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "b.bin",        0xd000, 0x0400, CRC(16ad2bcc) SHA1(e7f55d17ee18afbb045cd0fd8d3ffc0c8300130a) )
@@ -1107,7 +1112,7 @@ ROM_START( sstarbtl )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "astrf.clr",    0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
+#endif
 
 ROM_START( spfghmk2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1123,7 +1128,7 @@ ROM_START( spfghmk2 )
 	ROM_LOAD( "709-5.1a",     0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
 
-
+#if 0
 ROM_START( spfghmk22 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "2708mkii.5e",  0xe400, 0x0400, CRC(27d7060d) SHA1(796c44a395e1c54769dc57050503b4b111bde7ef) )
@@ -1137,7 +1142,7 @@ ROM_START( spfghmk22 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "709-5.1a",     0x0000, 0x0020, CRC(61329fd1) SHA1(15782d8757d4dda5a8b97815e94c90218f0e08dd) )
 ROM_END
-
+#endif
 
 ROM_START( tomahawk )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -1155,7 +1160,7 @@ ROM_START( tomahawk )
 	ROM_LOAD( "t777.clr",     0x0000, 0x0020, CRC(d6a528fd) SHA1(5fc08252a2d7c5405f601efbfb7d84bec328d733) )
 ROM_END
 
-
+#if 0
 ROM_START( tomahawk1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "l8-1",         0xdc00, 0x0400, CRC(7c911661) SHA1(3fc75bb0e6a89d41d76f82eeb0fde7d33809dddf) )
@@ -1171,7 +1176,7 @@ ROM_START( tomahawk1 )
 	ROM_REGION( 0x0020, "proms", 0 )
 	ROM_LOAD( "t777.clr",     0x0000, 0x0020, CRC(d6a528fd) SHA1(5fc08252a2d7c5405f601efbfb7d84bec328d733) )
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -1179,7 +1184,7 @@ ROM_END
  *  Game specific initialization
  *
  *************************************/
-
+#if 0
 static DRIVER_INIT( abattle )
 {
 	/* use the protection PROM to decrypt the ROMs */
@@ -1194,8 +1199,8 @@ static DRIVER_INIT( abattle )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa003, 0xa003, 0, 0, shoot_r);
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa004, 0xa004, 0, 0, abattle_coin_prot_r);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( afire )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -1208,8 +1213,8 @@ static DRIVER_INIT( afire )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa003, 0xa003, 0, 0, shoot_r);
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa004, 0xa004, 0, 0, afire_coin_prot_r);
 }
-
-
+#endif
+#if 0
 static DRIVER_INIT( sstarbtl )
 {
 	UINT8 *rom = memory_region(machine, "maincpu");
@@ -1222,7 +1227,7 @@ static DRIVER_INIT( sstarbtl )
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa003, 0xa003, 0, 0, shoot_r);
 	memory_install_read8_handler(cputag_get_address_space(machine, "maincpu", ADDRESS_SPACE_PROGRAM), 0xa004, 0xa004, 0, 0, abattle_coin_prot_r);
 }
-
+#endif
 
 
 /*************************************
@@ -1232,15 +1237,15 @@ static DRIVER_INIT( sstarbtl )
  *************************************/
 
 GAME( 1979, astrof,   0,        astrof,   astrof,   0,       ROT90, "Data East",   "Astro Fighter (set 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, astrof2,  astrof,   astrof,   astrof,   0,       ROT90, "Data East",   "Astro Fighter (set 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, astrof3,  astrof,   astrof,   astrof,   0,       ROT90, "Data East",   "Astro Fighter (set 3)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, abattle,  astrof,   abattle,  abattle,  abattle, ROT90, "Sidam",       "Astro Battle (set 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, abattle2, astrof,   abattle,  abattle,  abattle, ROT90, "Sidam",       "Astro Battle (set 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, afire,    astrof,   abattle,  abattle,  afire,   ROT90, "Rene Pierre", "Astro Fire", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, acombat,  astrof,   abattle,  abattle,  afire,   ROT90, "bootleg",     "Astro Combat (newer, CB)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, acombato, astrof,   abattle,  abattle,  afire,   ROT90, "bootleg",     "Astro Combat (older, PZ)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, sstarbtl, astrof,   abattle,  abattle,  sstarbtl,ROT90, "bootleg",     "Super Star Battle", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, astrof2,  astrof,   astrof,   astrof,   0,       ROT90, "Data East",   "Astro Fighter (set 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, astrof3,  astrof,   astrof,   astrof,   0,       ROT90, "Data East",   "Astro Fighter (set 3)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, abattle,  astrof,   abattle,  abattle,  abattle, ROT90, "Sidam",       "Astro Battle (set 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, abattle2, astrof,   abattle,  abattle,  abattle, ROT90, "Sidam",       "Astro Battle (set 2)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, afire,    astrof,   abattle,  abattle,  afire,   ROT90, "Rene Pierre", "Astro Fire", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, acombat,  astrof,   abattle,  abattle,  afire,   ROT90, "bootleg",     "Astro Combat (newer, CB)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, acombato, astrof,   abattle,  abattle,  afire,   ROT90, "bootleg",     "Astro Combat (older, PZ)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, sstarbtl, astrof,   abattle,  abattle,  sstarbtl,ROT90, "bootleg",     "Super Star Battle", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1979, spfghmk2, 0,        spfghmk2, spfghmk2, 0,       ROT90, "Data East",   "Space Fighter Mark II (set 1)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1979, spfghmk22,spfghmk2, spfghmk2, spfgmk22, 0,       ROT90, "Data East",   "Space Fighter Mark II (set 2)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1979, spfghmk22,spfghmk2, spfghmk2, spfgmk22, 0,       ROT90, "Data East",   "Space Fighter Mark II (set 2)", GAME_NO_SOUND | GAME_SUPPORTS_SAVE )
 GAME( 1980, tomahawk, 0,        tomahawk, tomahawk, 0,       ROT90, "Data East",   "Tomahawk 777 (rev 5)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
-GAME( 1980, tomahawk1,tomahawk, tomahawk, tomahaw1, 0,       ROT90, "Data East",   "Tomahawk 777 (rev 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )
+//GAME( 1980, tomahawk1,tomahawk, tomahawk, tomahaw1, 0,       ROT90, "Data East",   "Tomahawk 777 (rev 1)", GAME_IMPERFECT_SOUND | GAME_SUPPORTS_SAVE )

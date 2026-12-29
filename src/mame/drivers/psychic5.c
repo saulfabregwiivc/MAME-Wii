@@ -383,6 +383,7 @@ static WRITE8_HANDLER( psychic5_bankselect_w )
 	}
 }
 
+#if 0
 static WRITE8_HANDLER( bombsa_bankselect_w )
 {
 	UINT8 *RAM = memory_region(space->machine, "maincpu");
@@ -395,6 +396,7 @@ static WRITE8_HANDLER( bombsa_bankselect_w )
 		memory_set_bankptr(space->machine, 1, &RAM[bankaddress]);	 /* Select 8 banks of 16k */
 	}
 }
+#endif
 
 static WRITE8_HANDLER( psychic5_coin_counter_w )
 {
@@ -408,6 +410,7 @@ static WRITE8_HANDLER( psychic5_coin_counter_w )
 	}
 }
 
+#if 0
 static WRITE8_HANDLER( bombsa_flipscreen_w )
 {
 	// bit 7 toggles flip screen
@@ -416,7 +419,7 @@ static WRITE8_HANDLER( bombsa_flipscreen_w )
 		flip_screen_set(space->machine, !flip_screen_get(space->machine));
 	}
 }
-
+#endif
 
 /***************************************************************************
 
@@ -452,7 +455,7 @@ static ADDRESS_MAP_START( psychic5_soundport_map, ADDRESS_SPACE_IO, 8 )
 	AM_RANGE(0x80, 0x81) AM_DEVWRITE("ym2", ym2203_w)
 ADDRESS_MAP_END
 
-
+#if 0
 static ADDRESS_MAP_START( bombsa_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0x7fff) AM_ROM
 	AM_RANGE(0x8000, 0xbfff) AM_RAMBANK(1)
@@ -471,20 +474,22 @@ static ADDRESS_MAP_START( bombsa_main_map, ADDRESS_SPACE_PROGRAM, 8 )
 
 	AM_RANGE(0xe000, 0xffff) AM_READWRITE(psychic5_paged_ram_r, bombsa_paged_ram_w)
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bombsa_sound_map, ADDRESS_SPACE_PROGRAM, 8 )
 	AM_RANGE(0x0000, 0xbfff) AM_ROM
 	AM_RANGE(0xc000, 0xc7ff) AM_RAM
 	AM_RANGE(0xe000, 0xe000) AM_READ(soundlatch_r)
 	AM_RANGE(0xf000, 0xf000) AM_WRITEONLY								// Is this a confirm of some sort?
 ADDRESS_MAP_END
-
+#endif
+#if 0
 static ADDRESS_MAP_START( bombsa_soundport_map, ADDRESS_SPACE_IO, 8 )
 	ADDRESS_MAP_GLOBAL_MASK(0xff)
 	AM_RANGE(0x00, 0x01) AM_DEVREADWRITE("ym1", ym2203_r, ym2203_w)
 	AM_RANGE(0x80, 0x81) AM_DEVREADWRITE("ym2", ym2203_r, ym2203_w)
 ADDRESS_MAP_END
-
+#endif
 
 static INPUT_PORTS_START( psychic5 )
 	PORT_START("SYSTEM")	/* system control */
@@ -536,7 +541,7 @@ static INPUT_PORTS_START( psychic5 )
 	PORT_DIPNAME( 0x20, 0x20, DEF_STR( Demo_Sounds ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x20, DEF_STR( On ) )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0x00, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x80, "2" )
 	PORT_DIPSETTING(    0xc0, "3" )
 	PORT_DIPSETTING(    0x40, "4" )
@@ -569,6 +574,7 @@ static INPUT_PORTS_START( psychic5 )
 	PORT_DIPSETTING(    0x10, DEF_STR( 1C_4C ) )
 INPUT_PORTS_END
 
+#if 0
 static INPUT_PORTS_START( bombsa )
 	PORT_START("SYSTEM")	/* system control */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START1 )
@@ -623,8 +629,7 @@ static INPUT_PORTS_START( bombsa )
 	PORT_DIPUNKNOWN_DIPLOC( 0x40, 0x40, "SW2:2" )
 	PORT_DIPUNKNOWN_DIPLOC( 0x80, 0x80, "SW2:1" )			// flip screen ?
 INPUT_PORTS_END
-
-
+#endif
 
 static const gfx_layout charlayout =
 {
@@ -654,13 +659,13 @@ static GFXDECODE_START( psychic5 )
 	GFXDECODE_ENTRY( "gfx3", 0, charlayout,   32*16, 16 )
 GFXDECODE_END
 
+#if 0
 static GFXDECODE_START( bombsa )
 	GFXDECODE_ENTRY( "gfx1", 0, spritelayout, 32*16, 16 )
 	GFXDECODE_ENTRY( "gfx2", 0, spritelayout, 0*16,  16 )
 	GFXDECODE_ENTRY( "gfx3", 0, charlayout,   16*16, 16 )
 GFXDECODE_END
-
-
+#endif
 
 static void irqhandler(const device_config *device, int irq)
 {
@@ -724,6 +729,7 @@ static MACHINE_DRIVER_START( psychic5 )
 	MDRV_SOUND_ROUTE(3, "mono", 0.50)
 MACHINE_DRIVER_END
 
+#if 0
 static MACHINE_DRIVER_START( bombsa )
 
 	/* basic machine hardware */
@@ -769,7 +775,7 @@ static MACHINE_DRIVER_START( bombsa )
 	MDRV_SOUND_ROUTE(2, "mono", 0.30)
 	MDRV_SOUND_ROUTE(3, "mono", 1.0)
 MACHINE_DRIVER_END
-
+#endif
 
 /***************************************************************************
 
@@ -803,6 +809,7 @@ ROM_START( psychic5 )
 	ROM_LOAD( "my09.3t",    0x200, 0x400, CRC(59e44236) SHA1(f53d99694fa5acd7cc51dd78e09f0d2ef730e7a4) )
 ROM_END
 
+#if 0
 ROM_START( psychic5a )
 	ROM_REGION( 0x20000, "maincpu", 0 ) 					/* Main CPU */
 	ROM_LOAD( "myp5d",          0x00000, 0x08000, CRC(1d40a8c7) SHA1(79b36e690ea334c066b55b1e39ceb5fe0688cd7b) )
@@ -826,7 +833,7 @@ ROM_START( psychic5a )
 	ROM_LOAD( "my10.7l",    0x000, 0x200, CRC(6a7d13c0) SHA1(2a835a4ac1acb7663d0b915d0339af9800284da6) )
 	ROM_LOAD( "my09.3t",    0x200, 0x400, CRC(59e44236) SHA1(f53d99694fa5acd7cc51dd78e09f0d2ef730e7a4) )
 ROM_END
-
+#endif
 /*
 Bombs Away
 Jaleco, 1988
@@ -894,7 +901,7 @@ Notes:
       The smaller module has 40 pins, 20 pins on each side of a small PCB. The PCB contains only
       logic on both sides.
 */
-
+#if 0
 ROM_START( bombsa )
 	ROM_REGION( 0x30000, "maincpu", 0 )					/* Main CPU */
 	ROM_LOAD( "4.7a",         0x00000, 0x08000, CRC(0191f6a7) SHA1(10a0434abbf4be068751e65c81b1a211729e3742) )
@@ -921,8 +928,9 @@ ROM_START( bombsa )
 	ROM_LOAD( "82s131.7l",    0x000, 0x200, CRC(6a7d13c0) SHA1(2a835a4ac1acb7663d0b915d0339af9800284da6) )
 	ROM_LOAD( "82s137.3t",    0x200, 0x400, CRC(59e44236) SHA1(f53d99694fa5acd7cc51dd78e09f0d2ef730e7a4) )
 ROM_END
+#endif
 
 
 GAME( 1987, psychic5,  0,        psychic5, psychic5, 0, ROT270, "Jaleco", "Psychic 5 (set 1)", 0 )
-GAME( 1987, psychic5a, psychic5, psychic5, psychic5, 0, ROT270, "Jaleco", "Psychic 5 (set 2)", 0 ) // player doesn't die as early in attract mode on this set..
-GAME( 1988, bombsa,    0,        bombsa,   bombsa,   0, ROT270, "Jaleco", "Bombs Away", GAME_NOT_WORKING )
+//GAME( 1987, psychic5a, psychic5, psychic5, psychic5, 0, ROT270, "Jaleco", "Psychic 5 (set 2)", 0 ) // player doesn't die as early in attract mode on this set..
+//GAME( 1988, bombsa,    0,        bombsa,   bombsa,   0, ROT270, "Jaleco", "Bombs Away", GAME_NOT_WORKING )

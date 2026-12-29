@@ -217,7 +217,7 @@ static INPUT_PORTS_START( tunhunt )
 	PORT_DIPNAME (0x0100, 0x0000, DEF_STR( Unknown ) )
 	PORT_DIPSETTING (     0x0000, DEF_STR( Off ) )
 	PORT_DIPSETTING (     0x0100, DEF_STR( On ) )
-	PORT_DIPNAME (0x0600, 0x0200, DEF_STR( Lives ) )
+	PORT_DIPNAME (0x0600, 0x0600, DEF_STR( Lives ) )
 	PORT_DIPSETTING (     0x0000, "2" )
 	PORT_DIPSETTING (     0x0200, "3" )
 	PORT_DIPSETTING (     0x0400, "4" )
@@ -397,6 +397,7 @@ ROM_START( tunhunt )
 	ROM_LOAD( "018.h9",		0x140, 0x400, CRC(6547c208) SHA1(f19c334f9b4a1cfcbc913c0920688db2730dded0) )	/* color lookup table? */
 ROM_END
 
+#if 0
 ROM_START( tunhuntc )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "001.lm1",	0x5000, 0x800, CRC(2601a3a4) SHA1(939bafc54576fdaccf688b49cc9d201b03feec3a) )
@@ -421,7 +422,7 @@ ROM_START( tunhuntc )
 	ROM_LOAD( "015.n4",		0x040, 0x100, CRC(00e224a0) SHA1(1a384ef488791c62566c91b18d6a1fb4a5def2ba) )	/* timing? */
 	ROM_LOAD( "018.h9",		0x140, 0x400, CRC(6547c208) SHA1(f19c334f9b4a1cfcbc913c0920688db2730dded0) )	/* color lookup table? */
 ROM_END
-
+#endif
 
 
 /*************************************
@@ -432,4 +433,4 @@ ROM_END
 
 /*         rom   parent  machine    inp         init */
 GAME( 1979,tunhunt,  0,       tunhunt,   tunhunt,	0,  ORIENTATION_SWAP_XY, "Atari", "Tunnel Hunt", 0 )
-GAME( 1981,tunhuntc, tunhunt, tunhunt,   tunhunt,	0,  ORIENTATION_SWAP_XY, "Atari (Centuri license)", "Tunnel Hunt (Centuri)", 0 )
+//GAME( 1981,tunhuntc, tunhunt, tunhunt,   tunhunt,	0,  ORIENTATION_SWAP_XY, "Atari (Centuri license)", "Tunnel Hunt (Centuri)", 0 )

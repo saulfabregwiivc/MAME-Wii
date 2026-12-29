@@ -1,4 +1,5 @@
 /* Mogura Desse */
+#if 0
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -210,5 +211,6 @@ ROM_START( mogura )
 	ROM_REGION( 0x20, "proms", 0 )
 	ROM_LOAD( "gx141.7j", 0x00, 0x20,  CRC(b21c5d5f) SHA1(6913c840dd69a7d4687f4c4cbe3ff12300f62bc2) )
 ROM_END
+#endif
 
-GAME( 1991, mogura, 0, mogura, mogura, 0, ROT0, "Konami", "Mogura Desse (Japan)", 0 )
+//GAME( 1991, mogura, 0, mogura, mogura, 0, ROT0, "Konami", "Mogura Desse (Japan)", 0 )

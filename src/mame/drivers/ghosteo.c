@@ -50,6 +50,7 @@ Hopper, Ticket Counter, Prize System (Option)
 
 
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/arm7/arm7.h"
@@ -598,5 +599,7 @@ static DRIVER_INIT( bballoon )
 	flash[0x86c+2] = 0xA0;
 	flash[0x86c+3] = 0xE1;
 }
+#endif
 
-GAME( 2003, bballoon, 0, bballoon, bballoon, bballoon, ROT0, "Eolith", "Balloon & Balloon", GAME_NO_SOUND | GAME_NOT_WORKING )
+
+//GAME( 2003, bballoon, 0, bballoon, bballoon, bballoon, ROT0, "Eolith", "Balloon & Balloon", GAME_NO_SOUND | GAME_NOT_WORKING )

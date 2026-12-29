@@ -261,8 +261,8 @@ int rgbcolor;
 			logerror("palette? read from unkram offset = %04x\n",offset);
 	}
 
-if (*io9401!=0x40)
-	logerror("unkram read in mode: 9401 = %02x (offset=%04x)\n",*io9401,offset);
+	if (*io9401!=0x40)
+		logerror("unkram read in mode: 9401 = %02x (offset=%04x)\n",*io9401,offset);
 
 
 	return unkram[offset];
@@ -325,7 +325,7 @@ static INPUT_PORTS_START( spaceg )
 	PORT_START("9800")
 	PORT_DIPUNUSED(  0x01, IP_ACTIVE_HIGH )                 /* was related to coinage */
 	PORT_DIPUNKNOWN( 0x02, IP_ACTIVE_HIGH )                 /* check code at 0x127d - when bases are supposed to disappear */
-	PORT_DIPNAME( 0x0c, 0x00, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0c, 0x0c, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0x00, "3" )
 	PORT_DIPSETTING(    0x04, "4" )
 	PORT_DIPSETTING(    0x08, "5" )

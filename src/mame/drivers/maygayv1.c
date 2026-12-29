@@ -123,6 +123,7 @@ Todo:
 
 Find lamps/reels after UPD changes.
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -294,7 +295,8 @@ static VIDEO_UPDATE( maygayv1 )
 			// Draw on this line?
 			if ( !BIT(slmask, obj) )
             {
-				UINT32	objbase, trans, width, res, cspec;
+				UINT32	objbase, trans, width;
+//				UINT32  res, cspec;
 				INT32	x, xpos;
 				UINT16	w0, w1, w2;
 				UINT16	*objptr;
@@ -313,11 +315,11 @@ static VIDEO_UPDATE( maygayv1 )
 //                  printf("Blinking\n");
 
 				/* Resolution: either 4bpp or 2bpp */
-				res = (w0 >> 9) & 3;
+//				res = (w0 >> 9) & 3;
 
 
 				/* Expand 2bpp to 3bpp */
-				cspec = (w0 & 3) << 2;
+//				cspec = (w0 & 3) << 2;
 
 				if ( BIT(w0, 11) )
 				{
@@ -1096,17 +1098,19 @@ ROM_START( screenp2 )
 	ROM_LOAD( "dig2-001.u12", 0x00000, 0x20000, CRC(498dd74f) SHA1(80bb204b3e9cadcecbfa75c78c52fb9908566c5e) )
 ROM_END
 
+static DRIVER_INIT( screenpl )
+{
+	p1 = p3 = 0xff;
+}
+#endif
+
+
 /*************************************
  *
  *  Game driver(s)
  *
  *************************************/
 
-static DRIVER_INIT( screenpl )
-{
-	p1 = p3 = 0xff;
-}
-
-GAME( 1991, screenpl, 0,        maygayv1, screenpl, screenpl, ROT0, "Maygay", "Screen Play (ver. 4.0)",               GAME_IMPERFECT_SOUND|GAME_REQUIRES_ARTWORK )
-GAME( 1991, screenp1, screenpl, maygayv1, screenpl, screenpl, ROT0, "Maygay", "Screen Play (ver. 1.9)",               GAME_IMPERFECT_SOUND|GAME_REQUIRES_ARTWORK )
-GAME( 1991, screenp2, screenpl, maygayv1, screenpl, screenpl, ROT0, "Maygay", "Screen Play (ver. 1.9, Isle of Man)",  GAME_IMPERFECT_SOUND|GAME_REQUIRES_ARTWORK )
+//GAME( 1991, screenpl, 0,        maygayv1, screenpl, screenpl, ROT0, "Maygay", "Screen Play (ver. 4.0)",               GAME_IMPERFECT_SOUND|GAME_REQUIRES_ARTWORK )
+//GAME( 1991, screenp1, screenpl, maygayv1, screenpl, screenpl, ROT0, "Maygay", "Screen Play (ver. 1.9)",               GAME_IMPERFECT_SOUND|GAME_REQUIRES_ARTWORK )
+//GAME( 1991, screenp2, screenpl, maygayv1, screenpl, screenpl, ROT0, "Maygay", "Screen Play (ver. 1.9, Isle of Man)",  GAME_IMPERFECT_SOUND|GAME_REQUIRES_ARTWORK )

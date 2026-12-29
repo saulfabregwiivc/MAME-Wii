@@ -239,5 +239,30 @@ __extension__ typedef signed long long		INT64;
 #define LITTLE_ENDIANIZE_INT64(x)	(FLIPENDIAN_INT64(x))
 #endif /* LSB_FIRST */
 
+#ifndef _WIIMAME_H_
+/* Wrappers */
+#ifdef malloc
+#undef malloc
+#endif
+#ifdef free
+#undef free
+#endif
+#ifdef realloc
+#undef realloc
+#endif
+#ifdef calloc
+#undef calloc
+#endif
+
+#define malloc(a)		_wii_malloc((a),__FILE__,__LINE__)	
+#define free(a)			_wii_free((a),__FILE__,__LINE__)	
+#define realloc(a,b)	_wii_realloc((a),(b),__FILE__,__LINE__)
+#define calloc(a,b)		_wii_calloc((a),(b),__FILE__,__LINE__)
+
+extern void *_wii_malloc(size_t size, const char *src, int line);
+extern void _wii_free(void *addr, const char *src, int line);
+extern void *_wii_realloc(void *ptr, size_t size, const char *src, int line);
+extern void *_wii_calloc(size_t nelem, size_t elsize, const char *src, int line);
+#endif
 
 #endif	/* __OSDCOMM_H__ */

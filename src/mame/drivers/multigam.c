@@ -748,6 +748,7 @@ ROM_START( multigam )
 	ROM_FILL( 0x60000, 0x20000, 0x00 )
 ROM_END
 
+#if 0
 ROM_START( multigmb )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD( "mg_4.bin", 0x0000, 0x8000, CRC(079226c1) SHA1(f4ceedd9b6cc3454550be7421dc75904ad664545) )
@@ -766,6 +767,7 @@ ROM_START( multigmb )
 	ROM_LOAD( "10.bin", 0x40000, 0x20000, CRC(869d1661) SHA1(ac155bd24ebfea8e064859e1a05317001286f9ae) )
 	ROM_FILL( 0x60000, 0x20000, 0x00 )
 ROM_END
+#endif
 
 ROM_START( multigm2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -837,6 +839,6 @@ static DRIVER_INIT(multigm3)
 }
 
 GAME( 1992, multigam, 0,        multigam, multigam, multigam, ROT0, "<unknown>", "Multi Game (set 1)", 0 )
-GAME( 1992, multigmb, multigam, multigam, multigam, multigam, ROT0, "<unknown>", "Multi Game (set 2)", 0 )
+//GAME( 1992, multigmb, multigam, multigam, multigam, multigam, ROT0, "<unknown>", "Multi Game (set 2)", 0 )
 GAME( 1992, multigm2, 0,        multigm3, multigm2, multigm3, ROT0, "Seo Jin",   "Multi Game 2", 0 )
 GAME( 1992, multigm3, 0,        multigm3, multigm3, multigm3, ROT0, "Seo Jin",   "Multi Game III", 0 )

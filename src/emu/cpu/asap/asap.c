@@ -41,7 +41,7 @@
 #define SET_ZNCV_ADD(A,r,a,b)	SET_ZN(A,r); SET_C_ADD(A,a,b); SET_V_ADD(A,r,a,b)
 #define SET_ZNCV_SUB(A,r,a,b)	SET_ZN(A,r); SET_C_SUB(A,a,b); SET_V_SUB(A,r,a,b)
 
-#define SET_VFLAG(A,val)		((A)->vflag = (val) << 31)
+#define SET_VFLAG(A,val)		((A)->vflag = ((unsigned int)(val)) << 31)
 #define SET_CFLAG(A,val)		((A)->cflag = (val))
 
 #define GET_FLAGS(A)			((A)->cflag | \

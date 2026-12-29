@@ -8,10 +8,6 @@ Top Shooter - (c)1995  - older board, look more like an actual hacked cart syste
                          (MCU related?)
 
 */
-
-#define MASTER_CLOCK		53693100
-
-
 /* Not Dumped
 
  Super Bubble Bobble (a bubble bobble rip-off from Sun Mixing, looks like it may be on this hardware)
@@ -131,6 +127,9 @@ connector, but of course, I can be wrong.
    "HK-986 (KINYO)" is written on the PCB, near the slot.
 
 */
+#if 0
+
+#define MASTER_CLOCK		53693100
 
 #include "driver.h"
 #include "cpu/z80/z80.h"
@@ -207,7 +206,8 @@ static DRIVER_INIT(topshoot)
 
 	DRIVER_INIT_CALL(megadriv);
 }
+#endif
 
 
 /* Sun Mixing Hardware, very close to actual Genesis */
-GAME( 1995, topshoot,  0,        md_bootleg, topshoot, topshoot, ROT0, "Sun Mixing",                  "Top Shooter",GAME_NOT_WORKING )
+//GAME( 1995, topshoot,  0,        md_bootleg, topshoot, topshoot, ROT0, "Sun Mixing",                  "Top Shooter",GAME_NOT_WORKING )

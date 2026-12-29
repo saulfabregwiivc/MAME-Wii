@@ -1012,6 +1012,8 @@ static void I386OP(outsd)(i386_state *cpustate)				// Opcode 0x6f
 	I386OP(outs_generic)(cpustate, 4);
 }
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 static void I386OP(repeat)(i386_state *cpustate, int invert_flag)
 {
 	UINT32 repeated_eip = cpustate->eip;
@@ -1025,43 +1027,44 @@ static void I386OP(repeat)(i386_state *cpustate, int invert_flag)
 
 
 	do {
-	repeated_eip = cpustate->eip;
-	repeated_pc = cpustate->pc;
-	opcode = FETCH(cpustate);
-	switch(opcode) {
+		repeated_eip = cpustate->eip;
+		repeated_pc = cpustate->pc;
+		opcode = FETCH(cpustate);
+		switch(opcode) {
 		case 0x26:
-	    cpustate->segment_override=1;
-		cpustate->segment_prefix=ES;
-		break;
+			cpustate->segment_override=1;
+			cpustate->segment_prefix=ES;
+			break;
 		case 0x2e:
-	    cpustate->segment_override=1;
-		cpustate->segment_prefix=CS;
-		break;
+			cpustate->segment_override=1;
+			cpustate->segment_prefix=CS;
+			break;
 		case 0x36:
-	    cpustate->segment_override=1;
-		cpustate->segment_prefix=SS;
-		break;
+			cpustate->segment_override=1;
+			cpustate->segment_prefix=SS;
+			break;
 		case 0x3e:
-	    cpustate->segment_override=1;
-		cpustate->segment_prefix=DS;
-		break;
+			cpustate->segment_override=1;
+			cpustate->segment_prefix=DS;
+			break;
 		case 0x64:
-	    cpustate->segment_override=1;
-		cpustate->segment_prefix=FS;
-		break;
+			cpustate->segment_override=1;
+			cpustate->segment_prefix=FS;
+			break;
 		case 0x65:
-	    cpustate->segment_override=1;
-		cpustate->segment_prefix=GS;
-		break;
+			cpustate->segment_override=1;
+			cpustate->segment_prefix=GS;
+			break;
 		case 0x66:
-		cpustate->operand_size ^= 1;
-		break;
+			cpustate->operand_size ^= 1;
+			break;
 		case 0x67:
-		cpustate->address_size ^= 1;
-		break;
-        default:
-		prefix_flag=0;
-      }
+			cpustate->address_size ^= 1;
+			break;
+		default:
+			prefix_flag=0;
+			break;
+		}
 	} while (prefix_flag);
 
 
@@ -1173,6 +1176,7 @@ outofcycles:
 	CHANGE_PC(cpustate,cpustate->eip);
 	CYCLES_NUM(-cycle_base);
 }
+#pragma GCC diagnostic pop
 
 static void I386OP(rep)(i386_state *cpustate)				// Opcode 0xf3
 {

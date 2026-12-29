@@ -10,6 +10,7 @@ Notes:
 - lots of unknown RAM, maybe other gfx planes not used by this game
 
 ***************************************************************************/
+#if 0
 
 #include "driver.h"
 #include "cpu/m68000/m68000.h"
@@ -383,8 +384,6 @@ ROM_START( naname )
 	ROM_RELOAD(               0x40000, 0x200000 )
 ROM_END
 
-
-
 static DRIVER_INIT( ohmygod )
 {
 	adpcm_bank_shift = 4;
@@ -394,7 +393,8 @@ static DRIVER_INIT( naname )
 {
 	adpcm_bank_shift = 0;
 }
+#endif
 
 
-GAME( 1993, ohmygod, 0, ohmygod, ohmygod, ohmygod, ROT0, "Atlus", "Oh My God! (Japan)", GAME_NO_COCKTAIL )
-GAME( 1994, naname,  0, ohmygod, naname,  naname,  ROT0, "Atlus", "Naname de Magic! (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1993, ohmygod, 0, ohmygod, ohmygod, ohmygod, ROT0, "Atlus", "Oh My God! (Japan)", GAME_NO_COCKTAIL )
+//GAME( 1994, naname,  0, ohmygod, naname,  naname,  ROT0, "Atlus", "Naname de Magic! (Japan)", GAME_NO_COCKTAIL )

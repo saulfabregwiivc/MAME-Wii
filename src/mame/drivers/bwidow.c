@@ -441,7 +441,7 @@ static INPUT_PORTS_START( bwidow )
 	PORT_DIPSETTING (  0x01, "Lev 21" )
 	PORT_DIPSETTING (  0x02, "Lev 37" )
 	PORT_DIPSETTING (  0x03, "Lev 53" )
-	PORT_DIPNAME(0x0c, 0x00, DEF_STR( Lives ) ) PORT_DIPLOCATION("B4:!5,!6")
+	PORT_DIPNAME(0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("B4:!5,!6")
 	PORT_DIPSETTING (  0x00, "3" )
 	PORT_DIPSETTING (  0x04, "4" )
 	PORT_DIPSETTING (  0x08, "5" )
@@ -494,7 +494,7 @@ static INPUT_PORTS_START( gravitar )
 
 	PORT_START("DSW0")
 	PORT_DIPUNUSED_DIPLOC( 0x03, IP_ACTIVE_HIGH, "D4:!7,!8" )
-	PORT_DIPNAME(0x0c, 0x04, DEF_STR( Lives ) ) PORT_DIPLOCATION("D4:!5,!6")
+	PORT_DIPNAME(0x0c, 0x0c, DEF_STR( Lives ) ) PORT_DIPLOCATION("D4:!5,!6")
 	PORT_DIPSETTING (  0x00, "3" )
 	PORT_DIPSETTING (  0x04, "4" )
 	PORT_DIPSETTING (  0x08, "5" )
@@ -552,7 +552,7 @@ static INPUT_PORTS_START( gravitar )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( lunarbat )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN2 )	// To be similar with other games
@@ -585,7 +585,7 @@ static INPUT_PORTS_START( lunarbat )
 	PORT_START("IN4")	/* IN4 - Not read */
 	PORT_BIT( 0xff, IP_ACTIVE_LOW, IPT_UNUSED )
 INPUT_PORTS_END
-
+#endif
 
 static INPUT_PORTS_START( spacduel )
 	PORT_START("IN0")
@@ -601,7 +601,7 @@ static INPUT_PORTS_START( spacduel )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_SPECIAL ) PORT_CUSTOM(clock_r, NULL)
 
 	PORT_START("DSW0")
-	PORT_DIPNAME(0x03, 0x01, DEF_STR( Lives ) ) PORT_DIPLOCATION("D4:!7,!8")
+	PORT_DIPNAME(0x03, 0x02, DEF_STR( Lives ) ) PORT_DIPLOCATION("D4:!7,!8")
 	PORT_DIPSETTING (  0x01, "3" )
 	PORT_DIPSETTING (  0x00, "4" )
 	PORT_DIPSETTING (  0x03, "5" )
@@ -750,7 +750,7 @@ static MACHINE_DRIVER_START( gravitar )
 	MDRV_SCREEN_VISIBLE_AREA(0, 420, 0, 400)
 MACHINE_DRIVER_END
 
-
+#if 0
 static MACHINE_DRIVER_START( lunarbat )
 
 	/* basic machine hardware */
@@ -763,7 +763,7 @@ static MACHINE_DRIVER_START( lunarbat )
 	MDRV_SCREEN_REFRESH_RATE(45)
 	MDRV_SCREEN_VISIBLE_AREA(0, 500, 0, 440)
 MACHINE_DRIVER_END
-
+#endif
 
 static MACHINE_DRIVER_START( spacduel )
 
@@ -826,6 +826,7 @@ ROM_START( gravitar )
 	ROM_LOAD( "136002-125.n4",	 0x0000, 0x0100, CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
 
+#if 0
 ROM_START( gravitar2 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	/* Vector ROM */
@@ -845,7 +846,8 @@ ROM_START( gravitar2 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "136002-125.n4",	 0x0000, 0x0100, CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( gravp )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	/* Vector ROM */
@@ -865,7 +867,8 @@ ROM_START( gravp )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "136002-125.n4",	 0x0000, 0x0100, CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( lunarbat )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	/* Vector ROM */
@@ -884,7 +887,8 @@ ROM_START( lunarbat )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "136002-125.n4",	 0x0000, 0x0100, CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
-
+#endif
+#if 0
 ROM_START( lunarba1 )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	/* Vector ROM */
@@ -907,6 +911,7 @@ ROM_START( lunarba1 )
 	ROM_REGION( 0x100, "user1", 0 )
 	ROM_LOAD( "136002-125.n4",	 0x0000, 0x0100, CRC(5903af03) SHA1(24bc0366f394ad0ec486919212e38be0f08d0239) )
 ROM_END
+#endif
 
 ROM_START( spacduel )
 	ROM_REGION( 0x10000, "maincpu", 0 )
@@ -943,7 +948,7 @@ ROM_END
 GAME( 1980, spacduel, 0,        spacduel, spacduel, 0, ROT0, "Atari", "Space Duel", GAME_SUPPORTS_SAVE )
 GAME( 1982, bwidow,   0,        bwidow,   bwidow,   0, ROT0, "Atari", "Black Widow", GAME_SUPPORTS_SAVE )
 GAME( 1982, gravitar, 0,        gravitar, gravitar, 0, ROT0, "Atari", "Gravitar (version 3)", GAME_SUPPORTS_SAVE )
-GAME( 1982, gravitar2,gravitar, gravitar, gravitar, 0, ROT0, "Atari", "Gravitar (version 2)", GAME_SUPPORTS_SAVE )
-GAME( 1982, gravp,    gravitar, gravitar, gravitar, 0, ROT0, "Atari", "Gravitar (prototype)", GAME_SUPPORTS_SAVE )
-GAME( 1982, lunarbat, gravitar, gravitar, gravitar, 0, ROT0, "Atari", "Lunar Battle (prototype, later)", GAME_SUPPORTS_SAVE )
-GAME( 1982, lunarba1, gravitar, lunarbat, lunarbat, 0, ROT0, "Atari", "Lunar Battle (prototype, earlier)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, gravitar2,gravitar, gravitar, gravitar, 0, ROT0, "Atari", "Gravitar (version 2)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, gravp,    gravitar, gravitar, gravitar, 0, ROT0, "Atari", "Gravitar (prototype)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, lunarbat, gravitar, gravitar, gravitar, 0, ROT0, "Atari", "Lunar Battle (prototype, later)", GAME_SUPPORTS_SAVE )
+//GAME( 1982, lunarba1, gravitar, lunarbat, lunarbat, 0, ROT0, "Atari", "Lunar Battle (prototype, earlier)", GAME_SUPPORTS_SAVE )

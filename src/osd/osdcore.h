@@ -777,5 +777,8 @@ void osd_free_executable(void *ptr, size_t size);
 -----------------------------------------------------------------------------*/
 void osd_break_into_debugger(const char *message);
 
+#ifdef OSD_MEMORY_BUFFERS
+void *osd_get_memory_buffer(void **addr, size_t n);
+#endif
 
 #endif	/* __OSDEPEND_H__ */

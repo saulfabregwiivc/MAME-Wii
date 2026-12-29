@@ -1,4 +1,6 @@
 /* Jongkyo */
+#if 0
+
 #include "driver.h"
 #include "cpu/z80/z80.h"
 #include "sound/ay8910.h"
@@ -480,6 +482,7 @@ static DRIVER_INIT( jongkyo )
 	state_save_register_global_pointer(machine, videoram2, 0x4000);
 
 }
+#endif
 
 
-GAME( 1985, jongkyo,  0,    jongkyo, jongkyo,  jongkyo, ROT0, "Kiwako", "Jongkyo", GAME_WRONG_COLORS )
+//GAME( 1985, jongkyo,  0,    jongkyo, jongkyo,  jongkyo, ROT0, "Kiwako", "Jongkyo", GAME_WRONG_COLORS )

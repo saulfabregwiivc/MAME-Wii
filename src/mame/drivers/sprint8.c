@@ -267,7 +267,7 @@ static INPUT_PORTS_START( sprint8 )
 
 INPUT_PORTS_END
 
-
+#if 0
 static INPUT_PORTS_START( sprint8p )
 
 	PORT_START("P1")
@@ -394,7 +394,7 @@ static INPUT_PORTS_START( sprint8p )
 	PORT_ADJUSTER(65, "R132 - Crash & Screech Volume")
 
 INPUT_PORTS_END
-
+#endif
 
 static const gfx_layout tile_layout_1 =
 {
@@ -511,7 +511,7 @@ ROM_START( sprint8 )
 	ROM_LOAD( "7316-01.j5", 0x0000, 0x0100, CRC(32c028e3) SHA1(bfa76cf0981640d08e9c7fb15da134afe46afe31) )
 ROM_END
 
-
+#if 0
 ROM_START( sprint8a )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD_NIB_LOW ( "l2800s8", 0x2800, 0x0800, CRC(3926de69) SHA1(ec03d7684e393061d1d48ae73897e9dc38131c14) )
@@ -529,7 +529,7 @@ ROM_START( sprint8a )
 	ROM_REGION( 0x0100, "gfx2", 0 ) /* cars */
 	ROM_LOAD( "s8.j5", 0x0000, 0x0100, CRC(d37fff36) SHA1(20a7a8caf2fbfe22e307fe8541d31784c8e39d1a) )
 ROM_END
-
+#endif
 
 GAME( 1977, sprint8,  0,       sprint8, sprint8,  0, ROT0, "Atari", "Sprint 8",  0 )
-GAME( 1977, sprint8a, sprint8, sprint8, sprint8p, 0, ROT0, "Atari", "Sprint 8 (play tag & chase)", 0 )
+//GAME( 1977, sprint8a, sprint8, sprint8, sprint8p, 0, ROT0, "Atari", "Sprint 8 (play tag & chase)", 0 )

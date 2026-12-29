@@ -44,6 +44,7 @@ Notes:
 
            GP_ROM5.622   SOP44 32M MASK, OKI samples
 */
+#if 0
 
 #include "driver.h"
 #include "cpu/nec/nec.h"
@@ -165,5 +166,7 @@ ROM_START( gunpey )
 	ROM_LOAD( "gp_rom5.622",  0x00000, 0x400000,  CRC(f79903e0) SHA1(4fd50b4138e64a48ec1504eb8cd172a229e0e965))
 
 ROM_END
+#endif
 
-GAME( 2000, gunpey, 0, gunpey, gunpey, 0,	ROT0, "Banpresto", "Gunpey",GAME_NO_SOUND|GAME_NOT_WORKING)
+
+//GAME( 2000, gunpey, 0, gunpey, gunpey, 0,	ROT0, "Banpresto", "Gunpey",GAME_NO_SOUND|GAME_NOT_WORKING)

@@ -405,7 +405,7 @@ static INPUT_PORTS_START( xsleena )
 	PORT_DIPSETTING(    0x20, "30k 80k and every 80k" )
 	PORT_DIPSETTING(    0x10, "20k and 80k" )
 	PORT_DIPSETTING(    0x00, "30k and 80k" )
-	PORT_DIPNAME( 0xc0, 0xc0, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0xc0, 0x40, DEF_STR( Lives ) )
 	PORT_DIPSETTING(    0xc0, "3")
 	PORT_DIPSETTING(    0x80, "4")
 	PORT_DIPSETTING(    0x40, "6")
@@ -584,6 +584,7 @@ ROM_START( xsleena )
 	ROM_LOAD( "mb7114e.59",   0x0000, 0x0100, CRC(fed32888) SHA1(4e9330456b20f7198c1e27ca1ae7200f25595599) )	/* timing? (not used) */
 ROM_END
 
+#if 0
 ROM_START( xsleenab )
 	ROM_REGION( 0x14000, "maincpu", 0 )
 	ROM_LOAD( "1.rom",        0x08000, 0x8000, CRC(79f515a7) SHA1(e61f18e3639dd9afe16c7bcb90fa7be31905e2c6) )
@@ -634,7 +635,8 @@ ROM_START( xsleenab )
 	ROM_REGION( 0x0100, "proms", 0 ) /* Priority */
 	ROM_LOAD( "mb7114e.59",   0x0000, 0x0100, CRC(fed32888) SHA1(4e9330456b20f7198c1e27ca1ae7200f25595599) )	/* timing? (not used) */
 ROM_END
-
+#endif
+#if 0
 ROM_START( solarwar )
 	ROM_REGION( 0x14000, "maincpu", 0 )
 	ROM_LOAD( "p9-0.bin",     0x08000, 0x8000, CRC(8ff372a8) SHA1(0fc396e662419fb9cb5bea11748aa8e0e8d072e6) )
@@ -688,7 +690,7 @@ ROM_START( solarwar )
 	ROM_REGION( 0x0100, "proms", 0 ) /* Priority */
 	ROM_LOAD( "mb7114e.59",   0x0000, 0x0100, CRC(fed32888) SHA1(4e9330456b20f7198c1e27ca1ae7200f25595599) )	/* timing? (not used) */
 ROM_END
-
+#endif
 
 static DRIVER_INIT( xsleena )
 {
@@ -703,6 +705,7 @@ static DRIVER_INIT( xsleena )
 	RAM[0xd48d] = 0x12;
 }
 
+#if 0
 static DRIVER_INIT( solarwar )
 {
 	UINT8 *RAM = memory_region(machine, "maincpu");
@@ -715,8 +718,9 @@ static DRIVER_INIT( solarwar )
 	RAM[0xd482] = 0x12;
 	RAM[0xd483] = 0x12;
 }
+#endif
 
 
 GAME( 1986, xsleena,  0,       xsleena, xsleena, xsleena,  ROT0, "Technos Japan", "Xain'd Sleena", 0 )
-GAME( 1986, xsleenab, xsleena, xsleena, xsleena, 0,        ROT0, "bootleg", "Xain'd Sleena (bootleg)", 0 )
-GAME( 1986, solarwar, xsleena, xsleena, xsleena, solarwar, ROT0, "[Technos Japan] Taito (Memetron license)", "Solar-Warrior", 0 )
+//GAME( 1986, xsleenab, xsleena, xsleena, xsleena, 0,        ROT0, "bootleg", "Xain'd Sleena (bootleg)", 0 )
+//GAME( 1986, solarwar, xsleena, xsleena, xsleena, solarwar, ROT0, "[Technos Japan] Taito (Memetron license)", "Solar-Warrior", 0 )

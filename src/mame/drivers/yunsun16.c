@@ -275,7 +275,7 @@ INPUT_PORTS_END
 /***************************************************************************
                         Magic Bubble (Adult version)
 ***************************************************************************/
-
+#if 0
 static INPUT_PORTS_START( magicbua )
 	PORT_INCLUDE(magicbub)
 
@@ -286,7 +286,7 @@ static INPUT_PORTS_START( magicbua )
 	PORT_DIPSETTING(      0x0001, "Soft and Hard" )
 	PORT_DIPSETTING(      0x0002, "Soft then Hard" )
 INPUT_PORTS_END
-
+#endif
 /***************************************************************************
                                 Shocking
 ***************************************************************************/
@@ -349,7 +349,7 @@ static INPUT_PORTS_START( shocking )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Harder ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
 	PORT_DIPUNUSED( 0x0008, IP_ACTIVE_LOW )
-	PORT_DIPNAME( 0x0030, 0x0030, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0020, "2" )
 	PORT_DIPSETTING(      0x0030, "3" )
 	PORT_DIPSETTING(      0x0010, "4" )
@@ -417,7 +417,7 @@ static INPUT_PORTS_START( bombkick )
 	PORT_SERVICE( 0x0080, IP_ACTIVE_LOW )
 
 	PORT_START("DSW2")	/* $80001d.b -> $ff0005.b */
-	PORT_DIPNAME( 0x0003, 0x0003, DEF_STR( Lives ) )
+	PORT_DIPNAME( 0x0003, 0x0001, DEF_STR( Lives ) )
 	PORT_DIPSETTING(      0x0000, "2" )
 	PORT_DIPSETTING(      0x0003, "3" )
 	PORT_DIPSETTING(      0x0002, "4" )
@@ -506,7 +506,7 @@ static INPUT_PORTS_START( paprazzi )
 	PORT_DIPSETTING(      0x0001, DEF_STR( Harder ) )
 	PORT_DIPSETTING(      0x0000, DEF_STR( Hardest ) )
 	PORT_DIPUNKNOWN( 0x0008, 0x0008 )  // $448a
-	PORT_DIPNAME( 0x0030, 0x0020, DEF_STR( Lives ) ) // $be24
+	PORT_DIPNAME( 0x0030, 0x0000, DEF_STR( Lives ) ) // $be24
 	PORT_DIPSETTING(      0x0020, "3" )
 	PORT_DIPSETTING(      0x0030, "2" )
 	PORT_DIPSETTING(      0x0010, "4" )
@@ -747,6 +747,7 @@ ROM_START( magicbub )
 
 ROM_END
 
+#if 0
 ROM_START( magicbuba )
 
 	ROM_REGION( 0x080000, "maincpu", 0 )		/* 68000 Code */
@@ -776,7 +777,7 @@ ROM_START( magicbuba )
 	ROM_LOAD( "magbuble.131", 0x000000, 0x020000, CRC(03e04e89) SHA1(7d80e6a7be2322e32e40acae72bedd8d7e90ad33) )
 
 ROM_END
-
+#endif
 
 /***************************************************************************
 
@@ -921,7 +922,7 @@ ROM_END
 ***************************************************************************/
 
 GAME( 199?, magicbub, 0,        magicbub, magicbub, magicbub, ROT0,   "Yun Sung", "Magic Bubble", GAME_NO_COCKTAIL )
-GAME( 199?, magicbuba,magicbub, magicbub, magicbua, magicbub, ROT0,   "Yun Sung", "Magic Bubble (Adult version)", GAME_NO_COCKTAIL )
+//GAME( 199?, magicbuba,magicbub, magicbub, magicbua, magicbub, ROT0,   "Yun Sung", "Magic Bubble (Adult version)", GAME_NO_COCKTAIL )
 GAME( 1996, paprazzi, 0,        shocking, paprazzi, 0,        ROT270, "Yun Sung", "Paparazzi",    GAME_NO_COCKTAIL )
 GAME( 1997, shocking, 0,        shocking, shocking, 0,        ROT0,   "Yun Sung", "Shocking",     GAME_NO_COCKTAIL )
 GAME( 1998, bombkick, 0,        shocking, bombkick, 0,        ROT0,   "Yun Sung", "Bomb Kick",    GAME_NO_COCKTAIL )
