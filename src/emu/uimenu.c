@@ -23,6 +23,9 @@
 #endif /* MESS */
 
 #include <ctype.h>
+#ifdef GEKKO
+int wii_menu_back_held(void);
+#endif
 
 
 
@@ -1192,6 +1195,23 @@ static void ui_menu_handle_keys(ui_menu *menu, UINT32 flags)
 	/* hitting cancel also pops the stack */
 	if (exclusive_input_pressed(menu, IPT_UI_CANCEL, 0))
 	{
+#ifdef GEKKO
+		/* Wii: on the game list with no game open, popping would quit the emulator, */
+		/* so the "back" button must not do it. The event is still reported, so that */
+		/* it can dismiss the missing ROMs message */
+		if (wii_menu_back_held() && menu->handler == menu_select_game &&
+				menu->parent != NULL && menu->parent->handler == menu_quit_game && menu->parent->parent == NULL)
+		{
+			select_game_state *menustate = (select_game_state *)menu->state;
+
+			/* with search text typed, popping only clears it, as before */
+			if (menustate->error || menustate->search[0] == 0)
+			{
+				menu->event.iptkey = IPT_UI_CANCEL;
+				return;
+			}
+		}
+#endif
 		ui_menu_stack_pop(menu->machine);
 		return;
 	}
