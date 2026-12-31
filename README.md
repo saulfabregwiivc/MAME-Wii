@@ -26,6 +26,26 @@ If you encounter an error or even a DSI/ISI crash/exception, please be sure to c
 
 If you want to help improving more further this unofficial continuation of MAME Wii by optimizing code, improving compatibility, and a large etc., any PRs and help are welcome.
 
+## Default Controls
+
+Default controls are shown in this following table, but controls can be always remapped by opening the **MAME menu** and selecting **Input (general)** (global input mappings) or **Input (this Game)** (per-game input mappings).
+
+| Button                      | Wii Remote sideways | Wii Remote + Nunchuk combo | Wii Classic Controller | GameCube Controller |
+|-----------------------------|---------------------|----------------------------|------------------------|---------------------|
+| Joystick                    | D-Pad               | Nunchuk analog stick       | Left analog stick      | Control Stick       |
+| Button 1                    | 2                   | A                          | A                      | A                   |
+| Button 2                    | 1                   | B                          | B                      | B                   |
+| Button 3                    | B                   | Z                          | X                      | X                   |
+| Button 4                    | A                   | C                          | Y                      | Y                   |
+| Coin                        | Minus               | Minus                      | Minus                  | Z                   |
+| Start                       | Plus                | Plus                       | Plus                   | Start/Pause         |
+| MAME menu                   | HOME                | HOME                       | HOME                   | L                   |
+| Page up (in menus)          | (none)              | (none)                     | ZL                     | L                   |
+| Page down (in menus)        | (none)              | (none)                     | ZR                     | R                   |
+| Quit game/Exit to loader*   | Plus + Minus        | Plus + Minus               | Plus + Minus           | Z + Start/Pause     |
+
+(*) Exit to loader only when MAME Wii is booted via arguments (WiiFlow/Single ROM Loaders/etc.) to autostart a game.
+
 ## Changelog
 
 ### 2.0-RC1 - December 24, 2026
