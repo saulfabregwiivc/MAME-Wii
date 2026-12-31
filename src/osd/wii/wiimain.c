@@ -159,46 +159,96 @@ static void wii_ensure_default_cfg(void)
 //============================================================
 //  wii_upgrade_default_cfg
 //
-//  A default.cfg written by an older version has no mapping
-//  for the Wii Remote + Nunchuk. Add it to the P1-P4 buttons
-//  1-4 that still have the old default; anything the user has
+//  A default.cfg written by an older version has no mappings
+//  for the Wii Remote + Nunchuk. Every port that still has its
+//  old default gets the new one; anything the user has
 //  remapped is left alone.
 //============================================================
 
-// returns the number of lines that need the new mapping; if out is not NULL, the
-// upgraded file is written to it
+// the old default is the new one without its Nunchuk alternatives
+static void wii_old_seq(const char *seq, size_t length, char *old, size_t size)
+{
+	const char *end = seq + length;
+	size_t used = 0;
+
+	old[0] = 0;
+	while (seq < end)
+	{
+		const char *next = strstr(seq, " OR ");
+		int count = (next != NULL && next < end) ? (int)(next - seq) : (int)(end - seq);
+		char part[128];
+
+		snprintf(part, sizeof(part), "%.*s", count, seq);
+		if (strstr(part, "ADDSW") == NULL && strstr(part, "BUTTON16") == NULL && strstr(part, "BUTTON17") == NULL && used < size)
+			used += snprintf(old + used, size - used, "%s%s", used ? " OR " : "", part);
+		seq += count + 4;
+	}
+}
+
+// returns the built-in sequence that replaces "seq" in the given port, or NULL
+static const char *wii_find_new_seq(const char *port, const char *seq, size_t length, int *newlength)
+{
+	static const char tag[] = "<newseq type=\"standard\">\n";
+	const char *p = wii_default_cfg;
+
+	while ((p = strstr(p, port)) != NULL)
+	{
+		const char *s = strstr(p, tag);
+		char old[512];
+		size_t n;
+
+		if (s == NULL)
+			break;
+		s += sizeof(tag) - 1;
+		s += strspn(s, " ");
+		n = strcspn(s, "\n");
+		wii_old_seq(s, n, old, sizeof(old));
+
+		if (length == strlen(old) && length != n && strncmp(seq, old, length) == 0)
+		{
+			*newlength = (int)n;
+			return s;
+		}
+		p += strlen(port);
+	}
+	return NULL;
+}
+
+// returns the number of lines that need upgrading; if out is not NULL, the upgraded
+// file is written to it
 static int wii_upgrade_cfg_lines(FILE *in, FILE *out)
 {
-	static const char *const nunchuk[4] = { "ADDSW1", "ADDSW2", "BUTTON17", "BUTTON16" };	// A, B, Z, C
 	char line[1024];
-	int player = 0, button = 0;		// the player button port being read, if any
+	char port[64] = "";		// the <port type="..."> tag being read, if any
 	int count = 0;
 
 	while (fgets(line, sizeof(line), in) != NULL)
 	{
 		const char *start = line + strspn(line, " \t");
 		size_t length = strcspn(start, "\r\n");
-		const char *port = strstr(line, "<port type=\"");
+		const char *tag = strstr(line, "<port type=\"");
 
-		// UI_SELECT has the same old sequence as P1_BUTTON1, so the port matters
-		if (port != NULL && sscanf(port, "<port type=\"P%d_BUTTON%d\"", &player, &button) != 2)
-			player = button = 0;
-		else if (strstr(line, "</port>") != NULL)
-			player = button = 0;
-
-		if (player >= 1 && player <= 4 && button >= 1 && button <= 4)
+		if (tag != NULL)
 		{
-			char old[128];
+			const char *end = strchr(tag, '>');
 
-			snprintf(old, sizeof(old), "JOYCODE_%d_BUTTON%d OR JOYCODE_%d_BUTTON%d OR JOYCODE_%d_BUTTON%d",
-					player, button, player + 4, button, player + 4, button + 7);
+			port[0] = 0;
+			if (end != NULL && end - tag + 1 < (int)sizeof(port))
+				snprintf(port, sizeof(port), "%.*s", (int)(end - tag + 1), tag);
+		}
+		else if (strstr(line, "</port>") != NULL)
+			port[0] = 0;
 
-			if (length == strlen(old) && strncmp(start, old, length) == 0)
+		if (port[0] != 0)
+		{
+			int newlength;
+			const char *newseq = wii_find_new_seq(port, start, length, &newlength);
+
+			if (newseq != NULL)
 			{
 				count++;
 				if (out != NULL)
-					fprintf(out, "%.*s OR JOYCODE_%d_%s%s", (int)(start - line + length), line,
-							player + 4, nunchuk[button - 1], start + length);
+					fprintf(out, "%.*s%.*s%s", (int)(start - line), line, newlength, newseq, start + length);
 				continue;
 			}
 		}
@@ -235,7 +285,7 @@ static void wii_upgrade_default_cfg(void)
 
 	// FAT can't rename over an existing file
 	if (!failed && remove(path) == 0 && rename(temp, path) == 0)
-		wii_log("[cfg] added the Nunchuk buttons to %d mappings in %s\n", count, path);
+		wii_log("[cfg] added the Nunchuk controls to %d mappings in %s\n", count, path);
 	else
 		wii_log("[cfg] could not upgrade %s\n", path);
 }
