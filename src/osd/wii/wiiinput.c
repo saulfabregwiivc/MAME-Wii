@@ -18,13 +18,13 @@
 static int gamecube_buttons[4][8];
 static int gamecube_hats[4][4];
 static int gamecube_axis[4][6];
-static int wiimote_buttons[4][17];
+static int wiimote_buttons[4][15];
 // The buttons and D-Pad of a Wii Remote with a Nunchuk. They are reported as their own
 // inputs, so that they can be mapped without affecting a Remote held sideways.
-// In the cfg files they are JOYCODE_x_ADDSW1 to ADDSW11, in this order.
-#define NUNCHUK_INPUTS 11
-static const char *const nunchuk_names[NUNCHUK_INPUTS] = { "Nunchuk A", "Nunchuk B", "Nunchuk 1", "Nunchuk 2", "Nunchuk Plus", "Nunchuk Minus", "Nunchuk Home", "Nunchuk D-Pad Up", "Nunchuk D-Pad Down", "Nunchuk D-Pad Left", "Nunchuk D-Pad Right" };
-static const int nunchuk_masks[NUNCHUK_INPUTS] = { WPAD_BUTTON_A, WPAD_BUTTON_B, WPAD_BUTTON_1, WPAD_BUTTON_2, WPAD_BUTTON_PLUS, WPAD_BUTTON_MINUS, WPAD_BUTTON_HOME, WPAD_BUTTON_UP, WPAD_BUTTON_DOWN, WPAD_BUTTON_LEFT, WPAD_BUTTON_RIGHT };
+// In the cfg files they are JOYCODE_x_ADDSW1 to ADDSW13, in this order.
+#define NUNCHUK_INPUTS 13
+static const char *const nunchuk_names[NUNCHUK_INPUTS] = { "Nunchuk A", "Nunchuk B", "Nunchuk 1", "Nunchuk 2", "Nunchuk Plus", "Nunchuk Minus", "Nunchuk Home", "Nunchuk D-Pad Up", "Nunchuk D-Pad Down", "Nunchuk D-Pad Left", "Nunchuk D-Pad Right", "Nunchuk C", "Nunchuk Z" };
+static const int nunchuk_masks[NUNCHUK_INPUTS] = { WPAD_BUTTON_A, WPAD_BUTTON_B, WPAD_BUTTON_1, WPAD_BUTTON_2, WPAD_BUTTON_PLUS, WPAD_BUTTON_MINUS, WPAD_BUTTON_HOME, WPAD_BUTTON_UP, WPAD_BUTTON_DOWN, WPAD_BUTTON_LEFT, WPAD_BUTTON_RIGHT, WPAD_NUNCHUK_BUTTON_C, WPAD_NUNCHUK_BUTTON_Z };
 static int wiimote_nunchuk[4][NUNCHUK_INPUTS];
 static int wiimote_hats[4][4];
 static int wiimote_axis[4][6];
@@ -71,7 +71,7 @@ void wii_init_input(running_machine *machine)
 
 	for (i = 0; i < 4; i++)
 	{
-		static const char* const buttons[17] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR", "Nunchuk C", "Nunchuk Z" };
+		static const char* const buttons[15] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR" };
 		char name[10];
 		int j;
 		input_device *devinfo;
@@ -79,7 +79,7 @@ void wii_init_input(running_machine *machine)
 		snprintf(name, 10, "Wiimote %d", i + 1);
 		devinfo = input_device_add(machine, DEVICE_CLASS_JOYSTICK, name, NULL);
 
-		for (j = 0; j < 17; j++)
+		for (j = 0; j < 15; j++)
 			input_device_item_add(devinfo, buttons[j], &wiimote_buttons[i][j], (input_item_id)(ITEM_ID_BUTTON1 + j), joypad_get_state);
 
 		for (j = 0; j < NUNCHUK_INPUTS; j++)
@@ -226,9 +226,6 @@ void wii_poll_input()
 
 		for (j = 0; j < 15; j++)
 			wiimote_buttons[i][j] = ((buttons & buttonmap[j]) != 0) ? 0x80 : 0;
-
-		wiimote_buttons[i][15] = ((nunchuk_buttons & WPAD_NUNCHUK_BUTTON_C) != 0) ? 0x80 : 0;
-		wiimote_buttons[i][16] = ((nunchuk_buttons & WPAD_NUNCHUK_BUTTON_Z) != 0) ? 0x80 : 0;
 
 		wiimote_hats[i][0] = ((buttons & (WPAD_BUTTON_RIGHT | WPAD_CLASSIC_BUTTON_UP))    != 0) ? 0x80 : 0;
 		wiimote_hats[i][1] = ((buttons & (WPAD_BUTTON_LEFT  | WPAD_CLASSIC_BUTTON_DOWN))  != 0) ? 0x80 : 0;

@@ -162,7 +162,8 @@ static void wii_ensure_default_cfg(void)
 //  A default.cfg written by an older version has no mappings
 //  for the Wii Remote + Nunchuk. Every port that still has its
 //  old default gets the new one; anything the user has
-//  remapped is left alone.
+//  remapped is left alone, except that C and Z of the Nunchuk
+//  are renamed to their new codes.
 //============================================================
 
 // the old default is the new one without its Nunchuk alternatives
@@ -179,7 +180,7 @@ static void wii_old_seq(const char *seq, size_t length, char *old, size_t size)
 		char part[128];
 
 		snprintf(part, sizeof(part), "%.*s", count, seq);
-		if (strstr(part, "ADDSW") == NULL && strstr(part, "BUTTON16") == NULL && strstr(part, "BUTTON17") == NULL && used < size)
+		if (strstr(part, "ADDSW") == NULL && used < size)
 			used += snprintf(old + used, size - used, "%s%s", used ? " OR " : "", part);
 		seq += count + 4;
 	}
@@ -214,6 +215,34 @@ static const char *wii_find_new_seq(const char *port, const char *seq, size_t le
 	return NULL;
 }
 
+// Nunchuk C and Z used to be BUTTON16 and BUTTON17 of the Wii Remotes (joysticks 5-8).
+// Renames them in place (the new names are shorter); returns TRUE if there were any.
+static int wii_rename_nunchuk_cz(char *line)
+{
+	static const char *const names[2][2] = { { "BUTTON16", "ADDSW12" }, { "BUTTON17", "ADDSW13" } };
+	char *p = line;
+	int renamed = 0;
+
+	while ((p = strstr(p, "JOYCODE_")) != NULL)
+	{
+		int i;
+
+		p += 8;
+		if (p[0] < '5' || p[0] > '8' || p[1] != '_')
+			continue;
+		p += 2;
+		for (i = 0; i < 2; i++)
+			if (strncmp(p, names[i][0], 8) == 0)
+			{
+				memcpy(p, names[i][1], 7);
+				memmove(p + 7, p + 8, strlen(p + 8) + 1);
+				renamed = 1;
+				break;
+			}
+	}
+	return renamed;
+}
+
 // returns the number of lines that need upgrading; if out is not NULL, the upgraded
 // file is written to it
 static int wii_upgrade_cfg_lines(FILE *in, FILE *out)
@@ -224,6 +253,7 @@ static int wii_upgrade_cfg_lines(FILE *in, FILE *out)
 
 	while (fgets(line, sizeof(line), in) != NULL)
 	{
+		int renamed = wii_rename_nunchuk_cz(line);
 		const char *start = line + strspn(line, " \t");
 		size_t length = strcspn(start, "\r\n");
 		const char *tag = strstr(line, "<port type=\"");
@@ -253,6 +283,7 @@ static int wii_upgrade_cfg_lines(FILE *in, FILE *out)
 			}
 		}
 
+		count += renamed;
 		if (out != NULL)
 			fputs(line, out);
 	}
@@ -285,7 +316,7 @@ static void wii_upgrade_default_cfg(void)
 
 	// FAT can't rename over an existing file
 	if (!failed && remove(path) == 0 && rename(temp, path) == 0)
-		wii_log("[cfg] added the Nunchuk controls to %d mappings in %s\n", count, path);
+		wii_log("[cfg] updated the Nunchuk controls in %d lines of %s\n", count, path);
 	else
 		wii_log("[cfg] could not upgrade %s\n", path);
 }
