@@ -225,7 +225,7 @@ static const char wii_default_cfg[] =
 	"            </port>\n"
 	"            <port type=\"UI_CONFIGURE\">\n"
 	"                <newseq type=\"standard\">\n"
-	"                    NOT KEYCODE_LALT_SWITCH NOT KEYCODE_RALT_SWITCH KEYCODE_TAB_SWITCH OR JOYCODE_1_BUTTON6 OR JOYCODE_5_BUTTON7 OR JOYCODE_5_ADDSW7\n"
+	"                    NOT KEYCODE_LALT_SWITCH NOT KEYCODE_RALT_SWITCH KEYCODE_TAB_SWITCH OR JOYCODE_1_BUTTON6 JOYCODE_1_BUTTON7 OR JOYCODE_5_BUTTON7 OR JOYCODE_5_ADDSW7\n"
 	"                </newseq>\n"
 	"            </port>\n"
 	"            <port type=\"UI_UP\">\n"

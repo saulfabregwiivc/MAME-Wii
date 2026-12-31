@@ -160,8 +160,9 @@ static void wii_ensure_default_cfg(void)
 //  wii_upgrade_default_cfg
 //
 //  A default.cfg written by an older version has no mappings
-//  for the Wii Remote + Nunchuk. Every port that still has its
-//  old default gets the new one; anything the user has
+//  for the Wii Remote + Nunchuk, and opens the menu with L
+//  alone. Every port that still has its old default gets the
+//  new one; anything the user has
 //  remapped is left alone, except that C and Z of the Nunchuk
 //  are renamed to their new codes.
 //============================================================
@@ -190,12 +191,16 @@ static void wii_old_seq(const char *seq, size_t length, char *old, size_t size)
 static const char *wii_find_new_seq(const char *port, const char *seq, size_t length, int *newlength)
 {
 	static const char tag[] = "<newseq type=\"standard\">\n";
+	// UI_CONFIGURE used to be L alone on the GameCube controller, now it is L + R
+	static const char lr[] = "JOYCODE_1_BUTTON6 JOYCODE_1_BUTTON7";
+	static const int l_length = sizeof("JOYCODE_1_BUTTON6") - 1;
 	const char *p = wii_default_cfg;
 
 	while ((p = strstr(p, port)) != NULL)
 	{
 		const char *s = strstr(p, tag);
-		char old[512];
+		const char *combo;
+		char before[512], old[512];
 		size_t n;
 
 		if (s == NULL)
@@ -203,9 +208,19 @@ static const char *wii_find_new_seq(const char *port, const char *seq, size_t le
 		s += sizeof(tag) - 1;
 		s += strspn(s, " ");
 		n = strcspn(s, "\n");
-		wii_old_seq(s, n, old, sizeof(old));
 
-		if (length == strlen(old) && length != n && strncmp(seq, old, length) == 0)
+		// "before" is the new default without the changes to the other controllers,
+		// "old" is also without the Nunchuk
+		snprintf(before, sizeof(before), "%.*s", (int)n, s);
+		combo = strstr(s, lr);
+		if (combo != NULL && combo < s + n)
+			snprintf(before, sizeof(before), "%.*s%.*s", (int)(combo - s) + l_length, s,
+					(int)(s + n - combo - (sizeof(lr) - 1)), combo + sizeof(lr) - 1);
+		wii_old_seq(before, strlen(before), old, sizeof(old));
+
+		if (!(length == n && strncmp(seq, s, n) == 0) &&
+				((length == strlen(before) && strncmp(seq, before, length) == 0) ||
+				(length == strlen(old) && strncmp(seq, old, length) == 0)))
 		{
 			*newlength = (int)n;
 			return s;
@@ -316,7 +331,7 @@ static void wii_upgrade_default_cfg(void)
 
 	// FAT can't rename over an existing file
 	if (!failed && remove(path) == 0 && rename(temp, path) == 0)
-		wii_log("[cfg] updated the Nunchuk controls in %d lines of %s\n", count, path);
+		wii_log("[cfg] updated the controls in %d lines of %s\n", count, path);
 	else
 		wii_log("[cfg] could not upgrade %s\n", path);
 }

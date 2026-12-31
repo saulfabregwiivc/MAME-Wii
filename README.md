@@ -39,7 +39,7 @@ Default controls are shown in this following table, but controls can be always r
 | Button 4                    | A                   | C                          | Y                      | Y                   |
 | Coin                        | Minus               | Minus                      | Minus                  | Z                   |
 | Start                       | Plus                | Plus                       | Plus                   | Start/Pause         |
-| MAME menu                   | HOME                | HOME                       | HOME                   | L                   |
+| MAME menu                   | HOME                | HOME                       | HOME                   | L + R               |
 | Page up (in menus)          | (none)              | (none)                     | ZL                     | L                   |
 | Page down (in menus)        | (none)              | (none)                     | ZR                     | R                   |
 | Quit game/Exit to loader*   | Plus + Minus        | Plus + Minus               | Plus + Minus           | Z + Start/Pause     |
