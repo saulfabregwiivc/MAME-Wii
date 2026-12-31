@@ -15,6 +15,7 @@
 #include <unistd.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/stat.h>
 #include "wiiaudio.h"
 #include "wiiinput.h"
@@ -156,6 +157,90 @@ static void wii_ensure_default_cfg(void)
 }
 
 //============================================================
+//  wii_upgrade_default_cfg
+//
+//  A default.cfg written by an older version has no mapping
+//  for the Wii Remote + Nunchuk. Add it to the P1-P4 buttons
+//  1-4 that still have the old default; anything the user has
+//  remapped is left alone.
+//============================================================
+
+// returns the number of lines that need the new mapping; if out is not NULL, the
+// upgraded file is written to it
+static int wii_upgrade_cfg_lines(FILE *in, FILE *out)
+{
+	static const char *const nunchuk[4] = { "ADDSW1", "ADDSW2", "BUTTON17", "BUTTON16" };	// A, B, Z, C
+	char line[1024];
+	int player = 0, button = 0;		// the player button port being read, if any
+	int count = 0;
+
+	while (fgets(line, sizeof(line), in) != NULL)
+	{
+		const char *start = line + strspn(line, " \t");
+		size_t length = strcspn(start, "\r\n");
+		const char *port = strstr(line, "<port type=\"");
+
+		// UI_SELECT has the same old sequence as P1_BUTTON1, so the port matters
+		if (port != NULL && sscanf(port, "<port type=\"P%d_BUTTON%d\"", &player, &button) != 2)
+			player = button = 0;
+		else if (strstr(line, "</port>") != NULL)
+			player = button = 0;
+
+		if (player >= 1 && player <= 4 && button >= 1 && button <= 4)
+		{
+			char old[128];
+
+			snprintf(old, sizeof(old), "JOYCODE_%d_BUTTON%d OR JOYCODE_%d_BUTTON%d OR JOYCODE_%d_BUTTON%d",
+					player, button, player + 4, button, player + 4, button + 7);
+
+			if (length == strlen(old) && strncmp(start, old, length) == 0)
+			{
+				count++;
+				if (out != NULL)
+					fprintf(out, "%.*s OR JOYCODE_%d_%s%s", (int)(start - line + length), line,
+							player + 4, nunchuk[button - 1], start + length);
+				continue;
+			}
+		}
+
+		if (out != NULL)
+			fputs(line, out);
+	}
+	return count;
+}
+
+static void wii_upgrade_default_cfg(void)
+{
+	static const char path[] = "cfg/default.cfg";
+	static const char temp[] = "cfg/default.tmp";
+	FILE *in, *out;
+	int count, failed;
+
+	in = fopen(path, "rb");
+	if (in == NULL)
+		return;
+
+	count = wii_upgrade_cfg_lines(in, NULL);
+	if (count == 0 || fseek(in, 0, SEEK_SET) != 0 || (out = fopen(temp, "wb")) == NULL)
+	{
+		fclose(in);
+		return;
+	}
+
+	wii_upgrade_cfg_lines(in, out);
+	failed = ferror(in) || ferror(out);
+	fclose(in);
+	if (fclose(out) != 0)
+		failed = 1;
+
+	// FAT can't rename over an existing file
+	if (!failed && remove(path) == 0 && rename(temp, path) == 0)
+		wii_log("[cfg] added the Nunchuk buttons to %d mappings in %s\n", count, path);
+	else
+		wii_log("[cfg] could not upgrade %s\n", path);
+}
+
+//============================================================
 //  main
 //============================================================
 
@@ -194,7 +279,10 @@ int main(int argc, char *argv[])
 
 	// first run / deleted config: restore the default control mapping
 	if (cwd_ok)
+	{
 		wii_ensure_default_cfg();
+		wii_upgrade_default_cfg();
+	}
 
 #if defined(WII_VM) && defined(WII_VM_SELECT)
 	// likewise for the virtual memory settings (which device holds the pagefile)

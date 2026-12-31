@@ -19,6 +19,9 @@ static int gamecube_buttons[4][8];
 static int gamecube_hats[4][4];
 static int gamecube_axis[4][6];
 static int wiimote_buttons[4][17];
+// A and B of a Wii Remote with a Nunchuk. They are reported as their own inputs, so that
+// they can be mapped without affecting A and B of a Remote held sideways.
+static int wiimote_nunchuk_ab[4][2];
 static int wiimote_hats[4][4];
 static int wiimote_axis[4][6];
 static int wiimote_pointer[4][2];
@@ -74,6 +77,10 @@ void wii_init_input(running_machine *machine)
 
 		for (j = 0; j < 17; j++)
 			input_device_item_add(devinfo, buttons[j], &wiimote_buttons[i][j], (input_item_id)(ITEM_ID_BUTTON1 + j), joypad_get_state);
+
+		// JOYCODE_x_ADDSW1 and ADDSW2 in the cfg files
+		input_device_item_add(devinfo, "Nunchuk A", &wiimote_nunchuk_ab[i][0], ITEM_ID_ADD_SWITCH1, joypad_get_state);
+		input_device_item_add(devinfo, "Nunchuk B", &wiimote_nunchuk_ab[i][1], ITEM_ID_ADD_SWITCH2, joypad_get_state);
 
 		input_device_item_add(devinfo, "D-Pad Up", &wiimote_hats[i][0], ITEM_ID_HAT1UP, joypad_get_state);
 		input_device_item_add(devinfo, "D-Pad Down", &wiimote_hats[i][1], ITEM_ID_HAT1DOWN, joypad_get_state);
@@ -245,6 +252,13 @@ void wii_poll_input()
 
 		wiimote_buttons[i][15] = ((nunchuk_buttons & WPAD_NUNCHUK_BUTTON_C) != 0) ? 0x80 : 0;
 		wiimote_buttons[i][16] = ((nunchuk_buttons & WPAD_NUNCHUK_BUTTON_Z) != 0) ? 0x80 : 0;
+
+		// with a Nunchuk, A and B move to their own inputs (in the menus they were
+		// already turned into 2 and 1 above)
+		wiimote_nunchuk_ab[i][0] = ((nunchuk_buttons & buttons & WPAD_BUTTON_A) != 0) ? 0x80 : 0;
+		wiimote_nunchuk_ab[i][1] = ((nunchuk_buttons & buttons & WPAD_BUTTON_B) != 0) ? 0x80 : 0;
+		if (nunchuk)
+			wiimote_buttons[i][2] = wiimote_buttons[i][3] = 0;	// "B" and "A"
 
 		wiimote_hats[i][0] = ((buttons & (WPAD_BUTTON_RIGHT | WPAD_CLASSIC_BUTTON_UP))    != 0) ? 0x80 : 0;
 		wiimote_hats[i][1] = ((buttons & (WPAD_BUTTON_LEFT  | WPAD_CLASSIC_BUTTON_DOWN))  != 0) ? 0x80 : 0;
