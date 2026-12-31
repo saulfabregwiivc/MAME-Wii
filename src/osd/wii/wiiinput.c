@@ -242,7 +242,7 @@ void wii_poll_input()
 			// ignore mapped Wiimote sideways input if a Nunchuk is connected
 			for (j = 0; j < 7; j++)		// 2, 1, B, A, Plus, Minus, Home
 				wiimote_buttons[i][j] = 0;
-			for (j = 0; j < 4; j++)
+			for (j = 0; j < 4; j++)		// D-Pad
 				wiimote_hats[i][j] = 0;
 		}
 
