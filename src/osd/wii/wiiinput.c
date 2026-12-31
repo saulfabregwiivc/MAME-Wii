@@ -23,8 +23,6 @@ static int wiimote_buttons[4][15];
 // inputs, so that they can be mapped without affecting a Remote held sideways.
 // In the cfg files they are JOYCODE_x_ADDSW1 to ADDSW13, in this order.
 #define NUNCHUK_INPUTS 13
-static const char *const nunchuk_names[NUNCHUK_INPUTS] = { "Nunchuk A", "Nunchuk B", "Nunchuk 1", "Nunchuk 2", "Nunchuk Plus", "Nunchuk Minus", "Nunchuk Home", "Nunchuk D-Pad Up", "Nunchuk D-Pad Down", "Nunchuk D-Pad Left", "Nunchuk D-Pad Right", "Nunchuk C", "Nunchuk Z" };
-static const int nunchuk_masks[NUNCHUK_INPUTS] = { WPAD_BUTTON_A, WPAD_BUTTON_B, WPAD_BUTTON_1, WPAD_BUTTON_2, WPAD_BUTTON_PLUS, WPAD_BUTTON_MINUS, WPAD_BUTTON_HOME, WPAD_BUTTON_UP, WPAD_BUTTON_DOWN, WPAD_BUTTON_LEFT, WPAD_BUTTON_RIGHT, WPAD_NUNCHUK_BUTTON_C, WPAD_NUNCHUK_BUTTON_Z };
 static int wiimote_nunchuk[4][NUNCHUK_INPUTS];
 static int wiimote_hats[4][4];
 static int wiimote_axis[4][6];
@@ -72,6 +70,7 @@ void wii_init_input(running_machine *machine)
 	for (i = 0; i < 4; i++)
 	{
 		static const char* const buttons[15] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR" };
+		static const char* const nunchuk_names[NUNCHUK_INPUTS] = { "Nunchuk A", "Nunchuk B", "Nunchuk 1", "Nunchuk 2", "Nunchuk Plus", "Nunchuk Minus", "Nunchuk Home", "Nunchuk D-Pad Up", "Nunchuk D-Pad Down", "Nunchuk D-Pad Left", "Nunchuk D-Pad Right", "Nunchuk C", "Nunchuk Z" };
 		char name[10];
 		int j;
 		input_device *devinfo;
@@ -203,6 +202,7 @@ void wii_poll_input()
 	for (i = 0; i < 4; i++)
 	{
 		static const int const buttonmap[15] = { WPAD_BUTTON_2, WPAD_BUTTON_1, WPAD_BUTTON_B, WPAD_BUTTON_A, WPAD_BUTTON_PLUS | WPAD_CLASSIC_BUTTON_PLUS, WPAD_BUTTON_MINUS | WPAD_CLASSIC_BUTTON_MINUS, WPAD_BUTTON_HOME | WPAD_CLASSIC_BUTTON_HOME, WPAD_CLASSIC_BUTTON_A, WPAD_CLASSIC_BUTTON_B, WPAD_CLASSIC_BUTTON_X, WPAD_CLASSIC_BUTTON_Y, WPAD_CLASSIC_BUTTON_FULL_L, WPAD_CLASSIC_BUTTON_ZL, WPAD_CLASSIC_BUTTON_FULL_R, WPAD_CLASSIC_BUTTON_ZR };
+		static const int nunchuk_masks[NUNCHUK_INPUTS] = { WPAD_BUTTON_A, WPAD_BUTTON_B, WPAD_BUTTON_1, WPAD_BUTTON_2, WPAD_BUTTON_PLUS, WPAD_BUTTON_MINUS, WPAD_BUTTON_HOME, WPAD_BUTTON_UP, WPAD_BUTTON_DOWN, WPAD_BUTTON_LEFT, WPAD_BUTTON_RIGHT, WPAD_NUNCHUK_BUTTON_C, WPAD_NUNCHUK_BUTTON_Z };
 		int j;
 		WPADData *wd = WPAD_Data(i);
 
