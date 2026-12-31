@@ -19,8 +19,8 @@ static int gamecube_buttons[4][8];
 static int gamecube_hats[4][4];
 static int gamecube_axis[4][6];
 static int wiimote_buttons[4][15];
-// The buttons and D-Pad of a Wii Remote with a Nunchuk. They are reported as their own
-// inputs, so that they can be mapped without affecting a Remote held sideways.
+// The buttons and D-Pad of a Wii Remote with a Nunchuk plugged in. They are reported as their
+// own inputs, so that they can be mapped without affecting a Wii Remote held sideways.
 // In the cfg files they are JOYCODE_x_ADDSW1 to ADDSW13, in this order.
 #define NUNCHUK_INPUTS 13
 static int wiimote_nunchuk[4][NUNCHUK_INPUTS];
@@ -70,7 +70,7 @@ void wii_init_input(running_machine *machine)
 	for (i = 0; i < 4; i++)
 	{
 		static const char* const buttons[15] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR" };
-		static const char* const nunchuk_names[NUNCHUK_INPUTS] = { "Nunchuk A", "Nunchuk B", "Nunchuk 1", "Nunchuk 2", "Nunchuk Plus", "Nunchuk Minus", "Nunchuk Home", "Nunchuk D-Pad Up", "Nunchuk D-Pad Down", "Nunchuk D-Pad Left", "Nunchuk D-Pad Right", "Nunchuk C", "Nunchuk Z" };
+		static const char* const nunchuk_names[NUNCHUK_INPUTS] = { "W+Nunchuk A", "W+Nunchuk B", "W+Nunchuk 1", "W+Nunchuk 2", "W+Nunchuk Plus", "W+Nunchuk Minus", "W+Nunchuk Home", "W+Nunchuk D-Pad Up", "W+Nunchuk D-Pad Down", "W+Nunchuk D-Pad Left", "W+Nunchuk D-Pad Right", "W+Nunchuk C", "W+Nunchuk Z" };
 		char name[10];
 		int j;
 		input_device *devinfo;
@@ -111,8 +111,8 @@ void wii_init_input(running_machine *machine)
 // set once the calibration of a connected Classic Controller has been logged
 static int classic_seen[4];
 
-// Convert a raw Classic Controller or Nunchuk stick position to -65536..65536. The calibration
-// sent by the controller is used only if it makes sense: bad values (which old libogc
+// Convert a raw Classic Controller or Nunchuk analog stick position to -65536..65536. The calibration
+// sent by the controller is used only if it makes sense: bad values (which old libOGC
 // versions don't filter out) give inverted, dead or drifting directions.
 static int wii_stick_axis(int pos, int min, int center, int max, int nominal_center, int nominal_range)
 {
@@ -239,6 +239,7 @@ void wii_poll_input()
 
 		if (nunchuk)
 		{
+			// ignore mapped Wiimote sideways input if a Nunchuk is connected
 			for (j = 0; j < 7; j++)		// 2, 1, B, A, Plus, Minus, Home
 				wiimote_buttons[i][j] = 0;
 			for (j = 0; j < 4; j++)
