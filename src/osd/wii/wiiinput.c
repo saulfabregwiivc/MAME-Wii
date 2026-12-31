@@ -18,7 +18,12 @@
 static int gamecube_buttons[4][8];
 static int gamecube_hats[4][4];
 static int gamecube_axis[4][6];
-static int wiimote_buttons[4][17];
+static int wiimote_buttons[4][15];
+// The buttons and D-Pad of a Wii Remote with a Nunchuk plugged in. They are reported as their
+// own inputs, so that they can be mapped without affecting a Wii Remote held sideways.
+// In the cfg files they are JOYCODE_x_ADDSW1 to ADDSW13, in this order.
+#define NUNCHUK_INPUTS 13
+static int wiimote_nunchuk[4][NUNCHUK_INPUTS];
 static int wiimote_hats[4][4];
 static int wiimote_axis[4][6];
 static int wiimote_pointer[4][2];
@@ -64,7 +69,8 @@ void wii_init_input(running_machine *machine)
 
 	for (i = 0; i < 4; i++)
 	{
-		static const char* const buttons[17] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR", "Nunchuk C", "Nunchuk Z" };
+		static const char* const buttons[15] = { "2", "1", "B", "A", "Plus", "Minus", "Home", "Classic Controller A", "Classic Controller B", "Classic Controller X", "Classic Controller Y", "Classic Controller L", "Classic Controller ZL", "Classic Controller R", "Classic Controller ZR" };
+		static const char* const nunchuk_names[NUNCHUK_INPUTS] = { "W+Nunchuk A", "W+Nunchuk B", "W+Nunchuk 1", "W+Nunchuk 2", "W+Nunchuk Plus", "W+Nunchuk Minus", "W+Nunchuk Home", "W+Nunchuk D-Pad Up", "W+Nunchuk D-Pad Down", "W+Nunchuk D-Pad Left", "W+Nunchuk D-Pad Right", "W+Nunchuk C", "W+Nunchuk Z" };
 		char name[10];
 		int j;
 		input_device *devinfo;
@@ -72,8 +78,11 @@ void wii_init_input(running_machine *machine)
 		snprintf(name, 10, "Wiimote %d", i + 1);
 		devinfo = input_device_add(machine, DEVICE_CLASS_JOYSTICK, name, NULL);
 
-		for (j = 0; j < 17; j++)
+		for (j = 0; j < 15; j++)
 			input_device_item_add(devinfo, buttons[j], &wiimote_buttons[i][j], (input_item_id)(ITEM_ID_BUTTON1 + j), joypad_get_state);
+
+		for (j = 0; j < NUNCHUK_INPUTS; j++)
+			input_device_item_add(devinfo, nunchuk_names[j], &wiimote_nunchuk[i][j], (input_item_id)(ITEM_ID_ADD_SWITCH1 + j), joypad_get_state);
 
 		input_device_item_add(devinfo, "D-Pad Up", &wiimote_hats[i][0], ITEM_ID_HAT1UP, joypad_get_state);
 		input_device_item_add(devinfo, "D-Pad Down", &wiimote_hats[i][1], ITEM_ID_HAT1DOWN, joypad_get_state);
@@ -102,8 +111,8 @@ void wii_init_input(running_machine *machine)
 // set once the calibration of a connected Classic Controller has been logged
 static int classic_seen[4];
 
-// Convert a raw Classic Controller or Nunchuk stick position to -65536..65536. The calibration
-// sent by the controller is used only if it makes sense: bad values (which old libogc
+// Convert a raw Classic Controller or Nunchuk analog stick position to -65536..65536. The calibration
+// sent by the controller is used only if it makes sense: bad values (which old libOGC
 // versions don't filter out) give inverted, dead or drifting directions.
 static int wii_stick_axis(int pos, int min, int center, int max, int nominal_center, int nominal_range)
 {
@@ -130,23 +139,7 @@ static int wii_stick_axis(int pos, int min, int center, int max, int nominal_cen
 	return 0;
 }
 
-// with a Nunchuk, A and B take the place of 2 and 1 in the menus. Each press keeps the
-// meaning it had when it started, so that the button which opened or closed a menu
-// doesn't turn into another one while it is still held.
 enum { PRESS_NONE, PRESS_NORMAL, PRESS_MENU };
-static UINT8 a_press[4], b_press[4];
-
-static UINT32 wii_menu_button(UINT32 buttons, UINT32 from, UINT32 to, UINT8 *press, int in_menu)
-{
-	if (!(buttons & from))
-		*press = PRESS_NONE;
-	else if (*press == PRESS_NONE)
-		*press = in_menu ? PRESS_MENU : PRESS_NORMAL;
-
-	if (*press == PRESS_MENU)
-		buttons = (buttons & ~from) | to;
-	return buttons;
-}
 
 // The "back" button of the menus, one state per GameCube controller and per Wii Remote.
 // Only presses that start inside a menu count, so a button held during the game or
@@ -209,6 +202,7 @@ void wii_poll_input()
 	for (i = 0; i < 4; i++)
 	{
 		static const int const buttonmap[15] = { WPAD_BUTTON_2, WPAD_BUTTON_1, WPAD_BUTTON_B, WPAD_BUTTON_A, WPAD_BUTTON_PLUS | WPAD_CLASSIC_BUTTON_PLUS, WPAD_BUTTON_MINUS | WPAD_CLASSIC_BUTTON_MINUS, WPAD_BUTTON_HOME | WPAD_CLASSIC_BUTTON_HOME, WPAD_CLASSIC_BUTTON_A, WPAD_CLASSIC_BUTTON_B, WPAD_CLASSIC_BUTTON_X, WPAD_CLASSIC_BUTTON_Y, WPAD_CLASSIC_BUTTON_FULL_L, WPAD_CLASSIC_BUTTON_ZL, WPAD_CLASSIC_BUTTON_FULL_R, WPAD_CLASSIC_BUTTON_ZR };
+		static const int const nunchuk_masks[NUNCHUK_INPUTS] = { WPAD_BUTTON_A, WPAD_BUTTON_B, WPAD_BUTTON_1, WPAD_BUTTON_2, WPAD_BUTTON_PLUS, WPAD_BUTTON_MINUS, WPAD_BUTTON_HOME, WPAD_BUTTON_UP, WPAD_BUTTON_DOWN, WPAD_BUTTON_LEFT, WPAD_BUTTON_RIGHT, WPAD_NUNCHUK_BUTTON_C, WPAD_NUNCHUK_BUTTON_Z };
 		int j;
 		WPADData *wd = WPAD_Data(i);
 
@@ -230,34 +224,26 @@ void wii_poll_input()
 					ui_is_menu_active() && !ui_menu_is_polling_input());
 		}
 
-		{
-			// not while assigning a control: there the buttons must be what they are
-			int in_menu = nunchuk && ui_is_menu_active() && !ui_menu_is_polling_input();
-
-			if (in_menu)
-				buttons &= ~(WPAD_BUTTON_1 | WPAD_BUTTON_2);
-			buttons = wii_menu_button(buttons, WPAD_BUTTON_A, WPAD_BUTTON_2, &a_press[i], in_menu);
-			buttons = wii_menu_button(buttons, WPAD_BUTTON_B, WPAD_BUTTON_1, &b_press[i], in_menu);
-		}
-
 		for (j = 0; j < 15; j++)
 			wiimote_buttons[i][j] = ((buttons & buttonmap[j]) != 0) ? 0x80 : 0;
-
-		wiimote_buttons[i][15] = ((nunchuk_buttons & WPAD_NUNCHUK_BUTTON_C) != 0) ? 0x80 : 0;
-		wiimote_buttons[i][16] = ((nunchuk_buttons & WPAD_NUNCHUK_BUTTON_Z) != 0) ? 0x80 : 0;
 
 		wiimote_hats[i][0] = ((buttons & (WPAD_BUTTON_RIGHT | WPAD_CLASSIC_BUTTON_UP))    != 0) ? 0x80 : 0;
 		wiimote_hats[i][1] = ((buttons & (WPAD_BUTTON_LEFT  | WPAD_CLASSIC_BUTTON_DOWN))  != 0) ? 0x80 : 0;
 		wiimote_hats[i][2] = ((buttons & (WPAD_BUTTON_UP    | WPAD_CLASSIC_BUTTON_LEFT))  != 0) ? 0x80 : 0;
 		wiimote_hats[i][3] = ((buttons & (WPAD_BUTTON_DOWN  | WPAD_CLASSIC_BUTTON_RIGHT)) != 0) ? 0x80 : 0;
 
-		// with a Nunchuk the Wii Remote is held upright, not sideways
+		// with a Nunchuk the Wii Remote is held upright, and all of its buttons and its
+		// D-Pad are reported through the Nunchuk mode inputs instead
+		for (j = 0; j < NUNCHUK_INPUTS; j++)
+			wiimote_nunchuk[i][j] = ((nunchuk_buttons & nunchuk_masks[j]) != 0) ? 0x80 : 0;
+
 		if (nunchuk)
 		{
-			wiimote_hats[i][0] = ((buttons & WPAD_BUTTON_UP)    != 0) ? 0x80 : 0;
-			wiimote_hats[i][1] = ((buttons & WPAD_BUTTON_DOWN)  != 0) ? 0x80 : 0;
-			wiimote_hats[i][2] = ((buttons & WPAD_BUTTON_LEFT)  != 0) ? 0x80 : 0;
-			wiimote_hats[i][3] = ((buttons & WPAD_BUTTON_RIGHT) != 0) ? 0x80 : 0;
+			// ignore mapped Wiimote sideways input if a Nunchuk is connected
+			for (j = 0; j < 7; j++)		// 2, 1, B, A, Plus, Minus, Home
+				wiimote_buttons[i][j] = 0;
+			for (j = 0; j < 4; j++)		// D-Pad
+				wiimote_hats[i][j] = 0;
 		}
 
 		// only read these when a Classic Controller is really plugged in: with anything

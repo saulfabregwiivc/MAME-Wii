@@ -327,8 +327,6 @@ static const code_string_table itemid_token_table[] =
 	{ ITEM_ID_BUTTON14,      "BUTTON14" },
 	{ ITEM_ID_BUTTON15,      "BUTTON15" },
 	{ ITEM_ID_BUTTON16,      "BUTTON16" },
-	{ ITEM_ID_BUTTON17,      "BUTTON17" },
-	{ ITEM_ID_BUTTON18,      "BUTTON18" },
 	{ ITEM_ID_START,         "START" },
 	{ ITEM_ID_SELECT,        "SELECT" },
 

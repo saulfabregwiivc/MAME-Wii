@@ -15,6 +15,7 @@
 #include <unistd.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/stat.h>
 #include "wiiaudio.h"
 #include "wiiinput.h"
@@ -156,6 +157,186 @@ static void wii_ensure_default_cfg(void)
 }
 
 //============================================================
+//  wii_upgrade_default_cfg
+//
+//  A default.cfg written by an older version has no mappings
+//  for the Wii Remote + Nunchuk, and opens the menu with L
+//  alone. Every port that still has its old default gets the
+//  new one; anything the user has
+//  remapped is left alone, except that C and Z of the Nunchuk
+//  are renamed to their new codes.
+//============================================================
+
+// the old default is the new one without its Nunchuk alternatives
+static void wii_old_seq(const char *seq, size_t length, char *old, size_t size)
+{
+	const char *end = seq + length;
+	size_t used = 0;
+
+	old[0] = 0;
+	while (seq < end)
+	{
+		const char *next = strstr(seq, " OR ");
+		int count = (next != NULL && next < end) ? (int)(next - seq) : (int)(end - seq);
+		char part[128];
+
+		snprintf(part, sizeof(part), "%.*s", count, seq);
+		if (strstr(part, "ADDSW") == NULL && used < size)
+			used += snprintf(old + used, size - used, "%s%s", used ? " OR " : "", part);
+		seq += count + 4;
+	}
+}
+
+// returns the built-in sequence that replaces "seq" in the given port, or NULL
+static const char *wii_find_new_seq(const char *port, const char *seq, size_t length, int *newlength)
+{
+	static const char tag[] = "<newseq type=\"standard\">\n";
+	// UI_CONFIGURE used to be L alone on the GameCube controller, now it is L + R
+	static const char lr[] = "JOYCODE_1_BUTTON6 JOYCODE_1_BUTTON7";
+	static const int l_length = sizeof("JOYCODE_1_BUTTON6") - 1;
+	const char *p = wii_default_cfg;
+
+	while ((p = strstr(p, port)) != NULL)
+	{
+		const char *s = strstr(p, tag);
+		const char *combo;
+		char before[512], old[512];
+		size_t n;
+
+		if (s == NULL)
+			break;
+		s += sizeof(tag) - 1;
+		s += strspn(s, " ");
+		n = strcspn(s, "\n");
+
+		// "before" is the new default without the changes to the other controllers,
+		// "old" is also without the Nunchuk
+		snprintf(before, sizeof(before), "%.*s", (int)n, s);
+		combo = strstr(s, lr);
+		if (combo != NULL && combo < s + n)
+			snprintf(before, sizeof(before), "%.*s%.*s", (int)(combo - s) + l_length, s,
+					(int)(s + n - combo - (sizeof(lr) - 1)), combo + sizeof(lr) - 1);
+		wii_old_seq(before, strlen(before), old, sizeof(old));
+
+		if (!(length == n && strncmp(seq, s, n) == 0) &&
+				((length == strlen(before) && strncmp(seq, before, length) == 0) ||
+				(length == strlen(old) && strncmp(seq, old, length) == 0)))
+		{
+			*newlength = (int)n;
+			return s;
+		}
+		p += strlen(port);
+	}
+	return NULL;
+}
+
+// Nunchuk C and Z used to be BUTTON16 and BUTTON17 of the Wii Remotes (joysticks 5-8).
+// Renames them in place (the new names are shorter); returns TRUE if there were any.
+static int wii_rename_nunchuk_cz(char *line)
+{
+	static const char *const names[2][2] = { { "BUTTON16", "ADDSW12" }, { "BUTTON17", "ADDSW13" } };
+	char *p = line;
+	int renamed = 0;
+
+	while ((p = strstr(p, "JOYCODE_")) != NULL)
+	{
+		int i;
+
+		p += 8;
+		if (p[0] < '5' || p[0] > '8' || p[1] != '_')
+			continue;
+		p += 2;
+		for (i = 0; i < 2; i++)
+			if (strncmp(p, names[i][0], 8) == 0)
+			{
+				memcpy(p, names[i][1], 7);
+				memmove(p + 7, p + 8, strlen(p + 8) + 1);
+				renamed = 1;
+				break;
+			}
+	}
+	return renamed;
+}
+
+// returns the number of lines that need upgrading; if out is not NULL, the upgraded
+// file is written to it
+static int wii_upgrade_cfg_lines(FILE *in, FILE *out)
+{
+	char line[1024];
+	char port[64] = "";		// the <port type="..."> tag being read, if any
+	int count = 0;
+
+	while (fgets(line, sizeof(line), in) != NULL)
+	{
+		int renamed = wii_rename_nunchuk_cz(line);
+		const char *start = line + strspn(line, " \t");
+		size_t length = strcspn(start, "\r\n");
+		const char *tag = strstr(line, "<port type=\"");
+
+		if (tag != NULL)
+		{
+			const char *end = strchr(tag, '>');
+
+			port[0] = 0;
+			if (end != NULL && end - tag + 1 < (int)sizeof(port))
+				snprintf(port, sizeof(port), "%.*s", (int)(end - tag + 1), tag);
+		}
+		else if (strstr(line, "</port>") != NULL)
+			port[0] = 0;
+
+		if (port[0] != 0)
+		{
+			int newlength;
+			const char *newseq = wii_find_new_seq(port, start, length, &newlength);
+
+			if (newseq != NULL)
+			{
+				count++;
+				if (out != NULL)
+					fprintf(out, "%.*s%.*s%s", (int)(start - line), line, newlength, newseq, start + length);
+				continue;
+			}
+		}
+
+		count += renamed;
+		if (out != NULL)
+			fputs(line, out);
+	}
+	return count;
+}
+
+static void wii_upgrade_default_cfg(void)
+{
+	static const char path[] = "cfg/default.cfg";
+	static const char temp[] = "cfg/default.tmp";
+	FILE *in, *out;
+	int count, failed;
+
+	in = fopen(path, "rb");
+	if (in == NULL)
+		return;
+
+	count = wii_upgrade_cfg_lines(in, NULL);
+	if (count == 0 || fseek(in, 0, SEEK_SET) != 0 || (out = fopen(temp, "wb")) == NULL)
+	{
+		fclose(in);
+		return;
+	}
+
+	wii_upgrade_cfg_lines(in, out);
+	failed = ferror(in) || ferror(out);
+	fclose(in);
+	if (fclose(out) != 0)
+		failed = 1;
+
+	// FAT can't rename over an existing file
+	if (!failed && remove(path) == 0 && rename(temp, path) == 0)
+		wii_log("[cfg] updated the controls in %d lines of %s\n", count, path);
+	else
+		wii_log("[cfg] could not upgrade %s\n", path);
+}
+
+//============================================================
 //  main
 //============================================================
 
@@ -194,7 +375,10 @@ int main(int argc, char *argv[])
 
 	// first run / deleted config: restore the default control mapping
 	if (cwd_ok)
+	{
 		wii_ensure_default_cfg();
+		wii_upgrade_default_cfg();
+	}
 
 #if defined(WII_VM) && defined(WII_VM_SELECT)
 	// likewise for the virtual memory settings (which device holds the pagefile)
