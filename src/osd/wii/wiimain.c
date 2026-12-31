@@ -13,6 +13,7 @@
 #include <wiiuse/wpad.h>
 #include <fat.h>
 #include <unistd.h>
+#include <stdlib.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -20,6 +21,7 @@
 #include "wiiaudio.h"
 #include "wiiinput.h"
 #include "wiimisc.h"
+#include "wiiplaylog.h"
 #include "wiivideo.h"
 #include "render.h"
 #include "clifront.h"
@@ -363,6 +365,9 @@ int main(int argc, char *argv[])
 	SYS_SetPowerCallback(wii_shutdown);
 	SYS_SetResetCallback(wii_reset);
 
+	// also covers any exit() that does not come back through here
+	atexit(wii_playlog_stop);
+
 	fatInitDefault();
 	cwd_ok = (chdir("usb:/" WII_MAME_DIR "/") == 0 || chdir("sd:/" WII_MAME_DIR "/") == 0);
 
@@ -412,6 +417,9 @@ int main(int argc, char *argv[])
 	wii_mem_report("before exit");
 	wii_log("[main] cli_execute returned %d\n", ret);
 	wii_mem_shutdown();
+
+	// play time for the Message Board (before the log closes, to report errors)
+	wii_playlog_stop();
 	wii_log_close();
 
 	// flush and release the FAT devices so HBC/the menu get a clean card

@@ -74,7 +74,8 @@ OSDCOREOBJS = \
 
 OSDOBJS = \
 	$(WIIOBJ)/wiimain.o \
-	$(WIIOBJ)/wiimem2.o
+	$(WIIOBJ)/wiimem2.o \
+	$(WIIOBJ)/wiiplaylog.o
 
 #-------------------------------------------------
 # virtual memory rescue mode (pagefile paging)
