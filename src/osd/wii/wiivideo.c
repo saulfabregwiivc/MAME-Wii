@@ -588,6 +588,7 @@ static void *wii_video_thread()
 							GX_TexCoord2f32(0, 0);
 						GX_End();
 					}
+					break;
 				case RENDER_PRIMITIVE_QUAD:
 					if (prim->texture.base != NULL) {
 						prep_texture(prim);
