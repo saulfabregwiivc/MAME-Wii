@@ -2,7 +2,7 @@
 <app version="1">
 	<name>MAME Wii - saulfabreg Wii VC Edition</name>
 	<coder>saulfabreg Wii VC, ToadKing, MAME Team</coder>
-	<version>2.0 (MAME 0.134u4)</version>
+	<version>2.0.1 (MAME 0.134u4)</version>
 	<release_date>20270101</release_date>
 	<short_description>UO continuation of MAME Wii with major changes.</short_description>
 	<long_description>
