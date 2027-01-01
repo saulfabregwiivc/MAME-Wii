@@ -15,6 +15,7 @@
 
 static UINT8 *sprite_gfx;
 static UINT32 sprite_gfx_address_mask;
+static UINT32 sprite_gfx_size;	/* bytes actually allocated */
 static UINT16 *neogeo_videoram;
 static UINT16 *palettes[2]; /* 0x100*16 2 byte palette entries */
 static pen_t *pens;
@@ -535,7 +536,13 @@ static void draw_sprites(bitmap_t *bitmap, int scanline)
 			zoom_x_table = zoom_x_tables[zoom_x];
 
 			/* compute offset in gfx ROM and mask it to the number of bits available */
-			gfx = &sprite_gfx[((code << 8) | (sprite_y << 4)) & sprite_gfx_address_mask];
+			{
+				static UINT8 blank_line[16];
+				UINT32 offs = ((code << 8) | (sprite_y << 4)) & sprite_gfx_address_mask;
+
+				/* tiles past the end of the ROMs are transparent */
+				gfx = (offs < sprite_gfx_size) ? &sprite_gfx[offs] : blank_line;
+			}
 
 			line_pens = &pens[attr >> 8 << 4];
 
@@ -708,7 +715,9 @@ static void optimize_sprite_data(running_machine *machine)
 		sprite_gfx_address_mask >>= 1;
 	}
 
-	sprite_gfx = auto_alloc_array_clear(machine, UINT8, sprite_gfx_address_mask + 1);
+	/* only allocate what the ROMs need, not the next power of 2 */
+	sprite_gfx_size = len * 2;
+	sprite_gfx = auto_alloc_array_clear(machine, UINT8, sprite_gfx_size);
 
 	src = memory_region(machine, "sprites");
 	dest = sprite_gfx;
@@ -738,6 +747,9 @@ static void optimize_sprite_data(running_machine *machine)
 			}
 		}
 	}
+
+	/* the raw sprite ROMs are not used again once decoded */
+	memory_region_free(machine, "sprites");
 }
 
 
