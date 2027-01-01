@@ -1710,6 +1710,18 @@ const game_driver * const drivers[] =
 	DRIVER( atomicp )	/* (c) 1990 Philko - korean clone board */
 	DRIVER( snapper )	/* (c) 1990 Philko - korean clone board */
 
+	/* Sega "Zaxxon hardware" games */
+	DRIVER( zaxxon )	/* (c) 1982 */
+	DRIVER( zaxxonj )	/* (c) 1982 */
+	DRIVER( zaxxon2 )	/* (c) 1982 */
+	DRIVER( zaxxon3 )	/* (c) 1982 */
+	DRIVER( zaxxonb )	/* bootleg */
+	DRIVER( szaxxon )	/* (c) 1982 */
+	DRIVER( futspy )	/* (c) 1984 */
+	DRIVER( razmataz )	/* modified 834-0213, 834-0214 (c) 1983 */
+	DRIVER( ixion )		/* (c) 1983 */
+	DRIVER( congo )		/* 605-5167 (c) 1983 */
+	DRIVER( tiptop )	/* 605-5167 (c) 1983 */
 
 	/* S16 Bootlegs */
 	DRIVER( bayrouteb1 )/* (c) 1989 (protected) (bootleg) */
@@ -2422,6 +2434,32 @@ const game_driver * const drivers[] =
 	DRIVER( trisport )	/* (c) 1989 */
 	DRIVER( pigskin )	/* (c) 1990 */
 
+	/* Gottlieb/Mylstar games (Gottlieb became Mylstar in 1983) */
+	DRIVER( reactor )	/* GV-100 (c) 1982 Gottlieb */
+	DRIVER( mplanets )	/* GV-102 (c) 1983 Gottlieb */
+	DRIVER( mplanetsuk )/* GV-102 (c) 1983 Gottlieb */
+	DRIVER( qbert )		/* GV-103 (c) 1982 Gottlieb */
+	DRIVER( qberta )	/* GV-103 (c) 1982 Gottlieb */
+	DRIVER( qbertj )	/* GV-103 (c) 1982 Gottlieb + Konami license */
+	DRIVER( myqbert )	/* GV-103?(c) 1982 Gottlieb */
+	DRIVER( qberttst )	/* GV-103 (c) 1982 Gottlieb */
+	DRIVER( qbtrktst )	/* GV-103 (c) 1982 Gottlieb */
+	DRIVER( insector )	/* GV-??? (c) 1982 Gottlieb - never released */
+	DRIVER( tylz )		/* GV-??? (c) 1982 Gottlieb - never released */
+	DRIVER( argusg )	/* GV-??? (c) 1982 Gottlieb - never released */
+	DRIVER( krull )		/* GV-105 (c) 1983 Gottlieb */
+	DRIVER( kngtmare )	/* GV-??? (c) 1983 Gottlieb - never released */
+	DRIVER( sqbert )	/* GV-??? (c) 1983 Mylstar - never released */
+	DRIVER( mach3 )		/* GV-109 (c) 1983 Mylstar */
+	DRIVER( cobram3 )	/* ...... (c) 1984 Data East */
+	DRIVER( usvsthem )	/* GV-??? (c) 198? Mylstar */
+	DRIVER( 3stooges )	/* GV-113 (c) 1984 Mylstar */
+	DRIVER( qbertqub )	/* GV-119 (c) 1983 Mylstar */
+	DRIVER( screwloo )	/* GV-123 (c) 1983 Mylstar - never released */
+	DRIVER( curvebal )	/* GV-134 (c) 1984 Mylstar */
+	DRIVER( vidvince )	/* GV-??? (c) 1984 Mylstar - never released  */
+	DRIVER( wizwarz )	/* GV-??? (c) 1984 Mylstar - never released */
+
 	/* Taito "Qix hardware" games */
 	DRIVER( qix )		/* LK  (c) 1981 Taito America Corporation */
 	DRIVER( qixa )		/* LK  (c) 1981 Taito America Corporation */
@@ -2654,6 +2692,12 @@ const game_driver * const drivers[] =
 	DRIVER( undrfireu )	/* D67 (c) 1993  Taito America Corporation (US) */
 	DRIVER( undrfirej )	/* D67 (c) 1993 Taito Coporation (Japan) */
 	DRIVER( cbombers )
+
+	/* Sun Electronics / SunSoft games (kangaroo driver only for now; see mamedriv.c for full list of drivers) */
+	DRIVER( fnkyfish )	/* (c) 1981 Sun Electronics */
+	DRIVER( kangaroo )	/* (c) 1982 Sun Electronics */
+	DRIVER( kangarooa )	/* 136008           (c) 1982 Atari */
+	DRIVER( kangaroob )	/* (bootleg) */
 
 	/* Toaplan games */
 	DRIVER( perfrman )	/* (c) 1985 Data East Corporation (Japan) */

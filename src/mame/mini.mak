@@ -53,6 +53,7 @@ CPUS += TMS32010
 CPUS += MC68HC11
 CPUS += POWERPC
 CPUS += M6805
+CPUS += I86
 CPUS += I386
 CPUS += TMS340X0
 CPUS += ADSP21XX
@@ -98,6 +99,7 @@ SOUNDS += K053260
 SOUNDS += MSM5205
 SOUNDS += VLM5030
 SOUNDS += SN76496
+SOUNDS += SP0250
 SOUNDS += K005289
 SOUNDS += K007232
 SOUNDS += K051649
@@ -141,13 +143,13 @@ SOUNDS += SAA1099
 #-------------------------------------------------
 
 DRVLIBS = \
-	$(MAMEOBJ)/mini.o $(MAMEOBJ)/exidy.a $(MAMEOBJ)/gaelco.a \
+	$(MAMEOBJ)/mini.o $(MAMEOBJ)/exidy.a $(MAMEOBJ)/gaelco.a $(MAMEOBJ)/gottlieb.a \
 	$(MAMEOBJ)/pacman.a $(MAMEOBJ)/konami.a $(MAMEOBJ)/namco.a \
 	$(MAMEOBJ)/nichibut.a $(MAMEOBJ)/nintendo.a $(MAMEOBJ)/univers.a $(MAMEOBJ)/cvs.a \
 	$(MAMEOBJ)/capcom.a $(MAMEOBJ)/rare.a $(MAMEOBJ)/midway.a $(MAMEOBJ)/toaplan.a \
 	$(MAMEOBJ)/dataeast.a $(MAMEOBJ)/tehkan.a $(MAMEOBJ)/atari.a $(MAMEOBJ)/phoenix.a \
 	$(MAMEOBJ)/taito.a $(MAMEOBJ)/meadows.a $(MAMEOBJ)/midw8080.a $(MAMEOBJ)/technos.a \
-	$(MAMEOBJ)/sega.a $(MAMEOBJ)/seibu.a $(MAMEOBJ)/misc.a $(MAMEOBJ)/shared.a \
+	$(MAMEOBJ)/sega.a $(MAMEOBJ)/sun.a $(MAMEOBJ)/seibu.a $(MAMEOBJ)/misc.a $(MAMEOBJ)/shared.a \
 
 #-------------------------------------------------
 # the following files are general components and
@@ -377,6 +379,10 @@ $(MAMEOBJ)/gaelco.a: \
 	$(DRIVERS)/xorworld.o $(VIDEO)/xorworld.o \
 	$(DRIVERS)/wrally.o $(MACHINE)/wrally.o $(VIDEO)/wrally.o \
 	$(DRIVERS)/tokyocop.o \
+
+$(MAMEOBJ)/gottlieb.a: \
+	$(DRIVERS)/exterm.o $(VIDEO)/exterm.o \
+	$(DRIVERS)/gottlieb.o $(AUDIO)/gottlieb.o $(VIDEO)/gottlieb.o \
 
 $(MAMEOBJ)/konami.a: \
 	$(DRIVERS)/88games.o $(VIDEO)/88games.o \
@@ -694,6 +700,9 @@ $(MAMEOBJ)/seibu.a: \
 	$(MACHINE)/seicop.o \
 	$(DRIVERS)/toki.o $(VIDEO)/toki.o \
 	$(DRIVERS)/feversoc.o \
+
+$(MAMEOBJ)/sun.a: \
+	$(DRIVERS)/kangaroo.o $(VIDEO)/kangaroo.o \
 
 $(MAMEOBJ)/taito.a: \
 	$(DRIVERS)/40love.o $(VIDEO)/40love.o \
