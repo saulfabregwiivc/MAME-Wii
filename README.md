@@ -10,9 +10,10 @@ Various changes has been made to the original MAME Wii 1.0:
 
 * Fixed a long-lasting bug where it occurred multiple memory overflows in MAME Wii, resulting in crashes on game change and/or emulator exit.
 * MAME Wii now uses both the Wii's **MEM1** and **MEM2** RAM memories.
-* Implemented an **experimental** (but functional) **VM (virtual memory) pagefile system** configurable to use in **NAND** (default), **SD card**, or **USB drive** (untested).
+* Implemented a **VM (virtual memory) pagefile system** configurable to use in **NAND** (default), **SD card**, or **USB drive**.
 * Patched/fixed various DSI crashes causes, including these caused by not found folders or even troubles trying to write the NVRAM files.
 * Fixes to get to compile with **devkitPPC r26** and **libOGC 1.8.15-1**.
+* Supports **Wiimote sideways**, **Wiimote + Nunchuk** combo, **Wii Classic Controller** and **GameCube controller**. (See **Default Controls** below for default inputs)
 * **Newer Wiimotes** (Wii Remotes with Wii MotionPlus inside) support.
 * Increased maximum ROM limit number from 150 to **10000**.
 * **IOS58 reload** to take advantage of **USB 2.0** speeds.
@@ -42,11 +43,37 @@ Default controls are shown in this following table, but controls can be always r
 | MAME menu                   | HOME                | HOME                       | HOME                   | L + R               |
 | Page up (in menus)          | (none)              | (none)                     | ZL                     | L                   |
 | Page down (in menus)        | (none)              | (none)                     | ZR                     | R                   |
+| Return to Prior Menu        | 1                   | B                          | B                      | B                   |
 | Quit game/Exit to loader*   | Plus + Minus        | Plus + Minus               | Plus + Minus           | Z + Start/Pause     |
 
 (*) Exit to loader only when MAME Wii is booted via arguments (WiiFlow/Single ROM Loaders/etc.) to autostart a game.
 
 ## Changelog
+
+### 2.0 - January 1, 2027
+
+* **tweaks in the code on konamigx machine, mystwarr video, GFX memory alloc.** Fixes loading **Gaiapolis** and **Monster Maulers**.
+* **use better vector rendering** from nebiun's **MAME4Wii** to fix some vector games (**Asteroids**, **Star Wars**, etc.)
+* backport **Dallas DS5002FP protection emulation** and **MCS51 random number generator** from current MAME, in order to get some **gaelco2** driver games working (**World Rally 2**, **Alligator Hunt**, **Touch and Go**, etc.)*
+* segas32: **swap byte order to big-endian** in the protection emulation code for **SegaSonic the Hedgehog** (rev C, sonic romset). Fixes crashing after tutorial.
+* add **zaxxon**, **kangaroo**, **gottlieb** drivers to MAME Wii.
+* add **Wiimote + Nunchuk combo** support with their own input entries, and assigned default input mappings for these.
+* **add deadzones for both Nunchuk and Classic Controller analog joysticks inputs.** Fixes input issues in these.
+* add button to **return to prior menu** (**1** on Wiimote sideways, **B** on Wiimote+Nunchuk/Classic Controller/GameCube controller).
+* correct some typos in the button mapping menus.
+* fix VM pagefile not starting when MAME Wii is booted with arguments to autoload a game (WiiFlow/SRLs)
+* remove the features of recording/snapshot/playback/cheats since they're useless and high-memory consuming on Wii.
+* add option in MAME menu to **quit game/exit to loader** (when MAME Wii is booted with arguments to autolaunch a game).
+* more memory overflow, UI, libc, alloc fixes.
+* add **Wii Message Board** support to write play time in the playlog.
+
+### IMPORTANT: If you have downloaded 2.0-RC1 and you are updating from 2.0-RC1 to 2.0 or newer, YOU MUST DELETE ALL THE .cfg FILES INSIDE device_root:/mame-wii/cfg/ IN ORDER TO AVOID ANY POSSIBLE INPUT ISSUES. 2.0-RC2 INTRODUCES NEW DEFAULT MAPPINGS FOLLOWING THE ADDITION OF NUNCHUK INPUT SUPPORT. (This continuation of MAME Wii can autogenerate and save the new default.cfg file in device_root:/mame-wii/cfg/ if it doesn't exist).
+
+(*) In order to emulate the new working gaelco2 driver games, you MUST add the following files to your romsets:
+- **World Rally 2: Twin Racing** (wrally2): **wrally2_ds5002fp_sram.bin** (32 kB, CRC32 4c532e9e)
+- **Alligator Hunt** (aligator): **aligator_ds5002fp_sram.bin** (32 kB, CRC32 6558f215)
+- **Touch and Go** (touchgo): **touchgo_ds5002fp_sram.bin** (32 kB, CRC32 6a238adb); **touchgo_scratch** (128 bytes, CRC32 f9ca54ff)
+- **Snow Board Championship** (snowboar): no additional files required.
 
 ### 2.0-RC1 - December 24, 2026
 
