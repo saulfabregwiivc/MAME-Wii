@@ -59,6 +59,33 @@ RE_DEFINED = re.compile(r'defined\s+in\s+((?:\w+/)?\w+\.c)')
 RE_FILTER = re.compile(r'filter\s+([A-Z0-9_]+)\s*,\s*\$\((CPUS|SOUNDS)\)')
 
 
+def relposix(path, start):
+    """relpath siempre con '/', para que en Windows no haya objetos repetidos."""
+    return os.path.relpath(path, start).replace("\\", "/")
+
+
+def declared_names(header):
+    """Nombres que declara un header (funciones, variables, macros...)."""
+    code = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', header, flags=re.DOTALL)
+    names = set(re.findall(r'^\s*#\s*define\s+(\w+)', code, re.MULTILINE))
+    code = re.sub(r'^\s*#[^\n]*', ' ', code, flags=re.MULTILINE)
+    names.update(re.findall(r'\b([A-Za-z_]\w*)\s*(?=[()\[\];,=}])', code))
+    # las macros declaradoras (WRITE8_HANDLER, VIDEO_START...) no cuentan: solo
+    # lo que va entre sus parentesis
+    names -= set(re.findall(r'\b([A-Z][A-Z0-9_]*)\s*\(', code))
+    return names - {"void", "int", "char", "UINT8", "UINT16", "UINT32", "UINT64",
+                    "INT8", "INT16", "INT32", "INT64", "const", "running_machine",
+                    "device_config", "bitmap_t", "rectangle"}
+
+
+def header_is_used(text, header):
+    """False solo si el archivo incluye el header pero no usa nada de él."""
+    names = declared_names(header)
+    body = re.sub(r'/\*.*?\*/|//[^\n]*|^\s*#\s*include[^\n]*', ' ', text,
+                  flags=re.DOTALL | re.MULTILINE)
+    return not names or not names.isdisjoint(re.findall(r'\w+', body))
+
+
 def load_known_cores(root):
     """Lee cpu.mak y sound.mak para saber qué nombres de core son válidos."""
     cpus, sounds = set(), set()
@@ -113,9 +140,19 @@ def derive_aliases(root, mak_rel, header_glob_dir, obj_var, var_name, prefix, ma
 
 
 CPU_DERIVED, SOUND_DERIVED = {}, {}
+BUILTIN_SOUNDS = set()   # dispositivos de sonido de src/emu que no van en SOUNDS
 
 
 def load_derived_aliases(root):
+    # p. ej. SOUND_LASERDISC (emu/machine/laserdsc.h): siempre se compila
+    for folder in ("src/emu", "src/emu/machine"):
+        path = os.path.join(root, folder)
+        for fn in os.listdir(path):
+            if fn.endswith(".h"):
+                with open(os.path.join(path, fn), encoding="latin-1") as f:
+                    BUILTIN_SOUNDS.update(re.findall(
+                        r'^\s*#\s*define\s+SOUND_(\w+)\s+DEVICE_GET_INFO_NAME',
+                        f.read(), re.MULTILINE))
     CPU_DERIVED.update(derive_aliases(root, "src/emu/cpu/cpu.mak", "src/emu/cpu",
                                       "CPUOBJ", "CPUS", "CPU", "CPU_GET_INFO_NAME"))
     SOUND_DERIVED.update(derive_aliases(root, "src/emu/sound/sound.mak", "src/emu/sound",
@@ -134,6 +171,9 @@ class Driver:
         self.sounds = []             # cores de sonido
         self.games = []              # nombres de todos los juegos (en orden)
         self.warnings = []
+        self.skipped = []            # headers incluidos pero no usados
+        self.other_games = []        # objetos de otros juegos agrupados en mame.mak
+        self.notes = []              # informativo, no requiere hacer nada
         self.from_makmak = []        # objetos añadidos desde mame.mak
         self.from_defined = []       # objetos añadidos por comentarios 'defined in'
         self.from_extra = []         # objetos añadidos con --extra
@@ -287,7 +327,7 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
         visited.add(ap)
 
         # Solo nos interesan archivos dentro de src/mame para objetos
-        rel = os.path.relpath(ap, mame)
+        rel = relposix(ap, mame)
         is_mame = not rel.startswith("..")
 
         with open(path, encoding="latin-1") as f:
@@ -308,8 +348,13 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
             elif t not in d.cpus:
                 d.cpus.append(t)
         for t in RE_SOUND_ADD.findall(text):
+            if t in BUILTIN_SOUNDS:
+                continue
             if t not in known_sounds:
                 t = SOUND_DERIVED.get(t, t)
+            if t not in known_sounds and re.search(
+                    r'^\s*#\s*define\s+SOUND_%s\s+DEVICE_GET_INFO_NAME' % t, text, re.MULTILINE):
+                continue    # dispositivo propio del archivo (p. ej. USB en segasnd.c)
             if t not in known_sounds:
                 d.warnings.append("Sonido '%s' no reconocido en sound.mak (revisar %s)" % (t, rel))
             elif t not in d.sounds:
@@ -321,7 +366,14 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
             # Convención de MAME: un header declara funciones de un .c concreto
             # con el comentario "defined in machine/xxx.c". Si ese .c está en
             # src/mame, hay que compilarlo también.
-            for dep in RE_DEFINED.findall(find_header_text(inc, cur_dir, mame)):
+            header = find_header_text(inc, cur_dir, mame)
+            # Un archivo secundario a veces incluye headers de otro driver sin
+            # usarlos (segasnd.c -> segag80v.h): no arrastrar sus objetos.
+            if ap != main_abs and inc.endswith(".h") and header \
+                    and not header_is_used(text, header):
+                d.skipped.append("%s (en %s)" % (inc, rel))
+                continue
+            for dep in RE_DEFINED.findall(header):
                 dep_path = os.path.join(mame, dep)
                 if os.path.exists(dep_path) and dep not in seen_objs:
                     seen_objs.append(dep)
@@ -342,7 +394,7 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
                 # .c incluido dentro de la misma TU: no tiene objeto propio
                 to_parse.append(target)
                 continue
-            tr = os.path.relpath(tap, mame)
+            tr = relposix(tap, mame)
             if tap != main_abs and tr not in seen_objs:
                 seen_objs.append(tr)
             to_parse.append(target)
@@ -351,19 +403,31 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
     stem = os.path.splitext(os.path.basename(d.main_src))[0]
     for rel in groups.get(stem, []):
         if os.path.exists(os.path.join(mame, rel)) and rel not in seen_objs \
-                and os.path.relpath(main_abs, mame) != rel:
+                and relposix(main_abs, mame) != rel:
+            # mame.mak agrupa por fabricante: si el archivo es de otro juego
+            # (tiene su drivers/<x>.c con GAME) no es una dependencia.
+            other = os.path.splitext(os.path.basename(rel))[0]
+            other_drv = os.path.join(mame, "drivers", other + ".c")
+            if other != stem and os.path.exists(other_drv):
+                with open(other_drv, encoding="latin-1") as f:
+                    if RE_GAME.search(f.read()):
+                        d.other_games.append(rel)
+                        continue
             seen_objs.append(rel)
             d.from_makmak.append(rel)
 
     # Objetos indicados a mano con --extra (p.ej. machine/deco156.c)
     for rel in extra:
-        if os.path.exists(os.path.join(mame, rel)) and rel not in seen_objs:
+        rel = rel.replace("\\", "/")
+        if not os.path.exists(os.path.join(mame, rel)):
+            d.warnings.append("--extra: no existe src/mame/%s" % rel)
+        elif rel not in seen_objs:
             seen_objs.append(rel)
             d.from_extra.append(rel)
 
     # Quitar el .c principal y los incluidos del driver de la lista de objetos
     # (el objeto del driver se añade aparte). Las rutas son relativas a src/mame.
-    d.main_rel = os.path.relpath(main_abs, mame)
+    d.main_rel = relposix(main_abs, mame)
     d.sources = []
     for s_ in seen_objs:
         if s_.endswith(".c") and s_ != d.main_rel and s_ not in d.sources:
@@ -372,7 +436,7 @@ def analyze(root, driver, known_cpus, known_sounds, groups, extra=()):
     for c in BASE_CPUS:
         if c not in d.cpus:
             d.cpus.append(c)
-            d.warnings.append("CPU %s añadido como base del emulador (laserdisc de libemu)" % c)
+            d.notes.append("CPU %s añadido como base del emulador (laserdisc de libemu)" % c)
     for snd in list(d.sounds):
         for imp in SOUND_IMPLIES.get(snd, []):
             if imp not in d.sounds:
@@ -540,7 +604,8 @@ def main():
 
     for drv in args.drivers:
         d = analyze(root, drv, known_cpus, known_sounds, groups, args.extra)
-        d.sources = [s_ for s_ in d.sources if s_.replace(os.sep, "/") not in args.exclude]
+        excluded = [e.replace("\\", "/") for e in args.exclude]
+        d.sources = [s_ for s_ in d.sources if s_ not in excluded]
         c_path = os.path.join(mame, "tiny_%s.c" % d.name)
         m_path = os.path.join(mame, "tiny_%s.mak" % d.name)
         print("=== %s ===" % d.name)
@@ -550,6 +615,13 @@ def main():
         print("  Sonidos       : %s" % (" ".join(d.sounds) or "(ninguno)"))
         print("  Objetos extra : %d (mame.mak: %d, 'defined in': %d, --extra: %d)" % (
             len(d.sources), len(d.from_makmak), len(d.from_defined), len(d.from_extra)))
+        for h in d.skipped:
+            print("  Omitido       : %s, no usa nada de ese header" % h)
+        if d.other_games:
+            print("  Omitidos      : %d objetos de otros juegos (grupo de mame.mak): %s"
+                  % (len(d.other_games), " ".join(d.other_games)))
+        for n in d.notes:
+            print("  Nota          : " + n)
         for w in d.warnings:
             print("  AVISO: " + w)
 
@@ -559,8 +631,8 @@ def main():
             f.write(gen_c(d))
         with open(m_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(gen_mak(d))
-        print("  Escritos      : %s" % os.path.relpath(c_path, root))
-        print("                  %s" % os.path.relpath(m_path, root))
+        print("  Escritos      : %s" % relposix(c_path, root))
+        print("                  %s" % relposix(m_path, root))
         print("  Compilar con  : make SUBTARGET=tiny_%s" % d.name)
 
 
