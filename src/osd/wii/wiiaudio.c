@@ -17,10 +17,61 @@
 #define AUDIO_BUFFER 3840 // (48000 / 50) * 2 * 2 = 3840
 
 static u8 audiobuffer[2][AUDIO_BUFFER] __attribute__((__aligned__(32)));
-static u8 tmpbuffer[AUDIO_BUFFER];
+// FIFO between the emulator (producer) and the audio thread (consumer)
+#define FIFO_SIZE (AUDIO_BUFFER * 6)
+#define FIFO_PREBUFFER (AUDIO_BUFFER * 2)	// fill level needed before (re)starting
+static u8 fifo[FIFO_SIZE];
+static int fifo_read = 0;
+static int fifo_fill = 0;
+static BOOL fifo_primed = FALSE;
+
+// call with audiomutex locked (or before the DMA starts)
+static void fifo_reset(void)
+{
+	fifo_read = fifo_fill = 0;
+	fifo_primed = FALSE;
+}
+
+static void fifo_write(const u8 *src, int len)
+{
+	int pos, first;
+
+	if (len > FIFO_SIZE)
+		len = FIFO_SIZE;
+	if (fifo_fill + len > FIFO_SIZE)	// overflow: drop the oldest audio
+	{
+		int drop = fifo_fill + len - FIFO_SIZE;
+		fifo_read = (fifo_read + drop) % FIFO_SIZE;
+		fifo_fill -= drop;
+	}
+	pos = (fifo_read + fifo_fill) % FIFO_SIZE;
+	first = (len < FIFO_SIZE - pos) ? len : FIFO_SIZE - pos;
+	memcpy(fifo + pos, src, first);
+	memcpy(fifo, src + first, len - first);
+	fifo_fill += len;
+}
+
+// dst must already be silent
+static void fifo_read_block(u8 *dst)
+{
+	int first;
+
+	if (!fifo_primed && fifo_fill >= FIFO_PREBUFFER)
+		fifo_primed = TRUE;
+	if (!fifo_primed)
+		return;
+	if (fifo_fill < AUDIO_BUFFER)	// underrun: build up a margin again
+	{
+		fifo_primed = FALSE;
+		return;
+	}
+	first = (AUDIO_BUFFER < FIFO_SIZE - fifo_read) ? AUDIO_BUFFER : FIFO_SIZE - fifo_read;
+	memcpy(dst, fifo + fifo_read, first);
+	memcpy(dst + first, fifo, AUDIO_BUFFER - first);
+	fifo_read = (fifo_read + AUDIO_BUFFER) % FIFO_SIZE;
+	fifo_fill -= AUDIO_BUFFER;
+}
 static u8 whichab = 0;
-static int audiotimeout = 0;
-#define AUDIOTIMEOUT_LIMIT 8
 static lwpq_t audioqueue;
 static lwp_t audiothread;
 static mutex_t audiomutex;
@@ -32,13 +83,8 @@ void osd_update_audio_stream(running_machine *machine, INT16 *buffer, int sample
 {
 	int bytes_to_copy = samples_this_frame * sizeof(INT16) * 2;
 
-	if (bytes_to_copy > AUDIO_BUFFER)
-		bytes_to_copy = AUDIO_BUFFER;
-
 	LWP_MutexLock(audiomutex);
-	audiotimeout = 0;
-	memset(tmpbuffer, 0, AUDIO_BUFFER);
-	memcpy(tmpbuffer, buffer, bytes_to_copy);
+	fifo_write((const u8 *) buffer, bytes_to_copy);
 	LWP_MutexUnlock(audiomutex);
 }
 
@@ -48,16 +94,7 @@ void *wii_audio_thread()
 	{
 		memset(audiobuffer[whichab], 0, AUDIO_BUFFER);
 		LWP_MutexLock(audiomutex);
-		audiotimeout++;
-		if (audiotimeout > AUDIOTIMEOUT_LIMIT - 1)
-		{
-			memset(audiobuffer[whichab], 0, AUDIO_BUFFER);
-			audiotimeout = AUDIOTIMEOUT_LIMIT;
-		}
-		else
-		{
-			memcpy(audiobuffer[whichab], tmpbuffer, AUDIO_BUFFER);
-		}
+		fifo_read_block(audiobuffer[whichab]);
 		DCFlushRange(audiobuffer[whichab], AUDIO_BUFFER);
 		LWP_MutexUnlock(audiomutex);
 		LWP_ThreadSleep(audioqueue);
@@ -83,8 +120,7 @@ static void wii_audio_cleanup(running_machine *machine)
 {
 	AUDIO_StopDMA();
 	LWP_MutexLock(audiomutex);
-	audiotimeout = 0;
-	memset(tmpbuffer, 0, AUDIO_BUFFER);
+	fifo_reset();
 	LWP_MutexUnlock(audiomutex);
 }
 
@@ -104,7 +140,9 @@ void wii_init_audio(running_machine *machine)
 
 	memset(audiobuffer[0], 0, AUDIO_BUFFER);
 	memset(audiobuffer[1], 0, AUDIO_BUFFER);
-	memset(tmpbuffer,      0, AUDIO_BUFFER);
+	LWP_MutexLock(audiomutex);
+	fifo_reset();
+	LWP_MutexUnlock(audiomutex);
 	DCFlushRange(audiobuffer[0], AUDIO_BUFFER);
 	DCFlushRange(audiobuffer[1], AUDIO_BUFFER);
 
