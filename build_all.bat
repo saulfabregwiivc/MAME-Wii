@@ -15,6 +15,8 @@ make SUBTARGET=tiny_ssv -j5
 rmdir /s /q obj
 make SUBTARGET=tiny_gaelco -j5
 rmdir /s /q obj
+make SUBTARGET=tiny_neogeo -j5
+rmdir /s /q obj
 make -j5
 rmdir /s /q obj
 
