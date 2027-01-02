@@ -1786,7 +1786,7 @@ DISCRETE_SOUND_END
 static MACHINE_DRIVER_START( galaxian_base )
 
 	/* basic machine hardware */
-	MDRV_CPU_ADD("maincpu", Z80, GALAXIAN_PIXEL_CLOCK/3/2)
+	MDRV_CPU_ADD("maincpu", Z80, GALAXIAN_MASTER_CLOCK/3/2)
 	MDRV_CPU_PROGRAM_MAP(galaxian_map)
 	MDRV_CPU_VBLANK_INT("screen", interrupt_gen)
 
@@ -1894,7 +1894,7 @@ static MACHINE_DRIVER_START( tenspot )
 	MDRV_CPU_VBLANK_INT("screen", fakechange_interrupt_gen)
 
 	/* basic machine hardware */
-	MDRV_CPU_ADD("selectcpu", Z80, GALAXIAN_PIXEL_CLOCK/3/2) // ?? mhz
+	MDRV_CPU_ADD("selectcpu", Z80, GALAXIAN_MASTER_CLOCK/3/2) // ?? mhz
 	MDRV_CPU_PROGRAM_MAP(tenspot_select_map)
 	//MDRV_CPU_VBLANK_INT("screen", nmi_line_pulse)
 
@@ -1999,7 +1999,7 @@ static MACHINE_DRIVER_START( mshuttle )
 	MDRV_CPU_IO_MAP(mshuttle_portmap)
 
 	/* sound hardware */
-	MDRV_SOUND_ADD("ay", AY8910, GALAXIAN_PIXEL_CLOCK/3/4)
+	MDRV_SOUND_ADD("ay", AY8910, GALAXIAN_MASTER_CLOCK/3/4)
 	MDRV_SOUND_CONFIG(cclimber_ay8910_interface)
 	MDRV_SOUND_ROUTE(ALL_OUTPUTS, "mono", 0.50)
 
