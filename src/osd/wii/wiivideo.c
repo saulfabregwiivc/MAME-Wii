@@ -634,8 +634,10 @@ static void *wii_video_thread()
 
 		currfb ^= 1;
 
-		GX_DrawDone();
+		// GX_CopyDisp is only queued: wait for it AFTER issuing it, so the buffer is
+		// complete before it is shown, even if no more GX commands follow for a while
 		GX_CopyDisp(xfb[currfb],GX_TRUE);
+		GX_DrawDone();
 		VIDEO_SetNextFramebuffer(xfb[currfb]);
 		VIDEO_Flush();
 		VIDEO_WaitVSync();
