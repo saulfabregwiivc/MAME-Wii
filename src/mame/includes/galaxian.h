@@ -6,7 +6,8 @@
 
 #include "sound/discrete.h"
 /* we scale horizontally by 3 to render stars correctly */
-#define GALAXIAN_XSCALE			3
+/* 3 is more exact (star field), but triples the video work: too slow on Wii */
+#define GALAXIAN_XSCALE			1
 
 /* master clocks */
 #define GALAXIAN_MASTER_CLOCK	(18432000)

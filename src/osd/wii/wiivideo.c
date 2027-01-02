@@ -55,6 +55,7 @@ static lwp_t vidthread = LWP_THREAD_NULL;
 static volatile BOOL wii_stopping = FALSE;
 static volatile BOOL video_paused = FALSE;
 static volatile BOOL video_busy = FALSE;
+static volatile BOOL new_frame = FALSE;	// set when MAME hands us a list
 static mutex_t listmutex = LWP_MUTEX_NULL;
 
 static unsigned char blanktex[2*16] __attribute__((aligned(32))) = {
@@ -524,7 +525,7 @@ static void *wii_video_thread()
 		// listmutex is held, so the list can't be released under our feet
 		LWP_MutexLock(listmutex);
 		list = currlist;
-		if (video_paused || list == NULL || list->lock == NULL)
+		if (video_paused || !new_frame || list == NULL || list->lock == NULL)
 		{
 			video_busy = FALSE;
 			LWP_MutexUnlock(listmutex);
@@ -532,6 +533,7 @@ static void *wii_video_thread()
 			continue;
 		}
 		video_busy = TRUE;
+		new_frame = FALSE;	// don't convert the same frame again
 		osd_lock_acquire(list->lock);
 		LWP_MutexUnlock(listmutex);
 
@@ -651,6 +653,7 @@ void wii_video_render(const render_primitive_list *primlist)
 {
 	LWP_MutexLock(listmutex);
 	currlist = primlist;
+	new_frame = TRUE;
 	LWP_MutexUnlock(listmutex);
 
 	if (vidthread == LWP_THREAD_NULL)

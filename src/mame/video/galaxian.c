@@ -923,21 +923,25 @@ static void stars_draw_row(bitmap_t *bitmap, int maxx, int y, UINT32 star_offs, 
             clock with two pixels.
         */
 
-		/* first RNG clock: one pixel */
+		/* first RNG clock: one subpixel */
 		star = stars[star_offs++];
 		if (star_offs >= STAR_RNG_PERIOD)
 			star_offs = 0;
 		if (enable_star && (star & 0x80) != 0 && (star & starmask) != 0)
-			*BITMAP_ADDR32(bitmap, y, GALAXIAN_XSCALE*x + 0) = star_color[star & 0x3f];
+			*BITMAP_ADDR32(bitmap, y, GALAXIAN_XSCALE*x) = star_color[star & 0x3f];
 
-		/* second RNG clock: two pixels */
+		/* second RNG clock: the other subpixels (or the same pixel if XSCALE is 1) */
 		star = stars[star_offs++];
 		if (star_offs >= STAR_RNG_PERIOD)
 			star_offs = 0;
 		if (enable_star && (star & 0x80) != 0 && (star & starmask) != 0)
 		{
+#if GALAXIAN_XSCALE == 1
+			*BITMAP_ADDR32(bitmap, y, x) = star_color[star & 0x3f];
+#else
 			*BITMAP_ADDR32(bitmap, y, GALAXIAN_XSCALE*x + 1) = star_color[star & 0x3f];
 			*BITMAP_ADDR32(bitmap, y, GALAXIAN_XSCALE*x + 2) = star_color[star & 0x3f];
+#endif
 		}
 	}
 }
@@ -1140,18 +1144,13 @@ INLINE void galaxian_draw_pixel(bitmap_t *bitmap, const rectangle *cliprect, int
 {
 	if (y >= cliprect->min_y && y <= cliprect->max_y)
 	{
+		int i;
+
 		x *= GALAXIAN_XSCALE;
 		x += GALAXIAN_H0START;
-		if (x >= cliprect->min_x && x <= cliprect->max_x)
-			*BITMAP_ADDR32(bitmap, y, x) = color;
-
-		x++;
-		if (x >= cliprect->min_x && x <= cliprect->max_x)
-			*BITMAP_ADDR32(bitmap, y, x) = color;
-
-		x++;
-		if (x >= cliprect->min_x && x <= cliprect->max_x)
-			*BITMAP_ADDR32(bitmap, y, x) = color;
+		for (i = 0; i < GALAXIAN_XSCALE; i++, x++)
+			if (x >= cliprect->min_x && x <= cliprect->max_x)
+				*BITMAP_ADDR32(bitmap, y, x) = color;
 	}
 }
 
